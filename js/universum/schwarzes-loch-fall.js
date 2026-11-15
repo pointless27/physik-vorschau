@@ -4,10 +4,12 @@
    =========================================================================
    window.LochFall:
      MASSEN               die drei wählbaren Schwarzen Löcher
-     R_START, R_ENDE      Fall von 400 r_s bis knapp vor den Horizont
-     tabelle(masseInSonnen) → { zustand(r), rs, ts, r1, r2 }
+     R_START, R_ENDE      Fall ab 400 r_s; R_ENDE = Halt vor dem Horizont für kleine
+                          Löcher; große fallen weiter bis tabelle().rEnde
+     tabelle(masseInSonnen) → { zustand(r), rs, ts, r1, r2, rEnde }
      Koerper(behaelter)   3D-Astronaut in einem eigenen kleinen Canvas
      zeit(s), zahlHtml(x) Formatierung
+     GROESSE, G_REISS     Körpergröße (m), Gezeiten beim Reißen (in g)
 
    Physik (Einheiten r_s = c = 1, nachgerechnet in Python, Schritt 62):
    - Freier Fall aus der Ruhe im Unendlichen: dr/dτ = −√(1/r) (exakt in
@@ -15,6 +17,11 @@
      τ = 2/3 (r₀^1,5 − r^1,5). Koordinatenzeit (Uhr weit weg):
      t(r) = −2/3 r^1,5 − 2√r + ln((√r + 1)/(√r − 1)) + konst.
      Geschwindigkeit gegenüber ruhenden Beobachtern: β = √(1/r).
+     Licht, das du radial nach außen schickst, kommt weit weg mit der
+     Frequenz ν∞/ν = 1 − β an: Deine Uhr läuft dort gesehen 1/(1 − β)-mal
+     langsamer und friert am Horizont ein (Schritt 95). Umgekehrt siehst
+     du die ferne Uhr nur 1/(1 + β)-mal so schnell, am Horizont halb so
+     schnell (nicht eingefroren).
    - Gezeiten im mitfallenden System (exakt für radialen Fall in
      Schwarzschild): längs k = 1/r³ (Dehnung), quer −1/(2r³)
      (Stauchung), in physikalischen Einheiten k = c²/(r_s² r³).
@@ -64,7 +71,12 @@
   function tabelle(masse) {
     var rs = 2 * G * masse * M_SONNE / (C * C), ts = rs / C;
     var r1 = Math.pow(K1 * ts * ts, -1 / 3), r2 = Math.pow(16 * K1 * ts * ts, -1 / 3);
-    var lnA = Math.log(R_START), lnB = Math.log(R_ENDE);
+    /* Ende des Falls: am Horizont, wenn der Körper schon vorher zerfällt;
+       sonst hinter dem Horizont, bis auch die Spaghetti-Stufe erreicht ist
+       (Schritt 92: sonst bewegt sich bei großen Löchern nichts). Freier
+       Fall dr/dτ = −√(1/r) und Gezeiten 1/r³ gelten auch innen. */
+    var rEnde = r2 > R_ENDE ? R_ENDE : r2 * 0.45;
+    var lnA = Math.log(R_START), lnB = Math.log(rEnde);
     var rr = new Float64Array(N), s1 = [], s2a = [], s2b = [];
     for (var i = 0; i < N; i++) rr[i] = Math.exp(lnA + (lnB - lnA) * i / (N - 1));
     function stufe(rStart, start, ziel) {
@@ -85,14 +97,22 @@
       return feld[i0].map(function (v, j) { return v + (feld[i1][j] - v) * w; });
     }
     function zustand(r) {
-      r = Math.max(R_ENDE, Math.min(R_START, r));
+      r = Math.max(rEnde, Math.min(R_START, r));
       var f = Math.max(0, Math.min(N - 1, (Math.log(r) - lnA) / (lnB - lnA) * (N - 1)));
       var k = 1 / (r * r * r) / (ts * ts);                 // 1/s²
       var st = r <= r2 ? 2 : r <= r1 ? 1 : 0;
       return {
         r: r, km: r * rs / 1000, beta: Math.sqrt(1 / r),
         tau: 2 / 3 * (Math.pow(R_START, 1.5) - Math.pow(r, 1.5)) * ts,
-        fern: (tFern(r) - tFern(R_START)) * ts,
+        fern: r > 1 ? (tFern(r) - tFern(R_START)) * ts : Infinity,
+        /* So viel langsamer sieht ein ferner Beobachter deine Uhr in dem
+           Licht, das du jetzt nach außen schickst: 1/(1 − β) (Doppler und
+           Gravitation zusammen), am Horizont unendlich */
+        langsamer: r > 1 ? 1 / (1 - Math.sqrt(1 / r)) : Infinity,
+        innen: r < 1,
+        /* Eigenzeit bis zum Reißen bzw. bis zur Mitte */
+        bisReissen: r > r1 ? 2 / 3 * (Math.pow(r, 1.5) - Math.pow(r1, 1.5)) * ts : 0,
+        bisMitte: 2 / 3 * Math.pow(r, 1.5) * ts,
         deltaG: k * GROESSE / ERDE_G,
         zugKg: MASSE_MENSCH * k * GROESSE / 8 / ERDE_G,
         stufe: st,
@@ -100,7 +120,7 @@
       };
     }
     return {
-      zustand: zustand, rs: rs, ts: ts, r1: r1, r2: r2,
+      zustand: zustand, rs: rs, ts: ts, r1: r1, r2: r2, rEnde: rEnde,
       /* Eigenzeit vom Horizont bis zum Reißen (falls innen) */
       nachHorizont: r1 < 1 ? 2 / 3 * (1 - Math.pow(r1, 1.5)) * ts : 0
     };
@@ -135,26 +155,30 @@
 
   /* ---------------------------------------------------------------------
      Astronaut: Teile in Metern, y = Körperachse (zeigt vom Loch weg),
-     Ursprung ≈ Schwerpunkt. form: "kugel" r | "kapsel" r, l | "kiste" x,y,z
+     Ursprung ≈ Schwerpunkt. form: "kugel" r | "kapsel" r, l | "kiste" x,y,z;
+     s = Streckung, rx/rz = Drehung (rad). Haltung wie im freien Fall:
+     Arme und Beine leicht vom Körper weg (Schritt 90).
      --------------------------------------------------------------------- */
   var TEILE = [
-    { form: "kugel", r: 0.155, p: [0, 0.67, 0], farbe: "anzug" },                   // Helm
-    { form: "kugel", r: 0.125, p: [0, 0.68, 0.065], s: [1, 0.78, 0.7], farbe: "visier" },
-    { form: "kapsel", r: 0.19, l: 0.34, p: [0, 0.24, 0], farbe: "anzug" },            // Rumpf
-    { form: "kiste", x: 0.34, y: 0.46, z: 0.17, p: [0, 0.27, -0.24], farbe: "anzug-dunkel" },
-    { form: "kapsel", r: 0.165, l: 0.06, p: [0, -0.08, 0], farbe: "anzug" },          // Becken
-    { form: "kapsel", r: 0.07, l: 0.22, p: [-0.28, 0.33, 0], farbe: "anzug" },
-    { form: "kapsel", r: 0.07, l: 0.22, p: [0.28, 0.33, 0], farbe: "anzug" },
-    { form: "kapsel", r: 0.06, l: 0.22, p: [-0.31, 0.03, 0.02], farbe: "anzug" },
-    { form: "kapsel", r: 0.06, l: 0.22, p: [0.31, 0.03, 0.02], farbe: "anzug" },
-    { form: "kugel", r: 0.068, p: [-0.31, -0.16, 0.03], farbe: "anzug-dunkel" },
-    { form: "kugel", r: 0.068, p: [0.31, -0.16, 0.03], farbe: "anzug-dunkel" },
-    { form: "kapsel", r: 0.092, l: 0.3, p: [-0.11, -0.36, 0], farbe: "anzug" },
-    { form: "kapsel", r: 0.092, l: 0.3, p: [0.11, -0.36, 0], farbe: "anzug" },
-    { form: "kapsel", r: 0.076, l: 0.3, p: [-0.11, -0.72, 0], farbe: "anzug" },
-    { form: "kapsel", r: 0.076, l: 0.3, p: [0.11, -0.72, 0], farbe: "anzug" },
-    { form: "kiste", x: 0.13, y: 0.1, z: 0.26, p: [-0.11, -0.9, 0.04], farbe: "anzug-dunkel" },
-    { form: "kiste", x: 0.13, y: 0.1, z: 0.26, p: [0.11, -0.9, 0.04], farbe: "anzug-dunkel" }
+    { form: "kugel", r: 0.16, p: [0, 0.70, 0], farbe: "anzug" },                                     // Helm
+    { form: "kugel", r: 0.13, p: [0, 0.71, 0.056], s: [1, 0.8, 0.76], farbe: "visier" },            // Visier
+    { form: "kapsel", r: 0.09, l: 0.02, p: [0, 0.54, 0], s: [1.25, 1, 1.25], farbe: "anzug-dunkel" },  // Halsring
+    { form: "kapsel", r: 0.2, l: 0.3, p: [0, 0.26, 0], s: [1.05, 1, 0.78], farbe: "anzug" },        // Rumpf
+    { form: "kapsel", r: 0.15, l: 0.26, p: [0, 0.29, -0.2], s: [1.25, 1, 0.6], farbe: "anzug-dunkel" }, // Tornister
+    { form: "kiste", x: 0.15, y: 0.09, z: 0.04, p: [0, 0.34, 0.15], farbe: "kupfer" },               // Brustteil
+    { form: "kapsel", r: 0.17, l: 0.06, p: [0, -0.06, 0], s: [1, 1, 0.82], farbe: "anzug" },        // Becken
+    { form: "kapsel", r: 0.072, l: 0.22, p: [-0.3, 0.3, 0], rz: -0.28, farbe: "anzug" },            // Oberarme
+    { form: "kapsel", r: 0.072, l: 0.22, p: [0.3, 0.3, 0], rz: 0.28, farbe: "anzug" },
+    { form: "kapsel", r: 0.064, l: 0.2, p: [-0.37, 0.03, 0.03], rz: -0.12, farbe: "anzug" },        // Unterarme
+    { form: "kapsel", r: 0.064, l: 0.2, p: [0.37, 0.03, 0.03], rz: 0.12, farbe: "anzug" },
+    { form: "kugel", r: 0.07, p: [-0.395, -0.16, 0.04], farbe: "anzug-dunkel" },                     // Handschuhe
+    { form: "kugel", r: 0.07, p: [0.395, -0.16, 0.04], farbe: "anzug-dunkel" },
+    { form: "kapsel", r: 0.095, l: 0.28, p: [-0.125, -0.36, 0], rz: -0.05, farbe: "anzug" },        // Oberschenkel
+    { form: "kapsel", r: 0.095, l: 0.28, p: [0.125, -0.36, 0], rz: 0.05, farbe: "anzug" },
+    { form: "kapsel", r: 0.08, l: 0.28, p: [-0.145, -0.71, 0], rz: -0.03, farbe: "anzug" },         // Unterschenkel
+    { form: "kapsel", r: 0.08, l: 0.28, p: [0.145, -0.71, 0], rz: 0.03, farbe: "anzug" },
+    { form: "kapsel", r: 0.075, l: 0.12, p: [-0.15, -0.93, 0.05], rx: 1.45, farbe: "anzug-dunkel" }, // Stiefel
+    { form: "kapsel", r: 0.075, l: 0.12, p: [0.15, -0.93, 0.05], rx: 1.45, farbe: "anzug-dunkel" }
   ];
 
   function Koerper(behaelter) {
@@ -169,38 +193,49 @@
     this.renderer.setClearColor(0x000000, 0);
     this.szene = new THREE.Scene();
     this.kamera = new THREE.OrthographicCamera(-1, 1, 1, -1, -100, 100);
-    var warm = new THREE.DirectionalLight(U.farbe("kupfer"), 2.6);   // Glühen der Scheibe von unten
-    warm.position.set(0.4, -1, 0.6);
-    var kalt = new THREE.DirectionalLight(U.farbe("blau"), 1.1);
-    kalt.position.set(-0.6, 0.7, 0.8);
-    this.szene.add(warm, kalt, new THREE.AmbientLight(0xffffff, 0.35));
+    /* Licht: warm von unten (Glühen der Scheibe), kühle Kante von hinten
+       oben, etwas Licht von vorn, damit die Form gut lesbar bleibt */
+    var warm = new THREE.DirectionalLight(U.farbe("kupfer"), 2.2);
+    warm.position.set(0.5, -1, 0.7);
+    var kante = new THREE.DirectionalLight(U.farbe("blau"), 1.8);
+    kante.position.set(-0.8, 0.9, -0.7);
+    var vorn = new THREE.DirectionalLight(0xffffff, 0.9);
+    vorn.position.set(0.25, 0.4, 1);
+    this.szene.add(warm, kante, vorn, new THREE.HemisphereLight(U.farbe("blau"), U.farbe("kupfer"), 0.45));
 
-    var gruppe = new THREE.Group(), self = this, zufall = U.zufall(77), punkte = [], farben = [];
+    var gruppe = new THREE.Group(), zufall = U.zufall(77), punkte = [], farben = [];
+    var box = new THREE.Box3(), v = new THREE.Vector3();
     this.teile = TEILE.map(function (t) {
       var geo;
-      if (t.form === "kugel") geo = new THREE.SphereGeometry(t.r, 24, 16);
-      else if (t.form === "kapsel") geo = new THREE.CapsuleGeometry(t.r, t.l, 6, 16);
+      if (t.form === "kugel") geo = new THREE.SphereGeometry(t.r, 32, 20);
+      else if (t.form === "kapsel") geo = new THREE.CapsuleGeometry(t.r, t.l, 8, 24);
       else geo = new THREE.BoxGeometry(t.x, t.y, t.z);
-      var farbe = U.farbe(t.farbe);
-      var mat = new THREE.MeshStandardMaterial({ color: farbe, roughness: t.farbe === "visier" ? 0.15 : 0.7, metalness: t.farbe === "visier" ? 0.6 : 0.05 });
+      var farbe = U.farbe(t.farbe), glas = t.farbe === "visier";
+      var mat = new THREE.MeshStandardMaterial({ color: farbe, roughness: glas ? 0.18 : 0.55, metalness: glas ? 0.5 : 0.0,
+        emissive: glas ? farbe.clone().multiplyScalar(0.22) : new THREE.Color(0) });
       var m = new THREE.Mesh(geo, mat);
       if (t.s) m.scale.set(t.s[0], t.s[1], t.s[2]);
+      m.rotation.set(t.rx || 0, 0, t.rz || 0);
+      m.updateMatrixWorld(true);
+      box.setFromObject(m);
+      var hh = (box.max.y - box.min.y) / 2;                 // halbe Höhe des gedrehten Teils
       m.position.set(t.p[0], t.p[1], t.p[2]);
       gruppe.add(m);
-      /* Punkte für die Spaghetti-Stufe: gleichmäßig im Teil verteilt */
+      /* Punkte für die Spaghetti-Stufe: gleichmäßig im Teil verteilt,
+         gestreckt und gedreht wie das Teil selbst */
       geo.computeBoundingBox();
-      var bb = geo.boundingBox, gr = new THREE.Vector3(), n;
-      bb.getSize(gr);
-      if (t.s) gr.multiply(new THREE.Vector3(t.s[0], t.s[1], t.s[2]));
-      n = Math.max(30, Math.round(gr.x * gr.y * gr.z * 9000));
-      var start = punkte.length;
+      var gr = new THREE.Vector3();
+      geo.boundingBox.getSize(gr);
+      var vol = gr.x * gr.y * gr.z * m.scale.x * m.scale.y * m.scale.z;
+      var n = Math.max(40, Math.round(vol * 11000)), start = punkte.length;
       for (var i = 0; i < n; i++) {
         var o;
         do { o = [zufall() - 0.5, zufall() - 0.5, zufall() - 0.5]; } while (t.form !== "kiste" && o[0] * o[0] + o[1] * o[1] + o[2] * o[2] > 0.25);
-        punkte.push({ teil: m, o: [o[0] * gr.x, o[1] * gr.y, o[2] * gr.z] });
+        v.set(o[0] * gr.x, o[1] * gr.y, o[2] * gr.z).multiply(m.scale).applyQuaternion(m.quaternion);
+        punkte.push({ o: [v.x, v.y, v.z] });
         farben.push(farbe.r, farbe.g, farbe.b);
       }
-      return { mesh: m, p0: t.p.slice(), von: start, bis: punkte.length };
+      return { mesh: m, p0: t.p.slice(), hh: hh, von: start, bis: punkte.length };
     });
     this.szene.add(gruppe);
     this.gruppe = gruppe;
@@ -217,13 +252,14 @@
   }
 
   /* z = LochFall-Zustand, drehung = Blickwinkel um die Körperachse (rad).
-     Rückgabe: Länge des Maßstabsbalkens in m und in CSS-Pixeln */
+     Rückgabe: Länge des Maßstabsbalkens in m und in CSS-Pixeln, dazu die
+     echte Körperlänge in m (vor dem Reißen ohne die übertriebene Dehnung) */
   Koerper.prototype.zeige = function (z, drehung) {
     if (!this.renderer) return null;
     var w = this.canvas.clientWidth, h = this.canvas.clientHeight;
     if (w < 2 || h < 2) return null;
     if (w !== this.breite || h !== this.hoehe) { this.breite = w; this.hoehe = h; this.renderer.setSize(w, h, false); }
-    var a1 = z.a1, ymin = 0, ymax = 0, xmax = 0.4, i, t;
+    var a1 = z.a1, ymin = 0, ymax = 0, xmax = 0.45, oben = -9, unten = 9, i, t, laenge;
     if (z.stufe < 2) {
       this.gruppe.visible = true; this.wolke.visible = false;
       /* vor dem Reißen: leichte Andeutung der Last (übertrieben, echte
@@ -234,8 +270,11 @@
         var y = t.p0[1] * (z.stufe === 1 ? a1[0] : 1 + 0.06 * last);
         var x = t.p0[0] * (z.stufe === 1 ? a1[2] : 1 - 0.02 * last), zz = t.p0[2] * (z.stufe === 1 ? a1[2] : 1);
         t.mesh.position.set(x, y, zz);
-        ymin = Math.min(ymin, y - 0.2); ymax = Math.max(ymax, y + 0.2); xmax = Math.max(xmax, Math.abs(x) + 0.2);
+        ymin = Math.min(ymin, y - t.hh); ymax = Math.max(ymax, y + t.hh); xmax = Math.max(xmax, Math.abs(x) + 0.12);
+        var yEcht = t.p0[1] * (z.stufe === 1 ? a1[0] : 1);
+        oben = Math.max(oben, yEcht + t.hh); unten = Math.min(unten, yEcht - t.hh);
       }
+      laenge = oben - unten;
     } else {
       this.gruppe.visible = false; this.wolke.visible = true;
       var b = z.bei2, a2 = z.a2, b2 = z.b2, attr = this.wolke.geometry.attributes.position, arr = attr.array;
@@ -254,24 +293,28 @@
         }
       }
       attr.needsUpdate = true;
+      laenge = ymax - ymin;
     }
     /* Kamera: ganzer Körper im Bild, von der Seite, langsam drehend */
-    var halbH = Math.max(1.05, (ymax - ymin) / 2 * 1.12), mitte = (ymax + ymin) / 2, asp = w / h;
-    halbH = Math.max(halbH, xmax * 1.15 / asp);
+    var halbH = Math.max(1.08, (ymax - ymin) / 2 * 1.12), mitte = (ymax + ymin) / 2, asp = w / h;
+    halbH = Math.max(halbH, xmax * 1.25 / asp);
     var k = this.kamera;
     k.left = -halbH * asp; k.right = halbH * asp; k.top = mitte + halbH; k.bottom = mitte - halbH;
-    k.position.set(Math.sin(drehung) * 10, mitte + 1.2, Math.cos(drehung) * 10);
+    k.position.set(Math.sin(drehung) * 10, mitte + 1.4, Math.cos(drehung) * 10);
     k.lookAt(0, mitte, 0);
     k.updateProjectionMatrix();
     this.renderer.render(this.szene, k);
     /* Maßstab: 1, 2 oder 5 · 10^n m, höchstens 40 % der Höhe */
     var ziel = halbH * 2 * 0.4, e = Math.pow(10, Math.floor(Math.log10(ziel))), m = e;
     if (5 * e <= ziel) m = 5 * e; else if (2 * e <= ziel) m = 2 * e;
-    return { meter: m, px: m / (halbH * 2) * h };
+    return { meter: m, px: m / (halbH * 2) * h, laenge: laenge };
   };
 
+  /* Unterschied der Anziehung Kopf–Füße (in g), bei dem der Körper reißt */
+  var G_REISS = 8 * REISSKRAFT / (MASSE_MENSCH * ERDE_G);   // ≈ 109 g
+
   window.LochFall = {
-    MASSEN: MASSEN, R_START: R_START, R_ENDE: R_ENDE, ERDE_G: ERDE_G,
+    MASSEN: MASSEN, R_START: R_START, R_ENDE: R_ENDE, ERDE_G: ERDE_G, GROESSE: GROESSE, MASSE: MASSE_MENSCH, G_REISS: G_REISS,
     tabelle: tabelle, Koerper: Koerper, zeit: zeit, zahlHtml: zahlHtml
   };
 })();

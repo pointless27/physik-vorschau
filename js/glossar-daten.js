@@ -20,6 +20,14 @@
    ========================================================================= */
 
 var GLOSSAR_BEGRIFFE = [
+  { b: "Multipolentwicklung", th: "multipole", a: "kartesisch", t: "Das Potential einer Ladungsverteilung wird für große Abstände in Stufen zerlegt: Monopol (Gesamtladung, fällt wie 1/r), Dipol (wie 1/r²), Quadrupol (wie 1/r³) und so weiter. Weit weg zählt das erste Glied, das nicht null ist.", auch: ["Multipol", "Monopol"] },
+  { b: "Elektrischer Dipol", th: "multipole", a: "dipol", t: "Zwei gleich große, entgegengesetzte Ladungen ±q im Abstand d. Sein Dipolmoment p = q·d zeigt von der negativen zur positiven Ladung. Im Feld dreht er sich in Feldrichtung.", auch: ["Dipolmoment", "Dipol"] },
+  { b: "Quadrupol", th: "multipole", a: "kartesisch", t: "Die dritte Stufe der Multipolentwicklung, etwa zwei gegeneinander gestellte Dipole. Sein Potential fällt wie 1/r³. Kohlendioxid hat kein Dipolmoment, aber ein Quadrupolmoment.", auch: ["Quadrupolmoment", "Quadrupoltensor"] },
+  { b: "Kugelflächenfunktion", th: "multipole", a: "kugelflaechenfunktionen", t: "Funktionen Y_lm der beiden Winkel auf einer Kugel, die den Winkelanteil der Laplace-Gleichung lösen. Mit ihnen lässt sich jede Ladungsverteilung in sphärische Multipolmomente zerlegen.", auch: ["Y_lm", "Legendre-Polynom"] },
+  { b: "Hertzscher Dipol", th: "dipolstrahlung", t: "Ein kurzer gerader Leiter, in dem Ladungen zwischen den Enden hin und her schwingen. Er ist ein aufgeklappter Schwingkreis und die einfachste Antenne.", auch: ["Dipolantenne", "Antenne"] },
+  { b: "Retardierte Zeit", th: "dipolstrahlung", t: "Die frühere Zeit t − r/c, zu der eine Quelle das Signal losschicken musste, das im Abstand r zur Zeit t ankommt.", auch: ["Retardierung", "retardierte Potentiale"] },
+  { b: "Larmor-Formel", th: "dipolstrahlung", a: "beschleunigte-ladungen", t: "Gibt die Leistung an, die eine beschleunigte Ladung abstrahlt: P = q²a²/(6π ε₀ c³). Sie wächst mit dem Quadrat der Beschleunigung." },
+  { b: "Strahlungswiderstand", th: "dipolstrahlung", a: "abgestrahlte-leistung", t: "Der Widerstand, an dem eine Antenne bei gleichem Strom dieselbe Leistung als Wärme umsetzen würde, wie sie abstrahlt. Kurze Antennen haben einen sehr kleinen Strahlungswiderstand und strahlen schlecht." },
   { b: "Adiabatisch", th: "hauptsaetze", t: "Ein Vorgang ohne Wärmeaustausch mit der Umgebung. Wird ein Gas adiabatisch zusammengedrückt, wird es wärmer, weil die Arbeit ganz in innere Energie übergeht." },
   { b: "Ampèresches Gesetz", th: "magnetostatik", t: "Das Kurvenintegral des Magnetfelds längs eines geschlossenen Wegs ist proportional zum Strom, der durch die umschlossene Fläche fließt: ∮ B · ds = μ₀ I." },
   { b: "Amplitude", th: "harmonische-schwingung", t: "Die größte Auslenkung einer Schwingung oder Welle aus der Ruhelage." },

@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multipolentwicklung</title>
+  <meta name="description" content="Warum jede Ladungsverteilung von weitem wie eine Punktladung, ein Dipol oder ein Quadrupol aussieht, wie man das Potential danach ordnet und was Dipole im äußeren Feld tun.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "φ": "elektrostatisches Potential",
+    "ϕ": "Azimutwinkel (Drehwinkel um die z-Achse)",
+    "ρ": "Raumladungsdichte",
+    "ε_0": "elektrische Feldkonstante, 8,854·10⁻¹² A s/(V m)",
+    "μ_0": "magnetische Feldkonstante, 1,257·10⁻⁶ V s/(A m)",
+    "r": "Ort bzw. Abstand des Aufpunkts vom Ursprung",
+    "r_i": "Ort der Ladung Nummer i",
+    "r_<": "kleinerer der beiden Abstände r und r'",
+    "r_>": "größerer der beiden Abstände r und r'",
+    "R": "Abstand des Aufpunkts (Schreibweise der Ex-Vorlesung)",
+    "Q": "Gesamtladung (Monopolmoment)",
+    "Q_ij": "Quadrupoltensor",
+    "Q_zz": "zz-Komponente des Quadrupoltensors",
+    "Q_xx": "xx-Komponente des Quadrupoltensors",
+    "Q_yy": "yy-Komponente des Quadrupoltensors",
+    "q": "Ladung",
+    "q_i": "Ladung Nummer i",
+    "q_lm": "sphärisches Multipolmoment",
+    "p": "elektrisches Dipolmoment",
+    "p_z": "z-Komponente des Dipolmoments",
+    "p_M": "magnetisches Dipolmoment",
+    "d": "Abstand der beiden Dipolladungen",
+    "ϑ": "Winkel zur Dipolachse bzw. zur z-Achse",
+    "γ": "Winkel zwischen Aufpunkt und Ladungsort",
+    "α": "Winkel zwischen Dipolmoment und Feld",
+    "E": "elektrische Feldstärke",
+    "E_ϑ": "Feldkomponente in ϑ-Richtung",
+    "E_r": "radiale Feldkomponente",
+    "B": "magnetische Flussdichte",
+    "A": "Vektorpotential",
+    "W": "potentielle Energie des Dipols",
+    "D": "Drehmoment",
+    "F": "Kraft",
+    "j": "Stromdichte",
+    "x": "Ortskoordinate",
+    "y": "Ortskoordinate",
+    "z": "Ortskoordinate bzw. Abstand auf der Achse",
+    "x_i": "Komponente i des Ortsvektors",
+    "x_j": "Komponente j des Ortsvektors",
+    "a": "Abstand bzw. Radius",
+    "c": "Halbachse in z-Richtung",
+    "l": "Ordnung des Multipols (0 Monopol, 1 Dipol, 2 Quadrupol)",
+    "m": "Index der Kugelflächenfunktion, von −l bis l",
+    "i": "Index der Ladung bzw. Koordinate",
+    "k": "Coulomb-Konstante 1/(4π ε₀) = 8,988·10⁹ N m²/C²",
+    "e": "Elementarladung, 1,602·10⁻¹⁹ C",
+    "k_B": "Boltzmann-Konstante, 1,381·10⁻²³ J/K",
+    "T": "Temperatur",
+    "Y_lm": "Kugelflächenfunktion",
+    "P_l": "Legendre-Polynom der Ordnung l",
+    "K_lm": "reguläre Lösung der Laplace-Gleichung (wächst wie r^l)",
+    "I_lm": "irreguläre Lösung der Laplace-Gleichung (fällt wie 1/r^(l+1))",
+    "u": "Radialfunktion",
+    "δ_ij": "Kronecker-Delta (1 für i = j, sonst 0)",
+    "J_2": "Abplattungskoeffizient des Schwerefelds",
+    "M": "Masse",
+    "V": "Volumen",
+    "I": "Strom in der Leiterschleife",
+    "K": "reguläre Lösung der Laplace-Gleichung",
+    "K_00": "reguläre Lösung für l = 0, m = 0",
+    "K_10": "reguläre Lösung für l = 1, m = 0",
+    "K_20": "reguläre Lösung für l = 2, m = 0",
+    "N": "Anzahl der Ladungen",
+    "P_0": "Legendre-Polynom nullter Ordnung",
+    "P_1": "Legendre-Polynom erster Ordnung",
+    "P_2": "Legendre-Polynom zweiter Ordnung",
+    "Y_00": "Kugelflächenfunktion für l = 0, m = 0",
+    "Y_10": "Kugelflächenfunktion für l = 1, m = 0",
+    "Y_20": "Kugelflächenfunktion für l = 2, m = 0",
+    "s": "Bogenlänge entlang des Rings",
+    "λ": "Linienladungsdichte des Rings",
+    "δ_l0": "Kronecker-Delta (1 für l = 0, sonst 0)",
+    "δ_m0": "Kronecker-Delta (1 für m = 0, sonst 0)",
+    "Δ": "Laplace-Operator",
+    "∇": "Nabla-Operator",
+    "π": "Kreiszahl"
+  }
+  </script>
+</head>
+<body data-thema="multipole">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Multipol<span class="betont">entwicklung</span></h1>
+        <p class="untertitel">Von weitem sieht jede Ladungswolke einfach aus. Wie man ihr Feld Stufe für Stufe schärfer stellt und warum Wassermoleküle sich im Feld drehen.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Aus dem Flugzeug siehst du eine Stadt zuerst nur als hellen Fleck.
+            Beim Sinkflug erkennst du, dass sie länglich ist, dann einzelne
+            Viertel, zuletzt Straßen. Mit dem elektrischen Feld einer
+            Ladungswolke ist es genauso. Ganz weit weg zählt nur, wie viel
+            Ladung sie insgesamt trägt. Je näher du kommst, desto mehr Einzelheiten
+            ihrer Anordnung spürst du. Die <em>Multipolentwicklung</em> ordnet das
+            Feld genau nach diesen Stufen.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 450 150" role="img" aria-label="Eine Ladungswolke ist gleich Monopol plus Dipol plus Quadrupol plus weitere Glieder">
+<ellipse class="flaeche" cx="55" cy="68" rx="46" ry="40"/>
+<circle class="punkt kupfer" cx="38" cy="50" r="6"/><circle class="punkt kupfer" cx="70" cy="46" r="6"/><circle class="punkt kupfer" cx="34" cy="84" r="6"/><circle class="punkt blau" cx="62" cy="88" r="6"/><circle class="punkt blau" cx="78" cy="68" r="6"/><circle class="punkt kupfer" cx="52" cy="68" r="6"/>
+<text x="55" y="128" text-anchor="middle" class="klein">Ladungswolke</text>
+<text x="116" y="74" text-anchor="middle">=</text>
+<circle class="punkt kupfer" cx="160" cy="68" r="13"/><text x="160" y="73" text-anchor="middle" style="fill:#fff;font-weight:700">+</text>
+<text x="160" y="128" text-anchor="middle" class="klein">Monopol</text><text x="160" y="143" text-anchor="middle" class="klein">∝ 1/r</text>
+<text x="205" y="74" text-anchor="middle">+</text>
+<circle class="punkt kupfer" cx="250" cy="46" r="9"/><text x="250" y="50" text-anchor="middle" style="fill:#fff;font-weight:700">+</text>
+<circle class="punkt blau" cx="250" cy="90" r="9"/><text x="250" y="94" text-anchor="middle" style="fill:#fff;font-weight:700">−</text>
+<text x="250" y="128" text-anchor="middle" class="klein">Dipol</text><text x="250" y="143" text-anchor="middle" class="klein">∝ 1/r²</text>
+<text x="295" y="74" text-anchor="middle">+</text>
+<circle class="punkt kupfer" cx="327" cy="68" r="9"/><text x="327" y="72" text-anchor="middle" style="fill:#fff;font-weight:700">+</text>
+<circle class="punkt kupfer" cx="383" cy="68" r="9"/><text x="383" y="72" text-anchor="middle" style="fill:#fff;font-weight:700">+</text>
+<circle class="punkt blau" cx="355" cy="40" r="9"/><text x="355" y="44" text-anchor="middle" style="fill:#fff;font-weight:700">−</text>
+<circle class="punkt blau" cx="355" cy="96" r="9"/><text x="355" y="100" text-anchor="middle" style="fill:#fff;font-weight:700">−</text>
+<text x="355" y="128" text-anchor="middle" class="klein">Quadrupol</text><text x="355" y="143" text-anchor="middle" class="klein">∝ 1/r³</text>
+<text x="420" y="74" text-anchor="middle">+ …</text>
+</svg>
+            <figcaption>Abb. 1: Das Potential einer beliebigen Ladungswolke lässt sich
+              zerlegen in das einer Punktladung (Monopol), eines Ladungspaars
+              (Dipol), zweier gegeneinander gestellter Paare (Quadrupol) und so
+              weiter. Jede Stufe fällt mit dem Abstand schneller ab als die
+              vorige.</figcaption>
+          </figure>
+
+          <h2 id="monopol-dipol">Erst die Gesamtladung, dann der Dipol</h2>
+          <p>Die erste Stufe ist der <em>Monopol</em>: Die Wolke wirkt wie eine
+            einzige Punktladung $Q$ in ihrer Mitte, mit dem Potential</p>
+          $$ \varphi \approx \frac{1}{4\pi\varepsilon_0}\,\frac{Q}{r}. $$
+          <p>Was aber, wenn sich die Ladungen gerade aufheben, wie in einem
+            Wassermolekül? Dann verschwindet diese Stufe, und das Feld ist
+            trotzdem nicht null. Im Wassermolekül sitzt die negative Ladung etwas
+            mehr beim Sauerstoff, die positive bei den beiden Wasserstoffatomen.
+            Zwei gleich große, entgegengesetzte Ladungen $\pm q$ im Abstand $d$
+            heißen <em>Dipol</em>. Sie werden durch das <em>Dipolmoment</em>
+            beschrieben, einen Pfeil von der negativen zur positiven Ladung mit
+            dem Betrag</p>
+          $$ p = q\,d. $$
+          <p>Von weitem heben sich die beiden Ladungen fast auf, aber nicht ganz:
+            Die nähere wirkt ein bisschen stärker. Darum fällt das
+            Dipolpotential schneller ab, wie $1/r^2$, das Feld sogar wie $1/r^3$.
+            Gleich weit vom Dipol entfernt ist das Feld auf seiner Achse doppelt so
+            stark wie seitlich davon.</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+<svg class="abb" viewBox="0 0 300 270" role="img" aria-label="Feldlinien eines Dipols: sie laufen in Bögen von der positiven zur negativen Ladung">
+<path class="kurve blau duenn" d="M155.3 101.7 L157.8 101.2 L160.3 100.7 L162.8 100.3 L165.3 100 L167.8 99.8 L170.3 99.7 L172.8 99.8 L175.3 99.9 L177.8 100.2 L180.3 100.6 L182.8 101.1 L185.2 101.8 L187.6 102.7 L189.9 103.7 L192.1 104.9 L194.2 106.2 L196.2 107.8 L198.1 109.5 L199.8 111.3 L201.3 113.3 L202.6 115.5 L203.7 117.8 L204.5 120.2 L205 122.6 L205.3 125.1 L205.2 127.6 L204.9 130.1 L204.3 132.6 L203.4 134.9 L202.2 137.2 L200.9 139.3 L199.3 141.3 L197.5 143.1 L195.6 144.7 L193.6 146.2 L191.4 147.5 L189.2 148.6 L186.9 149.6 L184.5 150.4 L182 151.1 L179.6 151.6 L177.1 151.9 L174.6 152.2 L172 152.3 L169.5 152.2 L167 152.1 L164.5 151.9 L162 151.5 L159.5 151.1 L157 150.7 L154.6 150.2" fill="none"/>
+<path class="punkt blau" d="M200.1 111 L195.4 102.5 L190.9 107.9 z"/>
+<path class="kurve blau duenn" d="M154.3 99.5 L156.3 98 L158.3 96.4 L160.3 95 L162.4 93.5 L164.5 92.1 L166.6 90.8 L168.8 89.5 L171 88.3 L173.2 87.1 L175.4 85.9 L177.7 84.9 L180 83.9 L182.4 82.9 L184.7 82 L187.1 81.2 L189.5 80.5 L192 79.8 L194.4 79.2 L196.9 78.6 L199.3 78.2 L201.8 77.8 L204.3 77.5 L206.8 77.2 L209.3 77.1 L211.9 77 L214.4 77 L216.9 77.1 L219.4 77.3 L221.9 77.5 L224.4 77.9 L226.9 78.3 L229.4 78.9 L231.8 79.5 L234.2 80.2 L236.6 81 L239 81.9 L241.3 82.9 L243.6 83.9 L245.8 85.1 L248 86.4 L250.1 87.7 L252.2 89.2 L254.2 90.7 L256.1 92.4 L257.9 94.1 L259.7 95.9 L261.3 97.8 L262.9 99.8 L264.3 101.9 L265.6 104 L266.9 106.2 L268 108.5 L268.9 110.8 L269.8 113.2 L270.4 115.6 L271 118.1 L271.4 120.5 L271.6 123 L271.7 125.6 L271.7 128.1 L271.5 130.6 L271.1 133.1 L270.6 135.6 L270 138 L269.2 140.4 L268.3 142.7 L267.3 145 L266.1 147.3 L264.8 149.4 L263.4 151.5 L261.9 153.5 L260.2 155.4 L258.5 157.3 L256.7 159 L254.8 160.7 L252.9 162.3 L250.8 163.8 L248.7 165.2 L246.6 166.5 L244.3 167.7 L242.1 168.8 L239.8 169.8 L237.4 170.7 L235.1 171.6 L232.6 172.3 L230.2 172.9 L227.8 173.5 L225.3 174 L222.8 174.3 L220.3 174.6 L217.8 174.8 L215.3 175 L212.7 175 L210.2 175 L207.7 174.8 L205.2 174.6 L202.7 174.3 L200.2 174 L197.7 173.5 L195.2 173 L192.8 172.4 L190.4 171.8 L187.9 171.1 L185.5 170.3 L183.2 169.4 L180.8 168.5 L178.5 167.5 L176.2 166.4 L174 165.3 L171.7 164.2 L169.5 162.9 L167.4 161.7 L165.2 160.3 L163.1 159 L161 157.5 L159 156.1 L157 154.6 L155 153" fill="none"/>
+<path class="punkt blau" d="M251.6 88.5 L245.6 80.9 L242 86.9 z"/>
+<path class="kurve blau duenn" d="M152.4 98 L153.5 95.7 L154.6 93.5 L155.8 91.2 L156.9 89 L158.1 86.8 L159.3 84.5 L160.5 82.4 L161.8 80.2 L163.1 78 L164.4 75.8 L165.7 73.7 L167 71.5 L168.4 69.4 L169.8 67.3 L171.2 65.2 L172.6 63.2 L174.1 61.1 L175.5 59.1 L177 57 L178.5 55 L180.1 53 L181.6 51 L183.2 49.1 L184.8 47.1 L186.4 45.2 L188 43.3 L189.7 41.3 L191.4 39.5 L193.1 37.6 L194.8 35.7 L196.5 33.9 L198.2 32.1 L200 30.3 L201.7 28.5 L203.5 26.7 L205.3 24.9 L207.2 23.2 L209 21.5 L210.9 19.8 L212.7 18.1 L214.6 16.4 L216.5 14.8 L218.4 13.1 L220.4 11.5 L222.3 9.9 L224.3 8.3 L226.2 6.7 L228.2 5.2 L230.2 3.7 L232.2 2.1 L234.3 0.7" fill="none"/>
+<path class="punkt blau" d="M177.5 56.4 L169.4 61.6 L175.1 65.7 z"/>
+<path class="kurve blau duenn" d="M150 97.4 L150 94.9 L150 92.4 L150 89.9 L150 87.4 L150 84.8 L150 82.3 L150 79.8 L150 77.3 L150 74.8 L150 72.2 L150 69.7 L150 67.2 L150 64.7 L150 62.2 L150 59.6 L150 57.1 L150 54.6 L150 52.1 L150 49.6 L150 47 L150 44.5 L150 42 L150 39.5 L150 37 L150 34.4 L150 31.9 L150 29.4 L150 26.9 L150 24.4 L150 21.8 L150 19.3 L150 16.8 L150 14.3 L150 11.8 L150 9.2 L150 6.7 L150 4.2 L150 1.7" fill="none"/>
+<path class="punkt blau" d="M150 59.7 L146.5 68.7 L153.5 68.7 z"/>
+<path class="kurve blau duenn" d="M147.6 98 L146.5 95.7 L145.4 93.5 L144.2 91.2 L143.1 89 L141.9 86.8 L140.7 84.5 L139.5 82.4 L138.2 80.2 L136.9 78 L135.6 75.8 L134.3 73.7 L133 71.5 L131.6 69.4 L130.2 67.3 L128.8 65.2 L127.4 63.2 L125.9 61.1 L124.5 59.1 L123 57 L121.5 55 L119.9 53 L118.4 51 L116.8 49.1 L115.2 47.1 L113.6 45.2 L112 43.3 L110.3 41.3 L108.6 39.5 L106.9 37.6 L105.2 35.7 L103.5 33.9 L101.8 32.1 L100 30.3 L98.3 28.5 L96.5 26.7 L94.7 24.9 L92.8 23.2 L91 21.5 L89.1 19.8 L87.3 18.1 L85.4 16.4 L83.5 14.8 L81.6 13.1 L79.6 11.5 L77.7 9.9 L75.7 8.3 L73.8 6.7 L71.8 5.2 L69.8 3.7 L67.8 2.1 L65.7 0.7" fill="none"/>
+<path class="punkt blau" d="M122.5 56.4 L124.9 65.7 L130.6 61.6 z"/>
+<path class="kurve blau duenn" d="M145.7 99.5 L143.7 98 L141.7 96.4 L139.7 95 L137.6 93.5 L135.5 92.1 L133.4 90.8 L131.2 89.5 L129 88.3 L126.8 87.1 L124.6 85.9 L122.3 84.9 L120 83.9 L117.6 82.9 L115.3 82 L112.9 81.2 L110.5 80.5 L108 79.8 L105.6 79.2 L103.1 78.6 L100.7 78.2 L98.2 77.8 L95.7 77.5 L93.2 77.2 L90.7 77.1 L88.1 77 L85.6 77 L83.1 77.1 L80.6 77.3 L78.1 77.5 L75.6 77.9 L73.1 78.3 L70.6 78.9 L68.2 79.5 L65.8 80.2 L63.4 81 L61 81.9 L58.7 82.9 L56.4 83.9 L54.2 85.1 L52 86.4 L49.9 87.7 L47.8 89.2 L45.8 90.7 L43.9 92.4 L42.1 94.1 L40.3 95.9 L38.7 97.8 L37.1 99.8 L35.7 101.9 L34.4 104 L33.1 106.2 L32 108.5 L31.1 110.8 L30.2 113.2 L29.6 115.6 L29 118.1 L28.6 120.5 L28.4 123 L28.3 125.6 L28.3 128.1 L28.5 130.6 L28.9 133.1 L29.4 135.6 L30 138 L30.8 140.4 L31.7 142.7 L32.7 145 L33.9 147.3 L35.2 149.4 L36.6 151.5 L38.1 153.5 L39.8 155.4 L41.5 157.3 L43.3 159 L45.2 160.7 L47.1 162.3 L49.2 163.8 L51.3 165.2 L53.4 166.5 L55.7 167.7 L57.9 168.8 L60.2 169.8 L62.6 170.7 L64.9 171.6 L67.4 172.3 L69.8 172.9 L72.2 173.5 L74.7 174 L77.2 174.3 L79.7 174.6 L82.2 174.8 L84.7 175 L87.3 175 L89.8 175 L92.3 174.8 L94.8 174.6 L97.3 174.3 L99.8 174 L102.3 173.5 L104.8 173 L107.2 172.4 L109.6 171.8 L112.1 171.1 L114.5 170.3 L116.8 169.4 L119.2 168.5 L121.5 167.5 L123.8 166.4 L126 165.3 L128.3 164.2 L130.5 162.9 L132.6 161.7 L134.8 160.3 L136.9 159 L139 157.5 L141 156.1 L143 154.6 L145 153" fill="none"/>
+<path class="punkt blau" d="M48.4 88.5 L58 86.9 L54.4 80.9 z"/>
+<path class="kurve blau duenn" d="M144.7 101.7 L142.2 101.2 L139.7 100.7 L137.2 100.3 L134.7 100 L132.2 99.8 L129.7 99.7 L127.2 99.8 L124.7 99.9 L122.2 100.2 L119.7 100.6 L117.2 101.1 L114.8 101.8 L112.4 102.7 L110.1 103.7 L107.9 104.9 L105.8 106.2 L103.8 107.8 L101.9 109.5 L100.2 111.3 L98.7 113.3 L97.4 115.5 L96.3 117.8 L95.5 120.2 L95 122.6 L94.7 125.1 L94.8 127.6 L95.1 130.1 L95.7 132.6 L96.6 134.9 L97.8 137.2 L99.1 139.3 L100.7 141.3 L102.5 143.1 L104.4 144.7 L106.4 146.2 L108.6 147.5 L110.8 148.6 L113.1 149.6 L115.5 150.4 L118 151.1 L120.4 151.6 L122.9 151.9 L125.4 152.2 L128 152.3 L130.5 152.2 L133 152.1 L135.5 151.9 L138 151.5 L140.5 151.1 L143 150.7 L145.4 150.2" fill="none"/>
+<path class="punkt blau" d="M99.9 111 L109.1 107.9 L104.6 102.5 z"/>
+<path class="kurve blau duenn" d="M144.7 104.1 L142.2 104.7 L139.8 105.4 L137.4 106.2 L135.1 107.1 L132.8 108.2 L130.6 109.4 L128.5 110.8 L126.5 112.4 L124.7 114.1 L123.1 116.1 L121.8 118.2 L120.8 120.5 L120.1 123 L119.8 125.5 L119.9 128 L120.4 130.4 L121.3 132.8 L122.5 135 L124 137.1 L125.7 138.9 L127.6 140.6 L129.6 142 L131.8 143.3 L134.1 144.4 L136.4 145.4 L138.8 146.2 L141.2 147 L143.6 147.6" fill="none"/>
+<path class="punkt blau" d="M120.6 119.4 L128.8 114.4 L123.3 110.1 z"/>
+<path class="kurve blau duenn" d="M145.7 106.3 L143.8 107.9 L141.9 109.6 L140.1 111.4 L138.4 113.2 L136.9 115.2 L135.6 117.4 L134.5 119.7 L133.7 122 L133.3 124.5 L133.3 127 L133.6 129.5 L134.3 132 L135.4 134.3 L136.7 136.4 L138.2 138.4 L139.8 140.3 L141.6 142.1 L143.5 143.8 L145.4 145.4" fill="none"/>
+<path class="punkt blau" d="M132.8 123.4 L139.7 116.7 L133.3 113.8 z"/>
+<path class="kurve blau duenn" d="M147.6 107.8 L146.6 110.1 L145.6 112.4 L144.6 114.8 L143.8 117.1 L143.2 119.6 L142.7 122 L142.4 124.6 L142.4 127.1 L142.6 129.6 L143.1 132.1 L143.7 134.5 L144.5 136.9 L145.4 139.2 L146.4 141.6 L147.5 143.8" fill="none"/>
+<path class="punkt blau" d="M142 124.4 L147.5 116.5 L140.7 114.9 z"/>
+<path class="kurve blau duenn" d="M150 108.4 L150 110.9 L150 113.4 L150 115.9 L150 118.4 L150 121 L150 123.5 L150 126 L150 128.5 L150 131 L150 133.6 L150 136.1 L150 138.6 L150 141.1 L150 143.6" fill="none"/>
+<path class="punkt blau" d="M150 125.1 L153.5 116.1 L146.5 116.1 z"/>
+<path class="kurve blau duenn" d="M152.4 107.8 L153.4 110.1 L154.4 112.4 L155.4 114.8 L156.2 117.1 L156.8 119.6 L157.3 122 L157.6 124.6 L157.6 127.1 L157.4 129.6 L156.9 132.1 L156.3 134.5 L155.5 136.9 L154.6 139.2 L153.6 141.6 L152.5 143.8" fill="none"/>
+<path class="punkt blau" d="M158 124.4 L159.3 114.9 L152.5 116.5 z"/>
+<path class="kurve blau duenn" d="M154.3 106.3 L156.2 107.9 L158.1 109.6 L159.9 111.4 L161.6 113.2 L163.1 115.2 L164.4 117.4 L165.5 119.7 L166.3 122 L166.7 124.5 L166.7 127 L166.4 129.5 L165.7 132 L164.6 134.3 L163.3 136.4 L161.8 138.4 L160.2 140.3 L158.4 142.1 L156.5 143.8 L154.6 145.4" fill="none"/>
+<path class="punkt blau" d="M167.2 123.4 L166.7 113.8 L160.3 116.7 z"/>
+<path class="kurve blau duenn" d="M155.3 104.1 L157.8 104.7 L160.2 105.4 L162.6 106.2 L164.9 107.1 L167.2 108.2 L169.4 109.4 L171.5 110.8 L173.5 112.4 L175.3 114.1 L176.9 116.1 L178.2 118.2 L179.2 120.5 L179.9 123 L180.2 125.5 L180.1 128 L179.6 130.4 L178.7 132.8 L177.5 135 L176 137.1 L174.3 138.9 L172.4 140.6 L170.4 142 L168.2 143.3 L165.9 144.4 L163.6 145.4 L161.2 146.2 L158.8 147 L156.4 147.6" fill="none"/>
+<path class="punkt blau" d="M179.4 119.4 L176.7 110.1 L171.2 114.4 z"/>
+<circle class="punkt kupfer" cx="150" cy="102.9" r="8"/><text x="150" y="106.9" text-anchor="middle" style="fill:#fff;font-weight:700">+</text>
+<circle class="punkt blau" cx="150" cy="149.1" r="8"/><text x="150" y="153.1" text-anchor="middle" style="fill:#fff;font-weight:700">−</text>
+<text x="150" y="264" text-anchor="middle" class="klein">Dipol: +q oben, −q unten</text>
+</svg>
+<svg class="abb" viewBox="0 0 300 270" role="img" aria-label="Feldlinien eines linearen Quadrupols: von den beiden positiven Ladungen zur doppelt negativen Ladung in der Mitte">
+<path class="kurve blau duenn" d="M155.3 91.2 L157.8 90.8 L160.3 90.6 L162.8 90.6 L165.3 90.9 L167.8 91.5 L170.1 92.4 L172.3 93.7 L174.1 95.4 L175.6 97.4 L176.6 99.8 L177 102.2 L176.9 104.7 L176.4 107.2 L175.4 109.5 L174 111.6 L172.4 113.6 L170.6 115.3 L168.6 116.9 L166.6 118.3 L164.4 119.6 L162.1 120.8 L159.9 121.8 L157.6 122.9 L155.2 123.8" fill="none"/>
+<path class="punkt blau" d="M177.5 99.1 L174.1 90.1 L168.9 94.8 z"/>
+<path class="kurve blau duenn" d="M154.3 89 L156.3 87.5 L158.4 86.1 L160.6 84.8 L162.8 83.7 L165.1 82.7 L167.5 81.8 L169.9 81.1 L172.4 80.6 L174.9 80.3 L177.4 80.2 L179.9 80.4 L182.4 80.9 L184.8 81.6 L187.1 82.7 L189.2 84 L191.1 85.7 L192.7 87.6 L194 89.8 L195 92.1 L195.5 94.6 L195.6 97.1 L195.4 99.6 L194.8 102 L193.8 104.4 L192.6 106.6 L191.2 108.7 L189.6 110.6 L187.8 112.4 L185.9 114 L183.8 115.4 L181.7 116.8 L179.5 118 L177.2 119 L174.9 120 L172.5 120.9 L170.1 121.6 L167.7 122.3 L165.2 122.9 L162.8 123.5 L160.3 124 L157.8 124.5 L155.4 125" fill="none"/>
+<path class="punkt blau" d="M191.5 85.1 L185.2 77.7 L181.9 83.9 z"/>
+<path class="kurve blau duenn" d="M152.4 87.5 L153.5 85.2 L154.7 83 L155.9 80.8 L157.2 78.7 L158.6 76.5 L160 74.4 L161.4 72.4 L162.9 70.3 L164.5 68.4 L166.1 66.5 L167.8 64.6 L169.6 62.8 L171.4 61 L173.2 59.3 L175.1 57.6 L177.1 56.1 L179.1 54.6 L181.2 53.1 L183.3 51.8 L185.5 50.5 L187.7 49.3 L189.9 48.2 L192.2 47.1 L194.6 46.2 L197 45.4 L199.4 44.7 L201.8 44.1 L204.3 43.6 L206.8 43.2 L209.3 42.9 L211.8 42.8 L214.3 42.9 L216.8 43 L219.3 43.3 L221.8 43.8 L224.3 44.4 L226.7 45.2 L229 46.1 L231.3 47.2 L233.5 48.5 L235.5 49.9 L237.5 51.5 L239.3 53.2 L241 55.1 L242.5 57.1 L243.8 59.2 L245 61.5 L245.9 63.8 L246.6 66.2 L247.2 68.7 L247.5 71.2 L247.6 73.7 L247.5 76.2 L247.2 78.7 L246.7 81.2 L246.1 83.7 L245.3 86 L244.3 88.4 L243.2 90.6 L242 92.8 L240.6 94.9 L239.1 97 L237.5 98.9 L235.8 100.8 L234 102.6 L232.2 104.3 L230.2 105.9 L228.2 107.4 L226.2 108.9 L224.1 110.2 L221.9 111.5 L219.7 112.8 L217.5 113.9 L215.2 115 L212.9 116 L210.5 116.9 L208.2 117.8 L205.8 118.6 L203.4 119.4 L201 120 L198.5 120.7 L196.1 121.3 L193.6 121.8 L191.1 122.3 L188.6 122.7 L186.2 123.1 L183.7 123.5 L181.2 123.8 L178.7 124.1 L176.2 124.4 L173.6 124.6 L171.1 124.8 L168.6 125 L166.1 125.2 L163.6 125.3 L161.1 125.5 L158.6 125.6 L156 125.7" fill="none"/>
+<path class="punkt blau" d="M221.8 43.5 L213.2 39.2 L212.5 46.1 z"/>
+<path class="kurve blau duenn" d="M150 86.9 L150 84.4 L150 81.9 L150 79.4 L150 76.9 L150 74.3 L150 71.8 L150 69.3 L150 66.8 L150 64.3 L150 61.7 L150 59.2 L150 56.7 L150 54.2 L150 51.7 L150 49.1 L150 46.6 L150 44.1 L150 41.6 L150 39.1 L150 36.5 L150 34 L150 31.5 L150 29 L150 26.5 L150 23.9 L150 21.4 L150 18.9 L150 16.4 L150 13.9 L150 11.3 L150 8.8 L150 6.3 L150 3.8 L150 1.3" fill="none"/>
+<path class="punkt blau" d="M150 52.5 L146.5 61.5 L153.5 61.5 z"/>
+<path class="kurve blau duenn" d="M147.6 87.5 L146.5 85.2 L145.3 83 L144.1 80.8 L142.8 78.7 L141.4 76.5 L140 74.4 L138.6 72.4 L137.1 70.3 L135.5 68.4 L133.9 66.5 L132.2 64.6 L130.4 62.8 L128.6 61 L126.8 59.3 L124.9 57.6 L122.9 56.1 L120.9 54.6 L118.8 53.1 L116.7 51.8 L114.5 50.5 L112.3 49.3 L110.1 48.2 L107.8 47.1 L105.4 46.2 L103 45.4 L100.6 44.7 L98.2 44.1 L95.7 43.6 L93.2 43.2 L90.7 42.9 L88.2 42.8 L85.7 42.9 L83.2 43 L80.7 43.3 L78.2 43.8 L75.7 44.4 L73.3 45.2 L71 46.1 L68.7 47.2 L66.5 48.5 L64.5 49.9 L62.5 51.5 L60.7 53.2 L59 55.1 L57.5 57.1 L56.2 59.2 L55 61.5 L54.1 63.8 L53.4 66.2 L52.8 68.7 L52.5 71.2 L52.4 73.7 L52.5 76.2 L52.8 78.7 L53.3 81.2 L53.9 83.7 L54.7 86 L55.7 88.4 L56.8 90.6 L58 92.8 L59.4 94.9 L60.9 97 L62.5 98.9 L64.2 100.8 L66 102.6 L67.8 104.3 L69.8 105.9 L71.8 107.4 L73.8 108.9 L75.9 110.2 L78.1 111.5 L80.3 112.8 L82.5 113.9 L84.8 115 L87.1 116 L89.5 116.9 L91.8 117.8 L94.2 118.6 L96.6 119.4 L99 120 L101.5 120.7 L103.9 121.3 L106.4 121.8 L108.9 122.3 L111.4 122.7 L113.8 123.1 L116.3 123.5 L118.8 123.8 L121.3 124.1 L123.8 124.4 L126.4 124.6 L128.9 124.8 L131.4 125 L133.9 125.2 L136.4 125.3 L138.9 125.5 L141.4 125.6 L144 125.7" fill="none"/>
+<path class="punkt blau" d="M78.2 43.5 L87.5 46.1 L86.8 39.2 z"/>
+<path class="kurve blau duenn" d="M145.7 89 L143.7 87.5 L141.6 86.1 L139.4 84.8 L137.2 83.7 L134.9 82.7 L132.5 81.8 L130.1 81.1 L127.6 80.6 L125.1 80.3 L122.6 80.2 L120.1 80.4 L117.6 80.9 L115.2 81.6 L112.9 82.7 L110.8 84 L108.9 85.7 L107.3 87.6 L106 89.8 L105 92.1 L104.5 94.6 L104.4 97.1 L104.6 99.6 L105.2 102 L106.2 104.4 L107.4 106.6 L108.8 108.7 L110.4 110.6 L112.2 112.4 L114.1 114 L116.2 115.4 L118.3 116.8 L120.5 118 L122.8 119 L125.1 120 L127.5 120.9 L129.9 121.6 L132.3 122.3 L134.8 122.9 L137.2 123.5 L139.7 124 L142.2 124.5 L144.6 125" fill="none"/>
+<path class="punkt blau" d="M108.5 85.1 L118.1 83.9 L114.8 77.7 z"/>
+<path class="kurve blau duenn" d="M144.7 91.2 L142.2 90.8 L139.7 90.6 L137.2 90.6 L134.7 90.9 L132.2 91.5 L129.9 92.4 L127.7 93.7 L125.9 95.4 L124.4 97.4 L123.4 99.8 L123 102.2 L123.1 104.7 L123.6 107.2 L124.6 109.5 L126 111.6 L127.6 113.6 L129.4 115.3 L131.4 116.9 L133.4 118.3 L135.6 119.6 L137.9 120.8 L140.1 121.8 L142.4 122.9 L144.8 123.8" fill="none"/>
+<path class="punkt blau" d="M122.5 99.1 L131.1 94.8 L125.9 90.1 z"/>
+<path class="kurve blau duenn" d="M144.7 93.6 L142.3 94.4 L140 95.4 L137.8 96.7 L135.9 98.4 L134.4 100.4 L133.5 102.7 L133.1 105.2 L133.3 107.7 L134 110.1 L135.1 112.4 L136.6 114.4 L138.2 116.3 L140 118.1 L141.9 119.8 L143.9 121.3 L145.9 122.9" fill="none"/>
+<path class="punkt blau" d="M131.9 105.7 L138.9 99 L132.6 96 z"/>
+<path class="kurve blau duenn" d="M145.7 95.8 L143.9 97.5 L142.3 99.5 L141 101.7 L140.2 104 L139.9 106.5 L140.1 109 L140.8 111.5 L141.7 113.8 L143 116 L144.3 118.1 L145.7 120.2 L147.2 122.2" fill="none"/>
+<path class="punkt blau" d="M139.1 108.9 L144.5 100.9 L137.7 99.3 z"/>
+<path class="kurve blau duenn" d="M147.6 97.3 L146.7 99.7 L145.9 102.1 L145.4 104.5 L145.2 107 L145.4 109.5 L145.8 112 L146.3 114.5 L147 116.9 L147.8 119.3 L148.6 121.7" fill="none"/>
+<path class="punkt blau" d="M144.9 110.3 L149.2 101.7 L142.2 101 z"/>
+<path class="kurve blau duenn" d="M150 97.9 L150 100.4 L150 102.9 L150 105.4 L150 107.9 L150 110.5 L150 113 L150 115.5 L150 118 L150 120.5" fill="none"/>
+<path class="punkt blau" d="M150 110.4 L153.5 101.4 L146.5 101.4 z"/>
+<path class="kurve blau duenn" d="M152.4 97.3 L153.3 99.7 L154.1 102.1 L154.6 104.5 L154.8 107 L154.6 109.5 L154.2 112 L153.7 114.5 L153 116.9 L152.2 119.3 L151.4 121.7" fill="none"/>
+<path class="punkt blau" d="M155.1 110.3 L157.8 101 L150.8 101.7 z"/>
+<path class="kurve blau duenn" d="M154.3 95.8 L156.1 97.5 L157.7 99.5 L159 101.7 L159.8 104 L160.1 106.5 L159.9 109 L159.2 111.5 L158.3 113.8 L157 116 L155.7 118.1 L154.3 120.2 L152.8 122.2" fill="none"/>
+<path class="punkt blau" d="M160.9 108.9 L162.3 99.3 L155.5 100.9 z"/>
+<path class="kurve blau duenn" d="M155.3 93.6 L157.7 94.4 L160 95.4 L162.2 96.7 L164.1 98.4 L165.6 100.4 L166.5 102.7 L166.9 105.2 L166.7 107.7 L166 110.1 L164.9 112.4 L163.4 114.4 L161.8 116.3 L160 118.1 L158.1 119.8 L156.1 121.3 L154.1 122.9" fill="none"/>
+<path class="punkt blau" d="M168.1 105.7 L167.4 96 L161.1 99 z"/>
+<path class="kurve blau duenn" d="M155.3 158.4 L157.7 157.6 L160 156.6 L162.2 155.3 L164.1 153.6 L165.6 151.6 L166.5 149.3 L166.9 146.8 L166.7 144.3 L166 141.9 L164.9 139.6 L163.4 137.6 L161.8 135.7 L160 133.9 L158.1 132.2 L156.1 130.7 L154.1 129.1" fill="none"/>
+<path class="punkt blau" d="M168.1 146.3 L161.1 153 L167.4 156 z"/>
+<path class="kurve blau duenn" d="M154.3 156.2 L156.1 154.5 L157.7 152.5 L159 150.3 L159.8 148 L160.1 145.5 L159.9 143 L159.2 140.5 L158.3 138.2 L157 136 L155.7 133.9 L154.3 131.8 L152.8 129.8" fill="none"/>
+<path class="punkt blau" d="M160.9 143.1 L155.5 151.1 L162.3 152.7 z"/>
+<path class="kurve blau duenn" d="M152.4 154.7 L153.3 152.3 L154.1 149.9 L154.6 147.5 L154.8 145 L154.6 142.5 L154.2 140 L153.7 137.5 L153 135.1 L152.2 132.7 L151.4 130.3" fill="none"/>
+<path class="punkt blau" d="M155.1 141.7 L150.8 150.3 L157.8 151 z"/>
+<path class="kurve blau duenn" d="M150 154.1 L150 151.6 L150 149.1 L150 146.6 L150 144.1 L150 141.5 L150 139 L150 136.5 L150 134 L150 131.5" fill="none"/>
+<path class="punkt blau" d="M150 141.6 L146.5 150.6 L153.5 150.6 z"/>
+<path class="kurve blau duenn" d="M147.6 154.7 L146.7 152.3 L145.9 149.9 L145.4 147.5 L145.2 145 L145.4 142.5 L145.8 140 L146.3 137.5 L147 135.1 L147.8 132.7 L148.6 130.3" fill="none"/>
+<path class="punkt blau" d="M144.9 141.7 L142.2 151 L149.2 150.3 z"/>
+<path class="kurve blau duenn" d="M145.7 156.2 L143.9 154.5 L142.3 152.5 L141 150.3 L140.2 148 L139.9 145.5 L140.1 143 L140.8 140.5 L141.7 138.2 L143 136 L144.3 133.9 L145.7 131.8 L147.2 129.8" fill="none"/>
+<path class="punkt blau" d="M139.1 143.1 L137.7 152.7 L144.5 151.1 z"/>
+<path class="kurve blau duenn" d="M144.7 158.4 L142.3 157.6 L140 156.6 L137.8 155.3 L135.9 153.6 L134.4 151.6 L133.5 149.3 L133.1 146.8 L133.3 144.3 L134 141.9 L135.1 139.6 L136.6 137.6 L138.2 135.7 L140 133.9 L141.9 132.2 L143.9 130.7 L145.9 129.1" fill="none"/>
+<path class="punkt blau" d="M131.9 146.3 L132.6 156 L138.9 153 z"/>
+<path class="kurve blau duenn" d="M144.7 160.8 L142.2 161.2 L139.7 161.4 L137.2 161.4 L134.7 161.1 L132.2 160.5 L129.9 159.6 L127.7 158.3 L125.9 156.6 L124.4 154.6 L123.4 152.2 L123 149.8 L123.1 147.3 L123.6 144.8 L124.6 142.5 L126 140.4 L127.6 138.4 L129.4 136.7 L131.4 135.1 L133.4 133.7 L135.6 132.4 L137.9 131.2 L140.1 130.2 L142.4 129.1 L144.8 128.2" fill="none"/>
+<path class="punkt blau" d="M122.5 152.9 L125.9 161.9 L131.1 157.2 z"/>
+<path class="kurve blau duenn" d="M145.7 163 L143.7 164.5 L141.6 165.9 L139.4 167.2 L137.2 168.3 L134.9 169.3 L132.5 170.2 L130.1 170.9 L127.6 171.4 L125.1 171.7 L122.6 171.8 L120.1 171.6 L117.6 171.1 L115.2 170.4 L112.9 169.3 L110.8 168 L108.9 166.3 L107.3 164.4 L106 162.2 L105 159.9 L104.5 157.4 L104.4 154.9 L104.6 152.4 L105.2 150 L106.2 147.6 L107.4 145.4 L108.8 143.3 L110.4 141.4 L112.2 139.6 L114.1 138 L116.2 136.6 L118.3 135.2 L120.5 134 L122.8 133 L125.1 132 L127.5 131.1 L129.9 130.4 L132.3 129.7 L134.8 129.1 L137.2 128.5 L139.7 128 L142.2 127.5 L144.6 127" fill="none"/>
+<path class="punkt blau" d="M108.5 166.9 L114.8 174.3 L118.1 168.1 z"/>
+<path class="kurve blau duenn" d="M147.6 164.5 L146.5 166.8 L145.3 169 L144.1 171.2 L142.8 173.3 L141.4 175.5 L140 177.6 L138.6 179.6 L137.1 181.7 L135.5 183.6 L133.9 185.5 L132.2 187.4 L130.4 189.2 L128.6 191 L126.8 192.7 L124.9 194.4 L122.9 195.9 L120.9 197.4 L118.8 198.9 L116.7 200.2 L114.5 201.5 L112.3 202.7 L110.1 203.8 L107.8 204.9 L105.4 205.8 L103 206.6 L100.6 207.3 L98.2 207.9 L95.7 208.4 L93.2 208.8 L90.7 209.1 L88.2 209.2 L85.7 209.1 L83.2 209 L80.7 208.7 L78.2 208.2 L75.7 207.6 L73.3 206.8 L71 205.9 L68.7 204.8 L66.5 203.5 L64.5 202.1 L62.5 200.5 L60.7 198.8 L59 196.9 L57.5 194.9 L56.2 192.8 L55 190.5 L54.1 188.2 L53.4 185.8 L52.8 183.3 L52.5 180.8 L52.4 178.3 L52.5 175.8 L52.8 173.3 L53.3 170.8 L53.9 168.3 L54.7 166 L55.7 163.6 L56.8 161.4 L58 159.2 L59.4 157.1 L60.9 155 L62.5 153.1 L64.2 151.2 L66 149.4 L67.8 147.7 L69.8 146.1 L71.8 144.6 L73.8 143.1 L75.9 141.8 L78.1 140.5 L80.3 139.2 L82.5 138.1 L84.8 137 L87.1 136 L89.5 135.1 L91.8 134.2 L94.2 133.4 L96.6 132.6 L99 132 L101.5 131.3 L103.9 130.7 L106.4 130.2 L108.9 129.7 L111.4 129.3 L113.8 128.9 L116.3 128.5 L118.8 128.2 L121.3 127.9 L123.8 127.6 L126.4 127.4 L128.9 127.2 L131.4 127 L133.9 126.8 L136.4 126.7 L138.9 126.5 L141.4 126.4 L144 126.3" fill="none"/>
+<path class="punkt blau" d="M78.2 208.5 L86.8 212.8 L87.5 205.9 z"/>
+<path class="kurve blau duenn" d="M150 165.1 L150 167.6 L150 170.1 L150 172.6 L150 175.1 L150 177.7 L150 180.2 L150 182.7 L150 185.2 L150 187.7 L150 190.3 L150 192.8 L150 195.3 L150 197.8 L150 200.3 L150 202.9 L150 205.4 L150 207.9 L150 210.4 L150 212.9 L150 215.5 L150 218 L150 220.5 L150 223 L150 225.5 L150 228.1 L150 230.6 L150 233.1 L150 235.6 L150 238.1 L150 240.7 L150 243.2 L150 245.7 L150 248.2 L150 250.7" fill="none"/>
+<path class="punkt blau" d="M150 199.5 L153.5 190.5 L146.5 190.5 z"/>
+<path class="kurve blau duenn" d="M152.4 164.5 L153.5 166.8 L154.7 169 L155.9 171.2 L157.2 173.3 L158.6 175.5 L160 177.6 L161.4 179.6 L162.9 181.7 L164.5 183.6 L166.1 185.5 L167.8 187.4 L169.6 189.2 L171.4 191 L173.2 192.7 L175.1 194.4 L177.1 195.9 L179.1 197.4 L181.2 198.9 L183.3 200.2 L185.5 201.5 L187.7 202.7 L189.9 203.8 L192.2 204.9 L194.6 205.8 L197 206.6 L199.4 207.3 L201.8 207.9 L204.3 208.4 L206.8 208.8 L209.3 209.1 L211.8 209.2 L214.3 209.1 L216.8 209 L219.3 208.7 L221.8 208.2 L224.3 207.6 L226.7 206.8 L229 205.9 L231.3 204.8 L233.5 203.5 L235.5 202.1 L237.5 200.5 L239.3 198.8 L241 196.9 L242.5 194.9 L243.8 192.8 L245 190.5 L245.9 188.2 L246.6 185.8 L247.2 183.3 L247.5 180.8 L247.6 178.3 L247.5 175.8 L247.2 173.3 L246.7 170.8 L246.1 168.3 L245.3 166 L244.3 163.6 L243.2 161.4 L242 159.2 L240.6 157.1 L239.1 155 L237.5 153.1 L235.8 151.2 L234 149.4 L232.2 147.7 L230.2 146.1 L228.2 144.6 L226.2 143.1 L224.1 141.8 L221.9 140.5 L219.7 139.2 L217.5 138.1 L215.2 137 L212.9 136 L210.5 135.1 L208.2 134.2 L205.8 133.4 L203.4 132.6 L201 132 L198.5 131.3 L196.1 130.7 L193.6 130.2 L191.1 129.7 L188.6 129.3 L186.2 128.9 L183.7 128.5 L181.2 128.2 L178.7 127.9 L176.2 127.6 L173.6 127.4 L171.1 127.2 L168.6 127 L166.1 126.8 L163.6 126.7 L161.1 126.5 L158.6 126.4 L156 126.3" fill="none"/>
+<path class="punkt blau" d="M221.8 208.5 L212.5 205.9 L213.2 212.8 z"/>
+<path class="kurve blau duenn" d="M154.3 163 L156.3 164.5 L158.4 165.9 L160.6 167.2 L162.8 168.3 L165.1 169.3 L167.5 170.2 L169.9 170.9 L172.4 171.4 L174.9 171.7 L177.4 171.8 L179.9 171.6 L182.4 171.1 L184.8 170.4 L187.1 169.3 L189.2 168 L191.1 166.3 L192.7 164.4 L194 162.2 L195 159.9 L195.5 157.4 L195.6 154.9 L195.4 152.4 L194.8 150 L193.8 147.6 L192.6 145.4 L191.2 143.3 L189.6 141.4 L187.8 139.6 L185.9 138 L183.8 136.6 L181.7 135.2 L179.5 134 L177.2 133 L174.9 132 L172.5 131.1 L170.1 130.4 L167.7 129.7 L165.2 129.1 L162.8 128.5 L160.3 128 L157.8 127.5 L155.4 127" fill="none"/>
+<path class="punkt blau" d="M191.5 166.9 L181.9 168.1 L185.2 174.3 z"/>
+<path class="kurve blau duenn" d="M155.3 160.8 L157.8 161.2 L160.3 161.4 L162.8 161.4 L165.3 161.1 L167.8 160.5 L170.1 159.6 L172.3 158.3 L174.1 156.6 L175.6 154.6 L176.6 152.2 L177 149.8 L176.9 147.3 L176.4 144.8 L175.4 142.5 L174 140.4 L172.4 138.4 L170.6 136.7 L168.6 135.1 L166.6 133.7 L164.4 132.4 L162.1 131.2 L159.9 130.2 L157.6 129.1 L155.2 128.2" fill="none"/>
+<path class="punkt blau" d="M177.5 152.9 L168.9 157.2 L174.1 161.9 z"/>
+<circle class="punkt kupfer" cx="150" cy="92.4" r="8"/><text x="150" y="96.4" text-anchor="middle" style="fill:#fff;font-weight:700">+</text>
+<circle class="punkt blau" cx="150" cy="126" r="10"/><text x="150" y="130" text-anchor="middle" style="fill:#fff;font-weight:700">−2</text>
+<circle class="punkt kupfer" cx="150" cy="159.6" r="8"/><text x="150" y="163.6" text-anchor="middle" style="fill:#fff;font-weight:700">+</text>
+<text x="150" y="264" text-anchor="middle" class="klein">linearer Quadrupol: +q, −2q, +q</text>
+</svg>
+            </div>
+            <figcaption>Abb. 2: Feldlinien, aus dem Coulomb-Feld der Einzelladungen
+              berechnet. Links ein Dipol: Die Linien laufen in Bögen von $+q$ zu
+              $-q$. Rechts ein Quadrupol aus zwei Dipolen, die mit der negativen
+              Seite aneinanderstoßen. Gesamtladung und Dipolmoment sind dort null,
+              übrig bleibt ein Feld, das noch schneller abfällt.</figcaption>
+          </figure>
+
+          <h2 id="quadrupol-kurz">Wenn auch der Dipol fehlt</h2>
+          <p>Ein Kohlendioxid-Molekül ist gerade gebaut: Sauerstoff, Kohlenstoff,
+            Sauerstoff. Es trägt keine Ladung und hat auch kein Dipolmoment, weil
+            die beiden Hälften genau entgegengesetzt zeigen. Übrig bleibt die
+            dritte Stufe, der <em>Quadrupol</em>, mit einem Potential, das wie
+            $1/r^3$ abfällt. So geht es weiter: Jede Stufe beschreibt die
+            Anordnung genauer und fällt eine Potenz schneller ab. Weit weg genügt
+            darum fast immer die erste Stufe, die nicht null ist.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 230" role="img" aria-label="Doppelt logarithmische Auftragung: das Monopolpotential fällt wie 1/r, das Dipolpotential wie 1/r², das Quadrupolpotential wie 1/r³">
+<path class="achse" d="M60 15 L60 190 L338 190" fill="none"/>
+<text x="60" y="206" text-anchor="middle" class="klein">1</text>
+<text x="141.3" y="206" text-anchor="middle" class="klein">2</text>
+<text x="248.7" y="206" text-anchor="middle" class="klein">5</text>
+<text x="330" y="206" text-anchor="middle" class="klein">10</text>
+<path class="hilfslinie" d="M60 20 L330 20" fill="none"/>
+<text x="54" y="24" text-anchor="end" class="klein">1</text>
+<path class="hilfslinie" d="M60 76.7 L330 76.7" fill="none"/>
+<text x="54" y="80.7" text-anchor="end" class="klein">0,1</text>
+<path class="hilfslinie" d="M60 133.3 L330 133.3" fill="none"/>
+<text x="54" y="137.3" text-anchor="end" class="klein">0,01</text>
+<path class="hilfslinie" d="M60 190 L330 190" fill="none"/>
+<text x="54" y="194" text-anchor="end" class="klein">0,001</text>
+<path class="kurve kupfer" d="M60 20 L64.5 20.9 L69 21.9 L73.5 22.8 L78 23.8 L82.5 24.7 L87 25.7 L91.5 26.6 L96 27.6 L100.5 28.5 L105 29.4 L109.5 30.4 L114 31.3 L118.5 32.3 L123 33.2 L127.5 34.2 L132 35.1 L136.5 36.1 L141 37 L145.5 37.9 L150 38.9 L154.5 39.8 L159 40.8 L163.5 41.7 L168 42.7 L172.5 43.6 L177 44.6 L181.5 45.5 L186 46.4 L190.5 47.4 L195 48.3 L199.5 49.3 L204 50.2 L208.5 51.2 L213 52.1 L217.5 53.1 L222 54 L226.5 54.9 L231 55.9 L235.5 56.8 L240 57.8 L244.5 58.7 L249 59.7 L253.5 60.6 L258 61.6 L262.5 62.5 L267 63.4 L271.5 64.4 L276 65.3 L280.5 66.3 L285 67.2 L289.5 68.2 L294 69.1 L298.5 70.1 L303 71 L307.5 71.9 L312 72.9 L316.5 73.8 L321 74.8 L325.5 75.7 L330 76.7" fill="none"/>
+<path class="kurve kupfer" d="M72 141 L94 141" fill="none"/>
+<text x="100" y="145" class="klein kupfer">Monopol 1/r</text>
+<path class="kurve blau" d="M60 20 L64.5 21.9 L69 23.8 L73.5 25.7 L78 27.6 L82.5 29.4 L87 31.3 L91.5 33.2 L96 35.1 L100.5 37 L105 38.9 L109.5 40.8 L114 42.7 L118.5 44.6 L123 46.4 L127.5 48.3 L132 50.2 L136.5 52.1 L141 54 L145.5 55.9 L150 57.8 L154.5 59.7 L159 61.6 L163.5 63.4 L168 65.3 L172.5 67.2 L177 69.1 L181.5 71 L186 72.9 L190.5 74.8 L195 76.7 L199.5 78.6 L204 80.4 L208.5 82.3 L213 84.2 L217.5 86.1 L222 88 L226.5 89.9 L231 91.8 L235.5 93.7 L240 95.6 L244.5 97.4 L249 99.3 L253.5 101.2 L258 103.1 L262.5 105 L267 106.9 L271.5 108.8 L276 110.7 L280.5 112.6 L285 114.4 L289.5 116.3 L294 118.2 L298.5 120.1 L303 122 L307.5 123.9 L312 125.8 L316.5 127.7 L321 129.6 L325.5 131.4 L330 133.3" fill="none"/>
+<path class="kurve blau" d="M72 156 L94 156" fill="none"/>
+<text x="100" y="160" class="klein blau">Dipol 1/r²</text>
+<path class="kurve" d="M60 20 L64.5 22.8 L69 25.7 L73.5 28.5 L78 31.3 L82.5 34.2 L87 37 L91.5 39.8 L96 42.7 L100.5 45.5 L105 48.3 L109.5 51.2 L114 54 L118.5 56.8 L123 59.7 L127.5 62.5 L132 65.3 L136.5 68.2 L141 71 L145.5 73.8 L150 76.7 L154.5 79.5 L159 82.3 L163.5 85.2 L168 88 L172.5 90.8 L177 93.7 L181.5 96.5 L186 99.3 L190.5 102.2 L195 105 L199.5 107.8 L204 110.7 L208.5 113.5 L213 116.3 L217.5 119.2 L222 122 L226.5 124.8 L231 127.7 L235.5 130.5 L240 133.3 L244.5 136.2 L249 139 L253.5 141.8 L258 144.7 L262.5 147.5 L267 150.3 L271.5 153.2 L276 156 L280.5 158.8 L285 161.7 L289.5 164.5 L294 167.3 L298.5 170.2 L303 173 L307.5 175.8 L312 178.7 L316.5 181.5 L321 184.3 L325.5 187.2 L330 190" fill="none"/>
+<path class="kurve" d="M72 171 L94 171" fill="none"/>
+<text x="100" y="175" class="klein ">Quadrupol 1/r³</text>
+<text x="195" y="222" text-anchor="middle" class="klein">Abstand r (in Einheiten der Größe der Ladungswolke)</text>
+<text x="14" y="105" class="klein" transform="rotate(-90 14 105)" text-anchor="middle">Potential (relativ)</text>
+</svg>
+            <figcaption>Abb. 3: So schnell fallen die Stufen ab, doppelt logarithmisch
+              aufgetragen. Beim zehnfachen Abstand ist das Monopolpotential auf ein
+              Zehntel gesunken, das Dipolpotential auf ein Hundertstel, das
+              Quadrupolpotential auf ein Tausendstel.</figcaption>
+          </figure>
+
+          <h2 id="dipol-im-feld-kurz">Dipole im elektrischen Feld</h2>
+          <p>In einem gleichmäßigen Feld wird die positive Ladung eines Dipols in
+            Feldrichtung gezogen, die negative entgegen. Die beiden Kräfte heben
+            sich auf, aber sie greifen an verschiedenen Stellen an. Das ergibt ein
+            Drehmoment, das den Dipol parallel zum Feld dreht. Am tiefsten ist
+            seine Energie, wenn er genau in Feldrichtung zeigt:</p>
+          $$ W = -p\,E\cos\alpha, $$
+          <p>mit $\alpha$ als Winkel zwischen Dipol und Feld. Ist das Feld
+            ungleichmäßig, kommt noch eine Kraft dazu: Der Dipol wird dorthin
+            gezogen, wo das Feld stärker ist.</p>
+
+          <div class="alltag">
+            <span class="titel">Aus dem Alltag</span>
+            <p>Reib einen Luftballon an deinen Haaren und halte ihn neben einen
+              dünnen Wasserstrahl. Der Strahl biegt sich zum Ballon hin. Die
+              Wassermoleküle drehen sich im Feld des Ballons, und weil das Feld
+              zum Ballon hin stärker wird, ziehen sie sich dorthin. Dasselbe
+              geschieht im Mikrowellenherd, nur mit einem Feld, das sich
+              2,45 Milliarden Mal pro Sekunde hin und her schwingt: Die Wassermoleküle
+              versuchen ständig mitzudrehen und erwärmen dabei das Essen.</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Von weitem zählt bei einer Ladungswolke zuerst nur die
+              Gesamtladung. Ist sie null, bestimmt das Dipolmoment das Feld, ist
+              auch das null, der Quadrupol. Jede Stufe fällt mit dem Abstand
+              schneller ab. Ein Dipol im Feld dreht sich in Feldrichtung und wird
+              in ungleichmäßigen Feldern zum stärkeren Feld hin gezogen.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="ansatz">Die Aufgabe: das Potential einer Ladungswolke von weitem</h2>
+          <p>Für $N$ Punktladungen $q_i$ an den Orten $\vec r_i$ beziehungsweise
+            eine kontinuierliche Verteilung $\rho(\vec r')$ ist das Potential am
+            Aufpunkt $\vec r$</p>
+          $$ \varphi(\vec r) = \frac{1}{4\pi\varepsilon_0}\sum_{i=1}^{N}\frac{q_i}{|\vec r - \vec r_i|}
+             = \frac{1}{4\pi\varepsilon_0}\int \frac{\rho(\vec r')}{|\vec r - \vec r'|}\,\mathrm{d}V'. $$
+          <p>Das Integral ist für komplizierte Verteilungen kaum geschlossen
+            lösbar. Liegt der Aufpunkt aber weit außerhalb der Wolke,
+            $r \gg r'$, kann man den Integranden nach Potenzen von $r'/r$
+            entwickeln. Jede Potenz liefert einen eigenen Beitrag mit eigener
+            Winkelabhängigkeit: Monopol, Dipol, Quadrupol und so fort. In der
+            Experimentalphysik heißt der Aufpunkt meist $\vec R$, in der Theorie
+            $\vec r$; hier steht durchgehend $\vec r$ für den Aufpunkt und
+            $\vec r'$ für den Ort der Ladung.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 200" role="img" aria-label="Ladungswolke um den Ursprung, Ortsvektor r' zu einer Ladung, Ortsvektor r zum weit entfernten Aufpunkt und der Winkel gamma zwischen beiden">
+<defs><marker id="pfeil-abb4a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs>
+<ellipse class="flaeche" cx="90" cy="135" rx="58" ry="40"/>
+<text x="62" y="186" text-anchor="middle" class="klein">Ladungswolke ρ(r')</text>
+<circle class="punkt" cx="90" cy="135" r="3"/><text x="78" y="150" class="klein">0</text>
+<circle class="punkt kupfer" cx="132" cy="141" r="4"/>
+<path class="kurve kupfer" d="M90 135L128.1 140.4" fill="none" marker-end="url(#pfeil-abb4a)"/>
+<text x="112" y="160" class="klein kupfer halo">r'</text>
+<path class="kurve blau" d="M90 135L303 38" fill="none" marker-end="url(#pfeil-abb4b)"/>
+<circle class="punkt" cx="306" cy="37" r="4"/><text x="314" y="34" class="klein">Aufpunkt</text>
+<text x="205" y="80" class="klein blau halo">r</text>
+<path class="hilfslinie" d="M132 141L306 37" fill="none"/>
+<text x="232" y="104" class="klein halo">|r − r'|</text>
+<path class="kurve duenn" d="M117.3 122.6A30 30 0 0 1 119.7 139.2" fill="none"/>
+<text x="131.6" y="133.1" class="klein">γ</text>
+</svg>
+            <figcaption>Abb. 4: Die Ladung bei $\vec r'$ liegt in der Wolke um den
+              Ursprung, der Aufpunkt $\vec r$ weit draußen. Entwickelt wird nach
+              dem kleinen Verhältnis $r'/r$; $\gamma$ ist der Winkel zwischen
+              beiden Richtungen.</figcaption>
+          </figure>
+
+          <h2 id="kartesisch">Die kartesische Entwicklung</h2>
+          <p>Die Taylor-Entwicklung von $1/|\vec r - \vec r'|$ um $\vec r' = 0$
+            bis zur zweiten Ordnung lautet</p>
+          $$ \frac{1}{|\vec r - \vec r'|} = \frac{1}{r} + \frac{\vec r \cdot \vec r'}{r^3}
+             + \frac{3(\vec r \cdot \vec r')^2 - r^2 r'^2}{2r^5} + \dots $$
+          <p>Eingesetzt in das Integral, sortiert nach den Eigenschaften der
+            Verteilung, folgt</p>
+          $$ \varphi(\vec r) = \frac{1}{4\pi\varepsilon_0}\left[\frac{Q}{r}
+             + \frac{\vec p \cdot \vec r}{r^3}
+             + \frac{1}{2}\sum_{i,j=1}^{3}\frac{Q_{ij}\,x_i x_j}{r^5} + \dots\right] $$
+          <p>mit den <em>Multipolmomenten</em></p>
+          $$ Q = \int \rho\,\mathrm{d}V', \qquad
+             \vec p = \int \rho(\vec r')\,\vec r'\,\mathrm{d}V', \qquad
+             Q_{ij} = \int \rho(\vec r')\,\bigl(3x_i' x_j' - r'^2\delta_{ij}\bigr)\,\mathrm{d}V'. $$
+          <p>Die Gesamtladung $Q$ ist eine Zahl, das Dipolmoment $\vec p$ ein
+            Vektor, der Quadrupoltensor $Q_{ij}$ eine symmetrische
+            $3 \times 3$-Matrix. Das Glied $-r'^2\delta_{ij}$ stammt direkt aus der
+            Taylor-Entwicklung und gehört dazu. Es macht den Tensor spurfrei,
+            $Q_{11} + Q_{22} + Q_{33} = 0$. Das ist kein Zufall: Die zweiten
+            Ableitungen $\partial_i\partial_j(1/r) = (3x_i x_j - r^2\delta_{ij})/r^5$
+            haben wegen $\Delta(1/r) = 0$ selbst die Spur null. Ein Anteil
+            proportional zu $\delta_{ij}$ im Moment würde darum zum Potential nichts
+            beitragen, und man wählt ihn so, dass $Q_{ij}$ spurfrei wird. Von den
+            neun Einträgen sind dann nur fünf unabhängig.
+            Für Punktladungen werden die Integrale zu Summen, etwa
+            $\vec p = \sum_i q_i \vec r_i$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke: Multipolentwicklung</span>
+            $$ \varphi(\vec r) = \frac{1}{4\pi\varepsilon_0}\left[\frac{Q}{r} + \frac{\vec p \cdot \hat{e}_r}{r^2} + \frac{1}{2}\sum_{i,j}\frac{Q_{ij}\,x_i x_j}{r^5} + \dots\right] $$
+            <p>Gültig außerhalb einer Kugel, die alle Ladungen enthält. Die
+              Glieder fallen wie $1/r$, $1/r^2$, $1/r^3$ ab; weit weg bestimmt
+              das erste nicht verschwindende Moment das Feld.</p>
+          </div>
+
+          <h2 id="dipol">Der elektrische Dipol</h2>
+          <p>Zwei Ladungen $+q$ bei $\vec d/2$ und $-q$ bei $-\vec d/2$ bilden
+            einen Dipol mit dem Moment $\vec p = q\,\vec d$; $\vec d$ zeigt von
+            $-q$ nach $+q$. Exakt ist</p>
+          $$ \varphi(\vec r) = \frac{q}{4\pi\varepsilon_0}\left[\frac{1}{|\vec r - \vec d/2|} - \frac{1}{|\vec r + \vec d/2|}\right]. $$
+          <p>Für $r \gg d$ liefert die Entwicklung erster Ordnung,
+            $1/|\vec r \mp \vec d/2| \approx 1/r \pm \vec r \cdot \vec d/(2r^3)$,</p>
+          $$ \varphi(\vec r) = \frac{\vec p \cdot \vec r}{4\pi\varepsilon_0\,r^3} = \frac{p\cos\vartheta}{4\pi\varepsilon_0\,r^2}, $$
+          <p>mit $\vartheta$ als Winkel zwischen Aufpunkt und Dipolachse. In der
+            Symmetrieebene $\vartheta = 90^\circ$ ist das Potential null, und das
+            gilt sogar ohne Näherung: Dort sind beide Ladungen gleich weit
+            entfernt. Mit $\vec E = -\nabla\varphi$ in Kugelkoordinaten folgen die
+            Feldkomponenten</p>
+          $$ E_r = \frac{2p\cos\vartheta}{4\pi\varepsilon_0\,r^3}, \qquad
+             E_\vartheta = \frac{p\sin\vartheta}{4\pi\varepsilon_0\,r^3}, \qquad
+             E_\phi = 0. $$
+          <p>Das Feld ist zylindersymmetrisch um die Dipolachse. Auf der Achse
+            ($\vartheta = 0$) ist es doppelt so stark wie in der Äquatorebene
+            ($\vartheta = 90^\circ$). Auf der Achse zeigt es in Richtung von
+            $\vec p$, in der Äquatorebene entgegen. Ohne
+            Koordinaten geschrieben:</p>
+          $$ \vec E(\vec r) = \frac{1}{4\pi\varepsilon_0}\,\frac{3(\vec p \cdot \hat{e}_r)\,\hat{e}_r - \vec p}{r^3}. $$
+          <p>Diese Formel gilt außerhalb des Dipols. Für einen idealen
+            Punktdipol kommt am Ort des Dipols selbst noch ein Deltaterm hinzu,
+            der für Mittelungen über das Innere wichtig ist, für das Feld außen
+            aber keine Rolle spielt.</p>
+
+          <h2 id="dipol-im-feld">Der Dipol im äußeren Feld</h2>
+          <p>Im homogenen Feld $\vec E$ wirken auf die beiden Ladungen die Kräfte
+            $+q\vec E$ und $-q\vec E$. Die Summe ist null, der Schwerpunkt bleibt
+            in Ruhe. Bezogen auf die Mitte ergeben die Kräfte aber das Drehmoment</p>
+          $$ \vec D = \frac{\vec d}{2} \times q\vec E + \left(-\frac{\vec d}{2}\right) \times (-q\vec E) = \vec p \times \vec E,
+             \qquad D = pE\sin\alpha. $$
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 180" role="img" aria-label="Dipol schräg in einem homogenen Feld; die Kraft auf die positive Ladung zeigt in Feldrichtung, die auf die negative entgegen, zusammen ein Drehmoment">
+<defs><marker id="pfeil-abb5a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb5b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb5c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="hilfslinie" d="M20 30L330 30" fill="none" marker-end="url(#pfeil-abb5a)"/><path class="hilfslinie" d="M20 70L330 70" fill="none" marker-end="url(#pfeil-abb5a)"/><path class="hilfslinie" d="M20 110L330 110" fill="none" marker-end="url(#pfeil-abb5a)"/><path class="hilfslinie" d="M20 150L330 150" fill="none" marker-end="url(#pfeil-abb5a)"/>
+<text x="338" y="94" class="klein">E</text>
+<path class="kurve" d="M148 128L212 72" fill="none"/>
+<path class="hilfslinie" d="M180 100L250 100" fill="none"/>
+<path class="kurve duenn" d="M215 100A35 35 0 0 0 207 78" fill="none"/>
+<text x="220" y="92" class="klein">α</text>
+<circle class="punkt kupfer" cx="212" cy="72" r="9"/><text x="212" y="76" text-anchor="middle" style="fill:#fff;font-weight:700">+</text>
+<circle class="punkt blau" cx="148" cy="128" r="9"/><text x="148" y="132" text-anchor="middle" style="fill:#fff;font-weight:700">−</text>
+<path class="kurve kupfer" d="M222 72L280 72" fill="none" marker-end="url(#pfeil-abb5b)"/>
+<text x="252" y="64" class="klein kupfer halo">+qE</text>
+<path class="kurve blau" d="M138 128L80 128" fill="none" marker-end="url(#pfeil-abb5c)"/>
+<text x="84" y="146" class="klein blau halo">−qE</text>
+<text x="40" y="20" class="klein">Drehmoment D = p × E dreht den Dipol zum Feld</text>
+</svg>
+            <figcaption>Abb. 5: Ein Dipol schräg im homogenen Feld. Die beiden Kräfte
+              sind gleich groß und entgegengesetzt, greifen aber an verschiedenen
+              Stellen an. Sie drehen den Dipol in Feldrichtung, ohne ihn zu
+              verschieben.</figcaption>
+          </figure>
+
+          <p>Die Arbeit, die das Feld beim Drehen verrichtet, liefert die
+            potentielle Energie. Mit dem Nullpunkt bei $\alpha = 90^\circ$ ist</p>
+          $$ W = \int pE\sin\alpha\,\mathrm{d}\alpha = -pE\cos\alpha = -\vec p \cdot \vec E. $$
+          <p>Sie ist minimal, wenn $\vec p$ parallel zu $\vec E$ steht. Die
+            Vorlesung zeigt dazu ein Beispiel aus der Forschung: In
+            zweilagigem Molybdändisulfid bilden Elektron und Loch in
+            verschiedenen Lagen einen Dipol, und dessen Energie verschiebt sich
+            im angelegten Feld linear, je nach Ausrichtung nach oben oder unten
+            (Stark-Effekt). Genau das sagt $W = -\vec p \cdot \vec E$ voraus.</p>
+          <p>Im inhomogenen Feld sind die Kräfte auf die beiden Ladungen
+            verschieden groß. Sitzt die Mitte des Dipols bei $\vec r$, bleibt für kleine $d$ die Nettokraft</p>
+          $$ \vec F = q\bigl[\vec E(\vec r + \vec d/2) - \vec E(\vec r - \vec d/2)\bigr] \approx (\vec p \cdot \nabla)\,\vec E = \nabla(\vec p \cdot \vec E), $$
+          <p>wobei der letzte Schritt für ein festes $\vec p$ und ein wirbelfreies
+            elektrostatisches Feld gilt. Die Energie $W = -\vec p \cdot \vec E$
+            gilt also auch lokal, und $\vec F = -\nabla W$. Ein Dipol dreht sich
+            in Feldrichtung und wird anschließend dorthin gezogen, wo das Feld
+            stärker ist. Darum ziehen geladene Körper auch neutrale Teilchen an.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke: Dipol im Feld</span>
+            $$ W = -\vec p \cdot \vec E, \qquad \vec D = \vec p \times \vec E, \qquad \vec F = (\vec p \cdot \nabla)\,\vec E $$
+            <p>Im homogenen Feld wirkt nur ein Drehmoment, im inhomogenen zusätzlich
+              eine Kraft zum stärkeren Feld.</p>
+          </div>
+
+          <h2 id="ursprung">Wann hängen die Momente vom Ursprung ab?</h2>
+          <p>Die Momente sind mit Ortsvektoren gebildet, also bezüglich eines
+            gewählten Ursprungs. Verschiebt man ihn um $\vec a$, wird jeder Ort
+            zu $\vec r_i - \vec a$, und das Dipolmoment ändert sich zu</p>
+          $$ \vec p\,{}' = \sum_i q_i(\vec r_i - \vec a) = \vec p - Q\,\vec a. $$
+          <p>Bei einer neutralen Verteilung, $Q = 0$, ist das Dipolmoment also
+            unabhängig vom Ursprung, sonst nicht. Allgemein gilt: Das erste nicht
+            verschwindende Moment hängt nicht vom Ursprung ab, die höheren schon.
+            Bei $Q \neq 0$ kann man den Ursprung sogar so legen, dass
+            $\vec p\,{}' = 0$ wird, nämlich in den „Ladungsschwerpunkt“
+            $\vec a = \vec p/Q$. Physikalisch ändert sich dabei nichts, nur die
+            Aufteilung des Potentials auf die Glieder.</p>
+
+          <h2 id="kugelflaechenfunktionen">Sphärische Multipolentwicklung</h2>
+          <p>Die kartesischen Momente werden ab dem Quadrupol unhandlich. In der
+            Theorie-Vorlesung geht man darum einen anderen Weg und löst die
+            Laplace-Gleichung $\Delta\varphi = 0$ außerhalb der Ladungen in
+            Kugelkoordinaten. Der Separationsansatz
+            $\varphi = \frac{u(r)}{r}\,Y_{lm}(\vartheta, \phi)$ mit den
+            <em>Kugelflächenfunktionen</em> $Y_{lm}$, den Eigenfunktionen des
+            Winkelanteils, führt auf die Radialgleichung</p>
+          $$ \left(\frac{\mathrm{d}^2}{\mathrm{d}r^2} - \frac{l(l+1)}{r^2}\right)u(r) = 0
+             \quad\Rightarrow\quad u(r) = r^{l+1} \ \text{oder}\ u(r) = r^{-l}. $$
+          <p>Der Term $l(l+1)/r^2$ wirkt wie ein abstoßendes Zentrifugalpotential.
+            Es gibt also zu jedem $l = 0, 1, 2, \dots$ und $m = -l, \dots, l$
+            eine reguläre Lösung, die im Ursprung endlich bleibt, und eine
+            irreguläre, die im Unendlichen verschwindet. In der Normierung der
+            Vorlesung:</p>
+          $$ K_{lm}(\vec r) = \frac{r^l}{\sqrt{2l+1}}\,Y_{lm}(\vartheta, \phi), \qquad
+             I_{lm}(\vec r) = \frac{r^{-(l+1)}}{\sqrt{2l+1}}\,Y_{lm}(\vartheta, \phi). $$
+          <p>Mit ihnen lässt sich die Coulomb-Funktion für $r \gt r'$ als
+            Summe von Produkten schreiben, in denen Aufpunkt und Ladungsort
+            getrennt vorkommen:</p>
+          $$ \frac{1}{4\pi|\vec r - \vec r'|} = \sum_{l=0}^{\infty}\sum_{m=-l}^{l} K_{lm}^{*}(\vec r')\,I_{lm}(\vec r)
+             = \sum_{l,m}\frac{1}{2l+1}\,\frac{r_{\lt}^{\,l}}{r_{\gt}^{\,l+1}}\,Y_{lm}^{*}(\vartheta', \phi')\,Y_{lm}(\vartheta, \phi), $$
+          <p>wobei $r_{\lt}$ und $r_{\gt}$ der kleinere und der größere der beiden
+            Abstände sind. Für $r \lt r'$ tauschen $K$ und $I$ die Rollen.
+            Summiert über alle Ladungen der Verteilung folgt</p>
+          $$ \varphi(\vec r) = \frac{1}{\varepsilon_0}\sum_{l,m} q_{lm}\,I_{lm}(\vec r)
+             = \frac{1}{\varepsilon_0}\sum_{l,m}\frac{q_{lm}}{2l+1}\,\frac{Y_{lm}(\vartheta, \phi)}{r^{l+1}},
+             \qquad q_{lm} = \int \rho(\vec r')\,K_{lm}^{*}(\vec r')\,\mathrm{d}V'. $$
+          <p>Die <em>sphärischen Multipolmomente</em> $q_{lm}$ hängen nur von der
+            Verteilung ab, die Winkel- und Abstandsabhängigkeit nur vom Aufpunkt.
+            Das ist der Kern der Methode. Der Zusammenhang mit den kartesischen
+            Momenten ergibt sich, wenn man $K_{lm}$ ausschreibt: Mit
+            $Y_{00} = 1/\sqrt{4\pi}$, $Y_{10} = \sqrt{3/(4\pi)}\cos\vartheta$ und
+            $Y_{20} = \sqrt{5/(16\pi)}\,(3\cos^2\vartheta - 1)$ ist
+            $K_{00} = 1/\sqrt{4\pi}$, $K_{10} = z/\sqrt{4\pi}$ und
+            $K_{20} = (3z^2 - r^2)/(4\sqrt{\pi})$, also</p>
+          $$ q_{00} = \frac{Q}{\sqrt{4\pi}}, \qquad q_{10} = \frac{p_z}{\sqrt{4\pi}}, \qquad q_{20} = \frac{Q_{zz}}{4\sqrt{\pi}}. $$
+          <p>Zu jedem $l$ gehören $2l + 1$ Momente: eins für den Monopol, drei
+            für den Dipol, fünf für den Quadrupol, passend zu den fünf
+            unabhängigen Einträgen von $Q_{ij}$. Ist die Verteilung um die
+            $z$-Achse drehsymmetrisch, bleiben nur die Momente mit $m = 0$.
+            Unabhängig davon fasst das Additionstheorem der Kugelflächenfunktionen
+            die Summe über $m$ in der Entwicklung von $1/|\vec r - \vec r'|$ zu
+            Legendre-Polynomen $P_l$ des Zwischenwinkels $\gamma$ zusammen:</p>
+          $$ \frac{1}{|\vec r - \vec r'|} = \sum_{l=0}^{\infty}\frac{r_{\lt}^{\,l}}{r_{\gt}^{\,l+1}}\,P_l(\cos\gamma), \qquad
+             P_0 = 1,\ P_1 = \cos\gamma,\ P_2 = \tfrac{1}{2}(3\cos^2\gamma - 1). $$
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 210" role="img" aria-label="Polardiagramme der Legendre-Polynome: l gleich null ist ein Kreis, l gleich eins zwei Keulen mit entgegengesetztem Vorzeichen, l gleich zwei zwei Keulen entlang der Achse und ein Gürtel mit entgegengesetztem Vorzeichen">
+<path class="hilfslinie" d="M60 26 L60 158" fill="none"/>
+<path class="flaeche kupfer" d="M60 92 L60 40 L61.4 40 L62.7 40.1 L64.1 40.2 L65.4 40.3 L66.8 40.4 L68.1 40.6 L69.5 40.9 L70.8 41.1 L72.1 41.4 L73.5 41.8 L74.8 42.1 L76.1 42.5 L77.4 43 L78.6 43.5 L79.9 44 L81.2 44.5 L82.4 45.1 L83.6 45.7 L84.8 46.3 L86 47 L87.2 47.7 L88.3 48.4 L89.5 49.1 L90.6 49.9 L91.7 50.7 L92.7 51.6 L93.8 52.5 L94.8 53.4 L95.8 54.3 L96.8 55.2 L97.7 56.2 L98.6 57.2 L99.5 58.2 L100.4 59.3 L101.3 60.3 L102.1 61.4 L102.9 62.5 L103.6 63.7 L104.3 64.8 L105 66 L105.7 67.2 L106.3 68.4 L106.9 69.6 L107.5 70.8 L108 72.1 L108.5 73.4 L109 74.6 L109.5 75.9 L109.9 77.2 L110.2 78.5 L110.6 79.9 L110.9 81.2 L111.1 82.5 L111.4 83.9 L111.6 85.2 L111.7 86.6 L111.8 87.9 L111.9 89.3 L112 90.6 L112 92 L112 93.4 L111.9 94.7 L111.8 96.1 L111.7 97.4 L111.6 98.8 L111.4 100.1 L111.1 101.5 L110.9 102.8 L110.6 104.1 L110.2 105.5 L109.9 106.8 L109.5 108.1 L109 109.4 L108.5 110.6 L108 111.9 L107.5 113.2 L106.9 114.4 L106.3 115.6 L105.7 116.8 L105 118 L104.3 119.2 L103.6 120.3 L102.9 121.5 L102.1 122.6 L101.3 123.7 L100.4 124.7 L99.5 125.8 L98.6 126.8 L97.7 127.8 L96.8 128.8 L95.8 129.7 L94.8 130.6 L93.8 131.5 L92.7 132.4 L91.7 133.3 L90.6 134.1 L89.5 134.9 L88.3 135.6 L87.2 136.3 L86 137 L84.8 137.7 L83.6 138.3 L82.4 138.9 L81.2 139.5 L79.9 140 L78.6 140.5 L77.4 141 L76.1 141.5 L74.8 141.9 L73.5 142.2 L72.1 142.6 L70.8 142.9 L69.5 143.1 L68.1 143.4 L66.8 143.6 L65.4 143.7 L64.1 143.8 L62.7 143.9 L61.4 144 L60 144 L58.6 144 L57.3 143.9 L55.9 143.8 L54.6 143.7 L53.2 143.6 L51.9 143.4 L50.5 143.1 L49.2 142.9 L47.9 142.6 L46.5 142.2 L45.2 141.9 L43.9 141.5 L42.6 141 L41.4 140.5 L40.1 140 L38.8 139.5 L37.6 138.9 L36.4 138.3 L35.2 137.7 L34 137 L32.8 136.3 L31.7 135.6 L30.5 134.9 L29.4 134.1 L28.3 133.3 L27.3 132.4 L26.2 131.5 L25.2 130.6 L24.2 129.7 L23.2 128.8 L22.3 127.8 L21.4 126.8 L20.5 125.8 L19.6 124.7 L18.7 123.7 L17.9 122.6 L17.1 121.5 L16.4 120.3 L15.7 119.2 L15 118 L14.3 116.8 L13.7 115.6 L13.1 114.4 L12.5 113.2 L12 111.9 L11.5 110.6 L11 109.4 L10.5 108.1 L10.1 106.8 L9.8 105.5 L9.4 104.1 L9.1 102.8 L8.9 101.5 L8.6 100.1 L8.4 98.8 L8.3 97.4 L8.2 96.1 L8.1 94.7 L8 93.4 L8 92 L8 90.6 L8.1 89.3 L8.2 87.9 L8.3 86.6 L8.4 85.2 L8.6 83.9 L8.9 82.5 L9.1 81.2 L9.4 79.9 L9.8 78.5 L10.1 77.2 L10.5 75.9 L11 74.6 L11.5 73.4 L12 72.1 L12.5 70.8 L13.1 69.6 L13.7 68.4 L14.3 67.2 L15 66 L15.7 64.8 L16.4 63.7 L17.1 62.5 L17.9 61.4 L18.7 60.3 L19.6 59.3 L20.5 58.2 L21.4 57.2 L22.3 56.2 L23.2 55.2 L24.2 54.3 L25.2 53.4 L26.2 52.5 L27.3 51.6 L28.3 50.7 L29.4 49.9 L30.5 49.1 L31.7 48.4 L32.8 47.7 L34 47 L35.2 46.3 L36.4 45.7 L37.6 45.1 L38.8 44.5 L40.1 44 L41.4 43.5 L42.6 43 L43.9 42.5 L45.2 42.1 L46.5 41.8 L47.9 41.4 L49.2 41.1 L50.5 40.9 L51.9 40.6 L53.2 40.4 L54.6 40.3 L55.9 40.2 L57.3 40.1 L58.6 40 L60 40 z"/><path class="kurve kupfer duenn" d="M60 92 L60 40 L61.4 40 L62.7 40.1 L64.1 40.2 L65.4 40.3 L66.8 40.4 L68.1 40.6 L69.5 40.9 L70.8 41.1 L72.1 41.4 L73.5 41.8 L74.8 42.1 L76.1 42.5 L77.4 43 L78.6 43.5 L79.9 44 L81.2 44.5 L82.4 45.1 L83.6 45.7 L84.8 46.3 L86 47 L87.2 47.7 L88.3 48.4 L89.5 49.1 L90.6 49.9 L91.7 50.7 L92.7 51.6 L93.8 52.5 L94.8 53.4 L95.8 54.3 L96.8 55.2 L97.7 56.2 L98.6 57.2 L99.5 58.2 L100.4 59.3 L101.3 60.3 L102.1 61.4 L102.9 62.5 L103.6 63.7 L104.3 64.8 L105 66 L105.7 67.2 L106.3 68.4 L106.9 69.6 L107.5 70.8 L108 72.1 L108.5 73.4 L109 74.6 L109.5 75.9 L109.9 77.2 L110.2 78.5 L110.6 79.9 L110.9 81.2 L111.1 82.5 L111.4 83.9 L111.6 85.2 L111.7 86.6 L111.8 87.9 L111.9 89.3 L112 90.6 L112 92 L112 93.4 L111.9 94.7 L111.8 96.1 L111.7 97.4 L111.6 98.8 L111.4 100.1 L111.1 101.5 L110.9 102.8 L110.6 104.1 L110.2 105.5 L109.9 106.8 L109.5 108.1 L109 109.4 L108.5 110.6 L108 111.9 L107.5 113.2 L106.9 114.4 L106.3 115.6 L105.7 116.8 L105 118 L104.3 119.2 L103.6 120.3 L102.9 121.5 L102.1 122.6 L101.3 123.7 L100.4 124.7 L99.5 125.8 L98.6 126.8 L97.7 127.8 L96.8 128.8 L95.8 129.7 L94.8 130.6 L93.8 131.5 L92.7 132.4 L91.7 133.3 L90.6 134.1 L89.5 134.9 L88.3 135.6 L87.2 136.3 L86 137 L84.8 137.7 L83.6 138.3 L82.4 138.9 L81.2 139.5 L79.9 140 L78.6 140.5 L77.4 141 L76.1 141.5 L74.8 141.9 L73.5 142.2 L72.1 142.6 L70.8 142.9 L69.5 143.1 L68.1 143.4 L66.8 143.6 L65.4 143.7 L64.1 143.8 L62.7 143.9 L61.4 144 L60 144 L58.6 144 L57.3 143.9 L55.9 143.8 L54.6 143.7 L53.2 143.6 L51.9 143.4 L50.5 143.1 L49.2 142.9 L47.9 142.6 L46.5 142.2 L45.2 141.9 L43.9 141.5 L42.6 141 L41.4 140.5 L40.1 140 L38.8 139.5 L37.6 138.9 L36.4 138.3 L35.2 137.7 L34 137 L32.8 136.3 L31.7 135.6 L30.5 134.9 L29.4 134.1 L28.3 133.3 L27.3 132.4 L26.2 131.5 L25.2 130.6 L24.2 129.7 L23.2 128.8 L22.3 127.8 L21.4 126.8 L20.5 125.8 L19.6 124.7 L18.7 123.7 L17.9 122.6 L17.1 121.5 L16.4 120.3 L15.7 119.2 L15 118 L14.3 116.8 L13.7 115.6 L13.1 114.4 L12.5 113.2 L12 111.9 L11.5 110.6 L11 109.4 L10.5 108.1 L10.1 106.8 L9.8 105.5 L9.4 104.1 L9.1 102.8 L8.9 101.5 L8.6 100.1 L8.4 98.8 L8.3 97.4 L8.2 96.1 L8.1 94.7 L8 93.4 L8 92 L8 90.6 L8.1 89.3 L8.2 87.9 L8.3 86.6 L8.4 85.2 L8.6 83.9 L8.9 82.5 L9.1 81.2 L9.4 79.9 L9.8 78.5 L10.1 77.2 L10.5 75.9 L11 74.6 L11.5 73.4 L12 72.1 L12.5 70.8 L13.1 69.6 L13.7 68.4 L14.3 67.2 L15 66 L15.7 64.8 L16.4 63.7 L17.1 62.5 L17.9 61.4 L18.7 60.3 L19.6 59.3 L20.5 58.2 L21.4 57.2 L22.3 56.2 L23.2 55.2 L24.2 54.3 L25.2 53.4 L26.2 52.5 L27.3 51.6 L28.3 50.7 L29.4 49.9 L30.5 49.1 L31.7 48.4 L32.8 47.7 L34 47 L35.2 46.3 L36.4 45.7 L37.6 45.1 L38.8 44.5 L40.1 44 L41.4 43.5 L42.6 43 L43.9 42.5 L45.2 42.1 L46.5 41.8 L47.9 41.4 L49.2 41.1 L50.5 40.9 L51.9 40.6 L53.2 40.4 L54.6 40.3 L55.9 40.2 L57.3 40.1 L58.6 40 L60 40 z" fill="none"/>
+<text x="60" y="174" text-anchor="middle" class="klein">l = 0</text>
+<text x="60" y="189" text-anchor="middle" class="klein">Monopol</text>
+<path class="hilfslinie" d="M180 26 L180 158" fill="none"/>
+<path class="flaeche kupfer" d="M180 92 L180 40 L181.4 40 L182.7 40.1 L184.1 40.3 L185.4 40.6 L186.7 40.9 L188 41.3 L189.3 41.7 L190.6 42.2 L191.8 42.8 L193 43.5 L194.2 44.2 L195.3 45 L196.4 45.8 L197.4 46.7 L198.4 47.6 L199.3 48.6 L200.2 49.6 L201 50.7 L201.8 51.8 L202.5 53 L203.2 54.2 L203.8 55.4 L204.3 56.7 L204.7 58 L205.1 59.3 L205.4 60.6 L205.7 61.9 L205.9 63.3 L206 64.6 L206 66 L206 67.4 L205.9 68.7 L205.7 70.1 L205.4 71.4 L205.1 72.7 L204.7 74 L204.3 75.3 L203.8 76.6 L203.2 77.8 L202.5 79 L201.8 80.2 L201 81.3 L200.2 82.4 L199.3 83.4 L198.4 84.4 L197.4 85.3 L196.4 86.2 L195.3 87 L194.2 87.8 L193 88.5 L191.8 89.2 L190.6 89.8 L189.3 90.3 L188 90.7 L186.7 91.1 L185.4 91.4 L184.1 91.7 L182.7 91.9 L181.4 92 z"/><path class="kurve kupfer duenn" d="M180 92 L180 40 L181.4 40 L182.7 40.1 L184.1 40.3 L185.4 40.6 L186.7 40.9 L188 41.3 L189.3 41.7 L190.6 42.2 L191.8 42.8 L193 43.5 L194.2 44.2 L195.3 45 L196.4 45.8 L197.4 46.7 L198.4 47.6 L199.3 48.6 L200.2 49.6 L201 50.7 L201.8 51.8 L202.5 53 L203.2 54.2 L203.8 55.4 L204.3 56.7 L204.7 58 L205.1 59.3 L205.4 60.6 L205.7 61.9 L205.9 63.3 L206 64.6 L206 66 L206 67.4 L205.9 68.7 L205.7 70.1 L205.4 71.4 L205.1 72.7 L204.7 74 L204.3 75.3 L203.8 76.6 L203.2 77.8 L202.5 79 L201.8 80.2 L201 81.3 L200.2 82.4 L199.3 83.4 L198.4 84.4 L197.4 85.3 L196.4 86.2 L195.3 87 L194.2 87.8 L193 88.5 L191.8 89.2 L190.6 89.8 L189.3 90.3 L188 90.7 L186.7 91.1 L185.4 91.4 L184.1 91.7 L182.7 91.9 L181.4 92 z" fill="none"/>
+<path class="flaeche kupfer" d="M180 92 L178.6 92 L177.3 91.9 L175.9 91.7 L174.6 91.4 L173.3 91.1 L172 90.7 L170.7 90.3 L169.4 89.8 L168.2 89.2 L167 88.5 L165.8 87.8 L164.7 87 L163.6 86.2 L162.6 85.3 L161.6 84.4 L160.7 83.4 L159.8 82.4 L159 81.3 L158.2 80.2 L157.5 79 L156.8 77.8 L156.2 76.6 L155.7 75.3 L155.3 74 L154.9 72.7 L154.6 71.4 L154.3 70.1 L154.1 68.7 L154 67.4 L154 66 L154 64.6 L154.1 63.3 L154.3 61.9 L154.6 60.6 L154.9 59.3 L155.3 58 L155.7 56.7 L156.2 55.4 L156.8 54.2 L157.5 53 L158.2 51.8 L159 50.7 L159.8 49.6 L160.7 48.6 L161.6 47.6 L162.6 46.7 L163.6 45.8 L164.7 45 L165.8 44.2 L167 43.5 L168.2 42.8 L169.4 42.2 L170.7 41.7 L172 41.3 L173.3 40.9 L174.6 40.6 L175.9 40.3 L177.3 40.1 L178.6 40 L180 40 z"/><path class="kurve kupfer duenn" d="M180 92 L178.6 92 L177.3 91.9 L175.9 91.7 L174.6 91.4 L173.3 91.1 L172 90.7 L170.7 90.3 L169.4 89.8 L168.2 89.2 L167 88.5 L165.8 87.8 L164.7 87 L163.6 86.2 L162.6 85.3 L161.6 84.4 L160.7 83.4 L159.8 82.4 L159 81.3 L158.2 80.2 L157.5 79 L156.8 77.8 L156.2 76.6 L155.7 75.3 L155.3 74 L154.9 72.7 L154.6 71.4 L154.3 70.1 L154.1 68.7 L154 67.4 L154 66 L154 64.6 L154.1 63.3 L154.3 61.9 L154.6 60.6 L154.9 59.3 L155.3 58 L155.7 56.7 L156.2 55.4 L156.8 54.2 L157.5 53 L158.2 51.8 L159 50.7 L159.8 49.6 L160.7 48.6 L161.6 47.6 L162.6 46.7 L163.6 45.8 L164.7 45 L165.8 44.2 L167 43.5 L168.2 42.8 L169.4 42.2 L170.7 41.7 L172 41.3 L173.3 40.9 L174.6 40.6 L175.9 40.3 L177.3 40.1 L178.6 40 L180 40 z" fill="none"/>
+<path class="flaeche blau" d="M180 92 L181.4 92 L182.7 92.1 L184.1 92.3 L185.4 92.6 L186.7 92.9 L188 93.3 L189.3 93.7 L190.6 94.2 L191.8 94.8 L193 95.5 L194.2 96.2 L195.3 97 L196.4 97.8 L197.4 98.7 L198.4 99.6 L199.3 100.6 L200.2 101.6 L201 102.7 L201.8 103.8 L202.5 105 L203.2 106.2 L203.8 107.4 L204.3 108.7 L204.7 110 L205.1 111.3 L205.4 112.6 L205.7 113.9 L205.9 115.3 L206 116.6 L206 118 L206 119.4 L205.9 120.7 L205.7 122.1 L205.4 123.4 L205.1 124.7 L204.7 126 L204.3 127.3 L203.8 128.6 L203.2 129.8 L202.5 131 L201.8 132.2 L201 133.3 L200.2 134.4 L199.3 135.4 L198.4 136.4 L197.4 137.3 L196.4 138.2 L195.3 139 L194.2 139.8 L193 140.5 L191.8 141.2 L190.6 141.8 L189.3 142.3 L188 142.7 L186.7 143.1 L185.4 143.4 L184.1 143.7 L182.7 143.9 L181.4 144 L180 144 L178.6 144 L177.3 143.9 L175.9 143.7 L174.6 143.4 L173.3 143.1 L172 142.7 L170.7 142.3 L169.4 141.8 L168.2 141.2 L167 140.5 L165.8 139.8 L164.7 139 L163.6 138.2 L162.6 137.3 L161.6 136.4 L160.7 135.4 L159.8 134.4 L159 133.3 L158.2 132.2 L157.5 131 L156.8 129.8 L156.2 128.6 L155.7 127.3 L155.3 126 L154.9 124.7 L154.6 123.4 L154.3 122.1 L154.1 120.7 L154 119.4 L154 118 L154 116.6 L154.1 115.3 L154.3 113.9 L154.6 112.6 L154.9 111.3 L155.3 110 L155.7 108.7 L156.2 107.4 L156.8 106.2 L157.5 105 L158.2 103.8 L159 102.7 L159.8 101.6 L160.7 100.6 L161.6 99.6 L162.6 98.7 L163.6 97.8 L164.7 97 L165.8 96.2 L167 95.5 L168.2 94.8 L169.4 94.2 L170.7 93.7 L172 93.3 L173.3 92.9 L174.6 92.6 L175.9 92.3 L177.3 92.1 L178.6 92 z"/><path class="kurve blau duenn" d="M180 92 L181.4 92 L182.7 92.1 L184.1 92.3 L185.4 92.6 L186.7 92.9 L188 93.3 L189.3 93.7 L190.6 94.2 L191.8 94.8 L193 95.5 L194.2 96.2 L195.3 97 L196.4 97.8 L197.4 98.7 L198.4 99.6 L199.3 100.6 L200.2 101.6 L201 102.7 L201.8 103.8 L202.5 105 L203.2 106.2 L203.8 107.4 L204.3 108.7 L204.7 110 L205.1 111.3 L205.4 112.6 L205.7 113.9 L205.9 115.3 L206 116.6 L206 118 L206 119.4 L205.9 120.7 L205.7 122.1 L205.4 123.4 L205.1 124.7 L204.7 126 L204.3 127.3 L203.8 128.6 L203.2 129.8 L202.5 131 L201.8 132.2 L201 133.3 L200.2 134.4 L199.3 135.4 L198.4 136.4 L197.4 137.3 L196.4 138.2 L195.3 139 L194.2 139.8 L193 140.5 L191.8 141.2 L190.6 141.8 L189.3 142.3 L188 142.7 L186.7 143.1 L185.4 143.4 L184.1 143.7 L182.7 143.9 L181.4 144 L180 144 L178.6 144 L177.3 143.9 L175.9 143.7 L174.6 143.4 L173.3 143.1 L172 142.7 L170.7 142.3 L169.4 141.8 L168.2 141.2 L167 140.5 L165.8 139.8 L164.7 139 L163.6 138.2 L162.6 137.3 L161.6 136.4 L160.7 135.4 L159.8 134.4 L159 133.3 L158.2 132.2 L157.5 131 L156.8 129.8 L156.2 128.6 L155.7 127.3 L155.3 126 L154.9 124.7 L154.6 123.4 L154.3 122.1 L154.1 120.7 L154 119.4 L154 118 L154 116.6 L154.1 115.3 L154.3 113.9 L154.6 112.6 L154.9 111.3 L155.3 110 L155.7 108.7 L156.2 107.4 L156.8 106.2 L157.5 105 L158.2 103.8 L159 102.7 L159.8 101.6 L160.7 100.6 L161.6 99.6 L162.6 98.7 L163.6 97.8 L164.7 97 L165.8 96.2 L167 95.5 L168.2 94.8 L169.4 94.2 L170.7 93.7 L172 93.3 L173.3 92.9 L174.6 92.6 L175.9 92.3 L177.3 92.1 L178.6 92 z" fill="none"/>
+<text x="180" y="174" text-anchor="middle" class="klein">l = 1</text>
+<text x="180" y="189" text-anchor="middle" class="klein">Dipol</text>
+<path class="hilfslinie" d="M300 26 L300 158" fill="none"/>
+<path class="flaeche kupfer" d="M300 92 L300 40 L301.4 40.1 L302.7 40.3 L304 40.6 L305.3 41.1 L306.6 41.8 L307.8 42.5 L309 43.4 L310.1 44.4 L311.1 45.6 L312.1 46.8 L313 48.2 L313.8 49.6 L314.5 51.2 L315 52.8 L315.5 54.5 L315.9 56.3 L316.2 58.1 L316.3 60 L316.3 61.9 L316.2 63.9 L316 65.8 L315.7 67.8 L315.3 69.8 L314.7 71.7 L314.1 73.7 L313.3 75.6 L312.4 77.5 L311.4 79.3 L310.4 81.1 L309.2 82.8 L307.9 84.5 L306.6 86 L305.2 87.5 L303.8 88.9 L302.3 90.2 L300.8 91.4 z"/><path class="kurve kupfer duenn" d="M300 92 L300 40 L301.4 40.1 L302.7 40.3 L304 40.6 L305.3 41.1 L306.6 41.8 L307.8 42.5 L309 43.4 L310.1 44.4 L311.1 45.6 L312.1 46.8 L313 48.2 L313.8 49.6 L314.5 51.2 L315 52.8 L315.5 54.5 L315.9 56.3 L316.2 58.1 L316.3 60 L316.3 61.9 L316.2 63.9 L316 65.8 L315.7 67.8 L315.3 69.8 L314.7 71.7 L314.1 73.7 L313.3 75.6 L312.4 77.5 L311.4 79.3 L310.4 81.1 L309.2 82.8 L307.9 84.5 L306.6 86 L305.2 87.5 L303.8 88.9 L302.3 90.2 L300.8 91.4 z" fill="none"/>
+<path class="flaeche kupfer" d="M300 92 L300.8 92.6 L302.3 93.8 L303.8 95.1 L305.2 96.5 L306.6 98 L307.9 99.5 L309.2 101.2 L310.4 102.9 L311.4 104.7 L312.4 106.5 L313.3 108.4 L314.1 110.3 L314.7 112.3 L315.3 114.2 L315.7 116.2 L316 118.2 L316.2 120.1 L316.3 122.1 L316.3 124 L316.2 125.9 L315.9 127.7 L315.5 129.5 L315 131.2 L314.5 132.8 L313.8 134.4 L313 135.8 L312.1 137.2 L311.1 138.4 L310.1 139.6 L309 140.6 L307.8 141.5 L306.6 142.2 L305.3 142.9 L304 143.4 L302.7 143.7 L301.4 143.9 L300 144 L298.6 143.9 L297.3 143.7 L296 143.4 L294.7 142.9 L293.4 142.2 L292.2 141.5 L291 140.6 L289.9 139.6 L288.9 138.4 L287.9 137.2 L287 135.8 L286.2 134.4 L285.5 132.8 L285 131.2 L284.5 129.5 L284.1 127.7 L283.8 125.9 L283.7 124 L283.7 122.1 L283.8 120.1 L284 118.2 L284.3 116.2 L284.7 114.2 L285.3 112.3 L285.9 110.3 L286.7 108.4 L287.6 106.5 L288.6 104.7 L289.6 102.9 L290.8 101.2 L292.1 99.5 L293.4 98 L294.8 96.5 L296.2 95.1 L297.7 93.8 L299.2 92.6 z"/><path class="kurve kupfer duenn" d="M300 92 L300.8 92.6 L302.3 93.8 L303.8 95.1 L305.2 96.5 L306.6 98 L307.9 99.5 L309.2 101.2 L310.4 102.9 L311.4 104.7 L312.4 106.5 L313.3 108.4 L314.1 110.3 L314.7 112.3 L315.3 114.2 L315.7 116.2 L316 118.2 L316.2 120.1 L316.3 122.1 L316.3 124 L316.2 125.9 L315.9 127.7 L315.5 129.5 L315 131.2 L314.5 132.8 L313.8 134.4 L313 135.8 L312.1 137.2 L311.1 138.4 L310.1 139.6 L309 140.6 L307.8 141.5 L306.6 142.2 L305.3 142.9 L304 143.4 L302.7 143.7 L301.4 143.9 L300 144 L298.6 143.9 L297.3 143.7 L296 143.4 L294.7 142.9 L293.4 142.2 L292.2 141.5 L291 140.6 L289.9 139.6 L288.9 138.4 L287.9 137.2 L287 135.8 L286.2 134.4 L285.5 132.8 L285 131.2 L284.5 129.5 L284.1 127.7 L283.8 125.9 L283.7 124 L283.7 122.1 L283.8 120.1 L284 118.2 L284.3 116.2 L284.7 114.2 L285.3 112.3 L285.9 110.3 L286.7 108.4 L287.6 106.5 L288.6 104.7 L289.6 102.9 L290.8 101.2 L292.1 99.5 L293.4 98 L294.8 96.5 L296.2 95.1 L297.7 93.8 L299.2 92.6 z" fill="none"/>
+<path class="flaeche kupfer" d="M300 92 L299.2 91.4 L297.7 90.2 L296.2 88.9 L294.8 87.5 L293.4 86 L292.1 84.5 L290.8 82.8 L289.6 81.1 L288.6 79.3 L287.6 77.5 L286.7 75.6 L285.9 73.7 L285.3 71.7 L284.7 69.8 L284.3 67.8 L284 65.8 L283.8 63.9 L283.7 61.9 L283.7 60 L283.8 58.1 L284.1 56.3 L284.5 54.5 L285 52.8 L285.5 51.2 L286.2 49.6 L287 48.2 L287.9 46.8 L288.9 45.6 L289.9 44.4 L291 43.4 L292.2 42.5 L293.4 41.8 L294.7 41.1 L296 40.6 L297.3 40.3 L298.6 40.1 L300 40 z"/><path class="kurve kupfer duenn" d="M300 92 L299.2 91.4 L297.7 90.2 L296.2 88.9 L294.8 87.5 L293.4 86 L292.1 84.5 L290.8 82.8 L289.6 81.1 L288.6 79.3 L287.6 77.5 L286.7 75.6 L285.9 73.7 L285.3 71.7 L284.7 69.8 L284.3 67.8 L284 65.8 L283.8 63.9 L283.7 61.9 L283.7 60 L283.8 58.1 L284.1 56.3 L284.5 54.5 L285 52.8 L285.5 51.2 L286.2 49.6 L287 48.2 L287.9 46.8 L288.9 45.6 L289.9 44.4 L291 43.4 L292.2 42.5 L293.4 41.8 L294.7 41.1 L296 40.6 L297.3 40.3 L298.6 40.1 L300 40 z" fill="none"/>
+<path class="flaeche blau" d="M300 92 L300.8 91.4 L302.4 90.4 L304 89.5 L305.6 88.8 L307.2 88.1 L308.8 87.5 L310.4 87 L312 86.7 L313.5 86.4 L314.9 86.3 L316.3 86.2 L317.6 86.3 L318.9 86.4 L320.1 86.6 L321.1 86.9 L322.1 87.3 L323 87.7 L323.8 88.2 L324.5 88.8 L325 89.4 L325.4 90 L325.8 90.7 L325.9 91.3 L326 92 L325.9 92.7 L325.8 93.3 L325.4 94 L325 94.6 L324.5 95.2 L323.8 95.8 L323 96.3 L322.1 96.7 L321.1 97.1 L320.1 97.4 L318.9 97.6 L317.6 97.7 L316.3 97.8 L314.9 97.7 L313.5 97.6 L312 97.3 L310.4 97 L308.8 96.5 L307.2 95.9 L305.6 95.3 L304 94.5 L302.4 93.6 L300.8 92.6 z"/><path class="kurve blau duenn" d="M300 92 L300.8 91.4 L302.4 90.4 L304 89.5 L305.6 88.8 L307.2 88.1 L308.8 87.5 L310.4 87 L312 86.7 L313.5 86.4 L314.9 86.3 L316.3 86.2 L317.6 86.3 L318.9 86.4 L320.1 86.6 L321.1 86.9 L322.1 87.3 L323 87.7 L323.8 88.2 L324.5 88.8 L325 89.4 L325.4 90 L325.8 90.7 L325.9 91.3 L326 92 L325.9 92.7 L325.8 93.3 L325.4 94 L325 94.6 L324.5 95.2 L323.8 95.8 L323 96.3 L322.1 96.7 L321.1 97.1 L320.1 97.4 L318.9 97.6 L317.6 97.7 L316.3 97.8 L314.9 97.7 L313.5 97.6 L312 97.3 L310.4 97 L308.8 96.5 L307.2 95.9 L305.6 95.3 L304 94.5 L302.4 93.6 L300.8 92.6 z" fill="none"/>
+<path class="flaeche blau" d="M300 92 L299.2 92.6 L297.6 93.6 L296 94.5 L294.4 95.2 L292.8 95.9 L291.2 96.5 L289.6 97 L288 97.3 L286.5 97.6 L285.1 97.7 L283.7 97.8 L282.4 97.7 L281.1 97.6 L279.9 97.4 L278.9 97.1 L277.9 96.7 L277 96.3 L276.2 95.8 L275.5 95.2 L275 94.6 L274.6 94 L274.2 93.3 L274.1 92.7 L274 92 L274.1 91.3 L274.2 90.7 L274.6 90 L275 89.4 L275.5 88.8 L276.2 88.2 L277 87.7 L277.9 87.3 L278.9 86.9 L279.9 86.6 L281.1 86.4 L282.4 86.3 L283.7 86.2 L285.1 86.3 L286.5 86.4 L288 86.7 L289.6 87 L291.2 87.5 L292.8 88.1 L294.4 88.8 L296 89.5 L297.6 90.4 L299.2 91.4 z"/><path class="kurve blau duenn" d="M300 92 L299.2 92.6 L297.6 93.6 L296 94.5 L294.4 95.2 L292.8 95.9 L291.2 96.5 L289.6 97 L288 97.3 L286.5 97.6 L285.1 97.7 L283.7 97.8 L282.4 97.7 L281.1 97.6 L279.9 97.4 L278.9 97.1 L277.9 96.7 L277 96.3 L276.2 95.8 L275.5 95.2 L275 94.6 L274.6 94 L274.2 93.3 L274.1 92.7 L274 92 L274.1 91.3 L274.2 90.7 L274.6 90 L275 89.4 L275.5 88.8 L276.2 88.2 L277 87.7 L277.9 87.3 L278.9 86.9 L279.9 86.6 L281.1 86.4 L282.4 86.3 L283.7 86.2 L285.1 86.3 L286.5 86.4 L288 86.7 L289.6 87 L291.2 87.5 L292.8 88.1 L294.4 88.8 L296 89.5 L297.6 90.4 L299.2 91.4 z" fill="none"/>
+<text x="300" y="174" text-anchor="middle" class="klein">l = 2</text>
+<text x="300" y="189" text-anchor="middle" class="klein">Quadrupol</text>
+<text x="180" y="16" text-anchor="middle" class="klein">Achse (z)</text>
+</svg>
+            <figcaption>Abb. 6: Winkelabhängigkeit der ersten drei Glieder bei
+              Drehsymmetrie um die $z$-Achse, als Polardiagramm von
+              $|P_l(\cos\vartheta)|$. Orange: positiv, blau: negativ. Der Monopol
+              ist in alle Richtungen gleich, der Dipol hat zwei Keulen mit
+              entgegengesetztem Vorzeichen, der Quadrupol zwei Keulen entlang der
+              Achse und einen Gürtel um den Äquator.</figcaption>
+          </figure>
+
+          <p>Die Funktionen $Y_{lm}$ bilden ein vollständiges Orthonormalsystem
+            auf der Kugeloberfläche. Darum ist die Entwicklung eindeutig, und
+            jedes Moment lässt sich einzeln aus der Verteilung ausrechnen, ohne
+            die anderen zu kennen.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke: sphärische Multipole</span>
+            $$ \varphi(\vec r) = \frac{1}{\varepsilon_0}\sum_{l=0}^{\infty}\sum_{m=-l}^{l}\frac{q_{lm}}{2l+1}\,\frac{Y_{lm}(\vartheta, \phi)}{r^{l+1}}, \qquad
+               q_{lm} = \int \rho(\vec r')\,\frac{r'^{\,l}}{\sqrt{2l+1}}\,Y_{lm}^{*}(\vartheta', \phi')\,\mathrm{d}V' $$
+            <p>Außerhalb der Ladungen. Zu jedem $l$ gibt es $2l + 1$ Momente.</p>
+          </div>
+
+          <h2 id="magnetisch">Magnetische Multipole</h2>
+          <p>Für das Vektorpotential einer Stromverteilung,
+            $\vec A(\vec r) = \frac{\mu_0}{4\pi}\int \frac{\vec j(\vec r')}{|\vec r - \vec r'|}\,\mathrm{d}V'$,
+            lässt sich dieselbe Entwicklung durchführen. Ein Unterschied
+            springt sofort ins Auge: Der Monopolterm $\propto \int \vec j\,\mathrm{d}V'$
+            verschwindet für stationäre Ströme ($\nabla \cdot \vec j = 0$), die in
+            sich geschlossen fließen. Das passt dazu, dass es keine magnetischen
+            Ladungen gibt ($\nabla \cdot \vec B = 0$). Das erste Glied
+            ist der magnetische Dipol mit dem Moment</p>
+          $$ \vec p_M = \frac{1}{2}\int \vec r' \times \vec j(\vec r')\,\mathrm{d}V', \qquad
+             \vec A(\vec r) = \frac{\mu_0}{4\pi}\,\frac{\vec p_M \times \vec r}{r^3}. $$
+          <p>In der Theorie-Vorlesung heißt dieses Moment $\vec m$; auf dieser
+            Website steht dafür $\vec p_M$, wie auf den Seiten zum Magnetfeld. Für
+            eine ebene Leiterschleife ist $\vec p_M = I\vec A$, Strom mal
+            Flächenvektor. Das Feld $\vec B = \nabla \times \vec A$ hat außerhalb
+            genau die Form des elektrischen Dipolfeldes,</p>
+          $$ \vec B(\vec r) = \frac{\mu_0}{4\pi}\,\frac{3(\vec p_M \cdot \hat{e}_r)\,\hat{e}_r - \vec p_M}{r^3}, $$
+          <p>und auch die Beziehungen im äußeren Feld übertragen sich:
+            $W = -\vec p_M \cdot \vec B$ und $\vec D = \vec p_M \times \vec B$. Eine
+            Kompassnadel ist ein magnetischer Dipol, der sich im Erdfeld
+            ausrichtet. Mehr zu Strömen und Schleifen steht auf der Seite
+            <a href="magnetostatik.html">Biot-Savart und das Ampèresche Gesetz</a>.</p>
+
+          <h2 id="diskussion">Gültigkeit und Anwendungen</h2>
+          <p>Die äußere Entwicklung konvergiert für Aufpunkte außerhalb der
+            kleinsten Kugel um den Ursprung, die alle Ladungen enthält. Im
+            Inneren einer ladungsfreien Kugelschale, deren Ladungen weiter
+            außen liegen, braucht man die innere Entwicklung mit den regulären
+            Funktionen $K_{lm}$. Abgebrochen wird nach dem ersten Glied, das nicht
+            verschwindet, oder dem nächsten, wenn man es genauer braucht; der
+            Fehler ist dann von der Ordnung $(r'/r)$ hoch der nächsten Stufe.</p>
+          <ul>
+            <li><strong>Moleküle:</strong> Wasser hat ein Dipolmoment von etwa
+              $6{,}2 \cdot 10^{-30}\,\mathrm{C\,m}$, Kohlendioxid keins, aber ein
+              Quadrupolmoment. Davon hängen Löslichkeit, Siedepunkt und das
+              Verhalten im Mikrowellenfeld ab. In einem Dielektrikum richten sich
+              solche Dipole aus, siehe
+              <a href="kondensator.html">Kondensator und Dielektrika</a>.</li>
+            <li><strong>Atomkerne:</strong> Ein elektrisches Quadrupolmoment
+              zeigt, dass ein Kern nicht kugelrund ist. Positiv heißt in die Länge
+              gezogen, negativ abgeplattet.</li>
+            <li><strong>Gravitation:</strong> Dieselbe Mathematik beschreibt das
+              Schwerefeld. Die Abplattung der Erde ist ihr Quadrupolmoment und
+              lenkt die Bahnen von Satelliten ab.</li>
+            <li><strong>Strahlung:</strong> Schwingende Multipole strahlen. Der
+              schwingende Dipol ist die einfachste Antenne, siehe
+              <a href="dipolstrahlung.html">Wie Antennen strahlen</a>.</li>
+          </ul>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Wie gut ist die Dipolnäherung?</h3>
+            <p><strong>Gegeben:</strong> Zwei Ladungen $\pm 1{,}0\,\mathrm{nC}$ im Abstand
+              $d = 2{,}0\,\mathrm{mm}$, Abstand des Aufpunkts von der Mitte $r = 10\,\mathrm{cm}$.<br>
+              <strong>Gesucht:</strong> Dipolmoment, Feldstärke auf der Achse und in der
+              Äquatorebene in Dipolnäherung und exakt.</p>
+
+            <p><strong>1. Dipolmoment.</strong>
+              $$ p = q\,d = 1{,}0 \cdot 10^{-9}\,\mathrm{C} \cdot 2{,}0 \cdot 10^{-3}\,\mathrm{m} = 2{,}0 \cdot 10^{-12}\,\mathrm{C\,m} $$</p>
+
+            <p><strong>2. Feld auf der Achse in Näherung</strong> ($\vartheta = 0$, nur $E_r$):
+              $$ E = \frac{2kp}{r^3} = \frac{2 \cdot 8{,}988 \cdot 10^{9}\,\mathrm{N\,m^2/C^2} \cdot 2{,}0 \cdot 10^{-12}\,\mathrm{C\,m}}{(0{,}10\,\mathrm{m})^3} = 35{,}95\,\mathrm{V/m} $$
+              Einheitencheck: $\mathrm{N\,m^2/C^2 \cdot C\,m / m^3 = N/C = V/m}$ ✓</p>
+
+            <p><strong>3. Exakt auf der Achse.</strong> Die Abstände zu den Ladungen sind
+              $r \mp d/2 = 9{,}9\,\mathrm{cm}$ und $10{,}1\,\mathrm{cm}$:
+              $$ E = kq\left[\frac{1}{(0{,}099\,\mathrm{m})^2} - \frac{1}{(0{,}101\,\mathrm{m})^2}\right] = 35{,}96\,\mathrm{V/m} $$</p>
+
+            <p><strong>4. Äquatorebene.</strong> Näherung $E = kp/r^3 = 17{,}98\,\mathrm{V/m}$, also
+              halb so viel wie auf der Achse. Exakt: Jede Ladung ist
+              $\sqrt{r^2 + d^2/4}$ entfernt, die Komponenten längs der Achse addieren sich zu
+              $$ E = \frac{kq\,d}{(r^2 + d^2/4)^{3/2}} = 17{,}97\,\mathrm{V/m}. $$</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> $p = 2{,}0 \cdot 10^{-12}\,\mathrm{C\,m}$,
+              $E_\text{Achse} \approx 36\,\mathrm{V/m}$, $E_\text{Äquator} \approx 18\,\mathrm{V/m}$.
+              Näherung und exakter Wert unterscheiden sich um $2 \cdot 10^{-4}$, von der
+              Ordnung $(d/r)^2 = 4 \cdot 10^{-4}$. Eine einzelne Ladung von $1\,\mathrm{nC}$
+              erzeugte dort $899\,\mathrm{V/m}$, das 25-Fache: Die beiden Ladungen
+              heben sich weitgehend auf.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Richten sich Wassermoleküle im Feld aus?</h3>
+            <p><strong>Gegeben:</strong> Dipolmoment eines Wassermoleküls
+              $p = 6{,}2 \cdot 10^{-30}\,\mathrm{C\,m}$, Feld $E = 3{,}0 \cdot 10^{6}\,\mathrm{V/m}$
+              (etwa die Durchschlagsfeldstärke von Luft), Temperatur $T = 300\,\mathrm{K}$.<br>
+              <strong>Gesucht:</strong> größtes Drehmoment, Energieunterschied zwischen
+              paralleler und antiparalleler Stellung, Vergleich mit der Wärmeenergie $k_B T$.</p>
+
+            <p><strong>1. Drehmoment</strong> (maximal bei $\alpha = 90^\circ$):
+              $$ D_\text{max} = pE = 6{,}2 \cdot 10^{-30}\,\mathrm{C\,m} \cdot 3{,}0 \cdot 10^{6}\,\mathrm{V/m} = 1{,}9 \cdot 10^{-23}\,\mathrm{N\,m} $$
+              Einheitencheck: $\mathrm{C\,m \cdot V/m = C\,V = J = N\,m}$ ✓</p>
+
+            <p><strong>2. Energieunterschied.</strong> Mit $W = -pE\cos\alpha$:
+              $$ W(180^\circ) - W(0^\circ) = 2pE = 3{,}7 \cdot 10^{-23}\,\mathrm{J} $$</p>
+
+            <p><strong>3. Wärmeenergie.</strong>
+              $$ k_B T = 1{,}381 \cdot 10^{-23}\,\mathrm{J/K} \cdot 300\,\mathrm{K} = 4{,}1 \cdot 10^{-21}\,\mathrm{J}, \qquad
+                 \frac{pE}{k_B T} = 0{,}0045 $$</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> Selbst bei diesem starken Feld
+              ist die Ausrichtungsenergie rund 200-mal kleiner als die Wärmeenergie. Die
+              Moleküle bleiben fast regellos ausgerichtet, nur ein kleiner Überschuss
+              zeigt in Feldrichtung. Dieser Überschuss wächst proportional zu $E$; das ist
+              der Grund, warum die Polarisation von Wasser in gewöhnlichen Feldern
+              linear im Feld ist.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Ein linearer Quadrupol</h3>
+            <p><strong>Gegeben:</strong> $+q$ bei $z = +a$, $-2q$ im Ursprung, $+q$ bei $z = -a$,
+              mit $q = 1{,}0\,\mathrm{nC}$ und $a = 1{,}0\,\mathrm{cm}$. Aufpunkt auf der
+              $z$-Achse bei $z = 10\,\mathrm{cm}$.<br>
+              <strong>Gesucht:</strong> Gesamtladung, Dipolmoment, $Q_{zz}$ und das
+              Potential in Quadrupolnäherung und exakt.</p>
+
+            <p><strong>1. Monopol und Dipol.</strong>
+              $Q = q - 2q + q = 0$ und $p_z = q\,a + 0 + q(-a) = 0$. Das erste nicht
+              verschwindende Glied ist der Quadrupol.</p>
+
+            <p><strong>2. Quadrupolmoment.</strong> Für Ladungen auf der $z$-Achse ist
+              $3z_i^2 - r_i^2 = 2z_i^2$:
+              $$ Q_{zz} = \sum_i q_i\,(3z_i^2 - r_i^2) = 2 \cdot q \cdot 2a^2 = 4qa^2 = 4{,}0 \cdot 10^{-13}\,\mathrm{C\,m^2} $$</p>
+
+            <p><strong>3. Potential in Näherung.</strong> Auf der Achse ist
+              $\sum_{ij} Q_{ij} x_i x_j = Q_{zz} z^2$, also
+              $$ \varphi = \frac{k}{2}\,\frac{Q_{zz}}{z^3} = \frac{8{,}988 \cdot 10^{9}\,\mathrm{N\,m^2/C^2} \cdot 4{,}0 \cdot 10^{-13}\,\mathrm{C\,m^2}}{2 \cdot (0{,}10\,\mathrm{m})^3} = 1{,}80\,\mathrm{V} $$
+              Einheitencheck: $\mathrm{N\,m^2/C^2 \cdot C\,m^2/m^3 = N\,m/C = V}$ ✓</p>
+
+            <p><strong>4. Exakt.</strong>
+              $$ \varphi = kq\left[\frac{1}{0{,}09\,\mathrm{m}} - \frac{2}{0{,}10\,\mathrm{m}} + \frac{1}{0{,}11\,\mathrm{m}}\right] = \frac{2kq\,a^2}{z(z^2 - a^2)} = 1{,}82\,\mathrm{V} $$</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> $Q_{zz} = 4{,}0 \cdot 10^{-13}\,\mathrm{C\,m^2}$,
+              $\varphi \approx 1{,}8\,\mathrm{V}$. Die Näherung liegt um $1\,\%$ daneben,
+              genau $a^2/z^2$, wie es für das nächste Glied (Ordnung $1/z^5$) zu erwarten
+              ist. Eine einzelne Ladung $q$ gäbe $90\,\mathrm{V}$, fünfzigmal so viel: So
+              wirksam heben sich die vier Ladungsanteile auf.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Verwende Vakuum, $k = \frac{1}{4\pi\varepsilon_0} = 8{,}988 \cdot 10^{9}\,\mathrm{N\,m^2/C^2}$,
+            $e = 1{,}602 \cdot 10^{-19}\,\mathrm{C}$, $k_B = 1{,}381 \cdot 10^{-23}\,\mathrm{J/K}$ und
+            die Einheit Debye, $1\,\mathrm{D} = 3{,}336 \cdot 10^{-30}\,\mathrm{C\,m}$, die für
+            Moleküle üblich ist.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Im Kochsalzmolekül NaCl (als einzelnes Molekül im Gas) sind die Kerne
+              $236\,\mathrm{pm}$ voneinander entfernt. (a) Welches Dipolmoment hätte es,
+              wenn das Natrium sein Elektron vollständig an das Chlor abgegeben hätte?
+              Gib es auch in Debye an. (b) Gemessen werden $9{,}0\,\mathrm{D}$. Was sagt
+              das über die Ladungsverteilung?</p>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $p = e\,d = 1{,}602 \cdot 10^{-19}\,\mathrm{C} \cdot 236 \cdot 10^{-12}\,\mathrm{m} = 3{,}78 \cdot 10^{-29}\,\mathrm{C\,m} = 11{,}3\,\mathrm{D}$.</p>
+              <p>(b) $9{,}0/11{,}3 = 0{,}79$. Die Ladung ist nicht ganz übergegangen, oder
+                die Elektronenhüllen verformen sich so, dass ein Gegendipol entsteht.
+                Effektiv wirkt nur etwa $0{,}8\,e$ auf jeder Seite.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>(a) Um welchen Faktor sinken die Potentiale von Monopol, Dipol und
+              Quadrupol, wenn du den Abstand verdoppelst, und um welchen beim
+              Zehnfachen? (b) Ein neutrales Molekül hat ein Dipolmoment und ein
+              Quadrupolmoment. Welches Glied bestimmt das Feld weit weg?</p>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Doppelter Abstand: Faktor $2$, $4$, $8$. Zehnfacher Abstand: Faktor
+                $10$, $100$, $1000$.</p>
+              <p>(b) Der Dipol. Die Gesamtladung ist null, das Dipolglied fällt wie
+                $1/r^2$, das Quadrupolglied wie $1/r^3$; mit wachsendem Abstand wird das
+                Verhältnis Quadrupol zu Dipol beliebig klein.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Eine Ladung $+3q$ sitzt im Ursprung, eine Ladung $-q$ bei $z = a$.</p>
+            <ol type="a">
+              <li>Berechne Gesamtladung und Dipolmoment bezogen auf den Ursprung.</li>
+              <li>Berechne das Dipolmoment bezogen auf den Ort der Ladung $-q$.</li>
+              <li>Um welchen Punkt verschwindet das Dipolmoment?</li>
+              <li>Widerspricht es der Physik, dass $\vec p$ von der Wahl des Ursprungs abhängt?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $Q = 3q - q = 2q$. $\vec p = \sum_i q_i \vec r_i = 3q \cdot \vec 0 + (-q)\,a\,\hat{e}_z = -q\,a\,\hat{e}_z$.</p>
+              <p>(b) Mit $\vec p\,{}' = \vec p - Q\vec a$ und $\vec a = a\,\hat{e}_z$:
+                $\vec p\,{}' = -qa\,\hat{e}_z - 2qa\,\hat{e}_z = -3qa\,\hat{e}_z$. Direkt
+                nachgerechnet: Die Ladung $+3q$ liegt jetzt bei $-a\,\hat{e}_z$, also
+                $\vec p\,{}' = 3q(-a)\,\hat{e}_z = -3qa\,\hat{e}_z$ ✓.</p>
+              <p>(c) $\vec p - Q\vec a = 0$ ergibt $\vec a = \vec p/Q = -\frac{a}{2}\,\hat{e}_z$.
+                Das ist der Ladungsschwerpunkt $\sum_i q_i z_i / Q = (-qa)/(2q) = -a/2$.</p>
+              <p>(d) Nein. Das Potential an einem festen Punkt bleibt gleich, nur seine
+                Aufteilung auf die Glieder ändert sich. Weil $Q \neq 0$ ist, dominiert
+                weit weg ohnehin das Monopolglied, und das hängt nicht vom Ursprung ab.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Ein Wassermolekül ($p = 6{,}2 \cdot 10^{-30}\,\mathrm{C\,m}$) befindet sich
+              $0{,}50\,\mathrm{nm}$ von einem Natrium-Ion ($+e$) entfernt und ist
+              radial ausgerichtet, die negative Seite zum Ion.</p>
+            <ol type="a">
+              <li>Wie groß ist das Feld des Ions am Ort des Moleküls?</li>
+              <li>Berechne die Energie $W$ des Dipols und vergleiche sie mit $k_B T$ bei $300\,\mathrm{K}$.</li>
+              <li>Wie groß ist die Kraft auf das Molekül, und wohin zeigt sie?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $E = \frac{ke}{r^2} = \frac{8{,}988 \cdot 10^{9} \cdot 1{,}602 \cdot 10^{-19}}{(0{,}50 \cdot 10^{-9})^2}\,\mathrm{V/m} = 5{,}76 \cdot 10^{9}\,\mathrm{V/m}$.</p>
+              <p>(b) Der Dipol zeigt von $-$ nach $+$, also vom Ion weg, parallel zu $\vec E$:
+                $W = -pE = -6{,}2 \cdot 10^{-30} \cdot 5{,}76 \cdot 10^{9}\,\mathrm{J} = -3{,}6 \cdot 10^{-20}\,\mathrm{J} = -0{,}22\,\mathrm{eV}$.
+                Mit $k_B T = 4{,}1 \cdot 10^{-21}\,\mathrm{J} = 0{,}026\,\mathrm{eV}$ ist $|W|/k_BT \approx 9$.
+                Anders als in Beispiel 2 gewinnt hier die Ausrichtung: Ionen umgeben sich in
+                Wasser mit einer geordneten Hülle von Wassermolekülen.</p>
+              <p>(c) Für einen radial ausgerichteten Dipol ist $F = p\,\frac{\mathrm{d}E}{\mathrm{d}r}$ dem Betrag nach
+                mit $\left|\frac{\mathrm{d}E}{\mathrm{d}r}\right| = \frac{2E}{r} = 2{,}30 \cdot 10^{19}\,\mathrm{V/m^2}$:
+                $F = 6{,}2 \cdot 10^{-30} \cdot 2{,}30 \cdot 10^{19}\,\mathrm{N} = 1{,}4 \cdot 10^{-10}\,\mathrm{N}$.
+                Sie zeigt zum Ion hin, also zum stärkeren Feld.
+                Einheitencheck: $\mathrm{C\,m \cdot V/m^2 = C\,V/m = J/m = N}$ ✓</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein dünner Ring mit Radius $a$ trägt die Ladung $Q$ gleichmäßig verteilt
+              und liegt in der $x$-$y$-Ebene um den Ursprung.</p>
+            <ol type="a">
+              <li>Bestimme Gesamtladung, Dipolmoment und den Quadrupoltensor $Q_{ij}$.</li>
+              <li>Gib das Potential auf der $z$-Achse bis zum Quadrupolglied an und
+                vergleiche mit der Entwicklung des exakten Potentials $kQ/\sqrt{z^2 + a^2}$.</li>
+              <li>Rechne für $Q = 1{,}0\,\mathrm{nC}$, $a = 5{,}0\,\mathrm{cm}$, $z = 20\,\mathrm{cm}$
+                exakt, nur mit dem Monopol und mit Monopol plus Quadrupol.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Gesamtladung $Q$. Dipolmoment null, weil zu jedem Punkt $\vec r'$ des Rings
+                der gegenüberliegende $-\vec r'$ mit gleicher Ladung gehört. Auf dem Ring ist
+                $z' = 0$ und $r'^2 = a^2$, also
+                $Q_{zz} = \int \lambda\,(0 - a^2)\,\mathrm{d}s = -Qa^2$. Der Mittelwert von $x'^2$
+                über den Ring ist $a^2/2$, also $Q_{xx} = Q(3a^2/2 - a^2) = Qa^2/2 = Q_{yy}$.
+                Die Mischglieder verschwinden aus Symmetrie. Probe: Spur
+                $Qa^2/2 + Qa^2/2 - Qa^2 = 0$ ✓.</p>
+              <p>(b) Auf der Achse:
+                $\varphi \approx k\left[\frac{Q}{z} + \frac{1}{2}\frac{Q_{zz}}{z^3}\right] = \frac{kQ}{z}\left(1 - \frac{a^2}{2z^2}\right)$.
+                Exakt: $\frac{kQ}{\sqrt{z^2 + a^2}} = \frac{kQ}{z}\left(1 + \frac{a^2}{z^2}\right)^{-1/2} = \frac{kQ}{z}\left(1 - \frac{a^2}{2z^2} + \frac{3a^4}{8z^4} - \dots\right)$ ✓.</p>
+              <p>(c) Exakt: $\frac{8{,}988 \cdot 10^{9} \cdot 1{,}0 \cdot 10^{-9}}{\sqrt{0{,}04 + 0{,}0025}}\,\mathrm{V} = 43{,}60\,\mathrm{V}$.
+                Nur Monopol: $44{,}94\,\mathrm{V}$, $3{,}1\,\%$ zu groß. Mit Quadrupol:
+                $44{,}94\,\mathrm{V} \cdot (1 - 0{,}03125) = 43{,}54\,\mathrm{V}$, nur noch
+                $0{,}14\,\%$ zu klein. Der Rest stammt vom Glied der Ordnung $(a/z)^4$.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <ol type="a">
+              <li>Zeige: Bei einer kugelsymmetrischen Ladungsverteilung $\rho(r')$ sind alle
+                sphärischen Momente $q_{lm}$ mit $l \geq 1$ null.</li>
+              <li>Ein homogen geladener Rotationsellipsoid mit Ladung $Q$ hat die Halbachsen
+                $a$ (in $x$- und $y$-Richtung) und $c$ (in $z$-Richtung). Zeige
+                $Q_{zz} = \frac{2}{5}\,Q\,(c^2 - a^2)$. Hinweis: Für den homogenen
+                Ellipsoid ist der Mittelwert von $x'^2$ gleich $a^2/5$, der von $z'^2$
+                gleich $c^2/5$.</li>
+              <li>Dieselbe Rechnung gilt für Massen im Schwerefeld. Die Erde hat
+                $a = 6378{,}1\,\mathrm{km}$ und $c = 6356{,}8\,\mathrm{km}$. Ihr Schwerefeld
+                enthält den Abplattungsterm $J_2 = -Q_{zz}/(2Ma^2)$, gemessen
+                $J_2 = 1{,}08 \cdot 10^{-3}$. Berechne $J_2$ für eine homogene Erde.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $q_{lm} = \int_0^\infty \rho(r')\,\frac{r'^{\,l}}{\sqrt{2l+1}}\,r'^2\,\mathrm{d}r' \int Y_{lm}^{*}\,\mathrm{d}\Omega$.
+                Wegen $Y_{00} = 1/\sqrt{4\pi}$ ist $\int Y_{lm}^{*}\,\mathrm{d}\Omega = \sqrt{4\pi}\int Y_{lm}^{*} Y_{00}\,\mathrm{d}\Omega = \sqrt{4\pi}\,\delta_{l0}\delta_{m0}$
+                (Orthonormalität). Für $l \geq 1$ verschwindet das Winkelintegral. Darum wirkt
+                eine kugelsymmetrische Verteilung außen exakt wie eine Punktladung.</p>
+              <p>(b) $Q_{zz} = Q\,\bigl(3\langle z'^2\rangle - \langle r'^2\rangle\bigr)$ mit
+                $\langle r'^2\rangle = 2a^2/5 + c^2/5$:
+                $Q_{zz} = Q\left(\frac{3c^2}{5} - \frac{2a^2 + c^2}{5}\right) = \frac{2}{5}\,Q\,(c^2 - a^2)$.
+                Für einen gestreckten Körper ($c \gt a$) positiv, für einen abgeplatteten negativ.</p>
+              <p>(c) $J_2 = -\frac{Q_{zz}}{2Ma^2} = \frac{a^2 - c^2}{5a^2} = \frac{6378{,}1^2 - 6356{,}8^2}{5 \cdot 6378{,}1^2} = 1{,}33 \cdot 10^{-3}$.</p>
+              <p><strong>Zum Nachdenken:</strong> Die homogene Erde liefert einen um ein Viertel
+                zu großen Wert. Warum ist der gemessene kleiner? Die Masse der Erde ist zur
+                Mitte hin konzentriert, der Kern ist viel dichter als die Kruste. Im
+                Wulst am Äquator, der die Abplattung ausmacht, liegt darum weniger Masse
+                als bei einer homogenen Erde. Die Massenverteilung ist weniger
+                abgeplattet als die äußere Form, und das Quadrupolmoment fällt kleiner aus.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

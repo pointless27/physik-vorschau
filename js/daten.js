@@ -327,21 +327,21 @@ var SITE = {
           themen: [
             { id: "induktion", titel: "Elektromagnetische Induktion", datei: "themen/elektrodynamik/induktion.html", status: "online", braucht: ["magnetostatik"] },
             { id: "wechselstrom", titel: "Wechselstrom und Schwingkreis", datei: "themen/elektrodynamik/wechselstrom.html", status: "online", braucht: ["induktion", "kondensator", "erzwungene-schwingung"] },
-            { id: "maxwell", titel: "Die Maxwell-Gleichungen", datei: "themen/elektrodynamik/maxwell.html", status: "geplant" }
+            { id: "maxwell", titel: "Die Maxwell-Gleichungen", datei: "themen/elektrodynamik/maxwell.html", status: "online", braucht: ["induktion", "kondensator"] }
           ]
         },
         {
           name: "Elektromagnetische Wellen",
           themen: [
-            { id: "em-wellen", titel: "Elektromagnetische Wellen", datei: "themen/elektrodynamik/em-wellen.html", status: "geplant" },
-            { id: "dipolstrahlung", titel: "Wie Antennen strahlen: der Hertzsche Dipol", datei: "themen/elektrodynamik/dipolstrahlung.html", status: "geplant" }
+            { id: "em-wellen", titel: "Elektromagnetische Wellen", datei: "themen/elektrodynamik/em-wellen.html", status: "online", braucht: ["maxwell", "wellen"] },
+            { id: "dipolstrahlung", titel: "Wie Antennen strahlen: der Hertzsche Dipol", datei: "themen/elektrodynamik/dipolstrahlung.html", status: "online", braucht: ["em-wellen"] }
           ]
         },
         {
           name: "Methoden der Elektrodynamik",
           art: "theorie",
           themen: [
-            { id: "multipole", titel: "Multipolentwicklung", datei: "themen/elektrodynamik/multipole.html", status: "geplant" },
+            { id: "multipole", titel: "Multipolentwicklung", datei: "themen/elektrodynamik/multipole.html", status: "online", braucht: ["potential-spannung", "koordinatensysteme"] },
             { id: "randwertprobleme", titel: "Randwertprobleme und Greensche Funktionen", datei: "themen/elektrodynamik/randwertprobleme.html", status: "geplant" },
             { id: "eichung", titel: "Potentiale und Eichfreiheit", datei: "themen/elektrodynamik/eichung.html", status: "geplant" }
           ]

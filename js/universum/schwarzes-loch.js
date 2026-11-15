@@ -64,77 +64,151 @@
      Ansichten. r = Abstand (r_s), hoehe = Blick über der Scheibe (Grad),
      dreh = Drehung um die Achse (Grad, nur für den Hintergrund wichtig).
      --------------------------------------------------------------------- */
+  /* Ansichten (Schritt 92, Wunsch des Betreibers: unspektakuläre raus,
+     fesselnde rein, je Ansicht nur die passenden Beschriftungen).
+     Felder: r, hoehe, dreh = Kamera (r_s, Grad); an = Schalter beim Öffnen;
+     schilder = welche Beschriftungen erscheinen ("kreise" = Schatten- und
+     Horizont-Kreis); aktion.schalter = Effekt der Ansicht (die Schalter
+     „eht“ und „zeitraffer“ erscheinen nur in ihrer Ansicht in der Tafel
+     Darstellung; die Infotafel hat seit Schritt 93 keine Knöpfe mehr,
+     Wunsch des Betreibers); kamera = "umlauf"
+     (Kreisbahn) oder "rand" (steht bei r, Blick frei schwenkbar, gier/nick
+     in Grad); groesse = Größenvergleich, Abstand je Masse in rMasse.
+     Zahlen in Python nachgerechnet:
+     - Schatten-Durchmesser 2 asin(3√3/2 · √(1 − 1/r)/r): r = 14 → 20,6°
+       (40 Vollmonde à 0,52°).
+     - Kreisbahn r = 16 (außerhalb der Scheibe, darum kreuzt sie die
+       Scheibe nie, egal wie geneigt): β = √(0,5/(r − 1)) = 0,18 gegen
+       ruhende Beobachter, Umlauf 2π√(2r³) t_s = 569 t_s, bei Sgr A* 6,7 h.
+     - Rand r = 1,7: Schatten-Halbwinkel 78,7°, also 40 % des Himmels
+       schwarz; Licht von außen 1,56-fach blauverschoben; Schub zum
+       Stillstehen 0,5/(r²√(1 − 1/r)) c²/r_s = 1,9 · 10⁵ g bei Sgr A*,
+       130 g bei M87*. */
   var ANSICHTEN = [
-    { id: "scheibe", titel: "Schwarzes Loch mit Scheibe", r: 28, hoehe: 8, dreh: 20,
+    { id: "scheibe", titel: "Ein Schwarzes Loch", r: 30, hoehe: 7, dreh: 20,
       an: { scheibe: true, galaxie: false, hilfe: true },
-      kurz: "Scheibe aus Gas von 3 bis 15 Schwarzschild-Radien",
-      text: "Heißes Gas kreist in einer flachen Scheibe um das Schwarze Loch. Trotzdem siehst du die Rückseite der Scheibe als Bogen über dem Loch: Ihr Licht wird auf dem Weg zu dir über das Loch gebogen. Unter dem Loch taucht auf dieselbe Weise die Unterseite der Scheibe auf.",
-      fakt: "Würde man die Sonne zu einem Schwarzen Loch zusammenpressen, wäre es nur 6 km breit." },
-    { id: "schatten", titel: "Der Schatten", r: 22, hoehe: 12, dreh: 40,
-      an: { scheibe: true, galaxie: false, hilfe: true },
+      schilder: ["rueck", "unter", "schatten", "horizont", "ring", "zu", "weg", "kreise"],
+      kurz: "Leuchtende Scheibe aus Gas, in der Mitte der Schatten",
+      text: "Heißes Gas kreist in einer flachen Scheibe um das Loch. Seltsam ist, dass du auch die Rückseite der Scheibe siehst: Sie erscheint als Bogen über dem Loch, und darunter taucht die Unterseite auf. Beides ist Licht, das auf dem Weg zu dir um das Loch herumgebogen wurde. Schalte unten links die Lichtablenkung aus und vergleiche.",
+      fakt: "Ohne Lichtablenkung bliebe nur eine flache Scheibe vor einer kleinen schwarzen Kugel übrig." },
+    { id: "schatten", titel: "Der Schatten", r: 14, hoehe: 22, dreh: 40,
+      an: { scheibe: false, galaxie: false, hilfe: true }, schilder: ["schatten", "horizont", "ring", "kreise"],
       kurz: "Schatten 2,6-mal so groß wie der Horizont",
-      text: "In der Mitte bleibt es schwarz. Dieser Schatten ist rund 2,6-mal so groß wie der Ereignishorizont, denn auch Licht, das knapp am Horizont vorbeifliegen würde, wird eingefangen. Sein Rand ist der Photonenring: Licht, das das Loch ein- oder mehrmals umrundet hat, bevor es zu dir entkommt.",
-      fakt: "Auf einer Kugel mit 1,5 Schwarzschild-Radien kann Licht im Kreis um das Loch laufen." },
-    { id: "doppler", titel: "Hell und dunkel", r: 27, hoehe: 18, dreh: 65,
-      an: { scheibe: true, galaxie: false, hilfe: true },
+      text: "Ohne Scheibe bleibt nur der Sternhimmel hinter dem Loch. In der Mitte ist er schwarz: Jedes Licht, das weniger als 2,6 Schwarzschild-Radien am Loch vorbeizielt, fällt hinein. Am Rand des Schattens drängen sich die Sterne, verzerrt und doppelt. Dort laufen Strahlen einmal oder mehrmals um das Loch, bevor sie zu dir gelangen.",
+      aktion: { schalter: "scheibe", an: "Scheibe ausblenden", aus: "Scheibe einblenden" },
+      fakt: "Aus dieser Entfernung ist der Schatten so breit wie 40 Vollmonde nebeneinander." },
+    { id: "doppler", titel: "Hell und dunkel", r: 22, hoehe: 14, dreh: 65,
+      an: { scheibe: true, galaxie: false, hilfe: true }, schilder: ["zu", "weg"],
       kurz: "Gas am Innenrand: halbe Lichtgeschwindigkeit",
-      text: "Die Seite der Scheibe, die auf dich zukommt, leuchtet viel heller und bläulicher als die andere (Dopplereffekt). Dazu verliert alles Licht Energie, wenn es aus der Nähe des Lochs herausklettert. Schalte die Rot- und Blauverschiebung aus, dann leuchtet die Scheibe ringsum gleich.",
+      text: "Die linke Seite der Scheibe kommt auf dich zu, die rechte fliegt von dir weg. Darum leuchtet die eine Seite viel heller und bläulicher als die andere (Dopplereffekt). Außerdem verliert alles Licht Energie, wenn es aus der Nähe des Lochs herausklettert. Schalte beides aus, dann leuchtet die Scheibe ringsum gleich.",
+      aktion: { schalter: "verschiebung", an: "Rot-/Blauverschiebung aus", aus: "Rot-/Blauverschiebung an" },
       fakt: "Echte Scheiben leuchten vor allem im Ultravioletten oder im Röntgenlicht." },
-    { id: "oben", titel: "Von oben", r: 44, hoehe: 76, dreh: 100,
-      an: { scheibe: true, galaxie: false, hilfe: false },
-      kurz: "Blick fast senkrecht auf die Scheibe",
-      text: "Von oben wird die Scheibe zu einem Ring um den Schatten. Ungefähr so blicken wir auf das Schwarze Loch in der Galaxie M87, das 2019 als erstes überhaupt fotografiert wurde. Auch von oben ist der Schatten größer als der Horizont, und eine Seite bleibt etwas heller.",
+    { id: "umlauf", titel: "Auf der Umlaufbahn", kamera: "umlauf", r: 16, neigung: 30, gier: 0, nick: 0,
+      an: { scheibe: true, galaxie: false, hilfe: false }, schilder: [],
+      kurz: "Du kreist mit 18 % der Lichtgeschwindigkeit um das Loch",
+      text: "Jetzt bist du selbst unterwegs: Deine Bahn ist schräg gestellt, darum tauchst du bei jedem Umlauf über die Scheibe und wieder darunter. Mal siehst du die Oberseite, mal die Unterseite, und dazwischen schaust du genau auf die Kante. Zieh mit der Maus, um dich umzusehen. Unten links kannst du den Zeitraffer einschalten.",
+      aktion: { schalter: "zeitraffer", an: "Normales Tempo", aus: "Zeitraffer ×5" },
+      fakt: "Beim Loch der Milchstraße dauert eine Runde auf dieser Bahn knapp 7 Stunden." },
+    { id: "rand", titel: "Am Rand des Abgrunds", kamera: "rand", r: 1.7, hoehe: 4, dreh: 0, gier: 62, nick: 10,
+      an: { scheibe: true, galaxie: false, hilfe: false }, schilder: [],
+      kurz: "1,7 Schwarzschild-Radien: 40 % des Himmels sind schwarz",
+      text: "Du stehst knapp außerhalb der Photonensphäre, auf der Licht im Kreis um das Loch laufen kann. Fast die ganze Hälfte des Himmels in Richtung Loch ist schwarz, und die Scheibe liegt wie ein riesiger, verbogener Ring um dich. Alles Licht von draußen kommt 1,56-fach blauverschoben bei dir an. Zieh, um dich umzusehen.",
+      aktion: { schalter: "scheibe", an: "Scheibe ausblenden", aus: "Scheibe einblenden" },
+      fakt: "Um hier stillzustehen, bräuchtest du beim Loch der Milchstraße einen Schub von 190 000-facher Erdbeschleunigung." },
+    { id: "oben", titel: "Wie das Foto von M87*", r: 44, hoehe: 73, dreh: 100,
+      an: { scheibe: true, galaxie: false, hilfe: false }, schilder: [],
+      kurz: "Blick schräg von oben, wie auf das Loch in der Galaxie M87",
+      text: "Von oben wird die Scheibe zu einem Ring um den Schatten. Ungefähr so blicken wir auf das Schwarze Loch in der Galaxie M87, das 2019 als erstes überhaupt abgebildet wurde. Das Event Horizon Telescope, ein Verbund von Radioteleskopen auf der ganzen Erde, sah aber längst nicht so scharf wie dieses Modell. Schalte unten links die Schärfe des Teleskops ein, dann entsteht ungefähr das berühmte Bild.",
+      aktion: { schalter: "eht", an: "Wieder scharf", aus: "Schärfe des Teleskops" },
       fakt: "Der Schatten von M87* erscheint am Himmel so groß wie ein Tennisball auf dem Mond." },
-    { id: "seite", titel: "Genau von der Seite", r: 27, hoehe: 1.2, dreh: 140,
-      an: { scheibe: true, galaxie: false, hilfe: true },
-      kurz: "Blick in der Ebene der Scheibe",
-      text: "Von der Seite ist die Scheibe nur ein dünner Strich. Trotzdem umgibt den Schatten ein leuchtender Rahmen: Bilder der Ober- und der Unterseite, deren Licht um das Loch herumgelenkt wurde. Schalte die Lichtablenkung aus und vergleiche.",
-      fakt: "Ohne Lichtablenkung wäre hier nur ein Strich vor einer kleinen schwarzen Kugel zu sehen." },
     { id: "linse", titel: "Gravitationslinse", r: 40, hoehe: 8, dreh: 20,
-      an: { scheibe: false, galaxie: true, hilfe: true },
+      an: { scheibe: false, galaxie: true, hilfe: true }, schilder: ["einstein", "bild1", "bild2"],
       kurz: "Eine Galaxie weit hinter dem Loch",
       text: "Weit hinter dem Schwarzen Loch steht eine Galaxie, fest an ihrem Platz. Liegt sie genau dahinter, kommt ihr Licht von allen Seiten um das Loch herum bei dir an, und du siehst sie als Ring: den Einstein-Ring. Dreh die Ansicht ein wenig oder verschiebe die Galaxie mit dem Regler, dann zerfällt der Ring in zwei Bilder.",
+      aktion: { schalter: "linse", an: "Lichtablenkung ausschalten", aus: "Lichtablenkung einschalten" },
       fakt: "Ganze Galaxienhaufen wirken als Linsen und machen ferne Galaxien für Teleskope sichtbar." },
-    { id: "nah", titel: "Ganz nah dran", r: 8, hoehe: 11, dreh: 200,
-      an: { scheibe: true, galaxie: false, hilfe: false },
-      kurz: "Abstand: 8 Schwarzschild-Radien",
-      text: "Aus acht Schwarzschild-Radien Abstand füllt der Schatten einen großen Teil des Himmels, die Scheibe reicht bis zum Horizont. Sterne hinter dem Loch erscheinen mehrfach und verzerrt. Um hier stillzustehen, bräuchtest du ein Triebwerk mit gewaltigem Schub.",
-      fakt: "Am Innenrand der Scheibe dauert ein Umlauf beim Schwarzen Loch der Milchstraße nur etwa 33 Minuten." },
+    { id: "groesse", titel: "Wie groß ist es?", groesse: true, hoehe: 68, dreh: 30,
+      rMasse: { stellar: 6, sgr: 40, m87: 4 },
+      an: { scheibe: true, galaxie: false, hilfe: false }, schilder: [],
+      kurz: "",
+      text: "Im Bild sieht jedes Schwarze Loch gleich aus, denn alles wächst mit seinem Horizont mit. Wie groß es wirklich ist, zeigen erst Vergleiche. Wähle rechts eine Masse: Die lila Kreise zeigen bekannte Größen im selben Maßstab, die Leiter alle drei Löcher nebeneinander.",
+      fakt: "Würde man die Sonne zu einem Schwarzen Loch zusammenpressen, wäre es nur 6 km breit." },
     { id: "fallen", titel: "Hineinfallen", fall: true, r: 400, hoehe: 22, dreh: 29,
-      an: { scheibe: true, galaxie: false, hilfe: false },
-      kurz: "Freier Fall bis zum Horizont",
-      text: "Jetzt fällst du selbst hinein. Vor dir wird alles heller und blauer, hinter dir röter, und der Schatten wächst. Die Tafel „Dein Körper“ zeigt, was die Gezeitenkräfte mit dir machen: Bei einem kleinen Schwarzen Loch reißen sie dich weit vor dem Horizont auseinander, bei einem großen spürst du am Horizont nichts.",
+      an: { scheibe: true, galaxie: false, hilfe: false }, schilder: [],
+      kurz: "Freier Fall bis zum Horizont und, bei großen Löchern, darüber hinaus",
+      text: "Jetzt fällst du selbst hinein. Vor dir wird alles heller und blauer, hinter dir röter, und der Schatten wächst. Die Tafel „Dein Körper“ zeigt, was die Gezeitenkräfte mit dir machen. Wähle rechts die Masse: Ein kleines Loch zerreißt dich weit vor dem Horizont, bei einem großen fällst du unversehrt hinein und zerreißt erst innen.",
       fakt: "Für einen fernen Beobachter erreichst du den Horizont nie: Dein Bild wird immer langsamer und röter." }
   ];
 
-  var KNOPF_NAME = { scheibe: "Mit Scheibe", schatten: "Schatten", doppler: "Hell und dunkel", oben: "Von oben",
-    seite: "Von der Seite", linse: "Linse", nah: "Nah dran", fallen: "Hineinfallen" };
+  var KNOPF_NAME = { scheibe: "Überblick", schatten: "Der Schatten", doppler: "Hell und dunkel", umlauf: "Auf der Umlaufbahn",
+    rand: "Am Rand des Abgrunds", oben: "Foto von M87*", linse: "Gravitationslinse", groesse: "Wie groß ist es?", fallen: "Hineinfallen" };
+
+  /* ---------------------------------------------------------------------
+     Größenvergleich (Schritt 91, Wunsch des Betreibers: für alle Massen
+     DIESELBEN Vergleichsgrößen). Radius in km; im Bild als Kreis um das
+     Loch, wenn er dort sichtbar ist, und in der Größenleiter (Durchmesser,
+     logarithmisch). Berlin ≈ 40 km breit, Erde 6371 km, Sonne 696 000 km,
+     Erdbahn 149,6 Mio. km, Neptunbahn 30,07 AE = 4,50 Mrd. km.
+     Horizont-Durchmesser (nachgerechnet): 10 M☉ 59 km (1,5 × Berlin,
+     Erde 216-mal breiter), Sgr A* 25,4 Mio. km (18 × Sonne, Erdbahn
+     11,8 r_s), M87* 38,4 Mrd. km (4,3 × Neptunbahn).
+     --------------------------------------------------------------------- */
+  var REFERENZEN = [
+    { name: "Berlin", bild: "Berlin (40 km breit)", r: 20 },
+    { name: "Erde", bild: "Erde", r: 6371 },
+    { name: "Sonne", bild: "Sonne", r: 696000 },
+    { name: "Erdbahn", bild: "Erdbahn", r: 149.6e6 },
+    { name: "Neptun", bild: "Neptunbahn", r: 4.498e9 }
+  ];
+  var MASSE_TEXT = {
+    stellar: { zusatz: "Sternrest",
+      satz: "Der Horizont ist anderthalbmal so breit wie Berlin. Die Erde wäre über 200-mal so breit.",
+      fall: "Kleines Loch, gewaltige Gezeiten: Du zerreißt lange vor dem Horizont." },
+    sgr: { zusatz: "Milchstraße",
+      satz: "Der Horizont ist 18-mal so breit wie die Sonne. Die Erdbahn läge mitten in der leuchtenden Scheibe.",
+      fall: "Am Horizont spürst du fast nichts. Tödlich werden die Gezeiten erst weiter innen." },
+    m87: { zusatz: "Galaxie M87",
+      satz: "Der Horizont ist viermal so breit wie die Neptunbahn, also wie unser ganzes Planetensystem.",
+      fall: "So groß, dass du den Horizont nicht bemerkst. Bis zum Zerreißen bleiben dir Stunden." }
+  };
 
   /* ---------------------------------------------------------------------
      Planck-Farben: 256 Temperaturen von 1000 K bis 100 000 K
      (logarithmisch). rgb = Farbe mit größtem Anteil 1, a = Leuchtdichte Y
      derselben Farbe → im Shader rgb / a = Farbe mit Leuchtdichte 1.
      --------------------------------------------------------------------- */
+  /* lineares sRGB eines Planck-Strahlers, größter Anteil = 1 */
+  function lappen(l, m, s1, s2) { var t = (l - m) / (l < m ? s1 : s2); return Math.exp(-0.5 * t * t); }
+  function planckRgb(T) {
+    var X = 0, Y = 0, Z = 0;
+    for (var l = 380; l <= 780; l += 2) {
+      var lm = l * 1e-9;
+      var B = 1 / (Math.pow(lm, 5) * (Math.exp(0.014388 / (lm * T)) - 1));
+      X += B * (1.056 * lappen(l, 599.8, 37.9, 31.0) + 0.362 * lappen(l, 442.0, 16.0, 26.7) - 0.065 * lappen(l, 501.1, 20.4, 26.2));
+      Y += B * (0.821 * lappen(l, 568.8, 46.9, 40.5) + 0.286 * lappen(l, 530.9, 16.3, 31.1));
+      Z += B * (1.217 * lappen(l, 437.0, 11.8, 36.0) + 0.681 * lappen(l, 459.0, 26.0, 13.8));
+    }
+    X /= Y; Z /= Y; Y = 1;
+    var R = Math.max(0, 3.2406 * X - 1.5372 * Y - 0.4986 * Z);
+    var G = Math.max(0, -0.9689 * X + 1.8758 * Y + 0.0415 * Z);
+    var Bl = Math.max(0, 0.0557 * X - 0.2040 * Y + 1.0570 * Z);
+    var m = Math.max(R, G, Bl);
+    return [R / m, G / m, Bl / m];
+  }
+  /* dieselbe Farbe als CSS-Farbe (Gammakurve sRGB) – physikalisch, nicht aus CSS */
+  function planckCss(T) {
+    var c = planckRgb(T).map(function (x) {
+      return Math.round(255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055));
+    });
+    return "rgb(" + c.join(",") + ")";
+  }
   function planckTabelle() {
-    function lappen(l, m, s1, s2) { var t = (l - m) / (l < m ? s1 : s2); return Math.exp(-0.5 * t * t); }
     var daten = new Uint8Array(256 * 4);
     for (var i = 0; i < 256; i++) {
-      var T = Math.pow(10, 3 + 2 * i / 255), X = 0, Y = 0, Z = 0;
-      for (var l = 380; l <= 780; l += 2) {
-        var lm = l * 1e-9;
-        var B = 1 / (Math.pow(lm, 5) * (Math.exp(0.014388 / (lm * T)) - 1));
-        X += B * (1.056 * lappen(l, 599.8, 37.9, 31.0) + 0.362 * lappen(l, 442.0, 16.0, 26.7) - 0.065 * lappen(l, 501.1, 20.4, 26.2));
-        Y += B * (0.821 * lappen(l, 568.8, 46.9, 40.5) + 0.286 * lappen(l, 530.9, 16.3, 31.1));
-        Z += B * (1.217 * lappen(l, 437.0, 11.8, 36.0) + 0.681 * lappen(l, 459.0, 26.0, 13.8));
-      }
-      X /= Y; Z /= Y; Y = 1;
-      var R = Math.max(0, 3.2406 * X - 1.5372 * Y - 0.4986 * Z);
-      var G = Math.max(0, -0.9689 * X + 1.8758 * Y + 0.0415 * Z);
-      var Bl = Math.max(0, 0.0557 * X - 0.2040 * Y + 1.0570 * Z);
-      var m = Math.max(R, G, Bl), Yn = (0.2126 * R + 0.7152 * G + 0.0722 * Bl) / m;
-      daten[i * 4] = Math.round(255 * R / m);
-      daten[i * 4 + 1] = Math.round(255 * G / m);
-      daten[i * 4 + 2] = Math.round(255 * Bl / m);
+      var c = planckRgb(Math.pow(10, 3 + 2 * i / 255)), Yn = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+      daten[i * 4] = Math.round(255 * c[0]);
+      daten[i * 4 + 1] = Math.round(255 * c[1]);
+      daten[i * 4 + 2] = Math.round(255 * c[2]);
       daten[i * 4 + 3] = Math.max(1, Math.round(255 * Yn));
     }
     var tex = new THREE.DataTexture(daten, 256, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
@@ -494,12 +568,23 @@
 
   /* Kamera beim Hineinfallen: an r · FALL_N, Blick zum Loch, gedreht um
      gier (links/rechts) und nick (oben/unten) */
-  function fallKamera(r, gier, nick) {
-    var n = FALL_N, f0 = mul(n, -1);
+  function blickKamera(pos, gier, nick) {
+    var f0 = norm(mul(pos, -1));
     var o0 = norm(add([0, 1, 0], mul(f0, -f0[1]))), r0 = cross(f0, o0);
     var vor = norm(add(add(mul(f0, Math.cos(nick) * Math.cos(gier)), mul(r0, Math.cos(nick) * Math.sin(gier))), mul(o0, Math.sin(nick))));
     var rechts = norm(cross(vor, o0));
-    return { pos: mul(n, r), vor: vor, rechts: rechts, oben: cross(rechts, vor), r: r };
+    return { pos: pos, vor: vor, rechts: rechts, oben: cross(rechts, vor), r: len(pos) };
+  }
+  function fallKamera(r, gier, nick) { return blickKamera(mul(FALL_N, r), gier, nick); }
+  /* Kreisbahn (Ansicht „umlauf“): Ebene um die x-Achse geneigt; Ort und
+     Bewegungsrichtung beim Bahnwinkel phi. phi nimmt mit der Zeit ab, so
+     läuft die Kamera mit der Scheibe um (Drehimpuls beider entlang +y). */
+  function umlaufOrt(a, phi) {
+    var i = a.neigung * Math.PI / 180, e2 = [0, Math.sin(i), Math.cos(i)];
+    return {
+      pos: add(mul([1, 0, 0], a.r * Math.cos(phi)), mul(e2, a.r * Math.sin(phi))),
+      t: add(mul([1, 0, 0], Math.sin(phi)), mul(e2, -Math.cos(phi)))
+    };
   }
 
   /* Strahl durch den Bildpunkt (nx, ny ∈ −1…1). opt.scheibe: Treffer der
@@ -596,7 +681,11 @@
       buehne.classList.add("uni-fehler");
       return;
     }
-    buehne.classList.add("uni-bereit");
+    buehne.classList.add("uni-bereit", "uni-loch", "spiel-buehne");
+    /* Rahmen um Bühne und Bedienleiste (Container-Abfrage, Vollbild) */
+    var rahmen = el("div", "spiel-rahmen loch-rahmen");
+    buehne.parentNode.insertBefore(rahmen, buehne);
+    rahmen.append(buehne);
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
     renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -686,20 +775,29 @@
     var Z = {
       r: 24, hoehe: 8 * Math.PI / 180, dreh: 20 * Math.PI / 180,
       ziel: null, flug: null, ansicht: 0, sichtbar: true,
-      scheibe: true, linse: true, verschiebung: true, galaxie: false, hilfe: true,
-      temp: 4000, versatz: 0, letzteEingabe: performance.now(), rundflug: null, zeit: 37,
+      scheibe: true, linse: true, verschiebung: true, galaxie: false, hilfe: true, vergleich: false,
+      temp: 4000, versatz: 0, eht: false, unschaerfe: 0, zeitraffer: false, phi: 0.6, letzteEingabe: performance.now(), rundflug: null, zeit: 37,
       qual: grob ? 0.6 : 0.8, drehV: 0, galBasis: null, autoBel: 1,
       fall: { r: F.R_START, laeuft: false, masse: 0, gier: 0, nick: 0, drehung: 0.6, zieht: false }
     };
     var tabellen = {}, koerper = null;
     function fallModus() { return !!ANSICHTEN[Z.ansicht].fall; }
+    /* Ansichten, in denen man sich durch Ziehen umsieht statt zu drehen */
+    function blickModus() { var a = ANSICHTEN[Z.ansicht]; return !!(a.fall || a.kamera); }
+    function erlaubt(schild) { return ANSICHTEN[Z.ansicht].schilder.indexOf(schild) >= 0; }
     function fallTabelle() {
       var m = F.MASSEN[Z.fall.masse];
       return tabellen[m.id] || (tabellen[m.id] = F.tabelle(m.M));
     }
 
-    /* ----- Oberfläche ----- */
-    buehne.classList.add("uni-loch");
+    /* ----- Oberfläche -----
+       Aufbau wie beim Gravitations-Spielplatz (Wunsch des Betreibers
+       2026-11-15): Bühne und Bedienleiste stehen in einem Rahmen
+       (.spiel-rahmen, Container-Abfrage in universum.css). Breite Bühne:
+       Milchglas-Tafeln schweben über dem Bild (links Darstellung bzw.
+       Dein Fall, Mitte das Dock mit den Ansichten, rechts das Schwarze
+       Loch, beim Fallen oben rechts „Dein Körper“). Schmale Bühne: die
+       Tafeln stehen unter dem Bild, damit es frei bleibt. */
     var hilfeEbene = el("div", "uni-hilfe");
     var svgNS = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(svgNS, "svg");
@@ -731,6 +829,21 @@
       einstein: schild("Einstein-Ring")
     };
 
+    /* Größenvergleich: Kreise um das Loch im selben Maßstab (wie der
+       Horizont-Kreis ohne Lichtablenkung gezeichnet), je Vergleichsgröße einer */
+    var vergleichEbene = el("div", "loch-vergleich");
+    var vSvg = document.createElementNS(svgNS, "svg");
+    vSvg.setAttribute("aria-hidden", "true");
+    vergleichEbene.appendChild(vSvg);
+    var ringe = REFERENZEN.map(function () {
+      var k = document.createElementNS(svgNS, "circle");
+      k.setAttribute("class", "loch-ring");
+      vSvg.appendChild(k);
+      var t = el("span", "loch-ring-text");
+      vergleichEbene.appendChild(t);
+      return { kreis: k, text: t };
+    });
+
     var info = el("div", "uni-info");
     info.setAttribute("aria-live", "polite");
     var infoKopf = el("p", "uni-oberzeile");
@@ -747,6 +860,7 @@
       var offen = info.classList.toggle("uni-info-offen");
       infoMehr.setAttribute("aria-expanded", offen ? "true" : "false");
       infoMehr.textContent = offen ? "Weniger" : "Mehr lesen";
+      platzBald();
     });
     var thema = window.Seite && window.Seite.findeThema && window.Seite.findeThema("sternleichen");
     if (thema && thema.thema.status === "online") {
@@ -754,15 +868,45 @@
       infoLink.textContent = "Mehr dazu: Schwarze Löcher";
     } else infoLink.hidden = true;
 
-    /* Einstellungen (rechts oben; auf dem Handy über den Knopf „Optionen“) */
-    var einst = el("div", "uni-einstellungen");
-    einst.id = "uni-einst-" + Math.floor(Math.random() * 1e6);
-    einst.setAttribute("role", "group");
-    einst.setAttribute("aria-label", "Einstellungen");
-    var darstellung = el("div", "uni-einst-darstellung");   // beim Hineinfallen ausgeblendet
-    einst.appendChild(darstellung);
-    darstellung.appendChild(el("p", "uni-einst-titel", "Einstellungen"));
-    function schalter(name, text, titel) {
+    var hinweis = el("p", "spiel-hinweis", grob ? "Wischen: drehen · zwei Finger: näher/weiter" : "Ziehen: drehen · Mausrad: näher/weiter");
+
+    /* Ecke oben rechts: Vollbild; darunter (bzw. am Handy unten rechts)
+       näher, weiter, Ansicht zurücksetzen */
+    function eckKnopf(beschriftung, inhalt) {
+      var b = el("button", "spiel-ecke");
+      b.type = "button";
+      b.setAttribute("aria-label", beschriftung);
+      b.title = beschriftung;
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + inhalt + "</svg>";
+      return b;
+    }
+    var vollEcke = eckKnopf("Vollbild", ICON.vollbild);
+    var zoomEcke = el("div", "spiel-zoom");
+    var zoomRein = eckKnopf("Näher heran", '<path d="M12 5v14M5 12h14"/>');
+    var zoomRaus = eckKnopf("Weiter weg", '<path d="M5 12h14"/>');
+    var mitteKnopf = eckKnopf("Ansicht zurücksetzen", '<circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>');
+    zoomEcke.append(zoomRein, zoomRaus, mitteKnopf);
+    buehne.append(hilfeEbene, vergleichEbene, info, hinweis, vollEcke, zoomEcke);
+
+    /* ----- Bedienleiste mit den Tafeln ----- */
+    var leiste = el("div", "spiel-leiste loch-leiste");
+    function neueTafel(klasse, titelText) {
+      var t = el("div", "spiel-tafel " + klasse);
+      if (titelText) t.append(el("p", "spiel-tafel-titel", titelText));
+      leiste.append(t);
+      return t;
+    }
+    var tDarst = neueTafel("loch-links loch-darstellung", "Darstellung");
+    var tFall = neueTafel("loch-links loch-fall", "Dein Fall");
+    var tDock = neueTafel("spiel-dock loch-dock");
+    var tMasse = neueTafel("loch-rechts loch-masse", "Schwarzes Loch");
+    var tKoerper = neueTafel("loch-koerper");
+    tDock.setAttribute("role", "group");
+    tDock.setAttribute("aria-label", "Ansichten");
+    rahmen.append(leiste);
+
+    /* Darstellung: Schalter, Galaxie-Regler, Temperatur */
+    function schalter(name, text, titel, ziel) {
       var b = el("button", "uni-schalter");
       b.type = "button";
       b.title = titel;
@@ -773,136 +917,213 @@
         stoppeRundflug(); eingabe();
         aktualisiereSchalter();
       });
-      darstellung.appendChild(b);
+      ziel.appendChild(b);
       return b;
     }
+    var schalterReihe = el("div", "spiel-schalter");
+    tDarst.append(schalterReihe);
     var schalterListe = {
-      scheibe: schalter("scheibe", "Akkretionsscheibe", "Scheibe aus heißem Gas ein- oder ausblenden"),
-      linse: schalter("linse", "Lichtablenkung", "Ohne Lichtablenkung liefe das Licht geradeaus"),
-      verschiebung: schalter("verschiebung", "Rot-/Blauverschiebung", "Dopplereffekt und Gravitations-Rotverschiebung"),
-      galaxie: schalter("galaxie", "Galaxie dahinter", "Eine Galaxie weit hinter dem Schwarzen Loch"),
-      hilfe: schalter("hilfe", "Beschriftung", "Hilfslinien und Beschriftungen")
+      scheibe: schalter("scheibe", "Akkretionsscheibe", "Scheibe aus heißem Gas ein- oder ausblenden", schalterReihe),
+      linse: schalter("linse", "Lichtablenkung", "Ohne Lichtablenkung liefe das Licht geradeaus", schalterReihe),
+      verschiebung: schalter("verschiebung", "Rot-/Blauverschiebung", "Dopplereffekt und Gravitations-Rotverschiebung", schalterReihe),
+      hilfe: schalter("hilfe", "Beschriftung", "Hilfslinien und Beschriftungen", schalterReihe),
+      galaxie: schalter("galaxie", "Galaxie dahinter", "Eine Galaxie weit hinter dem Schwarzen Loch", schalterReihe),
+      eht: schalter("eht", "Schärfe des Teleskops", "So unscharf sah das Event Horizon Telescope das Loch in M87", schalterReihe),
+      zeitraffer: schalter("zeitraffer", "Zeitraffer ×5", "Scheibe und Umlaufbahn fünfmal so schnell", schalterReihe)
     };
-    darstellung.appendChild(el("p", "uni-einst-titel", "Temperatur der Scheibe"));
-    var wahl = el("div", "uni-wahl");
-    var TEMPS = [[4000, "4000 K"], [6500, "6500 K"], [15000, "15 000 K"]];
+    var linsenZeile = el("div", "loch-linse");
+    var linsenRegler = el("input", "loch-regler");
+    linsenRegler.type = "range"; linsenRegler.min = "-10"; linsenRegler.max = "10"; linsenRegler.step = "0.05"; linsenRegler.value = "0";
+    linsenRegler.setAttribute("aria-label", "Galaxie seitlich verschieben (Grad)");
+    var bHinter = el("button", "uni-wahl-knopf", "dahinter");
+    bHinter.type = "button";
+    bHinter.title = "Galaxie genau hinter das Loch stellen (von hier aus gesehen)";
+    linsenZeile.append(el("span", "loch-regler-titel", "Galaxie verschieben"), linsenRegler, bHinter);
+    tDarst.append(linsenZeile, el("p", "spiel-tafel-titel", "Temperatur und Farbe der Scheibe"));
+    var wahl = el("div", "uni-wahl spiel-segment loch-segment loch-temperatur");
+    wahl.setAttribute("role", "group");
+    wahl.setAttribute("aria-label", "Temperatur der Scheibe");
+    /* Farbfeld = echte Farbe eines Planck-Strahlers dieser Temperatur;
+       bläulicher als bei 40 000 K wird ein heißer Körper nie (Grenzfarbe
+       für T → ∞ ist ein helles Himmelblau, nachgerechnet) */
+    var TEMPS = [[4000, "4000 K", "orange"], [6500, "6500 K", "weiß"], [15000, "15 000 K", "bläulich weiß"], [40000, "40 000 K", "hellblau"]];
     var tempKnoepfe = TEMPS.map(function (t) {
-      var b = el("button", "uni-wahl-knopf", t[1]);
+      var b = el("button", "uni-wahl-knopf");
       b.type = "button";
-      b.title = "Höchste Temperatur der Scheibe: " + t[1];
+      var feld = el("span", "loch-farbfeld");
+      feld.style.background = planckCss(t[0]);
+      b.append(feld, el("span", "loch-farbname", t[1]));
+      b.title = "Höchste Temperatur der Scheibe: " + t[1] + " (" + t[2] + ")";
       b.addEventListener("click", function () { Z.temp = t[0]; eingabe(); aktualisiereSchalter(); });
       wahl.appendChild(b);
       return b;
     });
-    darstellung.appendChild(wahl);
+    tDarst.append(wahl);
 
-    /* Masse des Schwarzen Lochs: ändert in den Ansichten nur den Maßstab
-       (Anzeige unten links), beim Hineinfallen die Gezeitenkräfte */
-    einst.appendChild(el("p", "uni-einst-titel", "Masse des Schwarzen Lochs"));
-    var masseWahl = el("div", "uni-wahl");
+    /* Schwarzes Loch: Masse, Steckbrief, Größenvergleich. Das Bild selbst
+       sieht bei jeder Masse gleich aus (alles skaliert mit r_s); sichtbar
+       wird die Masse am Maßstab, an den Zeiten und beim Fallen. */
+    var masseWahl = el("div", "uni-wahl loch-masse-wahl");
+    masseWahl.setAttribute("role", "group");
+    masseWahl.setAttribute("aria-label", "Masse des Schwarzen Lochs");
     var masseKnoepfe = F.MASSEN.map(function (m, i) {
-      var b = el("button", "uni-wahl-knopf", m.kurz);
+      var b = el("button", "uni-wahl-knopf");
       b.type = "button";
+      var n = el("span", "spiel-name", m.kurz);
+      n.append(el("small", "", MASSE_TEXT[m.id].zusatz));
+      b.append(n);
       b.title = "Schwarzes Loch mit " + (m.id === "stellar" ? "" : "der Masse von ") + m.name;
-      b.addEventListener("click", function () {
-        Z.fall.masse = i; eingabe();
-        if (fallModus()) { Z.fall.r = F.R_START; Z.fall.laeuft = true; Z.belZiel = 0; }
-        fallKnoepfe();
-      });
+      b.addEventListener("click", function () { waehleMasse(i); });
       masseWahl.appendChild(b);
       return b;
     });
-    einst.appendChild(masseWahl);
-
-    /* alle Ansichten zum Anklicken */
-    einst.appendChild(el("p", "uni-einst-titel", "Ansichten"));
-    var ansichtListe = el("div", "uni-ansichten");
-    var ansichtKnoepfe = ANSICHTEN.map(function (a, i) {
-      var b = el("button", "uni-ansicht-knopf", KNOPF_NAME[a.id] || a.titel);
-      b.type = "button";
-      b.title = a.titel;
-      b.addEventListener("click", function () { stoppeRundflug(); eingabe(); fliege(i); buehne.classList.remove("uni-einst-offen"); bOpt.setAttribute("aria-expanded", "false"); });
-      ansichtListe.appendChild(b);
-      return b;
+    var steckbrief = el("dl", "loch-steckbrief");
+    function sbZeile() { var dt = el("dt"), dd = el("dd"); steckbrief.append(dt, dd); return { dt: dt, dd: dd }; }
+    var sb1 = sbZeile(), sb2 = sbZeile(), sb3 = sbZeile();
+    sb1.dt.textContent = "Horizont";
+    var masseNotiz = el("p", "loch-notiz");
+    /* Größenleiter: Durchmesser logarithmisch von 10 km bis 10¹¹ km, oben
+       die drei Horizonte, unten dieselben Vergleichsgrößen für alle */
+    var leiter = el("div", "loch-leiter loch-ohne-fall");
+    leiter.append(el("p", "loch-leiter-titel", "Horizont im Vergleich (Durchmesser)"));
+    var lSvg = document.createElementNS(svgNS, "svg");
+    lSvg.setAttribute("viewBox", "0 0 260 76");
+    lSvg.setAttribute("role", "img");
+    function lx(km) { return 10 + (Math.log10(km) - 1) / 10 * 238; }
+    function sv(tag, attr, text) {
+      var e = document.createElementNS(svgNS, tag);
+      Object.keys(attr).forEach(function (k) { e.setAttribute(k, attr[k]); });
+      if (text) e.textContent = text;
+      lSvg.appendChild(e);
+      return e;
+    }
+    sv("line", { x1: 10, y1: 30, x2: 248, y2: 30, "class": "loch-leiter-achse" });
+    for (var dek = 1; dek <= 11; dek++) sv("line", { x1: lx(Math.pow(10, dek)), y1: 27, x2: lx(Math.pow(10, dek)), y2: 33, "class": "loch-leiter-dekade" });
+    /* Beschriftungen abwechselnd in zwei Zeilen, damit sie sich nicht berühren */
+    REFERENZEN.forEach(function (rf, i) {
+      var x = lx(2 * rf.r), y = i % 2 ? 72 : 55;
+      sv("line", { x1: x, y1: 30, x2: x, y2: y - 11, "class": "loch-leiter-ref" });
+      sv("text", { x: x, y: y, "class": "loch-leiter-reftext" }, rf.name);
     });
-    einst.appendChild(ansichtListe);
+    var leiterLoecher = F.MASSEN.map(function (m) {
+      var x = lx(2 * RS_KM_SONNE * m.M);
+      var p = sv("circle", { cx: x, cy: 30, r: 4, "class": "loch-leiter-loch" });
+      var t = sv("text", { x: Math.max(18, Math.min(x, 250)), y: 17, "class": "loch-leiter-lochtext" }, m.kurz);
+      if (x > 236) t.setAttribute("text-anchor", "end");
+      return { punkt: p, text: t };
+    });
+    lSvg.setAttribute("aria-label", "Durchmesser der Horizonte: 10 Sonnenmassen 59 km, etwas breiter als Berlin; Sagittarius A* 25 Millionen km, 18-mal die Sonne; M87* 38 Milliarden km, viermal die Neptunbahn.");
+    leiter.append(lSvg, el("p", "loch-leiter-fuss", "jeder Strich: 10-mal größer"));
+    tMasse.append(masseWahl, steckbrief, leiter, masseNotiz);
 
-    var unten = el("div", "uni-unten");
-    var knoepfe = el("div", "uni-knoepfe");
+    /* Dock: Ansicht zurück, Auswahl, weiter | Rundflug bzw. Fallen und Neu */
     var bZurueck = knopf("zurueck", "Zurück", "Vorige Ansicht");
     var bWeiter = knopf("weiter", "Weiter", "Nächste Ansicht");
+    bZurueck.setAttribute("aria-label", "Vorige Ansicht");
+    bWeiter.setAttribute("aria-label", "Nächste Ansicht");
+    var wahlHuelle = el("div", "spiel-szene loch-ansicht-wahl");
+    var ansichtWahl = el("select", "spiel-szene-wahl");
+    ansichtWahl.setAttribute("aria-label", "Ansicht wählen");
+    ANSICHTEN.forEach(function (a, i) {
+      var o = el("option", "", (i + 1) + "  " + (KNOPF_NAME[a.id] || a.titel));
+      o.value = String(i);
+      ansichtWahl.append(o);
+    });
+    ansichtWahl.addEventListener("change", function () { stoppeRundflug(); eingabe(); fliege(+ansichtWahl.value); });
+    wahlHuelle.append(ansichtWahl);
     var bFlug = knopf("flug", "Rundflug", "Automatisch durch alle Ansichten fliegen");
-    var bVoll = knopf("vollbild", "Vollbild", "Vollbild ein/aus");
-    var bOpt = knopf("optionen", "Optionen", "Einstellungen ein- und ausblenden");
-    bOpt.classList.add("uni-knopf-optionen");
-    bOpt.setAttribute("aria-controls", einst.id);
-    bOpt.setAttribute("aria-expanded", "false");
-    knoepfe.append(bZurueck, bWeiter, bFlug);
-    if (buehne.requestFullscreen) knoepfe.append(bVoll);
-    knoepfe.append(bOpt);
-    var linsenZeile = el("div", "uni-schieber uni-schieber-linse");
-    var linsenRegler = el("input");
-    linsenRegler.type = "range"; linsenRegler.min = "-10"; linsenRegler.max = "10"; linsenRegler.step = "0.05"; linsenRegler.value = "0";
-    linsenRegler.setAttribute("aria-label", "Galaxie seitlich verschieben (Grad)");
-    var bHinter = el("button", "uni-wahl-knopf", "hinter das Loch");
-    bHinter.type = "button";
-    bHinter.title = "Galaxie genau hinter das Loch stellen (von hier aus gesehen)";
-    linsenZeile.append(el("span", "uni-schieber-ende", "Galaxie verschieben"), linsenRegler, bHinter);
-
-    /* Hineinfallen: Masse, Start/Halt, Neu, Abstand */
-    var fallZeile = el("div", "uni-fall-zeile");
-    var bFallen = knopf("pause", "Anhalten", "Fall anhalten oder weiterlaufen lassen");
+    var bFallen = knopf("pause", "Anhalten", "Fall anhalten oder weiterlaufen lassen (Leertaste)");
     var bNeu = knopf("neu", "Neu", "Zurück an den Anfang");
-    var fallRegler = el("input");
+    bNeu.setAttribute("aria-label", "Zurück an den Anfang");
+    bFlug.classList.add("loch-text", "loch-ohne-fall");
+    bFallen.classList.add("loch-text", "loch-nur-fall");
+    bNeu.classList.add("loch-nur-fall");
+    tDock.append(bZurueck, wahlHuelle, bWeiter, el("span", "spiel-dock-trenner"), bFlug, bFallen, bNeu);
+
+    /* Dein Fall: Weg vom Start bis zum Horizont (Regler mit Marke „reißt“)
+       und die wichtigsten Zahlen */
+    var fallRegler = el("input", "loch-regler");
     fallRegler.type = "range"; fallRegler.min = "0"; fallRegler.max = "1000"; fallRegler.step = "1"; fallRegler.value = "0";
     fallRegler.setAttribute("aria-label", "Abstand: links weit weg, rechts am Horizont");
-    var reglerZeile = el("div", "uni-schieber uni-fall-regler");
-    reglerZeile.append(el("span", "uni-schieber-ende", "weit weg"), fallRegler, el("span", "uni-schieber-ende", "Horizont"));
-    var fallKnopfZeile = el("div", "uni-fall-knoepfe");
-    fallKnopfZeile.append(bFallen, bNeu);
-    fallZeile.append(fallKnopfZeile, reglerZeile);
-    var LN_A = Math.log(F.R_START), LN_B = Math.log(F.R_ENDE);
+    var marke = el("span", "loch-marke", "Körper reißt");
+    var markeH = el("span", "loch-marke loch-marke-horizont", "Horizont");
+    var spur = el("div", "loch-weg-spur");
+    spur.append(fallRegler, markeH, marke);
+    var enden = el("div", "loch-weg-enden"), endeRechts = el("span", "", "Horizont");
+    enden.append(el("span", "", "weit weg"), endeRechts);
+    var fallWerte = el("dl", "loch-werte");
+    function wert(name) {
+      var w = el("div"), dd = el("dd");
+      w.append(el("dt", null, name), dd);
+      fallWerte.append(w);
+      return dd;
+    }
+    var wAbstand = wert("Abstand"), wTempo = wert("Tempo"), wUhr = wert("Deine Uhr"), wFern = wert("Deine Uhr von fern");
+    tFall.append(spur, enden, fallWerte);
+    /* Regler gleichmäßig in ln r, von 400 r_s bis zum Ende des Falls (bei
+       kleinen Löchern der Horizont, bei großen weit dahinter) */
+    var LN_A = Math.log(F.R_START);
+    function rEnde() { return fallTabelle().rEnde; }
+    function anteil(r) { return (Math.log(r) - LN_A) / (Math.log(rEnde()) - LN_A); }
+    function amEndeFall() { return Z.fall.r <= rEnde() * (1 + 1e-6); }
+    function fallMarken() {
+      var tab = fallTabelle();
+      marke.hidden = !(tab.r1 < F.R_START && tab.r1 > tab.rEnde);
+      marke.style.setProperty("--f", Math.max(0, Math.min(1, anteil(tab.r1))).toFixed(4));
+      markeH.hidden = tab.rEnde >= 1;
+      markeH.style.setProperty("--f", Math.max(0, Math.min(1, anteil(1))).toFixed(4));
+      endeRechts.textContent = tab.rEnde >= 1 ? "Horizont" : "innen";
+      fallRegler.setAttribute("aria-label", tab.rEnde >= 1 ? "Abstand: links weit weg, rechts am Horizont" : "Abstand: links weit weg, rechts weit hinter dem Horizont");
+    }
     function fallKnoepfe() {
-      masseKnoepfe.forEach(function (b, i) { b.setAttribute("aria-pressed", i === Z.fall.masse ? "true" : "false"); });
-      var amEnde = Z.fall.r <= F.R_ENDE + 1e-6;
+      var amEnde = amEndeFall();
       bFallen.querySelector("svg").innerHTML = Z.fall.laeuft ? ICON.pause : ICON.flug;
       bFallen.lastChild.textContent = Z.fall.laeuft ? "Anhalten" : amEnde ? "Nochmal" : "Fallen";
+      bFallen.classList.toggle("an", Z.fall.laeuft);
     }
     bFallen.addEventListener("click", function () {
       eingabe();
-      if (!Z.fall.laeuft && Z.fall.r <= F.R_ENDE + 1e-6) Z.fall.r = F.R_START;
+      if (!Z.fall.laeuft && amEndeFall()) Z.fall.r = F.R_START;
       Z.fall.laeuft = !Z.fall.laeuft; fallKnoepfe();
     });
     bNeu.addEventListener("click", function () { eingabe(); Z.fall.r = F.R_START; Z.fall.laeuft = false; Z.fall.gier = 0; Z.fall.nick = 0; fallKnoepfe(); });
     fallRegler.addEventListener("input", function () {
       Z.fall.zieht = true; Z.fall.laeuft = false; eingabe();
-      Z.fall.r = Math.exp(LN_A + (LN_B - LN_A) * fallRegler.value / 1000); fallKnoepfe();
+      Z.fall.r = Math.exp(LN_A + (Math.log(rEnde()) - LN_A) * fallRegler.value / 1000); fallKnoepfe();
     });
     ["change", "pointerup", "pointercancel", "blur"].forEach(function (typ) { fallRegler.addEventListener(typ, function () { Z.fall.zieht = false; }); });
 
-    var koerperTafel = el("div", "uni-koerper");
-    koerperTafel.appendChild(el("p", "uni-einst-titel", "Dein Körper"));
-    var koerperBild = el("div", "uni-koerper-bild");
-    var koerperMass = el("span", "uni-koerper-mass");
-    var koerperMassText = el("span", "uni-koerper-mass-text");
+    /* Dein Körper: Bild, Gezeiten-Messleiste, Zustand */
+    var kKopf = el("div", "loch-koerper-kopf");
+    var kChip = el("span", "loch-chip");
+    kKopf.append(el("p", "spiel-tafel-titel", "Dein Körper"), kChip);
+    var koerperBild = el("div", "loch-koerper-bild");
+    var koerperMass = el("span", "loch-koerper-mass");
+    var koerperMassText = el("span", "loch-koerper-mass-text");
     koerperMass.appendChild(koerperMassText);
-    koerperBild.append(koerperMass, el("span", "uni-koerper-pfeil", "zum Schwarzen Loch"));
-    var werte = el("dl", "uni-koerper-werte");
-    function wert(name) { var d = el("dd"); werte.append(el("dt", null, name), d); return d; }
-    var wAbstand = wert("Abstand"), wTempo = wert("Tempo"), wGezeit = wert("Kopf zu Füßen"), wUhr = wert("Deine Uhr"), wFern = wert("Uhr weit weg");
-    var koerperStatus = el("p", "uni-koerper-status");
+    var koerperLaenge = el("span", "loch-koerper-laenge");
+    koerperBild.append(koerperMass, koerperLaenge, el("span", "loch-koerper-pfeil", "zum Schwarzen Loch"));
+    var meterText = el("p", "loch-meter-text");
+    var meterBahn = el("div", "loch-meter-bahn");
+    var meterZeiger = el("span", "loch-meter-zeiger");
+    meterBahn.append(meterZeiger);
+    var meterSkala = el("div", "loch-meter-skala");
+    /* Messleiste: Zug zwischen Kopf und Füßen als Gewicht (kg), log. von
+       0,01 kg bis zum Reißen (≈ 1 t) bei 90 %, danach ganz rechts */
+    var KG_REISS = F.G_REISS * F.MASSE / 8;
+    function meterOrt(kg) { return Math.max(0, Math.min(1, (Math.log10(Math.max(kg, 1e-9)) + 2) / (Math.log10(KG_REISS) + 2))) * 0.9; }
+    [["0", 0], ["1 kg", meterOrt(1)], ["100 kg", meterOrt(100)], ["reißt", 0.9]].forEach(function (s) {
+      var e = el("span", "", s[0]);
+      e.style.setProperty("--p", s[1].toFixed(3));
+      meterSkala.append(e);
+    });
+    var koerperStatus = el("p", "loch-koerper-status");
     koerperStatus.setAttribute("aria-live", "polite");
-    koerperTafel.append(koerperBild, werte, koerperStatus);
-    var anzeige = el("div", "uni-anzeige");
-    var abstandText = el("span", "uni-mass-text");
-    var sgrText = el("p", "uni-vergleich");
-    anzeige.append(abstandText, sgrText);
-    unten.append(knoepfe, linsenZeile, fallZeile, anzeige);
-    var hinweis = el("p", "uni-hinweis", "Ziehen: drehen · Mausrad: näher/weiter");
-    if (grob) hinweis.textContent = "Wischen: drehen · zwei Finger: näher/weiter";
-    var rechts = el("div", "uni-rechts");   // Einstellungen und (beim Hineinfallen) Körpertafel
-    rechts.append(einst, koerperTafel);
-    buehne.append(hilfeEbene, info, rechts, unten, hinweis);
+    var koerperRest = el("div", "loch-koerper-rest");
+    koerperRest.append(meterText, meterBahn, meterSkala, koerperStatus);
+    var kInhalt = el("div", "loch-koerper-inhalt");
+    kInhalt.append(kKopf, koerperBild, koerperRest);
+    tKoerper.append(kInhalt);
 
     function aktualisiereSchalter() {
       Object.keys(schalterListe).forEach(function (k) {
@@ -911,43 +1132,96 @@
       schalterListe.verschiebung.disabled = !Z.scheibe;
       tempKnoepfe.forEach(function (b, i) { b.setAttribute("aria-pressed", TEMPS[i][0] === Z.temp ? "true" : "false"); });
       wahl.classList.toggle("aus", !Z.scheibe);
+      /* Sonderschalter nur in ihrer Ansicht */
+      var ak = ANSICHTEN[Z.ansicht].aktion;
+      schalterListe.eht.hidden = !(ak && ak.schalter === "eht");
+      schalterListe.zeitraffer.hidden = !(ak && ak.schalter === "zeitraffer");
       linsenZeile.hidden = !Z.galaxie;
-      buehne.classList.toggle("uni-mit-regler", Z.galaxie);
       hilfeNeu = true;
+      platzBald();
     }
-    bOpt.addEventListener("click", function () {
-      var offen = buehne.classList.toggle("uni-einst-offen");
-      bOpt.setAttribute("aria-expanded", offen ? "true" : "false");
-    });
+
+    /* Masse wählen: beim Fallen von vorn, sonst den Größenvergleich zeigen */
+    function waehleMasse(i) {
+      Z.fall.masse = i; eingabe();
+      if (fallModus()) {
+        Z.fall.r = F.R_START; Z.fall.laeuft = !U.wenigBewegung; Z.belZiel = 0;
+        fallMarken(); fallKnoepfe();
+      } else if (ANSICHTEN[Z.ansicht].groesse) fliegeKamera(ANSICHTEN[Z.ansicht]);
+      masseAnzeige();
+      tMasse.classList.remove("loch-neu"); void tMasse.offsetWidth; tMasse.classList.add("loch-neu");
+    }
+    function laengeHtml(km) {
+      if (km < 1e6) return tausender(km) + "&nbsp;km";
+      if (km < 1e9) return tausender(km / 1e6) + "&nbsp;Mio.&nbsp;km";
+      if (km < 1e12) return tausender(km / 1e9) + "&nbsp;Mrd.&nbsp;km";
+      return zahl(km / 9.461e12, 2) + "&nbsp;Lichtjahre";
+    }
+    function masseDaten() {
+      var m = F.MASSEN[Z.fall.masse], rsKm = RS_KM_SONNE * m.M;
+      return { m: m, rsKm: rsKm, ts: rsKm * 1000 / 2.998e8 };
+    }
+    function masseAnzeige() {
+      var d = masseDaten(), v = MASSE_TEXT[d.m.id];
+      masseKnoepfe.forEach(function (b, i) { b.setAttribute("aria-pressed", i === Z.fall.masse ? "true" : "false"); });
+      leiterLoecher.forEach(function (l, i) {
+        l.punkt.classList.toggle("an", i === Z.fall.masse);
+        l.text.classList.toggle("an", i === Z.fall.masse);
+      });
+      setze(sb1.dd, "Ø&nbsp;" + laengeHtml(2 * d.rsKm));
+      if (fallModus()) {
+        var tab = fallTabelle();
+        sb2.dt.textContent = "Du zerreißt";
+        setze(sb2.dd, tab.r1 > 1 ? "bei " + laengeHtml(tab.r1 * d.rsKm) : F.zeit(tab.nachHorizont) + " hinter dem Horizont");
+        sb3.dt.textContent = "Gezeiten am Horizont";
+        setze(sb3.dd, F.zahlHtml(F.GROESSE / (d.ts * d.ts) / F.ERDE_G) + "&nbsp;g");
+        masseNotiz.textContent = v.fall;
+      } else {
+        sb2.dt.textContent = "Umlauf am Innenrand";
+        setze(sb2.dd, F.zeit(2 * Math.PI * Math.sqrt(2) * Math.pow(3, 1.5) * d.ts));
+        sb3.dt.textContent = "Dein Abstand";
+        sb3.dd._html = "";
+        masseNotiz.textContent = v.satz;
+      }
+      if (ANSICHTEN[Z.ansicht].groesse) setze(infoKurz, "Horizont: " + laengeHtml(2 * d.rsKm) + " breit");
+      vergleichNeu = true;
+    }
 
     /* ----- Ansichten, Flüge, Rundflug ----- */
     function zeigeAnsicht(i) {
       var a = ANSICHTEN[i];
       Z.ansicht = i;
       infoKopf.textContent = "Ansicht " + (i + 1) + " von " + ANSICHTEN.length;
-      ansichtKnoepfe.forEach(function (b, j) {
-        if (j === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
-      });
+      ansichtWahl.value = String(i);
       entschluessle(infoTitel, a.titel);
-      infoKurz.textContent = a.kurz;
+      infoKurz._html = a.kurz; infoKurz.textContent = a.kurz;
       infoText.textContent = a.text;
       infoFakt.textContent = a.fakt;
       info.classList.remove("uni-neu"); void info.offsetWidth; info.classList.add("uni-neu");
       Z.scheibe = a.an.scheibe; Z.galaxie = a.an.galaxie; Z.hilfe = a.an.hilfe;
-      Z.linse = true; Z.verschiebung = true;
+      Z.linse = true; Z.verschiebung = true; Z.eht = false; Z.zeitraffer = false;
+      Z.vergleich = !!a.groesse;
+      Z.fall.gier = (a.gier || 0) * Math.PI / 180; Z.fall.nick = (a.nick || 0) * Math.PI / 180;
+      rahmen.setAttribute("data-ansicht", a.id);
+      rahmen.classList.toggle("loch-blick-modus", !!a.kamera);
+      hinweis.textContent = a.kamera ? (grob ? "Wischen: umsehen" : "Ziehen: umsehen") :
+        grob ? "Wischen: drehen · zwei Finger: näher/weiter" : "Ziehen: drehen · Mausrad: näher/weiter";
       if (a.id === "linse") {
         Z.versatz = 0; linsenRegler.value = "0";
         galBasisAus(kameraAus(a.r, a.hoehe * Math.PI / 180, a.dreh * Math.PI / 180));
       }
       buehne.classList.toggle("uni-fall-modus", !!a.fall);
+      rahmen.classList.toggle("loch-fall-modus", !!a.fall);
       uniforms.uTanH.value = a.fall ? TAN_FALL : TAN;
       zielB = 0; zielGroessen();
       if (a.fall) {
         if (!koerper) koerper = new F.Koerper(koerperBild);
-        Z.fall.r = F.R_START; Z.fall.gier = 0; Z.fall.nick = 0; Z.belZiel = 0;
+        Z.fall.r = F.R_START; Z.belZiel = 0;
         Z.fall.laeuft = !U.wenigBewegung;
-        fallKnoepfe();
+        fallMarken(); fallKnoepfe();
       } else Z.fall.laeuft = false;
+      if (a.kamera) Z.belZiel = 0;
+      masseAnzeige();
       aktualisiereSchalter();
       if (history.replaceState) history.replaceState(null, "", "#" + a.id);
     }
@@ -957,17 +1231,24 @@
       if (d < -Math.PI) d += 2 * Math.PI;
       return von + d;
     }
+    /* Kamera zur gespeicherten Stelle einer Ansicht fliegen */
+    function fliegeKamera(a, sofort) {
+      if (a.kamera) { Z.flug = null; return; }
+      var nach = { r: a.groesse ? a.rMasse[F.MASSEN[Z.fall.masse].id] : a.r, hoehe: a.hoehe * Math.PI / 180, dreh: winkelNah(Z.dreh, a.dreh * Math.PI / 180) };
+      if (sofort || U.wenigBewegung) { Z.r = nach.r; Z.hoehe = nach.hoehe; Z.dreh = nach.dreh; Z.flug = null; hilfeNeu = true; return; }
+      Z.flug = { von: { r: Z.r, hoehe: Z.hoehe, dreh: Z.dreh }, nach: nach, start: performance.now(), dauer: 2600 };
+    }
     function fliege(i, sofort) {
       var a = ANSICHTEN[i];
       zeigeAnsicht(i);
       if (a.fall) { Z.flug = null; return; }
-      var nach = { r: a.r, hoehe: a.hoehe * Math.PI / 180, dreh: winkelNah(Z.dreh, a.dreh * Math.PI / 180) };
-      if (sofort || U.wenigBewegung) { Z.r = nach.r; Z.hoehe = nach.hoehe; Z.dreh = nach.dreh; Z.flug = null; return; }
-      Z.flug = { von: { r: Z.r, hoehe: Z.hoehe, dreh: Z.dreh }, nach: nach, start: performance.now(), dauer: 2600 };
+      fliegeKamera(a, sofort);
     }
     function stoppeRundflug() {
       if (Z.rundflug) { clearInterval(Z.rundflug); Z.rundflug = null; buehne.classList.remove("uni-im-flug"); }
       bFlug.lastChild.textContent = "Rundflug";
+      bFlug.querySelector("svg").innerHTML = ICON.flug;
+      bFlug.classList.remove("an");
     }
     function eingabe() { Z.letzteEingabe = performance.now(); buehne.classList.add("uni-benutzt"); }
     bZurueck.addEventListener("click", function () { stoppeRundflug(); eingabe(); fliege((Z.ansicht + ANSICHTEN.length - 1) % ANSICHTEN.length); });
@@ -977,28 +1258,106 @@
       eingabe();
       buehne.classList.add("uni-im-flug");
       bFlug.lastChild.textContent = "Stopp";
-      /* der Rundflug lässt das Hineinfallen aus */
-      function naechste() { var j = (Z.ansicht + 1) % ANSICHTEN.length; return ANSICHTEN[j].fall ? (j + 1) % ANSICHTEN.length : j; }
+      bFlug.querySelector("svg").innerHTML = ICON.pause;
+      bFlug.classList.add("an");
+      /* der Rundflug lässt Größenvergleich und Hineinfallen aus */
+      function naechste() {
+        var j = (Z.ansicht + 1) % ANSICHTEN.length;
+        while (ANSICHTEN[j].fall || ANSICHTEN[j].groesse) j = (j + 1) % ANSICHTEN.length;
+        return j;
+      }
       fliege(naechste());
       Z.rundflug = setInterval(function () { fliege(naechste()); }, 11000);
-    });
-    bVoll.addEventListener("click", function () {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else buehne.requestFullscreen().catch(function () {});
     });
     linsenRegler.addEventListener("input", function () { Z.versatz = +linsenRegler.value; eingabe(); stoppeRundflug(); hilfeNeu = true; });
     bHinter.addEventListener("click", function () {
       galBasisAus(kameraAus(Z.r, Z.hoehe, Z.dreh)); Z.versatz = 0; linsenRegler.value = "0";
       eingabe(); stoppeRundflug(); hilfeNeu = true;
     });
+    zoomRein.addEventListener("click", function () { stoppeRundflug(); eingabe(); zoom(1 / 1.25); });
+    zoomRaus.addEventListener("click", function () { stoppeRundflug(); eingabe(); zoom(1.25); });
+    mitteKnopf.addEventListener("click", function () { stoppeRundflug(); eingabe(); fliegeKamera(ANSICHTEN[Z.ansicht]); });
+    /* hinter dem Horizont: das Bild bleibt am Horizont stehen, ein Hinweis erklärt es */
+    var innenHinweis = el("div", "loch-innen");
+    innenHinweis.innerHTML = '<div><p class="loch-innen-titel">Hinter dem Horizont</p><p>Kein Licht und kein Funkspruch kommt von hier noch nach draußen. ' +
+      'Was du hier sehen würdest, rechnet das Modell nicht mehr. Deine Uhr und dein Körper laufen weiter.</p></div>';
+    buehne.insertBefore(innenHinweis, info);   // unter Infotafel und Knöpfen
+
+    /* ----- Vollbild: Rahmen (Bühne + Leiste) wie beim Spielplatz ----- */
+    function echtesVollbild() { return (document.fullscreenElement || document.webkitFullscreenElement) === rahmen; }
+    function imVollbild() { return echtesVollbild() || rahmen.classList.contains("spiel-vollbild"); }
+    function ersatzVollbild(an) {
+      rahmen.classList.toggle("spiel-vollbild", an);
+      document.documentElement.classList.toggle("spiel-vollbild-offen", an);
+      nachVollbild();
+    }
+    function vollbild() {
+      if (echtesVollbild()) {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        return;
+      }
+      if (rahmen.classList.contains("spiel-vollbild")) { ersatzVollbild(false); return; }
+      var anfrage = rahmen.requestFullscreen || rahmen.webkitRequestFullscreen;
+      if (!anfrage) { ersatzVollbild(true); return; }
+      try {
+        var r = anfrage.call(rahmen);
+        if (r && r.catch) r.catch(function () { ersatzVollbild(true); });
+      } catch (e) { ersatzVollbild(true); }
+    }
+    function nachVollbild() {
+      var an = imVollbild();
+      vollEcke.setAttribute("aria-label", an ? "Vollbild beenden" : "Vollbild");
+      vollEcke.title = an ? "Vollbild beenden" : "Vollbild";
+      vollEcke.classList.toggle("an", an);
+      platzBald();
+      try { buehne.focus({ preventScroll: true }); } catch (e) {}
+    }
+    vollEcke.addEventListener("click", vollbild);
+    document.addEventListener("fullscreenchange", nachVollbild);
+    document.addEventListener("webkitfullscreenchange", nachVollbild);
+
+    /* ----- Platz: Infotafel und Körpertafel enden über den Tafeln unten;
+       Bereiche, die Tafeln im Bild verdecken (für die Schilder) ----- */
+    var hindernisse = [], platzGeplant = false;
+    function rechteck(e) {
+      if (!e.offsetParent) return null;
+      var a = e.getBoundingClientRect(), b = buehne.getBoundingClientRect();
+      return { l: a.left - b.left, r: a.right - b.left, o: a.top - b.top, u: a.bottom - b.top };
+    }
+    function platz() {
+      platzGeplant = false;
+      var ueber = getComputedStyle(leiste).position === "absolute";
+      var links = fallModus() ? tFall : tDarst;
+      info.style.maxHeight = ""; tKoerper.style.maxHeight = "";
+      if (ueber) {
+        var l = links.getBoundingClientRect(), i = info.getBoundingClientRect();
+        info.style.maxHeight = Math.max(110, l.top - i.top - 12) + "px";
+        if (fallModus()) {
+          var m = tMasse.getBoundingClientRect(), k = tKoerper.getBoundingClientRect();
+          tKoerper.style.maxHeight = Math.max(180, m.top - k.top - 12) + "px";
+        }
+      }
+      hindernisse = [info, vollEcke, zoomEcke, links, tDock, tMasse].map(rechteck).filter(function (h) {
+        return h && h.o < hoehe && h.u > 0;
+      });
+      hilfeNeu = true; vergleichNeu = true;
+    }
+    function platzBald() {
+      if (platzGeplant) return;
+      platzGeplant = true;
+      requestAnimationFrame(platz);
+    }
+    if (window.ResizeObserver) new ResizeObserver(platzBald).observe(leiste);
 
     /* ----- Ziehen, Mausrad, zwei Finger, Tasten ----- */
     var zeiger = {}, ziehen = false, pinchAbstand = 0;
     var cv = renderer.domElement;
     function begrenzeHoehe(h) { return Math.max(-1.5, Math.min(1.5, h)); }
     function zoom(faktor) {
+      if (ANSICHTEN[Z.ansicht].kamera) return;   /* Umlauf, Rand: fester Ort */
       if (fallModus()) {   /* beim Hineinfallen: Rad und zwei Finger verschieben den Abstand */
-        Z.fall.r = Math.max(F.R_ENDE, Math.min(F.R_START, Z.fall.r * faktor));
+        Z.fall.r = Math.max(rEnde(), Math.min(F.R_START, Z.fall.r * faktor));
         if (Z.fall.laeuft) { Z.fall.laeuft = false; fallKnoepfe(); }
         return;
       }
@@ -1028,7 +1387,7 @@
       var dx = ev.clientX - z.x, dy = ev.clientY - z.y;
       z.x = ev.clientX; z.y = ev.clientY;
       var k = 3.2 / Math.max(300, buehne.clientHeight);
-      if (fallModus()) {   /* umsehen */
+      if (blickModus()) {   /* umsehen */
         Z.fall.gier -= dx * k * 0.8;
         Z.fall.nick = Math.max(-1.35, Math.min(1.35, Z.fall.nick + dy * k * 0.8));
         eingabe(); return;
@@ -1054,15 +1413,17 @@
     }, { passive: false });
     buehne.addEventListener("keydown", function (ev) {
       var k = ev.key, ok = true;
-      if (ev.target.closest("input")) return;
-      if (fallModus()) {
+      if (ev.target.closest("input, select, button")) return;
+      if (k === "f" || k === "F") { vollbild(); return; }
+      if (k === "Escape" && rahmen.classList.contains("spiel-vollbild")) { ersatzVollbild(false); return; }
+      if (blickModus()) {
         if (k === "ArrowLeft") Z.fall.gier -= 0.08;
         else if (k === "ArrowRight") Z.fall.gier += 0.08;
         else if (k === "ArrowUp") Z.fall.nick = Math.min(1.35, Z.fall.nick + 0.06);
         else if (k === "ArrowDown") Z.fall.nick = Math.max(-1.35, Z.fall.nick - 0.06);
         else if (k === "+" || k === "=") zoom(1 / 1.1);
         else if (k === "-" || k === "_") zoom(1.1);
-        else if (k === " ") bFallen.click();
+        else if (k === " " && fallModus()) bFallen.click();
         else if (k === "PageDown") fliege((Z.ansicht + 1) % ANSICHTEN.length);
         else if (k === "PageUp") fliege((Z.ansicht + ANSICHTEN.length - 1) % ANSICHTEN.length);
         else return;
@@ -1100,9 +1461,11 @@
       breite = Math.max(1, buehne.clientWidth); hoehe = Math.max(1, buehne.clientHeight);
       renderer.setSize(breite, hoehe);
       svg.setAttribute("viewBox", "0 0 " + breite + " " + hoehe);
+      vSvg.setAttribute("viewBox", "0 0 " + breite + " " + hoehe);
       Object.keys(SCH).forEach(function (k) { SCH[k].zuKurz = false; });
       zielGroessen();
       hilfeNeu = true;
+      platzBald();
     }
     groesseAnpassen();
     if (window.ResizeObserver) new ResizeObserver(groesseAnpassen).observe(buehne);
@@ -1123,7 +1486,7 @@
     }
 
     /* ----- Hilfslinien und Schilder ----- */
-    var hilfeNeu = true, hilfeZeit = 0, hilfeStand = "";
+    var hilfeNeu = true, hilfeZeit = 0, hilfeStand = "", vergleichNeu = true, vergleichStand = "";
     function setzeSchild(s, x, y) { s.an = true; s.x = x; s.y = y; }
     function zuPx(nx, ny) { return [(nx + 1) / 2 * breite, (1 - ny) / 2 * hoehe]; }
     function suche(kam, aspekt, von, nach, n, pruef, opt) {
@@ -1208,31 +1571,85 @@
         }
       }
     }
-    /* Bereiche, die Infotafel und Einstellungen verdecken (Bühnen-Pixel) */
-    function tafel(e) {
-      if (!e.offsetParent) return null;
-      var a = e.getBoundingClientRect(), b = buehne.getBoundingClientRect();
-      return { l: a.left - b.left, r: a.right - b.left, o: a.top - b.top, u: a.bottom - b.top };
-    }
+    /* Schilder: weichen den Tafeln im Bild aus (hindernisse aus platz());
+       liegt der Punkt selbst unter einer Tafel, bleibt das Schild weg */
     function zeigeSchilder() {
-      var eng = breite < 640, ti = tafel(info), te = tafel(einst);
+      var eng = breite < 640, belegt = [];
       Object.keys(SCH).forEach(function (k) {
-        var s = SCH[k], text = eng || s.zuKurz ? s.kurz : s.lang, an = s.an && Z.hilfe && text !== "";
+        var s = SCH[k], text = eng || s.zuKurz ? s.kurz : s.lang, an = s.an && Z.hilfe && text !== "" && erlaubt(k);
+        var grenzeL = 4, grenzeR = breite - 4, verdeckt = false;
+        if (an) hindernisse.forEach(function (h) {
+          if (s.y < h.o - 12 || s.y > h.u + 12) return;
+          if (s.x >= h.l && s.x <= h.r) verdeckt = true;
+          else if (h.r < s.x) grenzeL = Math.max(grenzeL, h.r + 4);
+          else grenzeR = Math.min(grenzeR, h.l - 4);
+        });
+        an = an && !verdeckt;
         s.el.style.visibility = an ? "visible" : "hidden";
         if (!an) return;
         if (s.text.textContent !== text) { s.text.textContent = text; s.breite = 0; }
         s.el.style.transform = "translate(" + s.x.toFixed(1) + "px," + s.y.toFixed(1) + "px)";
-        if (/ohne-punkt/.test(s.el.className)) return;
-        var w = s.breite || (s.breite = s.text.offsetWidth + 18);
-        var grenzeL = 4, grenzeR = breite - 4;
-        if (ti && s.y > ti.o - 12 && s.y < ti.u + 12 && s.x > ti.r) grenzeL = ti.r + 4;
-        if (te && s.y > te.o - 12 && s.y < te.u + 12 && s.x < te.l) grenzeR = te.l - 4;
-        var passtR = s.x + w < grenzeR, passtL = s.x - w > grenzeL;
-        if (!passtR && !passtL && !s.zuKurz && s.kurz !== s.lang) s.zuKurz = true;   // passt nirgends: Kurztext
-        var links = s.links ? passtL || !passtR : !passtR && passtL;
-        s.el.classList.toggle("links", links);
+        var w = s.breite || (s.breite = s.text.offsetWidth + 18), tw = w - 18, box;
+        /* Fläche des Textes (Schild-Text sitzt 0,7rem über dem Punkt) */
+        if (/ohne-punkt/.test(s.el.className)) box = { l: s.x - tw / 2, r: s.x + tw / 2, o: s.y - 11, u: s.y + 11 };
+        else {
+          var passtR = s.x + w < grenzeR, passtL = s.x - w > grenzeL;
+          if (!passtR && !passtL && !s.zuKurz && s.kurz !== s.lang) s.zuKurz = true;   // passt nirgends: Kurztext
+          var links = s.links ? passtL || !passtR : !passtR && passtL;
+          s.el.classList.toggle("links", links);
+          var l = links ? s.x - 12 - tw : s.x + 6;
+          box = { l: l, r: l + tw, o: s.y - 21, u: s.y };
+        }
+        /* überdeckt es ein schon gesetztes Schild, bleibt es weg */
+        if (belegt.some(function (b) { return box.l < b.r - 2 && box.r > b.l + 2 && box.o < b.u - 2 && box.u > b.o + 2; })) {
+          s.el.style.visibility = "hidden"; return;
+        }
+        belegt.push(box);
       });
       hilfeEbene.classList.toggle("an", Z.hilfe);
+      svg.style.display = erlaubt("kreise") ? "" : "none";
+    }
+
+    /* Größenvergleich: Kreisradius wie beim Horizont-Kreis aus dem
+       Sehwinkel asin(R/r); Beschriftung an der ersten freien Stelle */
+    var RING_WINKEL = [-90, -60, -120, -35, -145, -15, -165, 25, 155, 60, 120, 90];
+    function zeigeVergleich() {
+      var an = Z.vergleich && !fallModus();
+      vergleichEbene.classList.toggle("an", an);
+      if (!an) return;
+      var stand = [Z.r.toFixed(3), Z.fall.masse, breite, hoehe, hindernisse.length, Z.hilfe, hilfeStand].join("|");
+      if (!vergleichNeu && stand === vergleichStand) return;
+      vergleichNeu = false; vergleichStand = stand;
+      var rsKm = masseDaten().rsKm, cx = breite / 2, cy = hoehe / 2, pxProTan = hoehe / 2 / TAN;
+      /* auch den sichtbaren Schildern ausweichen (Stand vom letzten Bild) */
+      var frei = hindernisse.slice();
+      if (Z.hilfe) Object.keys(SCH).forEach(function (k) {
+        var s = SCH[k];
+        if (!s.an || s.el.style.visibility !== "visible") return;
+        var w = s.breite || 120, links = s.el.classList.contains("links"), mittig = /ohne-punkt/.test(s.el.className);
+        var l = mittig ? s.x - w / 2 : links ? s.x - w : s.x - 6;
+        frei.push({ l: l, r: l + w + 6, o: s.y - 30, u: s.y + 8 });
+      });
+      ringe.forEach(function (ring, j) {
+        var R = REFERENZEN[j].r / rsKm, da = R < Z.r * 0.92;
+        var rp = da ? Math.tan(Math.asin(R / Z.r)) * pxProTan : 0;
+        da = da && rp > 4 && rp < Math.hypot(breite, hoehe) / 2;
+        ring.kreis.style.display = da ? "" : "none";
+        if (ring.text.textContent !== REFERENZEN[j].bild) ring.text.textContent = REFERENZEN[j].bild;
+        if (!da) { ring.text.style.visibility = "hidden"; return; }
+        ring.kreis.setAttribute("cx", cx); ring.kreis.setAttribute("cy", cy); ring.kreis.setAttribute("r", rp.toFixed(1));
+        var w = ring.text.offsetWidth || 120, h = ring.text.offsetHeight || 24, ort = null;
+        for (var i = 0; i < RING_WINKEL.length && !ort; i++) {
+          var a = RING_WINKEL[i] * Math.PI / 180, x = cx + rp * Math.cos(a), y = cy + rp * Math.sin(a);
+          /* Schild sitzt mittig über dem Punkt */
+          var l = x - w / 2, r = x + w / 2, o = y - h - 4, u = y;
+          if (l < 6 || r > breite - 6 || o < 6 || u > hoehe - 6) continue;
+          var ok = frei.every(function (hd) { return r < hd.l || l > hd.r || u < hd.o || o > hd.u; });
+          if (ok) { ort = [x, y]; frei.push({ l: l, r: r, o: o, u: u }); }
+        }
+        ring.text.style.visibility = ort ? "visible" : "hidden";
+        if (ort) ring.text.style.transform = "translate(" + ort[0].toFixed(1) + "px," + ort[1].toFixed(1) + "px) translate(-50%, calc(-100% - 4px))";
+      });
     }
 
     /* Galaxie: fest im Raum. Ihre Lage merkt sich galBasisAus (genau hinter
@@ -1246,58 +1663,69 @@
       return { richt: richt, e1: e1, e2: e2 };
     }
 
-    /* ----- Anzeige unten links ----- */
-    var altAnzeige = "";
+    /* ----- Abstand im Steckbrief (in r_s und in km bei der gewählten Masse) ----- */
     function aktualisiereAnzeige() {
-      var grad = Math.round(Z.hoehe * 180 / Math.PI);
-      var lage = grad === 0 ? "genau in der Ebene der Scheibe" : Math.abs(grad) + "° " + (grad > 0 ? "über" : "unter") + " der Scheibe";
-      if (!Z.scheibe) lage = "";
-      var m = F.MASSEN[Z.fall.masse], km = Z.r * RS_KM_SONNE * m.M, sgr;
-      if (km < 1e6) sgr = tausender(km) + " km";
-      else if (km < 1e9) sgr = tausender(km / 1e6) + " Mio. km";
-      else if (km < 1e12) sgr = tausender(km / 1e9) + " Mrd. km";
-      else sgr = zahl(km / 9.461e12, 2) + " Lichtjahre";
-      var html = "Abstand " + (Z.r < 10 ? zahl(Z.r, 1) : Math.round(Z.r)) + " r<sub>s</sub>" + (lage ? " · " + lage : "") +
-        "|bei " + (m.id === "stellar" ? "10 Sonnenmassen" : m.name) + ": " + sgr;
-      if (html !== altAnzeige) {
-        altAnzeige = html;
-        var t = html.split("|");
-        abstandText.innerHTML = t[0];
-        sgrText.textContent = t[1];
-      }
+      var km = Z.r * masseDaten().rsKm;
+      setze(sb3.dd, (Z.r < 10 ? zahl(Z.r, 1) : Math.round(Z.r)) + "&nbsp;r<sub>s</sub> · " + laengeHtml(km));
     }
 
-    /* ----- Hineinfallen: Körpertafel und Werte ----- */
+    /* ----- Hineinfallen: Werte, Körpertafel, Gezeiten-Messleiste ----- */
+    /* Zug als Gewicht mit Alltagsvergleich */
+    function gewichtText(kg) {
+      var w = kg < 0.001 ? "weniger als 1 g" : kg < 1 ? F.zahlHtml(Math.max(1, Math.round(kg * 1000))) + "&nbsp;g" :
+        kg < 1000 ? F.zahlHtml(kg < 10 ? +kg.toFixed(1) : Math.round(kg)) + "&nbsp;kg" : zahl(kg / 1000, 1) + "&nbsp;t";
+      /* größte Einheit, von der es mindestens etwa eine ist */
+      var E = [[1000, "ein Kleinwagen", "Kleinwagen"], [75, "ein Erwachsener", "Erwachsene"], [18, "ein Kasten Wasser", "Kästen Wasser"],
+        [1, "eine Flasche Wasser", "Flaschen Wasser"], [0.1, "eine Tafel Schokolade", "Tafeln Schokolade"]], wie = "";
+      for (var i = 0; i < E.length && kg >= 0.02; i++) {
+        if (kg / E[i][0] < 0.75) continue;
+        var n = Math.round(kg / E[i][0]);
+        wie = "so viel wie " + (n <= 1 ? E[i][1] : "etwa " + n + "&nbsp;" + E[i][2]);
+        break;
+      }
+      return [w, wie];
+    }
     var fallText = { zeit: 0 };
     function setze(e, html) { if (e._html !== html) { e._html = html; e.innerHTML = html; } }
     function zeigeFall(t, dt) {
-      var tab = fallTabelle(), z = tab.zustand(Z.fall.r), m = F.MASSEN[Z.fall.masse];
+      var tab = fallTabelle(), z = tab.zustand(Z.fall.r);
       if (!U.wenigBewegung) Z.fall.drehung += dt * 0.35;
       var mass = koerper ? koerper.zeige(z, Z.fall.drehung) : null;
       if (mass) {
         koerperMass.style.height = mass.px.toFixed(1) + "px";
         setze(koerperMassText, (mass.meter >= 1 ? F.zahlHtml(mass.meter) : String(+mass.meter.toPrecision(1)).replace(".", ",")) + "&nbsp;m");
+        setze(koerperLaenge, "Länge " + (mass.laenge < 10 ? zahl(mass.laenge, 1) : F.zahlHtml(Math.round(mass.laenge))) + "&nbsp;m");
       }
-      if (!Z.fall.zieht) fallRegler.value = String(Math.round(1000 * (Math.log(Z.fall.r) - LN_A) / (LN_B - LN_A)));
+      if (!Z.fall.zieht) fallRegler.value = String(Math.round(1000 * anteil(Z.fall.r)));
       if (t - fallText.zeit < 90) return;
       fallText.zeit = t;
-      var amEnde = Z.fall.r <= F.R_ENDE + 1e-6;
-      setze(wAbstand, F.zahlHtml(z.r) + "&nbsp;r<sub>s</sub> = " + F.zahlHtml(z.km) + "&nbsp;km");
-      setze(wTempo, Math.round(z.beta * 100) + "&nbsp;% der Lichtgeschw.");
-      setze(wGezeit, z.stufe ? "zerrissen" : F.zahlHtml(z.deltaG) + "&nbsp;g Unterschied");
-      setze(wUhr, F.zeit(z.tau));
-      setze(wFern, amEnde ? "läuft ewig weiter" : F.zeit(z.fern));
-      var st;
-      if (z.stufe === 2) st = "Spaghettifizierung: Auch die Einzelteile reißen und werden zu langen, dünnen Fäden gezogen, längs gedehnt und quer gestaucht.";
-      else if (z.stufe === 1) st = "Dein Körper reißt. Die Teile fliegen frei weiter: Was näher am Loch ist, fällt schneller.";
-      else if (amEnde) st = "Du überquerst den Horizont und spürst nichts Besonderes. Zerrissen wirst du erst " + F.zeit(tab.nachHorizont) + " später, weit innen.";
-      else if (z.deltaG < 0.01) st = "Du spürst nichts: Im freien Fall bist du schwerelos.";
-      else if (z.deltaG < 0.3) st = "Ein leichtes Ziehen an Kopf und Füßen.";
-      else if (z.deltaG < 3) st = "Unangenehm: als hinge ein schweres Gewicht an deinen Füßen.";
-      else st = "Lebensgefährlich: Kopf und Füße werden mit " + F.zahlHtml(Math.round(z.zugKg)) + "&nbsp;kg Zug auseinandergezogen.";
-      if (amEnde && z.stufe) st += " Die Reste erreichen den Horizont.";
+      var amEnde = amEndeFall();
+      setze(wAbstand, F.zahlHtml(z.r) + "&nbsp;r<sub>s</sub><small>" + laengeHtml(z.km) + "</small>");
+      setze(wTempo, z.innen ? "–<small>innen steht nichts still</small>" : Math.round(z.beta * 100) + "&nbsp;%<small>der Lichtgeschw.</small>");
+      setze(wUhr, F.zeit(z.tau) + "<small>seit dem Start</small>");
+      /* Zweite Uhr: wie ein ferner Beobachter deine Uhr laufen sieht
+         (friert am Horizont ein), darunter seine eigene Uhr */
+      var faktor = z.langsamer < 10 ? zahl(z.langsamer, 1) : F.zahlHtml(Math.round(z.langsamer));
+      setze(wFern, z.innen ? "steht still<small>man sieht dich nie hineinfallen</small>" :
+        amEnde ? "steht still<small>deine Uhr friert am Horizont ein</small>" :
+        faktor + "×&nbsp;langsamer<small>Uhr dort: " + F.zeit(z.fern) + " seit dem Start</small>");
+      /* Messleiste: log. von 0,001 g bis zum Reißen (90 %), danach ganz rechts */
+      meterZeiger.style.left = (z.stufe ? 100 : meterOrt(z.zugKg) * 100).toFixed(1) + "%";
+      setze(meterText, z.stufe ? "Die Kraft war größer als etwa eine Tonne: <b>gerissen</b>" :
+        (function (g) { return "Zug wie ein Gewicht von <b>" + g[0] + "</b> an den Füßen" + (g[1] ? "<small>" + g[1] + "</small>" : ""); })(gewichtText(z.zugKg)));
+      var chip, st, lage = "ok";
+      if (z.stufe === 2) { chip = "Spaghetti"; lage = "rot"; st = "Auch die Einzelteile reißen und werden zu langen, dünnen Fäden: längs gedehnt, quer gestaucht."; }
+      else if (z.stufe === 1) { chip = "zerrissen"; lage = "rot"; st = "Dein Körper ist gerissen. Was näher am Loch ist, fällt schneller, darum fliegen die Teile auseinander."; }
+      else if (z.innen && z.deltaG < 0.3) { chip = "hinter dem Horizont"; st = "Es gibt kein Zurück mehr: Selbst Licht fällt hier nur noch nach innen. Trotzdem spürst du noch nichts. Zerrissen wirst du in " + F.zeit(z.bisReissen) + "."; }
+      else if (z.deltaG < 0.01) { chip = "schwerelos"; st = "Du spürst nichts: Im freien Fall bist du schwerelos, und die Gezeiten sind noch zu schwach."; }
+      else if (z.deltaG < 0.3) { chip = "leichtes Ziehen"; st = "Füße und Kopf werden ganz leicht auseinandergezogen."; }
+      else if (z.deltaG < 3) { chip = "unangenehm"; lage = "warn"; st = "Das Ziehen wird unangenehm, aber noch nicht gefährlich."; }
+      else { chip = "lebensgefährlich"; lage = "warn"; st = "Gelenke und Wirbelsäule halten das nicht mehr lange aus."; }
+      if (z.innen && !z.stufe && z.deltaG >= 0.3) st = "Hinter dem Horizont. " + st + " Zerrissen wirst du in " + F.zeit(z.bisReissen) + ".";
+      if (amEnde && z.stufe) st += z.innen ? " Kurz danach erreichen die Reste die Mitte des Lochs. Was dort geschieht, kann keine heutige Theorie sagen." : " Die Reste erreichen den Horizont.";
+      setze(kChip, chip);
       setze(koerperStatus, st);
-      koerperTafel.classList.toggle("gefahr", z.stufe > 0 || z.deltaG >= 3);
+      if (tKoerper.dataset.lage !== lage) tKoerper.dataset.lage = lage;
     }
 
     /* ----- Hauptschleife ----- */
@@ -1310,14 +1738,16 @@
       if (!Z.sichtbar || document.hidden) return;
       messe(dtMs);
 
-      var imFall = fallModus();
+      var imFall = fallModus(), ansicht = ANSICHTEN[Z.ansicht];
       if (imFall && Z.fall.laeuft) {
-        /* Zeitraffer: gleichmäßig in ln r, am Ende etwas langsamer */
-        var lr = Math.log(Z.fall.r);
-        Z.fall.r = Math.exp(lr - dt * 0.24 * (0.4 + 0.6 * Math.min(1, lr / 3)));
-        if (Z.fall.r <= F.R_ENDE) { Z.fall.r = F.R_ENDE; Z.fall.laeuft = false; fallKnoepfe(); }
+        /* Zeitraffer: gleichmäßig in ln r, am Ende etwas langsamer;
+           hinter dem Horizont schneller (dort ändert sich das Bild nicht) */
+        var lr = Math.log(Z.fall.r), re = rEnde();
+        Z.fall.r = Math.exp(lr - dt * (lr > 0 ? 0.24 * (0.4 + 0.6 * Math.min(1, lr / 3)) : 0.9));
+        if (Z.fall.r <= re) { Z.fall.r = re; Z.fall.laeuft = false; fallKnoepfe(); }
       }
-      if (imFall) {
+      buehne.classList.toggle("loch-ist-innen", imFall && Z.fall.r < 1);
+      if (imFall || ansicht.kamera) {
         /* nichts weiter: die Kamera folgt dem Fall */
       } else if (Z.flug) {
         var p = Math.min(1, (t - Z.flug.start) / Z.flug.dauer);
@@ -1332,12 +1762,28 @@
         Z.dreh += Z.drehV * dt; Z.drehV *= Math.exp(-dt * 3);
         if (!U.wenigBewegung && !Z.galaxie && t - Z.letzteEingabe > 6000) Z.dreh += dt * 0.025;
       }
-      if (!U.wenigBewegung) Z.zeit += dt * ZEITFAKTOR;
+      /* Zeit in r_s/c: Scheibe und Umlaufbahn laufen im selben Takt */
+      var dZeit = U.wenigBewegung ? 0 : dt * ZEITFAKTOR * (Z.zeitraffer ? 5 : 1);
+      Z.zeit += dZeit;
 
-      var kam = imFall ? fallKamera(Z.fall.r, Z.fall.gier, Z.fall.nick) : kameraAus(Z.r, Z.hoehe, Z.dreh);
-      /* Geschwindigkeit der Kamera gegenüber ruhenden Beobachtern */
-      var beta = imFall && Z.linse ? Math.sqrt(1 / Z.fall.r) : 0, gamma = 1 / Math.sqrt(1 - beta * beta);
-      uniforms.uBeta.value.set(-FALL_N[0] * beta, -FALL_N[1] * beta, -FALL_N[2] * beta);
+      /* Kamera und ihre Geschwindigkeit gegenüber ruhenden Beobachtern
+         (Fall: β = √(1/r), Kreisbahn: β = √(0,5/(r − 1)), Rand: steht) */
+      var kam, beta = 0, bRicht = [0, 0, 0];
+      if (imFall) {
+        var rKam = Math.max(Z.fall.r, F.R_ENDE);   // hinter dem Horizont bleibt das Bild am Horizont stehen
+        kam = fallKamera(rKam, Z.fall.gier, Z.fall.nick);
+        beta = Z.linse ? Math.sqrt(1 / rKam) : 0; bRicht = mul(FALL_N, -1);
+      } else if (ansicht.kamera === "umlauf") {
+        Z.phi -= Math.sqrt(0.5 / Math.pow(ansicht.r, 3)) * dZeit;
+        var u = umlaufOrt(ansicht, Z.phi);
+        kam = blickKamera(u.pos, Z.fall.gier, Z.fall.nick);
+        beta = Z.linse ? Math.sqrt(0.5 / (ansicht.r - 1)) : 0; bRicht = u.t;
+      } else if (ansicht.kamera === "rand") {
+        var h0 = ansicht.hoehe * Math.PI / 180, w0 = ansicht.dreh * Math.PI / 180;
+        kam = blickKamera([ansicht.r * Math.cos(h0) * Math.sin(w0), ansicht.r * Math.sin(h0), ansicht.r * Math.cos(h0) * Math.cos(w0)], Z.fall.gier, Z.fall.nick);
+      } else kam = kameraAus(Z.r, Z.hoehe, Z.dreh);
+      var gamma = 1 / Math.sqrt(1 - beta * beta);
+      uniforms.uBeta.value.set(bRicht[0] * beta, bRicht[1] * beta, bRicht[2] * beta);
       uniforms.uGamma.value = gamma;
       uniforms.uKamPos.value.fromArray(kam.pos);
       uniforms.uKamR.value.fromArray(kam.rechts);
@@ -1351,8 +1797,8 @@
       uniforms.uGalaxie.value = Z.galaxie ? 1 : 0;
       /* Belichtung: ohne Scheibe etwas heller; beim Hineinfallen wie eine
          Kamera mit Belichtungsautomatik, weil vorn alles blauverschoben ist */
-      var bel = Z.scheibe ? 1.0 : 1.15;
-      if (imFall) {
+      var bel = Z.scheibe ? 1.0 : 1.15, auto = imFall || !!ansicht.kamera;
+      if (auto) {
         if (messZaehler++ % 10 === 0) {
           /* hellste 25 % des Messbilds sollen etwa bei 0,9 liegen */
           var aA = uniforms.uAufl.value.clone(), aP = uniforms.uPix.value;
@@ -1374,7 +1820,7 @@
         Z.autoBel *= Math.pow((Z.belZiel || 1) / Z.autoBel, Math.min(1, dt * 3));
         bel = Z.autoBel;
       }
-      if (imFall) endMat.uniforms.uBelichtung.value = bel;
+      if (auto) endMat.uniforms.uBelichtung.value = bel;
       else endMat.uniforms.uBelichtung.value += (bel - endMat.uniforms.uBelichtung.value) * Math.min(1, 1 - Math.exp(-dt * 4));
       uniforms.uBelichtung.value = endMat.uniforms.uBelichtung.value;
       if (Z.galaxie) {
@@ -1407,6 +1853,16 @@
       }
       zeichne(endMat, null);
 
+      /* Schärfe des Event Horizon Telescope: Auflösung ≈ 20 µas bei einem
+         Ring von 42 µas Durchmesser (M87*, 2019) → Gauß-Unschärfe mit
+         Halbwertsbreite ≈ 0,95 Schattenradien, σ = HWB/2,355 ≈ 0,4 · r_Schatten */
+      var unschaerfe = Z.eht && !imFall ? 0.4 * Math.tan(schattenWinkel(Z.r)) * hoehe / 2 / TAN : 0;
+      if (Math.abs(unschaerfe - Z.unschaerfe) > 0.3 || (!unschaerfe && Z.unschaerfe)) {
+        Z.unschaerfe = unschaerfe;
+        cv.style.filter = unschaerfe ? "blur(" + unschaerfe.toFixed(1) + "px)" : "";
+        buehne.classList.toggle("loch-eht", !!unschaerfe);
+      }
+
       /* Beschriftungen: nur neu rechnen, wenn sich Blick oder Abstand
          geändert haben (die Drehung um die Achse ändert das Bild nicht) */
       if (imFall) { zeigeFall(t, dt); return; }
@@ -1417,6 +1873,7 @@
         berechneHilfe(kam);
       }
       zeigeSchilder();
+      zeigeVergleich();
       aktualisiereAnzeige();
     }
 
@@ -1426,7 +1883,8 @@
     fliege(erste, true);
     aktualisiereSchalter();
     requestAnimationFrame(bild);
-    buehne._loch = { Z: Z, hdr: hdr, uniforms: uniforms, ende: endMat.uniforms };   // für Tests (Konsole)
+    /* für Tests (Konsole): Zustand, Ansicht wählen, Masse wählen */
+    buehne._loch = { Z: Z, hdr: hdr, uniforms: uniforms, ende: endMat.uniforms, fliege: fliege, masse: waehleMasse };
   }
 
   document.addEventListener("DOMContentLoaded", function () {
