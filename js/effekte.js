@@ -122,15 +122,15 @@
       gebiet: "Quantenmechanik",
       titel: "Ein Wellenpaket",
       text: [
-        "In der Quantenmechanik wird ein Teilchen – etwa ein Elektron – durch eine Welle beschrieben, die Wellenfunktion ψ. Ein Wellenpaket ist nur in einem kleinen Bereich nennenswert groß: Dort hält sich das Teilchen am wahrscheinlichsten auf.",
-        "Die Zeichnung ist echt berechnet: eine Kosinuswelle unter einer Glockenkurve (gestrichelt). Je schmaler das Paket, desto mehr verschiedene Wellenlängen stecken darin – und desto ungenauer ist der Impuls des Teilchens bestimmt. Das ist die Heisenbergsche Unschärferelation."
+        "In der Quantenmechanik wird ein Teilchen (etwa ein Elektron) durch eine Welle beschrieben, die Wellenfunktion ψ. Ein Wellenpaket ist nur in einem kleinen Bereich nennenswert groß: Dort hält sich das Teilchen am wahrscheinlichsten auf.",
+        "Die Zeichnung ist echt berechnet: eine Kosinuswelle unter einer Glockenkurve (gestrichelt). Je schmaler das Paket, desto mehr verschiedene Wellenlängen stecken darin und desto ungenauer ist der Impuls des Teilchens bestimmt. Das ist die Heisenbergsche Unschärferelation."
       ]
     },
     doppelspalt: {
       gebiet: "Optik und Quantenphysik",
       titel: "Der Doppelspalt",
       text: [
-        "Von links laufen gerade Wellenfronten auf eine Wand mit zwei schmalen Spalten. Hinter jedem Spalt breitet sich eine Kreiswelle aus, und beide überlagern sich: Trifft Berg auf Berg, verstärken sie sich, trifft Berg auf Tal, löschen sie sich aus. Die Kurve am Schirm rechts zeigt die Helligkeit – helle und dunkle Streifen im Wechsel.",
+        "Von links laufen gerade Wellenfronten auf eine Wand mit zwei schmalen Spalten. Hinter jedem Spalt breitet sich eine Kreiswelle aus, und beide überlagern sich: Trifft Berg auf Berg, verstärken sie sich, trifft Berg auf Tal, löschen sie sich aus. Die Kurve am Schirm rechts zeigt die Helligkeit: helle und dunkle Streifen im Wechsel.",
         "Thomas Young bewies damit Anfang des 19. Jahrhunderts, dass Licht eine Welle ist. Die große Überraschung kam später: Schickt man einzelne Elektronen nacheinander durch zwei Spalte, baut sich Punkt für Punkt dasselbe Streifenmuster auf. Auch Materie verhält sich wie eine Welle."
       ]
     },
@@ -138,7 +138,7 @@
       gebiet: "Teilchenphysik",
       titel: "Ein Feynman-Diagramm",
       text: [
-        "Zwei Elektronen (e⁻) fliegen aufeinander zu und stoßen sich ab. Nach der Quantenelektrodynamik passiert das, indem sie ein Photon austauschen (γ, die Wellenlinie) – das Lichtteilchen überträgt die elektrische Kraft. Die Zeit läuft in der Zeichnung von links nach rechts.",
+        "Zwei Elektronen (e⁻) fliegen aufeinander zu und stoßen sich ab. Nach der Quantenelektrodynamik passiert das, indem sie ein Photon austauschen (γ, die Wellenlinie). Das Lichtteilchen überträgt die elektrische Kraft. Die Zeit läuft in der Zeichnung von links nach rechts.",
         "Richard Feynman erfand diese Bildersprache Ende der 1940er-Jahre. Jedes Diagramm steht für einen ganz bestimmten Term einer Rechnung, man kann die Bilder also wörtlich in Formeln übersetzen. 1965 erhielt Feynman für seine Arbeiten zur Quantenelektrodynamik den Nobelpreis."
       ]
     },
@@ -146,7 +146,7 @@
       gebiet: "Quantenmechanik",
       titel: "Die Schrödinger-Gleichung",
       text: [
-        "Die Grundgleichung der Quantenmechanik, aufgestellt 1926 von Erwin Schrödinger. Sie sagt, wie sich die Wellenfunktion ψ eines Teilchens mit der Zeit verändert – und spielt damit dieselbe Rolle wie Newtons F = m·a in der klassischen Mechanik.",
+        "Die Grundgleichung der Quantenmechanik, aufgestellt 1926 von Erwin Schrödinger. Sie sagt, wie sich die Wellenfunktion ψ eines Teilchens mit der Zeit verändert. Damit spielt sie dieselbe Rolle wie Newtons F = m·a in der klassischen Mechanik.",
         "ħ („h quer“) ist das reduzierte Plancksche Wirkungsquantum, eine winzige Naturkonstante von rund 10⁻³⁴ J·s. Ĥ, der Hamilton-Operator, steht für die Energie des Systems. Löst man die Gleichung für das Wasserstoffatom, erhält man genau die Energiestufen, die man im Licht leuchtender Gase misst."
       ],
       thema: "newton-axiome"
@@ -156,7 +156,7 @@
       titel: "E = mc²",
       text: [
         "Albert Einstein fand 1905 heraus, dass Masse und Energie zwei Seiten derselben Sache sind. Die Formel sagt, wie viel Energie E in einer Masse m steckt; c ist die Lichtgeschwindigkeit, knapp 300 000 Kilometer pro Sekunde.",
-        "Weil c² so riesig ist, steckt in wenig Masse enorm viel Energie: Ein einziges Gramm entspricht etwa 9 · 10¹³ Joule – so viel, wie ein großes Kraftwerk in gut einem Tag liefert. Die Sonne wandelt auf diese Weise jede Sekunde rund vier Millionen Tonnen Masse in Licht und Wärme um."
+        "Weil c² so riesig ist, steckt in wenig Masse enorm viel Energie: Ein einziges Gramm entspricht etwa 9 · 10¹³ Joule, so viel, wie ein großes Kraftwerk in gut einem Tag liefert. Die Sonne wandelt auf diese Weise jede Sekunde rund vier Millionen Tonnen Masse in Licht und Wärme um."
       ],
       thema: "energieerhaltung"
     },
@@ -172,8 +172,8 @@
       gebiet: "Himmelsmechanik",
       titel: "Das dritte Keplersche Gesetz",
       text: [
-        "Johannes Kepler entdeckte 1619: Das Quadrat der Umlaufzeit T eines Planeten ist proportional zur dritten Potenz seines mittleren Abstands a von der Sonne. Weiter draußen ist die Bahn also nicht nur länger – der Planet ist auch langsamer.",
-        "Beispiel Mars: Er ist 1,52-mal so weit von der Sonne entfernt wie die Erde, also ist T² = 1,52³ ≈ 3,5 und damit T ≈ 1,9 Erdjahre – tatsächlich braucht er 687 Tage. Im Modell nebenan hält sich jeder Asteroid an dieses Gesetz: Die inneren Brocken überholen die äußeren."
+        "Johannes Kepler entdeckte 1619: Das Quadrat der Umlaufzeit T eines Planeten ist proportional zur dritten Potenz seines mittleren Abstands a von der Sonne. Weiter draußen ist die Bahn also länger, und der Planet ist dort auch langsamer.",
+        "Beispiel Mars: Er ist 1,52-mal so weit von der Sonne entfernt wie die Erde, also ist T² = 1,52³ ≈ 3,5 und damit T ≈ 1,9 Erdjahre. Tatsächlich braucht er 687 Tage. Im Modell nebenan hält sich jeder Asteroid an dieses Gesetz: Die inneren Brocken überholen die äußeren."
       ],
       thema: "kepler"
     },
@@ -181,8 +181,8 @@
       gebiet: "Klassische Mechanik",
       titel: "Newtons Gravitationsgesetz",
       text: [
-        "Isaac Newton veröffentlichte 1687 die Erkenntnis, dass dieselbe Kraft, die einen Apfel fallen lässt, auch den Mond auf seiner Bahn hält. Zwei Massen m und M ziehen sich an – umso schwächer, je weiter sie voneinander entfernt sind: Bei doppeltem Abstand r bleibt nur ein Viertel der Kraft.",
-        "G ist die Gravitationskonstante, 6,67 · 10⁻¹¹ N·m²/kg² – eine winzige Zahl. Deshalb spürst du die Anziehung zwischen zwei Menschen nicht, wohl aber die der riesigen Erde."
+        "Isaac Newton veröffentlichte 1687 die Erkenntnis, dass dieselbe Kraft, die einen Apfel fallen lässt, auch den Mond auf seiner Bahn hält. Zwei Massen m und M ziehen sich an, umso schwächer, je weiter sie voneinander entfernt sind: Bei doppeltem Abstand r bleibt nur ein Viertel der Kraft.",
+        "G ist die Gravitationskonstante, 6,67 · 10⁻¹¹ N·m²/kg², eine winzige Zahl. Deshalb spürst du die Anziehung zwischen zwei Menschen nicht, wohl aber die der riesigen Erde."
       ],
       thema: "gravitation"
     }
@@ -293,7 +293,10 @@
       eintraege.forEach(function (eintrag) {
         if (eintrag.isIntersecting) {
           eintrag.target.classList.add("sichtbar");
-          beobachter.unobserve(eintrag.target);
+        } else {
+          /* Wieder verstecken, sobald es aus dem Bild ist: so fliegt es
+             bei jedem erneuten Hinscrollen wieder herein (Wunsch 2026-11-28) */
+          eintrag.target.classList.remove("sichtbar");
         }
       });
     }, { rootMargin: "0px 0px -8% 0px" });
@@ -538,7 +541,8 @@
      --------------------------------------------------------------------- */
   function baueLeseFortschritt() {
     var b = document.body;
-    if (!b.hasAttribute("data-thema")) return;
+    /* Themenseiten und (seit 2026-11-28) die Startseite (erkennbar am .hero) */
+    if (!b.hasAttribute("data-thema") && !document.querySelector(".hero")) return;
     var balken = el("div", "lese-fortschritt");
     balken.setAttribute("aria-hidden", "true");
     b.append(balken);
@@ -560,6 +564,148 @@
     setze();
   }
 
+  /* Rand-Leuchten der Bereichs-Karten (Startseite; Wunsch des Betreibers
+     2026-11-27, nach „BorderGlow“ von React Bits, MIT, in Vanilla-JS
+     nachgebaut). Der Rand leuchtet in der Bereichsfarbe dort, wo die Maus
+     ihm am nächsten ist. Großer Auslöseradius: schon ab ca. 160 px innerhalb
+     und 80 px außerhalb der Karte, volle Stärke ab 40 px. Stärke --rl-naehe (0–1), Lage --rl-x/y. */
+  function baueRandLeuchten() {
+    var karten = Array.prototype.slice.call(document.querySelectorAll(".bereich-karte"));
+    if (karten.length === 0) return;
+    if (!window.matchMedia || !window.matchMedia("(hover: hover)").matches) return;
+    var INNEN = 160, AUSSEN = 80, VOLL = 40;   // px
+    karten.forEach(function (k) {
+      k.classList.add("rand-leuchten");
+      var s = document.createElement("span");
+      s.className = "rand-licht";
+      s.setAttribute("aria-hidden", "true");
+      k.append(s);
+    });
+    var wartet = false, mx = 0, my = 0;
+    function rechne() {
+      wartet = false;
+      karten.forEach(function (k) {
+        var r = k.getBoundingClientRect();
+        var x = mx - r.left, y = my - r.top;
+        /* Abstand zum nächsten Rand: negativ innen, positiv außen */
+        var dx = Math.max(-x, x - r.width), dy = Math.max(-y, y - r.height);
+        var d = (dx > 0 || dy > 0) ? Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) : Math.max(dx, dy);
+        var n;
+        if (d < 0) n = Math.min(1, Math.max(0, (INNEN + d) / (INNEN - VOLL)));
+        else n = Math.max(0, 1 - Math.max(0, d - VOLL) / AUSSEN);
+        k.style.setProperty("--rl-naehe", n.toFixed(3));
+        if (n > 0) {
+          k.style.setProperty("--rl-x", x.toFixed(1) + "px");
+          k.style.setProperty("--rl-y", y.toFixed(1) + "px");
+        }
+      });
+    }
+    document.addEventListener("pointermove", function (ev) {
+      mx = ev.clientX; my = ev.clientY;
+      if (!wartet) { wartet = true; requestAnimationFrame(rechne); }
+    });
+    document.addEventListener("pointerleave", function () {
+      karten.forEach(function (k) { k.style.setProperty("--rl-naehe", "0"); });
+    });
+  }
+
+  /* Ebenen-Leiter der Startseite (Wunsch des Betreibers 2026-11-27):
+     Schalter „für alle | fürs Studium“ setzt localStorage "modus" (wie
+     die Reiter in js/seite.js). Ein Punkt wandert von Karte zu Karte
+     (nur innerhalb der gewählten Gruppe), die aktive Karte spielt ihre
+     Vorschau. Maus oder Tastatur auf einer Karte übernimmt. */
+  function baueEbenenLeiter() {
+    var leiter = document.querySelector(".aufbau");
+    var schalter = document.querySelector(".ebenen-schalter");
+    if (!leiter || !schalter) return;
+    var karten = Array.prototype.slice.call(leiter.querySelectorAll(".aufbau-ebene"));
+    var hinweis = document.querySelector(".ebenen-hinweis");
+    var knoepfe = Array.prototype.slice.call(schalter.querySelectorAll("button"));
+    var aktiv = -1, sichtbar = false, gehalten = false, takt = null;
+    var TEXTE = {
+      laie: "Gemerkt: Themen öffnen bei dir ab jetzt mit „Verstehen“.",
+      studium: "Gemerkt: Themen öffnen bei dir ab jetzt mit „Vertiefung“."
+    };
+
+    function ballWurf(karte) {        // Ball folgt der Wurfparabel
+      var ball = karte.querySelector(".v-ball");
+      if (!ball) return;
+      var start = null;
+      function schritt(t) {
+        if (start === null) start = t;
+        var u = Math.min(1, (t - start) / 1600), v = 1 - u;
+        ball.setAttribute("cx", (v * v * 14 + 2 * v * u * 80 + u * u * 146).toFixed(1));
+        ball.setAttribute("cy", (v * v * 50 + 2 * v * u * -22 + u * u * 50).toFixed(1));
+        if (u < 1 && karte.classList.contains("aktiv")) requestAnimationFrame(schritt);
+      }
+      requestAnimationFrame(schritt);
+    }
+    function setze(i) {
+      if (i === aktiv) return;
+      aktiv = i;
+      karten.forEach(function (k, j) { k.classList.toggle("aktiv", j === i); });
+      leiter.style.setProperty("--aktiv", i);
+      leiter.style.setProperty("--ebene-aktiv", "var(--ebene-" + karten[i].dataset.ebene + ")");
+      leiter.classList.remove("angekommen");
+      setTimeout(function () { leiter.classList.add("angekommen"); }, 700);
+      if (!wenigBewegung) ballWurf(karten[i]);
+    }
+    function erlaubte() {
+      var g = leiter.dataset.gruppe;
+      return karten.map(function (k, j) { return j; })
+        .filter(function (j) { return !g || karten[j].dataset.gruppe === g; });
+    }
+    function weiter() {
+      if (gehalten || !sichtbar) return;
+      var liste = erlaubte();
+      var pos = liste.indexOf(aktiv);
+      setze(liste[(pos + 1) % liste.length]);
+    }
+    function starteTakt() {
+      clearInterval(takt);
+      if (!wenigBewegung) takt = setInterval(weiter, 3200);
+    }
+    function waehle(modus, merken) {
+      leiter.dataset.gruppe = modus || "";
+      if (modus) schalter.dataset.wahl = modus; else delete schalter.dataset.wahl;
+      knoepfe.forEach(function (b) { b.setAttribute("aria-checked", b.dataset.modus === modus ? "true" : "false"); });
+      if (merken) {
+        try { localStorage.setItem("modus", modus); } catch (e) {}
+        if (hinweis) hinweis.textContent = TEXTE[modus];
+        setze(modus === "laie" ? 0 : 1);
+        starteTakt();
+      }
+    }
+
+    var gemerkt = null;
+    try { gemerkt = localStorage.getItem("modus"); } catch (e) {}
+    if (gemerkt !== "laie" && gemerkt !== "studium") gemerkt = null;
+    waehle(gemerkt, false);
+    setze(gemerkt === "studium" ? 1 : 0);
+
+    knoepfe.forEach(function (b) {
+      b.addEventListener("click", function () { waehle(b.dataset.modus, true); });
+      b.addEventListener("keydown", function (ev) {   // Pfeiltasten wie bei Radiogruppen
+        if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+        var anderer = knoepfe[1 - knoepfe.indexOf(b)];
+        anderer.focus(); waehle(anderer.dataset.modus, true); ev.preventDefault();
+      });
+    });
+    karten.forEach(function (k, j) {
+      function halte() { gehalten = true; setze(j); }
+      k.addEventListener("mouseenter", halte);
+      k.addEventListener("focus", halte);
+      k.addEventListener("mouseleave", function () { gehalten = false; starteTakt(); });
+      k.addEventListener("blur", function () { gehalten = false; });
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) {
+        sichtbar = e[0].isIntersecting;
+      }, { threshold: 0.4 }).observe(leiter);
+    } else { sichtbar = true; }
+    starteTakt();
+  }
+
   /* Aufruf aus js/seite.js (DOMContentLoaded), in dieser Reihenfolge */
   Seite.baueEffekte = function () {
     baueRandDeko();
@@ -568,6 +714,8 @@
     baueWortAnimation();
     baueCountUp();
     baueSpotlight();
+    baueRandLeuchten();
+    baueEbenenLeiter();
     bauePartikel(document.querySelector(".hero"));
     baueAstroKopf();
     baueLeseFortschritt();

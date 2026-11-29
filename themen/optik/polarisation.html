@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polarisation und Doppelbrechung</title>
+  <meta name="description" content="Polarisation von Licht: linear, zirkular, elliptisch, Jones-Vektoren, Gesetz von Malus, Stokes-Parameter und Poincaré-Kugel, anisotrope Kristalle und Indexellipsoid, Doppelbrechung, Polarisatoren, Lambda-Viertel- und Lambda-Halbe-Platten, optische Aktivität und Spannungsdoppelbrechung.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/polarisation.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "E": "elektrisches Feld",
+    "E_x": "x-Komponente des elektrischen Feldes",
+    "E_y": "y-Komponente des elektrischen Feldes",
+    "E_0": "Amplitude des elektrischen Feldes",
+    "E_0x": "Amplitude der x-Komponente",
+    "E_0y": "Amplitude der y-Komponente",
+    "D": "dielektrische Verschiebung",
+    "B": "magnetische Flussdichte",
+    "H": "magnetische Feldstärke",
+    "S": "Poynting-Vektor (Energiefluss)",
+    "S_0": "Stokes-Parameter: Gesamtintensität",
+    "S_1": "Stokes-Parameter: waagerecht gegen senkrecht",
+    "S_2": "Stokes-Parameter: diagonal gegen antidiagonal",
+    "S_3": "Stokes-Parameter: rechts- gegen linkszirkular",
+    "k": "Wellenvektor bzw. Wellenzahl",
+    "k_0": "Wellenzahl im Vakuum 2π/λ₀",
+    "z": "Ausbreitungsrichtung bzw. Hauptachse des Kristalls",
+    "x": "Koordinate quer zum Strahl bzw. Achse des Indexellipsoids",
+    "y": "Koordinate quer zum Strahl bzw. Achse des Indexellipsoids",
+    "t": "Zeit",
+    "ω": "Kreisfrequenz",
+    "δ": "Phasenunterschied zwischen y- und x-Komponente",
+    "α": "Winkel zwischen Polarisation und Durchlassrichtung bzw. Drehwinkel",
+    "θ": "Winkel zwischen Wellenvektor und optischer Achse",
+    "θ_S": "Winkel zwischen Energiefluss und optischer Achse",
+    "ρ": "Winkel zwischen Energiefluss und Wellenvektor (Walk-off)",
+    "φ": "Winkel der Polarisationsrichtung zur Plattenachse (Δφ: Phasenverzögerung der Platte)",
+    "η": "halber Phasenunterschied der beiden zirkularen Anteile",
+    "β": "Brechungswinkel im Kristall",
+    "T": "durchgelassener Anteil der Intensität",
+    "W": "Jones-Matrix der Verzögerungsplatte",
+    "j": "Summationsindex",
+    "u": "kleine Hilfsgröße",
+    "I": "Intensität",
+    "I_0": "Intensität vor dem Polarisator",
+    "J": "Jones-Vektor",
+    "P": "Polarisationsgrad bzw. Matrix eines Polarisators",
+    "ε": "relative Permittivität (im Kristall ein Tensor)",
+    "ε_0": "elektrische Feldkonstante",
+    "ε_x": "relative Permittivität längs der Hauptachse x",
+    "ε_y": "relative Permittivität längs der Hauptachse y",
+    "ε_z": "relative Permittivität längs der Hauptachse z",
+    "n": "Brechzahl",
+    "n_x": "Brechzahl längs der Hauptachse x",
+    "n_y": "Brechzahl längs der Hauptachse y",
+    "n_z": "Brechzahl längs der Hauptachse z",
+    "n_o": "ordentliche Brechzahl",
+    "n_e": "außerordentliche Brechzahl",
+    "n_R": "Brechzahl für rechtszirkulares Licht",
+    "n_L": "Brechzahl für linkszirkulares Licht",
+    "w": "elektrische Energiedichte",
+    "d": "Dicke der Platte bzw. Länge der Probe",
+    "λ_0": "Wellenlänge im Vakuum",
+    "m": "ganze Zahl (Ordnung der Platte)",
+    "c": "Konzentration",
+    "l": "Länge der Messröhre",
+    "N": "Zahl der Filter",
+    "e": "Eulersche Zahl",
+    "μ": "Vorsilbe Mikro, ein Millionstel",
+    "π": "Kreiszahl"
+  }
+  </script>
+</head>
+<body data-thema="polarisation">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Polarisation und <span class="betont">Doppelbrechung</span></h1>
+        <p class="untertitel">In welche Richtung Licht schwingt, warum eine Sonnenbrille Spiegelungen schluckt und warum ein Kristall jede Schrift doppelt zeigt.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Setz eine polarisierende Sonnenbrille auf und schau auf dein Handy. Drehst du den Kopf zur Seite,
+            wird der Bildschirm plötzlich dunkel. Mit dem Licht einer Glühlampe passiert das nicht. Das Licht
+            des Bildschirms hat also eine Eigenschaft, die das Lampenlicht nicht hat: eine Richtung, in der es
+            schwingt.</p>
+
+          <p>Licht ist eine elektromagnetische Welle. Das elektrische Feld schwingt dabei immer quer zur
+            Ausbreitungsrichtung, ähnlich wie ein Seil, das du auf und ab schüttelst. Quer heißt aber noch nicht
+            festgelegt: Das Feld kann waagerecht, senkrecht oder schräg schwingen. Diese Schwingungsrichtung heißt
+            <strong>Polarisation</strong>. Eine Lampe besteht aus unzähligen Atomen, die unabhängig voneinander
+            Licht aussenden. Die Richtung wechselt darum ständig und regellos; man nennt solches Licht
+            <em>unpolarisiert</em>.</p>
+
+          <p>Ein Polarisationsfilter lässt nur den Anteil durch, der in seiner Durchlassrichtung schwingt.
+            Unpolarisiertes Licht verliert dabei die Hälfte seiner Intensität und ist danach <em>linear
+            polarisiert</em>. Ein zweiter Filter dahinter lässt umso weniger durch, je weiter er gedreht ist
+            (Abb. 1). Stehen beide Filter quer zueinander, bleibt es dunkel. Genau das passiert mit dem Handy:
+            Sein Bildschirm sendet linear polarisiertes Licht aus, und die Brille ist der zweite Filter.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 150" role="img" aria-label="Unpolarisiertes Licht wird von einem ersten Filter senkrecht linear polarisiert. Ein zweiter, um 60 Grad gedrehter Filter lässt nur die Komponente längs seiner Durchlassrichtung durch, die Amplitude halbiert sich, die Intensität fällt auf ein Viertel."><defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs><path class="hilfslinie" d="M62 62L294 62" fill="none"/><path class="kurve blau" d="M14 62L58 62" fill="none" style="stroke-width:1.8" marker-start="url(#pfeil-abb1)" marker-end="url(#pfeil-abb1)"/><path class="kurve blau" d="M20.4 77.6L51.6 46.4" fill="none" style="stroke-width:1.8" marker-start="url(#pfeil-abb1)" marker-end="url(#pfeil-abb1)"/><path class="kurve blau" d="M36 84L36 40" fill="none" style="stroke-width:1.8" marker-start="url(#pfeil-abb1)" marker-end="url(#pfeil-abb1)"/><path class="kurve blau" d="M51.6 77.6L20.4 46.4" fill="none" style="stroke-width:1.8" marker-start="url(#pfeil-abb1)" marker-end="url(#pfeil-abb1)"/><circle cx="108" cy="62" r="24" class="kurve" fill="none"/><path class="kurve schwach" d="M88.5 74L88.5 50" fill="none"/><path class="kurve schwach" d="M95 80.2L95 43.8" fill="none"/><path class="kurve schwach" d="M101.5 83.1L101.5 40.9" fill="none"/><path class="kurve schwach" d="M108 84L108 40" fill="none"/><path class="kurve schwach" d="M114.5 83.1L114.5 40.9" fill="none"/><path class="kurve schwach" d="M121 80.2L121 43.8" fill="none"/><path class="kurve schwach" d="M127.5 74L127.5 50" fill="none"/><path class="kurve blau" d="M180 86L180 38" fill="none" style="stroke-width:1.8" marker-start="url(#pfeil-abb1)" marker-end="url(#pfeil-abb1)"/><circle cx="252" cy="62" r="24" class="kurve" fill="none"/><path class="kurve schwach" d="M231.9 51.1L252.6 39.1" fill="none"/><path class="kurve schwach" d="M229.8 59.8L261.2 41.7" fill="none"/><path class="kurve schwach" d="M230.5 66.9L267 45.8" fill="none"/><path class="kurve schwach" d="M232.9 73L271.1 51" fill="none"/><path class="kurve schwach" d="M237 78.2L273.5 57.1" fill="none"/><path class="kurve schwach" d="M242.8 82.3L274.2 64.2" fill="none"/><path class="kurve schwach" d="M251.4 84.9L272.1 72.9" fill="none"/><path class="kurve blau" d="M313.6 68L334.4 56" fill="none" style="stroke-width:1.8" marker-start="url(#pfeil-abb1)" marker-end="url(#pfeil-abb1)"/><path class="hilfslinie" d="M324 40L324 84" fill="none"/><text x="36" y="106" class="klein" text-anchor="middle">unpolarisiert</text><text x="108" y="106" class="klein" text-anchor="middle">Filter 1</text><text x="180" y="106" class="klein" text-anchor="middle">linear</text><text x="180" y="120" class="klein blau" text-anchor="middle">Intensität I</text><text x="252" y="106" class="klein" text-anchor="middle">Filter 2</text><text x="252" y="120" class="klein" text-anchor="middle">60° gedreht</text><text x="324" y="106" class="klein" text-anchor="middle">linear</text><text x="324" y="120" class="klein blau" text-anchor="middle">nur noch I/4</text><path class="achse" d="M6 130L6 130" fill="none"/><text x="180" y="18" class="klein" text-anchor="middle">Blick in den Strahl, das Licht läuft von links nach rechts durch die Stationen</text></svg>
+            <figcaption>Abb. 1: Blick in den Lichtstrahl. Vor dem ersten Filter schwingt das Feld in allen
+              Richtungen durcheinander, danach nur noch senkrecht. Der zweite, um $60°$ gedrehte Filter lässt nur
+              den Anteil längs seiner Durchlassrichtung durch: die halbe Amplitude, also ein Viertel der
+              Intensität.</figcaption>
+          </figure>
+
+          <p>Polarisiertes Licht entsteht auch ohne Filter. Licht, das schräg an Wasser, Glas oder einer nassen
+            Straße gespiegelt wird, schwingt überwiegend waagerecht. Die Sonnenbrille lässt nur senkrecht
+            schwingendes Licht durch und schluckt so die blendenden Spiegelungen. Auch das Blau des Himmels ist
+            teilweise polarisiert, am stärksten im rechten Winkel zur Sonne.</p>
+
+          <p>Manche Kristalle behandeln die beiden Schwingungsrichtungen verschieden. Legst du einen klaren
+            Kalkspat auf eine Zeitung, siehst du jede Zeile doppelt: Das Licht spaltet im Kristall in zwei Strahlen
+            mit verschiedenen Brechzahlen und senkrecht zueinander stehender Polarisation auf. Diese
+            <strong>Doppelbrechung</strong> nutzt man, um Licht gezielt zu polarisieren oder seine Polarisation
+            zu verändern.</p>
+
+          <div class="alltag">
+            <span class="titel">Bienen und das 3D-Kino</span>
+            <p>Bienen sehen die Polarisation des Himmelslichts. Selbst wenn die Sonne hinter Wolken steht, lesen sie
+              am Muster eines Stücks blauen Himmels ab, wo sie ist, und finden so ihren Weg. Im 3D-Kino bekommt jedes
+              Auge sein eigenes Bild: Die beiden Bilder auf der Leinwand sind gegensinnig zirkular polarisiert, das
+              Feld dreht sich also schraubenförmig, einmal links und einmal rechts herum. Jedes Brillenglas lässt
+              nur eine Drehrichtung durch.</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Licht schwingt quer zu seiner Ausbreitungsrichtung; die Schwingungsrichtung heißt Polarisation.
+              Lampen und Sonne senden unpolarisiertes Licht aus. Ein Polarisationsfilter lässt nur eine Richtung
+              durch, Spiegelung und Streuung polarisieren teilweise. Doppelbrechende Kristalle teilen Licht in zwei
+              Strahlen mit verschiedener Polarisation und verschiedener Brechzahl auf.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>Diese Seite beschreibt zuerst, welche Polarisationszustände es gibt und wie man sie mit Vektoren
+            und Matrizen rechnet. Danach geht es um Kristalle, in denen die Brechzahl von der Schwingungsrichtung
+            abhängt, und um die Bauteile, die man daraus macht. Grundlage sind ebene Wellen
+            (siehe <a href="../elektrodynamik/em-wellen.html">elektromagnetische Wellen</a>).</p>
+
+          <h2 id="zustaende">Polarisationszustände</h2>
+          <p>Im homogenen, isotropen Medium folgt aus den Maxwell-Gleichungen für eine ebene Welle
+            $\vec k\cdot\vec E = 0$ und $\vec k\cdot\vec H = 0$: Das Feld steht senkrecht auf der Ausbreitungsrichtung.
+            Läuft die Welle in $z$-Richtung, sind die Komponenten $E_x$ und $E_y$ frei wählbar,</p>
+          $$ E_x = E_{0x}\cos(kz - \omega t), \qquad E_y = E_{0y}\cos(kz - \omega t + \delta) . $$
+          <p>Der Phasenunterschied $\delta$ und das Verhältnis der Amplituden legen die Polarisation fest. Eliminiert
+            man die Zeit, beschreibt die Spitze von $\vec E$ an einem festen Ort eine Ellipse,</p>
+          $$ \frac{E_x^2}{E_{0x}^2} + \frac{E_y^2}{E_{0y}^2} - \frac{2E_xE_y}{E_{0x}E_{0y}}\cos\delta = \sin^2\delta . $$
+          <p>Zwei Grenzfälle sind wichtig. Für $\delta = 0$ oder $\delta = \pi$ wird die Ellipse zu einer Strecke,
+            $E_y = \pm(E_{0y}/E_{0x})E_x$: <strong>linear polarisiert</strong>. Für $E_{0x} = E_{0y}$ und
+            $\delta = \pm\pi/2$ wird sie zum Kreis: <strong>zirkular polarisiert</strong>. Alles andere ist
+            elliptisch, auch bei gleichen Amplituden, wenn $\delta$ keiner dieser Werte ist (Abb. 2).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 128" role="img" aria-label="Bahn der Spitze des elektrischen Feldes für gleich große Komponenten und fünf Phasenunterschiede delta: bei 0 eine Linie unter 45 Grad, bei pi/4 eine schräge Ellipse, bei pi/2 ein Kreis, bei 3pi/4 eine Ellipse in der anderen Diagonale, bei pi eine Linie unter minus 45 Grad."><defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs><path class="achse" d="M6 58L70 58" fill="none"/><path class="achse" d="M38 26L38 90" fill="none"/><path class="kurve blau" d="M64 32L12 84L64 32" fill="none"/><text x="38" y="112" class="klein" text-anchor="middle">δ = 0</text><text x="38" y="125" class="klein blau" text-anchor="middle">linear</text><path class="achse" d="M77 58L141 58" fill="none"/><path class="achse" d="M109 26L109 90" fill="none"/><path class="kurve blau" d="M135 39.6L134.7 37L133.7 34.8L132.8 33.7L131.5 32.9L129.2 32.1L125.4 32.1L122 32.9L117 34.8L111.7 37.8L104.9 42.7L99.7 47.4L93.7 53.9L88.8 60.7L85.8 66L83.9 71L83 75.4L83.3 79L84.7 81.8L86.5 83.1L88.8 83.9L92.6 83.9L96 83.1L99.7 81.8L103.6 79.8L109 76.4L113.1 73.3L118.3 68.6L123.2 63.4L129.2 55.3L132.2 50L133.3 47.4L134.7 42.7L135 39.6" fill="none"/><path class="kurve blau" d="M134.2 35.6L132.4 33.4" fill="none" marker-end="url(#pfeil-abb2)"/><text x="109" y="112" class="klein" text-anchor="middle">δ = π/4</text><text x="109" y="125" class="klein blau" text-anchor="middle">elliptisch</text><path class="achse" d="M148 58L212 58" fill="none"/><path class="achse" d="M180 26L180 90" fill="none"/><path class="kurve blau" d="M206 58L205.7 53.9L203.8 47.4L201.8 43.8L198.4 39.6L194.2 36.2L190.6 34.2L186.7 32.9L181.4 32L175.9 32.3L170.7 33.7L168.2 34.8L163.6 37.8L159.8 41.6L156.8 46.2L154.9 51.3L154 56.6L154.3 62.1L155.7 67.3L156.8 69.8L159.8 74.4L163.6 78.2L168.2 81.2L173.3 83.1L178.6 84L184.1 83.7L189.3 82.3L194.2 79.8L198.4 76.4L201.8 72.2L203.8 68.6L205.7 62.1L206 58" fill="none"/><path class="kurve blau" d="M205.2 51.6L203.4 46.7" fill="none" marker-end="url(#pfeil-abb2)"/><text x="180" y="112" class="klein" text-anchor="middle">δ = π/2</text><text x="180" y="125" class="klein blau" text-anchor="middle">zirkular</text><path class="achse" d="M219 58L283 58" fill="none"/><path class="achse" d="M251 26L251 90" fill="none"/><path class="kurve blau" d="M277 76.4L276.7 73.3L275.3 68.6L274.2 66L271.2 60.7L265.2 52.6L260.3 47.4L255.1 42.7L251 39.6L245.6 36.2L241.7 34.2L238 32.9L234.6 32.1L230.8 32.1L228.5 32.9L226.7 34.2L225.3 37L225 40.6L225.9 45L227.8 50L230.8 55.3L235.7 62.1L240.4 67.3L246.9 73.3L253.7 78.2L259 81.2L264 83.1L267.4 83.9L271.2 83.9L273.5 83.1L274.8 82.3L275.7 81.2L276.7 79L277 76.4" fill="none"/><path class="kurve blau" d="M276.2 71.3L274.4 66.6" fill="none" marker-end="url(#pfeil-abb2)"/><text x="251" y="112" class="klein" text-anchor="middle">δ = 3π/4</text><text x="251" y="125" class="klein blau" text-anchor="middle">elliptisch</text><path class="achse" d="M290 58L354 58" fill="none"/><path class="achse" d="M322 26L322 90" fill="none"/><path class="kurve blau" d="M348 84L296 32L348 84" fill="none"/><text x="322" y="112" class="klein" text-anchor="middle">δ = π</text><text x="322" y="125" class="klein blau" text-anchor="middle">linear</text><text x="68" y="52" class="klein" text-anchor="start">x</text><text x="42" y="24" class="klein" text-anchor="start">y</text></svg>
+            <figcaption>Abb. 2: Bahn der Spitze von $\vec E$ bei $E_{0x} = E_{0y}$ für fünf Phasenunterschiede.
+              Blick gegen die Ausbreitungsrichtung, das Licht kommt auf dich zu. Für $0 \lt \delta \lt \pi$ läuft das
+              Feld gegen den Uhrzeigersinn um.</figcaption>
+          </figure>
+
+          <p><strong>Drehsinn.</strong> Für $\delta = +\pi/2$ ist am Ort $z = 0$
+            $\vec E = E_0(\cos\omega t, \sin\omega t)$: Das Feld dreht sich von $x$ nach $y$. Zeigt der Daumen der
+            rechten Hand in Ausbreitungsrichtung, krümmen sich die Finger in diesem Drehsinn. Wir nennen das, wie
+            die Vorlesung, <strong>rechtszirkular</strong>, und $\delta = -\pi/2$ linkszirkular. Viele Optikbücher
+            benennen es genau umgekehrt, weil sie den Drehsinn so beschreiben, wie ihn ein Beobachter sieht, dem das
+            Licht entgegenkommt. Beim Rechnen mit Händigkeit lohnt sich darum immer ein Blick auf die Konvention.</p>
+
+          <h2 id="jones">Jones-Vektoren und Polarisatoren</h2>
+          <p>Bequem rechnet man komplex, $\vec E = \mathrm{Re}\{\vec J\,e^{\mathrm{i}(kz - \omega t)}\}$, und fasst die
+            Polarisation im <strong>Jones-Vektor</strong> zusammen,</p>
+          $$ \vec J = \begin{pmatrix} E_{0x} \\ E_{0y}\,e^{\mathrm{i}\delta} \end{pmatrix} . $$
+          <p>Normiert sind zum Beispiel waagerecht $(1, 0)$, diagonal $\tfrac{1}{\sqrt 2}(1, 1)$, antidiagonal
+            $\tfrac{1}{\sqrt 2}(1, -1)$, rechtszirkular $\tfrac{1}{\sqrt 2}(1, \mathrm{i})$ und linkszirkular
+            $\tfrac{1}{\sqrt 2}(1, -\mathrm{i})$. Die Intensität ist proportional zu
+            $|\vec J|^2 = |J_x|^2 + |J_y|^2$. Jedes optische Bauteil, das linear auf das Feld wirkt, wird zu einer
+            $2\times 2$-Matrix. Ein idealer Polarisator mit waagerechter Durchlassrichtung behält $J_x$ und löscht
+            $J_y$; um den Winkel $\alpha$ gedreht wirkt er als Projektion auf die Richtung $(\cos\alpha, \sin\alpha)$:</p>
+          $$ P(\alpha) = \begin{pmatrix} \cos^2\alpha & \cos\alpha\sin\alpha \\ \cos\alpha\sin\alpha & \sin^2\alpha \end{pmatrix} . $$
+          <p>Fällt waagerecht polarisiertes Licht auf ihn, kommt $P(\alpha)(1, 0)^\top = \cos\alpha\,(\cos\alpha, \sin\alpha)^\top$
+            heraus, die Amplitude schrumpft um $\cos\alpha$:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Gesetz von Malus</span>
+            <p>$$ I = I_0\cos^2\alpha $$
+              $\alpha$ ist der Winkel zwischen Polarisationsrichtung und Durchlassrichtung. Unpolarisiertes Licht
+              wird von einem idealen Polarisator auf $I_0/2$ geschwächt, denn der Mittelwert von $\cos^2\alpha$ über alle
+              Richtungen ist $1/2$.</p>
+          </div>
+
+          <p>Zwei gekreuzte Polarisatoren ($\alpha = 90°$) sperren alles. Stellt man einen dritten unter $45°$
+            dazwischen, kommt wieder Licht durch, nämlich $\tfrac{1}{2}\cdot\tfrac{1}{2}\cdot\tfrac{1}{2} = \tfrac{1}{8}$ der
+            unpolarisierten Intensität. Der mittlere Filter fügt kein Licht hinzu, er dreht die Polarisation so,
+            dass der letzte Filter wieder einen Anteil durchlässt (Aufgabe 6).</p>
+
+          <h2 id="stokes">Stokes-Parameter und Poincaré-Kugel</h2>
+          <p>Jones-Vektoren beschreiben nur vollständig polarisiertes Licht. George Stokes führte 1852 vier messbare
+            Größen ein, die auch teilweise polarisiertes Licht erfassen (mit zeitlichen Mittelwerten, wenn
+            Amplituden und Phase schwanken):</p>
+          $$ S_0 = E_{0x}^2 + E_{0y}^2, \quad S_1 = E_{0x}^2 - E_{0y}^2, \quad S_2 = 2E_{0x}E_{0y}\cos\delta, \quad S_3 = 2E_{0x}E_{0y}\sin\delta . $$
+          <p>$S_0$ ist die Gesamtintensität. $S_1$ misst den Überschuss an waagerechter gegenüber senkrechter
+            Polarisation, $S_2$ den an diagonaler gegenüber antidiagonaler, $S_3$ den an rechts- gegenüber
+            linkszirkularer. Jeder dieser Parameter lässt sich mit zwei Intensitätsmessungen hinter passenden
+            Filtern bestimmen.</p>
+
+          <div class="tabelle-huelle">
+            <table>
+              <thead>
+                <tr><th>Stokes-Vektor $(S_0, S_1, S_2, S_3)$</th><th>Bedingung</th><th>Polarisation</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>$(1, 1, 0, 0)$</td><td>$E_{0y} = 0$</td><td>linear waagerecht (H)</td></tr>
+                <tr><td>$(1, -1, 0, 0)$</td><td>$E_{0x} = 0$</td><td>linear senkrecht (V)</td></tr>
+                <tr><td>$(1, 0, 1, 0)$</td><td>$E_{0x} = E_{0y}$, $\delta = 0$</td><td>linear diagonal (D)</td></tr>
+                <tr><td>$(1, 0, -1, 0)$</td><td>$E_{0x} = E_{0y}$, $\delta = \pi$</td><td>linear antidiagonal (A)</td></tr>
+                <tr><td>$(1, 0, 0, 1)$</td><td>$E_{0x} = E_{0y}$, $\delta = \pi/2$</td><td>rechtszirkular (R)</td></tr>
+                <tr><td>$(1, 0, 0, -1)$</td><td>$E_{0x} = E_{0y}$, $\delta = -\pi/2$</td><td>linkszirkular (L)</td></tr>
+                <tr><td>$(1, 0, 0, 0)$</td><td>keine feste Phasenbeziehung</td><td>unpolarisiert</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Für vollständig polarisiertes Licht gilt $S_0^2 = S_1^2 + S_2^2 + S_3^2$. Bei teilweise polarisiertem
+            Licht ist die rechte Seite kleiner, und der <strong>Polarisationsgrad</strong></p>
+          $$ P = \frac{\sqrt{S_1^2 + S_2^2 + S_3^2}}{S_0} $$
+          <p>liegt zwischen $0$ (unpolarisiert) und $1$. Teilt man $S_1$, $S_2$, $S_3$ durch $S_0$, liegt jeder
+            vollständig polarisierte Zustand auf einer Kugel mit dem Radius $1$, der <strong>Poincaré-Kugel</strong>
+            (Abb. 3). Teilweise polarisiertes Licht liegt in ihrem Inneren, unpolarisiertes im Mittelpunkt. Ein
+            verlustfreies Bauteil wie eine Verzögerungsplatte dreht die Kugel; der Zustand wandert auf ihrer
+            Oberfläche.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 300 230" role="img" aria-label="Poincaré-Kugel: Die Achsen sind die Stokes-Parameter S1, S2, S3. Auf dem Äquator liegen alle linearen Zustände, an den Polen rechts- und linkszirkular, dazwischen die elliptischen."><circle cx="150" cy="118" r="82" class="kurve" fill="none"/><ellipse cx="150" cy="118" rx="82" ry="26.2" class="kurve duenn" fill="none" style="stroke-dasharray:4 3"/><path class="achse" d="M200.8 95.9L88 145" fill="none"/><path class="achse" d="M68 118L250 118" fill="none"/><path class="achse" d="M150 200L150 18" fill="none"/><text x="79.9" y="152.8" class="klein" text-anchor="end">S₁</text><text x="256" y="122" class="klein" text-anchor="start">S₂</text><text x="156" y="20" class="klein" text-anchor="start">S₃</text><circle class="punkt blau" cx="99.2" cy="140.1" r="3.4"/><text x="109.2" y="156.1" class="klein blau halo" text-anchor="start">H linear waagerecht</text><circle class="punkt blau" cx="200.8" cy="95.9" r="3.4"/><text x="208.8" y="89.9" class="klein blau halo" text-anchor="start">V linear senkrecht</text><circle class="punkt blau" cx="232" cy="118" r="3.4"/><text x="240" y="134" class="klein blau halo" text-anchor="start">D diagonal</text><circle class="punkt blau" cx="68" cy="118" r="3.4"/><text x="60" y="134" class="klein blau halo" text-anchor="end">A antidiagonal</text><circle class="punkt blau" cx="150" cy="36" r="3.4"/><text x="158" y="30" class="klein blau halo" text-anchor="start">R rechtszirkular</text><circle class="punkt blau" cx="150" cy="200" r="3.4"/><text x="158" y="214" class="klein blau halo" text-anchor="start">L linkszirkular</text><text x="195.1" y="66.9" class="klein" text-anchor="start">elliptisch</text></svg>
+            <figcaption>Abb. 3: Poincaré-Kugel. Auf dem Äquator liegen alle linearen Zustände, an den Polen die beiden
+              zirkularen, dazwischen die elliptischen. Gegenüberliegende Punkte gehören zu senkrecht zueinander
+              stehenden Zuständen, etwa H und V oder R und L.</figcaption>
+          </figure>
+
+          <h2 id="erzeugen">Polarisiertes Licht erzeugen</h2>
+          <p>Es gibt vier Wege. <strong>Dichroismus:</strong> Polarisationsfolien enthalten lange, parallel
+            ausgerichtete Molekülketten, in denen Elektronen nur längs der Kette beweglich sind. Licht, das in dieser
+            Richtung schwingt, wird absorbiert; durch kommt die Komponente senkrecht dazu. Für Infrarot und
+            Mikrowellen nimmt man ein Gitter aus feinen parallelen Drähten, das nach demselben Prinzip arbeitet.
+            <strong>Reflexion:</strong> Unter dem Brewster-Winkel wird nur s-polarisiertes Licht reflektiert (siehe
+            <a href="reflexion-brechung.html#fresnel">Reflexion und Brechung</a>). <strong>Streuung:</strong> Kleine
+            Teilchen streuen Licht wie schwingende Dipole; im rechten Winkel zum einfallenden Strahl ist das
+            Streulicht linear polarisiert. <strong>Doppelbrechung:</strong> Kristalle trennen die beiden
+            Polarisationen räumlich, davon handelt der Rest dieser Seite.</p>
+
+          <h2 id="anisotrop">Licht in anisotropen Kristallen</h2>
+          <p>In Glas, Wasser oder Luft ist $\vec D = \varepsilon_0\varepsilon\vec E$ mit einer Zahl $\varepsilon$. In
+            einem Kristall hängt die Verschiebung der Elektronen von der Richtung des Feldes zur Gitterstruktur ab,
+            $\varepsilon$ wird zu einem Tensor:</p>
+          $$ D_i = \varepsilon_0\sum_j \varepsilon_{ij}E_j, \qquad \varepsilon_{ij} = \varepsilon_{ji} . $$
+          <p>Im Allgemeinen sind $\vec D$ und $\vec E$ daher nicht mehr parallel. Für eine ebene Welle folgt aus den
+            Maxwell-Gleichungen</p>
+          $$ \vec k\cdot\vec D = 0, \qquad \vec k\cdot\vec B = 0, \qquad \vec k\times\vec E = \omega\vec B, \qquad \vec k\times\vec H = -\omega\vec D . $$
+          <p>$\vec B$ steht also senkrecht auf $\vec k$, $\vec E$ und $\vec D$, und auch auf dem Poynting-Vektor
+            $\vec S = \vec E\times\vec H$. Damit liegen $\vec k$, $\vec D$, $\vec E$ und $\vec S$ in einer Ebene. Weil
+            $\vec D \perp \vec k$, aber $\vec E \not\parallel \vec D$, steht $\vec E$ schräg zu $\vec k$, und der
+            Energiefluss $\vec S \perp \vec E$ weicht um denselben Winkel von $\vec k$ ab. In einem Kristall läuft die
+            Energie eines Lichtstrahls im Allgemeinen nicht in Richtung der Wellennormalen.</p>
+
+          <p>Ein symmetrischer Tensor lässt sich durch Drehen des Koordinatensystems diagonalisieren. In diesen
+            <strong>Hauptachsen</strong> gilt $D_x = \varepsilon_0\varepsilon_x E_x$ und so weiter; schwingt $\vec E$
+            längs einer Hauptachse, ist $\vec D$ parallel. Zu jeder Hauptachse gehört die Brechzahl
+            $n_x = \sqrt{\varepsilon_x}$, $n_y = \sqrt{\varepsilon_y}$, $n_z = \sqrt{\varepsilon_z}$. Die elektrische
+            Energiedichte ist</p>
+          $$ w = \tfrac{1}{2}\vec E\cdot\vec D = \frac{1}{2\varepsilon_0}\left(\frac{D_x^2}{\varepsilon_x} + \frac{D_y^2}{\varepsilon_y} + \frac{D_z^2}{\varepsilon_z}\right) . $$
+          <p>Mit den Abkürzungen $x = D_x/\sqrt{2\varepsilon_0 w}$ und so weiter entsteht eine Fläche, die alle
+            Brechzahlen des Kristalls enthält:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Indexellipsoid</span>
+            <p>$$ \frac{x^2}{n_x^2} + \frac{y^2}{n_y^2} + \frac{z^2}{n_z^2} = 1 $$
+              Für eine Welle mit dem Wellenvektor $\vec k$ schneidet man das Ellipsoid mit der Ebene durch den
+              Mittelpunkt senkrecht zu $\vec k$. Die Schnittellipse hat zwei Halbachsen: Ihre Längen sind die beiden
+              möglichen Brechzahlen, ihre Richtungen die zugehörigen Richtungen von $\vec D$.</p>
+          </div>
+
+          <h3 id="einachsig">Einachsige Kristalle</h3>
+          <p>Viele Kristalle haben eine Symmetrieachse, so dass $n_x = n_y \ne n_z$. Das Ellipsoid ist dann
+            rotationssymmetrisch um die $z$-Achse, die man <strong>optische Achse</strong> nennt. Man schreibt
+            $n_\text{o} = n_x = n_y$ (ordentlich) und $n_\text{e} = n_z$ (außerordentlich). Ist $n_\text{e} \gt n_\text{o}$,
+            heißt der Kristall optisch positiv, sonst negativ. Für einen Wellenvektor unter dem Winkel $\theta$ zur
+            optischen Achse ist eine Halbachse der Schnittellipse immer $n_\text{o}$: Die <em>ordentliche</em> Welle
+            schwingt senkrecht zur Ebene aus $\vec k$ und optischer Achse und verhält sich wie in Glas. Die andere,
+            die <em>außerordentliche</em> Welle, schwingt in dieser Ebene und sieht</p>
+          $$ \frac{1}{n^2(\theta)} = \frac{\cos^2\theta}{n_\text{o}^2} + \frac{\sin^2\theta}{n_\text{e}^2} . $$
+          <p>Längs der optischen Achse ($\theta = 0$) sind beide Brechzahlen gleich, dort gibt es keine
+            Doppelbrechung. Senkrecht dazu ist der Unterschied am größten.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 320 250" role="img" aria-label="Schnitt durch die Brechzahlflächen eines negativ einachsigen Kristalls: ein Kreis mit Radius n o für die ordentliche Welle und eine Ellipse für die außerordentliche Welle, die den Kreis auf der optischen Achse berührt. Für eine Ausbreitungsrichtung k unter dem Winkel theta zur Achse liest man die beiden Brechzahlen ab."><defs><marker id="pfeil-abb4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs><path class="achse" d="M150 236.6L150 15.8" fill="none"/><path class="achse" d="M39.6 128L269.6 128" fill="none"/><text x="156" y="19.8" class="klein" text-anchor="start">optische Achse</text><circle cx="150" cy="128" r="92" class="kurve kupfer" fill="none"/><ellipse cx="150" cy="128" rx="66.2" ry="92" class="kurve blau" fill="none"/><path class="kurve" d="M150 128L244.2 62" fill="none" marker-end="url(#pfeil-abb4)"/><text x="248.2" y="60" class="klein kupfer" text-anchor="start">k</text><circle class="punkt kupfer" cx="225.4" cy="75.2" r="3.2"/><circle class="punkt blau" cx="209.1" cy="86.6" r="3.2"/><text x="233.4" y="77.2" class="klein kupfer halo" text-anchor="start">n<tspan dy="3" font-size="0.8em">o</tspan></text><text x="201.1" y="98.6" class="klein blau halo" text-anchor="end">n(θ)</text><path class="kurve duenn" d="M150 102A26 26 0 0 1 171.3 113.1" fill="none"/><text x="160" y="98" class="klein" text-anchor="start">θ</text><text x="79.8" y="142" class="klein blau" text-anchor="end">n<tspan dy="3" font-size="0.8em">e</tspan></text><text x="54" y="122" class="klein kupfer" text-anchor="end">n<tspan dy="3" font-size="0.8em">o</tspan></text></svg>
+            <figcaption>Abb. 4: Brechzahlen eines negativ einachsigen Kristalls wie Kalkspat, Unterschied stark
+              übertrieben. Für jede Richtung von $\vec k$ gibt der Abstand zum Kreis die ordentliche Brechzahl
+              $n_\text{o}$ an, der Abstand zur Ellipse die außerordentliche Brechzahl $n(\theta)$. Auf der optischen
+              Achse berühren sich beide.</figcaption>
+          </figure>
+
+          <div class="tabelle-huelle">
+            <table>
+              <thead>
+                <tr><th>Kristall (bei $589\,\mathrm{nm}$)</th><th>$n_\text{o}$</th><th>$n_\text{e}$</th><th>$n_\text{e} - n_\text{o}$</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Kalkspat (Calcit)</td><td>$1{,}658$</td><td>$1{,}486$</td><td>$-0{,}172$</td></tr>
+                <tr><td>Quarz</td><td>$1{,}544$</td><td>$1{,}553$</td><td>$+0{,}009$</td></tr>
+                <tr><td>Saphir</td><td>$1{,}768$</td><td>$1{,}760$</td><td>$-0{,}008$</td></tr>
+                <tr><td>Eis</td><td>$1{,}309$</td><td>$1{,}313$</td><td>$+0{,}004$</td></tr>
+                <tr><td>Rutil (TiO₂)</td><td>$2{,}616$</td><td>$2{,}903$</td><td>$+0{,}287$</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="doppelbrechung">Doppelbrechung</h2>
+          <p>Fällt Licht schräg auf einen Kristall, bleibt an der Grenzfläche wie immer die Komponente des
+            Wellenvektors längs der Fläche erhalten. Für die ordentliche Welle folgt das gewohnte Brechungsgesetz
+            $\sin\alpha = n_\text{o}\sin\beta_\text{o}$. Die außerordentliche Welle gehorcht
+            $\sin\alpha = n(\theta)\sin\beta_\text{e}$, wobei $\theta$ selbst vom Brechungswinkel abhängt. Es
+            entstehen zwei gebrochene Strahlen mit senkrecht zueinander stehender Polarisation.</p>
+
+          <p>Beim senkrechten Einfall passiert etwas Unerwartetes. Dann bleibt $\vec k$ für beide Wellen senkrecht zur
+            Oberfläche, keine wird im üblichen Sinn gebrochen. Liegt die optische Achse aber schräg, weicht der
+            Energiefluss der außerordentlichen Welle von $\vec k$ ab. Für den Winkel $\theta_S$ zwischen $\vec S$ und
+            optischer Achse gilt</p>
+          $$ \tan\theta_S = \frac{n_\text{o}^2}{n_\text{e}^2}\tan\theta , \qquad \rho = \theta_S - \theta . $$
+          <p>Bei Kalkspat und $\theta = 45°$ ist der Ablenkwinkel $\rho = 6{,}2°$ (Beispiel 2), nahe am größten
+            möglichen Wert. Der außerordentliche Strahl läuft schräg durch die Platte und tritt seitlich versetzt,
+            aber parallel zum ordentlichen aus (Abb. 5). In der Vorlesung zeigt das ein Kalkspat auf einer
+            bedruckten Seite: Jede Zeile erscheint doppelt, und dreht man den Kristall, wandert das eine Bild um das
+            andere herum.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 190" role="img" aria-label="Senkrechter Einfall auf eine Kalkspatplatte, deren optische Achse unter 45 Grad liegt. Der ordentliche Strahl läuft gerade hindurch und schwingt senkrecht zur Zeichenebene, der außerordentliche läuft im Kristall um gut 6 Grad schräg, schwingt in der Zeichenebene und tritt seitlich versetzt parallel aus."><defs><marker id="pfeil-abb5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs><rect class="flaeche" x="120" y="30" width="150" height="130"/><rect class="kurve" x="120" y="30" width="150" height="130" fill="none"/><path class="hilfslinie" d="M130 154L180 104" fill="none"/><path class="hilfslinie" d="M164 154L214 104" fill="none"/><path class="hilfslinie" d="M198 154L248 104" fill="none"/><text x="266" y="176" class="klein" text-anchor="end">optische Achse unter 45° (gestrichelt)</text><path class="kurve blau" d="M20 78L120 78" fill="none"/><path class="kurve blau" d="M120 78L270 78" fill="none"/><path class="kurve kupfer" d="M120 78L270 94.4" fill="none"/><path class="kurve blau" d="M270 78L340 78" fill="none" marker-end="url(#pfeil-abb5)"/><path class="kurve kupfer" d="M270 94.4L340 94.4" fill="none"/><circle class="punkt blau" cx="40" cy="78" r="2.6"/><path class="kurve kupfer" d="M52 72L52 84" fill="none" style="stroke-width:2"/><circle class="punkt blau" cx="70" cy="78" r="2.6"/><path class="kurve kupfer" d="M82 72L82 84" fill="none" style="stroke-width:2"/><circle class="punkt blau" cx="100" cy="78" r="2.6"/><path class="kurve kupfer" d="M112 72L112 84" fill="none" style="stroke-width:2"/><circle class="punkt blau" cx="290" cy="78" r="2.6"/><path class="kurve kupfer" d="M298 88.4L298 100.4" fill="none" style="stroke-width:2"/><circle class="punkt blau" cx="315" cy="78" r="2.6"/><path class="kurve kupfer" d="M323 88.4L323 100.4" fill="none" style="stroke-width:2"/><text x="330" y="68" class="klein blau" text-anchor="end">ordentlich</text><text x="330" y="114.4" class="klein kupfer" text-anchor="end">außerordentlich</text><text x="60" y="64" class="klein" text-anchor="middle">unpolarisiert</text><text x="195" y="22" class="klein" text-anchor="middle">Kalkspat</text></svg>
+            <figcaption>Abb. 5: Unpolarisiertes Licht fällt senkrecht auf eine Kalkspatplatte mit schräger optischer
+              Achse. Der ordentliche Strahl (Punkte: Schwingung senkrecht zur Zeichenebene) läuft gerade durch, der
+              außerordentliche (Striche: Schwingung in der Zeichenebene) um $6{,}2°$ schräg. Beide treten parallel und
+              vollständig polarisiert aus.</figcaption>
+          </figure>
+
+          <h3 id="polarisatoren">Polarisatoren aus Kristallen</h3>
+          <p>Eine dicke Kalkspatplatte wie in Abb. 5 ist schon ein <em>Strahlversetzer</em>: Sie trennt die beiden
+            Polarisationen um rund einen Millimeter pro Zentimeter Dicke. Bessere Polarisatoren werfen einen der
+            beiden Strahlen durch Totalreflexion hinaus. Beim <strong>Nicol-Prisma</strong> und beim
+            <strong>Glan-Thompson-Prisma</strong> ist ein Kalkspatkristall schräg durchgeschnitten und wieder
+            zusammengekittet. Die Brechzahl des Kitts liegt zwischen $n_\text{e}$ und $n_\text{o}$. Der ordentliche
+            Strahl kommt aus dem optisch dichteren Kristall und wird an der schrägen Kittschicht totalreflektiert,
+            der außerordentliche läuft hindurch (Aufgabe 5). Solche Prismen erreichen Löschverhältnisse von
+            $10^{-5}$ und kleiner, viel besser als Folien.</p>
+
+          <h2 id="wellenplatten">Verzögerungsplatten</h2>
+          <p>Schneidet man eine Platte so aus einem einachsigen Kristall, dass die optische Achse in ihrer Oberfläche
+            liegt, und lässt Licht senkrecht einfallen, dann ist $\theta = 90°$. Die Komponente längs der optischen
+            Achse sieht $n_\text{e}$, die Komponente senkrecht dazu $n_\text{o}$. Beide laufen in dieselbe Richtung,
+            aber verschieden schnell; nach der Dicke $d$ haben sie den Phasenunterschied</p>
+          $$ \Delta\varphi = \frac{2\pi}{\lambda_0}\,d\,(n_\text{e} - n_\text{o}) . $$
+          <p>Die Achse mit der kleineren Brechzahl heißt <em>schnelle</em>, die andere <em>langsame Achse</em>. Legt
+            man die schnelle Achse in $x$-Richtung, ist die Jones-Matrix der Platte bis auf eine gemeinsame Phase</p>
+          $$ W = \begin{pmatrix} 1 & 0 \\ 0 & e^{\mathrm{i}|\Delta\varphi|} \end{pmatrix} . $$
+
+          <div class="merkkasten">
+            <span class="titel">λ/4- und λ/2-Platte</span>
+            <p><strong>λ/4-Platte:</strong> $|\Delta\varphi| = \pi/2 + 2\pi m$, bei nullter Ordnung
+              $d\,|n_\text{e} - n_\text{o}| = \lambda_0/4$. Linear unter $45°$ zu den Achsen polarisiertes Licht wird
+              zirkular, zirkulares wird linear.<br>
+              <strong>λ/2-Platte:</strong> $|\Delta\varphi| = \pi + 2\pi m$. Linear polarisiertes Licht unter dem
+              Winkel $\varphi$ zur schnellen Achse verlässt die Platte unter $-\varphi$, die Polarisation wird an der Achse
+              gespiegelt und damit um den Winkel $2\varphi$ gedreht. Zirkulares Licht wechselt den Drehsinn.</p>
+          </div>
+
+          <p>Das folgt direkt aus den Matrizen. Diagonales Licht $(1, 1)$ wird hinter der λ/4-Platte zu
+            $(1, \mathrm{i})$, also rechtszirkular, hinter der λ/2-Platte zu $(1, -1)$, also antidiagonal (Abb. 6).
+            Liegt die Polarisation genau längs einer der beiden Achsen, ändert keine Platte etwas, denn dann gibt es
+            nur eine Komponente. Bei allen anderen Winkeln macht die λ/4-Platte elliptisches Licht, dessen
+            Ellipsenachsen auf den Plattenachsen liegen.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 140" role="img" aria-label="Linear unter 45 Grad polarisiertes Licht vor der Platte, hinter einer Lambda-Viertel-Platte zirkular, hinter einer Lambda-Halbe-Platte linear unter minus 45 Grad. Die schnelle Achse liegt waagerecht, die langsame senkrecht."><defs><marker id="pfeil-abb6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs><path class="achse" d="M24 62L100 62" fill="none"/><path class="achse" d="M62 24L62 100" fill="none"/><path class="kurve blau" d="M90 34L34 90L90 34" fill="none" style="stroke-width:2"/><text x="62" y="120" class="klein" text-anchor="middle">vor der Platte</text><text x="62" y="134" class="klein blau" text-anchor="middle">linear unter 45°</text><text x="24" y="57" class="klein" text-anchor="start">schnell</text><text x="58" y="32" class="klein" text-anchor="end">langsam</text><path class="achse" d="M142 62L218 62" fill="none"/><path class="achse" d="M180 24L180 100" fill="none"/><path class="kurve blau" d="M200.2 62L199.5 56.8L198 52.8L194.3 47.7L189.2 44L185.2 42.5L180 41.8L174.8 42.5L170.8 44L165.7 47.7L162 52.8L160.5 56.8L159.8 62L160.5 67.2L162 71.2L165.7 76.3L170.8 80L174.8 81.5L180 82.2L185.2 81.5L189.2 80L194.3 76.3L198 71.2L199.5 67.2L200.2 62" fill="none" style="stroke-width:2"/><path class="kurve blau" d="M199.2 55.8L196.3 50.2" fill="none" marker-end="url(#pfeil-abb6)"/><text x="180" y="120" class="klein" text-anchor="middle">nach λ/4</text><text x="180" y="134" class="klein blau" text-anchor="middle">zirkular</text><path class="achse" d="M260 62L336 62" fill="none"/><path class="achse" d="M298 24L298 100" fill="none"/><path class="kurve blau" d="M326 90L270 34L326 90" fill="none" style="stroke-width:2"/><text x="298" y="120" class="klein" text-anchor="middle">nach λ/2</text><text x="298" y="134" class="klein blau" text-anchor="middle">linear unter −45°</text></svg>
+            <figcaption>Abb. 6: Linear unter $45°$ polarisiertes Licht (links) hinter einer λ/4-Platte (Mitte, rechtszirkular)
+              und hinter einer λ/2-Platte (rechts, linear unter $-45°$). Schnelle Achse in allen drei Bildern waagerecht, Blick gegen die
+              Ausbreitungsrichtung.</figcaption>
+          </figure>
+
+          <div class="tabelle-huelle">
+            <table>
+              <thead>
+                <tr><th>vor der Platte</th><th>hinter λ/2</th><th>hinter λ/4</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>linear längs einer Plattenachse</td><td>unverändert</td><td>unverändert</td></tr>
+                <tr><td>linear unter $+45°$</td><td>linear unter $-45°$</td><td>rechtszirkular</td></tr>
+                <tr><td>linear unter $-45°$</td><td>linear unter $+45°$</td><td>linkszirkular</td></tr>
+                <tr><td>linear unter einem anderen Winkel $\varphi$</td><td>linear unter $-\varphi$</td><td>elliptisch, Achsen auf den Plattenachsen</td></tr>
+                <tr><td>rechtszirkular</td><td>linkszirkular</td><td>linear unter $-45°$</td></tr>
+                <tr><td>linkszirkular</td><td>rechtszirkular</td><td>linear unter $+45°$</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Die Vorzeichen in den letzten Spalten gelten für unsere Konvention (schnelle Achse waagerecht, Drehsinn
+            wie oben). Mit dem Modell kannst du die Fälle durchprobieren:</p>
+
+          <figure class="interaktiv" data-modell="wellenplatte">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Links die Polarisation vor der Platte, rechts dahinter, jeweils mit Blick gegen die
+              Ausbreitungsrichtung; die schnelle Achse liegt waagerecht. Wähle die Platte und die Polarisation des
+              einfallenden Lichts. Achte darauf, wann die λ/4-Platte Kreise, Ellipsen oder Linien liefert und wie die
+              λ/2-Platte die Richtung spiegelt.</figcaption>
+          </figure>
+
+          <p>Eine Platte <em>nullter Ordnung</em> ($m = 0$) ist bei Quarz für $633\,\mathrm{nm}$ nur etwa $17\,\mu\mathrm{m}$ dünn und
+            schwer zu fertigen. Dickere Platten höherer Ordnung sind billiger, ihre Verzögerung hängt aber stark von
+            der Wellenlänge und der Temperatur ab (Beispiel 3). Sie taugen nur für eine einzige Laserwellenlänge.</p>
+
+          <h2 id="aktivitaet">Optische Aktivität</h2>
+          <p>Manche Stoffe drehen die Schwingungsebene von linear polarisiertem Licht, ohne doppelbrechend zu sein:
+            Quarz längs seiner optischen Achse, Zuckerlösungen, Milchsäure. Ihre Moleküle oder ihr Kristallgitter
+            sind schraubenartig gebaut und nicht deckungsgleich mit ihrem Spiegelbild. Rechts- und linkszirkulares
+            Licht sehen darin verschiedene Brechzahlen $n_\text{R}$ und $n_\text{L}$.</p>
+
+          <p>Linear polarisiertes Licht ist eine Summe aus beiden: $(1, 0) = \tfrac{1}{2}\left[(1, \mathrm{i}) + (1, -\mathrm{i})\right]$.
+            Nach der Strecke $d$ hat der rechtszirkulare Anteil die Phase $n_\text{R}k_0 d$, der linkszirkulare
+            $n_\text{L}k_0 d$. Klammert man die mittlere Phase aus und setzt $\eta = (n_\text{L} - n_\text{R})k_0 d/2$, bleibt</p>
+          $$ \tfrac{1}{2}\left[(1, \mathrm{i})\,e^{-\mathrm{i}\eta} + (1, -\mathrm{i})\,e^{\mathrm{i}\eta}\right] = (\cos\eta, \sin\eta) , $$
+          <p>wieder linear polarisiertes Licht, nur um den Winkel $\eta$ gedreht (Abb. 7).</p>
+
+          <div class="merkkasten">
+            <span class="titel">Drehwinkel der optischen Aktivität</span>
+            <p>$$ \alpha = \frac{\pi}{\lambda_0}\,d\,(n_\text{L} - n_\text{R}) $$
+              Bei Lösungen ist der Drehwinkel proportional zur Konzentration $c$ und zur Länge $l$ der Messröhre,
+              $\alpha = [\alpha]\,c\,l$ mit dem spezifischen Drehvermögen $[\alpha]$.</p>
+          </div>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 170" role="img" aria-label="Linear polarisiertes Licht als Summe eines rechts- und eines linkszirkularen Anteils, deren Feldzeiger sich gegensinnig drehen. Im optisch aktiven Medium läuft ein Anteil schneller, die Summe zeigt danach in eine gedrehte Richtung."><defs><marker id="pfeil-abb7r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb7l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb7s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs><circle cx="72" cy="72" r="44" class="kurve schwach" fill="none"/><path class="kurve blau" d="M72 72L58.5 54.7" fill="none" style="stroke-width:2" marker-end="url(#pfeil-abb7r)"/><path class="kurve kupfer" d="M72 72L85.5 54.7" fill="none" style="stroke-width:2" marker-end="url(#pfeil-abb7l)"/><path class="kurve" d="M72 72L72 37.3" fill="none" style="stroke-width:2" marker-end="url(#pfeil-abb7s)"/><path class="hilfslinie" d="M72 116L72 28" fill="none"/><text x="72" y="138" class="klein" text-anchor="middle">am Eingang</text><circle cx="288" cy="72" r="44" class="kurve schwach" fill="none"/><path class="kurve blau" d="M288 72L283.1 50.6" fill="none" style="stroke-width:2" marker-end="url(#pfeil-abb7r)"/><path class="kurve kupfer" d="M288 72L307.6 62" fill="none" style="stroke-width:2" marker-end="url(#pfeil-abb7l)"/><path class="kurve" d="M288 72L302.7 40.6" fill="none" style="stroke-width:2" marker-end="url(#pfeil-abb7s)"/><path class="hilfslinie" d="M269.4 111.9L306.6 32.1" fill="none"/><text x="288" y="138" class="klein" text-anchor="middle">nach der Strecke d</text><text x="180" y="60" class="klein" text-anchor="middle">R und L laufen</text><text x="180" y="74" class="klein" text-anchor="middle">verschieden schnell:</text><text x="180" y="88" class="klein" text-anchor="middle">Ebene gedreht</text><text x="26" y="30" class="klein blau" text-anchor="end">R</text><text x="118" y="30" class="klein kupfer" text-anchor="start">L</text></svg>
+            <figcaption>Abb. 7: Linear polarisiertes Licht (schwarz) als Summe eines rechtszirkularen (blau) und eines
+              linkszirkularen Anteils (rot) mit halber Amplitude. Läuft ein Anteil im Medium schneller, sind die
+              beiden Zeiger danach nicht mehr symmetrisch zur alten Richtung, und ihre Summe zeigt in eine gedrehte
+              Richtung.</figcaption>
+          </figure>
+
+          <p>Schon winzige Unterschiede genügen: Quarz dreht gelbes Licht um $21{,}7°$ pro Millimeter, das entspricht
+            $|n_\text{L} - n_\text{R}| \approx 7\cdot 10^{-5}$. Im <strong>Polarimeter</strong> der Vorlesung fällt
+            gefiltertes Licht durch einen Polarisator, eine Röhre mit Zuckerlösung und einen drehbaren Analysator.
+            Man dreht den Analysator auf Dunkelheit und liest den Drehwinkel ab; so misst man bis heute den
+            Zuckergehalt von Säften und Sirupen. Weil $[\alpha]$ von der Wellenlänge abhängt, arbeitet man mit
+            einfarbigem Licht, traditionell der gelben Natriumlinie.</p>
+
+          <h2 id="spannung">Spannungsdoppelbrechung</h2>
+          <p>Auch ein isotropes Material wird doppelbrechend, wenn man es mechanisch belastet. Druck oder Zug in
+            einer Richtung verformt die Elektronenhüllen, und die Brechzahl für Licht, das längs der Spannung
+            schwingt, unterscheidet sich von der quer dazu. Der Unterschied ist in guter Näherung proportional zur
+            Spannung. Zwischen gekreuzten Polarisatoren bleibt ein unbelastetes Stück Plexiglas dunkel. Belastet man
+            es, werden die gespannten Bereiche hell und farbig, denn die Verzögerung hängt von Ort und Wellenlänge
+            ab. In der Vorlesung zeigt das ein Plexiglasbalken auf zwei Stützen, der in der Mitte belastet wird: Die
+            Streifen drängen sich an der Last und an den Auflagern zusammen, wo die Spannung am größten ist.
+            Ingenieure prüfen so Bauteile an durchsichtigen Modellen. Im Alltag siehst du das Muster durch eine
+            polarisierende Sonnenbrille an den vorgespannten Seitenscheiben von Autos.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"I_1": "Intensität hinter dem ersten Filter", "I_2": "Intensität hinter dem zweiten Filter", "I_3": "Intensität hinter dem dritten Filter"}'>
+            <h3>Beispiel 1: Drei Polarisationsfilter</h3>
+            <p><strong>Gegeben:</strong> Unpolarisiertes Licht mit $I_0 = 100\,\mathrm{W/m^2}$ fällt nacheinander auf
+              drei ideale Filter mit den Durchlassrichtungen $0°$, $30°$ und $90°$.<br>
+              <strong>Gesucht:</strong> Intensität hinter jedem Filter; Vergleich mit nur zwei Filtern bei $0°$ und
+              $90°$.</p>
+
+            <p><strong>1. Erster Filter.</strong> Unpolarisiertes Licht verliert die Hälfte:
+              $$ I_1 = \tfrac{1}{2}\,I_0 = 50\,\mathrm{W/m^2} , $$
+              danach linear polarisiert unter $0°$.</p>
+
+            <p><strong>2. Zweiter Filter.</strong> Winkel zur Polarisation $30°$, Malus:
+              $$ I_2 = I_1\cos^2 30° = 50\,\mathrm{W/m^2}\cdot 0{,}750 = 37{,}5\,\mathrm{W/m^2} . $$
+              Mit Jones: $P(30°)(1, 0)^\top = \cos 30°\,(\cos 30°, \sin 30°)^\top$, die Amplitude ist
+              $\cos 30° = 0{,}866$, das Quadrat $0{,}750$.</p>
+
+            <p><strong>3. Dritter Filter.</strong> Jetzt ist die Polarisation $30°$, der Filter steht bei $90°$, der Winkel
+              ist $60°$:
+              $$ I_3 = I_2\cos^2 60° = 37{,}5\,\mathrm{W/m^2}\cdot 0{,}250 = 9{,}4\,\mathrm{W/m^2} . $$</p>
+
+            <p><strong>4. Ohne den mittleren Filter.</strong> $I = 50\,\mathrm{W/m^2}\cdot\cos^2 90° = 0$.</p>
+
+            <p>Einheitencheck: $\cos^2$ ist einheitenlos, alle Intensitäten in $\mathrm{W/m^2}$ ✓</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> Hinter drei Filtern kommen $9{,}4\,\%$ des Lichts an,
+              hinter den zwei gekreuzten allein nichts. Das Einschieben eines Filters macht es heller, weil er die
+              Polarisation in eine Zwischenrichtung bringt. Die Summe der Winkel $30° + 60°$ ist $90°$, wie es sein muss.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"s": "seitlicher Versatz der Strahlen"}'>
+            <h3>Beispiel 2: Doppelbild im Kalkspat</h3>
+            <p><strong>Gegeben:</strong> Kalkspatplatte, Dicke $d = 10{,}0\,\mathrm{mm}$, $n_\text{o} = 1{,}658$,
+              $n_\text{e} = 1{,}486$. Die optische Achse liegt unter $\theta = 45°$ zur Plattennormalen, das Licht fällt
+              senkrecht ein.<br>
+              <strong>Gesucht:</strong> Brechzahl der außerordentlichen Welle, Ablenkwinkel $\rho$ ihres
+              Energieflusses und seitlicher Versatz $s$ der beiden Bilder.</p>
+
+            <p><strong>1. Außerordentliche Brechzahl.</strong>
+              $$ \frac{1}{n^2(45°)} = \frac{0{,}5}{1{,}658^2} + \frac{0{,}5}{1{,}486^2} = 0{,}1819 + 0{,}2264 = 0{,}4083 , \qquad n(45°) = 1{,}565 . $$</p>
+
+            <p><strong>2. Richtung des Energieflusses.</strong>
+              $$ \tan\theta_S = \frac{n_\text{o}^2}{n_\text{e}^2}\tan 45° = \frac{2{,}749}{2{,}208} = 1{,}245, \qquad \theta_S = 51{,}2° , $$
+              also $\rho = 51{,}2° - 45° = 6{,}2°$. Der Strahl kippt von der optischen Achse weg.</p>
+
+            <p><strong>3. Versatz.</strong>
+              $$ s = d\tan\rho = 10{,}0\,\mathrm{mm}\cdot 0{,}109 = 1{,}1\,\mathrm{mm} . $$</p>
+
+            <p>Einheitencheck: Brechzahlen und $\tan$ sind einheitenlos, $s$ in mm ✓</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> Die beiden Bilder liegen gut einen Millimeter
+              auseinander, genug, um auf einer Zeitung jede Zeile doppelt zu sehen. $n(45°)$ liegt zwischen
+              $n_\text{e}$ und $n_\text{o}$, wie es sein muss. Bei $\theta = 0°$ oder $90°$ wäre $\rho = 0$.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"Γ": "Verzögerung in Bruchteilen einer Wellenlänge"}'>
+            <h3>Beispiel 3: Quarzplatten nullter und zehnter Ordnung</h3>
+            <p><strong>Gegeben:</strong> Quarz, $n_\text{e} - n_\text{o} = 0{,}0091$ (als konstant angenommen).
+              Eine λ/4-Platte für $\lambda_0 = 633\,\mathrm{nm}$ soll in nullter Ordnung ($m = 0$) und in zehnter
+              Ordnung ($m = 10$) gebaut werden.<br>
+              <strong>Gesucht:</strong> Dicken beider Platten; Verzögerung bei $600\,\mathrm{nm}$.</p>
+
+            <p><strong>1. Nullte Ordnung.</strong>
+              $$ d_0 = \frac{\lambda_0}{4\,(n_\text{e} - n_\text{o})} = \frac{633\,\mathrm{nm}}{4\cdot 0{,}0091} = 17{,}4\,\mu\mathrm{m} . $$</p>
+
+            <p><strong>2. Zehnte Ordnung.</strong> $d\,(n_\text{e} - n_\text{o}) = (10 + \tfrac{1}{4})\lambda_0$:
+              $$ d_{10} = \frac{10{,}25\cdot 633\,\mathrm{nm}}{0{,}0091} = 713\,\mu\mathrm{m} . $$</p>
+
+            <p><strong>3. Bei 600 nm.</strong> Die Verzögerung in Wellenlängen ist $\Gamma = d\,(n_\text{e} - n_\text{o})/\lambda_0$:
+              $$ \Gamma_0 = \frac{17{,}4\,\mu\mathrm{m}\cdot 0{,}0091}{0{,}600\,\mu\mathrm{m}} = 0{,}264 , \qquad \Gamma_{10} = \frac{713\,\mu\mathrm{m}\cdot 0{,}0091}{0{,}600\,\mu\mathrm{m}} = 10{,}81 . $$
+              Es zählt nur der Bruchteil: $0{,}264$ entspricht $95°$, $0{,}81$ entspricht $293°$, also $-67°$.</p>
+
+            <p>Einheitencheck: $\mathrm{nm}$ durch eine Zahl gibt eine Länge; $\Gamma$ ist ein Verhältnis zweier
+              Längen ✓</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Platte nullter Ordnung ist viel dünner als ein
+              Blatt Papier und bei $600\,\mathrm{nm}$ mit $95°$ statt $90°$ immer noch fast eine λ/4-Platte. Die dicke Platte
+              liefert dort $-67°$: Sie macht aus linearem Licht eine Ellipse mit dem falschen Drehsinn. Je höher die
+              Ordnung, desto empfindlicher reagiert die Platte auf die Wellenlänge, hier etwa vierzigmal empfindlicher.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Alle Filter und Platten sind ideal und verlustfrei, das Licht fällt senkrecht ein. Drehsinn und
+            Plattenachsen wie in der Vertiefung: schnelle Achse waagerecht, rechtszirkular heißt $\delta = +\pi/2$.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Ein linear polarisierter Laser mit $5{,}0\,\mathrm{mW}$ trifft auf einen drehbaren Polarisator.</p>
+            <ol type="a">
+              <li>Unter welchem Winkel zur Laserpolarisation kommen $1{,}25\,\mathrm{mW}$ durch?</li>
+              <li>Statt des Lasers nimmt man eine unpolarisierte Leuchtdiode mit ebenfalls $5{,}0\,\mathrm{mW}$. Was misst
+                man jetzt, und wie hängt es vom Winkel ab?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $\cos^2\alpha = 1{,}25/5{,}0 = 0{,}25$, also $\cos\alpha = 0{,}5$ und $\alpha = 60°$.<br>
+                (b) Immer $2{,}5\,\mathrm{mW}$, unabhängig vom Winkel, denn unpolarisiertes Licht hat keine
+                Vorzugsrichtung.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Eine Welle hat die Amplituden $E_{0x} = 3$ und $E_{0y} = 4$ (beliebige Einheit) und den
+              Phasenunterschied $\delta = \pi/2$.</p>
+            <ol type="a">
+              <li>Berechne die vier Stokes-Parameter und den Polarisationsgrad.</li>
+              <li>Welche Polarisation ist das? Wo liegen die Achsen der Ellipse, wie lang sind sie?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $S_0 = 9 + 16 = 25$, $S_1 = 9 - 16 = -7$, $S_2 = 2\cdot 3\cdot 4\cos(\pi/2) = 0$,
+                $S_3 = 24\sin(\pi/2) = 24$. $P = \sqrt{49 + 576}/25 = 25/25 = 1$, vollständig polarisiert.<br>
+                (b) Mit $\delta = \pi/2$ ist $E_x = 3\cos(\omega t)$, $E_y = 4\sin(\omega t)$ am Ort $z = 0$: eine Ellipse mit
+                den Achsen längs $x$ und $y$, Halbachsen $3$ und $4$, die große senkrecht. $S_3 \gt 0$: rechtselliptisch
+                in unserer Konvention.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"α": "gemessener Drehwinkel"}'>
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Im Polarimeter dreht eine Zuckerlösung in einer $20{,}0\,\mathrm{cm}$ langen Röhre die Polarisation von
+              Natriumlicht ($589\,\mathrm{nm}$) um $13{,}3°$. Das spezifische Drehvermögen von Haushaltszucker
+              (Saccharose) ist $66{,}5°\,\mathrm{mL/(g\cdot dm)}$.</p>
+            <ol type="a">
+              <li>Wie groß ist die Zuckerkonzentration in g pro mL?</li>
+              <li>Wie groß ist $|n_\text{L} - n_\text{R}|$ in der Lösung?</li>
+              <li>Warum misst man nicht mit weißem Licht?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $c = \alpha/([\alpha]\,l) = 13{,}3°/(66{,}5°\,\mathrm{mL\,g^{-1}\,dm^{-1}}\cdot 2{,}00\,\mathrm{dm}) = 0{,}100\,\mathrm{g/mL}$,
+                also $100\,\mathrm{g}$ Zucker pro Liter.<br>
+                (b) $|n_\text{L} - n_\text{R}| = \alpha\lambda_0/(\pi d)$ mit $\alpha = 13{,}3° = 0{,}232\,\mathrm{rad}$:
+                $0{,}232\cdot 589\cdot 10^{-9}\,\mathrm{m}/(\pi\cdot 0{,}200\,\mathrm{m}) = 2{,}2\cdot 10^{-7}$.<br>
+                (c) Der Drehwinkel hängt von der Wellenlänge ab (Rotationsdispersion). Bei weißem Licht würde jede Farbe
+                anders gedreht, man fände keine Stellung, in der alles dunkel ist, sondern sähe Farben.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <ol type="a">
+              <li>Linear polarisiertes Licht fällt unter $10°$ zur schnellen Achse auf eine λ/2-Platte. Unter welchem
+                Winkel ist es dahinter polarisiert, um wie viel wurde es gedreht? Wie muss man die Platte stellen, um die
+                Polarisation um $90°$ zu drehen?</li>
+              <li>Linear unter $30°$ zur schnellen Achse polarisiertes Licht fällt auf eine λ/4-Platte. Gib den
+                Jones-Vektor dahinter an. Welche Form hat die Polarisation, und wie verhalten sich die Halbachsen?</li>
+              <li>Rechtszirkulares Licht fällt auf eine λ/4-Platte. Was kommt heraus?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Hinter der Platte $-10°$, gedreht um $20°$. Für $90°$ Drehung muss die Polarisation unter $45°$ zur
+                schnellen Achse stehen.<br>
+                (b) $(\cos 30°, \sin 30°)\to(\cos 30°, \mathrm{i}\sin 30°) = (0{,}866;\ 0{,}5\,\mathrm{i})$. Phasenunterschied
+                $\delta = \pi/2$, ungleiche Amplituden: rechtselliptisch, Achsen längs der Plattenachsen, Halbachsen im
+                Verhältnis $\tan 30° = 0{,}58$.<br>
+                (c) $\tfrac{1}{\sqrt 2}(1, \mathrm{i}) \to \tfrac{1}{\sqrt 2}(1, \mathrm{i}\cdot\mathrm{i}) = \tfrac{1}{\sqrt 2}(1, -1)$:
+                linear polarisiert unter $-45°$.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"n_K": "Brechzahl des Kitts"}'>
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein Glan-Thompson-Polarisator besteht aus zwei Kalkspatprismen ($n_\text{o} = 1{,}658$, $n_\text{e} = 1{,}486$),
+              die mit einem Kitt der Brechzahl $n_\text{K} = 1{,}550$ verbunden sind. Die optische Achse steht senkrecht
+              zum Strahl, so dass die außerordentliche Welle genau $n_\text{e}$ sieht.</p>
+            <ol type="a">
+              <li>Ab welchem Einfallswinkel auf die Kittschicht wird der ordentliche Strahl totalreflektiert?</li>
+              <li>Warum wird der außerordentliche Strahl bei keinem Winkel totalreflektiert?</li>
+              <li>Beim Glan-Taylor-Prisma ersetzt man den Kitt durch einen Luftspalt. In welchem Winkelbereich arbeitet es
+                als Polarisator? Was ist der Vorteil?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $\sin\alpha_\text{G} = n_\text{K}/n_\text{o} = 1{,}550/1{,}658 = 0{,}935$, $\alpha_\text{G} = 69{,}2°$.
+                Das Prisma muss so geschnitten sein, dass der Strahl unter mehr als $69{,}2°$ auf die Kittschicht trifft.<br>
+                (b) Totalreflexion gibt es nur beim Übergang ins optisch dünnere Medium. Für die außerordentliche Welle ist
+                $n_\text{e} = 1{,}486 \lt n_\text{K}$, der Kitt ist dichter.<br>
+                (c) Ordentlich: $\arcsin(1/1{,}658) = 37{,}1°$, außerordentlich: $\arcsin(1/1{,}486) = 42{,}3°$. Zwischen
+                $37{,}1°$ und $42{,}3°$ wird nur der ordentliche Strahl totalreflektiert. Der Bereich ist schmaler, aber ohne
+                Kitt verträgt das Prisma viel höhere Laserleistungen und lässt auch Ultraviolett durch, das Kitte
+                absorbieren.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Linear polarisiertes Licht soll mit Polarisationsfiltern um $90°$ gedreht werden. Man stellt $N$ Filter
+              hintereinander, jeder um $90°/N$ weiter gedreht als der vorige.</p>
+            <ol type="a">
+              <li>Zeige, dass der durchgelassene Anteil $T_N = \cos^{2N}(\pi/2N)$ ist. Berechne $T_1$, $T_2$ und $T_{10}$.</li>
+              <li>Zeige mit $\cos x \approx 1 - x^2/2$ und $\ln(1 - u) \approx -u$, dass $T_N \approx e^{-\pi^2/(4N)}$ für große $N$
+                gegen $1$ geht.</li>
+              <li>Mit welchem einzelnen Bauteil gelingt die Drehung ohne Verlust?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Jeder Filter steht um $\pi/(2N)$ gegen die Polarisation vor ihm, Malus liefert jedes Mal den Faktor
+                $\cos^2(\pi/2N)$, insgesamt $N$-mal. $T_1 = \cos^2 90° = 0$, $T_2 = (\cos^2 45°)^2 = 0{,}25$,
+                $T_{10} = (\cos^2 9°)^{10} = 0{,}9755^{10} = 0{,}78$.<br>
+                (b) $\ln T_N = 2N\ln\cos(\pi/2N) \approx 2N\ln\left(1 - \frac{\pi^2}{8N^2}\right) \approx -\frac{\pi^2}{4N}$, also
+                $T_N \approx e^{-\pi^2/(4N)} \to 1$. Für $N = 10$ gibt das $0{,}78$, für $N = 100$ schon $0{,}976$.<br>
+                (c) Eine λ/2-Platte mit der schnellen Achse unter $45°$ zur Polarisation dreht um $2\cdot 45° = 90°$, ohne
+                Licht zu verlieren.</p>
+              <p><strong>Zum Nachdenken:</strong> Im Grenzfall unendlich vieler Filter wirkt die Kette wie ein Material,
+                das die Polarisation allmählich mitdreht. Genau so führt eine verdrillte Flüssigkristallschicht in einem
+                LCD-Bildschirm die Polarisation um $90°$ herum, solange keine Spannung anliegt.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

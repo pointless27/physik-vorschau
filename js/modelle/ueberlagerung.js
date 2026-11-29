@@ -156,7 +156,7 @@
           zahl(VGR, 2) + " λ/T, der Wellenkamm (Punkt) mit " + zahl(VPH, 2) +
           " λ/T, also etwa doppelt so schnell. Die Kämme tauchen hinten in einer Gruppe auf und verschwinden vorne.";
       } else if (fall === 0) {
-        satz = "Beide Wellen laufen nach rechts, Berg auf Berg (die orange Welle liegt genau auf der blauen). Die Summe ist eine laufende Welle mit doppelter Amplitude und vierfacher Intensität: konstruktive Interferenz.";
+        satz = "Beide Wellen laufen nach rechts, Berg auf Berg (die rote Welle liegt genau auf der blauen). Die Summe ist eine laufende Welle mit doppelter Amplitude und vierfacher Intensität: konstruktive Interferenz.";
       } else if (fall === 1) {
         satz = "Welle 2 ist um eine halbe Wellenlänge verschoben, auf jeden Berg trifft ein Tal. Die Summe ist zu jeder Zeit überall null: destruktive Interferenz.";
       } else {

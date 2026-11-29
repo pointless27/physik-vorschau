@@ -125,7 +125,7 @@
         s("path", { "class": "hilfslinie", d: "M" + T(O) + "L" + T(b2) }, ebene);
       }
 
-      /* Koordinatenlinien durch P: Kreis r = const (blau), Strahl φ = const (orange) */
+      /* Koordinatenlinien durch P: Kreis r = const (blau), Strahl φ = const (rot) */
       if (r > 0) {
         s("circle", { "class": "kurve blau duenn", cx: O[0], cy: O[1], r: r * w.S, fill: "none" }, ebene);
         var E = PP(RMAX, g);

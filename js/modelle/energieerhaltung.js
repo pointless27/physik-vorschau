@@ -207,7 +207,7 @@
     });
 
     var werte = werteLeiste(teil.bedienung, [
-      ["T", "Schwingungsdauer"], ["eg", "Gesamtenergie"], ["ep", "Federenergie (blau)"], ["ek", "Bewegungsenergie (orange)"]
+      ["T", "Schwingungsdauer"], ["eg", "Gesamtenergie"], ["ep", "Federenergie (blau)"], ["ek", "Bewegungsenergie (rot)"]
     ]);
 
     function zeichne() {
@@ -223,7 +223,7 @@
         ? "Umkehrpunkt: Die Masse steht kurz still, die ganze Energie steckt in der gespannten Feder."
         : Math.abs(p.x) < 0.05 * z.A
           ? "Ruhelage: Die Feder ist entspannt, jetzt ist die ganze Energie Bewegungsenergie – die Masse ist am schnellsten."
-          : "Federenergie (blau) und Bewegungsenergie (orange) ergeben zusammen immer dieselbe Gesamtenergie.";
+          : "Federenergie (blau) und Bewegungsenergie (rot) ergeben zusammen immer dieselbe Gesamtenergie.";
     }
     zeichne();
   }

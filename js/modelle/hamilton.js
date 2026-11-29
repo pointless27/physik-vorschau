@@ -222,7 +222,7 @@
             (Math.abs(z.p0) < 0.05
               ? "Steht es dort still, bleibt es (instabil) kopfüber stehen"
               : "Es schleicht immer langsamer hinauf") +
-            " – die orangefarbene Separatrix trennt Schwingen von Überschlagen."
+            " – die rote Separatrix trennt Schwingen von Überschlagen."
           : E < E2
             ? "Das Pendel schwingt: Im Phasenraum läuft der Punkt auf einer geschlossenen Kurve im Uhrzeigersinn. " +
               "Jede Kurve gehört zu einer festen Energie – der Punkt kann seine Kurve nie verlassen."

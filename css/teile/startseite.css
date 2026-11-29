@@ -308,41 +308,118 @@
 .hero-bild .notiz { padding-right: 0.15em; }
 .hero-bild .notiz-2 { right: -0.5rem; top: 1.5rem; transform: rotate(5deg); }
 
-/* Startseite: "Jedes Thema auf zwei Ebenen" – Erklärung der vier Tabs.
-   Bewusst KEINE Links und kein Hover-Effekt: Sie soll nicht anklickbar
-   wirken. Oben fassen zwei handschriftliche Notizen die Reiter zusammen
-   ("für alle" | "fürs Studium"); schmal stehen die Notizen in den Karten. */
+/* Startseite: "Jedes Thema auf zwei Ebenen" – Ebenen-Leiter (2026-11-27).
+   Oben ein Schalter „für alle | fürs Studium“ (setzt localStorage "modus"
+   wie die Reiter). Darunter eine Schiene mit Punkt, der von Reiter zu
+   Reiter wandert; die aktive Karte (.aktiv) hebt sich und spielt eine
+   kleine Vorschau ab. Die Karten selbst sind keine Links.
+   Logik: baueEbenenLeiter() in js/effekte.js. */
+.ebenen-schalter {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1.1rem;
+  padding: 0.25rem;
+  border: 1px solid var(--rand);
+  border-radius: 999px;
+  background: var(--flaeche);
+}
+.ebenen-schalter button {
+  position: relative;
+  z-index: 1;
+  padding: 0.45rem 1.2rem;
+  border: 0;
+  background: none;
+  font-family: var(--schrift-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-schwach);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.ebenen-schalter button[aria-checked="true"] { color: var(--flaeche); }
+.ebenen-schalter button:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; border-radius: 999px; }
+.ebenen-schalter-gleiter {
+  position: absolute;
+  top: 0.25rem; bottom: 0.25rem; left: 0.25rem;
+  width: calc(50% - 0.25rem);
+  border-radius: 999px;
+  background: var(--akzent-lila);
+  opacity: 0;
+  transform: translateX(0);
+  transition: transform 0.45s cubic-bezier(.5, 1.6, .4, 1), opacity 0.3s;
+}
+.ebenen-schalter[data-wahl] .ebenen-schalter-gleiter { opacity: 1; }
+.ebenen-schalter[data-wahl="studium"] .ebenen-schalter-gleiter { transform: translateX(100%); }
+.ebenen-hinweis {
+  min-height: 1.4em;
+  margin: 0.45rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-schwach);
+}
+
 .aufbau {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 1rem;
-  margin-top: 1.25rem;
+  gap: 1rem;
+  margin-top: 2.1rem;
+  --aktiv: 0;
 }
-.aufbau-gruppe {
-  margin: 0 0 0.6rem;
-  padding: 0 0.2rem 0.15rem;
-  border-bottom: 1.5px solid var(--akzent-lila);
-  font-family: var(--schrift-hand);
-  font-size: 1.3rem;
-  line-height: 1.2;
-  color: var(--akzent-lila);
-  text-align: center;
+/* Schiene über den Karten: Striche an jeder Kartenmitte, ein Punkt
+   gleitet zur aktiven Karte. */
+.aufbau-schiene {
+  position: absolute;
+  left: 12.5%; right: 12.5%;
+  top: -1.05rem;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--rand) 0 6px, transparent 6px 11px);
 }
-.aufbau-gruppe-alle    { grid-column: 1; }
-.aufbau-gruppe-studium { grid-column: 2 / 5; }
-/* Jede Ebene hat ihre Farbe (Variablen --ebene-* in variablen.css), aber
-   nur als flacher Akzent (2026-11-14): dünne Linie oben und Strichfarbe
-   des Icons. Keine getönten Flächen, keine Schatten. */
+.aufbau-punkt {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--aktiv) * 33.333%);
+  width: 0.8rem; height: 0.8rem;
+  margin: -0.4rem 0 0 -0.4rem;
+  border-radius: 50%;
+  background: var(--ebene-aktiv, var(--akzent));
+  transition: left 0.75s cubic-bezier(.65, 0, .25, 1.15), background 0.4s;
+}
+.aufbau-punkt::after {           /* Ring, der beim Ankommen auswellt */
+  content: "";
+  position: absolute; inset: -0.35rem;
+  border: 1.5px solid var(--ebene-aktiv, var(--akzent));
+  border-radius: 50%;
+  opacity: 0;
+}
+.aufbau.angekommen .aufbau-punkt::after { animation: punkt-welle 0.9s ease-out; }
+@keyframes punkt-welle { from { transform: scale(0.4); opacity: 0.9; } to { transform: scale(1.9); opacity: 0; } }
+
 [data-ebene="verstehen"]  { --ebene: var(--ebene-verstehen); }
 [data-ebene="vertiefung"] { --ebene: var(--ebene-vertiefung); }
 [data-ebene="beispiele"]  { --ebene: var(--ebene-beispiele); }
 [data-ebene="aufgaben"]   { --ebene: var(--ebene-aufgaben); }
 .aufbau-ebene {
+  position: relative;
   padding: 1.1rem 1.2rem 1.15rem;
   border-radius: var(--radius-l);
   background: var(--flaeche);
   border: 1px solid var(--rand);
   border-top: 2px solid var(--ebene, var(--akzent));
+  outline: none;
+  transition: transform 0.45s cubic-bezier(.3, 1.4, .5, 1), border-color 0.4s, opacity 0.4s, filter 0.4s;
+}
+.aufbau-ebene.aktiv {
+  transform: translateY(-4px);
+  border-color: var(--ebene);
+}
+.aufbau-ebene:focus-visible { outline: 2px solid var(--ebene); outline-offset: 3px; }
+/* Gewählte Gruppe: die anderen Reiter treten zurück */
+.aufbau[data-gruppe="laie"] .aufbau-ebene:not([data-gruppe="laie"]),
+.aufbau[data-gruppe="studium"] .aufbau-ebene:not([data-gruppe="studium"]) {
+  opacity: 0.45;
+  filter: saturate(0.2);
 }
 .aufbau-icon {
   display: grid;
@@ -353,22 +430,98 @@
   border-radius: var(--radius-s);
   color: var(--ebene, var(--akzent));
   border: 1px solid var(--rand);
+  transition: background 0.4s, border-color 0.4s;
+}
+.aufbau-ebene.aktiv .aufbau-icon {
+  background: color-mix(in srgb, var(--ebene) 12%, transparent);
+  border-color: var(--ebene);
 }
 .aufbau-icon svg { width: 1.55rem; height: 1.55rem; }
+.aufbau-ebene.aktiv .aufbau-icon svg { animation: icon-hupf 0.6s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes icon-hupf { 0% { transform: scale(1); } 40% { transform: scale(1.18) rotate(-6deg); } 100% { transform: scale(1); } }
 .aufbau-ebene h3 { margin: 0 0 0.4rem; font-size: 1.15rem; color: var(--text); }
 .aufbau-ebene p { margin: 0; color: var(--text-schwach); font-size: 0.93rem; line-height: 1.6; }
-.aufbau-notiz { display: none; }
+.aufbau-notiz {
+  display: block;
+  margin: -0.2rem 0 0.35rem;
+  font-family: var(--schrift-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  color: var(--akzent-lila);
+}
+
+/* Mini-Vorschau: zeigt, wie sich der Reiter anfühlt. Ruht in der
+   Endstellung und spielt ab, sobald die Karte aktiv wird. */
+.vorschau {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 4.6rem;
+  margin: 0.3rem 0 0.7rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px dashed var(--rand);
+  border-radius: var(--radius-s);
+  color: var(--ebene);
+  overflow: hidden;
+}
+.vorschau-wurf svg { width: 100%; height: 100%; }
+.vorschau-wurf .v-boden { stroke: var(--rand); stroke-width: 1.5; }
+.vorschau-wurf .v-bahn {
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-dasharray: 3 3.5; stroke-linecap: round;
+}
+.vorschau-wurf .v-ball { fill: currentColor; }
+.aktiv .vorschau-wurf .v-bahn { animation: bahn-zeichnen 1.6s linear both; }
+@keyframes bahn-zeichnen { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.vorschau-formel { align-items: center; font-family: var(--schrift-titel); font-style: italic; font-size: 1.25rem; color: var(--text); }
+.vorschau-formel b { font-weight: 700; font-style: normal; color: var(--ebene); }
+.v-tippen { white-space: nowrap; padding-right: 0.15em; border-right: 2px solid transparent; }
+.aktiv .v-tippen {
+  animation: tippen 1.5s steps(15) both, cursor 0.7s step-end 4 both;
+}
+@keyframes tippen { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -0.2em 0 0); } }
+@keyframes cursor { 50% { border-right-color: var(--ebene); } }
+
+.vorschau-rechnung { font-size: 0.82rem; line-height: 1.35; color: var(--text); font-variant-numeric: tabular-nums; }
+.vorschau-rechnung span { display: block; }
+.vorschau-rechnung span:nth-child(n+2) { padding-left: 1.05rem; }
+.v-ergebnis { font-weight: 600; color: var(--ebene); }
+.v-ergebnis::after {
+  content: ""; display: block; width: 5.6rem; height: 3px; margin-top: 1px;
+  border-top: 1px solid currentColor; border-bottom: 1px solid currentColor;
+}
+.aktiv .vorschau-rechnung span { animation: zeile-rein 0.45s cubic-bezier(.3, 1.4, .5, 1) both; }
+.aktiv .vorschau-rechnung span:nth-child(2) { animation-delay: 0.5s; }
+.aktiv .vorschau-rechnung span:nth-child(3) { animation-delay: 1s; }
+@keyframes zeile-rein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.vorschau-aufgaben { gap: 0.12rem; font-size: 0.8rem; color: var(--text-schwach); }
+.vorschau-aufgaben span { display: flex; align-items: center; gap: 0.45rem; }
+.vorschau-aufgaben i {
+  position: relative;
+  width: 0.75rem; height: 0.75rem;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  color: var(--ebene);
+}
+.vorschau-aufgaben i::after {
+  content: "";
+  position: absolute; left: 0.14rem; top: -0.08rem;
+  width: 0.28rem; height: 0.55rem;
+  border: solid currentColor; border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.aktiv .vorschau-aufgaben i::after { animation: haken 0.35s cubic-bezier(.3, 1.8, .5, 1) both; }
+.aktiv .vorschau-aufgaben span:nth-child(2) i::after { animation-delay: 0.45s; }
+.aktiv .vorschau-aufgaben span:nth-child(3) i::after { animation-delay: 0.9s; }
+@keyframes haken { from { transform: rotate(45deg) scale(0); } to { transform: rotate(45deg) scale(1); } }
+
 @media (max-width: 62rem) {
-  .aufbau { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .aufbau-gruppe { display: none; }
-  .aufbau-notiz {
-    display: block;
-    margin: -0.3rem 0 0.35rem;
-    font-family: var(--schrift-hand);
-    font-size: 1.15rem;
-    line-height: 1.2;
-    color: var(--akzent-lila);
-  }
+  .aufbau { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.2rem; }
+  .aufbau-schiene { display: none; }
 }
 @media (max-width: 34rem) {   /* Handy: kompakt 2 × 2, damit die Themen bald folgen */
   .aufbau { gap: 0.6rem; }
@@ -377,6 +530,10 @@
   .aufbau-icon svg { width: 1.3rem; height: 1.3rem; }
   .aufbau-ebene h3 { font-size: 1rem; overflow-wrap: anywhere; hyphens: auto; }
   .aufbau-ebene p { font-size: 0.84rem; line-height: 1.5; }
+  .vorschau { height: 4.2rem; padding: 0.2rem 0.4rem; }
+  .vorschau-formel { font-size: 1rem; }
+  .vorschau-rechnung { font-size: 0.72rem; }
+  .ebenen-schalter button { font-size: 0.88rem; padding: 0.4rem 0.9rem; }
 }
 
 /* Zahlenleiste (Startseite, Abschnitt "Themen") */

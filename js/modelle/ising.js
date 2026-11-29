@@ -25,7 +25,7 @@
      auf einem L × L-Gitter mit periodischen Rändern. Ein Sweep = L² Versuche
      an zufällig gewählten Plätzen; Annahme mit min(1, e^(−ΔE/T)),
      ΔE = 2 s_k Σ_Nachbarn s_i ∈ {−8, −4, 0, 4, 8} (Tabelle wie auf der
-     Seite). Links das Gitter (orange = +1, blau = −1), rechts bzw. darunter
+     Seite). Links das Gitter (rot = +1, blau = −1), rechts bzw. darunter
      m über den letzten Sweeps. Bewegung nur auf Knopfdruck; bei
      prefers-reduced-motion rechnet „Simulieren“ 200 Sweeps auf einmal.
      ======================================================================= */
@@ -67,7 +67,7 @@
 
     /* ---------- Zeichnen ---------- */
     var flaeche = zeichenflaeche(teil.buehne, null,
-      "Gitter aus 48 mal 48 Spins einer Metropolis-Simulation des Ising-Modells, orange Spin oben, blau Spin unten, daneben die Magnetisierung über den letzten Sweeps",
+      "Gitter aus 48 mal 48 Spins einer Metropolis-Simulation des Ising-Modells, roter Spin oben, blau Spin unten, daneben die Magnetisierung über den letzten Sweeps",
       function (b) { var m = mass(b); return m.H; }, aufbau);
 
     function mass(b) {
@@ -85,7 +85,7 @@
       markiere(knoepfe, FAELLE.map(function (q) { return q[1]; }).indexOf(Math.round(z.T * 100) / 100));
       f.leeren();
       var g = s("g", null, f.svg), c = w.zelle;
-      /* Gitter: orange Grund, blaue Läufe je Zeile */
+      /* Gitter: roter Grund, blaue Läufe je Zeile */
       s("rect", { "class": "punkt kupfer", x: w.gx, y: w.gy, width: w.seite, height: w.seite, "fill-opacity": 0.75 }, g);
       for (y = 0; y < L; y++) {
         x = 0;

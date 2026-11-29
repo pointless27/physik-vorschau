@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reflexion und Brechung</title>
+  <meta name="description" content="Reflexions- und Brechungsgesetz aus dem Fermatschen Prinzip, Totalreflexion und Glasfaser, Strahlengleichung, Fresnelsche Formeln, Brewster-Winkel und evaneszente Welle.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/reflexion-brechung.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "n": "Brechzahl (Brechungsindex)",
+    "n_1": "Brechzahl des Stoffes, aus dem das Licht kommt",
+    "n_2": "Brechzahl des Stoffes hinter der Grenzfläche",
+    "n_K": "Brechzahl des Faserkerns (bei der Gradientenfaser auf der Achse)",
+    "n_M": "Brechzahl des Fasermantels",
+    "n_0": "Brechzahl der Luft am Erdboden",
+    "c": "Lichtgeschwindigkeit im Vakuum",
+    "v": "Lichtgeschwindigkeit im Stoff",
+    "α": "Einfallswinkel, gemessen zum Lot",
+    "β": "Brechungswinkel, gemessen zum Lot",
+    "α_G": "Grenzwinkel der Totalreflexion",
+    "α_B": "Brewster-Winkel",
+    "θ": "Winkel des Strahls zur Faserachse vor der Stirnfläche",
+    "θ_s": "scheinbarer Zenitabstand eines Sterns",
+    "θ_w": "wahrer Zenitabstand eines Sterns",
+    "ρ": "Refraktionswinkel (Hebung eines Sterns)",
+    "t": "Laufzeit",
+    "l": "geometrische Weglänge",
+    "l_1": "Weglänge im ersten Stoff",
+    "l_2": "Weglänge im zweiten Stoff",
+    "L_opt": "optische Weglänge (Brechzahl mal Weg)",
+    "a": "Höhe des Startpunkts über der Grenzfläche",
+    "b": "Tiefe des Zielpunkts unter der Grenzfläche",
+    "d": "waagerechter Abstand von Start- und Zielpunkt",
+    "x": "Ort des Auftreffpunkts bzw. Abstand von der Faserachse",
+    "s": "Bogenlänge entlang des Strahls",
+    "r": "Ortsvektor eines Punktes auf dem Strahl",
+    "r_K": "Kernradius der Faser",
+    "x_0": "größter Abstand des Strahls von der Faserachse",
+    "z": "Koordinate senkrecht zur Grenzfläche bzw. entlang der Faserachse",
+    "y": "Koordinate entlang der Grenzfläche in der Einfallsebene",
+    "λ": "Wellenlänge im Stoff",
+    "λ_0": "Wellenlänge im Vakuum",
+    "ω": "Kreisfrequenz",
+    "k": "Wellenvektor",
+    "k_0": "Wellenzahl im Vakuum, ω/c",
+    "k_y": "Komponente des Wellenvektors entlang der Grenzfläche",
+    "k_1z": "Normalkomponente des Wellenvektors im ersten Stoff",
+    "k_2z": "Normalkomponente des Wellenvektors im zweiten Stoff",
+    "κ": "Abklingkonstante der evaneszenten Welle",
+    "ζ": "Eindringtiefe der evaneszenten Welle",
+    "E": "elektrische Feldstärke",
+    "E_0": "Amplitude der elektrischen Feldstärke an der Grenzfläche",
+    "B": "magnetische Flussdichte",
+    "H": "magnetische Feldstärke",
+    "r_s": "Amplituden-Reflexionskoeffizient für s-Polarisation",
+    "r_p": "Amplituden-Reflexionskoeffizient für p-Polarisation",
+    "t_s": "Amplituden-Transmissionskoeffizient für s-Polarisation",
+    "t_p": "Amplituden-Transmissionskoeffizient für p-Polarisation",
+    "R": "Reflexionsgrad (reflektierter Anteil der Leistung)",
+    "T": "Transmissionsgrad (durchgelassener Anteil der Leistung)",
+    "R_s": "Reflexionsgrad für s-Polarisation",
+    "R_p": "Reflexionsgrad für p-Polarisation",
+    "T_s": "Transmissionsgrad für s-Polarisation",
+    "φ": "Phase des Reflexionskoeffizienten bei Totalreflexion",
+    "f": "Frequenz",
+    "m": "Masse (Vergleich mit der Mechanik)",
+    "V": "potentielle Energie (Vergleich mit der Mechanik)",
+    "δ": "Variation (kleine Änderung des ganzen Weges)",
+    "τ": "beliebiger Bahnparameter des Strahls",
+    "γ": "beliebiger kleiner Winkel",
+    "ε_r": "relative Permittivität",
+    "μ_r": "relative Permeabilität",
+    "μ": "Vorsilbe Mikro, ein Millionstel",
+    "i": "imaginäre Einheit",
+    "e": "Eulersche Zahl",
+    "π": "Kreiszahl"
+  }
+  </script>
+</head>
+<body data-thema="reflexion-brechung">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Reflexion und <span class="betont">Brechung</span></h1>
+        <p class="untertitel">Warum ein Strohhalm im Wasserglas geknickt aussieht, warum Glasfasern Licht über Kilometer leiten und wie viel eine Fensterscheibe spiegelt.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Stell einen Strohhalm schräg in ein Glas Wasser und schau von der Seite: An der
+            Wasseroberfläche scheint er einen Knick zu haben. Ein Schwimmbecken wirkt von oben flacher, als
+            es ist. Beides hat dieselbe Ursache. Licht ändert seine Richtung, wenn es von Luft in Wasser
+            übergeht. Diesen Knick nennt man <strong>Brechung</strong>.</p>
+
+          <p>Der Grund ist das Tempo. Im Wasser ist Licht um ein Viertel langsamer als in Luft, in Glas um
+            ein Drittel. Wie stark ein Stoff das Licht bremst, gibt die <em>Brechzahl</em> $n = c/v$ an,
+            also Lichtgeschwindigkeit im Vakuum geteilt durch die im Stoff. Luft hat fast genau $n = 1$,
+            Wasser $1{,}33$, Fensterglas etwa $1{,}5$ und Diamant $2{,}42$.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 210" role="img" aria-label="Lichtstrahl trifft schräg auf Wasser: ein Teil wird mit gleichem Winkel reflektiert, der Rest knickt zum Lot hin ab"><defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs><rect class="flaeche" x="10" y="105" width="340" height="100"/><path class="achse" d="M10 105L350 105" fill="none"/><path class="hilfslinie" d="M180 15L180 200" fill="none"/><path class="kurve blau" d="M103.4 40.7L141.7 72.9" fill="none" marker-end="url(#pfeil-abb1)"/><path class="kurve blau" d="M141.7 72.9L180 105" fill="none"/><path class="kurve blau" d="M180 105L256.6 40.7" fill="none" style="opacity:0.45" marker-end="url(#pfeil-abb1)"/><path class="kurve blau" d="M180 105L237.5 186.8" fill="none" marker-end="url(#pfeil-abb1)"/><path class="hilfslinie" d="M180 105L241.3 156.4" fill="none"/><path class="kurve duenn" d="M180 71A34 34 0 0 0 154 83.1" fill="none"/><path class="kurve duenn" d="M180 71A34 34 0 0 1 206 83.1" fill="none"/><path class="kurve duenn" d="M180 145A40 40 0 0 0 203 137.7" fill="none"/><text x="159.7" y="65.5" class="klein" text-anchor="middle">α</text><text x="200.3" y="65.5" class="klein" text-anchor="middle">α′</text><text x="196.3" y="160.5" class="klein" text-anchor="middle">β</text><text x="20" y="28" class="klein">Luft, n = 1,00</text><text x="20" y="196" class="klein">Wasser, n = 1,33</text><text x="186" y="24" class="klein">Lot</text><text x="262" y="34" class="klein blau">reflektiert</text><text x="222" y="204" class="klein blau" text-anchor="end">gebrochen</text><text x="262" y="172" class="klein">ohne Brechung</text><text x="26" y="52" class="klein blau">einfallend</text></svg>
+            <figcaption>Abb. 1: Ein Lichtstrahl trifft schräg auf eine Wasseroberfläche. Ein kleiner Teil
+              wird reflektiert, und zwar unter demselben Winkel zum Lot ($\alpha' = \alpha$). Der Rest
+              dringt ein und knickt dabei zum Lot hin ($\beta \lt \alpha$). Alle Winkel misst man zum Lot,
+              der gestrichelten Senkrechten auf der Oberfläche.</figcaption>
+          </figure>
+
+          <p>Wie stark der Knick ist, sagt das <strong>Brechungsgesetz</strong> von Snellius:
+            $n_1 \sin\alpha = n_2 \sin\beta$. Geht das Licht in den Stoff mit der größeren Brechzahl, knickt
+            es zum Lot hin. Für die Reflexion gilt das einfachste Gesetz der Optik: Einfallswinkel gleich
+            Ausfallswinkel.</p>
+
+          <div class="alltag">
+            <span class="titel">Der Rettungsschwimmer</span>
+            <p>Ein Rettungsschwimmer steht am Strand und sieht schräg vor sich jemanden im Wasser. Laufen
+              kann er schneller als schwimmen. Die gerade Linie ist darum nicht der schnellste Weg. Besser
+              läuft er ein Stück weiter am Strand entlang und schwimmt dafür eine kürzere Strecke. Der
+              schnellste Weg hat einen Knick an der Wasserlinie. Licht verhält sich genauso: Es nimmt
+              zwischen zwei Punkten immer den Weg mit der kürzesten Laufzeit. Daraus folgt das
+              Brechungsgesetz.</p>
+          </div>
+
+          <p>Kommt das Licht aus dem Wasser und will in die Luft, knickt es vom Lot weg. Je flacher es
+            auf die Oberfläche trifft, desto stärker. Beim <em>Grenzwinkel</em> (für Wasser $48{,}6°$)
+            läuft der gebrochene Strahl genau an der Oberfläche entlang. Trifft das Licht noch flacher auf,
+            kommt gar nichts mehr heraus. Die Oberfläche wirft dann alles zurück wie ein perfekter Spiegel.
+            Das heißt <strong>Totalreflexion</strong>. Taucher kennen das: Von unten sieht man den Himmel
+            nur in einem runden Fenster direkt über sich, daneben spiegelt die Wasseroberfläche den Grund.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 170" role="img" aria-label="Lampe unter Wasser: ein steiler Strahl tritt aus, beim Grenzwinkel läuft er an der Oberfläche entlang, flachere Strahlen werden ganz reflektiert"><defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs><defs><marker id="pfeil-abb2k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs><rect class="flaeche" x="10" y="50" width="340" height="115"/><path class="achse" d="M10 50L350 50" fill="none"/><path class="kurve blau" d="M90 130L60.9 50" fill="none"/><path class="kurve blau" d="M60.9 50L39.4 8" fill="none" marker-end="url(#pfeil-abb2)"/><path class="kurve blau" d="M60.9 50L44.5 95" fill="none" style="opacity:0.35"/><path class="hilfslinie" d="M60.9 20L60.9 80" fill="none"/><path class="kurve kupfer" d="M90 130L180.8 50" fill="none"/><path class="kurve kupfer" d="M180.8 50L220.8 50" fill="none" marker-end="url(#pfeil-abb2k)"/><path class="hilfslinie" d="M180.8 90L180.8 28" fill="none"/><path class="kurve duenn" d="M180.8 74A24 24 0 0 1 162.8 65.9" fill="none"/><path class="kurve blau" d="M90 130L240.5 50" fill="none"/><path class="kurve blau" d="M240.5 50L345 105.6" fill="none" marker-end="url(#pfeil-abb2)"/><path class="hilfslinie" d="M240.5 28L240.5 90" fill="none"/><circle class="punkt kupfer" cx="90" cy="130" r="5"/><text x="90" y="150" class="klein" text-anchor="middle">Lampe</text><text x="340" y="22" class="klein" text-anchor="end">Luft</text><text x="340" y="158" class="klein" text-anchor="end">Wasser</text><text x="180.8" y="22" class="klein kupfer" text-anchor="middle">Grenzwinkel 48,6°</text><text x="246.5" y="38" class="klein" text-anchor="start">Totalreflexion</text><text x="66.9" y="18" class="klein blau" text-anchor="start">tritt aus</text></svg>
+            <figcaption>Abb. 2: Eine Lampe unter Wasser. Der steile Strahl links tritt aus und wird dabei vom
+              Lot weg gebrochen. Beim Grenzwinkel (rot) läuft der Strahl an der Oberfläche entlang.
+              Flachere Strahlen wie rechts werden vollständig reflektiert.</figcaption>
+          </figure>
+
+          <p>Glasfasern nutzen genau das. Ein dünner Glasfaden mit einem Kern aus etwas dichterem Glas
+            hält das Licht durch ständige Totalreflexion gefangen, auch wenn er gebogen ist. So laufen
+            heute fast alle Internetdaten über die Kontinente.</p>
+
+          <p>Auch an einer ganz normalen Grenzfläche wird immer ein Teil reflektiert. Bei senkrechtem
+            Blick auf eine Glasscheibe sind es etwa 4 Prozent pro Fläche. Deshalb siehst du dich abends im
+            Fenster, wenn es draußen dunkel ist. Tagsüber überstrahlt das Licht von draußen dieses schwache
+            Spiegelbild. Schaust du dagegen sehr flach über einen See, spiegelt er fast vollständig. In
+            der Grafik kannst du das selbst ausprobieren.</p>
+
+          <figure class="interaktiv" data-modell="grenzflaeche">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Ein Lichtstrahl trifft auf die Grenze zweier Stoffe; der dichtere ist kräftiger
+              getönt. Die Dicke der Strahlen zeigt, welcher Anteil reflektiert und welcher durchgelassen
+              wird. Dreh den Einfallswinkel langsam bis fast $90°$: Bei „Luft → Glas“ wird der reflektierte
+              Strahl immer kräftiger. Bei „Glas → Luft“ verschwindet der gebrochene Strahl ab dem
+              Grenzwinkel ganz. Die Werte für s- und p-Polarisation erklärt die Vertiefung.</figcaption>
+          </figure>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Licht ist in Stoffen langsamer als im Vakuum, die Brechzahl gibt an, um welchen Faktor. Beim
+              Übergang in einen anderen Stoff wird ein Teil reflektiert (Einfallswinkel gleich
+              Ausfallswinkel), der Rest gebrochen. Ins dichtere Medium knickt das Licht zum Lot hin. Aus dem
+              dichteren Medium heraus gibt es einen Grenzwinkel, ab dem alles Licht zurückgeworfen wird.
+              Davon leben Glasfasern.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>In der geometrischen Optik beschreibt man Licht als Bündel von Strahlen, die in einem
+            homogenen Stoff geradeaus laufen. Das ist der Grenzfall sehr kleiner Wellenlänge: Alle
+            Strukturen, an denen das Licht vorbeikommt, sind groß gegen $\lambda$. Beugung und
+            Interferenz fehlen dann, und es bleibt reine Geometrie. Im zweiten Teil dieser Seite kommen
+            die Welleneigenschaften dazu. Erst sie sagen, wie viel Licht reflektiert wird.</p>
+
+          <h2 id="fermat">Brechzahl und Fermatsches Prinzip</h2>
+          <p>Ein Stoff ist <em>homogen</em>, wenn seine Brechzahl nicht vom Ort abhängt, und
+            <em>isotrop</em>, wenn sie nicht von der Ausbreitungsrichtung abhängt. Die Brechzahl ist das
+            Verhältnis der Lichtgeschwindigkeiten,</p>
+          $$ n = \frac{c}{v} . $$
+          <p>Für eine Strecke $l$ braucht das Licht im Stoff die Zeit $t = l/v = n\,l/c$. Multipliziert
+            man mit $c$, erhält man die <strong>optische Weglänge</strong></p>
+          $$ L_\text{opt} = c\,t = n\,l, \qquad \text{allgemein} \qquad L_\text{opt} = \int n(\vec r)\,\mathrm{d}s . $$
+          <p>Sie ist der Weg, den das Licht in derselben Zeit im Vakuum zurücklegen würde. Pierre de
+            Fermat formulierte um 1660 das Prinzip, das die ganze Strahlenoptik trägt:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Fermatsches Prinzip</span>
+            <p>Licht läuft zwischen zwei Punkten auf dem Weg, dessen optische Weglänge (und damit Laufzeit)
+              extremal ist, meist minimal: $\delta \int n(\vec r)\,\mathrm{d}s = 0$.</p>
+          </div>
+
+          <p>Genau genommen verlangt das Prinzip nur, dass die optische Weglänge stationär ist. In den
+            Fällen dieser Seite ist sie ein Minimum. Beim Hohlspiegel gibt es auch Wege mit maximaler
+            Laufzeit.</p>
+
+          <h2 id="gesetze">Reflexions- und Brechungsgesetz</h2>
+          <p><strong>Reflexion.</strong> Ein Strahl startet in der Höhe $a$ über einem ebenen Spiegel und
+            soll einen Punkt in der Höhe $b$ erreichen, der waagerecht um $d$ versetzt ist. Trifft er den
+            Spiegel an der Stelle $x$, ist die optische Weglänge</p>
+          $$ L_\text{opt}(x) = n\left(\sqrt{a^2 + x^2} + \sqrt{(d - x)^2 + b^2}\right) . $$
+          <p>Die Ableitung verschwindet für</p>
+          $$ \frac{\mathrm{d}L_\text{opt}}{\mathrm{d}x} = n\left(\frac{x}{l_1} - \frac{d - x}{l_2}\right) = n\,(\sin\alpha - \sin\alpha') = 0 , $$
+          <p>denn $x/l_1$ ist der Sinus des Einfallswinkels und $(d-x)/l_2$ der des Ausfallswinkels.
+            Beide Winkel liegen zwischen $0$ und $90°$, also folgt das <strong>Reflexionsgesetz</strong>
+            $\alpha' = \alpha$.</p>
+
+          <p><strong>Brechung.</strong> Jetzt liegt der Zielpunkt in einem zweiten Stoff, $b$ unter der
+            Grenzfläche (Abb. 3). Die optische Weglänge ist</p>
+          $$ L_\text{opt}(x) = n_1\sqrt{a^2 + x^2} + n_2\sqrt{(d - x)^2 + b^2} , $$
+          $$ \frac{\mathrm{d}L_\text{opt}}{\mathrm{d}x} = n_1\frac{x}{l_1} - n_2\frac{d - x}{l_2} = n_1\sin\alpha - n_2\sin\beta = 0 . $$
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 232" role="img" aria-label="Fermatsches Prinzip: der Lichtweg von A nach B knickt an der Grenzfläche so, dass die Laufzeit minimal ist"><defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs><rect class="flaeche" x="10" y="120" width="340" height="110"/><path class="achse" d="M10 120L350 120" fill="none"/><path class="hilfslinie" d="M55 40L305 215" fill="none"/><path class="kurve schwach" d="M55 40L162.3 120" fill="none"/><path class="kurve schwach" d="M162.3 120L305 215" fill="none"/><path class="kurve blau" d="M55 40L232.3 120" fill="none"/><path class="kurve blau" d="M232.3 120L305 215" fill="none" marker-end="url(#pfeil-abb3)"/><path class="hilfslinie" d="M55 40L55 120" fill="none"/><path class="hilfslinie" d="M305 215L305 120" fill="none"/><path class="hilfslinie" d="M232.3 60L232.3 190" fill="none"/><path class="kurve duenn" d="M232.3 90A30 30 0 0 0 205 107.7" fill="none"/><path class="kurve duenn" d="M232.3 154A34 34 0 0 0 253 147" fill="none"/><text x="209.5" y="88.7" class="klein" text-anchor="middle">α</text><text x="247.1" y="167.6" class="klein" text-anchor="middle">β</text><circle class="punkt" cx="55" cy="40" r="3.5"/><circle class="punkt" cx="305" cy="215" r="3.5"/><text x="49" y="36" class="klein" text-anchor="end">A</text><text x="313" y="219" class="klein">B</text><text x="49" y="84" class="klein" text-anchor="end">a</text><text x="311" y="171.5" class="klein">b</text><text x="133.7" y="136" class="klein" text-anchor="middle">x</text><text x="284.7" y="134" class="klein" text-anchor="middle">d − x</text><text x="155.7" y="74" class="klein blau">l₁</text><text x="276.7" y="169.5" class="klein blau" text-anchor="start">l₂</text><text x="340" y="26" class="klein" text-anchor="end">n₁</text><text x="20" y="222" class="klein">n₂ = 1,5 · n₁</text></svg>
+            <figcaption>Abb. 3: Zur Herleitung des Brechungsgesetzes. Der tatsächliche Lichtweg (blau) von A
+              nach B knickt an der Grenzfläche. Die gerade Verbindung (gestrichelt) ist kürzer, verläuft
+              aber länger im langsameren Stoff. Jeder andere Knickpunkt (grau) ergibt eine größere
+              Laufzeit. Die Abbildung ist mit $n_2/n_1 = 1{,}5$ gerechnet.</figcaption>
+          </figure>
+
+          <div class="merkkasten">
+            <span class="titel">Reflexions- und Brechungsgesetz</span>
+            <p>$$ \alpha' = \alpha, \qquad n_1 \sin\alpha = n_2 \sin\beta $$
+              Alle Winkel werden zum Lot gemessen. Einfallender, reflektierter und gebrochener Strahl liegen
+              mit dem Lot in einer Ebene, der Einfallsebene.</p>
+          </div>
+
+          <p>Die zweite Ableitung ist $n_1 a^2/l_1^3 + n_2 b^2/l_2^3 \gt 0$, es handelt sich also wirklich
+            um ein Minimum. In der Vorlesung wurde die Brechzahl von Glas direkt gemessen: Ein Strahl fällt
+            unter $\alpha = 30°$ aus Luft auf einen Glaskörper und läuft darin unter $\beta = 20°$ weiter.
+            Das ergibt $n_\text{Glas} = \sin 30°/\sin 20° \approx 1{,}46$, typisch für Quarzglas.</p>
+
+          <h2 id="totalreflexion">Totalreflexion und Lichtleiter</h2>
+          <p>Löst man das Brechungsgesetz nach dem Brechungswinkel auf,</p>
+          $$ \beta = \arcsin\!\left(\frac{n_1}{n_2}\sin\alpha\right) , $$
+          <p>so gibt es nur eine Lösung, solange das Argument höchstens 1 ist. Beim Übergang vom optisch
+            dichteren in den dünneren Stoff ($n_1 \gt n_2$) endet das beim <strong>Grenzwinkel</strong></p>
+          $$ \sin\alpha_\text{G} = \frac{n_2}{n_1} . $$
+          <p>Für größere Einfallswinkel gibt es keinen gebrochenen Strahl, das Licht wird vollständig
+            reflektiert. Gegen Luft liegt der Grenzwinkel bei Wasser bei $48{,}6°$, bei Glas ($n = 1{,}5$)
+            bei $41{,}8°$ und bei Diamant bei nur $24{,}4°$. Deshalb funkeln geschliffene Diamanten so stark:
+            Licht, das einmal drin ist, wird oft mehrfach total reflektiert, bevor es oben wieder austritt.</p>
+
+          <p>Ein <strong>Lichtleiter</strong> besteht aus einem Kern mit der Brechzahl $n_\text{K}$ und
+            einem Mantel mit etwas kleinerem $n_\text{M}$. Trifft das Licht flach genug auf die Grenze
+            Kern–Mantel, bleibt es durch Totalreflexion im Kern (Abb. 4 oben). Wie schräg es dafür
+            höchstens in die Stirnfläche eintreten darf, folgt aus zwei Schritten. An der Stirnfläche gilt
+            $\sin\theta = n_\text{K}\sin\theta'$, wobei $\theta'$ der Winkel zur Achse im Kern ist. An der
+            Wand ist der Einfallswinkel $90° - \theta'$, und Totalreflexion verlangt
+            $\cos\theta' \ge n_\text{M}/n_\text{K}$. Zusammen ergibt das die
+            <strong>numerische Apertur</strong></p>
+          $$ \sin\theta_\text{max} = \sqrt{n_\text{K}^2 - n_\text{M}^2} . $$
+          <p>Sie steht in jedem Datenblatt einer Faser. Beispielrechnung 3 setzt Zahlen ein.</p>
+
+          <h2 id="refraktion">Astronomische Refraktion</h2>
+          <p>Die Luft wird nach oben dünner, ihre Brechzahl sinkt von $n_0 \approx 1{,}000293$ am Boden
+            bis auf $1$ im Weltraum. Denkt man sich die Atmosphäre als Stapel ebener Schichten, gilt an jeder
+            Schichtgrenze das Brechungsgesetz, und die Zwischenwerte heben sich heraus:</p>
+          $$ n_0 \sin\theta_\text{s} = n_i \sin\theta_i = \ldots = 1 \cdot \sin\theta_\text{w} . $$
+          <p>Dabei ist $\theta_i$ der Winkel zum Lot in der Schicht $i$, $\theta_\text{w}$ der wahre Zenitabstand eines Sterns und $\theta_\text{s}$ der
+            scheinbare, unter dem wir ihn sehen. Der Stern erscheint um den Refraktionswinkel
+            $\rho = \theta_\text{w} - \theta_\text{s}$ angehoben. Mit $\sin(\theta_\text{s} + \rho)
+            \approx \sin\theta_\text{s} + \rho\cos\theta_\text{s}$ für kleines $\rho$ folgt</p>
+          $$ \rho \approx (n_0 - 1)\tan\theta_\text{s} . $$
+          <p>Bei $45°$ Zenitabstand sind das $2{,}93 \cdot 10^{-4}\,\mathrm{rad} \approx 1'$, für
+            Positionsmessungen in der Astronomie also eine wichtige Korrektur. Am Horizont versagt die
+            Formel, weil $\tan\theta_\text{s}$ dort divergiert und die Erdkrümmung zählt. Gemessen hebt
+            die Refraktion den Horizont um etwa $35'$. Das ist mehr als der Durchmesser der Sonne
+            ($32'$): Wenn die untergehende Sonne den Horizont berührt, steht sie geometrisch schon ganz
+            darunter.</p>
+
+          <h2 id="strahlengleichung">Die Strahlengleichung</h2>
+          <p>Ändert sich die Brechzahl stetig mit dem Ort, laufen Strahlen auf gekrümmten Bahnen. Man
+            beschreibt einen Strahl als Kurve $\vec r(s)$ mit der Bogenlänge $s$. Das Fermatsche Prinzip
+            $\delta\int n(\vec r)\,\mathrm{d}s = 0$ sieht aus wie das Hamiltonsche Prinzip der
+            <a href="../mechanik/lagrange.html">Mechanik</a>. Mit einem beliebigen Bahnparameter $\tau$
+            ist $\mathrm{d}s = |\dot{\vec r}|\,\mathrm{d}\tau$, und die Lagrange-Funktion lautet
+            $\mathcal{L} = n(\vec r)\,|\dot{\vec r}|$. Die Euler-Lagrange-Gleichungen ergeben</p>
+          $$ \frac{\mathrm{d}}{\mathrm{d}\tau}\left(n\,\frac{\dot r_i}{|\dot{\vec r}|}\right) - |\dot{\vec r}|\,\frac{\partial n}{\partial r_i} = 0 . $$
+          <p>Teilt man durch $|\dot{\vec r}|$ und benutzt $\frac{1}{|\dot{\vec r}|}\frac{\mathrm{d}}{\mathrm{d}\tau} = \frac{\mathrm{d}}{\mathrm{d}s}$,
+            entsteht die <strong>Strahlengleichung</strong></p>
+          $$ \frac{\mathrm{d}}{\mathrm{d}s}\left(n(\vec r)\,\frac{\mathrm{d}\vec r}{\mathrm{d}s}\right) = \nabla n(\vec r) . $$
+          <p>Sie hat dieselbe Form wie Newtons Bewegungsgleichung
+            $\frac{\mathrm{d}}{\mathrm{d}t}(m\dot{\vec r}) = -\nabla V$: Die Brechzahl spielt die Rolle der
+            Masse und zugleich die eines umgekehrten Potentials. Strahlen werden also zum Gebiet größerer
+            Brechzahl hin gebogen. In einem homogenen Stoff ist $\nabla n = 0$, also
+            $\mathrm{d}^2\vec r/\mathrm{d}s^2 = 0$, und der Strahl ist eine Gerade.</p>
+
+          <div class="alltag">
+            <span class="titel">Fata Morgana</span>
+            <p>Über einer heißen Straße ist die Luft direkt am Asphalt wärmer und damit dünner als darüber,
+              ihre Brechzahl ist am Boden am kleinsten. Flach einfallendes Himmelslicht wird deshalb nach
+              oben gebogen und erreicht dein Auge von schräg unten. Du siehst ein Stück Himmel auf der
+              Straße, das wie eine Wasserpfütze aussieht.</p>
+          </div>
+
+          <p><strong>Gradientenindexfaser.</strong> Statt eines scharfen Sprungs nimmt die Brechzahl
+            im Kern vom Wert $n_\text{K}$ auf der Achse quadratisch nach außen ab,</p>
+          $$ n(x) = n_\text{K} - (n_\text{K} - n_\text{M})\,\frac{x^2}{r_\text{K}^2} , $$
+          <p>bis sie am Kernrand $x = r_\text{K}$ den Wert des Mantels erreicht. Für Strahlen nahe der
+            Achse ist $\mathrm{d}s \approx \mathrm{d}z$ und $n \approx n_\text{K}$, die Strahlengleichung
+            wird zu</p>
+          $$ \frac{\mathrm{d}^2 x}{\mathrm{d}z^2} \approx \frac{1}{n_\text{K}}\frac{\mathrm{d}n}{\mathrm{d}x} = -\frac{2(n_\text{K} - n_\text{M})}{n_\text{K}\,r_\text{K}^2}\,x . $$
+          <p>Das ist die Gleichung eines harmonischen Oszillators. Jeder Strahl pendelt sinusförmig um
+            die Achse, $x(z) = x_0\sin(2\pi z/\Lambda)$, mit der Periodenlänge</p>
+          $$ \Lambda = 2\pi r_\text{K}\sqrt{\frac{n_\text{K}}{2(n_\text{K} - n_\text{M})}} . $$
+          <p>Für eine typische Faser mit $r_\text{K} = 25\,\mu\mathrm{m}$, $n_\text{K} = 1{,}482$ und
+            $n_\text{M} = 1{,}453$ ist $\Lambda \approx 0{,}79\,\mathrm{mm}$. Die Periodenlänge hängt nicht
+            von der Amplitude $x_0$ ab (Abb. 4 unten). Strahlen mit verschiedenem Startwinkel treffen sich
+            daher immer wieder auf der Achse. Die steileren Strahlen laufen zwar weitere Wege, aber
+            durch Glas mit kleinerer Brechzahl, also schneller. So kommen alle Strahlen fast gleichzeitig an,
+            und kurze Lichtpulse verschmieren viel weniger als in der Stufenindexfaser.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 248" role="img" aria-label="Stufenindexfaser mit Zickzack-Strahl und Gradientenindexfaser mit wellenförmigen Strahlen gleicher Periodenlänge"><rect class="flaeche" x="20" y="24" width="320" height="66" style="opacity:0.45"/><rect class="flaeche" x="20" y="40" width="320" height="34"/><path class="achse" d="M20 40L340 40" fill="none"/><path class="achse" d="M20 74L340 74" fill="none"/><polyline class="kurve blau" points="20,57 37.5,72 72.5,42 107.5,72 142.5,42 177.5,72 212.5,42 247.5,72 282.5,42 317.5,72 340,52.7" fill="none"/><text x="20" y="15" class="klein">Stufenindexfaser: Totalreflexion an der Grenze Kern–Mantel</text><text x="336" y="35" class="klein" text-anchor="end">Mantel</text><text x="336" y="86" class="klein" text-anchor="end">Mantel</text><rect class="flaeche" x="20" y="132" width="320" height="80" style="opacity:0.45"/><rect class="flaeche" x="20" y="148" width="320" height="4.3" style="opacity:0.29"/><rect class="flaeche" x="20" y="152" width="320" height="4.3" style="opacity:0.52"/><rect class="flaeche" x="20" y="156" width="320" height="4.3" style="opacity:0.71"/><rect class="flaeche" x="20" y="160" width="320" height="4.3" style="opacity:0.85"/><rect class="flaeche" x="20" y="164" width="320" height="4.3" style="opacity:0.95"/><rect class="flaeche" x="20" y="168" width="320" height="4.3" style="opacity:0.99"/><rect class="flaeche" x="20" y="172" width="320" height="4.3" style="opacity:0.99"/><rect class="flaeche" x="20" y="176" width="320" height="4.3" style="opacity:0.95"/><rect class="flaeche" x="20" y="180" width="320" height="4.3" style="opacity:0.85"/><rect class="flaeche" x="20" y="184" width="320" height="4.3" style="opacity:0.71"/><rect class="flaeche" x="20" y="188" width="320" height="4.3" style="opacity:0.52"/><rect class="flaeche" x="20" y="192" width="320" height="4.3" style="opacity:0.29"/><path class="hilfslinie" d="M20 148L340 148" fill="none"/><path class="hilfslinie" d="M20 196L340 196" fill="none"/><path class="hilfslinie" d="M20 172L340 172" fill="none"/><polyline class="kurve blau" points="20,172 29,165 35,160.8 39,158.4 45,155.5 50,153.9 53,153.3 56,153 62,153.3 65,153.9 70,155.5 76,158.4 80,160.8 90,168 107,181.2 114,185.6 118,187.6 122,189.2 128,190.7 131,191 137,190.7 140,190.1 145,188.5 151,185.6 155,183.2 165,176 182,162.8 189,158.4 195,155.5 200,153.9 204,153.2 209,153 213,153.5 218,154.8 226,158.4 233,162.8 254,179 260,183.2 264,185.6 270,188.5 275,190.1 279,190.8 284,191 288,190.5 293,189.2 301,185.6 305,183.2 311,179 332,162.8 340,157.9" fill="none"/><polyline class="kurve kupfer" points="20,172 33,166.8 42,164 49,162.6 56,162 61,162.1 70,163.3 80,166.1 105,176.1 117,180 124,181.4 131,182 136,181.9 145,180.7 155,177.9 180,167.9 192,164 199,162.6 209,162 219,163.1 230,166.1 255,176.1 267,180 274,181.4 284,182 294,180.9 305,177.9 330,167.9 340,164.6" fill="none"/><path class="achse" d="M20 224L170 224" fill="none"/><path class="achse" d="M20 220L20 228" fill="none"/><path class="achse" d="M170 220L170 228" fill="none"/><text x="95" y="240" class="klein" text-anchor="middle">Periodenlänge Λ</text><text x="20" y="124" class="klein">Gradientenindexfaser: n nimmt nach außen ab</text><text x="336" y="144" class="klein" text-anchor="end">Mantel</text></svg>
+            <figcaption>Abb. 4: Oben eine Stufenindexfaser. Der Strahl wird an der scharfen Grenze
+              Kern–Mantel total reflektiert und läuft im Zickzack. Unten eine Gradientenindexfaser, deren
+              Brechzahl zur Achse hin wächst (kräftigere Tönung). Die Strahlen biegen stetig zurück und
+              pendeln mit derselben Periodenlänge, egal wie weit sie ausschlagen.</figcaption>
+          </figure>
+
+          <h2 id="wellenbild">Das Wellenbild: Frequenz und Phasenanpassung</h2>
+          <p>Jetzt betrachten wir Licht als <a href="../elektrodynamik/em-wellen.html">elektromagnetische
+            Welle</a>. Die Grenzfläche sei die Ebene $z = 0$, Stoff 1 liegt bei $z \lt 0$, Stoff 2 bei
+            $z \gt 0$, beide nicht magnetisch ($\mu_r = 1$, also $n = \sqrt{\varepsilon_r}$). Eine ebene Welle
+            $\vec E_\text{e}\,\mathrm{e}^{\mathrm{i}(\vec k_\text{e}\cdot\vec r - \omega t)}$ fällt ein und
+            erzeugt eine reflektierte und eine durchgehende Welle. An der Grenzfläche muss die
+            Tangentialkomponente von $\vec E$ stetig sein:</p>
+          $$ E_{\parallel,\text{e}}\,\mathrm{e}^{\mathrm{i}(\vec k_\text{e}\cdot\vec r - \omega_\text{e} t)} + E_{\parallel,\text{r}}\,\mathrm{e}^{\mathrm{i}(\vec k_\text{r}\cdot\vec r - \omega_\text{r} t)} = E_{\parallel,\text{t}}\,\mathrm{e}^{\mathrm{i}(\vec k_\text{t}\cdot\vec r - \omega_\text{t} t)} \quad \text{für alle } t \text{ und alle } \vec r \text{ mit } z = 0 . $$
+          <p>Das geht nur, wenn alle Exponenten übereinstimmen. Aus der Zeitabhängigkeit folgt
+            $\omega_\text{e} = \omega_\text{r} = \omega_\text{t}$: Die Frequenz bleibt an der Grenzfläche
+            erhalten. Weil sich die Geschwindigkeit ändert, ändert sich die Wellenlänge,
+            $\lambda = \lambda_0/n$. Aus der Ortsabhängigkeit folgt die <strong>Phasenanpassung</strong>
+            $\vec k_\text{e}\cdot\vec r = \vec k_\text{r}\cdot\vec r = \vec k_\text{t}\cdot\vec r$ für alle
+            Punkte der Ebene. Die Komponenten der drei Wellenvektoren entlang der Grenzfläche sind also
+            gleich. Legt man die Einfallsebene in die $y$-$z$-Ebene, haben alle drei keine $x$-Komponente,
+            und für die $y$-Komponente gilt mit $|\vec k| = n k_0$, $k_0 = \omega/c = 2\pi/\lambda_0$:</p>
+          $$ k_y = n_1 k_0 \sin\alpha = n_1 k_0 \sin\alpha' = n_2 k_0 \sin\beta . $$
+          <p>Das sind wieder Reflexions- und Brechungsgesetz. Die Herleitung benutzt nur, dass es sich um
+            Wellen handelt, und gilt deshalb auch für Schall oder Wasserwellen. Wie viel Licht in welche
+            Richtung geht, sagt sie nicht. Dafür braucht man die vollständigen Randbedingungen.</p>
+
+          <h2 id="fresnel">Die Fresnelschen Formeln</h2>
+          <p>Man zerlegt das Licht in zwei Anteile. Bei <strong>s-Polarisation</strong> (auch TE) schwingt
+            $\vec E$ senkrecht zur Einfallsebene, bei <strong>p-Polarisation</strong> (TM) in der
+            Einfallsebene. Beide Anteile bleiben bei Reflexion und Brechung getrennt. Die
+            Normalkomponenten der Wellenvektoren sind</p>
+          $$ k_{1z} = n_1 k_0\cos\alpha, \qquad k_{2z} = n_2 k_0\cos\beta . $$
+          <p><strong>s-Polarisation.</strong> Sei $\vec E = E\,\hat e_x$. Das Magnetfeld folgt aus dem
+            Induktionsgesetz zu $\vec B = \vec k\times\vec E/\omega$, seine $y$-Komponente ist
+            $B_y = k_z E/\omega$. Die einfallende Welle hat $k_z = k_{1z}$, die reflektierte $-k_{1z}$, die
+            durchgehende $k_{2z}$. Mit den Amplitudenverhältnissen $r_\text{s} = E_\text{r}/E_\text{e}$ und
+            $t_\text{s} = E_\text{t}/E_\text{e}$ verlangt die Stetigkeit von $E_x$ und von $B_y$
+            (für $\mu_r = 1$ und ohne Flächenströme ist $B_y$ als Tangentialkomponente von $\vec H$ stetig)</p>
+          $$ 1 + r_\text{s} = t_\text{s}, \qquad k_{1z}\,(1 - r_\text{s}) = k_{2z}\,t_\text{s} . $$
+          <p>Auflösen gibt $r_\text{s} = (k_{1z} - k_{2z})/(k_{1z} + k_{2z})$ und
+            $t_\text{s} = 2k_{1z}/(k_{1z} + k_{2z})$. Für p-Polarisation tauschen elektrisches und
+            magnetisches Feld die Rollen. Wir zählen das Vorzeichen wie die Vorlesung über das Magnetfeld,
+            das dann senkrecht zur Einfallsebene steht. Das Ergebnis sind die <strong>Fresnelschen
+            Formeln</strong>:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Fresnelsche Formeln (nicht magnetische Stoffe)</span>
+            <p>$$ r_\text{s} = \frac{n_1\cos\alpha - n_2\cos\beta}{n_1\cos\alpha + n_2\cos\beta} = -\frac{\sin(\alpha - \beta)}{\sin(\alpha + \beta)}, \qquad t_\text{s} = \frac{2n_1\cos\alpha}{n_1\cos\alpha + n_2\cos\beta} $$
+              $$ r_\text{p} = \frac{n_2\cos\alpha - n_1\cos\beta}{n_2\cos\alpha + n_1\cos\beta} = \frac{\tan(\alpha - \beta)}{\tan(\alpha + \beta)}, \qquad t_\text{p} = \frac{2n_1\cos\alpha}{n_2\cos\alpha + n_1\cos\beta} $$
+              Reflexionsgrad $R = |r|^2$, Transmissionsgrad
+              $T = \dfrac{n_2\cos\beta}{n_1\cos\alpha}\,|t|^2$, und es gilt $R + T = 1$.</p>
+          </div>
+
+          <p>Die jeweils zweite Form von $r$ folgt, wenn man $n_2 = n_1\sin\alpha/\sin\beta$ einsetzt. Beim
+            Vorzeichen von $r_\text{p}$ unterscheiden sich die Lehrbücher. Mit der Konvention hier ist bei
+            senkrechtem Einfall $r_\text{p} = -r_\text{s}$, in anderen Büchern $r_\text{p} = r_\text{s}$. Die
+            Reflexionsgrade hängen davon nicht ab. Wichtig ist der Faktor vor $|t|^2$: Der
+            Transmissionsgrad ist nicht einfach $|t|^2$. Die Intensität einer Welle ist proportional zu
+            $n|E|^2$, und das durchgehende Bündel hat wegen der Brechung einen anderen Querschnitt. Erst mit
+            beiden Korrekturen bleibt die Energie erhalten.</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+              <svg class="abb" viewBox="0 0 300 222" role="img" aria-label="Reflexionsgrad für s- und p-Polarisation beim Übergang von Luft in Glas über dem Einfallswinkel"><path class="achse" d="M44 182L290 182" fill="none"/><path class="achse" d="M44 182L44 30" fill="none"/><path class="achse" d="M44 182L44 186" fill="none"/><text x="44" y="198" class="klein" text-anchor="middle">0°</text><path class="achse" d="M124 182L124 186" fill="none"/><text x="124" y="198" class="klein" text-anchor="middle">30°</text><path class="achse" d="M204 182L204 186" fill="none"/><text x="204" y="198" class="klein" text-anchor="middle">60°</text><path class="achse" d="M284 182L284 186" fill="none"/><text x="284" y="198" class="klein" text-anchor="middle">90°</text><path class="achse" d="M40 182L44 182" fill="none"/><text x="37" y="186" class="klein" text-anchor="end">0</text><path class="achse" d="M40 111L44 111" fill="none"/><text x="37" y="115" class="klein" text-anchor="end">0,5</text><path class="achse" d="M40 40L44 40" fill="none"/><text x="37" y="44" class="klein" text-anchor="end">1</text><path class="hilfslinie" d="M44 40L284 40" fill="none"/><text x="164" y="214" class="klein" text-anchor="middle">Einfallswinkel α</text><text x="37" y="26" class="klein" text-anchor="end">R</text><polyline class="kurve blau" points="44,176.3 72.4,176.1 103.2,175.1 132.8,173.1 152,170.9 170,167.8 185.2,164 198.4,159.4 204.8,156.6 211.6,153.1 216.8,150 222.8,145.9 228,141.8 234.4,136 241.2,128.7 245.6,123.3 253.2,112.4 261.6,97.7 269.6,80.6 277.6,59.8 284,40" fill="none"/><polyline class="kurve kupfer" points="44,176.3 70.4,176.5 100,177.3 128.4,178.6 180,181.7 198.4,182 210,181.3 218.8,179.9 226.8,177.6 234,174.3 238,171.8 242.8,168 246.4,164.4 250,160.1 253.6,154.9 257.6,147.9 263.6,134.3 266.8,125.2 269.6,115.9 274.8,94.7 279.2,71.8 284,40" fill="none"/><path class="hilfslinie" d="M194.2 182L194.2 36" fill="none"/><text x="190.2" y="112" class="klein halo" text-anchor="end">Brewster 56,3°</text><text x="238" y="119.3" class="klein blau" text-anchor="end">s</text><text x="250" y="178.8" class="klein kupfer">p</text><text x="164" y="18" class="klein" text-anchor="middle">Luft → Glas (n = 1,5)</text></svg>
+              <svg class="abb" viewBox="0 0 300 222" role="img" aria-label="Reflexionsgrad für s- und p-Polarisation beim Übergang von Glas in Luft, ab dem Grenzwinkel Totalreflexion"><path class="achse" d="M44 182L290 182" fill="none"/><path class="achse" d="M44 182L44 30" fill="none"/><path class="achse" d="M44 182L44 186" fill="none"/><text x="44" y="198" class="klein" text-anchor="middle">0°</text><path class="achse" d="M124 182L124 186" fill="none"/><text x="124" y="198" class="klein" text-anchor="middle">30°</text><path class="achse" d="M204 182L204 186" fill="none"/><text x="204" y="198" class="klein" text-anchor="middle">60°</text><path class="achse" d="M284 182L284 186" fill="none"/><text x="284" y="198" class="klein" text-anchor="middle">90°</text><path class="achse" d="M40 182L44 182" fill="none"/><text x="37" y="186" class="klein" text-anchor="end">0</text><path class="achse" d="M40 111L44 111" fill="none"/><text x="37" y="115" class="klein" text-anchor="end">0,5</text><path class="achse" d="M40 40L44 40" fill="none"/><text x="37" y="44" class="klein" text-anchor="end">1</text><path class="hilfslinie" d="M44 40L284 40" fill="none"/><text x="164" y="214" class="klein" text-anchor="middle">Einfallswinkel α</text><text x="37" y="26" class="klein" text-anchor="end">R</text><polyline class="kurve blau" points="44,176.3 62.8,176.1 81.6,175.2 94.4,174 108,171.9 116.4,169.8 123.6,167.2 130.8,163.3 134,160.9 138,157 142.4,150.9 146,143.5 149.2,133.3 151.6,121.1 153.2,108 154.4,91.6 155.2,69.7 155.6,40 284,40" fill="none"/><polyline class="kurve kupfer" points="44,176.3 68,176.7 87.2,177.7 102.8,179 131.6,182 135.6,182 140.4,181.3 143.6,179.9 146,177.9 148.8,173.4 150.8,167.3 152.4,158.3 153.6,146.2 154.4,131.5 155.2,98.4 155.6,40 284,40" fill="none"/><path class="hilfslinie" d="M133.8 182L133.8 36" fill="none"/><text x="129.8" y="112" class="klein halo" text-anchor="end">Brewster</text><path class="hilfslinie" d="M155.5 182L155.5 36" fill="none"/><text x="159.5" y="112" class="klein halo" text-anchor="start">Grenzwinkel</text><text x="102.7" y="164.8" class="klein blau" text-anchor="middle">s</text><text x="102.7" y="193" class="klein kupfer" text-anchor="middle">p</text><text x="225.3" y="56" class="klein" text-anchor="middle">Totalreflexion</text><text x="164" y="18" class="klein" text-anchor="middle">Glas → Luft</text></svg>
+            </div>
+            <figcaption>Abb. 5: Reflexionsgrad $R_\text{s}$ (blau) und $R_\text{p}$ (rot) über dem
+              Einfallswinkel. Links Luft → Glas: Bei senkrechtem Einfall werden $4\,\%$ reflektiert, bei
+              streifendem Einfall alles. $R_\text{p}$ wird beim Brewster-Winkel null. Rechts Glas → Luft:
+              Ab dem Grenzwinkel von $41{,}8°$ wird alles reflektiert.</figcaption>
+          </figure>
+
+          <h3 id="brewster">Was die Formeln sagen</h3>
+          <p><strong>Senkrechter Einfall.</strong> Mit $\alpha = \beta = 0$ ist für beide Polarisationen</p>
+          $$ R = \left(\frac{n_1 - n_2}{n_1 + n_2}\right)^2 . $$
+          <p>Für Glas ($n = 1{,}5$) gibt das $(0{,}5/2{,}5)^2 = 4\,\%$, für Wasser $2\,\%$, für Diamant
+            $17\,\%$ und für Silizium ($n \approx 3{,}5$) schon $31\,\%$. Ein Objektiv aus zehn Linsen hätte
+            ohne Gegenmaßnahme an seinen zwanzig Flächen etwa die Hälfte des Lichts verloren. Deshalb sind
+            Linsen und Solarzellen mit dünnen Schichten entspiegelt, die über
+            <a href="../schwingungen-wellen/ueberlagerung.html">Interferenz</a> wirken. Beim Übergang ins
+            dichtere Medium ist $r_\text{s} \lt 0$: Die reflektierte Welle hat einen Phasensprung von $\pi$,
+            wie eine Seilwelle am festen Ende.</p>
+
+          <p><strong>Streifender Einfall.</strong> Für $\alpha \to 90°$ gehen $|r_\text{s}|$ und
+            $|r_\text{p}|$ gegen 1. Darum spiegelt selbst ein matter dunkler Boden, wenn man flach darüber
+            schaut, etwa ein langer Flur oder eine Straße im Gegenlicht.</p>
+
+          <p><strong>Brewster-Winkel.</strong> Der Zähler von $r_\text{p}$ verschwindet, wenn
+            $n_2\cos\alpha = n_1\cos\beta$. Zusammen mit dem Brechungsgesetz heißt das
+            $\alpha + \beta = 90°$ (dann divergiert $\tan(\alpha + \beta)$ in der zweiten Form), und
+            daraus folgt</p>
+          $$ \tan\alpha_\text{B} = \frac{n_2}{n_1} . $$
+          <p>Von Luft auf Glas ist $\alpha_\text{B} = 56{,}3°$, auf Wasser $53{,}1°$. Unter diesem Winkel
+            reflektiertes Licht ist vollständig s-polarisiert. Anschaulich erklärt das die
+            <a href="../elektrodynamik/dipolstrahlung.html">Dipolstrahlung</a>: Die reflektierte Welle wird
+            von den Elektronen im zweiten Stoff abgestrahlt, die im Takt des durchgehenden Feldes
+            schwingen. Bei p-Polarisation schwingen sie in der Einfallsebene senkrecht zum gebrochenen
+            Strahl. Steht der reflektierte Strahl senkrecht auf dem gebrochenen, müsste er genau entlang
+            ihrer Schwingungsrichtung abgestrahlt werden, und in diese Richtung strahlt ein Dipol nicht.
+            Für s-Polarisation gibt es keinen solchen Winkel. <a href="polarisation.html#erzeugen">Polarisationsfilter</a> in Sonnenbrillen und
+            Kameras nutzen das, um Spiegelungen auf Wasser und Glas zu unterdrücken.</p>
+
+          <h2 id="evaneszent">Totalreflexion im Wellenbild</h2>
+          <p>Die Phasenanpassung legt $k_y = n_1 k_0\sin\alpha$ fest. Im zweiten Stoff muss
+            $k_y^2 + k_{2z}^2 = n_2^2 k_0^2$ gelten, also</p>
+          $$ k_{2z} = k_0\sqrt{n_2^2 - n_1^2\sin^2\alpha} . $$
+          <p>Oberhalb des Grenzwinkels ist der Radikand negativ und $k_{2z} = \mathrm{i}\kappa$ rein
+            imaginär, mit</p>
+          $$ \kappa = k_0\sqrt{n_1^2\sin^2\alpha - n_2^2} . $$
+          <p>Für die Reflexion folgt $r_\text{s} = (k_{1z} - \mathrm{i}\kappa)/(k_{1z} + \mathrm{i}\kappa)$.
+            Zähler und Nenner sind zueinander konjugiert, also ist $|r_\text{s}| = 1$ und
+            $r_\text{s} = \mathrm{e}^{\mathrm{i}\varphi}$ (für p genauso). Die ganze Leistung kommt zurück.
+            Trotzdem ist $t_\text{s} = 1 + r_\text{s} \ne 0$. Im zweiten Stoff gibt es ein Feld, die
+            <strong>evaneszente Welle</strong>:</p>
+          $$ \vec E_\text{t} = \vec E_0\,\mathrm{e}^{\mathrm{i}(k_y y - \omega t)}\,\mathrm{e}^{-\kappa z} . $$
+          <p>Sie läuft entlang der Grenzfläche und klingt senkrecht dazu exponentiell ab. Im zeitlichen
+            Mittel transportiert sie keine Energie in den zweiten Stoff hinein. Die Feldamplitude fällt auf
+            der <strong>Eindringtiefe</strong></p>
+          $$ \zeta = \frac{1}{\kappa} = \frac{\lambda_0}{2\pi\sqrt{n_1^2\sin^2\alpha - n_2^2}} $$
+          <p>auf $1/\mathrm{e}$ ab. Für Glas gegen Luft bei $\alpha = 60°$ und $\lambda_0 = 500\,\mathrm{nm}$
+            ist $\zeta \approx 96\,\mathrm{nm}$, also ein Bruchteil der Wellenlänge. Kurz hinter dem
+            Grenzwinkel wird $\zeta$ groß.</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+              <svg class="abb" viewBox="0 0 300 200" role="img" aria-label="Amplitude des Feldes hinter der Grenzfläche bei Totalreflexion: exponentieller Abfall mit der Eindringtiefe"><rect class="flaeche" x="20" y="30" width="100" height="140"/><path class="achse" d="M120 30L120 176" fill="none"/><path class="achse" d="M20 170L284 170" fill="none"/><polyline class="kurve blau" points="120,60 126,75.3 132,88.5 138,99.9 146,112.6 152,120.6 158,127.5 166,135.2 176,142.9 186,148.9 194,152.7 206,157.2 220,161 230,163 246,165.3 260,166.7 280,168" fill="none"/><path class="hilfslinie" d="M160 170L160 129.5" fill="none"/><path class="hilfslinie" d="M120 129.5L160 129.5" fill="none"/><text x="160" y="186" class="klein" text-anchor="middle">ζ</text><text x="124" y="186" class="klein" text-anchor="start">0</text><text x="114" y="133.5" class="klein" text-anchor="end">E₀/e</text><text x="114" y="64" class="klein" text-anchor="end">E₀</text><text x="64" y="48" class="klein" text-anchor="middle">Glas</text><text x="240" y="48" class="klein" text-anchor="middle">Luft</text><text x="282" y="186" class="klein" text-anchor="end">z</text><text x="174" y="119.5" class="klein blau">Amplitude ∝ e^(−z/ζ)</text></svg>
+              <svg class="abb" viewBox="0 0 300 200" role="img" aria-label="Zwei Glasprismen mit schmalem Luftspalt: ein Teil des Lichts gelangt durch den Spalt"><defs><marker id="pfeil-abb6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs><path class="flaeche" d="M90 40L204 40L90 154Z"/><path class="flaeche" d="M96 160L210 160L210 46Z"/><path class="achse" d="M90 40L204 40L90 154Z" fill="none"/><path class="achse" d="M96 160L210 160L210 46Z" fill="none"/><path class="kurve blau" d="M30 100L144 100" fill="none"/><path class="kurve blau" d="M144 100L144 188" fill="none" marker-end="url(#pfeil-abb6)"/><path class="kurve blau" d="M150 100L282 100" fill="none" style="opacity:0.45" marker-end="url(#pfeil-abb6)"/><text x="152" y="186" class="klein blau" text-anchor="start">reflektiert</text><text x="280" y="90" class="klein blau" text-anchor="end">durchgelassen</text><text x="36" y="90" class="klein blau" text-anchor="start">einfallend</text><text x="150" y="26" class="klein" text-anchor="middle">Luftspalt, etwa so breit wie ζ</text></svg>
+            </div>
+            <figcaption>Abb. 6: Links die Amplitude des Feldes bei Totalreflexion. Im Glas hat sie den Wert
+              $E_0$ an der Grenzfläche, in der Luft fällt sie auf der Strecke $\zeta$ auf $1/\mathrm{e}$ ab.
+              Rechts frustrierte Totalreflexion: Liegt ein zweites Prisma näher als einige $\zeta$, gelangt
+              ein Teil des Lichts über den Spalt hinweg.</figcaption>
+          </figure>
+
+          <p>Bringt man einen zweiten Glaskörper bis auf etwa $\zeta$ an die Grenzfläche heran, setzt
+            sich die evaneszente Welle dort als normale Welle fort. Die Totalreflexion ist
+            <em>frustriert</em>, ein Teil des Lichts geht durch (Abb. 6 rechts). Über die Breite des Spalts
+            lässt sich das Verhältnis von durchgelassenem und reflektiertem Licht einstellen; so arbeiten
+            manche Strahlteiler. Das Gegenstück in der Quantenmechanik ist der Tunneleffekt.</p>
+
+          <p>Weil die Phase $\varphi$ vom Einfallswinkel abhängt, wird ein schmales Lichtbündel bei der
+            Totalreflexion außerdem etwas entlang der Grenzfläche verschoben, als würde es ein Stück in den
+            zweiten Stoff eindringen und erst dort umkehren. Diesen <strong>Goos-Hänchen-Versatz</strong>
+            haben Fritz Goos und Hilda Hänchen in den 1940er-Jahren gemessen. Für s-Polarisation ergibt die
+            Rechnung</p>
+          $$ \Delta y = 2\zeta\tan\alpha = \frac{\lambda_0}{\pi}\,\frac{\tan\alpha}{\sqrt{n_1^2\sin^2\alpha - n_2^2}} , $$
+          <p>für p-Polarisation fällt er etwas größer aus. Der Versatz liegt in der Größenordnung einer
+            Wellenlänge und ist nur mit vielen Reflexionen hintereinander messbar.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke</span>
+            <p>Fermat: $\delta\int n\,\mathrm{d}s = 0$. Daraus $\alpha' = \alpha$ und
+              $n_1\sin\alpha = n_2\sin\beta$; Totalreflexion ab $\sin\alpha_\text{G} = n_2/n_1$.
+              Strahlengleichung $\frac{\mathrm{d}}{\mathrm{d}s}\left(n\frac{\mathrm{d}\vec r}{\mathrm{d}s}\right) = \nabla n$.
+              An der Grenzfläche bleibt $\omega$ gleich, $\lambda = \lambda_0/n$. Fresnel: senkrecht
+              $R = \left(\frac{n_1 - n_2}{n_1 + n_2}\right)^2$, Brewster $\tan\alpha_\text{B} = n_2/n_1$
+              ($R_\text{p} = 0$). Bei Totalreflexion $|r| = 1$, evaneszente Welle mit
+              $\zeta = \lambda_0/(2\pi\sqrt{n_1^2\sin^2\alpha - n_2^2})$.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"d": "Dicke der Glasplatte", "s": "seitlicher Versatz des Strahls", "l": "Weg des Strahls in der Platte"}'>
+            <h3>Beispiel 1: Strahlversatz durch eine Glasplatte</h3>
+            <p><strong>Gegeben:</strong> Ein Lichtstrahl trifft aus Luft unter $\alpha = 40°$ auf eine
+              planparallele Glasplatte mit $n = 1{,}50$ und der Dicke $d = 10{,}0\,\mathrm{mm}$.<br>
+              <strong>Gesucht:</strong> Richtung des austretenden Strahls und sein seitlicher Versatz $s$.</p>
+
+            <p><strong>1. Brechungswinkel in der Platte.</strong>
+              $$ \sin\beta = \frac{\sin 40°}{1{,}50} = \frac{0{,}6428}{1{,}50} = 0{,}4285 \quad\Rightarrow\quad \beta = 25{,}37° $$</p>
+
+            <p><strong>2. Austrittsrichtung.</strong> An der Unterseite trifft der Strahl wieder unter
+              $\beta$ auf, jetzt von Glas nach Luft: $1{,}50\cdot\sin 25{,}37° = 1{,}00\cdot\sin\alpha_\text{aus}$,
+              also $\alpha_\text{aus} = 40°$. Der Strahl verlässt die Platte parallel zur Einfallsrichtung.</p>
+
+            <p><strong>3. Weg in der Platte.</strong>
+              $$ l = \frac{d}{\cos\beta} = \frac{10{,}0\,\mathrm{mm}}{\cos 25{,}37°} = \frac{10{,}0\,\mathrm{mm}}{0{,}9035} = 11{,}07\,\mathrm{mm} $$</p>
+
+            <p><strong>4. Versatz.</strong> Der Versatz ist der Abstand des tatsächlichen Strahls von der
+              geraden Verlängerung. Im Dreieck aus dem Weg $l$ und dem Winkel $\alpha - \beta$ zwischen beiden
+              Richtungen gilt
+              $$ s = l\,\sin(\alpha - \beta) = 11{,}07\,\mathrm{mm}\cdot\sin 14{,}63° = 11{,}07\,\mathrm{mm}\cdot 0{,}2525 = 2{,}79\,\mathrm{mm} . $$
+              Einheitencheck: Länge mal reine Zahl gibt eine Länge ✓</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> Der Strahl tritt unter $40°$ aus, parallel
+              versetzt um $2{,}8\,\mathrm{mm}$. Für $\alpha \to 0$ geht $\alpha - \beta \to 0$ und damit
+              $s \to 0$, wie es sein muss. Der Versatz ist kleiner als die Plattendicke. Das passt zur
+              Erfahrung, dass Dinge hinter einer dicken Glasscheibe bei schrägem Blick leicht verschoben
+              erscheinen.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Reflexion an Glas unter 60°</h3>
+            <p><strong>Gegeben:</strong> Unpolarisiertes Licht fällt aus Luft ($n_1 = 1{,}00$) unter
+              $\alpha = 60{,}0°$ auf Glas ($n_2 = 1{,}50$).<br>
+              <strong>Gesucht:</strong> $R_\text{s}$, $R_\text{p}$, der reflektierte Anteil des
+              unpolarisierten Lichts und zur Probe $T_\text{s}$.</p>
+
+            <p><strong>1. Brechungswinkel.</strong>
+              $\sin\beta = \sin 60{,}0°/1{,}50 = 0{,}5774$, also $\beta = 35{,}26°$, $\cos\beta = 0{,}8165$,
+              $\cos\alpha = 0{,}5000$.</p>
+
+            <p><strong>2. s-Polarisation.</strong>
+              $$ r_\text{s} = \frac{1{,}00\cdot 0{,}5000 - 1{,}50\cdot 0{,}8165}{1{,}00\cdot 0{,}5000 + 1{,}50\cdot 0{,}8165} = \frac{-0{,}7247}{1{,}7247} = -0{,}4202, \qquad R_\text{s} = 0{,}1766 $$</p>
+
+            <p><strong>3. p-Polarisation.</strong>
+              $$ r_\text{p} = \frac{1{,}50\cdot 0{,}5000 - 1{,}00\cdot 0{,}8165}{1{,}50\cdot 0{,}5000 + 1{,}00\cdot 0{,}8165} = \frac{-0{,}0665}{1{,}5665} = -0{,}0424, \qquad R_\text{p} = 0{,}0018 $$</p>
+
+            <p><strong>4. Unpolarisiertes Licht.</strong> Es besteht je zur Hälfte aus beiden Anteilen:
+              $R = (R_\text{s} + R_\text{p})/2 = (0{,}1766 + 0{,}0018)/2 = 0{,}089$.</p>
+
+            <p><strong>5. Probe mit der Energiebilanz.</strong>
+              $t_\text{s} = 1 + r_\text{s} = 0{,}5798$ und
+              $$ T_\text{s} = \frac{n_2\cos\beta}{n_1\cos\alpha}\,t_\text{s}^2 = \frac{1{,}50\cdot 0{,}8165}{1{,}00\cdot 0{,}5000}\cdot 0{,}3362 = 2{,}449\cdot 0{,}3362 = 0{,}8234 . $$
+              $R_\text{s} + T_\text{s} = 0{,}1766 + 0{,}8234 = 1{,}000$ ✓</p>
+
+            <p>Einheitencheck: $r$, $R$ und $T$ sind Verhältnisse gleichartiger Größen und damit ohne Einheit ✓</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> Von unpolarisiertem Licht werden etwa
+              $9\,\%$ reflektiert, mehr als die $4\,\%$ bei senkrechtem Einfall. Das reflektierte Licht ist
+              fast rein s-polarisiert ($R_\text{s}$ ist hundertmal größer als $R_\text{p}$), weil $60°$ nahe
+              am Brewster-Winkel $56{,}3°$ liegt. Die Kontrolle mit $\tan(\alpha - \beta)/\tan(\alpha + \beta)
+              = \tan 24{,}74°/\tan 95{,}26° = -0{,}0424$ bestätigt $r_\text{p}$.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"L": "Länge der Faser", "t_0": "Laufzeit des achsparallelen Strahls"}'>
+            <h3>Beispiel 3: Eine Stufenindexfaser</h3>
+            <p><strong>Gegeben:</strong> Eine Faser mit Kern $n_\text{K} = 1{,}48$ und Mantel
+              $n_\text{M} = 1{,}46$, Länge $1{,}00\,\mathrm{km}$; $c = 2{,}998\cdot 10^8\,\mathrm{m/s}$.<br>
+              <strong>Gesucht:</strong> Grenzwinkel an der Kernwand, numerische Apertur, größter
+              Eintrittswinkel aus Luft und der Laufzeitunterschied zwischen dem achsparallelen und dem
+              steilsten geführten Strahl.</p>
+
+            <p><strong>1. Grenzwinkel.</strong>
+              $\sin\alpha_\text{G} = 1{,}46/1{,}48 = 0{,}9865$, also $\alpha_\text{G} = 80{,}57°$. Geführt wird
+              nur, was höchstens $90° - 80{,}57° = 9{,}43°$ gegen die Achse geneigt ist.</p>
+
+            <p><strong>2. Numerische Apertur.</strong>
+              $$ \sin\theta_\text{max} = \sqrt{1{,}48^2 - 1{,}46^2} = \sqrt{2{,}1904 - 2{,}1316} = \sqrt{0{,}0588} = 0{,}242 \quad\Rightarrow\quad \theta_\text{max} = 14{,}0° $$
+              Probe: $1{,}48\cdot\sin 9{,}43° = 1{,}48\cdot 0{,}1638 = 0{,}242$ ✓</p>
+
+            <p><strong>3. Laufzeiten.</strong> Der achsparallele Strahl braucht
+              $t_0 = L\,n_\text{K}/c = 1000\,\mathrm{m}\cdot 1{,}48/(2{,}998\cdot 10^8\,\mathrm{m/s}) = 4{,}937\,\mu\mathrm{s}$.
+              Der steilste Strahl läuft im Zickzack und legt den Weg $L/\sin\alpha_\text{G} = L\,n_\text{K}/n_\text{M}$
+              zurück, braucht also $t_0\,n_\text{K}/n_\text{M}$. Der Unterschied ist
+              $$ \Delta t = t_0\left(\frac{n_\text{K}}{n_\text{M}} - 1\right) = 4{,}937\,\mu\mathrm{s}\cdot 0{,}0137 = 67{,}6\,\mathrm{ns} . $$
+              Einheitencheck: $\mathrm{m}/(\mathrm{m/s}) = \mathrm{s}$ ✓</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Faser nimmt Licht bis $14°$ gegen die Achse
+              auf. Ein kurzer Lichtpuls wird nach einem Kilometer auf rund $70\,\mathrm{ns}$ verschmiert.
+              Pulse dürfen also höchstens etwa alle $100\,\mathrm{ns}$ kommen, das sind nur rund zehn
+              Millionen Bit pro Sekunde. Für schnelle Datenleitungen nimmt man deshalb Gradientenindexfasern
+              oder so dünne Kerne, dass nur noch ein einziger Lichtweg möglich ist.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Verwende $c = 2{,}998 \cdot 10^{8}\,\mathrm{m/s}$, für Luft $n = 1{,}00$, für Wasser
+            $n = 1{,}333$ und für Glas $n = 1{,}50$, sofern nichts anderes dasteht. Alle Stoffe sind
+            nicht magnetisch und absorbieren nicht.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Gelbes Natriumlicht hat im Vakuum die Wellenlänge $\lambda_0 = 589\,\mathrm{nm}$.</p>
+            <ol type="a">
+              <li>Wie groß sind Frequenz, Geschwindigkeit und Wellenlänge im Wasser?</li>
+              <li>Unter welchem Winkel zum Lot läuft ein Strahl im Wasser weiter, der aus Luft unter $30°$ auftrifft?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Die Frequenz bleibt gleich: $f = c/\lambda_0 = 2{,}998\cdot 10^8\,\mathrm{m/s}/(589\cdot 10^{-9}\,\mathrm{m}) = 5{,}09\cdot 10^{14}\,\mathrm{Hz}$.
+                Geschwindigkeit $v = c/n = 2{,}249\cdot 10^8\,\mathrm{m/s}$, Wellenlänge
+                $\lambda = \lambda_0/n = 589\,\mathrm{nm}/1{,}333 = 442\,\mathrm{nm}$.<br>
+                (b) $\sin\beta = \sin 30°/1{,}333 = 0{,}375$, also $\beta = 22{,}0°$. Der Strahl knickt zum Lot hin.
+                Unter Wasser sieht das Licht übrigens nicht blau aus, obwohl $442\,\mathrm{nm}$ im Vakuum blau
+                wäre: Das Auge reagiert auf die Frequenz.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <ol type="a">
+              <li>Berechne den Grenzwinkel der Totalreflexion gegen Luft für Glas und für Diamant ($n = 2{,}42$).</li>
+              <li>Wie viel Prozent werden jeweils bei senkrechtem Einfall aus Luft reflektiert?</li>
+              <li>Erkläre mit beiden Ergebnissen, warum ein geschliffener Diamant mehr funkelt als ein gleich geschliffenes Glasstück.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $\sin\alpha_\text{G} = 1/n$: Glas $\alpha_\text{G} = \arcsin(0{,}667) = 41{,}8°$, Diamant
+                $\alpha_\text{G} = \arcsin(0{,}413) = 24{,}4°$.<br>
+                (b) Glas: $R = (0{,}50/2{,}50)^2 = 0{,}040 = 4{,}0\,\%$. Diamant: $R = (1{,}42/3{,}42)^2 = 0{,}172 = 17{,}2\,\%$.<br>
+                (c) Im Diamanten wird schon Licht total reflektiert, das unter mehr als $24{,}4°$ zum Lot
+                auftrifft. Fast alles Licht, das oben eintritt, wird an den schrägen Rückseiten
+                zurückgeworfen und kommt oben wieder heraus. Zusätzlich spiegeln die Oberflächen viermal so
+                stark wie Glas. Beides zusammen macht die hellen Lichtblitze.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"h": "wahre Tiefe des Beckens (h′: scheinbare Tiefe)"}'>
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Eine Münze liegt am Grund eines $h = 1{,}20\,\mathrm{m}$ tiefen Beckens.</p>
+            <ol type="a">
+              <li>Du schaust fast senkrecht von oben. Zeige mit $\tan\gamma \approx \sin\gamma$ für kleine
+                Winkel, dass die Münze in der scheinbaren Tiefe $h' = h/n$ liegt, und berechne $h'$.</li>
+              <li>Jetzt schaust du so, dass der Strahl über der Oberfläche unter $60°$ zum Lot verläuft.
+                Verlängere den austretenden Strahl geradlinig nach unten bis zur Senkrechten über der Münze.
+                In welcher Tiefe trifft er sie?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Ein Strahl verlässt die Münze unter dem Winkel $\beta$ zum Lot und erreicht die
+                Oberfläche im waagerechten Abstand $x = h\tan\beta$. Darüber läuft er unter $\alpha$ mit
+                $\sin\alpha = n\sin\beta$ weiter. Die rückwärtige Verlängerung trifft die Senkrechte über der
+                Münze in der Tiefe $h'$ mit $x = h'\tan\alpha$. Also
+                $h' = h\tan\beta/\tan\alpha \approx h\sin\beta/\sin\alpha = h/n$.
+                Zahlen: $h' = 1{,}20\,\mathrm{m}/1{,}333 = 0{,}90\,\mathrm{m}$.<br>
+                (b) $\sin\beta = \sin 60°/1{,}333 = 0{,}650$, also $\beta = 40{,}5°$. Dann ist
+                $h' = h\tan\beta/\tan\alpha = 1{,}20\,\mathrm{m}\cdot 0{,}854/1{,}732 = 0{,}59\,\mathrm{m}$.
+                Bei schrägem Blick wirkt das Becken noch flacher, nur halb so tief wie in Wirklichkeit.
+                Wer vom Beckenrand aus die Tiefe schätzt, liegt deshalb meist deutlich zu niedrig.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Licht fällt senkrecht ein. Mehrfachreflexionen zwischen den Flächen sollen vernachlässigt werden.</p>
+            <ol type="a">
+              <li>Welcher Anteil geht durch eine einfache Glasscheibe (zwei Flächen) und durch ein Doppelfenster (zwei Scheiben)?</li>
+              <li>Eine Solarzelle aus Silizium ($n = 3{,}5$) liegt ohne Entspiegelung an Luft. Welcher Anteil des Lichts geht ihr durch Reflexion verloren?</li>
+              <li>Abends in einem hell erleuchteten Zimmer siehst du dich im Fenster, tagsüber kaum. Erkläre das mit dem Ergebnis aus (a).</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Pro Fläche $R = (0{,}50/2{,}50)^2 = 0{,}040$, also $T = 0{,}960$. Eine Scheibe:
+                $0{,}960^2 = 0{,}922$, also $92\,\%$. Doppelfenster mit vier Flächen: $0{,}960^4 = 0{,}849$,
+                also $85\,\%$.<br>
+                (b) $R = (2{,}5/4{,}5)^2 = 0{,}309$. Fast ein Drittel des Lichts wäre verloren. Deshalb tragen
+                Solarzellen eine Antireflexschicht, die ihnen die dunkelblaue Farbe gibt.<br>
+                (c) Das Fenster wirft rund $8\,\%$ des Zimmerlichts zurück und lässt $92\,\%$ des Lichts von
+                draußen durch. Tagsüber ist es draußen viel heller als drinnen, das durchgelassene
+                Außenlicht überstrahlt das Spiegelbild. Abends kommt von draußen fast nichts, und die
+                $8\,\%$ des hellen Zimmerlichts reichen für ein deutliches Spiegelbild.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <ol type="a">
+              <li>Zeige ausgehend von $r_\text{p} = 0$, also $n_2\cos\alpha = n_1\cos\beta$, und dem
+                Brechungsgesetz, dass beim Brewster-Winkel $\alpha + \beta = 90°$ und
+                $\tan\alpha_\text{B} = n_2/n_1$ gilt.</li>
+              <li>Wie hoch über dem Horizont steht die Sonne, wenn ihr Spiegelbild auf einem ruhigen See
+                vollständig polarisiert ist?</li>
+              <li>Welcher Anteil des unpolarisierten Sonnenlichts wird dann reflektiert?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Aus dem Brechungsgesetz $n_1\sin\alpha = n_2\sin\beta$ und der Bedingung
+                $n_2\cos\alpha = n_1\cos\beta$ folgt durch Multiplizieren
+                $n_1 n_2\sin\alpha\cos\alpha = n_1 n_2\sin\beta\cos\beta$, also $\sin 2\alpha = \sin 2\beta$.
+                Für $n_1 \ne n_2$ ist $\alpha \ne \beta$, also bleibt nur $2\alpha = 180° - 2\beta$, das heißt
+                $\alpha + \beta = 90°$. Dann ist $\sin\beta = \cos\alpha$, und das Brechungsgesetz wird zu
+                $n_1\sin\alpha = n_2\cos\alpha$, also $\tan\alpha_\text{B} = n_2/n_1$.<br>
+                (b) $\tan\alpha_\text{B} = 1{,}333$ ergibt $\alpha_\text{B} = 53{,}1°$ zum Lot. Die Sonnenhöhe
+                über dem Horizont ist $90° - 53{,}1° = 36{,}9°$.<br>
+                (c) Mit $\beta = 90° - 53{,}1° = 36{,}9°$:
+                $r_\text{s} = -\sin(\alpha - \beta)/\sin(\alpha + \beta) = -\sin 16{,}2°/\sin 90° = -0{,}280$,
+                also $R_\text{s} = 0{,}078$. Da $R_\text{p} = 0$ ist, wird vom unpolarisierten Licht
+                $R = (0{,}078 + 0)/2 = 0{,}039$ reflektiert, knapp $4\,\%$, und zwar rein s-polarisiert.</p>
+              <p><strong>Zum Nachdenken:</strong> s-polarisiert heißt hier: Das elektrische Feld schwingt
+                waagerecht, parallel zur Seeoberfläche. Wie muss die Durchlassrichtung einer
+                Polarisations-Sonnenbrille liegen, damit sie die Spiegelung schluckt? (Senkrecht.)</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Licht eines Helium-Neon-Lasers ($\lambda_0 = 633\,\mathrm{nm}$) läuft in einem Glasprisma
+              und trifft unter $\alpha = 45°$ auf die Grenzfläche zur Luft.</p>
+            <ol type="a">
+              <li>Zeige, dass Totalreflexion eintritt.</li>
+              <li>Berechne die Eindringtiefe $\zeta$ der evaneszenten Welle.</li>
+              <li>In welchem Abstand von der Grenzfläche ist die Intensität (proportional zu $|E|^2$) auf $1\,\%$ ihres Werts an der Grenzfläche gefallen?</li>
+              <li>Schätze den Goos-Hänchen-Versatz für s-Polarisation ab und vergleiche ihn mit der Wellenlänge.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $\alpha_\text{G} = \arcsin(1/1{,}50) = 41{,}8° \lt 45°$, also Totalreflexion.<br>
+                (b) $n_1^2\sin^2\alpha - n_2^2 = 2{,}25\cdot 0{,}500 - 1 = 0{,}125$, Wurzel $0{,}354$.
+                $$ \zeta = \frac{633\,\mathrm{nm}}{2\pi\cdot 0{,}354} = 285\,\mathrm{nm} $$
+                (c) Die Intensität fällt wie $\mathrm{e}^{-2z/\zeta}$. Aus $\mathrm{e}^{-2z/\zeta} = 0{,}01$ folgt
+                $z = \tfrac{1}{2}\zeta\ln 100 = 2{,}30\,\zeta = 656\,\mathrm{nm}$.<br>
+                (d) $\Delta y = 2\zeta\tan 45° = 570\,\mathrm{nm}$, knapp eine Wellenlänge. Ein Laserstrahl ist
+                etwa einen Millimeter breit, also über tausendmal breiter. Den Versatz einer einzelnen
+                Reflexion sieht man daher nicht.</p>
+              <p><strong>Zum Nachdenken:</strong> Optische Fingerabdruck-Sensoren beleuchten eine
+                Glasfläche von innen unter Totalreflexion. Was passiert an den Stellen, an denen die Rillen
+                deiner Haut das Glas berühren, und an denen, wo zwischen Haut und Glas Luft bleibt?
+                (Wo die Haut aufliegt, ist die Totalreflexion frustriert und das Bild dort dunkel; über den
+                Tälern bleibt es hell.)</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

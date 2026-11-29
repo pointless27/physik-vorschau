@@ -238,7 +238,7 @@
             ". Der ganze Wirbel steckt im einen Punkt in der Mitte – außerhalb ist rot F überall null. Zieh den Kreis von der Mitte weg."
           : "Quer zum Rand fließt nichts: Fluss durch Fläche = " + zahl(ri.fluss, 2) + ". Schalte auf „längs“ um.");
       } else if (z.ansicht === 0) {
-        status = "Orange: der Anteil des Feldes quer zum Rand (nach außen = heraus). Netto fließt " +
+        status = "Rot: der Anteil des Feldes quer zum Rand (nach außen = heraus). Netto fließt " +
           (Math.abs(ri.fluss) < 0.005 ? "genauso viel hinein wie heraus" : ri.fluss > 0 ? "mehr heraus als hinein" : "mehr hinein als heraus") +
           ": Fluss durch Fläche = " + zahl(ri.fluss, 2) + ", passend zu div F = " + zahl(dv, 2) + ". " +
           (z.feld === 1 ? "Die Pfeile laufen alle parallel – und trotzdem ist div F ≠ 0, weil sie nach rechts länger werden: rechts fließt mehr heraus, als links hineinkommt." :

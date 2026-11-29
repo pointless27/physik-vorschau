@@ -61,7 +61,7 @@ var SITE = {
       kurzname: "Mathe-Grundlagen",
       datei: "themen/grundlagen.html",
       untertitel: "Vektoren, Koordinaten, Integrale",
-      beschreibung: "Um Physik zu verstehen, brauchen wir etwas Mathematik – hier wird sie erklärt: Vektoren, Koordinaten und Vektoranalysis, anschaulich und ohne Umweg über Beweise.",
+      beschreibung: "Um Physik zu verstehen, brauchen wir etwas Mathematik. Hier wird sie erklärt: Vektoren, Koordinaten und Vektoranalysis, anschaulich und ohne Umweg über Beweise.",
       reiter: ["verstehen", "beispiele", "aufgaben"],
       seitenart: "Drei Reiter: „Verstehen“ erklärt die Mathematik selbst, dazu Beispielrechnungen und Aufgaben."
     },
@@ -126,7 +126,7 @@ var SITE = {
       id: "rechenmethoden",
       zweig: "methoden",
       name: "Mathematische Grundlagen",
-      beschreibung: "Vektoren, Matrizen und Vektoranalysis – das Rüstzeug, mit dem in der Physik gerechnet wird, ohne Umweg über die Beweise.",
+      beschreibung: "Vektoren, Matrizen und Vektoranalysis: das Rüstzeug, mit dem in der Physik gerechnet wird, ohne Umweg über die Beweise.",
       kapitel: [
         {
           name: "Vektoren & Matrizen",
@@ -165,7 +165,7 @@ var SITE = {
       id: "mechanik",
       zweig: "physik",
       name: "Klassische Mechanik",
-      beschreibung: "Bewegung, Kräfte, Energie und Impuls – von der fallenden Kaffeetasse bis zur Planetenbahn.",
+      beschreibung: "Bewegung, Kräfte, Energie und Impuls, von der fallenden Kaffeetasse bis zur Planetenbahn.",
       kapitel: [
         {
           name: "Kinematik",
@@ -235,7 +235,7 @@ var SITE = {
       id: "thermodynamik",
       zweig: "physik",
       name: "Thermodynamik & Statistische Physik",
-      beschreibung: "Wärme, Temperatur und die Frage, warum manche Vorgänge nur in eine Richtung laufen – vom Gas im Kolben bis zur Statistik vieler Teilchen.",
+      beschreibung: "Wärme, Temperatur und die Frage, warum manche Vorgänge nur in eine Richtung laufen. Vom Gas im Kolben bis zur Statistik vieler Teilchen.",
       kapitel: [
         {
           name: "Gase",
@@ -302,7 +302,7 @@ var SITE = {
       id: "elektrodynamik",
       zweig: "physik",
       name: "Elektrodynamik",
-      beschreibung: "Ladungen, Ströme und Felder – bis zu den Maxwell-Gleichungen und dem Licht als elektromagnetischer Welle.",
+      beschreibung: "Ladungen, Ströme und Felder bis zu den Maxwell-Gleichungen und dem Licht als elektromagnetischer Welle.",
       kapitel: [
         {
           name: "Elektrostatik",
@@ -342,8 +342,8 @@ var SITE = {
           art: "theorie",
           themen: [
             { id: "multipole", titel: "Multipolentwicklung", datei: "themen/elektrodynamik/multipole.html", status: "online", braucht: ["potential-spannung", "koordinatensysteme"] },
-            { id: "randwertprobleme", titel: "Randwertprobleme und Greensche Funktionen", datei: "themen/elektrodynamik/randwertprobleme.html", status: "geplant" },
-            { id: "eichung", titel: "Potentiale und Eichfreiheit", datei: "themen/elektrodynamik/eichung.html", status: "geplant" }
+            { id: "randwertprobleme", titel: "Randwertprobleme und Greensche Funktionen", datei: "themen/elektrodynamik/randwertprobleme.html", status: "online", braucht: ["potential-spannung", "integralsaetze"], stichworte: ["Greensche Funktion", "Spiegelladung", "Bildladung", "Dirichlet", "Neumann", "Eindeutigkeitssatz", "Separation der Variablen", "Influenz"] },
+            { id: "eichung", titel: "Potentiale und Eichfreiheit", datei: "themen/elektrodynamik/eichung.html", status: "online", braucht: ["maxwell", "magnetostatik"], stichworte: ["Vektorpotential", "Eichtransformation", "Coulomb-Eichung", "Lorenz-Eichung", "Helmholtz-Zerlegung", "retardierte Potentiale", "Viererpotential"] }
           ]
         }
       ]
@@ -358,26 +358,26 @@ var SITE = {
         {
           name: "Geometrische Optik",
           themen: [
-            { id: "reflexion-brechung", titel: "Reflexion und Brechung", datei: "themen/optik/reflexion-brechung.html", status: "geplant" },
-            { id: "linsen", titel: "Linsen und optische Abbildung", datei: "themen/optik/linsen.html", status: "geplant" },
-            { id: "optische-instrumente", titel: "Optische Instrumente: Lupe, Mikroskop, Teleskop", datei: "themen/optik/optische-instrumente.html", status: "geplant" }
+            { id: "reflexion-brechung", titel: "Reflexion und Brechung", datei: "themen/optik/reflexion-brechung.html", status: "online", braucht: ["em-wellen"], stichworte: ["Brechungsgesetz", "Snellius", "Fermatsches Prinzip", "Totalreflexion", "Glasfaser", "Fresnelsche Formeln", "Brewster-Winkel", "evaneszente Welle", "Strahlengleichung"] },
+            { id: "linsen", titel: "Linsen und optische Abbildung", datei: "themen/optik/linsen.html", status: "online", braucht: ["reflexion-brechung"], stichworte: ["Brennweite", "Sammellinse", "Zerstreuungslinse", "Abbildungsgleichung", "Linsenmachergleichung", "Dioptrie", "Brechkraft", "Hauptebene", "Hohlspiegel", "Parabolspiegel", "Abbildungsfehler", "Aberration", "Achromat", "ABCD-Matrix", "virtuelles Bild"] },
+            { id: "optische-instrumente", titel: "Optische Instrumente: Lupe, Mikroskop, Teleskop", datei: "themen/optik/optische-instrumente.html", status: "online", braucht: ["linsen"], stichworte: ["Sehwinkel", "Vergrößerung", "deutliche Sehweite", "Lupe", "Mikroskop", "Objektiv", "Okular", "Tubuslänge", "Fernrohr", "Kepler-Fernrohr", "Galilei-Fernrohr", "Fernglas", "Austrittspupille", "Spiegelteleskop", "Kamera", "Blendenzahl", "Schärfentiefe", "hyperfokale Distanz"] }
           ]
         },
         {
           name: "Wellenoptik",
           themen: [
-            { id: "interferenz", titel: "Interferenz", datei: "themen/optik/interferenz.html", status: "geplant" },
-            { id: "kohaerenz", titel: "Kohärenz", datei: "themen/optik/kohaerenz.html", status: "geplant" },
-            { id: "beugung", titel: "Beugung an Spalt und Gitter", datei: "themen/optik/beugung.html", status: "geplant" },
-            { id: "aufloesung", titel: "Das Auflösungsvermögen", datei: "themen/optik/aufloesung.html", status: "geplant" }
+            { id: "interferenz", titel: "Interferenz", datei: "themen/optik/interferenz.html", status: "online", braucht: ["reflexion-brechung", "ueberlagerung"], stichworte: ["Interferenzterm", "Visibilität", "Kontrast", "dünne Schichten", "Seifenblase", "Phasensprung", "Newtonsche Ringe", "Keil", "Haidinger-Ringe", "Entspiegelung", "Antireflexschicht", "Michelson-Interferometer", "Stokes-Relationen", "Vielstrahlinterferenz", "Airy-Formel", "Fabry-Pérot", "Etalon", "Finesse", "freier Spektralbereich"] },
+            { id: "kohaerenz", titel: "Kohärenz", datei: "themen/optik/kohaerenz.html", status: "online", braucht: ["interferenz"], stichworte: ["Kohärenzgrad", "Kohärenzfunktion", "Kohärenzzeit", "Kohärenzlänge", "zeitliche Kohärenz", "räumliche Kohärenz", "Kohärenzbreite", "Wiener-Chintschin", "Wiener-Khinchin", "Autokorrelation", "van Cittert-Zernike", "Sterninterferometer", "Fourier-Spektroskopie", "Natrium-Doppellinie", "OCT"] },
+            { id: "beugung", titel: "Beugung an Spalt und Gitter", datei: "themen/optik/beugung.html", status: "online", braucht: ["interferenz"], stichworte: ["Huygenssches Prinzip", "Einzelspalt", "Doppelspalt", "Gitter", "Gittergleichung", "Gitterkonstante", "Reflexionsgitter", "Blazewinkel", "Littrow", "Airy-Scheibchen", "Kreisblende", "Fresnelzonen", "Zonenplatte", "Poisson-Fleck", "Fresnel-Beugung", "Fraunhofer-Beugung", "Fresnelzahl", "Babinet", "Talbot-Effekt", "CD"] },
+            { id: "aufloesung", titel: "Das Auflösungsvermögen", datei: "themen/optik/aufloesung.html", status: "online", braucht: ["beugung", "optische-instrumente"], stichworte: ["Rayleigh-Kriterium", "Sparrow-Kriterium", "Abbesche Sinusbedingung", "numerische Apertur", "Immersionsöl", "Auflösungsgrenze", "Abbe-Limit", "Abbesche Theorie", "Fourieroptik", "4f-Aufbau", "Raumfilter", "Ortsfrequenz", "spektrales Auflösungsvermögen", "Prismenspektrometer", "Seeing", "adaptive Optik", "Superauflösung", "STED", "PALM", "STORM"] }
           ]
         },
         {
           name: "Licht in Materie",
           themen: [
-            { id: "polarisation", titel: "Polarisation und Doppelbrechung", datei: "themen/optik/polarisation.html", status: "geplant" },
-            { id: "dispersion", titel: "Dispersion", datei: "themen/optik/dispersion.html", status: "geplant" },
-            { id: "laser", titel: "Grundlagen des Lasers", datei: "themen/optik/laser.html", status: "geplant" }
+            { id: "polarisation", titel: "Polarisation und Doppelbrechung", datei: "themen/optik/polarisation.html", status: "online", braucht: ["em-wellen", "reflexion-brechung"], stichworte: ["linear polarisiert", "zirkular polarisiert", "elliptisch polarisiert", "Polarisationsellipse", "Jones-Vektor", "Jones-Matrix", "Gesetz von Malus", "Polarisationsfilter", "Stokes-Parameter", "Poincaré-Kugel", "Polarisationsgrad", "Dichroismus", "anisotrop", "Indexellipsoid", "optische Achse", "einachsig", "ordentlich", "außerordentlich", "Kalkspat", "Calcit", "Walk-off", "Nicol-Prisma", "Glan-Thompson", "Lambda-Viertel-Platte", "Lambda-Halbe-Platte", "Verzögerungsplatte", "optische Aktivität", "Drehvermögen", "Polarimeter", "Spannungsdoppelbrechung", "Spannungsoptik"] },
+            { id: "dispersion", titel: "Dispersion", datei: "themen/optik/dispersion.html", status: "online", braucht: ["reflexion-brechung", "erzwungene-schwingung", "ueberlagerung"], stichworte: ["Brechzahl", "Phasengeschwindigkeit", "Gruppengeschwindigkeit", "Gruppenindex", "Prisma", "Regenbogen", "Lorentz-Oszillator", "komplexe Brechzahl", "Absorptionskoeffizient", "Suszeptibilität", "normale Dispersion", "anomale Dispersion", "Sellmeier-Gleichung", "Cauchy", "Abbe-Zahl", "Kronglas", "Flintglas", "Drude-Modell", "Plasmafrequenz", "Skin-Tiefe", "Ionosphäre", "Gruppengeschwindigkeitsdispersion", "GVD", "Chirp", "Pulsverbreiterung", "Glasfaser", "Signalgeschwindigkeit", "Kramers-Kronig"] },
+            { id: "laser", titel: "Grundlagen des Lasers", datei: "themen/optik/laser.html", status: "online", braucht: ["interferenz", "kohaerenz"], stichworte: ["stimulierte Emission", "spontane Emission", "Absorption", "Einstein-Koeffizienten", "Besetzungsinversion", "Pumpen", "Drei-Niveau-System", "Vier-Niveau-System", "Resonator", "Laserschwelle", "Verstärkung", "Gewinnsättigung", "longitudinale Moden", "Modenabstand", "Etalon", "Gaußstrahl", "Rayleigh-Länge", "Strahltaille", "Divergenz", "Gouy-Phase", "M²", "Strahlparameterprodukt", "Helium-Neon-Laser", "HeNe", "Rubinlaser", "Nd:YAG", "Diodenlaser", "ECDL", "Maser", "Güteschaltung", "Modenkopplung"] }
           ]
         }
       ]
@@ -392,17 +392,17 @@ var SITE = {
         {
           name: "Spezielle Relativitätstheorie",
           themen: [
-            { id: "lorentz", titel: "Relativitätsprinzip und Lorentz-Transformation", datei: "themen/relativitaet/lorentz.html", status: "geplant" },
-            { id: "zeitdilatation", titel: "Zeitdilatation und Längenkontraktion", datei: "themen/relativitaet/zeitdilatation.html", status: "geplant" },
-            { id: "relativistische-dynamik", titel: "Relativistische Energie und Impuls", datei: "themen/relativitaet/relativistische-dynamik.html", status: "geplant" }
+            { id: "lorentz", titel: "Relativitätsprinzip und Lorentz-Transformation", datei: "themen/relativitaet/lorentz.html", status: "online", braucht: ["scheinkraefte", "em-wellen", "interferenz"], stichworte: ["Michelson-Morley", "Äther", "Einstein", "Postulate", "Galilei-Transformation", "Inertialsystem", "Lichtgeschwindigkeit", "Uhrensynchronisation", "Rapidität", "Lorentzfaktor", "Gleichzeitigkeit", "Geschwindigkeitsaddition", "Minkowski-Diagramm", "Aberration", "Kennedy-Thorndike"] },
+            { id: "zeitdilatation", titel: "Zeitdilatation und Längenkontraktion", datei: "themen/relativitaet/zeitdilatation.html", status: "online", braucht: ["lorentz"], stichworte: ["Zeitdehnung", "Lorentzkontraktion", "Eigenzeit", "Eigenlänge", "Lichtuhr", "Myonen", "Zwillingsparadoxon", "Uhrenhypothese", "Weltlinie", "Hafele-Keating", "GPS", "Leiterparadoxon", "Garagenparadoxon"] },
+            { id: "relativistische-dynamik", titel: "Relativistische Energie und Impuls", datei: "themen/relativitaet/relativistische-dynamik.html", status: "online", braucht: ["zeitdilatation", "impuls-schwerpunkt", "energieerhaltung"], stichworte: ["E = mc²", "Ruheenergie", "Viererimpuls", "Vierergeschwindigkeit", "Minkowski-Kraft", "Viererkraft", "relativistischer Impuls", "kinetische Energie", "Energie-Impuls-Beziehung", "Massendefekt", "Bindungsenergie", "invariante Masse", "relativistische Masse", "Hyperbelbewegung", "Schwellenenergie", "Compton-Effekt", "Antiproton"] }
           ]
         },
         {
           name: "Kovariante Formulierung",
           art: "theorie",
           themen: [
-            { id: "vierervektoren", titel: "Vierervektoren und Minkowski-Raum", datei: "themen/relativitaet/vierervektoren.html", status: "geplant" },
-            { id: "kovariante-elektrodynamik", titel: "Kovariante Elektrodynamik", datei: "themen/relativitaet/kovariante-elektrodynamik.html", status: "geplant" }
+            { id: "vierervektoren", titel: "Vierervektoren und Minkowski-Raum", datei: "themen/relativitaet/vierervektoren.html", status: "online", braucht: ["lorentz", "zeitdilatation", "matrizen"], stichworte: ["Minkowski-Raum", "Vierervektor", "Metrik", "Minkowski-Metrik", "kovariant", "kontravariant", "Index ziehen", "duale Basis", "Skalarprodukt", "Lichtkegel", "zeitartig", "raumartig", "lichtartig", "Kausalität", "Lorentz-Gruppe", "Tensor", "Viererwellenvektor", "Doppler-Effekt", "Aberration", "Vierergradient", "Viererdivergenz", "d'Alembert-Operator", "Summenkonvention"] },
+            { id: "kovariante-elektrodynamik", titel: "Kovariante Elektrodynamik", datei: "themen/relativitaet/kovariante-elektrodynamik.html", status: "online", braucht: ["vierervektoren", "relativistische-dynamik", "maxwell", "eichung"], stichworte: ["Feldstärketensor", "Faraday-Tensor", "Viererpotential", "Viererstrom", "kovariante Maxwell-Gleichungen", "dualer Feldstärketensor", "Transformation der Felder", "Invarianten des Feldes", "Lorentzkraft kovariant", "Minkowski-Kraft", "E×B-Drift", "Wien-Filter", "bewegte Punktladung", "Magnetismus als relativistischer Effekt", "Lagrange-Dichte", "Lorenz-Eichung"] }
           ]
         }
       ]
@@ -412,40 +412,40 @@ var SITE = {
       id: "quantenphysik",
       zweig: "physik",
       name: "Quantenphysik",
-      beschreibung: "Licht als Teilchen, Elektronen als Wellen – und die Schrödingergleichung, die beides beschreibt.",
+      beschreibung: "Licht als Teilchen, Elektronen als Wellen und die Schrödingergleichung, die beides beschreibt.",
       kapitel: [
         {
           name: "Der Weg zur Quantenphysik",
           themen: [
-            { id: "hohlraumstrahlung", titel: "Hohlraumstrahlung und das Plancksche Gesetz", datei: "themen/quantenphysik/hohlraumstrahlung.html", status: "geplant" },
-            { id: "photoeffekt", titel: "Photoeffekt und Compton-Effekt", datei: "themen/quantenphysik/photoeffekt.html", status: "geplant" },
-            { id: "materiewellen", titel: "Materiewellen und Welle-Teilchen-Dualismus", datei: "themen/quantenphysik/materiewellen.html", status: "geplant" }
+            { id: "hohlraumstrahlung", titel: "Hohlraumstrahlung und das Plancksche Gesetz", datei: "themen/quantenphysik/hohlraumstrahlung.html", status: "online", braucht: ["em-wellen", "ensembles"], stichworte: ["schwarzer Körper", "schwarzer Strahler", "Wärmestrahlung", "Kirchhoff", "Emissionsgrad", "Moden", "Modendichte", "Rayleigh-Jeans", "Ultraviolettkatastrophe", "Wiensches Gesetz", "Planck", "Wirkungsquantum", "Wiensches Verschiebungsgesetz", "Stefan-Boltzmann", "kosmische Hintergrundstrahlung", "CMB", "Glühlampe"] },
+            { id: "photoeffekt", titel: "Photoeffekt und Compton-Effekt", datei: "themen/quantenphysik/photoeffekt.html", status: "online", braucht: ["hohlraumstrahlung", "relativistische-dynamik"], stichworte: ["Photon", "Lichtquant", "Hallwachs", "Gegenfeldmethode", "Haltespannung", "Austrittsarbeit", "Grenzfrequenz", "Einstein", "Millikan", "Photomultiplier", "Photodiode", "Solarzelle", "innerer Photoeffekt", "Bandlücke", "Bremsstrahlung", "Duane-Hunt", "Compton-Wellenlänge", "Compton-Kante", "Paarerzeugung", "Positron"] },
+            { id: "materiewellen", titel: "Materiewellen und Welle-Teilchen-Dualismus", datei: "themen/quantenphysik/materiewellen.html", status: "online", braucht: ["ueberlagerung", "interferenz", "beugung"], stichworte: ["de Broglie", "Materiewelle", "Wellenlänge", "Elektronenbeugung", "Davisson-Germer", "Thomson", "Doppelspalt", "Wellenpaket", "Zerfließen", "Gruppengeschwindigkeit", "Phasengeschwindigkeit", "Born", "Wahrscheinlichkeitsdichte", "Heisenberg", "Unschärferelation", "Kapitza-Dirac", "Welle-Teilchen-Dualismus", "Komplementarität", "Linienbreite"] }
           ]
         },
         {
           name: "Schrödingergleichung",
           themen: [
-            { id: "schroedingergleichung", titel: "Die Schrödingergleichung", datei: "themen/quantenphysik/schroedingergleichung.html", status: "geplant" },
-            { id: "potentialtopf", titel: "Potentialtopf und Tunneleffekt", datei: "themen/quantenphysik/potentialtopf.html", status: "geplant" },
-            { id: "quanten-oszillator", titel: "Der quantenmechanische Oszillator", datei: "themen/quantenphysik/quanten-oszillator.html", status: "geplant" }
+            { id: "schroedingergleichung", titel: "Die Schrödingergleichung", datei: "themen/quantenphysik/schroedingergleichung.html", status: "online", braucht: ["materiewellen", "dgl-physik", "hamilton"], stichworte: ["Schrödingergleichung", "zeitabhängig", "zeitunabhängig", "Hamilton-Operator", "Wellenfunktion", "Wahrscheinlichkeitsstrom", "Kontinuitätsgleichung", "Normierung", "stationärer Zustand", "Eigenwert", "Eigenfunktion", "Erwartungswert", "Observable", "Operator", "Dirac-Notation", "Bra-Ket", "Anschlussbedingungen", "Schießverfahren", "Knoten", "Ehrenfest-Theorem", "Superposition"] },
+            { id: "potentialtopf", titel: "Potentialtopf und Tunneleffekt", datei: "themen/quantenphysik/potentialtopf.html", status: "online", braucht: ["schroedingergleichung"], stichworte: ["Teilchen im Kasten", "Kastenpotential", "unendlich tiefer Potentialtopf", "endlicher Potentialtopf", "Nullpunktsenergie", "Entartung", "Quantenpunkt", "Deltapotential", "Potentialstufe", "Reflexion", "Transmission", "Potentialbarriere", "Tunneleffekt", "Tunnelwahrscheinlichkeit", "Eindringtiefe", "Rastertunnelmikroskop", "Alpha-Zerfall", "Gamow", "Geiger-Nuttall", "Feldemission", "Resonanz", "Ramsauer-Effekt"] },
+            { id: "quanten-oszillator", titel: "Der quantenmechanische Oszillator", datei: "themen/quantenphysik/quanten-oszillator.html", status: "online", braucht: ["schroedingergleichung"], stichworte: ["harmonischer Oszillator", "Leiteroperatoren", "Hermite-Polynome", "kohärente Zustände", "Nullpunktsenergie", "Molekülschwingung", "Phonon"] }
           ]
         },
         {
           name: "Formalismus",
           art: "theorie",
           themen: [
-            { id: "formalismus", titel: "Zustände, Operatoren und Messung", datei: "themen/quantenphysik/formalismus.html", status: "geplant" },
-            { id: "drehimpuls-qm", titel: "Drehimpuls und Spin", datei: "themen/quantenphysik/drehimpuls-qm.html", status: "geplant" },
-            { id: "stoerungstheorie", titel: "Störungstheorie", datei: "themen/quantenphysik/stoerungstheorie.html", status: "geplant" }
+            { id: "formalismus", titel: "Zustände, Operatoren und Messung", datei: "themen/quantenphysik/formalismus.html", status: "online", braucht: ["schroedingergleichung", "matrizen"], stichworte: ["Hilbertraum", "Dirac-Notation", "Bra-Ket", "Observable", "Operator", "hermitesch", "selbstadjungiert", "Projektor", "Spektralsatz", "Messpostulat", "Kollaps", "Bornsche Regel", "Kommutator", "Unschärferelation", "Heisenberg-Bild", "Schrödinger-Bild", "Ehrenfest"] },
+            { id: "drehimpuls-qm", titel: "Drehimpuls und Spin", datei: "themen/quantenphysik/drehimpuls-qm.html", status: "online", braucht: ["formalismus", "drehbewegung"], stichworte: ["Drehimpuls", "Bahndrehimpuls", "Spin", "Drehimpulsalgebra", "Kommutator", "Leiteroperatoren", "Kugelflächenfunktionen", "Legendre-Polynome", "Stern-Gerlach", "Pauli-Matrizen", "Spinor", "Drehimpulskopplung", "Clebsch-Gordan", "Singulett", "Triplett", "Spin-Bahn-Kopplung", "Larmor-Praezession"] },
+            { id: "stoerungstheorie", titel: "Störungstheorie", datei: "themen/quantenphysik/stoerungstheorie.html", status: "online", braucht: ["formalismus", "quanten-oszillator"], stichworte: ["Störungsrechnung", "nicht entartet", "entartete Störungstheorie", "Säkulargleichung", "Niveauabstoßung", "vermiedene Kreuzung", "Konvergenzradius", "asymptotische Reihe", "Zeeman-Effekt", "Stark-Effekt", "Polarisierbarkeit", "Bohrsches Magneton", "Variationsverfahren", "Ritz", "Rayleigh-Ritz", "zeitabhängige Störungstheorie", "Wechselwirkungsbild", "Dyson-Reihe", "Übergangswahrscheinlichkeit", "Resonanz", "Fermis Goldene Regel", "Übergangsrate", "Zustandsdichte", "Rabi-Oszillation"] }
           ]
         },
         {
           name: "Höhere Quantenmechanik",
           art: "theorie",
           themen: [
-            { id: "streutheorie", titel: "Streutheorie", datei: "themen/quantenphysik/streutheorie.html", status: "geplant" },
-            { id: "vielteilchen", titel: "Vielteilchensysteme und zweite Quantisierung", datei: "themen/quantenphysik/vielteilchen.html", status: "geplant" },
-            { id: "dirac", titel: "Relativistische Quantenmechanik: die Dirac-Gleichung", datei: "themen/quantenphysik/dirac.html", status: "geplant" }
+            { id: "streutheorie", titel: "Streutheorie", datei: "themen/quantenphysik/streutheorie.html", status: "online", braucht: ["stoerungstheorie", "drehimpuls-qm", "potentialtopf"], stichworte: ["Streuung", "Wirkungsquerschnitt", "differentieller Wirkungsquerschnitt", "barn", "Streuamplitude", "Kugelwelle", "Lippmann-Schwinger", "Green-Funktion", "T-Matrix", "Born-Näherung", "Born-Reihe", "Impulsübertrag", "Yukawa-Potential", "Rutherford-Streuung", "Formfaktor", "Partialwellen", "Streuphase", "optisches Theorem", "Unitaritätsgrenze", "Streulänge", "effektive Reichweite", "harte Kugel", "Resonanz", "Breit-Wigner", "Feshbach-Resonanz"] },
+            { id: "vielteilchen", titel: "Vielteilchensysteme und zweite Quantisierung", datei: "themen/quantenphysik/vielteilchen.html", status: "online", braucht: ["drehimpuls-qm", "quanten-oszillator", "stoerungstheorie"], stichworte: ["identische Teilchen", "Ununterscheidbarkeit", "Austauschsymmetrie", "Boson", "Fermion", "Pauli-Prinzip", "Slater-Determinante", "Spin-Statistik", "Austauschloch", "Fock-Raum", "Fock-Zustand", "Besetzungszahl", "Erzeugungsoperator", "Vernichtungsoperator", "Antikommutator", "zweite Quantisierung", "Feldoperator", "Gross-Pitaevskii", "Bose-Einstein-Kondensat", "Thomas-Fermi", "Born-Oppenheimer", "LCAO", "Molekülorbital", "bindend", "antibindend", "H2+", "Helium", "Parahelium", "Orthohelium", "Hartree", "Hartree-Fock", "Tight-Binding", "Energieband", "effektive Masse", "Hubbard-Modell", "Mott-Isolator"] },
+            { id: "dirac", titel: "Relativistische Quantenmechanik: die Dirac-Gleichung", datei: "themen/quantenphysik/dirac.html", status: "online", braucht: ["drehimpuls-qm", "vierervektoren", "relativistische-dynamik"], stichworte: ["Dirac-Gleichung", "Klein-Gordon-Gleichung", "relativistische Quantenmechanik", "Gamma-Matrizen", "Dirac-Matrizen", "Spinor", "Bispinor", "Clifford-Algebra", "negative Energie", "Antiteilchen", "Positron", "Dirac-See", "Löchertheorie", "Paarerzeugung", "Zitterbewegung", "Klein-Paradoxon", "Pauli-Gleichung", "g-Faktor", "anomales magnetisches Moment", "Spin-Bahn-Kopplung", "Feinstruktur", "Lamb-Verschiebung", "Eichinvarianz", "kovariante Ableitung", "Quantenelektrodynamik", "QED", "Vertex", "S-Matrix", "Schwinger-Feld", "PET"] }
           ]
         }
       ]
@@ -458,28 +458,36 @@ var SITE = {
       beschreibung: "Vom Wasserstoffatom bis zum Periodensystem: warum Atome scharfe Spektrallinien haben und wie Moleküle zusammenhalten.",
       kapitel: [
         {
+          name: "Atome und ihre Bausteine",
+          themen: [
+            { id: "atome", titel: "Wie groß und wie schwer ist ein Atom?", datei: "themen/atomphysik/atome.html", status: "online", braucht: ["ideales-gas", "transportphaenomene"], stichworte: ["Avogadro-Konstante", "Brownsche Bewegung", "Perrin", "Einstein-Relation", "Sedimentation", "Siliziumkugel", "Avogadro-Projekt", "Wirkungsquerschnitt", "Lambert-Beer", "Atomradius", "atomare Masseneinheit"] },
+            { id: "massenspektrometer", titel: "Massenspektrometer und Ionenfallen", datei: "themen/atomphysik/massenspektrometer.html", status: "online", braucht: ["magnetfeld", "atome"], stichworte: ["Isotope", "Massendefekt", "Thomson-Parabel", "Sektorfeld", "Mattauch-Herzog", "Flugzeit", "TOF", "Reflektron", "Earnshaw", "Paul-Falle", "Quadrupol", "Mathieu-Gleichung", "Penning-Falle", "Zyklotronfrequenz", "Ionenfalle"] }
+
+          ]
+        },
+        {
           name: "Das Wasserstoffatom",
           themen: [
-            { id: "bohr", titel: "Das Bohrsche Atommodell", datei: "themen/atomphysik/bohr.html", status: "geplant" },
-            { id: "wasserstoffatom", titel: "Das Wasserstoffatom", datei: "themen/atomphysik/wasserstoffatom.html", status: "geplant" },
-            { id: "feinstruktur", titel: "Feinstruktur und Hyperfeinstruktur", datei: "themen/atomphysik/feinstruktur.html", status: "geplant" },
-            { id: "zeeman", titel: "Atome im Magnetfeld: Stern-Gerlach und Zeeman-Effekt", datei: "themen/atomphysik/zeeman.html", status: "geplant" }
+            { id: "bohr", titel: "Das Bohrsche Atommodell", datei: "themen/atomphysik/bohr.html", status: "online", braucht: ["coulomb", "photoeffekt", "atome"], stichworte: ["Linienspektrum", "Spektralanalyse", "Fraunhoferlinien", "Balmer-Serie", "Lyman-Serie", "Rydberg-Konstante", "Rydberg-Ritz", "Bohrscher Radius", "Feinstrukturkonstante", "Termschema", "reduzierte Masse", "Isotopieverschiebung", "Deuterium", "Franck-Hertz-Versuch", "Korrespondenzprinzip", "myonischer Wasserstoff", "Rydberg-Atom"] },
+            { id: "wasserstoffatom", titel: "Das Wasserstoffatom", datei: "themen/atomphysik/wasserstoffatom.html", status: "online", braucht: ["bohr", "schroedingergleichung", "drehimpuls-qm"], stichworte: ["Coulombpotential", "reduzierte Masse", "Radialgleichung", "effektives Potential", "Zentrifugalbarriere", "Hauptquantenzahl", "Bahndrehimpulsquantenzahl", "magnetische Quantenzahl", "Entartung", "Radialfunktion", "Laguerre-Polynom", "Kugelflächenfunktion", "Orbital", "s-Orbital", "p-Orbital", "Knotenfläche", "Parität", "Runge-Lenz-Vektor", "Virialsatz"] },
+            { id: "feinstruktur", titel: "Feinstruktur und Hyperfeinstruktur", datei: "themen/atomphysik/feinstruktur.html", status: "online", braucht: ["wasserstoffatom", "drehimpuls-qm", "stoerungstheorie"], stichworte: ["Spin-Bahn-Kopplung", "Thomas-Präzession", "Darwin-Term", "relativistische Korrektur", "Gesamtdrehimpuls", "Dirac-Formel", "Natrium-D-Linien", "Lamb-Verschiebung", "Lamb-Retherford-Experiment", "Quantenelektrodynamik", "Hyperfeinstruktur", "Kernspin", "Kernmagneton", "Intervallregel", "21-cm-Linie", "Wasserstoff-Maser", "Rabi-Methode", "Myonium"] },
+            { id: "zeeman", titel: "Atome im Magnetfeld: Stern-Gerlach und Zeeman-Effekt", datei: "themen/atomphysik/zeeman.html", status: "online", braucht: ["feinstruktur", "magnetfeld"], stichworte: ["magnetisches Moment", "Bohrsches Magneton", "g-Faktor", "gyromagnetisches Verhältnis", "Larmor-Präzession", "Stern-Gerlach-Versuch", "Elektronenspin", "Einstein-de-Haas-Effekt", "normaler Zeeman-Effekt", "anomaler Zeeman-Effekt", "Landé-Faktor", "Polarisation", "Paschen-Back-Effekt", "Breit-Rabi-Formel", "Sonnenflecken", "Magnetfalle"] }
           ]
         },
         {
           name: "Atome mit vielen Elektronen",
           themen: [
-            { id: "auswahlregeln", titel: "Übergänge und Auswahlregeln", datei: "themen/atomphysik/auswahlregeln.html", status: "geplant" },
-            { id: "alkaliatome", titel: "Alkaliatome", datei: "themen/atomphysik/alkaliatome.html", status: "geplant" },
-            { id: "mehrelektronen", titel: "Helium, Pauli-Prinzip und Periodensystem", datei: "themen/atomphysik/mehrelektronen.html", status: "geplant" },
-            { id: "roentgen", titel: "Röntgenstrahlung", datei: "themen/atomphysik/roentgen.html", status: "geplant" }
+            { id: "auswahlregeln", titel: "Übergänge und Auswahlregeln", datei: "themen/atomphysik/auswahlregeln.html", status: "online", braucht: ["wasserstoffatom", "feinstruktur", "stoerungstheorie"], stichworte: ["Dipolübergang", "Übergangsdipolmoment", "Dipolmatrixelement", "Parität", "Lorentzprofil", "spontane Emission", "Lebensdauer", "Polarisation", "Photonenspin", "Beth-Versuch", "Wigner-Eckart-Theorem", "Interkombinationslinie", "verbotener Übergang", "Polarlicht", "Nebulium", "natürliche Linienbreite", "Dopplerverbreiterung", "Druckverbreiterung", "Voigt-Profil", "Atomstrahl", "kollineare Laserspektroskopie"] },
+            { id: "alkaliatome", titel: "Alkaliatome", datei: "themen/atomphysik/alkaliatome.html", status: "online", braucht: ["wasserstoffatom", "auswahlregeln"], stichworte: ["Alkalimetall", "Leuchtelektron", "Valenzelektron", "Atomrumpf", "Abschirmung", "effektive Kernladung", "Zentralfeldnäherung", "Modell unabhängiger Teilchen", "Quantendefekt", "effektive Hauptquantenzahl", "Natrium-D-Linie", "Hauptserie", "Nebenserie", "Bergmann-Serie", "Ionisierungsenergie", "Madelung-Regel", "Rydberg-Atom", "Natrium", "Kalium", "Lithium", "Cäsium"] },
+            { id: "mehrelektronen", titel: "Helium, Pauli-Prinzip und Periodensystem", datei: "themen/atomphysik/mehrelektronen.html", status: "online", braucht: ["alkaliatome", "vielteilchen", "feinstruktur"], stichworte: ["Helium", "Pauli-Prinzip", "Austauschoperator", "Slater-Determinante", "Singulett", "Triplett", "Parahelium", "Orthohelium", "Austauschintegral", "Coulomb-Integral", "Austauschwechselwirkung", "metastabil", "heliumartige Ionen", "LS-Kopplung", "Russell-Saunders-Kopplung", "jj-Kopplung", "Termsymbol", "äquivalente Elektronen", "Landésche Intervallregel", "Hundsche Regeln", "Elektronenkonfiguration", "Periodensystem", "Edelgas", "Übergangsmetall", "Lanthanoide", "Helium-Neon-Laser"] },
+            { id: "roentgen", titel: "Röntgenstrahlung", datei: "themen/atomphysik/roentgen.html", status: "online", braucht: ["photoeffekt", "bohr", "mehrelektronen"], stichworte: ["Röntgenröhre", "Bremsstrahlung", "Duane-Hunt-Gesetz", "Kramers-Gesetz", "charakteristische Strahlung", "K-Serie", "L-Serie", "Kα-Linie", "Siegbahn-Notation", "Röntgenniveaus", "Moseley-Gesetz", "Abschirmkonstante", "Ordnungszahl", "Bragg-Bedingung", "Kristallspektrometer", "Goniometer", "Absorptionskante", "Massenschwächungskoeffizient", "Halbwertsdicke", "K-Kante", "Kβ-Filter", "Auger-Effekt", "Fluoreszenzausbeute", "Röntgenfluoreszenzanalyse", "Kontrastmittel", "EXAFS"] }
           ]
         },
         {
           name: "Moleküle",
           themen: [
-            { id: "molekuelbindung", titel: "Die chemische Bindung", datei: "themen/atomphysik/molekuelbindung.html", status: "geplant" },
-            { id: "molekuelspektren", titel: "Rotation und Schwingung von Molekülen", datei: "themen/atomphysik/molekuelspektren.html", status: "geplant" }
+            { id: "molekuelbindung", titel: "Die chemische Bindung", datei: "themen/atomphysik/molekuelbindung.html", status: "online", braucht: ["mehrelektronen", "vielteilchen"], stichworte: ["Molekül", "Ionenbindung", "Elektronenaffinität", "Born-Mayer-Potential", "Harpunen-Mechanismus", "kovalente Bindung", "Doppelmulde", "Wasserstoff-Molekülion", "Born-Oppenheimer-Näherung", "LCAO", "Molekülorbital", "Überlappungsintegral", "bindendes Orbital", "antibindendes Orbital", "Hellmann-Feynman-Theorem", "Heitler-London", "Elektronenpaarbindung", "Termsymbol", "sigma-Orbital", "pi-Orbital", "Bindungsordnung", "Paramagnetismus von Sauerstoff", "polare Bindung", "Dipolmoment", "Hybridisierung", "sp3-Hybrid", "Methan", "Ethen", "Ethin", "Van-der-Waals-Kraft", "Lennard-Jones-Potential", "Wasserstoffbrücke"] },
+            { id: "molekuelspektren", titel: "Rotation und Schwingung von Molekülen", datei: "themen/atomphysik/molekuelspektren.html", status: "online", braucht: ["molekuelbindung", "quanten-oszillator", "auswahlregeln"], stichworte: ["Molekülspektrum", "Bandenspektrum", "starrer Rotator", "Rotationskonstante", "Trägheitsmoment", "Mikrowellenspektroskopie", "Lock-in-Verstärker", "Stark-Modulation", "Besetzung der Rotationsniveaus", "Zentrifugaldehnung", "Molekülschwingung", "Kraftkonstante", "Nullpunktsenergie", "infrarotaktiv", "Morse-Potential", "Anharmonizität", "Oberton", "Birge-Sponer", "Dissoziationsenergie", "Isotopieeffekt", "Rotations-Schwingungs-Spektrum", "P-Zweig", "R-Zweig", "Q-Zweig", "Kombinationsdifferenz", "Normalschwingung", "Kohlendioxid", "Raman-Effekt", "Franck-Condon-Prinzip", "FTIR", "optoakustische Spektroskopie", "Kohlenmonoxid", "Radioastronomie"] }
           ]
         }
       ]
@@ -489,27 +497,30 @@ var SITE = {
       id: "festkoerper",
       zweig: "physik",
       name: "Festkörperphysik",
-      beschreibung: "Kristalle, Gitterschwingungen und Elektronen in Metallen – die Physik hinter jedem Computerchip.",
+      beschreibung: "Kristalle, Gitterschwingungen und Elektronen in Metallen: die Physik hinter jedem Computerchip.",
       kapitel: [
         {
           name: "Struktur",
           themen: [
-            { id: "bindungstypen", titel: "Bindungstypen im Festkörper", datei: "themen/festkoerper/bindungstypen.html", status: "geplant" },
-            { id: "kristallgitter", titel: "Kristallgitter und reziprokes Gitter", datei: "themen/festkoerper/kristallgitter.html", status: "geplant" },
-            { id: "strukturbestimmung", titel: "Strukturbestimmung mit Röntgenbeugung", datei: "themen/festkoerper/strukturbestimmung.html", status: "geplant" }
+            { id: "bindungstypen", titel: "Bindungstypen im Festkörper", datei: "themen/festkoerper/bindungstypen.html", status: "online", braucht: ["molekuelbindung", "coulomb"], stichworte: ["Kohäsionsenergie", "Gitterenergie", "Pauli-Abstoßung", "Born-Mayer-Potential", "Ionenkristall", "Madelung-Konstante", "Koordinationszahl", "kovalenter Kristall", "sp3-Hybridisierung", "Diamant", "Graphit", "metallische Bindung", "Elektronengas", "Wasserstoffbrücke", "Eis", "Van-der-Waals-Kraft", "Lennard-Jones-Potential", "Gittersumme", "Edelgaskristall", "Kompressionsmodul"] },
+            { id: "kristallgitter", titel: "Kristallgitter und reziprokes Gitter", datei: "themen/festkoerper/kristallgitter.html", status: "online", braucht: ["vektoren", "bindungstypen"], stichworte: ["Kristall", "Bravais-Gitter", "Basis", "Gittervektor", "Elementarzelle", "primitive Zelle", "Wigner-Seitz-Zelle", "Symmetrieoperation", "Drehachse", "Kristallsystem", "kubisch primitiv", "kubisch raumzentriert", "kubisch flächenzentriert", "hexagonal dichteste Packung", "Diamantstruktur", "Kochsalzstruktur", "Packungsdichte", "Quasikristall", "reziprokes Gitter", "Millersche Indizes", "Netzebenenabstand", "Brillouin-Zone"] },
+            { id: "strukturbestimmung", titel: "Strukturbestimmung mit Röntgenbeugung", datei: "themen/festkoerper/strukturbestimmung.html", status: "online", braucht: ["kristallgitter", "beugung"], stichworte: ["Röntgenbeugung", "Neutronenstreuung", "Elektronenbeugung", "elastische Streuung", "Bornsche Näherung", "Streuvektor", "Streuamplitude", "Fourier-Transformation", "Phasenproblem", "Laue-Bedingung", "Bragg-Bedingung", "Glanzwinkel", "Ewald-Kugel", "Strukturfaktor", "Auslöschungsregel", "Atomformfaktor", "Streulänge", "Debye-Waller-Faktor", "Laue-Verfahren", "Drehkristallverfahren", "Debye-Scherrer-Verfahren", "Pulverdiagramm"] }
           ]
         },
         {
           name: "Gitterdynamik",
           themen: [
-            { id: "phononen", titel: "Gitterschwingungen und Phononen", datei: "themen/festkoerper/phononen.html", status: "geplant" },
-            { id: "anharmonisch", titel: "Wärmeausdehnung und Wärmeleitung", datei: "themen/festkoerper/anharmonisch.html", status: "geplant" }
+            { id: "phononen", titel: "Gitterschwingungen und Phononen", datei: "themen/festkoerper/phononen.html", status: "online", braucht: ["kristallgitter", "gekoppelte-schwingungen", "quanten-oszillator"], stichworte: ["Gitterschwingung", "Phonon", "Born-Oppenheimer-Näherung", "harmonische Näherung", "lineare Kette", "Dispersionsrelation", "Brillouin-Zone", "Gruppengeschwindigkeit", "Schallgeschwindigkeit", "Zonenrand", "akustischer Zweig", "optischer Zweig", "Frequenzlücke", "longitudinal", "transversal", "Born-von-Kármán-Randbedingung", "Quasiimpuls", "Bose-Einstein-Verteilung", "inelastische Neutronenstreuung", "Raman-Streuung", "Stokes-Linie", "Brillouin-Streuung"] },
+            { id: "waermekapazitaet-gitter", titel: "Wärmekapazität des Kristallgitters", datei: "themen/festkoerper/waermekapazitaet-gitter.html", status: "online", braucht: ["phononen", "ensembles"], stichworte: ["Wärmekapazität", "Dulong-Petit", "Gleichverteilungssatz", "Einstein-Modell", "Einstein-Temperatur", "Zustandssumme", "Nullpunktsenergie", "Zustandsdichte", "Van-Hove-Singularität", "Debye-Modell", "Debye-Frequenz", "Debye-Temperatur", "Debye-Kugel", "Debye-Geschwindigkeit", "T3-Gesetz", "Bose-Einstein-Verteilung", "Sommerfeld-Koeffizient", "Elektronen-Wärmekapazität", "Tieftemperaturphysik"] },
+            { id: "anharmonisch", titel: "Wärmeausdehnung und Wärmeleitung", datei: "themen/festkoerper/anharmonisch.html", status: "online", braucht: ["waermekapazitaet-gitter", "phononen", "transportphaenomene"], stichworte: ["Anharmonizität", "Wärmeausdehnung", "Ausdehnungskoeffizient", "Morse-Potential", "Grüneisen-Parameter", "Grüneisen-Beziehung", "Mie-Grüneisen-Zustandsgleichung", "Kompressionsmodul", "Cp minus Cv", "Phonon-Phonon-Streuung", "Drei-Phononen-Prozess", "Normal-Prozess", "Umklapp-Prozess", "Wärmeleitfähigkeit", "freie Weglänge", "Casimir-Bereich", "Isotopeneffekt", "Wärmespreizer", "Wiedemann-Franz"] }
           ]
         },
         {
           name: "Elektronen im Festkörper",
           themen: [
             { id: "elektronengas", titel: "Das freie Elektronengas", datei: "themen/festkoerper/elektronengas.html", status: "geplant" },
+            { id: "baender", titel: "Energiebänder: Metall, Halbleiter, Isolator", datei: "themen/festkoerper/baender.html", status: "geplant" },
+            { id: "magnetismus-festkoerper", titel: "Magnetismus im Festkörper", datei: "themen/festkoerper/magnetismus-festkoerper.html", status: "geplant" },
             { id: "spintronik", titel: "Spintronik: Elektronik mit dem Spin", datei: "themen/festkoerper/spintronik.html", status: "geplant" }
           ]
         }
@@ -589,7 +600,7 @@ var SITE = {
       id: "lineare-algebra",
       zweig: "mathematik",
       name: "Lineare Algebra",
-      beschreibung: "Lineare Algebra 1 und 2: Vektorräume, Matrizen, Eigenwerte – die Grundlage für Quantenmechanik und Numerik.",
+      beschreibung: "Lineare Algebra 1 und 2: Vektorräume, Matrizen, Eigenwerte als Grundlage für Quantenmechanik und Numerik.",
       kapitel: [
         {
           name: "Lineare Algebra 1",
@@ -646,7 +657,7 @@ var SITE = {
       id: "funktionentheorie",
       zweig: "mathematik",
       name: "Funktionentheorie",
-      beschreibung: "Analysis mit komplexen Zahlen – mit dem Residuensatz als Werkzeug für schwierige Integrale.",
+      beschreibung: "Analysis mit komplexen Zahlen, mit dem Residuensatz als Werkzeug für schwierige Integrale.",
       kapitel: [
         {
           name: "Holomorphe Funktionen",
@@ -727,7 +738,8 @@ var SITE = {
             { id: "himmelsfarbe", titel: "Warum der Himmel blau und der Sonnenuntergang rot ist", datei: "themen/alltag/himmelsfarbe.html", status: "geplant" },
             { id: "regenbogen", titel: "Wie ein Regenbogen entsteht", datei: "themen/alltag/regenbogen.html", status: "geplant" },
             { id: "brille", titel: "Wie Brille und Kontaktlinse scharf machen", datei: "themen/alltag/brille.html", status: "geplant" },
-            { id: "stimme-aufnahme", titel: "Warum die eigene Stimme auf Aufnahmen fremd klingt", datei: "themen/alltag/stimme-aufnahme.html", status: "geplant" }
+            { id: "stimme-aufnahme", titel: "Warum die eigene Stimme auf Aufnahmen fremd klingt", datei: "themen/alltag/stimme-aufnahme.html", status: "geplant" },
+            { id: "quantenpunkte", titel: "Quantenpunkte: Farbe aus der Größe", datei: "themen/alltag/quantenpunkte.html", status: "geplant" }
           ]
         },
         {
@@ -747,7 +759,8 @@ var SITE = {
             { id: "gewitter", titel: "Blitz und Donner", datei: "themen/alltag/gewitter.html", status: "geplant" },
             { id: "wolken", titel: "Wie Wolken entstehen und warum sie nicht herunterfallen", datei: "themen/alltag/wolken.html", status: "geplant" },
             { id: "eis-glatt", titel: "Warum Eis so rutschig ist", datei: "themen/alltag/eis-glatt.html", status: "geplant" },
-            { id: "schiffe", titel: "Warum ein Schiff aus Stahl schwimmt", datei: "themen/alltag/schiffe.html", status: "geplant" }
+            { id: "schiffe", titel: "Warum ein Schiff aus Stahl schwimmt", datei: "themen/alltag/schiffe.html", status: "geplant" },
+            { id: "treibhauseffekt", titel: "Wie CO₂ die Erde wärmt: der Treibhauseffekt", datei: "themen/alltag/treibhauseffekt.html", status: "geplant" }
           ]
         },
         {
@@ -766,6 +779,14 @@ var SITE = {
             { id: "fliegen", titel: "Warum ein Flugzeug fliegt", datei: "themen/alltag/fliegen.html", status: "geplant" },
             { id: "sicherheitsgurt", titel: "Warum Gurt und Airbag Leben retten", datei: "themen/alltag/sicherheitsgurt.html", status: "geplant" },
             { id: "gps", titel: "GPS: Relativitätstheorie in der Hosentasche", datei: "themen/alltag/gps.html", status: "geplant" }
+          ]
+        },
+        {
+          name: "Aus der Forschung",
+          themen: [
+            { id: "kilogramm", titel: "Ein Kilogramm aus einer Siliziumkugel", datei: "themen/alltag/kilogramm.html", status: "geplant" },
+            { id: "protonenradius", titel: "Das Rätsel um den Protonenradius", datei: "themen/alltag/protonenradius.html", status: "geplant" },
+            { id: "antimaterie", titel: "Antimaterie in der Falle", datei: "themen/alltag/antimaterie.html", status: "geplant" }
           ]
         }
       ]

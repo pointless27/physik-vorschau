@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linsen und optische Abbildung</title>
+  <meta name="description" content="Wie Linsen und Hohlspiegel Bilder erzeugen: Brennweite, Abbildungsgleichung, Linsenmachergleichung, Hauptebenen, Abbildungsfehler und ABCD-Matrizen.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/linsen.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "n": "Brechzahl des Linsenglases",
+    "n_U": "Brechzahl der Umgebung",
+    "n_1": "Brechzahl vor der Fläche",
+    "n_2": "Brechzahl hinter der Fläche",
+    "f": "Brennweite (f′: bildseitige Brennweite einer einzelnen Fläche)",
+    "f_1": "Brennweite der ersten Linse",
+    "f_2": "Brennweite der zweiten Linse",
+    "a": "Gegenstandsweite, Abstand des Gegenstands vor der Linse",
+    "b": "Bildweite, Abstand des Bildes hinter der Linse (virtuell negativ)",
+    "G": "Gegenstandsgröße",
+    "B": "Bildgröße (umgekehrtes Bild negativ)",
+    "M": "Abbildungsmaßstab B/G",
+    "R": "Krümmungsradius",
+    "R_1": "Krümmungsradius der ersten Fläche",
+    "R_2": "Krümmungsradius der zweiten Fläche",
+    "d": "Abstand der beiden Linsen bzw. Mittendicke der Linse",
+    "D": "Brechkraft, Kehrwert der Brennweite",
+    "D_1": "Brechkraft der ersten Linse",
+    "D_2": "Brechkraft der zweiten Linse",
+    "h": "Höhe des Strahls über der optischen Achse",
+    "y": "Abstand des Strahls von der optischen Achse",
+    "x": "Koordinate entlang der optischen Achse",
+    "φ": "Winkel des Strahls gegen die optische Achse",
+    "α_1": "Einfallswinkel, gemessen zum Lot",
+    "α_2": "Brechungswinkel, gemessen zum Lot",
+    "σ": "Winkel des Strahls gegen die Achse am Gegenstandspunkt (σ′: am Bildpunkt)",
+    "ψ": "Winkel des Lots gegen die Achse",
+    "ϑ": "Einfallswinkel am Spiegel",
+    "s_v": "Abstand des vorderen Brennpunkts von der ersten Linse",
+    "s_h": "Abstand des hinteren Brennpunkts von der letzten Linse bzw. Fläche",
+    "e": "Abstand der Hauptebene vom Scheitel der Linse",
+    "λ": "Wellenlänge",
+    "μ": "Vorsilbe Mikro, ein Millionstel"
+  }
+  </script>
+</head>
+<body data-thema="linsen">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Linsen und <span class="betont">optische Abbildung</span></h1>
+        <p class="untertitel">Wie aus gekrümmtem Glas ein scharfes Bild wird, warum es auf dem Kopf steht und was Dioptrien, Hauptebenen und Abbildungsfehler damit zu tun haben.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Halte eine Lupe in die Sonne und schieb ein Blatt Papier dahinter hin und her. In einem
+            bestimmten Abstand zieht sich das Licht zu einem gleißend hellen Fleck zusammen, und das Papier
+            fängt an zu rauchen. Dieser Punkt heißt <strong>Brennpunkt</strong>, sein Abstand von der Linse
+            die <em>Brennweite</em> $f$.</p>
+
+          <p>Dass die Linse das kann, folgt aus der <a href="reflexion-brechung.html">Brechung</a>. Eine
+            Sammellinse ist in der Mitte dicker als am Rand. Ein Strahl, der weit außen auftrifft, trifft auf
+            schräg stehendes Glas und wird stark abgelenkt. Ein Strahl nahe der Mitte wird kaum abgelenkt,
+            einer genau durch die Mitte gar nicht. Die Form ist so gewählt, dass alle parallel einfallenden
+            Strahlen im selben Punkt ankommen. Eine Zerstreuungslinse ist am Rand dicker und lenkt die
+            Strahlen nach außen. Hinter ihr laufen sie auseinander, als kämen sie aus einem Punkt vor der
+            Linse.</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+              <svg class="abb" viewBox="0 0 300 170" role="img" aria-label="Sammellinse: parallele Strahlen treffen sich hinter der Linse im Brennpunkt"><defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs><path class="achse" d="M10 85L290 85" fill="none"/><path class="flaeche" d="M140 27Q156 85 140 143Q124 85 140 27Z"/><path class="kurve duenn" d="M140 27Q156 85 140 143Q124 85 140 27Z" fill="none"/><path class="kurve blau" d="M15 129L77.5 129" fill="none" marker-end="url(#pfeil-abb1)"/><path class="kurve blau" d="M77.5 129L140 129" fill="none"/><path class="kurve blau" d="M140 129L285 49.2" fill="none"/><path class="kurve blau" d="M15 107L77.5 107" fill="none" marker-end="url(#pfeil-abb1)"/><path class="kurve blau" d="M77.5 107L140 107" fill="none"/><path class="kurve blau" d="M140 107L285 67.1" fill="none"/><path class="kurve blau" d="M15 85L77.5 85" fill="none" marker-end="url(#pfeil-abb1)"/><path class="kurve blau" d="M77.5 85L140 85" fill="none"/><path class="kurve blau" d="M140 85L285 85" fill="none"/><path class="kurve blau" d="M15 63L77.5 63" fill="none" marker-end="url(#pfeil-abb1)"/><path class="kurve blau" d="M77.5 63L140 63" fill="none"/><path class="kurve blau" d="M140 63L285 102.9" fill="none"/><path class="kurve blau" d="M15 41L77.5 41" fill="none" marker-end="url(#pfeil-abb1)"/><path class="kurve blau" d="M77.5 41L140 41" fill="none"/><path class="kurve blau" d="M140 41L285 120.8" fill="none"/><circle class="punkt kupfer" cx="220" cy="85" r="3.5"/><circle class="punkt kupfer" cx="60" cy="85" r="3.5"/><text x="220" y="109" class="klein kupfer" text-anchor="middle">F′</text><text x="60" y="103" class="klein kupfer" text-anchor="middle">F</text><text x="140" y="16" class="klein" text-anchor="middle">Sammellinse</text><path class="hilfslinie" d="M140 149L220 149" fill="none"/><text x="180" y="163" class="klein" text-anchor="middle">f</text></svg>
+              <svg class="abb" viewBox="0 0 300 170" role="img" aria-label="Zerstreuungslinse: parallele Strahlen laufen auseinander, als kämen sie von einem Brennpunkt vor der Linse"><defs><marker id="pfeil-abb1b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs><path class="achse" d="M10 85L290 85" fill="none"/><path class="flaeche" d="M134 35L146 35Q134 85 146 135L134 135Q146 85 134 35Z"/><path class="kurve duenn" d="M134 35L146 35Q134 85 146 135L134 135Q146 85 134 35Z" fill="none"/><path class="kurve blau" d="M15 117L77.5 117" fill="none" marker-end="url(#pfeil-abb1b)"/><path class="kurve blau" d="M77.5 117L140 117" fill="none"/><path class="kurve blau" d="M140 117L285 168.6" fill="none"/><path class="hilfslinie" d="M50 85L140 117" fill="none"/><path class="kurve blau" d="M15 101L77.5 101" fill="none" marker-end="url(#pfeil-abb1b)"/><path class="kurve blau" d="M77.5 101L140 101" fill="none"/><path class="kurve blau" d="M140 101L285 126.8" fill="none"/><path class="hilfslinie" d="M50 85L140 101" fill="none"/><path class="kurve blau" d="M15 85L77.5 85" fill="none" marker-end="url(#pfeil-abb1b)"/><path class="kurve blau" d="M77.5 85L140 85" fill="none"/><path class="kurve blau" d="M140 85L285 85" fill="none"/><path class="kurve blau" d="M15 69L77.5 69" fill="none" marker-end="url(#pfeil-abb1b)"/><path class="kurve blau" d="M77.5 69L140 69" fill="none"/><path class="kurve blau" d="M140 69L285 43.2" fill="none"/><path class="hilfslinie" d="M50 85L140 69" fill="none"/><path class="kurve blau" d="M15 53L77.5 53" fill="none" marker-end="url(#pfeil-abb1b)"/><path class="kurve blau" d="M77.5 53L140 53" fill="none"/><path class="kurve blau" d="M140 53L285 1.4" fill="none"/><path class="hilfslinie" d="M50 85L140 53" fill="none"/><circle class="punkt kupfer" cx="50" cy="85" r="3.5"/><text x="50" y="107" class="klein kupfer" text-anchor="middle">F′</text><text x="140" y="16" class="klein" text-anchor="middle">Zerstreuungslinse</text><path class="hilfslinie" d="M50 149L140 149" fill="none"/><text x="95" y="163" class="klein" text-anchor="middle">|f|</text></svg>
+            </div>
+            <figcaption>Abb. 1: Links bündelt eine Sammellinse paralleles Licht im Brennpunkt F′ hinter der
+              Linse. Rechts lässt eine Zerstreuungslinse es auseinanderlaufen. Verlängert man die Strahlen
+              rückwärts (gestrichelt), treffen sie sich im Brennpunkt F′ vor der Linse. Die Brennweite einer
+              Zerstreuungslinse zählt deshalb negativ.</figcaption>
+          </figure>
+
+          <p>Daraus folgt das Wichtigste: Eine Linse kann ein <strong>Bild</strong> erzeugen. Von jedem
+            Punkt eines Gegenstands gehen Strahlen in alle Richtungen. Die Linse fängt einen Teil davon ein
+            und lenkt sie so, dass sie sich hinter ihr wieder in einem Punkt treffen. Stellst du dort einen
+            Schirm auf, siehst du den Gegenstand scharf, allerdings auf dem Kopf. So entstehen die Bilder in
+            der Kamera, im Projektor und auf der Netzhaut deines Auges.</p>
+
+          <p>Wo das Bild liegt, findest du mit zwei von drei leicht zu zeichnenden Strahlen. Ein Strahl
+            parallel zur Achse geht hinter der Linse durch den Brennpunkt (1). Ein Strahl durch die
+            Linsenmitte läuft gerade weiter (2). Ein Strahl durch den vorderen Brennpunkt läuft hinter der
+            Linse parallel zur Achse (3). Wo sie sich treffen, ist das Bild.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 213" role="img" aria-label="Bildkonstruktion an einer Sammellinse mit Parallelstrahl, Mittelpunktstrahl und Brennpunktstrahl; das Bild ist umgekehrt und kleiner"><defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs><path class="achse" d="M8 105L352 105" fill="none"/><path class="flaeche" d="M170 18.9Q184 105 170 191.1Q156 105 170 18.9Z"/><path class="kurve duenn" d="M170 18.9Q184 105 170 191.1Q156 105 170 18.9Z" fill="none"/><circle class="punkt" cx="115" cy="105" r="3"/><text x="115" y="121" class="klein" text-anchor="middle">F</text><circle class="punkt" cx="225" cy="105" r="3"/><text x="225" y="121" class="klein" text-anchor="middle">F′</text><path class="kurve blau" d="M32.5 67L101.2 67" fill="none" marker-end="url(#pfeil-abb2)"/><path class="kurve blau" d="M101.2 67L170 67" fill="none"/><path class="kurve blau" d="M170 67L340 184.5" fill="none"/><path class="kurve kupfer" d="M32.5 67L101.2 86" fill="none" marker-end="url(#pfeil-abb2k)"/><path class="kurve kupfer" d="M101.2 86L170 105" fill="none"/><path class="kurve kupfer" d="M170 105L340 152" fill="none"/><path class="kurve" d="M32.5 67L101.2 98.7" fill="none" marker-end="url(#pfeil-abb2s)"/><path class="kurve" d="M101.2 98.7L170 130.3" fill="none"/><path class="kurve" d="M170 130.3L340 130.3" fill="none"/><path class="kurve" d="M32.5 105L32.5 69" fill="none" marker-end="url(#pfeil-abb2s)"/><path class="kurve blau" d="M261.7 105L261.7 128.3" fill="none" marker-end="url(#pfeil-abb2)"/><text x="32.5" y="59" class="klein" text-anchor="middle">Gegenstand</text><text x="270" y="122" class="klein blau" text-anchor="start">Bild</text><text x="140" y="61" class="klein blau" text-anchor="middle">1</text><text x="140" y="90" class="klein kupfer" text-anchor="middle">2</text><text x="70" y="102" class="klein" text-anchor="middle">3</text><path class="hilfslinie" d="M32.5 189L170 189" fill="none"/><path class="hilfslinie" d="M170 189L261.7 189" fill="none"/><text x="101.2" y="201" class="klein" text-anchor="middle">a</text><text x="215.8" y="201" class="klein" text-anchor="middle">b</text><path class="achse" d="M32.5 184L32.5 194" fill="none"/><path class="achse" d="M170 184L170 194" fill="none"/><path class="achse" d="M261.7 184L261.7 194" fill="none"/></svg>
+            <figcaption>Abb. 2: Bildkonstruktion. Von der Spitze des Gegenstands gehen der Parallelstrahl
+              (1, blau), der Mittelpunktstrahl (2, rot) und der Brennpunktstrahl (3) aus. Hinter der Linse
+              treffen sie sich in der Spitze des Bildes. Hier steht der Gegenstand $2{,}5$ Brennweiten vor der
+              Linse; das Bild ist umgekehrt und kleiner.</figcaption>
+          </figure>
+
+          <p>Wie groß das Bild wird und wo es landet, hängt vom Abstand des Gegenstands ab. Steht er weit
+            weg, entsteht ein kleines Bild knapp hinter dem Brennpunkt. Das nutzt die Kamera. Rückt er
+            näher heran, wandert das Bild nach hinten und wächst. Das nutzt der Projektor: Ein kleines Bild
+            im Gerät erscheint groß auf der Leinwand. Steht der Gegenstand näher als eine Brennweite, treffen
+            sich die Strahlen hinter der Linse gar nicht mehr. Schaust du aber durch die Linse, sieht es so
+            aus, als kämen sie von einem großen, aufrechten Gegenstand dahinter. Das ist ein
+            <strong>virtuelles Bild</strong>, und so funktioniert eine Lupe. Probier es aus:</p>
+
+          <figure class="interaktiv" data-modell="linsenbild">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Ein Gegenstand (schwarzer Pfeil) steht vor einer dünnen Linse mit $10\,\mathrm{cm}$
+              Brennweite. Die drei Strahlen aus Abb. 2 zeigen, wo das Bild (blauer Pfeil) entsteht. Schieb
+              den Gegenstand langsam von weit weg bis an die Linse heran: Das Bild wächst, wandert nach
+              hinten, verschwindet im Brennpunkt und taucht als virtuelles Bild vor der Linse wieder auf.
+              Gestrichelt sind die Verlängerungen, aus denen man ein virtuelles Bild abliest. Bei der
+              Zerstreuungslinse bleibt das Bild immer klein und aufrecht.</figcaption>
+          </figure>
+
+          <div class="alltag">
+            <span class="titel">Dioptrien im Brillenpass</span>
+            <p>Optiker geben nicht die Brennweite an, sondern ihren Kehrwert, die Brechkraft. Sie wird in
+              Dioptrien gemessen, $1\,\mathrm{dpt} = 1/\mathrm{m}$. Eine Lesebrille mit $+2{,}5$ Dioptrien
+              ist eine Sammellinse mit $40\,\mathrm{cm}$ Brennweite. Ein Minus bedeutet eine
+              Zerstreuungslinse, wie sie Kurzsichtige tragen. Der Vorteil der Kehrwerte: Legt man zwei
+              dünne Gläser direkt hintereinander, wie beim Sehtest mit den Probiergläsern, addieren sich
+              die Dioptrien einfach.</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Eine Sammellinse vereinigt paralleles Licht im Brennpunkt, eine Zerstreuungslinse lässt es
+              auseinanderlaufen. Steht ein Gegenstand weiter als eine Brennweite vor einer Sammellinse,
+              entsteht ein umgekehrtes Bild, das man auf einem Schirm auffangen kann. Je näher der
+              Gegenstand an den Brennpunkt rückt, desto weiter weg und desto größer wird das Bild. Innerhalb
+              der Brennweite sieht man durch die Linse ein vergrößertes, aufrechtes virtuelles Bild.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>Linsen und Spiegel lassen sich vollständig mit der Strahlenoptik aus
+            <a href="reflexion-brechung.html">Reflexion und Brechung</a> behandeln. Exakt gerechnet treffen
+            sich die Strahlen eines Gegenstandspunkts hinter einer Kugelfläche allerdings nicht in einem
+            Punkt. Ein scharfes Bild gibt es nur in der <strong>paraxialen Näherung</strong>: Alle Strahlen
+            laufen nahe an der optischen Achse und schließen mit ihr kleine Winkel ein, sodass
+            $\sin\varphi \approx \tan\varphi \approx \varphi$ und $\cos\varphi \approx 1$ gilt. Alle Formeln
+            dieser Seite gelten in dieser Näherung. Was jenseits davon passiert, zeigt der Abschnitt über
+            Abbildungsfehler.</p>
+
+          <p>Bei Linsen kommt es auf Vorzeichen an. Die Vorlesung legt keine Konvention fest; auf dieser
+            Seite gilt:</p>
+          <ul>
+            <li>Das Licht läuft von links nach rechts.</li>
+            <li>Die Gegenstandsweite $a$ ist positiv, wenn der Gegenstand links vor der Linse steht.</li>
+            <li>Die Bildweite $b$ ist positiv für ein reelles Bild rechts hinter der Linse und negativ für
+              ein virtuelles Bild links davor.</li>
+            <li>Ein Krümmungsradius $R$ ist positiv, wenn der Krümmungsmittelpunkt rechts vom Scheitel der
+              Fläche liegt. Eine Fläche, die sich dem Licht entgegenwölbt, hat also $R \gt 0$.</li>
+            <li>Höhen über der Achse sind positiv. Ein umgekehrtes Bild hat eine negative Bildgröße $B$.</li>
+          </ul>
+
+          <h2 id="kugelflaeche">Brechung an einer Kugelfläche</h2>
+          <p>Ein Glasstab mit der Brechzahl $n_2$ ist vorn zu einer Kugelfläche mit Radius $R$ geschliffen
+            und steht in einem Stoff mit $n_1$ (Abb. 3). Ein Strahl verlässt den Punkt A auf der Achse und
+            trifft die Fläche im Punkt P in der Höhe $h$. Gegen die Achse hat er den Winkel
+            $\sigma \approx h/a$. Das Lot in P geht durch den Krümmungsmittelpunkt C und ist um
+            $\psi \approx h/R$ gegen die Achse geneigt. Nach der Brechung läuft der Strahl unter
+            $\sigma' \approx h/b$ auf den Punkt B zu.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 183" role="img" aria-label="Brechung an einer gekrümmten Glasfläche: Strahlen vom Punkt A auf der Achse treffen sich hinter der Fläche im Bildpunkt B"><defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs><path class="flaeche" d="M148 84A28.0 28.0 0 0 0 148 140L352 140L352 84Z"/><path class="kurve duenn" d="M148 84A28.0 28.0 0 0 0 148 140" fill="none"/><path class="achse" d="M8 112L352 112" fill="none"/><path class="kurve blau" d="M20 112L72.5 104" fill="none" marker-end="url(#pfeil-abb3)"/><path class="kurve blau" d="M72.5 104L125 96" fill="none"/><path class="kurve blau" d="M125 96L218 104" fill="none" marker-end="url(#pfeil-abb3)"/><path class="kurve blau" d="M218 104L310.9 112" fill="none"/><path class="hilfslinie" d="M148 112L97.1 76.6" fill="none"/><circle class="punkt" cx="20" cy="112" r="3"/><text x="20" y="128" class="klein" text-anchor="middle">A</text><circle class="punkt" cx="310.9" cy="112" r="3"/><text x="310.9" y="128" class="klein" text-anchor="middle">B</text><circle class="punkt" cx="148" cy="112" r="3"/><text x="143" y="128" class="klein" text-anchor="end">C</text><text x="116" y="128" class="klein" text-anchor="end">S</text><text x="121" y="109" class="klein" text-anchor="end">P</text><text x="93.1" y="72.6" class="klein" text-anchor="end">Lot</text><text x="20" y="26" class="klein">n₁</text><text x="340" y="26" class="klein" text-anchor="end">n₂ = 1,5 · n₁</text><path class="hilfslinie" d="M20 160L120 160" fill="none"/><text x="70" y="172" class="klein" text-anchor="middle">a</text><path class="achse" d="M20 155L20 165" fill="none"/><path class="achse" d="M120 155L120 165" fill="none"/><path class="hilfslinie" d="M120 160L310.9 160" fill="none"/><text x="215.5" y="172" class="klein" text-anchor="middle">b</text><path class="achse" d="M120 155L120 165" fill="none"/><path class="achse" d="M310.9 155L310.9 165" fill="none"/><path class="hilfslinie" d="M148 112L148 140" fill="none"/><text x="153" y="135" class="klein" text-anchor="start">R</text></svg>
+            <figcaption>Abb. 3: Brechung an einer Kugelfläche (Scheitel S, Krümmungsmittelpunkt C). Der
+              Strahl von A wird in P zum Lot hin gebrochen und trifft die Achse in B. In paraxialer Näherung
+              tun das alle Strahlen von A, unabhängig von der Höhe $h$. Die Winkel sind stark überhöht
+              gezeichnet; gerechnet ist mit $a = 3{,}6\,R$ und $n_2 = 1{,}5\,n_1$.</figcaption>
+          </figure>
+
+          <p>Aus der Zeichnung liest man den Einfallswinkel $\alpha_1 = \sigma + \psi$ und den
+            Brechungswinkel $\alpha_2 = \psi - \sigma'$ ab, beide gemessen zum Lot. Das Brechungsgesetz für
+            kleine Winkel, $n_1\alpha_1 = n_2\alpha_2$, wird zu</p>
+          $$ n_1\left(\frac{h}{a} + \frac{h}{R}\right) = n_2\left(\frac{h}{R} - \frac{h}{b}\right) . $$
+          <p>Die Höhe $h$ kürzt sich heraus, und darauf kommt es an: Jeder achsnahe Strahl von A
+            trifft sich mit allen anderen in B, A wird also scharf auf B abgebildet.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Abbildung an einer Kugelfläche (paraxial)</span>
+            <p>$$ \frac{n_1}{a} + \frac{n_2}{b} = \frac{n_2 - n_1}{R} $$
+              Gegenstandsseitige Brennweite ($b \to \infty$): $f = \dfrac{n_1 R}{n_2 - n_1}$. Bildseitige
+              Brennweite ($a \to \infty$): $f' = \dfrac{n_2 R}{n_2 - n_1}$.</p>
+          </div>
+
+          <p>Die Vorlesung leitet dieselbe Gleichung aus dem Fermatschen Prinzip her. Mit dem Kosinussatz
+            für die Weglängen von A nach P und von P nach B erhält man eine exakte, aber unhandliche
+            Bedingung, in der der Winkel am Krümmungsmittelpunkt stehen bleibt. Erst die Näherung
+            $\cos\psi \approx 1$ macht sie vom Strahl unabhängig. Die beiden Brennweiten sind verschieden,
+            ihr Verhältnis ist $f'/f = n_2/n_1$. Für eine Glasfläche mit $R = 10\,\mathrm{cm}$ in Luft ist
+            $f = 20\,\mathrm{cm}$ und $f' = 30\,\mathrm{cm}$.</p>
+
+          <p>Für die Bildkonstruktion genügen drei Regeln: Ein Parallelstrahl wird zum Brennpunktstrahl durch
+            den bildseitigen Brennpunkt. Ein Strahl durch den gegenstandsseitigen Brennpunkt wird zum
+            Parallelstrahl. Ein Strahl durch den Krümmungsmittelpunkt trifft senkrecht auf und geht
+            ungebrochen weiter.</p>
+
+          <h2 id="duenne-linse">Die dünne Linse</h2>
+          <p>Eine Linse aus Glas mit der Brechzahl $n$ in einer Umgebung mit $n_\text{U}$ besteht aus zwei
+            Kugelflächen mit den Radien $R_1$ und $R_2$. Die erste Fläche bildet den Gegenstand auf ein
+            Zwischenbild im Abstand $b_1$ ab:</p>
+          $$ \frac{n_\text{U}}{a} + \frac{n}{b_1} = \frac{n - n_\text{U}}{R_1} . $$
+          <p>Dieses Zwischenbild ist der Gegenstand für die zweite Fläche. Ist die Linse dünn
+            ($d \to 0$), liegt es von der zweiten Fläche aus gesehen auf der falschen Seite, also bei
+            $a_2 = -b_1$. Die zweite Fläche führt von $n$ zurück nach $n_\text{U}$:</p>
+          $$ -\frac{n}{b_1} + \frac{n_\text{U}}{b} = \frac{n_\text{U} - n}{R_2} . $$
+          <p>Beim Addieren fällt das Zwischenbild heraus. Nach Division durch $n_\text{U}$ bleibt</p>
+          $$ \frac{1}{a} + \frac{1}{b} = \frac{n - n_\text{U}}{n_\text{U}}\left(\frac{1}{R_1} - \frac{1}{R_2}\right) . $$
+          <p>Die rechte Seite hängt nur von der Linse ab. Für $a \to \infty$ ist sie $1/b = 1/f$, und bei
+            einer dünnen Linse sind gegenstands- und bildseitige Brennweite gleich.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Linsenmacher- und Abbildungsgleichung</span>
+            <p>$$ \frac{1}{f} = \frac{n - n_\text{U}}{n_\text{U}}\left(\frac{1}{R_1} - \frac{1}{R_2}\right),
+              \qquad \frac{1}{a} + \frac{1}{b} = \frac{1}{f}, \qquad M = \frac{B}{G} = -\frac{b}{a} = \frac{f}{f - a} $$
+              In Luft ($n_\text{U} = 1$) wird die erste Gleichung zu $1/f = (n - 1)(1/R_1 - 1/R_2)$.</p>
+          </div>
+
+          <p>Den Abbildungsmaßstab $M$ liest man am Mittelpunktstrahl ab: Er geht ungeknickt durch die
+            Linsenmitte, also verhalten sich Bild- und Gegenstandsgröße wie die Abstände, $B/G = -b/a$. Das
+            Minus zeigt an, dass ein reelles Bild auf dem Kopf steht. Setzt man $b$ aus der
+            Abbildungsgleichung ein, folgt $M = f/(f - a)$.</p>
+
+          <p>Eine Linse, die in der Mitte dicker ist als am Rand, hat $1/R_1 - 1/R_2 \gt 0$. Für Glas in
+            Luft sammelt sie ($f \gt 0$), eine am Rand dickere Linse zerstreut ($f \lt 0$). Abb. 4 zeigt die
+            üblichen Formen. Die Zuordnung gilt aber nur, solange die Linse optisch dichter ist als ihre
+            Umgebung. Eine bikonvexe Luftblase in Wasser hat $n - n_\text{U} \lt 0$ und zerstreut. Eine
+            Glaslinse in Wasser sammelt noch, aber viel schwächer als in Luft (Aufgabe 4).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 150" role="img" aria-label="Sechs Linsenformen: bikonvex, plankonvex und Meniskus sind in der Mitte dicker und sammeln; bikonkav, plankonkav und Meniskus sind am Rand dicker und zerstreuen"><path class="flaeche" d="M33.3 17A50 50 0 0 0 33.3 87L36.7 87A50 50 0 0 0 36.7 17Z"/><path class="kurve duenn" d="M33.3 17A50 50 0 0 0 33.3 87L36.7 87A50 50 0 0 0 36.7 17Z" fill="none"/><text x="35" y="106" class="klein" text-anchor="middle">bikonvex</text><path class="flaeche" d="M100.3 17A50 50 0 0 0 100.3 87L104 87L104 17Z"/><path class="kurve duenn" d="M100.3 17A50 50 0 0 0 100.3 87L104 87L104 17Z" fill="none"/><text x="95" y="106" class="klein" text-anchor="middle">plankonvex</text><path class="flaeche" d="M167.6 17A40 40 0 0 0 167.6 87L171.1 87A80 80 0 0 1 171.1 17Z"/><path class="kurve duenn" d="M167.6 17A40 40 0 0 0 167.6 87L171.1 87A80 80 0 0 1 171.1 17Z" fill="none"/><text x="155" y="106" class="klein" text-anchor="middle">Meniskus</text><path class="flaeche" d="M197.7 17A50 50 0 0 1 197.7 87L232.3 87A50 50 0 0 1 232.3 17Z"/><path class="kurve duenn" d="M197.7 17A50 50 0 0 1 197.7 87L232.3 87A50 50 0 0 1 232.3 17Z" fill="none"/><text x="215" y="106" class="klein" text-anchor="middle">bikonkav</text><path class="flaeche" d="M272 17L272 87L292.3 87A50 50 0 0 1 292.3 17Z"/><path class="kurve duenn" d="M272 17L272 87L292.3 87A50 50 0 0 1 292.3 17Z" fill="none"/><text x="275" y="106" class="klein" text-anchor="middle">plankonkav</text><path class="flaeche" d="M340.1 17A80 80 0 0 0 340.1 87L358.6 87A40 40 0 0 1 358.6 17Z"/><path class="kurve duenn" d="M340.1 17A80 80 0 0 0 340.1 87L358.6 87A40 40 0 0 1 358.6 17Z" fill="none"/><text x="335" y="106" class="klein" text-anchor="middle">Meniskus</text><path class="achse" d="M8 118L182 118" fill="none"/><path class="achse" d="M188 118L352 118" fill="none"/><text x="95" y="136" class="klein blau" text-anchor="middle">Sammellinsen</text><text x="275" y="136" class="klein blau" text-anchor="middle">Zerstreuungslinsen</text></svg>
+            <figcaption>Abb. 4: Linsenformen. Die linken drei sind in der Mitte dicker und sammeln (Glas in
+              Luft), die rechten drei sind am Rand dicker und zerstreuen. Ein Meniskus hat zwei Flächen, die
+              in dieselbe Richtung gewölbt sind; ob er sammelt oder zerstreut, entscheidet die stärkere
+              Krümmung.</figcaption>
+          </figure>
+
+          <p>Je nach Gegenstandsweite entstehen ganz verschiedene Bilder. Die Fälle folgen direkt aus
+            $b = af/(a - f)$ und $M = -b/a$:</p>
+
+          <div class="tabelle-huelle">
+            <table>
+              <thead>
+                <tr><th>Gegenstand</th><th>Bild</th><th>Art des Bildes</th><th>Beispiel</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>$a \gt 2f$</td><td>$f \lt b \lt 2f$</td><td>reell, umgekehrt, verkleinert</td><td>Kamera, Auge</td></tr>
+                <tr><td>$a = 2f$</td><td>$b = 2f$</td><td>reell, umgekehrt, gleich groß</td><td>Kopierer</td></tr>
+                <tr><td>$f \lt a \lt 2f$</td><td>$b \gt 2f$</td><td>reell, umgekehrt, vergrößert</td><td>Projektor</td></tr>
+                <tr><td>$a = f$</td><td>$b \to \infty$</td><td>kein Bild, paralleles Bündel</td><td>Scheinwerfer</td></tr>
+                <tr><td>$a \lt f$</td><td>$b \lt 0$</td><td>virtuell, aufrecht, vergrößert</td><td>Lupe</td></tr>
+                <tr><td>$f \lt 0$, jedes $a$</td><td>$-|f| \lt b \lt 0$</td><td>virtuell, aufrecht, verkleinert</td><td>Türspion</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Ein virtuelles Bild kann man nicht auf einem Schirm auffangen, weil sich die Strahlen nirgends
+            wirklich treffen. Das Auge sammelt die auseinanderlaufenden Strahlen aber wieder und sieht sie
+            so, als kämen sie aus dem gemeinsamen Schnittpunkt ihrer Verlängerungen (Abb. 5). Dieser Fall
+            ist die Grundlage der Lupe. Lupe, Mikroskop und Fernrohr bauen auf diesen Gleichungen auf, siehe
+            <a href="optische-instrumente.html">Optische Instrumente</a>.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 200" role="img" aria-label="Gegenstand innerhalb der Brennweite einer Sammellinse: die Strahlen laufen hinter der Linse auseinander, ihre Verlängerungen treffen sich in einem vergrößerten, aufrechten virtuellen Bild"><defs><marker id="pfeil-abb5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb5k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb5s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs><path class="achse" d="M8 140L352 140" fill="none"/><path class="flaeche" d="M232 56Q246 140 232 224Q218 140 232 56Z"/><path class="kurve duenn" d="M232 56Q246 140 232 224Q218 140 232 56Z" fill="none"/><circle class="punkt" cx="152" cy="140" r="3"/><text x="152" y="156" class="klein" text-anchor="middle">F</text><circle class="punkt" cx="312" cy="140" r="3"/><text x="312" y="156" class="klein" text-anchor="middle">F′</text><path class="kurve blau" d="M184 110L208 110" fill="none" marker-end="url(#pfeil-abb5)"/><path class="kurve blau" d="M208 110L232 110" fill="none"/><path class="kurve blau" d="M232 110L345 152.4" fill="none"/><path class="kurve kupfer" d="M184 110L208 125" fill="none" marker-end="url(#pfeil-abb5k)"/><path class="kurve kupfer" d="M208 125L232 140" fill="none"/><path class="kurve kupfer" d="M232 140L318.4 194" fill="none"/><path class="kurve" d="M184 110L208 87.5" fill="none" marker-end="url(#pfeil-abb5s)"/><path class="kurve" d="M208 87.5L232 65" fill="none"/><path class="kurve" d="M232 65L345 65" fill="none"/><path class="hilfslinie" d="M232 110L112 65" fill="none"/><path class="hilfslinie" d="M184 110L112 65" fill="none"/><path class="hilfslinie" d="M232 65L112 65" fill="none"/><path class="hilfslinie" d="M152 140L184 110" fill="none"/><path class="kurve" d="M184 140L184 112" fill="none" marker-end="url(#pfeil-abb5s)"/><path class="kurve blau" d="M112 140L112 67" fill="none" style="stroke-dasharray:5 4" marker-end="url(#pfeil-abb5)"/><text x="190" y="132" class="klein" text-anchor="start">G</text><text x="106" y="79" class="klein blau" text-anchor="end">virtuelles Bild</text><text x="345" y="104" class="klein" text-anchor="end">zum Auge</text></svg>
+            <figcaption>Abb. 5: Der Gegenstand G steht bei $a = 0{,}6\,f$, also innerhalb der Brennweite.
+              Hinter der Linse laufen alle drei Strahlen auseinander. Ihre rückwärtigen Verlängerungen
+              (gestrichelt) treffen sich im virtuellen Bild bei $b = -1{,}5\,f$, das $2{,}5$-mal so groß und
+              aufrecht ist ($M = +2{,}5$).</figcaption>
+          </figure>
+
+          <h2 id="zwei-linsen">Zwei Linsen und die Brechkraft</h2>
+          <p>Zwei dünne Linsen mit den Brennweiten $f_1$ und $f_2$ stehen im Abstand $d$ hintereinander. Wo
+            liegt der Brennpunkt des Systems? Ein Parallelstrahl in der Höhe $h$ wird von der ersten Linse
+            auf ihren Brennpunkt im Abstand $f_1$ gelenkt. Für die zweite Linse ist dieser Punkt ein
+            Gegenstand bei $a_2 = d - f_1$ (negativ, wenn er hinter ihr läge). Die Abbildungsgleichung der
+            zweiten Linse liefert den hinteren Brennpunkt des Systems, gemessen von der zweiten Linse:</p>
+          $$ s_\text{h} = \frac{f_2\,(d - f_1)}{d - f_1 - f_2} = \frac{f_2\,(f_1 - d)}{f_1 + f_2 - d} . $$
+          <p>Der Strahl trifft die zweite Linse in der Höhe $h(1 - d/f_1)$ und läuft von dort zum Brennpunkt.
+            Eine einzelne Linse, die einen Strahl der Höhe $h$ unter demselben Winkel auf die Achse lenkt,
+            hat die Brennweite $f = s_\text{h}/(1 - d/f_1)$. Das ergibt</p>
+
+          <div class="merkkasten">
+            <span class="titel">Zwei dünne Linsen</span>
+            <p>$$ \frac{1}{f} = \frac{1}{f_1} + \frac{1}{f_2} - \frac{d}{f_1 f_2}, \qquad
+              D = \frac{1}{f}, \qquad D = D_1 + D_2 \;\text{ für } d \to 0 $$
+              Die Brechkraft $D$ wird in Dioptrien angegeben, $1\,\mathrm{dpt} = 1\,\mathrm{m}^{-1}$.</p>
+          </div>
+
+          <p>Stehen die Linsen dicht beieinander, addieren sich die Brechkräfte. Das zeigte der
+            Vorlesungsversuch mit zwei aneinandergestellten Linsen, und deshalb rechnen Optiker in
+            Dioptrien: Eine Brille mit $2{,}5\,\mathrm{dpt}$ hat $f = 40\,\mathrm{cm}$. Bei endlichem
+            Abstand gilt aus Symmetriegründen für den vorderen Brennpunkt, gemessen von der ersten Linse,
+            $s_\text{v} = f_1(f_2 - d)/(f_1 + f_2 - d)$. Weder $s_\text{v}$ noch $s_\text{h}$ ist gleich der
+            Brennweite $f$. Die Brennweite eines Systems misst man nicht von einer Linse aus, sondern von
+            den Hauptebenen.</p>
+
+          <h2 id="dicke-linse">Dicke Linsen und Hauptebenen</h2>
+          <p>Bei einer dicken Linse läuft der Strahl ein Stück weit im Glas und wird an beiden Flächen
+            getrennt gebrochen. Trotzdem lässt sich das Ergebnis so einfach beschreiben wie bei einer dünnen
+            Linse. Man verlängert den einfallenden Parallelstrahl nach vorn und den austretenden Strahl nach
+            hinten. Die beiden Geraden schneiden sich in einer Ebene, der bildseitigen
+            <strong>Hauptebene</strong> H′ (Abb. 6). Kommt das Licht von der anderen Seite, ergibt sich
+            ebenso die gegenstandsseitige Hauptebene H. Für die Rechnung tut man so, als würde der ganze
+            Strahlknick in den Hauptebenen passieren, und zwischen H und H′ läuft jeder Strahl in gleicher
+            Höhe parallel zur Achse.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 196" role="img" aria-label="Dicke Linse: Verlängert man einfallenden und austretenden Strahl, schneiden sie sich in den Hauptebenen H und H-Strich; von dort aus misst man die Brennweite"><defs><marker id="pfeil-abb6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb6k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs><path class="flaeche" d="M175.3 56A60.0 60.0 0 0 0 175.3 136L184.7 136A60.0 60.0 0 0 0 184.7 56Z"/><path class="kurve duenn" d="M175.3 56A60.0 60.0 0 0 0 175.3 136L184.7 136A60.0 60.0 0 0 0 184.7 56Z" fill="none"/><path class="achse" d="M8 96L352 96" fill="none"/><path class="hilfslinie" d="M175 30L175 165" fill="none"/><text x="171" y="24" class="klein" text-anchor="end">H</text><path class="hilfslinie" d="M185 30L185 165" fill="none"/><text x="189" y="24" class="klein" text-anchor="start">H′</text><path class="kurve blau" d="M14 72L89.5 72" fill="none" marker-end="url(#pfeil-abb6)"/><path class="kurve blau" d="M89.5 72L165 72" fill="none"/><path class="kurve blau" d="M165 72L196.6 76.2" fill="none"/><path class="kurve blau" d="M196.6 76.2L235.7 90.1" fill="none" marker-end="url(#pfeil-abb6)"/><path class="kurve blau" d="M235.7 90.1L252.5 96" fill="none"/><path class="kurve blau" d="M252.5 96L345 128.8" fill="none"/><path class="hilfslinie" d="M165 72L184.7 72" fill="none"/><path class="hilfslinie" d="M196.6 76.2L184.7 72" fill="none"/><path class="kurve kupfer" d="M346 120L270.5 120" fill="none" marker-end="url(#pfeil-abb6k)"/><path class="kurve kupfer" d="M270.5 120L195 120" fill="none"/><path class="kurve kupfer" d="M195 120L163.4 115.8" fill="none"/><path class="kurve kupfer" d="M163.4 115.8L124.3 101.9" fill="none" marker-end="url(#pfeil-abb6k)"/><path class="kurve kupfer" d="M124.3 101.9L107.5 96" fill="none"/><path class="kurve kupfer" d="M107.5 96L15 63.2" fill="none"/><path class="hilfslinie" d="M195 120L175.3 120" fill="none"/><path class="hilfslinie" d="M163.4 115.8L175.3 120" fill="none"/><circle class="punkt" cx="107.5" cy="96" r="3"/><text x="107.5" y="87" class="klein" text-anchor="middle">F</text><circle class="punkt" cx="252.5" cy="96" r="3"/><text x="252.5" y="87" class="klein" text-anchor="middle">F′</text><path class="hilfslinie" d="M107.5 180L175 180" fill="none"/><text x="141.2" y="175" class="klein" text-anchor="middle">f</text><path class="achse" d="M107.5 175L107.5 185" fill="none"/><path class="achse" d="M175 175L175 185" fill="none"/><path class="hilfslinie" d="M185 180L252.5 180" fill="none"/><text x="218.8" y="175" class="klein" text-anchor="middle">f</text><path class="achse" d="M185 175L185 185" fill="none"/><path class="achse" d="M252.5 175L252.5 185" fill="none"/></svg>
+            <figcaption>Abb. 6: Dicke Bikonvexlinse ($n = 1{,}5$, $R_1 = -R_2$, Mittendicke $d = R_1/1{,}5$).
+              Die Verlängerungen (gestrichelt) von einfallendem und austretendem Strahl schneiden sich in den
+              Hauptebenen H′ (blauer Strahl von links) und H (roter Strahl von rechts). Die Brennweite $f$
+              wird von den Hauptebenen aus gemessen; der Abstand vom Glas zum Brennpunkt ist kürzer.</figcaption>
+          </figure>
+
+          <p>Misst man $a$ von H und $b$ von H′, gilt wieder die Abbildungsgleichung $1/a + 1/b = 1/f$. Die
+            Brennweite der dicken Linse in Luft ist</p>
+
+          <div class="merkkasten">
+            <span class="titel">Dicke Linse in Luft</span>
+            <p>$$ \frac{1}{f} = (n - 1)\left(\frac{1}{R_1} - \frac{1}{R_2} + \frac{(n - 1)\,d}{n R_1 R_2}\right) $$
+              H′ liegt um $e' = f\,(n - 1)\,d/(n R_1)$ vor dem hinteren Scheitel, H um
+              $e = -f\,(n - 1)\,d/(n R_2)$ hinter dem vorderen Scheitel.</p>
+          </div>
+
+          <p>Für $d \to 0$ fällt der Zusatzterm weg, beide Hauptebenen rücken in die Linsenmitte, und es
+            bleibt die Linsenmachergleichung der dünnen Linse. Bei einer Bikonvexlinse ist der Zusatzterm
+            negativ, die dicke Linse sammelt also etwas schwächer. Die Vorlesung erhält die Formel, indem
+            sie die beiden Flächen wie zwei dünne Linsen im Abstand $d$ behandelt. Sauberer, und mit der Lage
+            der Hauptebenen gleich dazu, kommt sie aus den Matrizen am Ende dieser Seite. Ein Sonderfall ist
+            die Kugellinse: Bei ihr liegen beide Hauptebenen im Mittelpunkt (Beispiel 3).</p>
+
+          <h2 id="spiegel">Gekrümmte Spiegel</h2>
+          <p>Ein Hohlspiegel ist ein Stück einer Kugel mit dem Radius $R$, auf das das Licht von innen trifft.
+            Ein Parallelstrahl in der Höhe $h$ trifft ihn unter dem Einfallswinkel $\vartheta$ zum Lot, das
+            durch den Krümmungsmittelpunkt M geht, mit $\sin\vartheta = h/R$. Nach der Reflexion bilden
+            Strahl, Lot und Achse ein gleichschenkliges Dreieck mit zwei Winkeln $\vartheta$. Der Strahl
+            schneidet die Achse daher im Abstand $R/(2\cos\vartheta)$ von M. Gemessen vom Scheitel des
+            Spiegels ist das</p>
+          $$ f(h) = R - \frac{R}{2\cos\vartheta} = R\left(1 - \frac{R}{2\sqrt{R^2 - h^2}}\right) \approx \frac{R}{2} - \frac{h^2}{4R} . $$
+          <p>Für achsnahe Strahlen ist die Brennweite $f = R/2$. Je weiter außen ein Strahl einfällt, desto
+            näher am Spiegel kreuzt er die Achse (Abb. 7). Statt eines Brennpunkts gibt es einen
+            ausgedehnten Brennfleck. Diesen Abbildungsfehler nennt man <strong>sphärische
+            Aberration</strong> oder Öffnungsfehler.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 220" role="img" aria-label="Kugelspiegel: achsferne Parallelstrahlen schneiden die Achse näher am Spiegel als achsnahe; es entsteht kein scharfer Brennpunkt"><defs><marker id="pfeil-abb7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs><path class="kurve" d="M295.6 8A210.0 210.0 0 0 1 295.6 212" fill="none"/><path class="achse" d="M8 110L350 110" fill="none"/><path class="kurve blau" d="M16 96L138.2 96" fill="none" marker-end="url(#pfeil-abb7)"/><path class="kurve blau" d="M138.2 96L321.5 96" fill="none"/><path class="kurve blau" d="M321.5 96L180.7 114.9" fill="none"/><path class="kurve blau" d="M16 70L136.9 70" fill="none" marker-end="url(#pfeil-abb7)"/><path class="kurve blau" d="M136.9 70L318.2 70" fill="none"/><path class="kurve blau" d="M318.2 70L184.2 124" fill="none"/><path class="kurve blau" d="M16 44L134.1 44" fill="none" marker-end="url(#pfeil-abb7)"/><path class="kurve blau" d="M134.1 44L311.4 44" fill="none"/><path class="kurve blau" d="M311.4 44L191.5 133.1" fill="none"/><path class="kurve blau" d="M16 18L129.9 18" fill="none" marker-end="url(#pfeil-abb7)"/><path class="kurve blau" d="M129.9 18L300.8 18" fill="none"/><path class="kurve blau" d="M300.8 18L203.6 142.2" fill="none"/><circle class="punkt kupfer" cx="217" cy="110" r="3.5"/><text x="213" y="160" class="klein kupfer" text-anchor="middle">F (achsnah)</text><path class="hilfslinie" d="M217 116L217 148" fill="none"/><circle class="punkt" cx="112" cy="110" r="3"/><text x="112" y="126" class="klein" text-anchor="middle">M</text><path class="kurve kupfer" d="M217.2 104L228.8 104" fill="none"/><text x="314" y="4" class="klein" text-anchor="end">Kugelspiegel</text></svg>
+            <figcaption>Abb. 7: Parallelstrahlen am Kugelspiegel, exakt mit dem Reflexionsgesetz gerechnet.
+              Der achsnahe Strahl kreuzt die Achse fast im paraxialen Brennpunkt F bei $R/2$, die äußeren
+              Strahlen deutlich näher am Spiegel. Die rote Linie markiert den Bereich, über den sich die
+              Schnittpunkte verteilen.</figcaption>
+          </figure>
+
+          <p>In paraxialer Näherung gilt für den Hohlspiegel dieselbe Abbildungsgleichung wie für die Linse.
+            Ein Strahl vom Gegenstandspunkt auf der Achse trifft den Spiegel in der Höhe $h$ unter dem
+            Winkel $\sigma = h/a$, das Lot hat den Winkel $\psi = h/R$, der reflektierte Strahl läuft unter
+            $\sigma' = h/b$ zum Bildpunkt. Einfallswinkel $\psi - \sigma$ gleich Ausfallswinkel
+            $\sigma' - \psi$ ergibt $\sigma + \sigma' = 2\psi$ und damit</p>
+          $$ \frac{1}{a} + \frac{1}{b} = \frac{2}{R} = \frac{1}{f} . $$
+          <p>Hier zählen $a$ und $b$ positiv vor dem Spiegel, denn das Licht kehrt um. $R$ ist beim Hohlspiegel
+            positiv. Ein Wölbspiegel hat $R \lt 0$ und erzeugt wie eine Zerstreuungslinse nur verkleinerte
+            virtuelle Bilder; deshalb hängen solche Spiegel an unübersichtlichen Ausfahrten.</p>
+
+          <p>Ganz ohne sphärische Aberration ist ein <strong>Parabolspiegel</strong>. Nach dem Fermatschen
+            Prinzip müssen alle Strahlen einer ebenen Welle auf dem Weg zum Brennpunkt dieselbe optische
+            Weglänge haben. Liegt der Scheitel im Ursprung und die Achse entlang $x$, fordert das für jeden
+            Punkt $(x, y)$ der Fläche $(f - x) + \sqrt{(f - x)^2 + y^2} = 2f$. Quadrieren liefert</p>
+          $$ x = \frac{y^2}{4f} \qquad \text{statt beim Kugelspiegel} \qquad x = R - \sqrt{R^2 - y^2} \approx \frac{y^2}{2R} + \frac{y^4}{8R^3} . $$
+          <p>Mit $f = R/2$ stimmen beide Formen im ersten Glied überein. Der Unterschied
+            $y^4/(8R^3)$ wächst mit der vierten Potenz des Randabstands. Große Teleskopspiegel,
+            Satellitenschüsseln und Scheinwerfer sind deshalb Paraboloide. Sie sind schwerer herzustellen als
+            Kugelflächen und entsprechend teurer. Dasselbe gilt für asphärische Linsen.</p>
+
+          <h2 id="abbildungsfehler">Abbildungsfehler</h2>
+          <p>Alle Fehler einer realen Abbildung kommen daher, dass die paraxiale Näherung nur der erste Term
+            einer Reihe ist:</p>
+          $$ \sin\varphi = \varphi - \frac{\varphi^3}{3!} + \frac{\varphi^5}{5!} - \ldots $$
+          <p>Die Abweichungen dritter Ordnung heißen nach Ludwig von Seidel <em>Seidelsche Aberrationen</em>.
+            Es gibt fünf davon, dazu kommt der Farbfehler:</p>
+          <ul>
+            <li><em>Sphärische Aberration</em> (Öffnungsfehler): Randstrahlen haben eine kürzere Brennweite
+              als achsnahe, wie beim Kugelspiegel oben. Bei Linsen genauso.</li>
+            <li><em>Koma</em>: Ein schräg einfallendes Bündel wird nicht in einem Punkt vereinigt. Ein Stern
+              am Bildrand erscheint dann als kleiner Komet mit Schweif.</li>
+            <li><em>Astigmatismus</em>: Für ein schräges Bündel hat die Linse in der Ebene, die die Achse
+              enthält, und in der Ebene senkrecht dazu verschiedene Brennweiten. Statt eines Punkts entstehen
+              zwei Bildlinien hintereinander.</li>
+            <li><em>Bildfeldwölbung</em>: Die scharfen Bildpunkte einer ebenen Vorlage liegen auf einer
+              gekrümmten Fläche. Auf einem ebenen Schirm ist dann entweder die Mitte oder der Rand scharf.
+              In der Vorlesung zu sehen an einer Mikroskop-Strichskala, deren Rand verschwimmt.</li>
+            <li><em>Verzeichnung</em>: Der Abbildungsmaßstab hängt vom Abstand zur Achse ab. Ein Gitter
+              erscheint kissenförmig (Blende hinter der Linse) oder tonnenförmig (Blende davor).</li>
+            <li><em>Chromatische Aberration</em> (Farbfehler): Die Brechzahl hängt von der Wellenlänge ab,
+              blaues Licht wird stärker gebrochen als rotes und hat die kürzere Brennweite (Abb. 8). Bilder
+              bekommen farbige Säume.</li>
+          </ul>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 170" role="img" aria-label="Farbfehler: blaues Licht wird stärker gebrochen und hat einen näheren Brennpunkt als rotes"><defs><marker id="pfeil-abb8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs><path class="achse" d="M8 85L352 85" fill="none"/><path class="flaeche" d="M120 25Q136 85 120 145Q104 85 120 25Z"/><path class="kurve duenn" d="M120 25Q136 85 120 145Q104 85 120 25Z" fill="none"/><path class="kurve" d="M15 129L67.5 129" fill="none" marker-end="url(#pfeil-abb8)"/><path class="kurve" d="M67.5 129L120 129" fill="none"/><path class="kurve blau" d="M120 129L345 63" fill="none"/><path class="kurve kupfer" d="M120 129L345 74" fill="none"/><path class="kurve" d="M15 41L67.5 41" fill="none" marker-end="url(#pfeil-abb8)"/><path class="kurve" d="M67.5 41L120 41" fill="none"/><path class="kurve blau" d="M120 41L345 107" fill="none"/><path class="kurve kupfer" d="M120 41L345 96" fill="none"/><circle class="punkt blau" cx="270" cy="85" r="3.5"/><circle class="punkt kupfer" cx="300" cy="85" r="3.5"/><text x="270" y="111" class="klein blau" text-anchor="middle">F blau</text><text x="304" y="67" class="klein kupfer" text-anchor="start">F rot</text><text x="20" y="30" class="klein">weißes Licht</text></svg>
+            <figcaption>Abb. 8: Farbfehler einer einfachen Linse, stark übertrieben. Blaues Licht (blau) hat
+              einen näheren Brennpunkt als rotes Licht (rot). Bei Kronglas liegen die beiden Brennpunkte
+              nur etwa $1{,}5\,\%$ der Brennweite auseinander.</figcaption>
+          </figure>
+
+          <p>Gegen die Fehler hilft nur, sie gegeneinander auszuspielen. Man verteilt die Brechung auf viele
+            schwach gekrümmte Flächen, weil die Fehler mit der dritten Potenz der Winkel wachsen; Kameraobjektive haben deshalb oft zehn und mehr Linsen. Man verwendet asphärische Flächen. Gegen den
+            Farbfehler kombiniert man im <strong>Achromat</strong> eine Sammellinse aus Kronglas mit einer
+            schwächeren Zerstreuungslinse aus Flintglas. Flintglas zerstreut die Farben stärker, sodass seine
+            Farbfehler die der Sammellinse aufheben, während von der Brechkraft ein Rest übrig bleibt. So
+            fallen die Brennpunkte zweier Farben zusammen, beim Apochromat (meist aus drei oder mehr Linsen) die
+            von drei Farben. Spiegel haben gar keinen Farbfehler, weil das Reflexionsgesetz nicht von der
+            Wellenlänge abhängt.</p>
+
+          <h2 id="matrizen">Der Matrixformalismus</h2>
+          <p>Für Systeme aus vielen Elementen wird das Hintereinanderschalten von Abbildungsgleichungen
+            mühsam. Einfacher ist es, jeden Strahl an einer Stelle der Achse durch seinen Abstand $y$ zur
+            Achse und seinen Winkel $\varphi$ gegen sie zu beschreiben. In paraxialer Näherung hängen beide
+            nach jedem optischen Element linear von den Werten davor ab. Jedes Element ist daher eine
+            $2\times 2$-Matrix, die <strong>ABCD-Matrix</strong> oder Transfermatrix $\mathbf{T}$:</p>
+          $$ \begin{pmatrix} y_\text{aus} \\ \varphi_\text{aus} \end{pmatrix} = \mathbf{T} \begin{pmatrix} y_\text{ein} \\ \varphi_\text{ein} \end{pmatrix}, \qquad \mathbf{T} = \begin{pmatrix} \mathrm{A} & \mathrm{B} \\ \mathrm{C} & \mathrm{D} \end{pmatrix} . $$
+          <p>Die wichtigsten Matrizen lassen sich direkt aus der Geometrie ablesen. Auf einer freien Strecke
+            $d$ bleibt der Winkel gleich und der Abstand wächst um $d\varphi$. Eine dünne Linse lässt den
+            Abstand gleich und knickt den Strahl um $-y/f$, sodass ein Parallelstrahl auf den Brennpunkt
+            zuläuft. Die Matrix der Kugelfläche ist das paraxiale Brechungsgesetz von oben:</p>
+          $$ \underbrace{\begin{pmatrix} 1 & d \\ 0 & 1 \end{pmatrix}}_{\text{Strecke}} \qquad
+             \underbrace{\begin{pmatrix} 1 & 0 \\ -\frac{1}{f} & 1 \end{pmatrix}}_{\text{dünne Linse}} \qquad
+             \underbrace{\begin{pmatrix} 1 & 0 \\ -\frac{n_2 - n_1}{n_2 R} & \frac{n_1}{n_2} \end{pmatrix}}_{\text{Kugelfläche } n_1 \to n_2} \qquad
+             \underbrace{\begin{pmatrix} 1 & 0 \\ -\frac{2}{R} & 1 \end{pmatrix}}_{\text{Hohlspiegel}} $$
+          <p>Beim Spiegel denkt man sich den Strahlengang hinter dem Spiegel aufgeklappt, sodass das Licht
+            weiter nach rechts läuft. Ein Hohlspiegel ($R \gt 0$) wirkt dann wie eine Sammellinse mit
+            $f = R/2$, mit demselben Vorzeichen wie die Linsenmatrix. Ein System aus mehreren Elementen hat als Matrix das Produkt der
+            Einzelmatrizen, und zwar in umgekehrter Reihenfolge: Das erste Element, das das Licht trifft,
+            steht ganz rechts.</p>
+
+          <p>Als Beispiel die Abbildung mit einer dünnen Linse: Strecke $a$, Linse, Strecke $b$,</p>
+          $$ \mathbf{T} = \begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ -\frac{1}{f} & 1 \end{pmatrix}\begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 - \frac{b}{f} & a + b - \frac{ab}{f} \\ -\frac{1}{f} & 1 - \frac{a}{f} \end{pmatrix} . $$
+          <p>Abbildung heißt: Alle Strahlen aus einem Gegenstandspunkt treffen sich im Bildpunkt, egal unter
+            welchem Winkel $\varphi_\text{ein}$ sie starten. Also muss $\mathrm{B} = 0$ sein, und
+            $a + b = ab/f$ ist genau die Abbildungsgleichung $1/a + 1/b = 1/f$. Dann ist
+            $\mathrm{A} = 1 - b/f = -b/a$ der Abbildungsmaßstab. Allgemein gilt:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Was die Matrix verrät</span>
+            <p>$\mathrm{C} = -1/f$ ist die negative Brechkraft des ganzen Systems. Der hintere Brennpunkt
+              liegt im Abstand $s_\text{h} = -\mathrm{A}/\mathrm{C}$ hinter dem letzten Element. Bei
+              $\mathrm{B} = 0$ liegt eine Abbildung vor, mit Maßstab $\mathrm{A}$. Steht vorn und hinten
+              derselbe Stoff, ist $\det\mathbf{T} = 1$.</p>
+          </div>
+
+          <p>Für zwei dünne Linsen im Abstand $d$ liefert das Produkt
+            $\mathrm{C} = -1/f_1 - 1/f_2 + d/(f_1 f_2)$, also die Formel von oben, und
+            $s_\text{h} = f(1 - d/f_1)$. Für die dicke Linse in Luft multipliziert man Fläche 1, die Strecke
+            $d$ im Glas und Fläche 2:</p>
+          $$ \mathbf{T} = \begin{pmatrix} 1 & 0 \\ \frac{n - 1}{R_2} & n \end{pmatrix}\begin{pmatrix} 1 & d \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ -\frac{n - 1}{n R_1} & \frac{1}{n} \end{pmatrix} = \begin{pmatrix} 1 - \frac{(n - 1)d}{n R_1} & \frac{d}{n} \\ -\frac{1}{f} & 1 + \frac{(n - 1)d}{n R_2} \end{pmatrix} $$
+          <p>mit $1/f$ aus dem Merkkasten zur dicken Linse. Der hintere Brennpunkt liegt bei
+            $s_\text{h} = -\mathrm{A}/\mathrm{C} = f\,\mathrm{A}$. Die Hauptebene H′ liegt eine Brennweite
+            vor diesem Brennpunkt, also um $f - s_\text{h} = f(n - 1)d/(nR_1)$ vor dem hinteren Scheitel. Der Formalismus trägt weit über die
+            geometrische Optik hinaus. Mit denselben Matrizen rechnet man Laserresonatoren und die
+            Ausbreitung von Gaußschen Strahlen.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke</span>
+            <p>Paraxial gilt an einer Kugelfläche $n_1/a + n_2/b = (n_2 - n_1)/R$. Dünne Linse:
+              $1/f = \frac{n - n_\text{U}}{n_\text{U}}(1/R_1 - 1/R_2)$, $1/a + 1/b = 1/f$, $M = -b/a$; reelle
+              Bilder stehen auf dem Kopf, virtuelle ($b \lt 0$) aufrecht. Zwei Linsen:
+              $1/f = 1/f_1 + 1/f_2 - d/(f_1 f_2)$, dicht beieinander addieren sich die Dioptrien. Dicke
+              Linsen beschreibt man mit Hauptebenen. Hohlspiegel: $f = R/2$, exakt kürzer für Randstrahlen;
+              der Parabolspiegel ist frei davon. ABCD-Matrizen: Produkt von rechts nach links,
+              $\mathrm{B} = 0$ heißt Abbildung, $\mathrm{C} = -1/f$.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"b_1": "Lage des Zwischenbilds nach der ersten Fläche", "a_2": "Gegenstandsweite für die zweite Fläche"}'>
+            <h3>Beispiel 1: Eine Bikonvexlinse</h3>
+            <p><strong>Gegeben:</strong> Eine dünne Glaslinse ($n = 1{,}50$) in Luft mit
+              $R_1 = 10{,}0\,\mathrm{cm}$ und $R_2 = -15{,}0\,\mathrm{cm}$. Ein $2{,}0\,\mathrm{cm}$ hoher
+              Gegenstand steht $a = 20{,}0\,\mathrm{cm}$ vor ihr.<br>
+              <strong>Gesucht:</strong> Brennweite, Bildweite, Abbildungsmaßstab und Bildgröße.</p>
+
+            <p><strong>1. Brennweite.</strong>
+              $$ \frac{1}{f} = (1{,}50 - 1)\left(\frac{1}{10{,}0\,\mathrm{cm}} - \frac{1}{-15{,}0\,\mathrm{cm}}\right) = 0{,}50\cdot\left(0{,}1000 + 0{,}0667\right)\mathrm{cm}^{-1} = 0{,}0833\,\mathrm{cm}^{-1} $$
+              also $f = 12{,}0\,\mathrm{cm}$ ($8{,}33\,\mathrm{dpt}$).</p>
+
+            <p><strong>2. Bildweite.</strong>
+              $$ \frac{1}{b} = \frac{1}{f} - \frac{1}{a} = \frac{1}{12{,}0\,\mathrm{cm}} - \frac{1}{20{,}0\,\mathrm{cm}} = (0{,}0833 - 0{,}0500)\,\mathrm{cm}^{-1} = 0{,}0333\,\mathrm{cm}^{-1} \quad\Rightarrow\quad b = 30{,}0\,\mathrm{cm} $$</p>
+
+            <p><strong>3. Maßstab und Bildgröße.</strong>
+              $$ M = -\frac{b}{a} = -\frac{30{,}0\,\mathrm{cm}}{20{,}0\,\mathrm{cm}} = -1{,}50, \qquad B = M\,G = -1{,}50\cdot 2{,}0\,\mathrm{cm} = -3{,}0\,\mathrm{cm} $$
+              Kontrolle mit $M = f/(f - a) = 12{,}0/(12{,}0 - 20{,}0) = -1{,}50$ ✓</p>
+
+            <p><strong>4. Probe Fläche für Fläche.</strong> Die erste Fläche allein hat die
+              gegenstandsseitige Brennweite $n_1 R_1/(n - n_1) = 10{,}0\,\mathrm{cm}/0{,}50 = 20{,}0\,\mathrm{cm}$.
+              Der Gegenstand steht genau dort, im Glas laufen die Strahlen also parallel ($b_1 \to \infty$).
+              Die zweite Fläche bekommt paralleles Licht ($a_2 \to \infty$) und bildet es ab bei
+              $$ \frac{1{,}00}{b} = \frac{1{,}00 - 1{,}50}{R_2} = \frac{-0{,}50}{-15{,}0\,\mathrm{cm}} = 0{,}0333\,\mathrm{cm}^{-1} \quad\Rightarrow\quad b = 30{,}0\,\mathrm{cm} $$
+              wie in Schritt 2 ✓</p>
+
+            <p>Einheitencheck: $1/f$ hat die Einheit $1/\mathrm{cm}$ wie $1/R$, und $M$ ist ein Verhältnis
+              zweier Längen ✓</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> $f = 12{,}0\,\mathrm{cm}$, ein reelles Bild
+              $30{,}0\,\mathrm{cm}$ hinter der Linse, $3{,}0\,\mathrm{cm}$ groß und umgekehrt. Der Gegenstand
+              steht zwischen $f$ und $2f$, also muss das Bild vergrößert sein und hinter $2f = 24\,\mathrm{cm}$
+              liegen. Beides stimmt.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"a_2": "Gegenstandsweite für die zweite Linse", "b_2": "Bildweite der zweiten Linse"}'>
+            <h3>Beispiel 2: Ein Teleobjektiv aus zwei Linsen</h3>
+            <p><strong>Gegeben:</strong> Eine Sammellinse mit $f_1 = 10{,}0\,\mathrm{cm}$ und dahinter im
+              Abstand $d = 5{,}0\,\mathrm{cm}$ eine Zerstreuungslinse mit $f_2 = -20{,}0\,\mathrm{cm}$.<br>
+              <strong>Gesucht:</strong> Brennweite des Systems, Lage des hinteren Brennpunkts, Baulänge und Lage
+              der Hauptebene H′.</p>
+
+            <p><strong>1. Brennweite.</strong>
+              $$ \frac{1}{f} = \frac{1}{10{,}0\,\mathrm{cm}} + \frac{1}{-20{,}0\,\mathrm{cm}} - \frac{5{,}0\,\mathrm{cm}}{10{,}0\,\mathrm{cm}\cdot(-20{,}0\,\mathrm{cm})} = (0{,}100 - 0{,}050 + 0{,}025)\,\mathrm{cm}^{-1} = 0{,}075\,\mathrm{cm}^{-1} $$
+              also $f = 13{,}3\,\mathrm{cm}$.</p>
+
+            <p><strong>2. Hinterer Brennpunkt.</strong>
+              $$ s_\text{h} = \frac{f_2\,(f_1 - d)}{f_1 + f_2 - d} = \frac{-20{,}0\,\mathrm{cm}\cdot 5{,}0\,\mathrm{cm}}{(10{,}0 - 20{,}0 - 5{,}0)\,\mathrm{cm}} = \frac{-100\,\mathrm{cm}^2}{-15{,}0\,\mathrm{cm}} = 6{,}67\,\mathrm{cm} $$
+              hinter der Zerstreuungslinse.</p>
+
+            <p><strong>3. Probe mit Strahlverfolgung.</strong> Parallel einfallendes Licht zielt nach der
+              ersten Linse auf einen Punkt $10{,}0\,\mathrm{cm}$ dahinter, also $5{,}0\,\mathrm{cm}$ hinter der
+              zweiten Linse: $a_2 = -5{,}0\,\mathrm{cm}$. Dann
+              $$ b_2 = \frac{a_2 f_2}{a_2 - f_2} = \frac{(-5{,}0\,\mathrm{cm})(-20{,}0\,\mathrm{cm})}{-5{,}0\,\mathrm{cm} + 20{,}0\,\mathrm{cm}} = \frac{100\,\mathrm{cm}^2}{15{,}0\,\mathrm{cm}} = 6{,}67\,\mathrm{cm} $$
+              wie in Schritt 2 ✓</p>
+
+            <p><strong>4. Baulänge und Hauptebene.</strong> Von der ersten Linse bis zum Brennpunkt sind es
+              $d + s_\text{h} = 5{,}0\,\mathrm{cm} + 6{,}67\,\mathrm{cm} = 11{,}7\,\mathrm{cm}$. Die
+              Hauptebene H′ liegt eine Brennweite vor dem Brennpunkt, also
+              $13{,}3\,\mathrm{cm} - 6{,}67\,\mathrm{cm} = 6{,}67\,\mathrm{cm}$ vor der zweiten Linse und damit
+              $1{,}67\,\mathrm{cm}$ vor der ersten Linse, außerhalb des Systems.</p>
+
+            <p>Einheitencheck: $d/(f_1 f_2)$ hat $\mathrm{cm}/\mathrm{cm}^2 = 1/\mathrm{cm}$ wie die
+              anderen Summanden ✓</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> Das System wirkt wie eine Linse mit
+              $13{,}3\,\mathrm{cm}$ Brennweite, ist aber nur $11{,}7\,\mathrm{cm}$ lang. Das ist der Trick des
+              Teleobjektivs: Die Zerstreuungslinse schiebt die Hauptebene nach vorn, sodass das Objektiv
+              kürzer ist als seine Brennweite. Ohne die Zerstreuungslinse wäre $f = 10\,\mathrm{cm}$; dass
+              sie die Brennweite verlängert, passt dazu, dass sie Licht zerstreut.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Die Kugellinse mit Matrizen</h3>
+            <p><strong>Gegeben:</strong> Eine Glaskugel mit $n = 1{,}50$ und Radius $5{,}0\,\mathrm{mm}$ in
+              Luft. Also $R_1 = 5{,}0\,\mathrm{mm}$, $R_2 = -5{,}0\,\mathrm{mm}$, $d = 10{,}0\,\mathrm{mm}$.<br>
+              <strong>Gesucht:</strong> Systemmatrix, Brennweite, Lage des Brennpunkts und der Hauptebenen.</p>
+
+            <p><strong>1. Die drei Matrizen.</strong> Fläche 1 (Luft nach Glas):
+              $-\frac{n - 1}{n R_1} = -\frac{0{,}50}{1{,}50\cdot 5{,}0\,\mathrm{mm}} = -\frac{1}{15}\,\mathrm{mm}^{-1}$,
+              $\frac{1}{n} = \frac{2}{3}$. Fläche 2 (Glas nach Luft):
+              $\frac{n - 1}{R_2} = \frac{0{,}50}{-5{,}0\,\mathrm{mm}} = -0{,}10\,\mathrm{mm}^{-1}$, Eintrag $n = 1{,}5$.</p>
+
+            <p><strong>2. Erst Fläche 1, dann die Strecke im Glas.</strong>
+              $$ \begin{pmatrix} 1 & 10 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ -\frac{1}{15} & \frac{2}{3} \end{pmatrix} = \begin{pmatrix} 1 - \frac{10}{15} & \frac{20}{3} \\ -\frac{1}{15} & \frac{2}{3} \end{pmatrix} = \begin{pmatrix} 0{,}333 & 6{,}67 \\ -0{,}0667 & 0{,}667 \end{pmatrix} $$
+              (Längen in mm, Kehrwerte in $\mathrm{mm}^{-1}$.)</p>
+
+            <p><strong>3. Dann Fläche 2.</strong>
+              $$ \mathbf{T} = \begin{pmatrix} 1 & 0 \\ -0{,}10 & 1{,}5 \end{pmatrix}\begin{pmatrix} 0{,}333 & 6{,}67 \\ -0{,}0667 & 0{,}667 \end{pmatrix} = \begin{pmatrix} 0{,}333 & 6{,}67 \\ -0{,}0333 - 0{,}100 & -0{,}667 + 1{,}000 \end{pmatrix} = \begin{pmatrix} 0{,}333 & 6{,}67 \\ -0{,}133 & 0{,}333 \end{pmatrix} $$
+              Probe: $\det\mathbf{T} = \frac{1}{3}\cdot\frac{1}{3} - \frac{20}{3}\cdot\left(-\frac{2}{15}\right) = \frac{1}{9} + \frac{8}{9} = 1$ ✓</p>
+
+            <p><strong>4. Brennweite und Brennpunkt.</strong>
+              $$ f = -\frac{1}{\mathrm{C}} = \frac{1}{0{,}1333\,\mathrm{mm}^{-1}} = 7{,}50\,\mathrm{mm}, \qquad s_\text{h} = -\frac{\mathrm{A}}{\mathrm{C}} = \frac{0{,}333}{0{,}1333\,\mathrm{mm}^{-1}} = 2{,}50\,\mathrm{mm} $$
+              Der Brennpunkt liegt $2{,}5\,\mathrm{mm}$ hinter der Kugel.</p>
+
+            <p><strong>5. Hauptebenen.</strong> H′ liegt $f - s_\text{h} = 7{,}50\,\mathrm{mm} - 2{,}50\,\mathrm{mm} = 5{,}0\,\mathrm{mm}$
+              vor dem hinteren Scheitel, also im Kugelmittelpunkt. Wegen der Symmetrie gilt dasselbe für H.</p>
+
+            <p>Einheitencheck: $\mathrm{C}$ hat die Einheit $1/\mathrm{mm}$, $\mathrm{A}$ ist eine reine Zahl,
+              $-\mathrm{A}/\mathrm{C}$ also eine Länge ✓</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> $f = 7{,}5\,\mathrm{mm}$, gemessen vom
+              Kugelmittelpunkt. Das stimmt mit der Formel der dicken Linse überein:
+              $1/f = 0{,}5\,(0{,}2 + 0{,}2 - 0{,}5\cdot 10/(1{,}5\cdot 25))\,\mathrm{mm}^{-1} = 0{,}133\,\mathrm{mm}^{-1}$.
+              Dass beide Hauptebenen im Mittelpunkt liegen, ist anschaulich: Für eine Kugel ist jede Richtung
+              durch den Mittelpunkt eine Symmetrieachse. Kleine Glaskugeln dieser Art koppeln Laserlicht in
+              Glasfasern ein.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Alle Linsen sind dünn und alle Strahlen achsnah, sofern nichts anderes dasteht. Es gelten die
+            Vorzeichen aus der Vertiefung (reelle Bildweiten positiv, virtuelle negativ). Brechzahlen: Luft
+            $1{,}00$, Wasser $1{,}333$, Glas $1{,}50$.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <ol type="a">
+              <li>Welche Brennweite hat eine Lesebrille mit $+2{,}5\,\mathrm{dpt}$?</li>
+              <li>Beim Sehtest legt der Optiker ein Probierglas mit $+1{,}5\,\mathrm{dpt}$ direkt davor. Wie
+                groß sind Brechkraft und Brennweite zusammen?</li>
+              <li>Ein Brillenglas hat $-4{,}0\,\mathrm{dpt}$. Sammelt oder zerstreut es, und wie groß ist seine
+                Brennweite?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $f = 1/D = 1/(2{,}5\,\mathrm{m}^{-1}) = 0{,}40\,\mathrm{m} = 40\,\mathrm{cm}$.<br>
+                (b) Dicht hintereinander addieren sich die Brechkräfte: $D = 2{,}5\,\mathrm{dpt} + 1{,}5\,\mathrm{dpt} = 4{,}0\,\mathrm{dpt}$,
+                also $f = 0{,}25\,\mathrm{m} = 25\,\mathrm{cm}$.<br>
+                (c) Negative Brechkraft heißt Zerstreuungslinse; $f = 1/(-4{,}0\,\mathrm{m}^{-1}) = -0{,}25\,\mathrm{m} = -25\,\mathrm{cm}$.
+                Solche Gläser tragen Kurzsichtige.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Ein Diaprojektor mit einem Objektiv der Brennweite $f = 10{,}0\,\mathrm{cm}$ soll ein
+              $36\,\mathrm{mm}$ breites Dia scharf auf eine Leinwand in $4{,}00\,\mathrm{m}$ Entfernung
+              werfen.</p>
+            <ol type="a">
+              <li>Wie weit muss das Dia vom Objektiv entfernt sein?</li>
+              <li>Wie groß sind Abbildungsmaßstab und Bildbreite?</li>
+              <li>Wie muss man das Dia einlegen, damit das Bild richtig herum erscheint?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $\dfrac{1}{a} = \dfrac{1}{f} - \dfrac{1}{b} = \dfrac{1}{10{,}0\,\mathrm{cm}} - \dfrac{1}{400\,\mathrm{cm}} = 0{,}0975\,\mathrm{cm}^{-1}$,
+                also $a = 10{,}26\,\mathrm{cm}$, nur gut $2{,}5\,\mathrm{mm}$ mehr als die Brennweite.<br>
+                (b) $M = -b/a = -400\,\mathrm{cm}/10{,}26\,\mathrm{cm} = -39{,}0$. Bildbreite
+                $39{,}0\cdot 36\,\mathrm{mm} = 1{,}40\,\mathrm{m}$.<br>
+                (c) Das Bild ist umgekehrt ($M \lt 0$), oben und unten sowie links und rechts sind vertauscht.
+                Das Dia muss also auf dem Kopf stehend und seitenverkehrt eingelegt werden.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Ein $3{,}0\,\mathrm{cm}$ hoher Gegenstand steht $30\,\mathrm{cm}$ vor einer Zerstreuungslinse
+              mit $f = -15\,\mathrm{cm}$.</p>
+            <ol type="a">
+              <li>Berechne Bildweite, Abbildungsmaßstab und Bildgröße. Was für ein Bild entsteht?</li>
+              <li>Zeige allgemein: Bei einer Zerstreuungslinse liegt das Bild jedes reellen Gegenstands
+                ($a \gt 0$) zwischen Brennpunkt und Linse, und es gilt $0 \lt M \lt 1$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $\dfrac{1}{b} = \dfrac{1}{-15\,\mathrm{cm}} - \dfrac{1}{30\,\mathrm{cm}} = -\dfrac{3}{30\,\mathrm{cm}}$,
+                also $b = -10\,\mathrm{cm}$. $M = -b/a = 10/30 = +0{,}33$, $B = +1{,}0\,\mathrm{cm}$. Das Bild ist
+                virtuell (es liegt $10\,\mathrm{cm}$ vor der Linse), aufrecht und auf ein Drittel verkleinert.<br>
+                (b) Mit $f = -|f|$ ist
+                $$ b = \frac{a f}{a - f} = -\frac{a\,|f|}{a + |f|} . $$
+                Zähler und Nenner sind positiv, also $b \lt 0$. Wegen $a/(a + |f|) \lt 1$ ist $|b| \lt |f|$: Das
+                Bild liegt zwischen dem Brennpunkt F′ und der Linse. Für den Maßstab folgt
+                $M = -b/a = |f|/(a + |f|)$, und das liegt zwischen $0$ und $1$. Deshalb zeigt ein Türspion
+                immer ein kleines, aufrechtes Bild des ganzen Flurs.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Eine bikonvexe Glaslinse hat in Luft die Brennweite $f = 20{,}0\,\mathrm{cm}$.</p>
+            <ol type="a">
+              <li>Welche Brennweite hat sie unter Wasser?</li>
+              <li>Zwei gewölbte Uhrgläser werden zu einer bikonvexen, mit Luft gefüllten Hohllinse verklebt und
+                ins Wasser gelegt. Sammelt oder zerstreut sie?</li>
+              <li>Warum sieht man unter Wasser ohne Taucherbrille verschwommen? Die Hornhaut des Auges hat
+                $n \approx 1{,}376$ und liefert in Luft etwa $40\,\mathrm{dpt}$ der Brechkraft des Auges.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Die Radien bleiben gleich, nur der Vorfaktor der Linsenmachergleichung ändert sich. In Luft
+                ist er $n - 1 = 0{,}50$, in Wasser $(n - n_\text{U})/n_\text{U} = (1{,}50 - 1{,}333)/1{,}333 = 0{,}1253$.
+                $$ f_\text{Wasser} = f_\text{Luft}\cdot\frac{0{,}50}{0{,}1253} = 20{,}0\,\mathrm{cm}\cdot 3{,}99 = 79{,}8\,\mathrm{cm} . $$
+                Die Linse sammelt noch, aber viermal schwächer.<br>
+                (b) Jetzt ist $n - n_\text{U} = 1{,}00 - 1{,}333 \lt 0$, das Vorzeichen von $f$ kehrt sich um. Die
+                bikonvexe Luftlinse zerstreut.<br>
+                (c) Die Brechung an der Hornhaut ist grob proportional zum Brechzahlsprung an ihrer
+                Vorderseite. In Luft ist er
+                $1{,}376 - 1 = 0{,}376$, in Wasser nur $1{,}376 - 1{,}333 = 0{,}043$, also etwa
+                $11\,\%$ davon. Von den rund $40\,\mathrm{dpt}$ bleiben etwa $5\,\mathrm{dpt}$, rund
+                $35\,\mathrm{dpt}$ fehlen. Das Auge wird stark weitsichtig, und das Bild entsteht weit hinter der
+                Netzhaut. Die Taucherbrille stellt die Luftschicht vor der Hornhaut wieder her.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein Teleskopspiegel mit $40\,\mathrm{cm}$ Durchmesser soll die Brennweite $1{,}00\,\mathrm{m}$
+              haben.</p>
+            <ol type="a">
+              <li>Welchen Krümmungsradius braucht ein Kugelspiegel?</li>
+              <li>Wo kreuzt ein Parallelstrahl am Spiegelrand die Achse? Um wie viel weicht das vom paraxialen
+                Brennpunkt ab?</li>
+              <li>Leite die Näherung $\Delta f \approx h^2/(4R)$ her und vergleiche.</li>
+              <li>Um wie viel unterscheiden sich Kugel und Paraboloid gleicher paraxialer Brennweite am Rand?
+                Vergleiche mit der Wellenlänge $\lambda = 500\,\mathrm{nm}$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $R = 2f = 2{,}00\,\mathrm{m}$.<br>
+                (b) Am Rand ist $h = 0{,}20\,\mathrm{m}$, $\sqrt{R^2 - h^2} = \sqrt{4{,}00 - 0{,}04}\,\mathrm{m} = 1{,}98997\,\mathrm{m}$:
+                $$ f(h) = 2{,}00\,\mathrm{m}\left(1 - \frac{2{,}00\,\mathrm{m}}{2\cdot 1{,}98997\,\mathrm{m}}\right) = 2{,}00\,\mathrm{m}\cdot(1 - 0{,}502519) = 0{,}99496\,\mathrm{m} . $$
+                Der Randstrahl kreuzt die Achse $\Delta f = 5{,}04\,\mathrm{mm}$ näher am Spiegel.<br>
+                (c) Mit $(1 - x)^{-1/2} \approx 1 + x/2$ für $x = h^2/R^2$:
+                $$ f(h) = R\left(1 - \frac{1}{2}\left(1 - \frac{h^2}{R^2}\right)^{-1/2}\right) \approx R\left(1 - \frac{1}{2} - \frac{h^2}{4R^2}\right) = \frac{R}{2} - \frac{h^2}{4R} . $$
+                $\Delta f \approx 0{,}04\,\mathrm{m}^2/(8\,\mathrm{m}) = 5{,}00\,\mathrm{mm}$, nur knapp $1\,\%$ unter dem
+                exakten Wert.<br>
+                (d) Pfeilhöhe der Kugel $R - \sqrt{R^2 - h^2} = 10{,}025\,\mathrm{mm}$, des Paraboloids
+                $h^2/(4f) = 10{,}000\,\mathrm{mm}$. Der Unterschied $25\,\mu\mathrm{m}$ stimmt mit
+                $h^4/(8R^3) = 0{,}0016/64\,\mathrm{m} = 25\,\mu\mathrm{m}$ überein. Das sind $50$ Wellenlängen.
+                Ein Teleskop dieser Größe braucht unbedingt einen Parabolspiegel.</p>
+              <p><strong>Zum Nachdenken:</strong> Ein kleiner Spiegel mit $15\,\mathrm{cm}$ Durchmesser und
+                $R = 3{,}0\,\mathrm{m}$ weicht am Rand nur um $h^4/(8R^3) = 0{,}15\,\mu\mathrm{m}$ vom Paraboloid
+                ab, etwa ein Drittel der Wellenlänge. Weil das Licht hin- und zurückläuft, verdoppelt sich der
+                Fehler in der Wellenfront, liegt aber immer noch unter einer Wellenlänge. Warum kommen kleine
+                Spiegel mit langer Brennweite deshalb oft mit der leichter herzustellenden Kugelform aus?</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"e": "Abstand der beiden Linsenstellungen", "L": "Abstand zwischen Gegenstand und Schirm"}'>
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Brennweitenbestimmung nach Bessel: Gegenstand und Schirm stehen in festem Abstand $L$. Man sucht
+              die Linsenstellungen, bei denen ein scharfes Bild auf dem Schirm entsteht.</p>
+            <ol type="a">
+              <li>Zeige, dass es für $L \gt 4f$ genau zwei solche Stellungen gibt, und berechne ihren
+                Abstand $e$.</li>
+              <li>Löse nach $f$ auf. Bei $L = 100\,\mathrm{cm}$ misst man $e = 60\,\mathrm{cm}$. Wie groß ist $f$?</li>
+              <li>Berechne für beide Stellungen den Abbildungsmaßstab. Was fällt auf?</li>
+              <li>Was passiert bei $L = 4f$ und bei $L \lt 4f$?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Mit $b = L - a$ wird die Abbildungsgleichung zu $\frac{1}{a} + \frac{1}{L - a} = \frac{1}{f}$,
+                also $L f = a(L - a)$ oder
+                $$ a^2 - L a + L f = 0, \qquad a_{1,2} = \frac{L}{2} \pm \sqrt{\frac{L^2}{4} - L f} . $$
+                Für $L \gt 4f$ ist die Wurzel reell und positiv: zwei Lösungen. Sie liegen symmetrisch, die
+                zweite ist die erste mit vertauschten Rollen von $a$ und $b$. Ihr Abstand ist
+                $e = a_1 - a_2 = \sqrt{L^2 - 4Lf}$.<br>
+                (b) $e^2 = L^2 - 4Lf$ ergibt
+                $$ f = \frac{L^2 - e^2}{4L} = \frac{(100\,\mathrm{cm})^2 - (60\,\mathrm{cm})^2}{4\cdot 100\,\mathrm{cm}} = \frac{6400\,\mathrm{cm}^2}{400\,\mathrm{cm}} = 16{,}0\,\mathrm{cm} . $$
+                Probe: $a_1 = 80\,\mathrm{cm}$, $a_2 = 20\,\mathrm{cm}$, und $1/80 + 1/20 = 5/80 = 1/16$ ✓<br>
+                (c) Bei $a = 20\,\mathrm{cm}$, $b = 80\,\mathrm{cm}$: $M = -4{,}0$. Bei $a = 80\,\mathrm{cm}$,
+                $b = 20\,\mathrm{cm}$: $M = -0{,}25$. Das Produkt ist $1$; ein Bild ist vergrößert, das andere
+                im Kehrwert verkleinert.<br>
+                (d) Bei $L = 4f$ fallen beide Stellungen bei $a = b = 2f$ zusammen ($M = -1$). Kürzer geht es
+                nicht: $4f$ ist der kleinste Abstand zwischen einem Gegenstand und seinem reellen Bild. Für
+                $L \lt 4f$ findet man kein scharfes Bild.</p>
+              <p><strong>Zum Nachdenken:</strong> Bei einer dicken Linse weiß man nicht genau, wo ihre
+                Hauptebenen liegen, also auch nicht, von wo aus $a$ und $b$ zu messen sind. Warum ist das
+                Bessel-Verfahren trotzdem genau? (Gemessen wird nur die Verschiebung $e$ der Linse, und die
+                hängt nicht davon ab, wo in der Linse die Hauptebenen liegen. Nur in $L$ steckt noch der
+                kleine Abstand zwischen H und H′.)</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

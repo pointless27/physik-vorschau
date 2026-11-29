@@ -111,9 +111,9 @@
       } else if (ma < 1) {
         satz = "Die Quelle fährt mit der halben Schallgeschwindigkeit. Vorne liegen die Berge im Abstand λ/2, ein ruhender Beobachter hört die doppelte Frequenz. Hinten ist der Abstand 1,5 λ, die Frequenz sinkt auf zwei Drittel.";
       } else if (ma === 1) {
-        satz = "Die Quelle ist so schnell wie ihr eigener Schall. Alle Berge berühren sich in der Quelle und stauen sich zu einer Druckfront (orange Linie), der Schallmauer. Vor der Quelle kommt nichts an, bevor sie selbst da ist.";
+        satz = "Die Quelle ist so schnell wie ihr eigener Schall. Alle Berge berühren sich in der Quelle und stauen sich zu einer Druckfront (rote Linie), der Schallmauer. Vor der Quelle kommt nichts an, bevor sie selbst da ist.";
       } else {
-        satz = "Die Quelle ist 1,5-mal so schnell wie der Schall und überholt ihre Wellenberge. Diese berühren zwei Geraden (orange), im Raum einen Kegel mit sin θ = 1/Ma, also θ = " +
+        satz = "Die Quelle ist 1,5-mal so schnell wie der Schall und überholt ihre Wellenberge. Diese berühren zwei Geraden (rot), im Raum einen Kegel mit sin θ = 1/Ma, also θ = " +
           zahl(Math.asin(1 / ma) * 180 / Math.PI, 1) + "°. Wo der Kegel vorbeistreicht, hört man den Überschallknall; davor ist es still.";
       }
       teil.status.textContent = "t = " + zahl(t, 1) + " T. " + satz;

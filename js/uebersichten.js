@@ -4,7 +4,7 @@
    Zahlenleiste und Bereichs-Karten (Startseite, Themenübersicht),
    Bereichsseiten mit aufklappbaren Fachgebieten. Jeder Baustein läuft
    nur, wenn sein Behälter auf der Seite existiert.
-   Einbinden NACH js/seite.js – nur auf index.html, themen/index.html
+   Themenbaum (themen/index.html). Einbinden NACH js/seite.js – nur auf index.html, themen/index.html
    und themen/<bereich>.html.
    ========================================================================= */
 
@@ -24,18 +24,15 @@
     var ziel = document.getElementById("site-zahlen");
     if (!ziel) return;
 
-    var themen = 0, online = 0;
-    SITE.fachgebiete.forEach(function (g) {
-      var z = zaehle(g);
-      themen += z.gesamt;
-      online += z.online;
-    });
+    /* nur die Gesamtzahl der Themen (Wunsch des Betreibers 2026-11-27:
+       kein "geplant"/"online" mehr, wie bei den Karten und Fachgebieten) */
+    var themen = 0;
+    SITE.fachgebiete.forEach(function (g) { themen += zaehle(g).gesamt; });
 
     [
       [SITE.zweige.length, "Bereiche"],
       [SITE.fachgebiete.length, "Fachgebiete"],
-      [themen, "Themen geplant"],
-      [online, "Themen online"]
+      [themen, "Themen"]
     ].forEach(function (paar) {
       var box = el("div", "zahl");
       box.append(el("b", null, String(paar[0])), el("span", null, paar[1]));
@@ -80,6 +77,11 @@
     var box = el("div", "bereich-seitenart");
     var liste = el("ul", "bereich-reiter");
     var reiter = (zweig.reiter && zweig.reiter.length) ? zweig.reiter : ["erklaerung"];
+    /* Karten der Startseite (kurz): mehrere Reiter nur als Icon-Zeile,
+       die Namen stehen im Tooltip und für Vorlese-Programme (2026-11-27,
+       die Reiter sind direkt darüber in „Jedes Thema auf zwei Ebenen“ erklärt) */
+    var nurIcons = kurz && reiter.length > 1;
+    if (nurIcons) liste.classList.add("nur-icons");
     reiter.forEach(function (r) {
       if (!REITER[r]) return;
       var li = el("li");
@@ -88,7 +90,8 @@
       icon.setAttribute("aria-hidden", "true");
       icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
         'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + REITER[r][1] + '</svg>';
-      li.append(icon, el("span", null, REITER[r][0]));
+      if (nurIcons) li.title = REITER[r][0];
+      li.append(icon, el("span", nurIcons ? "nur-vorlesen" : null, REITER[r][0]));
       liste.append(li);
     });
     box.append(liste);
@@ -129,8 +132,7 @@
     haupt.append(titel, el("p", "bereich-text", zweig.beschreibung), gliederungElement(zweig));
 
     var seite = el("div", "bereich-seite");
-    seite.append(el("p", "bereich-notiz", "so sind die Seiten aufgebaut"),
-      seitenartElement(zweig, true), fortschrittElement(zaehleZweig(zweig)));
+    seite.append(seitenartElement(zweig, true), fortschrittElement(zaehleZweig(zweig)));
     var weiter = el("span", "bereich-weiter", "Alle Themen des Bereichs →");
     weiter.setAttribute("aria-hidden", "true");
     seite.append(weiter);
@@ -146,6 +148,68 @@
     SITE.zweige.forEach(function (zweig) {
       if (gebieteVon(zweig).length > 0) ziel.append(bereichKarte(zweig));
     });
+  }
+
+  /* ---------------------------------------------------------------------
+     Themenbaum (themen/index.html, #themen-baum; 2026-11-27)
+     ---------------------------------------------------------------------
+     Je Bereich ein aufklappbarer Ast, darunter die Fachgebiete (bei nur
+     einem Fachgebiet dessen Kapitel) wie ein Inhaltsverzeichnis mit Zahl.
+     Bausteine (baumAst, baumZeile, baumBeobachten) in js/seite.js, das
+     Menü „Themen ▾“ nutzt sie auch. Zugeklappte Äste: localStorage "baum-zu".
+     --------------------------------------------------------------------- */
+  function lesBaumZu() {
+    try { return JSON.parse(localStorage.getItem("baum-zu") || "[]"); } catch (e) { return []; }
+  }
+  function merkeBaum(schluessel, offen) {
+    var liste = lesBaumZu().filter(function (s) { return s !== schluessel; });
+    if (!offen) liste.push(schluessel);
+    try { localStorage.setItem("baum-zu", JSON.stringify(liste)); } catch (e) { /* egal */ }
+  }
+
+  function baueThemenBaum() {
+    var ziel = document.getElementById("themen-baum");
+    if (!ziel) return;
+    var zu = lesBaumZu();
+    function ast(schluessel, kopf, rechts, zeilen, zweig) {
+      return Seite.baumAst({
+        kopf: kopf, rechts: rechts, zeilen: zeilen, zweig: zweig,
+        offen: zu.indexOf(schluessel) < 0,
+        umschalten: function (a, offen) { merkeBaum(schluessel, offen); }
+      });
+    }
+    function titel(icon, name) {
+      var t = el("span", "baum-titel");
+      t.append(iconElement(icon), el("span", null, name));
+      return t;
+    }
+
+    SITE.zweige.forEach(function (zweig) {
+      var gebiete = gebieteVon(zweig);
+      if (!gebiete.length) return;
+      var zeilen = gebiete.length === 1
+        ? gebiete[0].kapitel.map(function (k) {
+            return Seite.baumZeile(k.name, zweigLink(zweig, kapitelId(gebiete[0], k)), k.themen.length);
+          })
+        : gebiete.map(function (g) {
+            return Seite.baumZeile(g.name, zweigLink(zweig, g.id), zaehle(g).gesamt);
+          });
+      var zum = el("a", "baum-bereich", "Zum Bereich ›");
+      zum.href = zweigLink(zweig);
+      zum.setAttribute("aria-label", "Bereichsseite " + zweig.name);
+      ziel.append(ast(zweig.id,
+        [titel(zweig.id, zweig.name), el("span", "baum-zahl", themenText(zaehleZweig(zweig).gesamt))],
+        [zum], zeilen, zweig.id));
+    });
+
+    /* Zusatz wie im Menü: Interaktives Universum und Nachschlagen */
+    ziel.append(ast("universum", [titel("universum", "Interaktives Universum")], [],
+      [Seite.baumZeile("Alle 3D-Modelle", ROOT + "themen/interaktives-universum.html", null)], "universum"));
+    if (SITE.extras && SITE.extras.length) {
+      ziel.append(ast("nachschlagen", [titel("landkarte", "Nachschlagen")], [],
+        SITE.extras.map(function (x) { return Seite.baumZeile(x.name, ROOT + x.datei, x.zeile); }), null));
+    }
+    Seite.baumBeobachten(ziel);
   }
 
   /* Alte Adressen der Themenübersicht (themen/index.html#physik,
@@ -200,24 +264,22 @@
     });
     kopf.append(h1,
       el("p", "hero-text seitenkopf-text", zweig.beschreibung),
-      seitenartElement(zweig),
-      gebiete.length > 1 ? el("p", "zweig-zaehler", gebiete.length + " Fachgebiete") : "",
-      el("p", "bereich-hinweis", (theorie
-        ? "Kapitel mit der Notiz „Theorie“ gibt es nur in der Theorie-Vorlesung. " : "") +
-        "Als „geplant“ markierte Themen kommen nach und nach dazu."));
+      seitenartElement(zweig));
     ziel.append(krume, kopf);
+    var hinweis = el("p", "bereich-hinweis", (theorie
+      ? "Kapitel mit der Notiz „Theorie“ gibt es nur in der Theorie-Vorlesung. " : "") +
+      "Als „geplant“ markierte Themen kommen nach und nach dazu.");
 
     if (gebiete.length > 1) {
-      /* Leiste: Sprungmarken zu den Fachgebieten + alle auf/zu */
+      /* Fachgebiete als EINE Liste (2026-11-25): jede Zeile (Icon, Name,
+         Zähler, Kurztext) klappt Kapitel und Themen auf. Die Kacheln
+         darüber sind weg, sie zeigten dasselbe noch einmal. */
+      var gesamt = gebiete.reduce(function (s, g) { return s + zaehle(g).gesamt; }, 0);
+      /* Zeile über den Fachgebieten: Überschrift mit Zähler + EIN Knopf
+         (sind alle Gebiete offen, klappt er alle zu, sonst alle auf) */
       var leiste = el("div", "baum-leiste");
-      var sprung = el("nav", "baum-sprung");
-      sprung.setAttribute("aria-label", "Fachgebiete");
-      gebiete.forEach(function (g) {
-        var a = el("a", null, g.name);
-        a.href = "#" + g.id;
-        sprung.append(a);
-      });
-      /* EIN Knopf: sind alle Gebiete offen, klappt er alle zu, sonst alle auf */
+      var ueberschrift = el("h2", "baum-titel", "Fachgebiete");
+      ueberschrift.append(el("span", "zweig-zaehler", themenText(gesamt)));
       var knoepfe = el("div", "baum-knoepfe");
       var umschalter = el("button", "knopf-leise");
       umschalter.type = "button";
@@ -233,7 +295,7 @@
         beschrifte();
       });
       knoepfe.append(umschalter);
-      leiste.append(sprung, knoepfe);
+      leiste.append(ueberschrift, knoepfe);
       var raster = el("div", "zweig-gebiete");
       gebiete.forEach(function (gebiet) {
         raster.append(baueGebietKasten(gebiet, gemerkt, alleKaesten));
@@ -241,13 +303,13 @@
       /* auch einzelnes Auf-/Zuklappen (oder ein Sprung per #id) ändert die Beschriftung */
       alleKaesten.forEach(function (d) { d.addEventListener("toggle", beschrifte); });
       beschrifte();
-      ziel.append(leiste, raster);
+      ziel.append(leiste, raster, hinweis);
     } else if (gebiete.length === 1) {
       /* Nur ein Fachgebiet: Kapitel direkt zeigen, ohne Aufklappen */
       var flach = el("div", "gebiet-abschnitt gebiet-flach einblenden");
       flach.id = gebiete[0].id;
       flach.append(baueKapitelInhalt(gebiete[0]));
-      ziel.append(flach);
+      ziel.append(flach, hinweis);
     }
 
     /* Wechsel zu den anderen Bereichen */
@@ -298,7 +360,12 @@
       kap.themen.forEach(function (t) {
         var li = el("li");
         if (t.status === "online") {
-          li.append(themaLink(t));
+          /* Titel in eigenem span: der Hover-Unterstrich soll genau so
+             lang sein wie der Text (2026-11-28) */
+          var a = themaLink(t);
+          a.textContent = "";
+          a.append(el("span", "thema-titel", t.titel));
+          li.append(a);
         } else {
           var span = el("span", "geplant-eintrag");
           span.append(el("span", null, t.titel), el("span", "geplant-marke", "geplant"));
@@ -316,18 +383,24 @@
     var z = zaehle(gebiet);
     var kasten = el("details", "gebiet-abschnitt einblenden");
     kasten.id = gebiet.id;
-    kasten.open = gemerkt.hasOwnProperty(gebiet.id) ? !!gemerkt[gebiet.id] : z.online > 0;
+    /* zugeklappt, solange der Besucher nichts anderes gewählt hat:
+       die zugeklappte Liste IST der Überblick */
+    kasten.open = gemerkt.hasOwnProperty(gebiet.id) ? !!gemerkt[gebiet.id] : false;
     alleKaesten.push(kasten);
 
     var kopf = el("summary");
+    /* kompakte Kopfzeile: Name und Themenzahl in EINER Zeile; der
+       Kurztext steht erst im aufgeklappten Teil */
     var titel = el("span", "gebiet-titel");
     titel.append(el("h3", null, gebiet.name),
       el("span", "gebiet-zaehler", themenText(z.gesamt)));
     var pfeil = el("span", "aufklapp-pfeil");
     pfeil.setAttribute("aria-hidden", "true");
     kopf.append(iconElement(gebiet.id), titel, pfeil);
-    kasten.append(kopf, el("p", "gebiet-beschreibung", gebiet.beschreibung),
-      baueKapitelInhalt(gebiet));
+    var inhalt = el("div", "gebiet-aufgeklappt");
+    if (gebiet.beschreibung) inhalt.append(el("p", "gebiet-beschreibung", gebiet.beschreibung));
+    inhalt.append(baueKapitelInhalt(gebiet));
+    kasten.append(kopf, inhalt);
 
     kasten.addEventListener("toggle", function () {
       gemerkt[gebiet.id] = kasten.open;
@@ -341,6 +414,7 @@
     baueZahlen();
     leiteAlteAdressenUm();
     baueBereiche();
+    baueThemenBaum();
     baueBereichSeite();
   };
 })(window.Seite);

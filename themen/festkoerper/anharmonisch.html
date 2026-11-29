@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wärmeausdehnung und Wärmeleitung</title>
+  <meta name="description" content="Was die harmonische Näherung nicht kann: Warum sich Kristalle beim Erwärmen ausdehnen (Grüneisen-Parameter), wie Phononen miteinander stoßen (Normal- und Umklapp-Prozesse) und wovon die Wärmeleitfähigkeit eines Isolators abhängt.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "A": "Fläche",
+    "B": "Kompressionsmodul",
+    "C_V": "Wärmekapazität bei konstantem Volumen",
+    "C_p": "Wärmekapazität bei konstantem Druck",
+    "D": "Tiefe des Morse-Potentials (Bindungsenergie)",
+    "F": "freie Energie des Kristalls",
+    "G": "reziproker Gittervektor",
+    "L": "Länge bzw. Dicke",
+    "P": "Wärmeleistung",
+    "R": "allgemeine Gaskonstante",
+    "T": "Temperatur",
+    "U": "Schwingungsenergie des Gitters; in Formeln mit x das Potential der Bindung",
+    "V": "Volumen",
+    "V_0": "Volumen ohne Schwingungsdruck",
+    "V_m": "Molvolumen",
+    "a": "Gitterkonstante",
+    "b": "Zahlenfaktor im Exponenten (etwa 2)",
+    "c": "Wärmekapazität pro Volumen",
+    "d": "Durchmesser der Probe",
+    "e": "Eulersche Zahl",
+    "f": "Federkonstante der Bindung",
+    "g": "Koeffizient des kubischen Glieds",
+    "j": "Wärmestromdichte bzw. Nummer des Phononenzweigs",
+    "k": "Wellenvektor eines Phonons",
+    "k_1": "Wellenvektor des ersten Phonons",
+    "k_2": "Wellenvektor des zweiten Phonons",
+    "k_3": "Wellenvektor des entstehenden Phonons",
+    "k_B": "Boltzmann-Konstante",
+    "k_D": "Radius der Debye-Kugel",
+    "l": "mittlere freie Weglänge der Phononen",
+    "l_D": "freie Weglänge durch Streuung an Defekten",
+    "l_U": "freie Weglänge durch Umklapp-Prozesse",
+    "n": "Atomdichte bzw. Phononenzahl",
+    "p": "Druck",
+    "r": "Abstand zweier Atome",
+    "r_0": "Gleichgewichtsabstand",
+    "v": "Schallgeschwindigkeit",
+    "v_D": "Debye-Geschwindigkeit",
+    "x": "Abweichung des Abstands von der Ruhelage",
+    "ħ": "reduziertes Plancksches Wirkungsquantum",
+    "α": "Ausdehnungskoeffizient",
+    "α_L": "linearer Ausdehnungskoeffizient",
+    "α_V": "Volumen-Ausdehnungskoeffizient",
+    "β": "Breitenparameter des Morse-Potentials",
+    "γ": "Grüneisen-Parameter",
+    "δ": "kleine Änderung",
+    "μ": "Vorsilbe Mikro, ein Millionstel",
+    "π": "Kreiszahl",
+    "ω": "Kreisfrequenz",
+    "ω_1": "Kreisfrequenz des ersten Phonons",
+    "ω_2": "Kreisfrequenz des zweiten Phonons",
+    "ω_3": "Kreisfrequenz des entstehenden Phonons",
+    "ω_D": "Debye-Kreisfrequenz",
+    "ω_k,j": "Kreisfrequenz der Mode mit Wellenvektor k im Zweig j"
+  }
+  </script>
+</head>
+<body data-thema="anharmonisch">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Wärmeausdehnung und Wärmeleitung</h1>
+        <p class="untertitel">Wären die Bindungen im Kristall ideale Federn, würde er sich beim Erwärmen nicht ausdehnen und Wärme ohne jeden
+          Widerstand leiten. Beides tut er nicht. Schuld ist die kleine Abweichung der Bindungen vom Federgesetz, die Anharmonizität.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Auf jeder längeren Brücke fährst du über eine Dehnungsfuge, ein Metallgitter mit Zähnen, die ineinandergreifen. Eine Stahlbrücke von
+            500&nbsp;Metern ist im Sommer rund 36&nbsp;Zentimeter länger als im Winter, und irgendwo muss dieses Stück hin. Fast alle Stoffe dehnen sich
+            beim Erwärmen aus. Warum eigentlich?</p>
+
+          <p>Die Atome eines Kristalls schwingen um ihre Plätze, und je wärmer es ist, desto weiter. Wären die Bindungen ideale Federn, würde ein Atom
+            genauso weit zum Nachbarn hin wie von ihm weg schwingen. Im Mittel bliebe der Abstand gleich. Echte Bindungen sind aber ungleich: Zwei
+            Atome lassen sich kaum zusammendrücken, weil sich ihre Elektronenhüllen abstoßen, auseinanderziehen geht dagegen leichter (Abb. 1). Bei
+            großen Schwingungen weicht das Atom deshalb nach außen weiter aus als nach innen. Die Mitte der Schwingung rückt nach außen, und der
+            ganze Kristall wird größer.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 270" role="img" aria-label="Diagramm der potentiellen Energie über dem Abstand zweier Atome. Die blaue Kurve fällt von links steil ab zu einem Minimum beim Gleichgewichtsabstand und steigt nach rechts flach wieder an. Waagerechte graue Striche in steigender Höhe verbinden jeweils die Umkehrpunkte; ihre roten Mittelpunkte liegen auf einer gestrichelten Linie, die nach rechts oben wandert. Eine gestrichelte Parabel mit gleicher Krümmung ist symmetrisch.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="achse" d="M50 235L506 235" marker-end="url(#pfeil-abb1)"/>
+<path class="achse" d="M50 235L50 21" marker-end="url(#pfeil-abb1)"/>
+<text x="504" y="254" class="klein" text-anchor="end">Abstand r</text>
+<text x="58" y="31" class="klein" text-anchor="start">Energie</text>
+<path class="achse" d="M130 235L130 240"/>
+<text x="130" y="254" class="klein" text-anchor="middle">r<tspan dy="4" font-size="9">0</tspan><tspan dy="-4"></tspan></text>
+<path class="hilfslinie" d="M50 78.5L490 78.5"/>
+<polyline class="kurve blau" points="78,160.6 83.5,176.1 89,188.7 95.9,201 100,206.8 102.8,210.1 105.6,213 109.7,216.5 113.8,219.2 118,221.2 122.1,222.5 126.2,223.2 131.7,223.4 135.9,223 140,222.2 148.3,219.6 155.2,216.6 164.8,211.5 174.5,205.6 186.9,197.3 213,178.9 230.9,166.7 250.2,154.5 264,146.5 281.9,137.1 297.1,129.9 312.2,123.5 331.5,116.4 350.8,110.3 371.5,104.8 392.2,100.2 415.6,95.9 436.3,92.8 463.8,89.5 490,87.1"/>
+<polyline class="hilfslinie" points="22,63.5 29.3,84.5 36.6,103.9 47.6,130.4 54.9,146.2 62.3,160.5 69.6,173.4 76.9,184.8 84.2,194.7 91.6,203.2 95.2,206.8 102.5,213.1 109.9,217.8 113.5,219.7 117.2,221.2 120.8,222.3 128.2,223.4 135.5,223 139.2,222.3 142.8,221.2 146.5,219.7 150.1,217.8 157.5,213.1 164.8,206.8 168.4,203.2 175.8,194.7 183.1,184.8 190.4,173.4 197.7,160.5 205.1,146.2 212.4,130.4 223.4,103.9 230.7,84.5 238,63.5"/>
+<path class="achse" d="M113.6 219.1L149.6 219.1"/>
+<path class="achse" d="M99.4 206L173.7 206"/>
+<path class="achse" d="M88.3 187.2L201.3 187.2"/>
+<path class="achse" d="M79.6 165.4L232.9 165.4"/>
+<path class="achse" d="M72.6 142.2L271.9 142.2"/>
+<path class="achse" d="M66.8 119.1L324.1 119.1"/>
+<polyline class="hilfslinie kupfer" points="130,223.4 131.6,219.1 136.6,206 144.8,187.2 156.3,165.4 172.2,142.2 195.4,119.1"/>
+<circle class="punkt kupfer" cx="131.6" cy="219.1" r="3.2"/>
+<circle class="punkt kupfer" cx="136.6" cy="206" r="3.2"/>
+<circle class="punkt kupfer" cx="144.8" cy="187.2" r="3.2"/>
+<circle class="punkt kupfer" cx="156.3" cy="165.4" r="3.2"/>
+<circle class="punkt kupfer" cx="172.2" cy="142.2" r="3.2"/>
+<circle class="punkt kupfer" cx="195.4" cy="119.1" r="3.2"/>
+<text x="203.4" y="113.1" class="klein kupfer halo" text-anchor="start">Mitte der Schwingung</text>
+<text x="430" y="109.7" class="klein blau halo" text-anchor="middle">echte Bindung</text>
+<text x="76" y="129.2" class="klein halo" text-anchor="end">Feder</text>
+</svg>
+<figcaption>Abb. 1: Energie zweier Nachbaratome über ihrem Abstand (blau). Nach innen steigt die Kurve steil, nach außen flach. Die
+              waagerechten Striche zeigen, wie weit die Atome bei steigender Energie schwingen, die roten Punkte die Mitte jeder Schwingung. Sie
+              wandert mit der Energie nach rechts. Eine ideale Feder (gestrichelt) wäre symmetrisch, die Mitte bliebe fest.</figcaption>
+          </figure>
+
+          <p>Dieselbe Ungleichheit bestimmt, wie gut ein Kristall Wärme leitet. In einem Isolator wird Wärme von den Gitterwellen getragen, den
+            <a href="phononen.html">Phononen</a>. Man kann sie sich wie ein Gas aus Teilchen vorstellen, die vom heißen zum kalten Ende laufen. Bei
+            idealen Federn würden sich die Wellen ungestört durchdringen, die Wärme raste mit Schallgeschwindigkeit hindurch. Erst die Anharmonizität
+            lässt die Phononen aneinanderstoßen, und das bremst den Wärmestrom.</p>
+
+          <p>Wie gut ein Stoff Wärme leitet, hängt deshalb davon ab, wie weit ein Phonon zwischen zwei Stößen kommt. Diamant hat ein sehr steifes, sehr
+            regelmäßiges Gitter und leitet Wärme bei Raumtemperatur fünfmal besser als Kupfer. In Glas fehlt die Ordnung, die Wellen werden schon nach
+            wenigen Atomabständen gestreut, und es leitet über tausendmal schlechter als Diamant.</p>
+
+          <div class="alltag">
+            <span class="titel">Aus dem Alltag</span>
+            <p>Gießt du kochendes Wasser in ein dickes, kaltes Glas, kann es springen. Die Innenseite wird sofort heiß und dehnt sich aus, aber weil Glas
+              Wärme so schlecht leitet, bleibt die Außenseite noch kalt. Die beiden Schichten zerren aneinander, bis das Glas reißt. Messbecher und
+              Teekannen aus Borosilikatglas halten das aus: Es dehnt sich nur ein Drittel so stark aus wie gewöhnliches Fensterglas.</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Die Bindungen im Kristall sind keine idealen Federn: Zusammendrücken ist schwerer als Auseinanderziehen. Deshalb rücken die Atome beim
+              Erwärmen im Mittel auseinander, der Kristall dehnt sich aus. Dieselbe Abweichung lässt die Phononen aneinanderstoßen und begrenzt so die
+              Wärmeleitung.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="grenzen-harmonisch">Was die harmonische Näherung nicht kann</h2>
+          <p>Bei den <a href="phononen.html#harmonisch">Gitterschwingungen</a> wurde das Potential nach dem quadratischen Glied abgebrochen. Damit sind die
+            Normalschwingungen exakt unabhängig, und es folgen Dispersion und <a href="waermekapazitaet-gitter.html">Wärmekapazität</a>. Ein streng
+            harmonischer Kristall hätte aber merkwürdige Eigenschaften:</p>
+          <ul>
+            <li>Er dehnt sich beim Erwärmen nicht aus, und seine Federkonstanten hängen nicht vom Volumen ab.</li>
+            <li>Phononen laufen ungestört durcheinander; ein einmal angeregtes Phonon lebt ewig. Ein Kristall ohne Defekte hätte eine unendliche
+              Wärmeleitfähigkeit, und Schall würde nicht gedämpft.</li>
+            <li>Ein Ungleichgewicht der Phononen könnte sich nie ins thermische Gleichgewicht ausgleichen.</li>
+            <li>Adiabatische und isotherme elastische Konstanten wären gleich, ebenso $C_p$ und $C_V$.</li>
+          </ul>
+          <p>Alle diese Effekte stammen von den höheren Gliedern der Entwicklung. Man nennt sie <strong>anharmonisch</strong>. Sie koppeln die
+            Normalschwingungen aneinander: In der Sprache der Phononen können Phononen zerfallen, verschmelzen und miteinander stoßen.</p>
+
+          <h2 id="ausdehnung">Wärmeausdehnung aus dem kubischen Glied</h2>
+          <p>Betrachte den Abstand $x$ zweier Nachbaratome, gemessen von der Ruhelage. Bis zur dritten Ordnung ist</p>
+          $$ U(x) = \frac12 f x^2 - g x^3 , \qquad g \gt 0 . $$
+          <p>Das negative kubische Glied macht das Potential nach außen ($x \gt 0$) flacher und nach innen steiler (Abb. 1). Den mittleren Abstand bei der
+            Temperatur $T$ bestimmt man klassisch mit der Boltzmann-Verteilung. Für kleine Anharmonizität entwickelt man
+            $\mathrm{e}^{-U/k_BT} \approx \mathrm{e}^{-fx^2/2k_BT}\,(1 + gx^3/k_BT)$. Der ungerade Anteil der Gauß-Verteilung verschwindet, und mit
+            $\langle x^4\rangle_0 = 3(k_BT/f)^2$ bleibt</p>
+          $$ \langle x\rangle = \frac{g}{k_BT}\,\langle x^4\rangle_0 = \frac{3g}{f^2}\,k_BT . $$
+          <p>Der mittlere Abstand wächst linear mit $T$, der lineare Ausdehnungskoeffizient ist $\alpha_L = \langle x\rangle/(r_0T) = 3gk_B/(f^2r_0)$ mit
+            dem Gleichgewichtsabstand $r_0$. Ohne $g$ keine Ausdehnung. Ein symmetrisches quartisches Glied ändert $\langle x\rangle$ nicht. Weil das
+            Ergebnis klassisch ist, gilt es nur bei hohen Temperaturen; dass $\alpha$ bei tiefen Temperaturen verschwindet, zeigt erst die
+            Grüneisen-Theorie. Für ein Morse-Potential folgt eine einfache Formel (<a href="#aufgaben">Aufgabe 5</a>).</p>
+
+          <h2 id="grueneisen">Grüneisen-Parameter und Zustandsgleichung</h2>
+          <p>Eduard Grüneisen verknüpfte die Ausdehnung mit der Wärmekapazität. Die Idee: In einem anharmonischen Kristall hängen die Frequenzen der
+            Phononen vom Volumen ab. Drückt man den Kristall zusammen, werden die Bindungen steifer und die Frequenzen steigen. Man fasst das in einem
+            dimensionslosen <strong>Grüneisen-Parameter</strong> zusammen,</p>
+          $$ \gamma = -\frac{\partial\ln\omega_{\vec k,j}}{\partial\ln V}, \qquad \frac{\delta\omega_{\vec k,j}}{\omega_{\vec k,j}} = -\gamma\,\frac{\delta V}{V} , $$
+          <p>und nimmt an, dass er für alle Moden $(\vec k, j)$ gleich ist. Typische Werte liegen zwischen 1 und 3. Die freie Energie des Kristalls
+            besteht aus der elastischen Energie der Volumenänderung $\delta V = V - V_0$ und den freien Energien aller Oszillatoren:</p>
+          $$ F = \frac{B V_0}{2}\left(\frac{\delta V}{V_0}\right)^2 + \sum_{\vec k, j}\left[\frac12\hbar\omega_{\vec k,j} + k_BT\ln\left(1 - \mathrm{e}^{-\hbar\omega_{\vec k,j}/k_BT}\right)\right] . $$
+          <p>$B$ ist der Kompressionsmodul. Der Druck ist $p = -(\partial F/\partial V)_T$. Die Ableitung der Summe nach $V$ geht nur über
+            $\partial\omega/\partial V = -\gamma\omega/V$, und jede Mode liefert $\hbar\omega\,(\tfrac12 + \langle n\rangle)$, also ihre mittlere Energie.
+            Es folgt die <strong>Mie-Grüneisen-Zustandsgleichung</strong></p>
+          $$ p = -B\,\frac{\delta V}{V} + \gamma\,\frac{U}{V} , $$
+          <p>mit der Schwingungsenergie $U$ des Gitters. Der erste Term ist die elastische Rückstellung, der zweite ein „Schwingungsdruck“, der den
+            Kristall von innen auseinanderschiebt. Bei konstantem Druck wächst $\delta V$ mit $U$. Ableiten nach $T$ bei festem Volumen gibt
+            $(\partial p/\partial T)_V = \gamma C_V/V$. Mit der Kettenregel
+            $(\partial V/\partial T)_p = -(\partial p/\partial T)_V/(\partial p/\partial V)_T$ und $B = -V(\partial p/\partial V)_T$ erhält man:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke: Grüneisen-Beziehung</span>
+            <p>$$ \alpha_V = \frac1V\left(\frac{\partial V}{\partial T}\right)_p = \frac{\gamma\,C_V}{B\,V}, \qquad \alpha_V = 3\alpha_L $$</p>
+            <p>Die Wärmeausdehnung folgt der Wärmekapazität: konstant bei hohen Temperaturen, proportional zu $T^3$ bei tiefen.</p>
+          </div>
+
+          <p>Weil $\gamma$ und $B$ kaum von der Temperatur abhängen, hat $\alpha_V(T)$ dieselbe Form wie $C_V(T)$. Messungen bestätigen das gut. Die
+            Ausdehnung verschwindet bei $T \to 0$ also aus demselben Grund wie die Wärmekapazität: Die Schwingungen frieren ein. Einige Stoffe haben bei
+            tiefen Temperaturen negative Grüneisen-Parameter einzelner Zweige, weil Querwellen beim Zusammendrücken weicher werden können. Silizium zieht
+            sich deshalb zwischen etwa 20 und 120&nbsp;K beim Erwärmen zusammen.</p>
+          <p>Eine zweite Folge der Anharmonizität ist der Unterschied der Wärmekapazitäten. Aus der Thermodynamik (<a href="../thermodynamik/potentiale.html">Maxwell-Relationen</a>) gilt allgemein</p>
+          $$ C_p - C_V = \alpha_V^2\,B\,V\,T . $$
+          <p>Bei Kupfer sind das bei Raumtemperatur rund 3&nbsp;%, bei Blei 7&nbsp;% (<a href="#aufgaben">Aufgabe 6</a>). Ein harmonischer Kristall
+            ($\alpha_V = 0$) hätte $C_p = C_V$.</p>
+
+          <div class="tabelle-huelle">
+            <table>
+              <thead>
+                <tr><th>Stoff</th><th>$\alpha_L$ in $10^{-6}\,\mathrm{K^{-1}}$</th><th>$B$ in GPa</th><th>$\gamma$</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Aluminium</td><td>23,1</td><td>76</td><td>2,2</td></tr>
+                <tr><td>Kupfer</td><td>16,5</td><td>137</td><td>2,0</td></tr>
+                <tr><td>Blei</td><td>28,9</td><td>46</td><td>2,9</td></tr>
+                <tr><td>Natriumchlorid</td><td>40</td><td>24</td><td>1,6</td></tr>
+                <tr><td>Silizium</td><td>2,6</td><td>98</td><td>0,5</td></tr>
+                <tr><td>Diamant</td><td>1,0</td><td>442</td><td>0,7</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Silizium hat bei Raumtemperatur ein kleines $\gamma$, weil sich positive Beiträge der Längswellen und negative der Querwellen teilweise
+            aufheben.</p>
+
+          <h2 id="phonon-stoesse">Phononen stoßen miteinander</h2>
+          <p>Das kubische Glied koppelt je drei Normalschwingungen. Quantenmechanisch heißt das: Zwei Phononen verschmelzen zu einem dritten, oder eines
+            zerfällt in zwei. Dabei bleiben Energie und Quasiimpuls erhalten, Letzterer nur bis auf einen
+            <a href="kristallgitter.html#reziprokes-gitter">reziproken Gittervektor</a>:</p>
+          $$ \hbar\omega_1 + \hbar\omega_2 = \hbar\omega_3, \qquad \vec k_1 + \vec k_2 = \vec k_3 + \vec G . $$
+          <p>In der Vorlesung zeigt man das mit Ultraschall: Zwei Schallwandler strahlen 10 und 15&nbsp;MHz in einen Kristall, ein dritter Wandler
+            empfängt die Summenfrequenz 25&nbsp;MHz. Ultraschall hat Wellenlängen von Bruchteilen eines Millimeters, sein Wellenvektor ist winzig gegen jeden
+            reziproken Gittervektor, also gilt dort $\vec G = 0$. Bei thermischen Phononen, deren $\vec k$ bis an den Zonenrand reicht, unterscheidet
+            man zwei Fälle (Abb. 2):</p>
+          <ul>
+            <li><strong>Normal-Prozess</strong> (N-Prozess, $\vec G = 0$): $\vec k_1 + \vec k_2$ liegt in der ersten Brillouin-Zone. Das neue Phonon läuft
+              in dieselbe Richtung wie die beiden alten zusammen. Der Gesamtquasiimpuls des Phononengases bleibt erhalten.</li>
+            <li><strong>Umklapp-Prozess</strong> (U-Prozess, $\vec G \ne 0$): $\vec k_1 + \vec k_2$ ragt über den Zonenrand hinaus und wird durch ein
+              $\vec G$ in die erste Zone zurückgeholt. Das neue Phonon läuft grob entgegen der ursprünglichen Richtung. Der Gesamtquasiimpuls ändert
+              sich; das Gitter als Ganzes nimmt den Impuls $\hbar\vec G$ auf.</li>
+          </ul>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 560 255" role="img" aria-label="Zwei quadratische Brillouin-Zonen. Links: Zwei blaue Pfeile k1 und k2 hintereinander, der rote Pfeil k3 vom Mittelpunkt zur Spitze bleibt innerhalb des Quadrats. Rechts: Die beiden blauen Pfeile sind länger, ihre Summe gestrichelt endet rechts außerhalb des Quadrats. Ein grauer Pfeil G führt um eine Zonenbreite nach links zurück; der rote Pfeil k3 zeigt vom Mittelpunkt nach links.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="flaeche" x="38" y="58" width="144" height="144"/>
+<rect class="achse" fill="none" x="38" y="58" width="144" height="144"/>
+<circle class="punkt" cx="110" cy="130" r="2.5"/>
+<text x="110" y="46" text-anchor="middle">Normal-Prozess</text>
+<g class="pfeil duenn blau"><line x1="110" y1="130" x2="128.4" y2="114.3"/><polygon points="135.2,108.4 131,117.3 125.8,111.2"/></g>
+<g class="pfeil duenn blau"><line x1="135.2" y1="108.4" x2="148.4" y2="113.7"/><polygon points="156.8,117 147,117.4 149.9,110"/></g>
+<text x="118.6" y="113.2" class="klein blau halo" text-anchor="end">k<tspan dy="4" font-size="9">1</tspan><tspan dy="-4"></tspan></text>
+<text x="150" y="104.7" class="klein blau halo" text-anchor="start">k<tspan dy="4" font-size="9">2</tspan><tspan dy="-4"></tspan></text>
+<g class="pfeil duenn kupfer"><line x1="110" y1="130" x2="148.1" y2="119.4"/><polygon points="156.8,117 149.2,123.3 147.1,115.6"/></g>
+<text x="146.8" y="137" class="klein kupfer halo" text-anchor="middle">k<tspan dy="4" font-size="9">3</tspan><tspan dy="-4"></tspan></text>
+<text x="182" y="218" class="klein" text-anchor="middle">π/a</text>
+<text x="38" y="218" class="klein" text-anchor="middle">−π/a</text>
+<rect class="flaeche" x="283" y="58" width="144" height="144"/>
+<rect class="achse" fill="none" x="283" y="58" width="144" height="144"/>
+<circle class="punkt" cx="355" cy="130" r="2.5"/>
+<text x="355" y="46" text-anchor="middle">Umklapp-Prozess</text>
+<g class="pfeil duenn blau"><line x1="355" y1="130" x2="397.6" y2="105.7"/><polygon points="405.4,101.2 399.6,109.1 395.6,102.2"/></g>
+<g class="pfeil duenn blau"><line x1="405.4" y1="101.2" x2="439.9" y2="109.8"/><polygon points="448.6,112 438.9,113.7 440.8,105.9"/></g>
+<text x="376.2" y="109.6" class="klein blau halo" text-anchor="end">k<tspan dy="4" font-size="9">1</tspan><tspan dy="-4"></tspan></text>
+<text x="431" y="98.6" class="klein blau halo" text-anchor="start">k<tspan dy="4" font-size="9">2</tspan><tspan dy="-4"></tspan></text>
+<g class="pfeil duenn "><line x1="355" y1="130" x2="439.8" y2="113.7" stroke-dasharray="4 3"/><polygon points="448.6,112 440.5,117.6 439,109.8"/></g>
+<path class="hilfslinie" d="M448.6 112L448.6 152"/>
+<g class="pfeil duenn "><line x1="448.6" y1="152" x2="313.6" y2="152"/><polygon points="304.6,152 313.6,148 313.6,156"/></g>
+<path class="hilfslinie" d="M304.6 152L304.6 112"/>
+<text x="376.6" y="167" class="klein halo" text-anchor="middle">G</text>
+<g class="pfeil duenn kupfer"><line x1="355" y1="130" x2="313.1" y2="115"/><polygon points="304.6,112 314.4,111.3 311.7,118.8"/></g>
+<text x="308.6" y="104" class="klein kupfer halo" text-anchor="middle">k<tspan dy="4" font-size="9">3</tspan><tspan dy="-4"></tspan></text>
+<text x="452.6" y="98" class="klein halo" text-anchor="start">k<tspan dy="4" font-size="9">1</tspan><tspan dy="-4"></tspan> + k<tspan dy="4" font-size="9">2</tspan><tspan dy="-4"></tspan></text>
+<text x="427" y="218" class="klein" text-anchor="middle">π/a</text>
+<text x="283" y="218" class="klein" text-anchor="middle">−π/a</text>
+</svg>
+<figcaption>Abb. 2: Zwei Phononen verschmelzen in der ersten Brillouin-Zone eines quadratischen Gitters (Quadrat). Links ein
+              Normal-Prozess: k<sub>1</sub> + k<sub>2</sub> = k<sub>3</sub> liegt in der Zone. Rechts ein Umklapp-Prozess: Die Summe (gestrichelt) liegt
+              außerhalb und wird mit einem reziproken Gittervektor G zurückgeholt. Das neue Phonon k<sub>3</sub> zeigt nach links, obwohl beide
+              Ausgangsphononen nach rechts liefen.</figcaption>
+          </figure>
+
+          <p>Nur Umklapp-Prozesse erzeugen einen Wärmewiderstand. Stell dir einen Wärmestrom vor: Es laufen mehr Phononen nach rechts als nach links,
+            das Phononengas hat einen Gesamtquasiimpuls. N-Prozesse verteilen Energie zwischen den Phononen um, lassen diesen Impuls aber unverändert,
+            das Gas strömt weiter. Erst U-Prozesse drehen Phononen um und bremsen den Strom. Damit $\vec k_1 + \vec k_2$ den Zonenrand erreicht, müssen
+            die beteiligten Phononen Wellenvektoren von etwa der halben Zonengröße haben, also Energien um $\tfrac12 k_B\Theta_D$. Bei tiefen Temperaturen
+            sind solche Phononen selten, ihre Zahl nimmt wie $\mathrm{e}^{-\Theta_D/bT}$ ab ($b \approx 2$, je nach Kristall).</p>
+
+          <h2 id="waermeleitung">Wärmeleitung durch Phononen</h2>
+          <p>Der Wärmestrom ist proportional zum Temperaturgefälle, $\vec j = -\Lambda\,\nabla T$, mit der Wärmeleitfähigkeit $\Lambda$. Behandelt man die
+            Phononen wie ein Gas, gilt dieselbe Formel wie in der <a href="../thermodynamik/transportphaenomene.html">kinetischen Gastheorie</a>:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke: Wärmeleitfähigkeit des Phononengases</span>
+            <p>$$ \Lambda = \frac13\,c\,v\,l, \qquad \frac1l = \frac1{l_\text{U}} + \frac1{l_\text{D}} + \frac1d $$</p>
+            <p>$c$: Wärmekapazität pro Volumen, $v$: Schallgeschwindigkeit, $l$: mittlere freie Weglänge der Phononen. Unabhängige Streuprozesse
+              (Umklapp, Defekte, Oberfläche der Probe mit Durchmesser $d$) addieren ihre Streuraten.</p>
+          </div>
+
+          <p>Genauer müsste man über alle Zweige und Frequenzen summieren, denn $c$, $v$ und $l$ hängen von $\omega$ ab. Für Abschätzungen genügt ein
+            effektiver Zweig mit $\omega = vk$ und die Näherung, dass vor allem Phononen mit $\hbar\omega \approx k_BT$ die Wärme tragen
+            (<strong>dominante Phononen</strong>). Den Temperaturverlauf bestimmen dann $c(T)$ und $l(T)$ (Abb. 3):</p>
+          <ul>
+            <li><strong>Hohe Temperaturen</strong> ($T \gtrsim \Theta_D$): $c$ ist konstant (Dulong-Petit). Die Zahl der Phononen, an denen ein Phonon
+              stoßen kann, wächst proportional zu $T$, also $l_\text{U} \propto 1/T$ und $\Lambda \propto 1/T$.</li>
+            <li><strong>Mittlere Temperaturen</strong>: Umklapp-Prozesse frieren aus, $l_\text{U} \propto \mathrm{e}^{\Theta_D/bT}$ wächst beim Abkühlen
+              exponentiell. $\Lambda$ steigt steil an.</li>
+            <li><strong>Tiefe Temperaturen</strong>: $l$ wird so groß, dass die Phononen vor allem an Defekten und schließlich an der Oberfläche der Probe
+              gestreut werden, $l \approx d$. Dann ist $\Lambda = \tfrac13 c\,v\,d \propto T^3$ (<strong>Casimir-Bereich</strong>) und hängt von der Größe
+              und der Oberfläche der Probe ab.</li>
+          </ul>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 260" role="img" aria-label="Doppelt logarithmisches Diagramm der Wärmeleitfähigkeit über der Temperatur von 1 bis 1000 Kelvin. Die blaue Kurve steigt bei tiefen Temperaturen steil wie T hoch drei, erreicht bei einigen zehn Kelvin ein Maximum und fällt dann ab, bei hohen Temperaturen wie eins durch T. Eine gestrichelte Kurve für eine dünnere Probe liegt bei tiefen Temperaturen zehnmal tiefer und fällt oberhalb des Maximums mit der blauen zusammen.">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="achse" d="M40 220L496 220" marker-end="url(#pfeil-abb3)"/>
+<path class="achse" d="M40 220L40 16" marker-end="url(#pfeil-abb3)"/>
+<path class="achse" d="M40 220L40 225"/>
+<text x="40" y="239" class="klein" text-anchor="middle">1</text>
+<path class="achse" d="M186.7 220L186.7 225"/>
+<text x="186.7" y="239" class="klein" text-anchor="middle">10</text>
+<path class="achse" d="M333.3 220L333.3 225"/>
+<text x="333.3" y="239" class="klein" text-anchor="middle">100</text>
+<path class="achse" d="M480 220L480 225"/>
+<text x="480" y="239" class="klein" text-anchor="middle">1000</text>
+<text x="494" y="254" class="klein" text-anchor="end">T in K</text>
+<text x="48" y="26" class="klein" text-anchor="start">Wärmeleitfähigkeit Λ</text>
+<polyline class="kurve blau" points="40,190.3 147.9,93.1 167.3,76.4 181.1,65.4 186.7,61.4 195,56.1 197.7,54.5 206,50.5 214.3,47.7 219.9,46.5 228.2,45.5 233.7,45.3 250.3,45.6 278,45.5 286.3,46.8 291.8,48.6 297.4,51.1 302.9,54.2 325,68.1 341.6,78 374.8,96.2 397,107.7 413.6,115.9 438.5,127.4 452.3,133.4 480,144.5"/>
+<polyline class="kurve blau duenn" stroke-dasharray="5 4" points="56.6,219.5 181.1,107.2 206,85.7 217.1,76.9 225.4,70.9 233.7,65.6 239.2,62.5 247.5,58.5 261.4,53.4 275.2,49.9 280.8,49.3 286.3,49.4 291.8,50.5 297.4,52.4 305.7,56.6 327.8,70 349.9,82.7 374.8,96.2 399.7,109.1 435.7,126.2 452.3,133.4 480,144.5"/>
+<text x="90.2" y="134.9" class="klein blau halo" text-anchor="end">∝ T³</text>
+<text x="435.8" y="116.2" class="klein blau halo" text-anchor="start">∝ 1/T</text>
+<text x="236.5" y="35.3" class="klein halo" text-anchor="middle">Maximum</text>
+<text x="128.3" y="172.7" class="klein halo" text-anchor="start">dünnere Probe</text>
+<text x="316.6" y="55" class="klein halo" text-anchor="start">Umklapp friert aus</text>
+</svg>
+<figcaption>Abb. 3: Wärmeleitfähigkeit eines Isolators über der Temperatur, beide Achsen logarithmisch (Modellkurve mit Werten ähnlich wie bei
+              Silizium). Bei tiefen Temperaturen begrenzt die Probengröße die freie Weglänge (T³), bei hohen die Umklapp-Streuung (1/T). Das Maximum liegt
+              bei wenigen Prozent der Debye-Temperatur, seine Höhe begrenzen Defekte. Gestrichelt: eine zehnmal dünnere Probe.</figcaption>
+          </figure>
+
+          <p>In reinen Kristallen liegt das Maximum bei einigen Prozent von $\Theta_D$, bei Silizium um 25&nbsp;K mit einigen tausend
+            $\mathrm{W/(m\,K)}$, mehr als zehnmal so viel wie bei Raumtemperatur. Schon verschiedene Isotope wirken als Defekte, weil sie die Masse ändern: Diamant aus reinem ¹²C leitet bei
+            Raumtemperatur rund die Hälfte besser als natürlicher Diamant mit 1,1&nbsp;% ¹³C.</p>
+          <div class="tabelle-huelle">
+            <table>
+              <thead>
+                <tr><th>Stoff (300 K)</th><th>Diamant</th><th>Silber</th><th>Kupfer</th><th>Aluminium</th><th>Silizium</th><th>Saphir</th><th>NaCl</th><th>Quarzglas</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>$\Lambda$ in $\mathrm{W/(m\,K)}$</td><td>2200</td><td>429</td><td>401</td><td>237</td><td>148</td><td>35</td><td>6,5</td><td>1,4</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>In Metallen tragen die Leitungselektronen den größten Teil der Wärme, der Anteil der Phononen ist klein. Deshalb leiten gute elektrische
+            Leiter auch Wärme gut (Gesetz von Wiedemann und Franz). Diamant schlägt sie trotzdem, weil sein Gitter so steif ist: hohe
+            Schallgeschwindigkeit und ein hohes $\Theta_D$, sodass Umklapp-Prozesse bei Raumtemperatur noch selten sind. In Gläsern gibt es keine
+            Brillouin-Zone und keine Umklapp-Prozesse; die Unordnung begrenzt die freie Weglänge auf wenige Atomabstände, und $\Lambda$ bleibt klein.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Ausdehnung von Kupfer aus der Grüneisen-Beziehung</h3>
+            <p>Sage mit der Grüneisen-Beziehung den linearen Ausdehnungskoeffizienten von Kupfer bei $300\,\mathrm{K}$ und bei $100\,\mathrm{K}$ voraus.</p>
+            <p><strong>Gegeben:</strong> $\gamma = 2{,}0$, $B = 137\,\mathrm{GPa}$, Molvolumen $V_\text{m} = 7{,}11\,\mathrm{cm^3/mol}$;
+              $C_V = 23{,}7\,\mathrm{J/(mol\,K)}$ bei 300&nbsp;K und $14{,}8\,\mathrm{J/(mol\,K)}$ bei 100&nbsp;K (300&nbsp;K: aus dem Messwert $C_p$, siehe Aufgabe 6; 100&nbsp;K: Debye-Modell mit
+              $\Theta_D = 343\,\mathrm{K}$).<br>
+              <strong>Gesucht:</strong> $\alpha_V$ und $\alpha_L$ bei beiden Temperaturen.</p>
+            <ol class="schritte">
+              <li>
+                <p><strong>Raumtemperatur:</strong></p>
+                $$ \alpha_V = \frac{\gamma\,C_V}{B\,V_\text{m}} = \frac{2{,}0 \cdot 23{,}7\,\mathrm{J/(mol\,K)}}{137 \cdot 10^9\,\mathrm{Pa} \cdot 7{,}11 \cdot 10^{-6}\,\mathrm{m^3/mol}} = 4{,}87 \cdot 10^{-5}\,\mathrm{K^{-1}},
+                   \qquad \alpha_L = \frac{\alpha_V}{3} = 1{,}62 \cdot 10^{-5}\,\mathrm{K^{-1}} . $$
+              </li>
+              <li>
+                <p><strong>100&nbsp;K:</strong> $\gamma$ und $B$ ändern sich kaum, $\alpha$ skaliert mit $C_V$:</p>
+                $$ \alpha_L(100\,\mathrm{K}) = 1{,}62 \cdot 10^{-5}\,\mathrm{K^{-1}} \cdot \frac{14{,}8}{23{,}7} = 1{,}01 \cdot 10^{-5}\,\mathrm{K^{-1}} . $$
+              </li>
+              <li>
+                <p><strong>Einheitencheck:</strong> $\mathrm{J/(mol\,K)}/(\mathrm{Pa \cdot m^3/mol}) = \mathrm{J}/(\mathrm{K \cdot N\,m}) = \mathrm{K^{-1}}$, denn
+                  $\mathrm{Pa \cdot m^3} = \mathrm{N\,m} = \mathrm{J}$.</p>
+              </li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Gemessen werden $1{,}65 \cdot 10^{-5}\,\mathrm{K^{-1}}$ bei Raumtemperatur und rund
+              $1{,}0 \cdot 10^{-5}\,\mathrm{K^{-1}}$ bei 100&nbsp;K. Ein Kupferstab von 1&nbsp;m wird pro Grad um $16\,\mu\mathrm{m}$ länger. Die
+              Grüneisen-Beziehung erklärt also mit einer einzigen, temperaturunabhängigen Zahl $\gamma$, warum die Ausdehnung beim Abkühlen kleiner
+              wird.</p>
+            </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Wie weit kommt ein Phonon in Silizium?</h3>
+            <p>Schätze aus der gemessenen Wärmeleitfähigkeit von Silizium bei Raumtemperatur die mittlere freie Weglänge der Phononen ab.</p>
+            <p><strong>Gegeben:</strong> $\Lambda = 148\,\mathrm{W/(m\,K)}$; spezifische Wärmekapazität $0{,}705\,\mathrm{J/(g\,K)}$, Dichte
+              $2{,}33\,\mathrm{g/cm^3}$; mittlere Schallgeschwindigkeit $v \approx 6000\,\mathrm{m/s}$; Gitterkonstante $5{,}43\,\text{Å}$.<br>
+              <strong>Gesucht:</strong> $c$ pro Volumen, $l$, $l$ in Gitterkonstanten.</p>
+            <ol class="schritte">
+              <li>
+                <p><strong>Wärmekapazität pro Volumen:</strong></p>
+                $$ c = 705\,\mathrm{\frac{J}{kg\,K}} \cdot 2329\,\mathrm{\frac{kg}{m^3}} = 1{,}64 \cdot 10^6\,\mathrm{\frac{J}{m^3\,K}} . $$
+              </li>
+              <li>
+                <p><strong>Freie Weglänge</strong> aus $\Lambda = \tfrac13 c v l$:</p>
+                $$ l = \frac{3\Lambda}{c\,v} = \frac{3 \cdot 148\,\mathrm{W/(m\,K)}}{1{,}64 \cdot 10^6\,\mathrm{J/(m^3\,K)} \cdot 6000\,\mathrm{m/s}} = 4{,}5 \cdot 10^{-8}\,\mathrm{m} = 45\,\mathrm{nm} . $$
+              </li>
+              <li>
+                <p><strong>In Gitterkonstanten:</strong> $45\,\mathrm{nm}/0{,}543\,\mathrm{nm} \approx 83$.</p>
+              </li>
+              <li>
+                <p><strong>Einheitencheck:</strong> $\mathrm{W/(m\,K)}/(\mathrm{J/(m^3\,K)} \cdot \mathrm{m/s}) = (\mathrm{J/s})\,\mathrm{m^{-1}}/(\mathrm{J\,m^{-2}\,s^{-1}}) = \mathrm{m}$.</p>
+              </li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Ein Phonon läuft im Mittel rund 80 Gitterkonstanten weit, bevor es durch einen Umklapp-Prozess
+              gestreut wird. Genauere Rechnungen ergeben für die Phononen, die in Silizium tatsächlich die meiste Wärme tragen, einige hundert Nanometer:
+              Die einfache Formel zählt auch die vielen kurzwelligen Phononen mit, die kaum zur Leitung beitragen. Für Chips ist das wichtig, denn
+              Transistoren und Leiterbahnen sind kleiner als diese Weglänge, und die Wärme fließt aus ihnen schlechter ab, als die Tabellenwerte
+              vermuten lassen.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Silizium im Casimir-Bereich</h3>
+            <p>Ein sehr reiner Siliziumstab mit $2\,\mathrm{mm}$ Durchmesser wird bei $2\,\mathrm{K}$ betrieben. Die freie Weglänge ist dann durch den
+              Durchmesser begrenzt. Berechne die Wärmeleitfähigkeit.</p>
+            <p><strong>Gegeben:</strong> $\Theta_D = 645\,\mathrm{K}$, Atomdichte $n = 4{,}99 \cdot 10^{28}\,\mathrm{m^{-3}}$,
+              $k_B = 1{,}381 \cdot 10^{-23}\,\mathrm{J/K}$; $l = d = 2\,\mathrm{mm}$.<br>
+              <strong>Gesucht:</strong> $c$ nach dem $T^3$-Gesetz, $v_D$, $\Lambda$.</p>
+            <ol class="schritte">
+              <li>
+                <p><strong>Wärmekapazität pro Volumen</strong> (<a href="waermekapazitaet-gitter.html#debye">$T^3$-Gesetz</a>):</p>
+                $$ c = \frac{12\pi^4}{5}\,n\,k_B\left(\frac{T}{\Theta_D}\right)^3 = 233{,}8 \cdot 4{,}99 \cdot 10^{28}\,\mathrm{m^{-3}} \cdot 1{,}381 \cdot 10^{-23}\,\mathrm{\frac JK} \cdot \left(\frac{2}{645}\right)^3 = 4{,}8\,\mathrm{\frac{J}{m^3\,K}} . $$
+              </li>
+              <li>
+                <p><strong>Debye-Geschwindigkeit</strong> aus $\Theta_D$: $k_D = (6\pi^2 n)^{1/3} = 1{,}435 \cdot 10^{10}\,\mathrm{m^{-1}}$,
+                  $\omega_D = k_B\Theta_D/\hbar = 8{,}45 \cdot 10^{13}\,\mathrm{s^{-1}}$, also $v_D = \omega_D/k_D = 5880\,\mathrm{m/s}$.</p>
+              </li>
+              <li>
+                <p><strong>Wärmeleitfähigkeit:</strong></p>
+                $$ \Lambda = \frac13\,c\,v_D\,d = \frac13 \cdot 4{,}8\,\mathrm{\frac{J}{m^3\,K}} \cdot 5880\,\mathrm{\frac ms} \cdot 2 \cdot 10^{-3}\,\mathrm{m} = 19\,\mathrm{\frac{W}{m\,K}} . $$
+              </li>
+              <li>
+                <p><strong>Einheitencheck:</strong> $\mathrm{J/(m^3\,K)} \cdot \mathrm{m/s} \cdot \mathrm{m} = \mathrm{J/(s\,m\,K)} = \mathrm{W/(m\,K)}$.</p>
+              </li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Bei 2&nbsp;K leitet der Stab nur noch etwa ein Achtel so gut wie bei Raumtemperatur, obwohl die
+              Phononen ungestört von Wand zu Wand fliegen; es gibt einfach kaum noch Phononen. Halbiert man die Temperatur, sinkt $\Lambda$ auf ein Achtel.
+              Ein zehnmal dünnerer Stab leitet zehnmal schlechter: Im Casimir-Bereich ist die Wärmeleitfähigkeit keine Stoffkonstante mehr. Die
+              dominanten Phononen bei 2&nbsp;K haben Wellenlängen um $50\,\mathrm{nm}$; an einer polierten Oberfläche werden sie teilweise spiegelnd
+              reflektiert, und $\Lambda$ wird größer als berechnet.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Ausdehnungskoeffizienten gelten als temperaturunabhängig, wenn nichts anderes gesagt ist. Konstanten:
+            $k_B = 1{,}381 \cdot 10^{-23}\,\mathrm{J/K} = 8{,}617 \cdot 10^{-5}\,\mathrm{eV/K}$, $R = 8{,}314\,\mathrm{J/(mol\,K)}$.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1: Brücke und Tank
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Baustahl hat $\alpha_L = 1{,}2 \cdot 10^{-5}\,\mathrm{K^{-1}}$.</p>
+            <ol type="a">
+              <li>Um wie viel ändert sich die Länge einer Stahlbrücke von $500\,\mathrm{m}$ zwischen $-20\,{}^\circ\mathrm{C}$ und $+40\,{}^\circ\mathrm{C}$?</li>
+              <li>Ein Stahltank fasst bei $-20\,{}^\circ\mathrm{C}$ genau $10\,\mathrm{m^3}$. Wie viel mehr fasst er bei $+40\,{}^\circ\mathrm{C}$?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $\Delta L = \alpha_L L\,\Delta T = 1{,}2 \cdot 10^{-5}\,\mathrm{K^{-1}} \cdot 500\,\mathrm{m} \cdot 60\,\mathrm{K} = 0{,}36\,\mathrm{m}$.</p>
+              <p><strong>Teil b:</strong> Der Hohlraum dehnt sich aus wie massiver Stahl, $\alpha_V = 3\alpha_L = 3{,}6 \cdot 10^{-5}\,\mathrm{K^{-1}}$.
+                $\Delta V = 3{,}6 \cdot 10^{-5}\,\mathrm{K^{-1}} \cdot 10\,\mathrm{m^3} \cdot 60\,\mathrm{K} = 0{,}0216\,\mathrm{m^3} = 21{,}6\,\mathrm{L}$.
+                Ist der Tank mit Heizöl gefüllt, läuft er trotzdem über: Flüssigkeiten dehnen sich rund dreißigmal stärker aus.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2: Normal oder Umklapp?
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>In einer Kette mit Gitterkonstante $a$ reicht die erste Brillouin-Zone von $-\pi/a$ bis $\pi/a$. Zwei Phononen verschmelzen. Gib $k_3$ in der
+              ersten Zone an und entscheide, ob ein N- oder U-Prozess vorliegt:</p>
+            <ol type="a">
+              <li>$k_1 = 0{,}3\,\pi/a$, $k_2 = 0{,}4\,\pi/a$;</li>
+              <li>$k_1 = 0{,}7\,\pi/a$, $k_2 = 0{,}6\,\pi/a$;</li>
+              <li>$k_1 = 0{,}9\,\pi/a$, $k_2 = -0{,}5\,\pi/a$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $k_1 + k_2 = 0{,}7\,\pi/a$ liegt in der Zone: N-Prozess, $k_3 = 0{,}7\,\pi/a$, läuft weiter nach rechts.</p>
+              <p><strong>Teil b:</strong> $k_1 + k_2 = 1{,}3\,\pi/a$ liegt außerhalb. Mit $G = 2\pi/a$: $k_3 = 1{,}3\,\pi/a - 2\pi/a = -0{,}7\,\pi/a$. U-Prozess:
+                Beide Phononen liefen nach rechts, das neue läuft nach links (negative Gruppengeschwindigkeit).</p>
+              <p><strong>Teil c:</strong> $k_1 + k_2 = 0{,}4\,\pi/a$: N-Prozess, obwohl $k_1$ nahe am Rand liegt. Es kommt nur auf die Summe an.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3: Grüneisen-Parameter von Aluminium
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Aluminium bei $298\,\mathrm{K}$: $\alpha_L = 23{,}1 \cdot 10^{-6}\,\mathrm{K^{-1}}$, $B = 76\,\mathrm{GPa}$, $V_\text{m} = 10{,}0\,\mathrm{cm^3/mol}$,
+              $C_p = 24{,}2\,\mathrm{J/(mol\,K)}$.</p>
+            <ol type="a">
+              <li>Berechne $C_p - C_V$ und daraus $C_V$.</li>
+              <li>Berechne den Grüneisen-Parameter.</li>
+              <li>Um wie viel Prozent steigen die Phononenfrequenzen, wenn man Aluminium um 1&nbsp;% im Volumen zusammendrückt? Welcher Druck ist dafür
+                nötig?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $\alpha_V = 3\alpha_L = 6{,}93 \cdot 10^{-5}\,\mathrm{K^{-1}}$.
+                $C_p - C_V = \alpha_V^2 B V_\text{m} T = (6{,}93 \cdot 10^{-5})^2 \cdot 76 \cdot 10^9 \cdot 10{,}0 \cdot 10^{-6} \cdot 298\,\mathrm{J/(mol\,K)} = 1{,}09\,\mathrm{J/(mol\,K)}$,
+                also $C_V = 23{,}1\,\mathrm{J/(mol\,K)}$.</p>
+              <p><strong>Teil b:</strong> $\gamma = \alpha_V B V_\text{m}/C_V = 6{,}93 \cdot 10^{-5} \cdot 76 \cdot 10^9 \cdot 10^{-5}/23{,}1 = 2{,}28$. Mit $C_p$
+                statt $C_V$ erhielte man $2{,}18$; Literaturwerte liegen bei $2{,}2$.</p>
+              <p><strong>Teil c:</strong> $\delta\omega/\omega = -\gamma\,\delta V/V = 2{,}3 \cdot 0{,}01 = 2{,}3\,\%$. Druck: $p = B\,|\delta V|/V = 76\,\mathrm{GPa} \cdot 0{,}01 = 0{,}76\,\mathrm{GPa}$,
+                rund 7500-facher Atmosphärendruck. Die Frequenzen reagieren also stärker als das Volumen, das ist die Anharmonizität.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4: Diamant als Wärmespreizer
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Ein Laserchip gibt $100\,\mathrm{W}$ Wärme ab. Sie fließt senkrecht durch eine Platte mit der Fläche $1\,\mathrm{cm^2}$ und der Dicke
+              $0{,}5\,\mathrm{mm}$ in einen Kühlkörper.</p>
+            <ol type="a">
+              <li>Wie groß ist der Temperaturunterschied über der Platte, wenn sie aus Kupfer ($401\,\mathrm{W/(m\,K)}$) bzw. aus Diamant
+                ($2200\,\mathrm{W/(m\,K)}$) besteht?</li>
+              <li>Der Chip wird beim Betrieb auf $350\,\mathrm{K}$ warm. Wird die Diamantplatte dadurch besser oder schlechter leitend? Begründe mit den
+                Prozessen auf dieser Seite.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> Aus $P = \Lambda A\,\Delta T/L$ folgt $\Delta T = PL/(\Lambda A)$. Kupfer:
+                $100\,\mathrm{W} \cdot 5 \cdot 10^{-4}\,\mathrm{m}/(401\,\mathrm{W/(m\,K)} \cdot 10^{-4}\,\mathrm{m^2}) = 1{,}25\,\mathrm{K}$. Diamant: $0{,}23\,\mathrm{K}$.</p>
+              <p><strong>Teil b:</strong> Schlechter. Diamant ist ein Isolator, die Wärme tragen Phononen. Bei steigender Temperatur gibt es mehr Phononen
+                mit großem $k$, also mehr Umklapp-Prozesse, und die freie Weglänge sinkt. Die Wärmekapazität steigt bei Diamant zwar noch (300&nbsp;K liegt
+                weit unter $\Theta_D$), aber die Verkürzung von $l$ überwiegt: $\Lambda$ fällt oberhalb des Maximums mit steigender Temperatur. Bei Kupfer
+                tragen die Elektronen die Wärme, und $\Lambda$ ändert sich zwischen 300 und 350&nbsp;K kaum.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5: Ausdehnung im Morse-Potential
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Für Kupfer gibt es ein angepasstes Morse-Paarpotential (ein effektives Potential für den ganzen Kristall; $r_0$ ist nicht der
+              Abstand nächster Nachbarn, $2{,}556\,\text{Å}$),
+              $U(x) = D\,\bigl(1 - \mathrm{e}^{-\beta x}\bigr)^2$ mit $x = r - r_0$, $D = 0{,}343\,\mathrm{eV}$, $\beta = 1{,}359\,\text{Å}^{-1}$,
+              $r_0 = 2{,}866\,\text{Å}$.</p>
+            <ol type="a">
+              <li>Entwickle $U(x)$ bis zur dritten Ordnung und bestimme $f$ und $g$ in $U = \tfrac12 fx^2 - gx^3$.</li>
+              <li>Zeige mit $\langle x\rangle = 3gk_BT/f^2$, dass $\alpha_L = 3k_B/(4D\beta r_0)$, und berechne den Wert.</li>
+              <li>Berechne bei 300&nbsp;K die mittlere Verschiebung $\langle x\rangle$ und die mittlere Schwingungsweite $\sqrt{\langle x^2\rangle} = \sqrt{k_BT/f}$.
+                Vergleiche $\alpha_L$ mit dem Messwert $1{,}65 \cdot 10^{-5}\,\mathrm{K^{-1}}$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $1 - \mathrm{e}^{-\beta x} = \beta x - \tfrac12\beta^2x^2 + \dots$, quadriert $\beta^2x^2 - \beta^3x^3 + \dots$ Also
+                $U \approx D\beta^2x^2 - D\beta^3x^3$, das heißt $f = 2D\beta^2$, $g = D\beta^3$. Zahlen: $D = 5{,}49 \cdot 10^{-20}\,\mathrm{J}$,
+                $f = 20{,}3\,\mathrm{N/m}$, $g = 1{,}38 \cdot 10^{11}\,\mathrm{N/m^2}$.</p>
+              <p><strong>Teil b:</strong></p>
+              $$ \alpha_L = \frac{\langle x\rangle}{r_0T} = \frac{3gk_B}{f^2r_0} = \frac{3D\beta^3k_B}{4D^2\beta^4r_0} = \frac{3k_B}{4D\beta r_0}
+                 = \frac{3 \cdot 8{,}617 \cdot 10^{-5}\,\mathrm{eV/K}}{4 \cdot 0{,}343\,\mathrm{eV} \cdot 1{,}359\,\text{Å}^{-1} \cdot 2{,}866\,\text{Å}} = 4{,}8 \cdot 10^{-5}\,\mathrm{K^{-1}} . $$
+              <p><strong>Teil c:</strong> $\langle x\rangle = \alpha_L r_0 T = 4{,}8 \cdot 10^{-5} \cdot 2{,}866\,\text{Å} \cdot 300 = 0{,}042\,\text{Å}$, also 1,5&nbsp;% des
+                Abstands. $\sqrt{k_BT/f} = \sqrt{4{,}14 \cdot 10^{-21}\,\mathrm{J}/20{,}3\,\mathrm{N/m}} = 0{,}14\,\text{Å}$. Die Atome schwingen also rund
+                dreimal so weit, wie sich ihre Mitte verschiebt. Das Modell ergibt einen dreimal zu großen Ausdehnungskoeffizienten. Die Größenordnung
+                stimmt, aber im Kristall hängt jedes Atom an zwölf Nachbarn, und die Morse-Parameter beschreiben die Summe über viele Bindungen, nicht eine
+                einzelne Feder.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6: Wie viel macht C<sub>p</sub> − C<sub>V</sub> aus?
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Gemessen wird $C_p$, die Theorie liefert $C_V$.</p>
+            <ol type="a">
+              <li>Leite $C_p - C_V = \alpha_V^2 BVT$ her. Hinweis: $C_p - C_V = T\,(\partial p/\partial T)_V\,(\partial V/\partial T)_p$ (Thermodynamik).</li>
+              <li>Berechne $C_V$ bei $300\,\mathrm{K}$ für Kupfer ($\alpha_L = 16{,}5 \cdot 10^{-6}\,\mathrm{K^{-1}}$, $B = 137\,\mathrm{GPa}$,
+                $V_\text{m} = 7{,}11\,\mathrm{cm^3/mol}$, $C_p = 24{,}44\,\mathrm{J/(mol\,K)}$) und für Blei ($28{,}9 \cdot 10^{-6}\,\mathrm{K^{-1}}$, $46\,\mathrm{GPa}$,
+                $18{,}27\,\mathrm{cm^3/mol}$, $26{,}65\,\mathrm{J/(mol\,K)}$). Vergleiche mit $3R$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> Mit $(\partial V/\partial T)_p = \alpha_V V$ und $(\partial p/\partial T)_V = -(\partial p/\partial V)_T(\partial V/\partial T)_p = (B/V)\,\alpha_V V = \alpha_V B$
+                folgt $C_p - C_V = T \cdot \alpha_V B \cdot \alpha_V V = \alpha_V^2 BVT$. Weil $\alpha_V^2$ eingeht, ist der Unterschied eine Folge der
+                Anharmonizität.</p>
+              <p><strong>Teil b:</strong> Kupfer: $\alpha_V = 4{,}95 \cdot 10^{-5}\,\mathrm{K^{-1}}$,
+                $C_p - C_V = (4{,}95 \cdot 10^{-5})^2 \cdot 137 \cdot 10^9 \cdot 7{,}11 \cdot 10^{-6} \cdot 300\,\mathrm{J/(mol\,K)} = 0{,}72\,\mathrm{J/(mol\,K)}$,
+                $C_V = 23{,}72\,\mathrm{J/(mol\,K)}$, das ist $0{,}95 \cdot 3R$ und passt zum Debye-Wert $0{,}94 \cdot 3R$. Blei: $\alpha_V = 8{,}67 \cdot 10^{-5}\,\mathrm{K^{-1}}$,
+                $C_p - C_V = 1{,}90\,\mathrm{J/(mol\,K)}$, $C_V = 24{,}75\,\mathrm{J/(mol\,K)} = 0{,}99 \cdot 3R$.</p>
+              <p><strong>Zum Nachdenken:</strong> Blei liegt mit $C_p$ deutlich über dem Wert von Dulong und Petit. Nach Abzug von $C_p - C_V$ stimmt es fast genau mit
+                dem Debye-Wert $0{,}994 \cdot 3R$ bei $T \approx 3\,\Theta_D$ überein. Die scheinbare Verletzung der Regel in der Messung ist also eine Folge
+                der Wärmeausdehnung.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

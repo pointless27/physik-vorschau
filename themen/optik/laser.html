@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grundlagen des Lasers</title>
+  <meta name="description" content="Wie ein Laser funktioniert: Absorption, spontane und stimulierte Emission, Einstein-Koeffizienten, Besetzungsinversion, Drei- und Vier-Niveau-System, Resonator und Laserschwelle, longitudinale Moden und Etalon, Gaußstrahl mit Rayleigh-Länge und Divergenz, Helium-Neon-Laser und andere Lasertypen, kurze Pulse.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/laser.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "E_1": "Energie des unteren Niveaus",
+    "E_2": "Energie des oberen Niveaus",
+    "N_1": "Besetzungsdichte des unteren Niveaus",
+    "N_2": "Besetzungsdichte des oberen Niveaus",
+    "N": "Gesamtdichte der aktiven Atome",
+    "g_1": "Entartungsgrad (statistisches Gewicht) des unteren Niveaus",
+    "g_2": "Entartungsgrad (statistisches Gewicht) des oberen Niveaus",
+    "A_21": "Einstein-Koeffizient der spontanen Emission",
+    "B_21": "Einstein-Koeffizient der stimulierten Emission",
+    "B_12": "Einstein-Koeffizient der Absorption",
+    "w": "spektrale Energiedichte des Strahlungsfeldes",
+    "h": "Plancksches Wirkungsquantum",
+    "ν": "Frequenz des Lichts",
+    "ν_0": "Mittenfrequenz des Übergangs",
+    "ν_m": "Frequenz der m-ten Resonatormode",
+    "ν_D": "Dopplerbreite der Linie (Halbwertsbreite)",
+    "k_B": "Boltzmann-Konstante",
+    "T": "Temperatur",
+    "c": "Lichtgeschwindigkeit",
+    "c_0": "Lichtgeschwindigkeit im Vakuum",
+    "τ": "Lebensdauer des oberen Laserniveaus",
+    "I": "Intensität",
+    "I_0": "Intensität am Anfang bzw. in der Strahlmitte",
+    "z": "Ort längs der Strahlachse",
+    "σ": "Wirkungsquerschnitt der stimulierten Emission",
+    "g": "Verstärkungskoeffizient (pro Länge)",
+    "g_th": "Verstärkungskoeffizient an der Schwelle",
+    "α_V": "Verluste im Medium pro Länge",
+    "R_1": "Reflexionsgrad des ersten Spiegels bzw. Krümmungsradius",
+    "R_2": "Reflexionsgrad des Auskoppelspiegels bzw. Krümmungsradius",
+    "R": "Krümmungsradius der Wellenfront",
+    "L": "Resonatorlänge",
+    "n": "Brechzahl",
+    "m": "ganze Zahl (Ordnung der Mode)",
+    "λ": "Wellenlänge",
+    "λ_0": "Wellenlänge im Vakuum",
+    "w_0": "Strahlradius an der Taille",
+    "z_R": "Rayleigh-Länge",
+    "θ": "halber Divergenzwinkel des Strahls",
+    "ζ": "Gouy-Phase",
+    "ρ": "Abstand von der Strahlachse",
+    "k": "Wellenzahl 2π/λ",
+    "E": "elektrisches Feld",
+    "E_0": "Amplitude des elektrischen Feldes",
+    "q": "komplexer Strahlparameter",
+    "A": "Element der ABCD-Matrix",
+    "B": "Element der ABCD-Matrix",
+    "C": "Element der ABCD-Matrix",
+    "D": "Element der ABCD-Matrix",
+    "M": "Strahlqualitätsfaktor (M² = 1 beim idealen Gaußstrahl)",
+    "P": "Leistung",
+    "f": "Brennweite der Linse",
+    "W_p": "Pumprate pro Atom im Grundzustand",
+    "e": "Eulersche Zahl",
+    "i": "imaginäre Einheit",
+    "π": "Kreiszahl",
+    "μ": "Vorsilbe Mikro, ein Millionstel"
+  }
+  </script>
+</head>
+<body data-thema="laser">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Grundlagen des <span class="betont">Lasers</span></h1>
+        <p class="untertitel">Wie Licht sich selbst verstärkt, warum der Strahl so schmal und so einfarbig ist und was zwei Spiegel damit zu tun haben.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Ein Laserpointer mit einem Milliwatt zeichnet noch an einer hundert Meter entfernten Wand einen
+            scharfen Punkt. Eine Taschenlampe mit tausendmal mehr Leistung schafft das nicht, ihr Licht verteilt sich
+            in einem breiten Kegel und enthält alle Farben durcheinander. Laserlicht hat dagegen eine einzige Farbe,
+            läuft fast genau parallel, und seine Wellen schwingen über weite Strecken im Gleichtakt. Wie kommt das
+            zustande?</p>
+
+          <p>Atome senden Licht aus, wenn ein Elektron von einem höheren Energieniveau auf ein tieferes springt.
+            Normalerweise tut es das von selbst, zu einem zufälligen Zeitpunkt und in eine zufällige Richtung: Das
+            ist <strong>spontane Emission</strong>, und so leuchten Glühlampe und Sonne. Albert Einstein erkannte
+            1917, dass es noch einen zweiten Weg gibt. Trifft ein Lichtteilchen passender Energie auf ein angeregtes
+            Atom, kann es den Sprung auslösen. Dann entsteht ein zweites Lichtteilchen, das dem ersten in allem gleicht:
+            gleiche Farbe, gleiche Richtung, gleiche Phase. Diese <strong>stimulierte Emission</strong> wirkt wie ein
+            Kopierer für Licht. Laser steht für <em>Light Amplification by Stimulated Emission of Radiation</em>.</p>
+
+          <p>Einen Haken gibt es: Ein Atom im unteren Zustand schluckt dasselbe Licht wieder. Verstärkt wird nur,
+            wenn mehr Atome oben sitzen als unten. Im Normalfall ist es genau umgekehrt. Man muss dem Material also
+            ständig Energie zuführen, es <em>pumpen</em>, mit einer Blitzlampe, einem anderen Laser, einer
+            Gasentladung oder elektrischem Strom. Erst dann herrscht die <strong>Besetzungsinversion</strong>, die ein
+            Laser braucht.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 176" role="img" aria-label="Prinzipaufbau eines Lasers: Zwischen einem vollständig reflektierenden Spiegel links und einem teildurchlässigen Spiegel rechts liegt das aktive Medium. Eine Pumpe führt ihm von außen Energie zu. Das Licht läuft zwischen den Spiegeln hin und her, ein kleiner Teil tritt rechts als Laserstrahl aus."><defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb1k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb1s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs><path class="flaeche" d="M84 62L256 62L256 104L84 104Z" style="fill-opacity:0.12"/><path class="kurve duenn" d="M84 62L256 62L256 104L84 104L84 62" fill="none"/><path class="kurve" d="M40 48L40 118" fill="none" style="stroke-width:5"/><path class="kurve" d="M298 48L298 118" fill="none" style="stroke-width:5;stroke-dasharray:6 3"/><path class="kurve blau" d="M44 76L294 76" fill="none" style="stroke-width:2" marker-end="url(#pfeil-abb1)"/><path class="kurve blau" d="M294 90L44 90" fill="none" style="stroke-width:2" marker-end="url(#pfeil-abb1)"/><path class="kurve blau" d="M302 83L352 83" fill="none" style="stroke-width:3" marker-end="url(#pfeil-abb1)"/><path class="kurve kupfer" d="M120 26L120 58" fill="none" style="stroke-width:1.6" marker-end="url(#pfeil-abb1k)"/><path class="kurve kupfer" d="M120 140L120 108" fill="none" style="stroke-width:1.6" marker-end="url(#pfeil-abb1k)"/><path class="kurve kupfer" d="M170 26L170 58" fill="none" style="stroke-width:1.6" marker-end="url(#pfeil-abb1k)"/><path class="kurve kupfer" d="M170 140L170 108" fill="none" style="stroke-width:1.6" marker-end="url(#pfeil-abb1k)"/><path class="kurve kupfer" d="M220 26L220 58" fill="none" style="stroke-width:1.6" marker-end="url(#pfeil-abb1k)"/><path class="kurve kupfer" d="M220 140L220 108" fill="none" style="stroke-width:1.6" marker-end="url(#pfeil-abb1k)"/><text x="170" y="18" class="klein kupfer" text-anchor="middle">Pumpe: Licht, Strom oder Gasentladung</text><text x="170" y="100" class="klein halo" text-anchor="middle">aktives Medium</text><text x="40" y="134" class="klein" text-anchor="middle">Spiegel</text><text x="40" y="147" class="klein" text-anchor="middle">100 %</text><text x="298" y="134" class="klein" text-anchor="end">Auskoppel-</text><text x="298" y="147" class="klein" text-anchor="end">spiegel 98 %</text><text x="352" y="104" class="klein blau" text-anchor="end">Laser-</text><text x="352" y="117" class="klein blau" text-anchor="end">strahl</text><text x="170" y="168" class="klein" text-anchor="middle">Resonatorlänge L</text><path class="achse" d="M44 158L294 158" fill="none" marker-start="url(#pfeil-abb1s)" marker-end="url(#pfeil-abb1s)"/></svg>
+            <figcaption>Abb. 1: Aufbau eines Lasers. Das gepumpte aktive Medium liegt zwischen zwei Spiegeln. Licht, das
+              längs der Achse läuft, wird bei jedem Durchgang verstärkt. Der rechte Spiegel lässt einen kleinen Teil
+              durch, das ist der Laserstrahl.</figcaption>
+          </figure>
+
+          <p>Der zweite Baustein sind zwei Spiegel an den Enden (Abb. 1). Ein spontan ausgesandtes Lichtteilchen, das
+            zufällig genau längs der Achse fliegt, läuft hin und her und wird bei jedem Durchgang durch stimulierte
+            Emission vervielfacht. Alles, was schräg fliegt, verlässt den Aufbau nach kurzer Zeit. So wächst eine
+            einzige, gerichtete Welle, und einer der Spiegel lässt ein paar Prozent davon als Strahl hinaus. Weil die
+            Welle zwischen den Spiegeln eine stehende Welle bilden muss, passen nur bestimmte Wellenlängen hinein:
+            Das macht das Licht so einfarbig.</p>
+
+          <div class="alltag">
+            <span class="titel">Laser im Alltag und die Augen</span>
+            <p>Laser lesen an der Supermarktkasse Strichcodes, tragen in Glasfasern das Internet, schneiden Bleche,
+              messen Entfernungen und formen in der Augenklinik die Hornhaut. Ein Laserpointer ist aber kein Spielzeug.
+              Die Augenlinse bündelt seinen parallelen Strahl auf einen Fleck von wenigen Mikrometern. Auf der Netzhaut
+              ist das Licht dann rund 35-mal so intensiv wie beim direkten Blick in die Sonne (Beispiel 1).</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Ein Laser verstärkt Licht durch stimulierte Emission: Ein Lichtteilchen löst die Aussendung eines
+              gleichen Lichtteilchens aus. Dazu müssen mehr Atome im oberen als im unteren Zustand sein; diese
+              Besetzungsinversion erzeugt das Pumpen. Zwei Spiegel schicken das Licht immer wieder durch das Medium und
+              wählen Richtung und Wellenlänge aus. Laserlicht ist einfarbig, gerichtet und kohärent.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>Ein Laser besteht aus drei Teilen: einem aktiven Medium, das Licht verstärken kann, einer Pumpe, die es
+            dazu in einen Zustand fern vom thermischen Gleichgewicht bringt, und einem Resonator, der das Licht
+            zurückkoppelt. Diese Seite behandelt die Teile der Reihe nach und danach das Licht, das herauskommt.
+            Hilfreich sind <a href="interferenz.html#vielstrahl">Fabry-Pérot-Resonatoren</a> und
+            <a href="kohaerenz.html">Kohärenz</a>.</p>
+
+          <h2 id="eigenschaften">Was Laserlicht besonders macht</h2>
+          <div class="tabelle-huelle">
+            <table>
+              <thead>
+                <tr><th>Eigenschaft</th><th>Typische Werte</th><th>Wofür</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>schmalbandig</td><td>HeNe einmodig $\Delta\nu \approx 1\,\mathrm{MHz}$ bei $\nu = 4{,}7\cdot 10^{14}\,\mathrm{Hz}$; stabilisierte Laser unter $1\,\mathrm{Hz}$</td><td>Spektroskopie, Atomuhren</td></tr>
+                <tr><td>kohärent</td><td>Kohärenzlänge $c/\Delta\nu$: $300\,\mathrm{m}$ bei $1\,\mathrm{MHz}$</td><td>Interferometrie, Gravitationswellendetektoren</td></tr>
+                <tr><td>gerichtet</td><td>Divergenz $\theta = \lambda/(\pi w_0)$, unter $1\,\mathrm{mrad}$</td><td>Vermessung, Abstand zum Mond</td></tr>
+                <tr><td>kurz gepulst</td><td>Femtosekunden, Rekord einige zehn Attosekunden</td><td>Zeitlupe für Moleküle und Elektronen</td></tr>
+                <tr><td>intensiv</td><td>fokussiert über $10^{22}\,\mathrm{W/cm^2}$ bei den stärksten Anlagen</td><td>Plasmaphysik, Teilchenbeschleunigung</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="einstein">Absorption und Emission: Einstein-Koeffizienten</h2>
+          <p>Betrachte Atome mit zwei Niveaus $E_1 \lt E_2$, Besetzungsdichten $N_1$ und $N_2$, in einem Strahlungsfeld
+            mit der spektralen Energiedichte $w(\nu)$ bei $h\nu = E_2 - E_1$. Drei Prozesse ändern die Besetzung
+            (Abb. 2): Absorption mit der Rate $B_{12}\,w\,N_1$, stimulierte Emission mit $B_{21}\,w\,N_2$ und spontane
+            Emission mit $A_{21}\,N_2$. Die Vorlesung schreibt die Indizes mit $k$ für unten und $i$ für oben.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 176" role="img" aria-label="Absorption, spontane Emission und stimulierte Emission in einem System mit zwei Energieniveaus. Bei der Absorption hebt ein Photon das Atom an. Bei der spontanen Emission fällt es von selbst zurück und sendet ein Photon in eine zufällige Richtung. Bei der stimulierten Emission löst ein eintreffendes Photon den Übergang aus, und zwei gleiche Photonen fliegen in dieselbe Richtung weiter."><defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs><path class="kurve" d="M44 58L104 58" fill="none" style="stroke-width:2"/><path class="kurve" d="M44 118L104 118" fill="none" style="stroke-width:2"/><text x="74" y="150" class="klein" text-anchor="middle">Absorption</text><text x="74" y="166" class="klein blau" text-anchor="middle">B<tspan dy="3" style="font-size:8.5px">12</tspan> w</text><text x="38" y="62" class="klein" text-anchor="end">E<tspan dy="3" style="font-size:8.5px">2</tspan></text><text x="38" y="122" class="klein" text-anchor="end">E<tspan dy="3" style="font-size:8.5px">1</tspan></text><path class="kurve blau" d="M10 88L11.2 90.6L12.4 91.5L13.6 90.1L15.4 85.9L16.6 84.5L17.8 85.4L20.2 90.6L21.4 91.5L22.6 90.1L24.4 85.9L25.6 84.5L26.8 85.4L29.2 90.6L30.4 91.5L31.6 90.1L33.4 85.9L34.6 84.5L35.8 85.4L38.2 90.6L39.4 91.5L40.6 90.1L42.4 85.9L43.6 84.5L44.8 85.4L47.2 90.6L48.4 91.5L49.6 90.1L51.4 85.9L52.6 84.5L53.8 85.4L56.2 90.6L57.4 91.5L58 91" fill="none" style="stroke-width:1.4"/><path class="kurve blau" d="M58 88L64 88" fill="none" style="stroke-width:1.4" marker-end="url(#pfeil-abb2)"/><circle cx="86" cy="118" r="4" class="punkt"/><circle cx="86" cy="58" r="4" class="kurve duenn" fill="none"/><path class="kurve duenn" d="M86 111L86 66" fill="none" style="stroke-dasharray:3 3" marker-end="url(#pfeil-abb2s)"/><path class="kurve" d="M164 58L224 58" fill="none" style="stroke-width:2"/><path class="kurve" d="M164 118L224 118" fill="none" style="stroke-width:2"/><text x="194" y="150" class="klein" text-anchor="middle">spontane Emission</text><text x="194" y="166" class="klein blau" text-anchor="middle">A<tspan dy="3" style="font-size:8.5px">21</tspan></text><circle cx="182" cy="58" r="4" class="punkt"/><circle cx="182" cy="118" r="4" class="kurve duenn" fill="none"/><path class="kurve duenn" d="M182 65L182 110" fill="none" style="stroke-dasharray:3 3" marker-end="url(#pfeil-abb2s)"/><path class="kurve blau" d="M192 82L194.8 82.7L195.8 82.7L196.2 82.3L195.8 80.3L193.7 76.2L193.5 74.5L195.3 74.4L199.7 75.6L201.7 75.6L201.8 74.1L199.2 68.8L199 67.9L199.4 67.4L201.4 67.5L205.8 68.7L207.5 68.4L207.3 66.7L205.1 62.6L204.7 60.7L205.2 60.3L206.2 60.3L211.9 61.7L212.8 61.7L213.2 61.2L212.7 59.2L210.6 55.2L210.3 54.2L210.5 53.5L212.3 53.4L216.7 54.6L218.7 54.5L218.9 54L218.7 53L216.1 47.8L216 46.9L216.4 46.4L218.4 46.5L222.8 47.7L224.5 47.4L224.2 45.6L222.1 41.5L221.7 39.6L223.3 39.3L228.9 40.7L229.8 40.6L230.2 40.2L229.6 38.1L227.5 34.1L227.5 32.5" fill="none" style="stroke-width:1.4"/><path class="kurve blau" d="M230.2 34.7L234 30" fill="none" style="stroke-width:1.4" marker-end="url(#pfeil-abb2)"/><path class="kurve" d="M284 58L344 58" fill="none" style="stroke-width:2"/><path class="kurve" d="M284 118L344 118" fill="none" style="stroke-width:2"/><text x="314" y="150" class="klein" text-anchor="middle">stimulierte Emission</text><text x="314" y="166" class="klein blau" text-anchor="middle">B<tspan dy="3" style="font-size:8.5px">21</tspan> w</text><circle cx="314" cy="58" r="4" class="punkt"/><circle cx="314" cy="118" r="4" class="kurve duenn" fill="none"/><path class="kurve duenn" d="M314 65L314 110" fill="none" style="stroke-dasharray:3 3" marker-end="url(#pfeil-abb2s)"/><path class="kurve blau" d="M250 80L251.2 82.6L252.4 83.5L253.6 82L255.4 77.9L256.6 76.5L257.2 76.7L257.8 77.5L260.2 82.7L260.8 83.4L261.4 83.5L262.7 82L264.5 77.8L265.7 76.5L266.3 76.7L266.9 77.5L269.3 82.7L269.9 83.4L270.5 83.5L271.7 81.9L273.5 77.8L274.7 76.5L275.9 77.6L278.3 82.8L278.9 83.4L279.5 83.4L280.7 81.8L282.5 77.7L283.1 76.8L283.7 76.5L284.9 77.6L287.3 82.8L288 83.4L288.6 83.4L289.8 81.7L291.6 77.6L292.8 76.5L293.4 76.8L294 77.7L296.4 82.9L297 83.4L297.6 83.4L298.8 81.7L300 78.8" fill="none" style="stroke-width:1.4"/><path class="kurve blau" d="M300 80L306 80" fill="none" style="stroke-width:1.4" marker-end="url(#pfeil-abb2)"/><path class="kurve blau" d="M322 80L323.2 82.6L324.3 83.5L325.5 82.2L327.8 77.2L328.4 76.6L329 76.6L330.2 78.1L331.9 82.1L333.1 83.5L334.3 82.6L336.6 77.5L337.8 76.5L338.4 76.8L339 77.7L341.3 82.7L341.9 83.4L342.5 83.5L343.6 82L345.4 78L346.6 76.5L347.1 76.6L347.7 77.3L350.1 82.4L350.6 83.2L351.2 83.5L352.4 82.4L354.7 77.3L355.9 76.5L357.1 77.9L358.8 81.9L360 83.4" fill="none" style="stroke-width:1.4"/><path class="kurve blau" d="M360 80L366 80" fill="none" style="stroke-width:1.4" marker-end="url(#pfeil-abb2)"/><path class="kurve blau" d="M322 96L323.2 98.6L324.3 99.5L325.5 98.2L327.8 93.2L328.4 92.6L329 92.6L330.2 94.1L331.9 98.1L333.1 99.5L334.3 98.6L336.6 93.5L337.8 92.5L338.4 92.8L339 93.7L341.3 98.7L341.9 99.4L342.5 99.5L343.6 98L345.4 94L346.6 92.5L347.1 92.6L347.7 93.3L350.1 98.4L350.6 99.2L351.2 99.5L352.4 98.4L354.7 93.3L355.9 92.5L357.1 93.9L358.8 97.9L360 99.4" fill="none" style="stroke-width:1.4"/><path class="kurve blau" d="M360 96L366 96" fill="none" style="stroke-width:1.4" marker-end="url(#pfeil-abb2)"/></svg>
+            <figcaption>Abb. 2: Die drei Strahlungsprozesse im Zwei-Niveau-System. Absorption und stimulierte Emission
+              brauchen ein eintreffendes Photon, ihre Raten sind proportional zu $w$. Das stimuliert erzeugte Photon
+              stimmt in Frequenz, Richtung, Phase und Polarisation mit dem auslösenden überein. Spontane Photonen
+              fliegen in beliebige Richtungen.</figcaption>
+          </figure>
+
+          <p>Die drei Koeffizienten hängen zusammen. Einstein fand das 1917 mit einem Gedankenexperiment: Im
+            thermischen Gleichgewicht bei der Temperatur $T$ müssen sich Auf- und Abwärtsübergänge die Waage halten,</p>
+          $$ B_{12}\,w\,N_1 = A_{21}\,N_2 + B_{21}\,w\,N_2 , $$
+          <p>die Besetzungen folgen der Boltzmann-Verteilung $N_2/N_1 = (g_2/g_1)\,e^{-h\nu/k_\text{B}T}$ mit den
+            Entartungsgraden $g_1$, $g_2$, und $w$ muss das Plancksche Strahlungsgesetz sein. Löst man nach $w$ auf,</p>
+          $$ w(\nu) = \frac{A_{21}/B_{21}}{\dfrac{g_1 B_{12}}{g_2 B_{21}}\,e^{h\nu/k_\text{B}T} - 1}
+             \overset{!}{=} \frac{8\pi h\nu^3}{c^3}\,\frac{1}{e^{h\nu/k_\text{B}T} - 1} , $$
+          <p>so stimmt das für alle Temperaturen nur, wenn beide Brüche gleich gebaut sind (Aufgabe 5):</p>
+
+          <div class="merkkasten">
+            <span class="titel">Einstein-Relationen</span>
+            <p>$$ g_1 B_{12} = g_2 B_{21}, \qquad \frac{A_{21}}{B_{21}} = \frac{8\pi h\nu^3}{c^3} $$
+              Ohne Entartung ist $B_{12} = B_{21}$: Absorption und stimulierte Emission sind gleich wahrscheinlich.
+              Spontane Emission wird zu hohen Frequenzen hin mit $\nu^3$ immer wichtiger.</p>
+          </div>
+
+          <p>Im Gleichgewicht ist das Verhältnis von spontaner zu stimulierter Emission
+            $A_{21}/(B_{21}w) = e^{h\nu/k_\text{B}T} - 1$. Für rotes Licht bei Zimmertemperatur sind das $10^{33}$, selbst im
+            Sonnenlicht noch $49$. Stimulierte Emission spielt in der Natur also praktisch keine Rolle. Bei
+            Mikrowellen ist es umgekehrt, darum funktionierte der erste Verstärker dieser Art 1954 mit Mikrowellen, der
+            <em>Maser</em>. Den Faktor $\nu^3$ spürt man bei sehr kurzen Wellenlängen: Röntgenlaser brauchen enorme
+            Pumpleistungen, weil die spontane Emission die Inversion fast sofort wieder abbaut.</p>
+
+          <h2 id="inversion">Verstärkung und Besetzungsinversion</h2>
+          <p>Ein schmalbandiger Strahl der Intensität $I$ läuft in $z$-Richtung durch das Medium. Stimulierte Emission
+            fügt Photonen in seine Richtung hinzu, Absorption entfernt welche; die spontane Emission verteilt sich auf
+            alle Richtungen und trägt zum Strahl nichts bei. Mit dem Wirkungsquerschnitt $\sigma$ der stimulierten
+            Emission, der proportional zu $B_{21}$ und zur Linienform ist, gilt</p>
+          $$ \frac{\mathrm{d}I}{\mathrm{d}z} = \sigma\left(N_2 - \frac{g_2}{g_1}\,N_1\right) I = g\,I
+             \quad\Rightarrow\quad I(z) = I_0\,e^{gz} . $$
+          <p>Im thermischen Gleichgewicht ist die Klammer negativ, und $g$ ist ein Absorptionskoeffizient; das ist das
+            Lambert-Beersche Gesetz. Verstärkung ($g \gt 0$) gibt es nur bei <strong>Besetzungsinversion</strong>,
+            $N_2/g_2 \gt N_1/g_1$. Formal entspräche das in der Boltzmann-Verteilung einer negativen Temperatur. Durch
+            Heizen ist sie nicht zu erreichen, denn selbst bei $T \to \infty$ wird $N_2/N_1$ nur $g_2/g_1$
+            (Aufgabe 2).</p>
+
+          <p>Auch optisches Pumpen auf dem Laserübergang selbst hilft nicht. Mit $g_1 = g_2$ und der Ratengleichung
+            $\dot N_2 = B_{12}w\,(N_1 - N_2) - A_{21}N_2$ folgt im stationären Zustand</p>
+          $$ \frac{N_2}{N_1} = \frac{B_{12}w}{B_{12}w + A_{21}} \lt 1 . $$
+          <p>Bei beliebig starkem Pumpen nähern sich beide Besetzungen nur an, das Medium wird durchsichtig, aber nicht
+            verstärkend. Ein Laser braucht darum mindestens drei Niveaus.</p>
+
+          <h2 id="niveaus">Drei- und Vier-Niveau-Systeme</h2>
+          <p>Im <strong>Drei-Niveau-System</strong> (Abb. 3 links) hebt die Pumpe Atome vom Grundzustand 1 in ein
+            breites Niveau 3. Von dort fallen sie strahlungslos und schnell in das langlebige Niveau 2, das obere
+            Laserniveau. Der Laserübergang führt zurück in den Grundzustand. Weil zu Beginn alle Atome unten sind, muss
+            man (bei gleichen Entartungsgraden) mehr als die Hälfte von ihnen hinaufpumpen, bevor überhaupt Verstärkung einsetzt. So arbeitet der
+            Rubinlaser, mit dem Theodore Maiman 1960 das erste Laserlicht erzeugte (Aufgabe 6).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 206" role="img" aria-label="Links ein Drei-Niveau-System: Die Pumpe hebt Atome vom Grundzustand in ein breites Niveau 3, von dort fallen sie schnell in das langlebige Niveau 2, der Laserübergang führt zurück in den Grundzustand. Rechts ein Vier-Niveau-System: Der Laserübergang endet in einem Niveau 1 über dem Grundzustand, das sich schnell leert."><defs><marker id="pfeil-abb3k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb3b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb3s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs><path class="flaeche" d="M42 34L122 34L122 46L42 46Z" style="fill-opacity:0.25"/><path class="kurve" d="M42 40L122 40" fill="none" style="stroke-width:2"/><text x="127" y="44" class="klein" text-anchor="start">3</text><path class="kurve" d="M42 84L122 84" fill="none" style="stroke-width:2"/><text x="127" y="88" class="klein" text-anchor="start">2</text><path class="kurve" d="M42 170L122 170" fill="none" style="stroke-width:2"/><text x="127" y="174" class="klein" text-anchor="start">1</text><path class="kurve kupfer" d="M56 168L56 46" fill="none" style="stroke-width:2" marker-end="url(#pfeil-abb3k)"/><path class="kurve duenn" d="M78 46L92 80" fill="none" style="stroke-dasharray:3 3" marker-end="url(#pfeil-abb3s)"/><path class="kurve blau" d="M104 88L104 166" fill="none" style="stroke-width:2.6" marker-end="url(#pfeil-abb3b)"/><text x="52" y="112" class="klein kupfer" text-anchor="end">Pumpe</text><text x="96" y="58" class="klein" text-anchor="start">schnell</text><text x="110" y="132" class="klein blau" text-anchor="start">Laser</text><text x="82" y="198" class="klein" text-anchor="middle">Drei-Niveau-System (Rubin)</text><path class="flaeche" d="M222 34L302 34L302 46L222 46Z" style="fill-opacity:0.25"/><path class="kurve" d="M222 40L302 40" fill="none" style="stroke-width:2"/><text x="307" y="44" class="klein" text-anchor="start">3</text><path class="kurve" d="M222 84L302 84" fill="none" style="stroke-width:2"/><text x="307" y="88" class="klein" text-anchor="start">2</text><path class="kurve" d="M222 140L302 140" fill="none" style="stroke-width:2"/><text x="307" y="144" class="klein" text-anchor="start">1</text><path class="kurve" d="M222 170L302 170" fill="none" style="stroke-width:2"/><text x="307" y="174" class="klein" text-anchor="start">0</text><path class="kurve kupfer" d="M236 168L236 46" fill="none" style="stroke-width:2" marker-end="url(#pfeil-abb3k)"/><path class="kurve duenn" d="M258 46L272 80" fill="none" style="stroke-dasharray:3 3" marker-end="url(#pfeil-abb3s)"/><path class="kurve blau" d="M284 88L284 136" fill="none" style="stroke-width:2.6" marker-end="url(#pfeil-abb3b)"/><path class="kurve duenn" d="M268 143L268 166" fill="none" style="stroke-dasharray:3 3" marker-end="url(#pfeil-abb3s)"/><text x="232" y="112" class="klein kupfer" text-anchor="end">Pumpe</text><text x="276" y="58" class="klein" text-anchor="start">schnell</text><text x="290" y="116" class="klein blau" text-anchor="start">Laser</text><text x="264" y="158" class="klein" text-anchor="end">schnell</text><text x="262" y="198" class="klein" text-anchor="middle">Vier-Niveau-System (Nd:YAG)</text></svg>
+            <figcaption>Abb. 3: Pumpschemata. Links: Der Laserübergang endet im Grundzustand, der anfangs voll besetzt
+              ist. Rechts: Er endet in Niveau 1, das sich schnell in den Grundzustand leert. Schon wenige Atome in
+              Niveau 2 reichen dann für Inversion.</figcaption>
+          </figure>
+
+          <p>Im <strong>Vier-Niveau-System</strong> (Abb. 3 rechts) endet der Laserübergang in einem Niveau 1, das
+            deutlich über dem Grundzustand liegt und sich schnell leert. Es ist praktisch immer leer, und jedes Atom in
+            Niveau 2 trägt zur Inversion bei. Die Schwelle ist viel niedriger, deshalb sind fast alle heutigen Laser
+            Vier-Niveau-Systeme, zum Beispiel der Neodym-YAG-Laser und der Helium-Neon-Laser. Ein gutes oberes
+            Laserniveau ist langlebig (beim Neodym etwa $0{,}2\,\mathrm{ms}$, beim Rubin $3\,\mathrm{ms}$), damit sich dort genug
+            Atome sammeln.</p>
+
+          <h2 id="resonator">Resonator und Laserschwelle</h2>
+          <p>Die Spiegel mit den Reflexionsgraden $R_1$ und $R_2$ schicken das Licht immer wieder durch das Medium der
+            Länge $L$. Nach einem Umlauf ist die Intensität mit $R_1R_2\,e^{2(g - \alpha_\text{V})L}$ multipliziert, wobei
+            $\alpha_\text{V}$ die Verluste im Medium (Streuung, Fenster) zusammenfasst. Die Schwingung setzt ein, sobald ein
+            Umlauf mindestens so viel gewinnt, wie er verliert:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Laserschwelle</span>
+            <p>$$ R_1R_2\,e^{2(g - \alpha_\text{V})L} = 1 \quad\Leftrightarrow\quad g_\text{th} = \alpha_\text{V} + \frac{1}{2L}\,\ln\frac{1}{R_1R_2} $$
+              Unterhalb von $g_\text{th}$ leuchtet das Medium nur spontan, oberhalb wächst die Welle im Resonator an.</p>
+          </div>
+
+          <p>Oberhalb der Schwelle wächst die Intensität nicht endlos. Je stärker das Feld, desto schneller baut die
+            stimulierte Emission die Inversion ab, bis $g$ genau auf $g_\text{th}$ sinkt. Diese <em>Gewinnsättigung</em>
+            hält den Laser stabil: Mehr Pumpleistung erhöht nicht die Inversion, sondern die Zahl der Photonen im
+            Resonator. Die Ausgangsleistung steigt darum oberhalb der Schwelle ungefähr linear mit der Pumpleistung.</p>
+
+          <p>Ebene Spiegel sind empfindlich: Schon eine winzige Verkippung lässt den Strahl nach einigen Umläufen aus
+            dem Resonator laufen. Gekrümmte Spiegel halten ihn zusammen. Bezeichnen $R_1$, $R_2$ jetzt ihre Krümmungsradien (nicht die Reflexionsgrade), so gelingt das, wenn
+            $0 \le (1 - L/R_1)(1 - L/R_2) \le 1$ ist. Ein solcher <em>stabiler Resonator</em> formt das Licht zu einem
+            Gaußstrahl, der unten beschrieben ist.</p>
+
+          <h3 id="moden">Longitudinale Moden</h3>
+          <p>Im Resonator muss eine stehende Welle entstehen. Wie bei einem
+            <a href="interferenz.html#vielstrahl">Fabry-Pérot-Interferometer</a> passt dann eine ganze Zahl $m$ halber
+            Wellenlängen in die optische Länge $nL$. Die erlaubten Frequenzen sind</p>
+          $$ \nu_m = m\,\frac{c_0}{2nL}, \qquad \Delta\nu = \nu_{m+1} - \nu_m = \frac{c_0}{2nL} . $$
+          <p>Für $L = 30\,\mathrm{cm}$ und $n = 1$ ist $\Delta\nu = 500\,\mathrm{MHz}$, und $m$ ist knapp eine Million. Das Medium
+            verstärkt aber in einem ganzen Frequenzband. In einem Gas ist es durch den
+            Doppler-Effekt verbreitert, beim Neon des HeNe-Lasers auf etwa $1{,}5\,\mathrm{GHz}$ (Beispiel 2). Alle Moden, bei
+            denen die Verstärkung über der Schwelle liegt, schwingen an (Abb. 4). Ein Laser ohne weitere Maßnahmen
+            schwingt darum meist auf mehreren Moden gleichzeitig.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 214" role="img" aria-label="Verstärkung des aktiven Mediums über der Frequenz als Glockenkurve, darunter die gestrichelte Schwelle. Die Resonatormoden liegen im festen Abstand c durch 2L. Nur die Moden, bei denen die Verstärkung über der Schwelle liegt, schwingen an."><defs><marker id="pfeil-abb5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs><path class="achse" d="M30 16L30 168L345 168" fill="none"/><path class="kurve kupfer" d="M30 162.4L35.3 161.1L43.7 158.5L55.3 153.7L60.6 151L69 145.9L78.5 138.9L90.1 128.5L102.7 115.1L114.3 101.2L138.5 70.6L146.9 60.8L154.3 53.1L160.6 47.4L164.8 44.2L170.1 40.8L174.3 38.7L177.5 37.5L181.7 36.4L185.9 35.9L189.1 35.9L193.3 36.4L200.7 38.7L204.9 40.8L210.2 44.2L218.6 51.1L226 58.5L236.5 70.6L260.7 101.2L272.3 115.1L284.9 128.5L296.5 138.9L306 145.9L314.4 151L319.7 153.7L331.3 158.5L339.7 161.1L345 162.4" fill="none" style="stroke-width:1.8"/><path class="kurve" d="M30 95.3L345 95.3" fill="none" style="stroke-dasharray:6 4;stroke-width:1.2"/><path class="kurve schwach" d="M55.6 168L55.6 153.5" fill="none" style="stroke-width:3"/><path class="kurve schwach" d="M104.8 168L104.8 112.6" fill="none" style="stroke-width:3"/><path class="kurve blau" d="M154 168L154 53.4" fill="none" style="stroke-width:3"/><path class="kurve blau" d="M203.2 168L203.2 40" fill="none" style="stroke-width:3"/><path class="kurve blau" d="M252.5 168L252.5 90.7" fill="none" style="stroke-width:3"/><path class="kurve schwach" d="M301.7 168L301.7 142.8" fill="none" style="stroke-width:3"/><text x="135.2" y="65" class="klein kupfer" text-anchor="end">Verstärkung</text><text x="345" y="89.3" class="klein halo" text-anchor="end">Schwelle: Verluste</text><path class="achse" d="M104.8 180L154 180" fill="none" marker-start="url(#pfeil-abb5)" marker-end="url(#pfeil-abb5)"/><text x="129.4" y="196" class="klein" text-anchor="middle">Δν = c₀/(2L)</text><text x="345" y="184" class="klein" text-anchor="end">ν</text><text x="187.5" y="184" class="klein" text-anchor="middle">ν₀</text><text x="34" y="22" class="klein blau" text-anchor="start">blau: Moden über der Schwelle schwingen</text></svg>
+            <figcaption>Abb. 4: Verstärkungsprofil (rot) mit der Halbwertsbreite $1{,}5\,\mathrm{GHz}$ und Resonatormoden im
+              Abstand $500\,\mathrm{MHz}$. Die gestrichelte Linie ist die Schwelle, an der Verstärkung und Verluste gleich sind.
+              Drei Moden liegen darüber und schwingen.</figcaption>
+          </figure>
+
+          <p>Für einen einmodigen Laser stellt man ein <strong>Etalon</strong> in den Resonator, eine dünne, planparallele
+            Platte. Sie ist selbst ein kleines Fabry-Pérot-Interferometer mit großem freien Spektralbereich und lässt
+            nur schmale Frequenzbänder verlustfrei durch. Durch Kippen stellt man ihren Durchlass auf eine einzige Mode.
+            Alle anderen erleiden zusätzliche Verluste und bleiben unter der Schwelle. Ein einmodiger HeNe-Laser hat eine
+            Linienbreite von etwa einem Megahertz und damit eine
+            <a href="kohaerenz.html#zeitlich">Kohärenzlänge</a> von einigen hundert Metern.</p>
+
+          <figure class="interaktiv" data-modell="moden">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Verstärkung eines HeNe-ähnlichen Mediums (Dopplerbreite $1{,}5\,\mathrm{GHz}$) und die Moden des
+              Resonators. Wähle die Resonatorlänge und die Stärke der Pumpe und schalte ein Etalon dazu. Achte darauf, wie
+              die Zahl der schwingenden Moden vom Modenabstand abhängt und wie das Etalon alle bis auf eine
+              unterdrückt.</figcaption>
+          </figure>
+
+          <h2 id="gaussstrahl">Transversale Moden und der Gaußstrahl</h2>
+          <p>Auch quer zur Achse gibt es Moden, die man TEM<sub>mn</sub> nennt. Die Grundmode TEM<sub>00</sub> hat ein
+            gaußförmiges Profil; höhere Moden haben Knotenlinien und sind breiter, eine Blende im Resonator unterdrückt
+            sie. Der Strahl der Grundmode ist eine Lösung der paraxialen Helmholtz-Gleichung, die
+            <strong>Gaußwelle</strong>:</p>
+          $$ E(\rho, z) = E_0\,\frac{w_0}{w(z)}\,e^{-\rho^2/w^2(z)}\;e^{\mathrm{i}\left(kz + k\rho^2/(2R(z)) - \zeta(z)\right)} . $$
+          <p>Hier ist $\rho$ der Abstand von der Achse. Die drei Funktionen von $z$ sind</p>
+          $$ w(z) = w_0\sqrt{1 + \left(\frac{z}{z_\text{R}}\right)^2}, \qquad R(z) = z\left[1 + \left(\frac{z_\text{R}}{z}\right)^2\right], \qquad \zeta(z) = \arctan\frac{z}{z_\text{R}} , $$
+          <p>mit der <strong>Rayleigh-Länge</strong> $z_\text{R} = \pi w_0^2/\lambda$. Der Strahlradius $w$ ist der Abstand, bei dem
+            die Intensität $I \propto e^{-2\rho^2/w^2}$ auf $1/e^2$ gefallen ist; innerhalb liegen $86\,\%$ der Leistung. An der
+            Taille ($z = 0$) ist er am kleinsten und die Wellenfront eben. Im Abstand $z_\text{R}$ ist er um $\sqrt 2$ gewachsen,
+            die Fläche hat sich verdoppelt, und die Wellenfront ist am stärksten gekrümmt. Weit entfernt läuft der Strahl wie
+            eine Kugelwelle aus der Taille auseinander (Abb. 5). Die Gouy-Phase $\zeta$ ändert sich beim Durchgang durch den Fokus
+            um insgesamt $\pi$: Gegenüber einer ebenen Welle verschiebt sich die Phase dort um eine halbe Periode. Die Vorlesung schreibt in der
+            Endformel $e^{+\mathrm{i}\zeta}$; mit $e^{\mathrm{i}(kz - \omega t)}$ ergibt die Rechnung aber das Minuszeichen.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 220" role="img" aria-label="Gaußstrahl: Der Strahlradius w ist an der Taille am kleinsten und wächst nach beiden Seiten hyperbolisch. Im Abstand der Rayleigh-Länge ist er um den Faktor Wurzel 2 größer. Weit weg läuft er unter dem Divergenzwinkel theta auseinander. Die Wellenfronten sind an der Taille eben und weiter außen gekrümmt."><defs><marker id="pfeil-abb6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs><path class="flaeche" d="M15 43.7L53.6 56.1L83.4 65.2L116.5 74.4L133.1 78.3L147.4 81.1L164 83.3L176.1 84L190.5 83.7L201.5 82.7L219.2 79.9L235.7 76.3L243.5 74.4L276.6 65.2L306.4 56.1L345 43.7L345 164.3L306.4 151.9L276.6 142.8L243.5 133.6L226.9 129.7L212.6 126.9L196 124.7L183.9 124L169.5 124.3L158.5 125.3L140.8 128.1L124.3 131.7L116.5 133.6L83.4 142.8L53.6 151.9L15 164.3Z" style="fill-opacity:0.10"/><path class="kurve blau" d="M15 43.7L53.6 56.1L83.4 65.2L116.5 74.4L133.1 78.3L147.4 81.1L164 83.3L176.1 84L190.5 83.7L201.5 82.7L219.2 79.9L235.7 76.3L243.5 74.4L276.6 65.2L306.4 56.1L345 43.7" fill="none" style="stroke-width:1.8"/><path class="kurve blau" d="M15 164.3L53.6 151.9L83.4 142.8L116.5 133.6L133.1 129.7L147.4 126.9L164 124.7L176.1 124L190.5 124.3L201.5 125.3L219.2 128.1L235.7 131.7L243.5 133.6L276.6 142.8L306.4 151.9L345 164.3" fill="none" style="stroke-width:1.8"/><path class="hilfslinie" d="M15 160.9L345 47.1" fill="none"/><path class="hilfslinie" d="M15 47.1L345 160.9" fill="none"/><path class="achse" d="M8 104L352 104" fill="none" style="stroke-opacity:0.5"/><path class="kurve duenn" d="M48.3 51.7L44.6 65.1L42.4 75.9L40.9 86.6L40 100L40.1 110.7L41.2 124.1L43.4 137.5L44.6 142.9L48.3 156.3" fill="none"/><path class="kurve duenn" d="M125.4 75.7L122.8 90.2L122 101.8L122.1 109.1L122.8 117.8L125.4 132.3" fill="none"/><path class="kurve duenn" d="M180 84L180 124" fill="none"/><path class="kurve duenn" d="M234.6 75.7L237.2 90.2L238 101.8L237.9 109.1L237.2 117.8L234.6 132.3" fill="none"/><path class="kurve duenn" d="M311.7 51.7L315.4 65.1L317.6 75.9L319.1 86.6L320 100L319.9 110.7L318.8 124.1L316.6 137.5L315.4 142.9L311.7 156.3" fill="none"/><path class="kurve" d="M180 104L180 84" fill="none" style="stroke-width:1.6" marker-end="url(#pfeil-abb6)"/><text x="184" y="98" class="klein" text-anchor="start">w₀</text><path class="kurve" d="M238 104L238 132.3" fill="none" style="stroke-width:1.2" marker-end="url(#pfeil-abb6)"/><text x="244" y="146.3" class="klein" text-anchor="start">√2 w₀</text><path class="achse" d="M180 170L238 170" fill="none" marker-start="url(#pfeil-abb6)" marker-end="url(#pfeil-abb6)"/><text x="209" y="186" class="klein" text-anchor="middle">z<tspan dy="3" style="font-size:8.5px">R</tspan></text><path class="achse" d="M122 170L180 170" fill="none" marker-start="url(#pfeil-abb6)" marker-end="url(#pfeil-abb6)"/><text x="151" y="186" class="klein" text-anchor="middle">z<tspan dy="3" style="font-size:8.5px">R</tspan></text><path class="kurve duenn" d="M300 104L299.7 95.3L298.4 84.5L296.7 75.9L295 69.6L292.9 63.4" fill="none"/><text x="306" y="86" class="klein" text-anchor="start">θ</text><text x="8" y="18" class="klein" text-anchor="start">Wellenfronten: an der Taille eben, außen gekrümmt</text><text x="352" y="118" class="klein" text-anchor="end">z</text></svg>
+            <figcaption>Abb. 5: Gaußstrahl um seine Taille, berechnet mit $z_\text{R} \approx 3\,w_0$ (eine Taille von nur wenigen
+              Wellenlängen, damit man die Divergenz sieht). Blau der Strahlradius $w(z)$, gestrichelt die Asymptoten
+              unter dem Winkel $\theta$, schwarz die Wellenfronten.</figcaption>
+          </figure>
+
+          <div class="merkkasten">
+            <span class="titel">Divergenz des Gaußstrahls</span>
+            <p>$$ \theta = \frac{w_0}{z_\text{R}} = \frac{\lambda}{\pi w_0}, \qquad \theta\,w_0 = M^2\,\frac{\lambda}{\pi} $$
+              Eine enge Taille bedeutet große Divergenz und umgekehrt. Das Produkt aus Taille und Divergenz heißt
+              Strahlparameterprodukt; der Faktor $M^2 \ge 1$ misst, wie weit ein realer Strahl vom idealen Gaußstrahl
+              ($M^2 = 1$) abweicht.</p>
+          </div>
+
+          <p>Ein HeNe-Strahl mit $w_0 = 0{,}30\,\mathrm{mm}$ hat $z_\text{R} = 45\,\mathrm{cm}$ und divergiert mit $0{,}67\,\mathrm{mrad}$
+            (Aufgabe 4). Die Formel ist dieselbe Beugungsgrenze wie bei der <a href="beugung.html">Beugung</a> an einer
+            Öffnung: Ein Strahl der Breite $2w_0$ kann nicht genauer gebündelt sein als $\lambda/(\pi w_0)$.</p>
+
+          <p>Bequem rechnet man mit dem komplexen Strahlparameter $q = z + \mathrm{i}z_\text{R}$, also
+            $1/q = 1/R - \mathrm{i}\lambda/(\pi w^2)$; an der Taille ist $q = \mathrm{i}z_\text{R}$. (Die Vorlesung nimmt $q = z - \mathrm{i}z_\text{R}$; das
+            ändert nur das Vorzeichen des Imaginärteils.) Im freien Raum wächst $q$ einfach um
+            die zurückgelegte Strecke, und jedes optische Element wirkt mit derselben
+            <a href="linsen.html#matrizen">ABCD-Matrix</a> wie auf Strahlen:</p>
+          $$ q' = \frac{Aq + B}{Cq + D} . $$
+          <p>Steht die Taille in der vorderen Brennebene einer Linse, ist die Matrix bis zur hinteren Brennebene
+            $\begin{pmatrix} 0 & f \\ -1/f & 0 \end{pmatrix}$, also $q' = -f^2/q$. Aus $q = \mathrm{i}z_\text{R}$ wird
+            $q' = \mathrm{i}f^2/z_\text{R}$: wieder eine Taille, mit dem Radius</p>
+          $$ w_0' = \frac{\lambda f}{\pi w_0} . $$
+          <p>Je breiter der Strahl auf der Linse, desto kleiner der Fokus. Zum Schneiden und Schweißen weitet man den
+            Strahl darum erst auf und fokussiert ihn dann (Beispiel 3).</p>
+
+          <h2 id="lasertypen">Der Helium-Neon-Laser und andere Laser</h2>
+          <p>Der <strong>Helium-Neon-Laser</strong> (Ali Javan, 1960, zuerst bei $1{,}15\,\mu\mathrm{m}$; die rote Linie folgte 1962) ist ein Gaslaser. Eine Gleichstromentladung in einem
+            Rohr mit etwa zehnmal mehr Helium als Neon regt durch Elektronenstöße Helium in zwei langlebige Zustände bei
+            $19{,}8$ und $20{,}6\,\mathrm{eV}$ an (Abb. 6). Sie können nicht strahlend zerfallen. Stößt ein solches Heliumatom
+            mit einem Neonatom, geht die Energie fast ohne Rest auf das Neon über, das zufällig Niveaus bei fast
+            denselben Energien hat. So wird das obere Laserniveau gezielt besetzt. Das untere, 3p, leert sich in
+            rund zehn Nanosekunden spontan nach 3s, das sich durch Stöße mit der Rohrwand entleert. Darum ist das
+            Rohr dünn. Es ist ein Vier-Niveau-System.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 268" role="img" aria-label="Termschema des Helium-Neon-Lasers. Elektronenstöße in der Entladung regen Helium in zwei langlebige Zustände bei 19,8 und 20,6 Elektronenvolt an. Bei Stößen geht die Energie fast ohne Verlust auf Neon über, in die Zustände 4s und 5s. Von dort führen Laserübergänge bei 632,8 Nanometer, 1,15 und 3,39 Mikrometer nach unten."><defs><marker id="pfeil-abb4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb4s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb4k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs><path class="achse" d="M34 18L34 242" fill="none"/><path class="achse" d="M30 200.3L34 200.3" fill="none"/><text x="27" y="204.3" class="klein" text-anchor="end">17</text><path class="achse" d="M30 155.7L34 155.7" fill="none"/><text x="27" y="159.7" class="klein" text-anchor="end">18</text><path class="achse" d="M30 111.2L34 111.2" fill="none"/><text x="27" y="115.2" class="klein" text-anchor="end">19</text><path class="achse" d="M30 66.6L34 66.6" fill="none"/><text x="27" y="70.6" class="klein" text-anchor="end">20</text><path class="achse" d="M30 22L34 22" fill="none"/><text x="27" y="26" class="klein" text-anchor="end">21</text><text x="8" y="12" class="klein" text-anchor="start">Energie in eV</text><path class="kurve" d="M56 38.9L108 38.9" fill="none" style="stroke-width:2.2"/><text x="52" y="42.9" class="klein" text-anchor="end">2¹S</text><path class="kurve" d="M56 74.6L108 74.6" fill="none" style="stroke-width:2.2"/><text x="52" y="78.6" class="klein" text-anchor="end">2³S</text><path class="kurve kupfer" d="M82 242L82 80.6" fill="none" style="stroke-width:1.8" marker-end="url(#pfeil-abb4k)"/><text x="86" y="173.6" class="klein kupfer" text-anchor="start">Elektronen-</text><text x="86" y="186.6" class="klein kupfer" text-anchor="start">stoß</text><text x="82" y="258" class="klein" text-anchor="middle">Helium</text><path class="kurve" d="M190 37.2L250 37.2" fill="none" style="stroke-width:2.2"/><text x="254" y="41.2" class="klein" text-anchor="start">5s</text><path class="kurve" d="M270 53.2L320 53.2" fill="none" style="stroke-width:2.2"/><text x="324" y="57.2" class="klein" text-anchor="start">4p</text><path class="kurve" d="M190 76.4L250 76.4" fill="none" style="stroke-width:2.2"/><text x="254" y="80.4" class="klein" text-anchor="start">4s</text><path class="kurve" d="M190 124.5L320 124.5" fill="none" style="stroke-width:2.2"/><text x="324" y="128.5" class="klein" text-anchor="start">3p</text><path class="kurve" d="M190 213.7L320 213.7" fill="none" style="stroke-width:2.2"/><text x="324" y="217.7" class="klein" text-anchor="start">3s</text><text x="255" y="258" class="klein" text-anchor="middle">Neon</text><path class="hilfslinie" d="M110 38.9L186 37.2" fill="none"/><path class="hilfslinie" d="M110 74.6L186 76.4" fill="none"/><text x="136" y="32.9" class="klein" text-anchor="middle">Stoß</text><path class="kurve blau" d="M206 40.2L206 119.5" fill="none" style="stroke-width:2.6" marker-end="url(#pfeil-abb4b)"/><text x="200" y="100" class="klein blau halo" text-anchor="end">632,8 nm</text><path class="kurve blau" d="M240 40.2L286 48.2" fill="none" style="stroke-width:1.6" marker-end="url(#pfeil-abb4b)"/><text x="292" y="35.2" class="klein blau halo" text-anchor="start">3,39 µm</text><path class="kurve blau" d="M236 79.4L236 119.5" fill="none" style="stroke-width:1.6" marker-end="url(#pfeil-abb4b)"/><text x="240" y="106" class="klein blau halo" text-anchor="start">1,15 µm</text><path class="kurve duenn" d="M300 127.5L300 208.7" fill="none" style="stroke-width:1.4" marker-end="url(#pfeil-abb4s)"/><text x="296" y="166.9" class="klein halo" text-anchor="end">spontan</text><text x="190" y="229.7" class="klein" text-anchor="start">leert sich durch Stöße mit der Wand</text></svg>
+            <figcaption>Abb. 6: Termschema des HeNe-Lasers (Energien maßstäblich, Neon in vereinfachter Bezeichnung des
+              angeregten Elektrons). Gestrichelt die Energieübertragung bei Stößen, blau die drei stärksten Laserlinien.
+              Welche schwingt, bestimmen die Spiegel: Sie reflektieren nur bei der gewünschten Wellenlänge gut.</figcaption>
+          </figure>
+
+          <p>Das Neon hat mehrere Laserübergänge. Neben den $632{,}8\,\mathrm{nm}$ gibt es unter anderem Linien bei $543{,}5\,\mathrm{nm}$
+            (grün), $594\,\mathrm{nm}$ (gelb), $1{,}15\,\mu\mathrm{m}$ und $3{,}39\,\mu\mathrm{m}$. Welche davon schwingt, legen die
+            Spiegelschichten fest. Die Verstärkung der roten Linie ist klein, etwa zehn Prozent pro Meter. HeNe-Laser
+            haben deshalb Spiegel mit rund $99\,\%$ Reflexion und mehr und liefern nur Milliwatt, sind dafür aber sehr stabil.</p>
+
+          <p>Bei einem <strong>Diodenlaser</strong> ist das aktive Medium der pn-Übergang eines Halbleiters, gepumpt
+            durch den elektrischen Strom; die gespaltenen Endflächen des Kristalls dienen als Spiegel. Er ist billig und
+            winzig, aber breitbandig. Setzt man ihn in einen externen Resonator mit einem Beugungsgitter in
+            <a href="beugung.html">Littrow-Anordnung</a>, das die erste Beugungsordnung in die Diode zurückschickt,
+            entsteht ein schmalbandiger und durch Drehen des Gitters abstimmbarer Laser (englisch ECDL, external cavity
+            diode laser). Grüne Laserpointer enthalten einen Neodym-Kristall, der von einer Diode bei $808\,\mathrm{nm}$
+            gepumpt wird und bei $1064\,\mathrm{nm}$ lasert; ein nichtlinearer Kristall verdoppelt die Frequenz auf
+            $532\,\mathrm{nm}$.</p>
+
+          <div class="tabelle-huelle">
+            <table>
+              <thead>
+                <tr><th>Laser</th><th>Medium</th><th>Wellenlänge</th><th>Betrieb, Leistung</th><th>Verwendung</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Helium-Neon</td><td>Gas</td><td>$632{,}8\,\mathrm{nm}$</td><td>Dauerstrich, $1$ bis $50\,\mathrm{mW}$</td><td>Justieren, Interferometrie</td></tr>
+                <tr><td>Kohlendioxid</td><td>Gas (Molekül)</td><td>$10{,}6\,\mu\mathrm{m}$</td><td>Dauerstrich, bis über $10\,\mathrm{kW}$</td><td>Schneiden, Schweißen</td></tr>
+                <tr><td>Argonfluorid (Excimer)</td><td>Gas</td><td>$193\,\mathrm{nm}$</td><td>gepulst</td><td>Chip-Lithografie, Augenchirurgie</td></tr>
+                <tr><td>Rubin</td><td>$\mathrm{Cr^{3+}}$ in Saphir</td><td>$694{,}3\,\mathrm{nm}$</td><td>gepulst</td><td>erster Laser (1960)</td></tr>
+                <tr><td>Neodym-YAG</td><td>$\mathrm{Nd^{3+}}$ in Granat</td><td>$1064\,\mathrm{nm}$</td><td>Dauerstrich oder gepulst, bis kW</td><td>Materialbearbeitung, Medizin</td></tr>
+                <tr><td>Titan-Saphir</td><td>$\mathrm{Ti^{3+}}$ in Saphir</td><td>$650$–$1100\,\mathrm{nm}$</td><td>Femtosekundenpulse</td><td>Ultrakurzzeitphysik</td></tr>
+                <tr><td>Halbleiter</td><td>pn-Übergang</td><td>$405\,\mathrm{nm}$ bis $1{,}6\,\mu\mathrm{m}$</td><td>mW bis W</td><td>Glasfaser, Blu-ray, Laserpointer</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="pulse">Kurze Pulse</h2>
+          <p>Viele Anwendungen brauchen keine Dauerleistung, sondern kurze, energiereiche Pulse. Bei der
+            <strong>Güteschaltung</strong> blockiert ein schneller Schalter im Resonator zunächst die Rückkopplung. Die
+            Pumpe baut eine Inversion weit über der Schwelle auf, dann öffnet der Schalter, und die gespeicherte Energie
+            entlädt sich in einem Puls von einigen Nanosekunden.</p>
+
+          <p>Noch kürzer wird es mit <strong>Modenkopplung</strong>. Schwingen $N$ longitudinale Moden mit festen
+            Phasenbeziehungen, addieren sich ihre Felder wie bei einem Gitter mit $N$ Spalten: Es entsteht ein Zug von
+            Pulsen im Abstand der Umlaufzeit $2L/c_0$, jeder etwa $1/(N\Delta\nu)$ lang, also ungefähr der Kehrwert der
+            Verstärkungsbandbreite. Der Titan-Saphir-Kristall verstärkt über rund $100\,\mathrm{THz}$, das erlaubt Pulse von etwa
+            $10\,\mathrm{fs}$; bei $1{,}5\,\mathrm{m}$ Resonatorlänge kommen sie mit $100\,\mathrm{MHz}$. Solche Pulse leiden besonders unter
+            der <a href="dispersion.html#pulse">Dispersion</a> jeder Glasoptik.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Laser auf einen Blick</span>
+            <p>Verstärkung durch stimulierte Emission, $\mathrm{d}I/\mathrm{d}z = \sigma\,(N_2 - \tfrac{g_2}{g_1}N_1)\,I$, setzt
+              Besetzungsinversion voraus, die nur mit mindestens drei Niveaus zu erreichen ist. Der Resonator schwingt
+              an, wenn $R_1R_2\,e^{2(g - \alpha_\text{V})L} \ge 1$. Er lässt nur Frequenzen im Abstand $c_0/(2nL)$ zu und formt
+              einen Gaußstrahl mit der Divergenz $\lambda/(\pi w_0)$.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"w_f": "Radius des Flecks auf der Netzhaut", "I_f": "Intensität im Fleck", "d_S": "Durchmesser des Sonnenbildes", "P_S": "Sonnenleistung durch die Pupille", "I_S": "Intensität im Sonnenbild", "α": "Winkeldurchmesser der Sonne"}'>
+            <h3>Beispiel 1: Laserpointer und Sonne im Auge</h3>
+            <p><strong>Gegeben:</strong> Roter Laserpointer, $P = 1{,}0\,\mathrm{mW}$, $\lambda = 650\,\mathrm{nm}$, Strahlradius
+              $w_0 = 0{,}50\,\mathrm{mm}$. Das Auge als Linse mit $f = 17\,\mathrm{mm}$, Pupillendurchmesser $3{,}0\,\mathrm{mm}$. Die Sonne
+              liefert $1000\,\mathrm{W/m^2}$ und erscheint unter $\alpha = 0{,}53°$.<br>
+              <strong>Gesucht:</strong> Intensität im Strahl und auf der Netzhaut; Vergleich mit dem Bild der Sonne.</p>
+
+            <p><strong>1. Intensität im Strahl.</strong> Beim Gaußstrahl ist die Leistung $P = \tfrac{\pi}{2}w_0^2 I_0$, also
+              $$ I_0 = \frac{2P}{\pi w_0^2} = \frac{2\cdot 1{,}0\cdot 10^{-3}\,\mathrm{W}}{\pi\,(5{,}0\cdot 10^{-4}\,\mathrm{m})^2} = 2{,}5\cdot 10^{3}\,\mathrm{W/m^2} , $$
+              schon zweieinhalbmal so viel wie Sonnenlicht.</p>
+
+            <p><strong>2. Fleck auf der Netzhaut.</strong> Der Strahl ist parallel, das Auge fokussiert ihn:
+              $$ w_\text{f} = \frac{\lambda f}{\pi w_0} = \frac{6{,}5\cdot 10^{-7}\,\mathrm{m}\cdot 0{,}017\,\mathrm{m}}{\pi\cdot 5{,}0\cdot 10^{-4}\,\mathrm{m}} = 7{,}0\,\mu\mathrm{m}, \qquad I_\text{f} = \frac{2P}{\pi w_\text{f}^2} = 1{,}3\cdot 10^{7}\,\mathrm{W/m^2} . $$</p>
+
+            <p><strong>3. Bild der Sonne.</strong> Durch die Pupille tritt
+              $P_\text{S} = 1000\,\mathrm{W/m^2}\cdot\pi\,(1{,}5\cdot 10^{-3}\,\mathrm{m})^2 = 7{,}1\,\mathrm{mW}$. Das Sonnenbild hat den
+              Durchmesser $d_\text{S} = f\alpha = 0{,}017\,\mathrm{m}\cdot 9{,}25\cdot 10^{-3} = 157\,\mu\mathrm{m}$, also
+              $$ I_\text{S} = \frac{7{,}1\cdot 10^{-3}\,\mathrm{W}}{\pi\,(7{,}85\cdot 10^{-5}\,\mathrm{m})^2} = 3{,}6\cdot 10^{5}\,\mathrm{W/m^2} . $$</p>
+
+            <p>Einheitencheck: $\mathrm{W/m^2}$ in allen drei Fällen, $\mathrm{m\cdot m/m} = \mathrm{m}$ für $w_\text{f}$ ✓</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> Der Laserpointer erzeugt auf der Netzhaut die
+              $1{,}3\cdot 10^{7}/3{,}6\cdot 10^{5} \approx 35$-fache Intensität des Sonnenbildes, obwohl seine Leistung siebenmal
+              kleiner ist. Den Unterschied macht die Bündelung: Das Sonnenbild ist groß, weil die Sonne ausgedehnt ist; der
+              Laserstrahl wird bis an die Beugungsgrenze gebündelt. Pointer bis $1\,\mathrm{mW}$ gelten nur deshalb als sicher,
+              weil man reflexartig die Augen schließt.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"M": "Masse eines Neonatoms"}'>
+            <h3>Beispiel 2: Wie viele Moden schwingt ein HeNe-Laser?</h3>
+            <p><strong>Gegeben:</strong> Neon ($M = 20{,}18\,\mathrm{u}$) bei $T = 400\,\mathrm{K}$ im Entladungsrohr,
+              $\lambda_0 = 632{,}8\,\mathrm{nm}$, Resonatorlänge $L = 30\,\mathrm{cm}$, Gas mit $n = 1$.<br>
+              <strong>Gesucht:</strong> Dopplerbreite der Linie, Modenabstand, Zahl der Moden im Verstärkungsprofil.</p>
+
+            <p><strong>1. Frequenz.</strong> $\nu_0 = c_0/\lambda_0 = 2{,}998\cdot 10^{8}\,\mathrm{m/s}/6{,}328\cdot 10^{-7}\,\mathrm{m} = 4{,}738\cdot 10^{14}\,\mathrm{Hz}$.</p>
+
+            <p><strong>2. Dopplerbreite.</strong> Die Atome bewegen sich nach Maxwell-Boltzmann, die Linie wird gaußförmig mit
+              der Halbwertsbreite
+              $$ \Delta\nu_\text{D} = \nu_0\sqrt{\frac{8k_\text{B}T\ln 2}{Mc_0^2}} = 4{,}738\cdot 10^{14}\,\mathrm{Hz}\cdot\sqrt{\frac{8\cdot 1{,}381\cdot 10^{-23}\,\mathrm{J/K}\cdot 400\,\mathrm{K}\cdot 0{,}693}{3{,}351\cdot 10^{-26}\,\mathrm{kg}\cdot(2{,}998\cdot 10^{8}\,\mathrm{m/s})^2}} = 1{,}51\,\mathrm{GHz} . $$</p>
+
+            <p><strong>3. Modenabstand.</strong>
+              $$ \Delta\nu = \frac{c_0}{2L} = \frac{2{,}998\cdot 10^{8}\,\mathrm{m/s}}{0{,}60\,\mathrm{m}} = 500\,\mathrm{MHz} . $$</p>
+
+            <p><strong>4. Zahl der Moden.</strong> Ins Profil passen $\Delta\nu_\text{D}/\Delta\nu = 3{,}0$ Modenabstände. Je nachdem,
+              wie weit die Verstärkung die Schwelle übersteigt und wo der Kamm gerade liegt, schwingen zwei bis drei Moden.</p>
+
+            <p>Einheitencheck: $\mathrm{J/(kg\,m^2/s^2)}$ ist einheitenlos, die Wurzel also auch; $\mathrm{(m/s)/m} = \mathrm{Hz}$ ✓</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> Ein gewöhnlicher HeNe-Laser mit $30\,\mathrm{cm}$ Rohr schwingt auf
+              zwei bis drei Moden. Seine Kohärenzlänge liegt dann in der Größenordnung von $L$, also einigen zehn
+              Zentimetern. Wärmt sich das Rohr auf, dehnt es sich, der Kamm wandert durch das Profil, und die Moden
+              springen; das sieht man als Schwankung der Leistung. Kurze Rohre unter etwa $15\,\mathrm{cm}$ sind von selbst
+              meist einmodig.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Ein Neodym-Laser schneidet Metall</h3>
+            <p><strong>Gegeben:</strong> Nd:YAG-Laser, $\lambda = 1064\,\mathrm{nm}$, $P = 10\,\mathrm{W}$ Dauerleistung, aufgeweiteter
+              Strahl mit der Taille $w_0 = 2{,}0\,\mathrm{mm}$ in der vorderen Brennebene einer Linse mit $f = 50\,\mathrm{mm}$.<br>
+              <strong>Gesucht:</strong> Fleckradius und Rayleigh-Länge im Fokus, Intensität dort.</p>
+
+            <p><strong>1. Strahlparameter vor der Linse.</strong>
+              $$ z_\text{R} = \frac{\pi w_0^2}{\lambda} = \frac{\pi\,(2{,}0\cdot 10^{-3}\,\mathrm{m})^2}{1{,}064\cdot 10^{-6}\,\mathrm{m}} = 11{,}8\,\mathrm{m}, \qquad q = \mathrm{i}\cdot 11{,}8\,\mathrm{m} . $$</p>
+
+            <p><strong>2. Durch die Linse in die hintere Brennebene.</strong> Mit $q' = -f^2/q$:
+              $$ q' = -\frac{(0{,}050\,\mathrm{m})^2}{\mathrm{i}\cdot 11{,}8\,\mathrm{m}} = \mathrm{i}\cdot 2{,}12\cdot 10^{-4}\,\mathrm{m} . $$
+              Rein imaginär heißt: Hier liegt die neue Taille, mit $z_\text{R}' = 0{,}21\,\mathrm{mm}$.</p>
+
+            <p><strong>3. Fleckradius.</strong>
+              $$ w_0' = \sqrt{\frac{\lambda z_\text{R}'}{\pi}} = \sqrt{\frac{1{,}064\cdot 10^{-6}\,\mathrm{m}\cdot 2{,}12\cdot 10^{-4}\,\mathrm{m}}{\pi}} = 8{,}5\,\mu\mathrm{m} , $$
+              dasselbe wie $\lambda f/(\pi w_0)$.</p>
+
+            <p><strong>4. Intensität.</strong>
+              $$ I_0 = \frac{2P}{\pi w_0'^2} = \frac{2\cdot 10\,\mathrm{W}}{\pi\,(8{,}5\cdot 10^{-6}\,\mathrm{m})^2} = 8{,}9\cdot 10^{10}\,\mathrm{W/m^2} \approx 9\,\mathrm{MW/cm^2} . $$</p>
+
+            <p>Einheitencheck: $\mathrm{m^2/m} = \mathrm{m}$ für $z_\text{R}$, $\sqrt{\mathrm{m\cdot m}} = \mathrm{m}$ für $w_0'$,
+              $\mathrm{W/m^2}$ für $I_0$ ✓</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> Zehn Watt auf einem Fleck von $17\,\mu\mathrm{m}$ Durchmesser ergeben
+              fast $10^{11}\,\mathrm{W/m^2}$, das Hundertmillionenfache des Sonnenlichts. Das reicht, um dünnes Metall zu
+              schmelzen. Der Fokus ist nur etwa $0{,}4\,\mathrm{mm}$ lang ($2z_\text{R}'$); das Werkstück muss darum genau in der
+              Brennebene liegen. Ohne Aufweitung ($w_0 = 0{,}5\,\mathrm{mm}$) wäre der Fleck viermal so groß und die Intensität
+              sechzehnmal kleiner.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Rechne mit $h = 6{,}626\cdot 10^{-34}\,\mathrm{J\,s}$, $k_\text{B} = 1{,}381\cdot 10^{-23}\,\mathrm{J/K}$ und
+            $c_0 = 2{,}998\cdot 10^{8}\,\mathrm{m/s}$. Gase haben $n = 1$, Niveaus sind nicht entartet, wenn nichts anderes
+            gesagt ist.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Ein HeNe-Laser ($632{,}8\,\mathrm{nm}$) liefert $1{,}0\,\mathrm{mW}$, sein Resonator ist $30{,}0\,\mathrm{cm}$ lang.</p>
+            <ol type="a">
+              <li>Wie groß ist die Energie eines Photons in J und eV, und wie viele Photonen verlassen den Laser pro Sekunde?</li>
+              <li>Berechne den Modenabstand und die Ordnung $m$ der Mode bei $632{,}8\,\mathrm{nm}$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $E = hc_0/\lambda = 6{,}626\cdot 10^{-34}\cdot 2{,}998\cdot 10^{8}/6{,}328\cdot 10^{-7}\,\mathrm{J} = 3{,}14\cdot 10^{-19}\,\mathrm{J} = 1{,}96\,\mathrm{eV}$.
+                Pro Sekunde $10^{-3}\,\mathrm{W}/3{,}14\cdot 10^{-19}\,\mathrm{J} = 3{,}2\cdot 10^{15}$ Photonen.<br>
+                (b) $\Delta\nu = c_0/(2L) = 2{,}998\cdot 10^{8}/0{,}600\,\mathrm{Hz} = 500\,\mathrm{MHz}$. Die Ordnung ist
+                $m = 2L/\lambda = 0{,}600\,\mathrm{m}/6{,}328\cdot 10^{-7}\,\mathrm{m} = 9{,}48\cdot 10^{5}$: knapp eine Million halbe
+                Wellenlängen passen zwischen die Spiegel.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"T": "Temperatur"}'>
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Zwei Niveaus im Abstand $h\nu = 1{,}96\,\mathrm{eV}$ (rotes Licht bei $632{,}8\,\mathrm{nm}$) sind im thermischen
+              Gleichgewicht.</p>
+            <ol type="a">
+              <li>Berechne $N_2/N_1$ bei $300\,\mathrm{K}$, $3000\,\mathrm{K}$ und $10\,000\,\mathrm{K}$.</li>
+              <li>Welchen Wert erreicht $N_2/N_1$ für $T \to \infty$? Was folgt daraus für einen Laser?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $N_2/N_1 = e^{-h\nu/k_\text{B}T}$ mit $h\nu/k_\text{B} = 22\,700\,\mathrm{K}$: bei $300\,\mathrm{K}$ ist $e^{-75{,}8} = 1{,}2\cdot 10^{-33}$,
+                bei $3000\,\mathrm{K}$ ist $e^{-7{,}58} = 5{,}1\cdot 10^{-4}$, bei $10\,000\,\mathrm{K}$ ist $e^{-2{,}27} = 0{,}10$.<br>
+                (b) $e^{0} = 1$. Auch bei beliebig hoher Temperatur ist das obere Niveau höchstens so stark besetzt wie das untere,
+                nie stärker. Durch Erhitzen entsteht keine Inversion; man braucht einen Pumpvorgang, der das System gezielt aus
+                dem Gleichgewicht bringt.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Ein HeNe-Rohr von $30\,\mathrm{cm}$ Länge verstärkt das Licht bei einem Durchgang um $4{,}0\,\%$. Der hintere Spiegel
+              reflektiert $99{,}9\,\%$, andere Verluste kannst du vernachlässigen; Rohr und Resonator sind gleich lang.</p>
+            <ol type="a">
+              <li>Berechne den Verstärkungskoeffizienten $g$.</li>
+              <li>Schwingt der Laser mit einem Auskoppelspiegel von $98\,\%$? Mit $90\,\%$?</li>
+              <li>Wie viel Prozent darf der Auskoppelspiegel höchstens durchlassen?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $e^{g\cdot 0{,}30\,\mathrm{m}} = 1{,}040$, also $g = \ln 1{,}040/0{,}30\,\mathrm{m} = 0{,}131\,\mathrm{m^{-1}}$.<br>
+                (b) $g_\text{th} = \ln\left(1/(R_1R_2)\right)/(2L)$. Für $R_2 = 0{,}98$: $\ln(1/0{,}979)/0{,}60\,\mathrm{m} = 0{,}035\,\mathrm{m^{-1}} \lt g$, der Laser
+                schwingt. Für $R_2 = 0{,}90$: $\ln(1/0{,}899)/0{,}60\,\mathrm{m} = 0{,}177\,\mathrm{m^{-1}} \gt g$, er bleibt dunkel.<br>
+                (c) An der Schwelle gilt $1{,}040^2\cdot 0{,}999\cdot R_2 = 1$, also $R_2 = 0{,}9255$: höchstens $7{,}4\,\%$ Transmission.
+                In der Praxis nimmt man etwa $1$ bis $2\,\%$, denn die Ausgangsleistung ist am größten, wenn der Laser deutlich
+                über der Schwelle arbeitet.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"d": "Entfernung zum Mond"}'>
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <ol type="a">
+              <li>Ein HeNe-Strahl ($632{,}8\,\mathrm{nm}$) hat seine Taille $w_0 = 0{,}30\,\mathrm{mm}$ am Austrittsspiegel. Berechne
+                Rayleigh-Länge, Divergenzwinkel und Strahlradius in $10\,\mathrm{m}$ Abstand.</li>
+              <li>Für Entfernungsmessungen zum Mond ($d = 3{,}84\cdot 10^{8}\,\mathrm{m}$) schickt man grünes Licht ($532\,\mathrm{nm}$)
+                durch ein Teleskop, so dass $w_0 = 0{,}50\,\mathrm{m}$ ist. Wie groß wäre der Fleck auf dem Mond ohne Atmosphäre?</li>
+              <li>Tatsächlich ist der Fleck einige Kilometer groß. Woran liegt das?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $z_\text{R} = \pi w_0^2/\lambda = \pi\,(3{,}0\cdot 10^{-4})^2/6{,}328\cdot 10^{-7}\,\mathrm{m} = 0{,}45\,\mathrm{m}$,
+                $\theta = \lambda/(\pi w_0) = 0{,}67\,\mathrm{mrad}$. In $10\,\mathrm{m} \gg z_\text{R}$ ist $w \approx \theta z = 6{,}7\,\mathrm{mm}$.<br>
+                (b) $z_\text{R} = \pi\cdot 0{,}25/5{,}32\cdot 10^{-7}\,\mathrm{m} = 1{,}48\cdot 10^{6}\,\mathrm{m}$, also
+                $w \approx w_0 d/z_\text{R} = 0{,}50\,\mathrm{m}\cdot 3{,}84\cdot 10^{8}/1{,}48\cdot 10^{6} = 130\,\mathrm{m}$.<br>
+                (c) Die Luftunruhe verbiegt die Wellenfronten zufällig. Der Strahl verhält sich, als käme er aus einer Öffnung
+                von nur einigen Zentimetern, das ist das Seeing aus der <a href="aufloesung.html#rayleigh">Auflösung</a>. Vom
+                Licht trifft darum nur ein winziger Teil die Reflektoren, die die Apollo-Missionen aufgestellt haben.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <ol type="a">
+              <li>Leite aus der Gleichgewichtsbedingung $B_{12}wN_1 = (A_{21} + B_{21}w)N_2$, der Boltzmann-Verteilung mit
+                Entartungsgraden und dem Planckschen Gesetz die beiden Einstein-Relationen her. Betrachte dazu die Grenzfälle
+                $T \to \infty$ und $h\nu \gg k_\text{B}T$.</li>
+              <li>Berechne $A_{21}/(B_{21}w)$ für $632{,}8\,\mathrm{nm}$ bei $300\,\mathrm{K}$ und bei $5800\,\mathrm{K}$ (Sonnenoberfläche)
+                sowie für den Ammoniak-Übergang bei $23{,}87\,\mathrm{GHz}$ bei $300\,\mathrm{K}$.</li>
+              <li>Warum ist es viel schwerer, einen Laser für Röntgenlicht zu bauen als für sichtbares Licht?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Auflösen: $w = A_{21}/\left(B_{12}N_1/N_2 - B_{21}\right) = \dfrac{A_{21}/B_{21}}{\frac{g_1B_{12}}{g_2B_{21}}e^{h\nu/k_\text{B}T} - 1}$.
+                Für $T \to \infty$ muss $w$ wie im Planckschen Gesetz unbeschränkt wachsen, der Nenner also gegen null gehen; das
+                verlangt $g_1B_{12} = g_2B_{21}$. Dann steht $w = (A_{21}/B_{21})/(e^{h\nu/k_\text{B}T} - 1)$ da, und der Vergleich mit dem
+                Planckschen Gesetz, etwa für $h\nu \gg k_\text{B}T$, gibt $A_{21}/B_{21} = 8\pi h\nu^3/c^3$.<br>
+                (b) $A_{21}/(B_{21}w) = e^{h\nu/k_\text{B}T} - 1$. Rot bei $300\,\mathrm{K}$: $e^{75{,}8} = 8\cdot 10^{32}$. Bei $5800\,\mathrm{K}$:
+                $e^{3{,}92} - 1 = 49$. Ammoniak: $h\nu/k_\text{B}T = 6{,}626\cdot 10^{-34}\cdot 2{,}387\cdot 10^{10}/(1{,}381\cdot 10^{-23}\cdot 300) = 3{,}8\cdot 10^{-3}$,
+                also $3{,}8\cdot 10^{-3}$: Hier überwiegt die stimulierte Emission. Mit diesem Übergang bauten Charles Townes und
+                Mitarbeiter 1954 den ersten Maser.<br>
+                (c) Bei gleichem $B_{21}$ wächst $A_{21}$ mit $\nu^3$. Röntgenlicht von $1\,\mathrm{nm}$ hat eine rund $600$-mal höhere Frequenz als
+                rotes Licht, die spontane Emission ist also etwa $600^3 \approx 2\cdot 10^8$-mal schneller und leert das obere Niveau, bevor sich Inversion aufbauen kann. Man
+                braucht gewaltige Pumpleistungen in sehr kurzer Zeit; heutige Röntgenlaser sind darum meist
+                Freie-Elektronen-Laser an Beschleunigern.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"N_0": "Besetzung des Grundzustands im Vier-Niveau-System", "N_3": "Besetzung des Pumpniveaus", "E_P": "Energie eines Pumpphotons", "p": "Pumpleistung pro Volumen"}'>
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Im Drei-Niveau-System pumpt man Atome aus dem Grundzustand 1 mit der Rate $W_\text{p}$ pro Atom nach 3, von wo sie
+              sofort nach 2 fallen ($N_3 \approx 0$). Niveau 2 zerfällt spontan mit der Lebensdauer $\tau$. Laserlicht gibt es noch
+              keines. Es gilt $N_1 + N_2 = N$.</p>
+            <ol type="a">
+              <li>Stelle die Ratengleichung für $N_2$ auf und zeige, dass im stationären Zustand
+                $N_2 - N_1 = N\,\dfrac{W_\text{p}\tau - 1}{W_\text{p}\tau + 1}$ gilt. Ab welcher Pumprate gibt es Inversion?</li>
+              <li>Wie sieht dasselbe im Vier-Niveau-System aus, wenn Niveau 1 sofort in den Grundzustand 0 zerfällt?</li>
+              <li>Rubin enthält $N = 1{,}6\cdot 10^{25}$ Chromionen pro Kubikmeter, $\tau = 3{,}0\,\mathrm{ms}$, gepumpt wird mit grünem
+                Licht ($E_\text{P} = 3{,}6\cdot 10^{-19}\,\mathrm{J}$). Welche Pumpleistung pro Volumen braucht man mindestens, um die
+                Inversion zu erreichen? Warum betreibt man Rubinlaser mit Blitzlampen?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $\dot N_2 = W_\text{p}N_1 - N_2/\tau = 0$ ergibt $N_2 = W_\text{p}\tau N_1$. Mit $N_1 + N_2 = N$:
+                $N_1 = N/(1 + W_\text{p}\tau)$, $N_2 = NW_\text{p}\tau/(1 + W_\text{p}\tau)$, also
+                $N_2 - N_1 = N(W_\text{p}\tau - 1)/(W_\text{p}\tau + 1)$. Inversion für $W_\text{p} \gt 1/\tau$: Jedes Atom muss schneller
+                hinaufgepumpt werden, als es zerfällt.<br>
+                (b) Niveau 1 ist leer, $N_1 \approx 0$, und $N_2 = W_\text{p}\tau N_0 \approx W_\text{p}\tau N$. Jede Pumprate $W_\text{p} \gt 0$ liefert
+                Inversion; die Schwelle bestimmen nur noch die Verluste des Resonators.<br>
+                (c) An der Inversionsgrenze ist $N_2 = N/2$, und es zerfallen $N_2/\tau$ Atome pro Volumen und Sekunde, die nachgepumpt
+                werden müssen:
+                $p = \frac{N}{2\tau}E_\text{P} = \frac{1{,}6\cdot 10^{25}\,\mathrm{m^{-3}}}{2\cdot 3{,}0\cdot 10^{-3}\,\mathrm{s}}\cdot 3{,}6\cdot 10^{-19}\,\mathrm{J} = 9{,}6\cdot 10^{8}\,\mathrm{W/m^3}$,
+                fast ein Kilowatt pro Kubikzentimeter, und das nur als absorbierte Leistung. Dauerhaft lässt sich das kaum
+                zuführen und kühlen. Eine Blitzlampe liefert diese Leistung für eine Millisekunde, und der Laser gibt einen Puls ab.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

@@ -43,6 +43,26 @@ function starteFormeln() {
     return src.slice(0, src.indexOf("js/seite.js"));
   })();
 
+  /* Favicon (Symbol im Browser-Tab) gleich beim Laden setzen, damit es in
+     keiner HTML-Datei stehen muss. SVG für aktuelle Browser, PNG für
+     Safari, großes PNG für den Startbildschirm von iPhone/iPad.
+     Dateien ERZEUGT mit python -X utf8 _social-media/werkzeuge/marke.py */
+  (function () {
+    var bilder = [
+      ["icon", "bilder/favicon.svg", "image/svg+xml", "any"],
+      ["icon", "bilder/favicon-32.png", "image/png", "32x32"],
+      ["apple-touch-icon", "bilder/apple-touch-icon.png", "image/png", "180x180"]
+    ];
+    bilder.forEach(function (b) {
+      var link = document.createElement("link");
+      link.rel = b[0];
+      link.href = ROOT + b[1];
+      link.type = b[2];
+      link.sizes = b[3];
+      document.head.appendChild(link);
+    });
+  })();
+
   /* ---------------------------------------------------------------------
      Icons der Fachgebiete (schlichte Strich-Grafiken, Schlüssel = id des
      Fachgebiets in js/daten.js). Fehlt ein Eintrag, wird "standard"
@@ -202,13 +222,20 @@ function starteFormeln() {
   /* ---------------------------------------------------------------------
      Kopf- und Fußzeile
      --------------------------------------------------------------------- */
+  /* Logo: ψ mit Umlaufbahn, wie auf YouTube. ERZEUGT mit
+     python -X utf8 _social-media/werkzeuge/marke.py --web
+     (nicht von Hand ändern; Farben in css/teile/kopf-fuss.css) */
+  var LOGO_SVG = '<svg class="marke-zeichen" viewBox="0 0 150 150" aria-hidden="true" focusable="false"><clipPath id="marke-clip"><circle cx="75" cy="75" r="51"/></clipPath><ellipse class="marke-bahn" cx="75" cy="75" rx="72" ry="23" transform="rotate(-22 75 75)"/><circle class="marke-scheibe" cx="75" cy="75" r="51"/><path id="marke-psi" class="marke-psi-aussen" d="M34.7 47.3 L34.5 45.1 L34.4 43.3 L35 41.8 L35.7 40.5 L36.4 39.5 L37.3 38.6 L38.3 38.1 L39.4 37.9 L40.5 38 L41.5 38.5 L42.5 39.4 L43.3 40.6 L43.9 42.4 L44.2 44.6 L44.3 48.1 L44.3 52 L44.5 56 L44.9 60 L45.7 64.1 L46.9 68.2 L48.5 72.1 L50.5 75.8 L53 79.2 L56 82.3 L59.5 84.8 L63.6 86.6 L68.1 87.7 L73 88 L78.1 87.6 L82.8 86.3 L87 84.3 L90.6 81.7 L93.7 78.6 L96.3 75.1 L98.5 71.3 L100.4 67.4 L102.1 63.3 L103.6 59.1 L105 54.9 L106.1 50.7 L107 46.5 L107.8 42.5 L108.3 40.5 L108.9 38.7 L109.5 37.1 L110.3 35.6 L111.1 34.4 L112 33.3 L112.9 32.4 L113.8 31.6 L114.8 31 L115.8 30.4 L117 30 L118.2 29.8 L119.5 29.7 L120.9 29.8 L121.3 29.7 L121.7 29.5 L121.8 29.1 L121.7 28.7 L121.5 28.3 L121.1 28.2 L119.6 28 L118.1 28 L116.6 28.1 L115.1 28.3 L113.7 28.8 L112.4 29.5 L111.1 30.3 L109.9 31.4 L108.9 32.7 L107.8 34.1 L106.9 35.7 L105.9 37.4 L105 39.4 L104.2 41.5 L102.8 45.3 L101.4 49.3 L100 53.3 L98.6 57.3 L97.1 61.2 L95.3 64.8 L93.2 68.2 L91 71.2 L88.6 73.8 L86 75.9 L83.2 77.6 L80.2 78.9 L76.8 79.7 L73 80 L69.5 79.6 L66.6 78.6 L64.3 77.2 L62.4 75.5 L60.7 73.3 L59.2 70.8 L58 67.9 L56.8 64.8 L55.8 61.3 L54.7 57.8 L53.5 54.2 L52.2 50.5 L51 46.9 L49.8 43.4 L48.5 40.5 L47 38.2 L45.4 36.4 L43.5 35.1 L41.5 34.3 L39.5 34 L37.4 34.2 L35.4 34.8 L33.4 35.8 L31.6 37.2 L30.1 39.1 L29 41.5 L27.9 44 L27.3 46.7 L27.7 48.6 L28.9 50.1 L30.7 50.7 L32.6 50.3 L34.1 49.1ZM27.1 47A3.9 3.9 0 1 0 34.9 47A3.9 3.9 0 1 0 27.1 47ZM81.8 14.8 L80.6 20.2 L79 25.8 L77.7 31.5 L76.8 37.5 L75.7 43.5 L74.5 49.7 L73.2 55.9 L72 62.1 L70.9 68.4 L69.9 74.7 L69.2 81 L68.7 87.3 L68.3 93.5 L68 99.5 L67.7 103.2 L67.3 106.7 L66.7 109.9 L65.9 112.9 L65 115.7 L64 118.2 L63 120.5 L61.9 122.5 L60.7 124.3 L59.3 125.8 L57.6 127 L55.7 127.8 L53.5 128.2 L51.1 128.1 L49.9 127.9 L48.8 127.5 L47.9 127.1 L47.1 126.6 L46.5 126.2 L46 125.8 L45.7 125.4 L45.6 124.9 L45.6 124.6 L45.7 124.3 L46 124 L46.2 123.8 L46.5 123.5 L46.9 122.9 L47.5 121.2 L47.1 119.4 L45.9 118.1 L44.2 117.5 L42.4 117.9 L41.1 119.1 L40.4 120.2 L39.9 121.7 L39.8 123.2 L40 124.6 L40.4 126 L41 127.2 L41.8 128.3 L42.7 129.2 L43.7 130.1 L44.9 130.8 L46.3 131.3 L47.7 131.6 L49.2 131.8 L50.9 131.9 L53.8 131.8 L56.6 131.4 L59.2 130.6 L61.7 129.5 L64.1 127.9 L66.3 126 L68.2 123.8 L70 121.2 L71.4 118.2 L72.6 115 L73.6 111.7 L74.5 108.1 L75.3 104.3 L76 100.5 L77 94.4 L78 88.3 L78.9 82.1 L79.6 75.9 L80.2 69.5 L80.7 63.2 L81 56.9 L81.4 50.6 L81.8 44.4 L82.4 38.3 L83.2 32.3 L83.6 26.5 L83.7 20.7 L84.2 15.2 L84.1 14.6 L83.8 14.1 L83.2 13.8 L82.6 13.9 L82.1 14.2ZM40.3 121A3.7 3.7 0 1 0 47.7 121A3.7 3.7 0 1 0 40.3 121Z"/><use class="marke-psi" href="#marke-psi" clip-path="url(#marke-clip)"/><path class="marke-luecke" clip-path="url(#marke-clip)" d="M141.8 48.0A72 23 -22 0 1 8.2 102.0"/><path class="marke-bahn" d="M141.8 48.0A72 23 -22 0 1 8.2 102.0"/><circle class="marke-elektron" cx="16.3" cy="108.0" r="7.2"/></svg>';
+
   function baueKopf() {
     var header = el("header", "seitenkopf");
     var innen = el("div", "seitenkopf-innen");
 
     var marke = el("a", "marke");
     marke.href = ROOT + "index.html";
-    marke.append(el("span", "marke-symbol", "ψ"), el("span", null, "Physik verstehen"));
+    var symbol = el("span", "marke-symbol");
+    symbol.innerHTML = LOGO_SVG;
+    marke.append(symbol, el("span", null, "Physik verstehen"));
 
     /* Menü: "Themen" klappt die Bereiche auf, daneben die Themensuche.
        Zur Startseite führt das Logo. */
@@ -235,6 +262,136 @@ function starteFormeln() {
     document.body.prepend(header);
   }
 
+  /* ---------------------------------------------------------------------
+     Baum-Bausteine (2026-11-27): aufklappbare Äste mit gebogenen Linien,
+     Idee "Branched Menu" (React Bits, MIT), ohne React neu gebaut. Genutzt
+     vom Menü „Themen ▾“ (unten) und vom Themenbaum auf themen/index.html
+     (js/uebersichten.js). Die Linien sind ein SVG, das NACH dem Layout aus
+     den echten Zeilenpositionen gezeichnet wird (stimmt auch bei Umbruch
+     und anderer Schriftgröße). Beim Überfahren/Fokus zieht sich eine
+     Linie in der Bereichsfarbe zur Zeile; die Zeile der aktuellen Seite
+     (aria-current) behält ihre Linie. CSS: css/teile/uebersichten.css.
+     --------------------------------------------------------------------- */
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var STAMM = 10, BOGEN = 9, ENDE = 30;   /* Stamm-x, Bogenradius, Astende (px) */
+
+  function zeichneAst(ast) {
+    var svg = ast.querySelector(".baum-linien");
+    var liste = ast.querySelector(".baum-liste");
+    var zeilen = ast.querySelectorAll(".baum-zeile");
+    if (!svg || !zeilen.length || !liste.offsetHeight) return;
+    svg.setAttribute("height", liste.offsetHeight);
+    svg.textContent = "";
+    /* Ast auf die Mitte der ERSTEN Textzeile (bei Umbruch auf dem Handy) */
+    var ys = Array.prototype.map.call(zeilen, function (z) {
+      var cs = getComputedStyle(z.firstChild);
+      var mitte = parseFloat(cs.paddingTop) + parseFloat(cs.lineHeight) / 2;
+      return z.offsetTop + (isFinite(mitte) ? mitte : z.offsetHeight / 2);
+    });
+    function pfad(klasse, d) {
+      var p = document.createElementNS(SVG_NS, "path");
+      p.setAttribute("class", klasse);
+      p.setAttribute("d", d);
+      svg.append(p);
+      return p;
+    }
+    function bogen(y) {
+      return " A " + BOGEN + " " + BOGEN + " 0 0 0 " + (STAMM + BOGEN) + " " + y + " H " + ENDE;
+    }
+    pfad("baum-grund", "M " + STAMM + " 0 V " + (ys[ys.length - 1] - BOGEN));
+    ys.forEach(function (y) { pfad("baum-grund", "M " + STAMM + " " + (y - BOGEN) + bogen(y)); });
+    ys.forEach(function (y, i) {
+      var laenge = (y - BOGEN) + Math.PI * BOGEN / 2 + (ENDE - STAMM - BOGEN);
+      var p = pfad("baum-spur", "M " + STAMM + " 0 V " + (y - BOGEN) + bogen(y));
+      p.style.strokeDasharray = laenge;
+      p.style.strokeDashoffset = laenge;
+      if (zeilen[i].querySelector("[aria-current]")) p.setAttribute("data-fest", "");
+      zeilen[i].baumSpur = p;
+    });
+  }
+
+  /* Eine Zeile: Name, rechts optional Zahl/Zusatz (mit Punktlinie) */
+  function baumZeile(name, href, zusatz, klasse) {
+    var li = el("li", "baum-zeile" + (klasse ? " " + klasse : ""));
+    var a = el("a");
+    a.href = href;
+    a.append(el("span", "baum-name", name));
+    if (zusatz != null) a.append(el("span", "baum-zahl", String(zusatz)));
+    li.append(a);
+    return li;
+  }
+
+  /* Ein Ast: o.kopf (Knoten im Klappknopf), o.rechts (Knoten neben dem
+     Knopf), o.zeilen (baumZeile), o.offen, o.zweig (Farbe), o.umschalten
+     (ast, offen). ast.setzeOffen(bool) klappt von außen. */
+  function baumAst(o) {
+    var ast = el("section", "baum-ast");
+    if (o.zweig) ast.setAttribute("data-zweig", o.zweig);
+
+    var kopf = el("div", "baum-kopf");
+    var knopf = el("button", "baum-knopf");
+    knopf.type = "button";
+    var pfeil = el("span", "baum-pfeil", "›");
+    pfeil.setAttribute("aria-hidden", "true");
+    knopf.append(pfeil);
+    (o.kopf || []).forEach(function (k) { knopf.append(k); });
+    kopf.append(knopf);
+    (o.rechts || []).forEach(function (k) { kopf.append(k); });
+
+    var koerper = el("div", "baum-koerper");
+    var falte = el("div", "baum-falte");
+    var innen = el("div", "baum-innen");
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "baum-linien");
+    svg.setAttribute("width", ENDE + 2);
+    svg.setAttribute("aria-hidden", "true");
+    var ul = el("ul", "baum-liste");
+    o.zeilen.forEach(function (z) { ul.append(z); });
+    innen.append(svg, ul);
+    falte.append(innen);
+    koerper.append(falte);
+    ast.append(kopf, koerper);
+
+    ast.setzeOffen = function (offen) {
+      ast.toggleAttribute("data-offen", offen);
+      knopf.setAttribute("aria-expanded", offen ? "true" : "false");
+      koerper.inert = !offen;
+    };
+    ast.setzeOffen(!!o.offen);
+    knopf.addEventListener("click", function () {
+      var offen = !ast.hasAttribute("data-offen");
+      ast.setzeOffen(offen);
+      if (offen) zeichneAst(ast);
+      if (o.umschalten) o.umschalten(ast, offen);
+    });
+
+    function spur(ev, an) {
+      var zeile = ev.target.closest(".baum-zeile");
+      if (zeile && zeile.baumSpur) zeile.baumSpur.toggleAttribute("data-an", an);
+    }
+    ul.addEventListener("mouseover", function (ev) { spur(ev, true); });
+    ul.addEventListener("mouseout", function (ev) { spur(ev, false); });
+    ul.addEventListener("focusin", function (ev) { spur(ev, true); });
+    ul.addEventListener("focusout", function (ev) { spur(ev, false); });
+    return ast;
+  }
+
+  /* Alle Äste in einem Behälter zeichnen; neu bei geänderter Breite und
+     wenn die Schriften geladen sind (Auf-/Zuklappen ändert nur die Höhe).
+     Gibt eine Funktion zurück, die alles sofort neu zeichnet. */
+  function baumBeobachten(behaelter) {
+    var breite = -1;
+    function alle(erzwingen) {
+      if (erzwingen !== true && behaelter.offsetWidth === breite) return;
+      breite = behaelter.offsetWidth;
+      Array.prototype.forEach.call(behaelter.querySelectorAll(".baum-ast"), zeichneAst);
+    }
+    alle(true);
+    if (window.ResizeObserver) new ResizeObserver(alle).observe(behaelter);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { alle(true); });
+    return function () { alle(true); };
+  }
+
   /* Aufklappmenü "Themen": öffnet per Klick/Antippen, mit Maus auch beim
      Überfahren. Schließt bei Klick daneben, Esc oder wenn der Fokus das
      Menü verlässt. */
@@ -248,20 +405,50 @@ function starteFormeln() {
     pfeil.setAttribute("aria-hidden", "true");
     knopf.append(el("span", null, "Themen"), pfeil);
 
+    /* Zwei Spalten (2026-11-25): links die Bereiche + Universum, rechts
+       „Nachschlagen“; am Handy untereinander (kopf-fuss.css) */
     var menue = el("div", "themen-menue");
     menue.id = "themen-menue";
+    var links = el("div", "menue-spalte menue-bereiche");
+    links.append(el("p", "menue-gruppe", "Bereiche"));
+    /* Bereiche als Baum (Wunsch des Betreibers 2026-11-27): Kopf wie
+       bisher (Icon, Name, Untertitel) klappt die Fachgebiete auf (bei
+       Mathe-Grundlagen die Kapitel), letzte Zeile führt zur Bereichsseite.
+       Immer nur ein Ast offen; anfangs der Bereich der aktuellen Seite. */
     var aktuell = document.body.getAttribute("data-zweig");
+    var hierThema = findeThema(document.body.getAttribute("data-thema"));
+    if (hierThema) aktuell = hierThema.gebiet.zweig;
+    var aeste = [];
     (SITE.zweige || []).forEach(function (z) {
-      if (gebieteVon(z).length === 0) return;
-      var a = el("a", "menue-eintrag");
-      a.href = zweigLink(z);
-      a.setAttribute("data-zweig", z.id);
-      if (z.id === aktuell) a.setAttribute("aria-current", "page");
+      var gebiete = gebieteVon(z);
+      if (gebiete.length === 0) return;
+      var zeilen = gebiete.length === 1
+        ? gebiete[0].kapitel.map(function (k) {
+            var li = baumZeile(k.name, zweigLink(z, kapitelId(gebiete[0], k)), null);
+            if (hierThema && hierThema.kapitel === k) li.firstChild.setAttribute("aria-current", "true");
+            return li;
+          })
+        : gebiete.map(function (g) {
+            var li = baumZeile(g.name, zweigLink(z, g.id), null);
+            if (hierThema && hierThema.gebiet === g) li.firstChild.setAttribute("aria-current", "true");
+            return li;
+          });
+      var ganz = baumZeile("Ganzer Bereich", zweigLink(z), "›", "baum-ganz");
+      if (z.id === document.body.getAttribute("data-zweig")) ganz.firstChild.setAttribute("aria-current", "page");
+      zeilen.push(ganz);
       var text = el("span", "menue-text");
       text.append(el("span", "menue-name", z.name));
       if (z.untertitel) text.append(el("span", "menue-zeile", z.untertitel));
-      a.append(iconElement(z.id), text);
-      menue.append(a);
+      var ast = baumAst({
+        kopf: [iconElement(z.id), text], zeilen: zeilen, zweig: z.id,
+        offen: z.id === aktuell,
+        umschalten: function (dieser, offen) {
+          if (offen) aeste.forEach(function (x) { if (x !== dieser) x.setzeOffen(false); });
+        }
+      });
+      if (z.id === aktuell) ast.setAttribute("data-hier", "");
+      aeste.push(ast);
+      links.append(ast);
     });
     /* Zusatz unter den Bereichen: Übersicht der geplanten 3D-Modelle */
     var uni = el("a", "menue-eintrag menue-zusatz");
@@ -271,10 +458,13 @@ function starteFormeln() {
     uniText.append(el("span", "menue-name", "Interaktives Universum"),
       el("span", "menue-zeile", "Modelle zum Ausprobieren"));
     uni.append(iconElement("universum"), uniText);
-    menue.append(uni);
-    /* Werkzeug-Seiten (SITE.extras): kompakt unter einer Zwischenzeile */
+    links.append(uni);
+    menue.append(links);
+    /* Werkzeug-Seiten (SITE.extras): kompakt in der rechten Spalte */
     if (SITE.extras && SITE.extras.length) {
-      menue.append(el("p", "menue-gruppe", "Nachschlagen"));
+      var rechts = el("div", "menue-spalte menue-nachschlagen");
+      rechts.append(el("p", "menue-gruppe", "Nachschlagen"));
+      menue.append(rechts);
       var seiteId = document.body.getAttribute("data-seite");
       SITE.extras.forEach(function (x) {
         var a = el("a", "menue-eintrag menue-klein");
@@ -283,19 +473,21 @@ function starteFormeln() {
         var t = el("span", "menue-text");
         t.append(el("span", "menue-name", x.name), el("span", "menue-zeile", x.zeile));
         a.append(iconElement(x.id), t);
-        menue.append(a);
+        rechts.append(a);
       });
     }
     var alle = el("a", "menue-alle", "Alle Bereiche im Überblick →");
     alle.href = ROOT + "themen/index.html";
     menue.append(alle);
     huelle.append(knopf, menue);
+    var zeichneMenue = baumBeobachten(links);
 
     var offen = false, perHover = false, zeit = null;
     function setze(zustand) {
       offen = zustand;
       knopf.setAttribute("aria-expanded", String(zustand));
       huelle.classList.toggle("offen", zustand);
+      if (zustand) zeichneMenue();
     }
     knopf.addEventListener("click", function () {
       /* per Maus schon geöffnet: Klick lässt es offen (statt zu schließen) */
@@ -545,7 +737,7 @@ function starteFormeln() {
   function baueFuss() {
     var footer = el("footer", "seitenfuss");
     footer.append(el("p", null,
-      "Eine wachsende Physik-Seite aus dem Studium heraus – " +
+      "Eine wachsende Physik-Seite aus dem Studium heraus. " +
       "Erklärungen für alle, Tiefe fürs Studium."));
     /* Rechtliches/Credits; Impressum und Datenschutz sind noch Entwürfe
        mit Platzhaltern (vor dem Veröffentlichen ausfüllen, siehe
@@ -938,17 +1130,41 @@ function starteFormeln() {
       sp.remove();
     });
 
-    Array.prototype.forEach.call(document.querySelectorAll(".katex-html .mathnormal"), function (sp) {
+    var symboleKandidaten = [];
+    Array.prototype.forEach.call(document.querySelectorAll(".katex-html .mathnormal, .katex-html .mord.mathrm, .katex-html .mord"), function (sp) {
+      if (sp.children.length > 0) return;
+      if (sp.classList.contains("mathnormal")) {
+        symboleKandidaten.push(sp);
+      } else {
+        var t = ohneLeer(sp.textContent);
+        if (t === "\u210F" || t === "\u0127") {
+          symboleKandidaten.push(sp);
+        } else if (sp.classList.contains("mathrm") && (t === "i" || t === "e")) {
+          symboleKandidaten.push(sp);
+        }
+      }
+    });
+
+    symboleKandidaten.forEach(function (sp) {
       if (sp.closest(".msupsub")) return;            // Buchstaben im Index selbst nicht
       var buchstabe = ohneLeer(sp.textContent);
       var ziel = sp;
-      var akzent = sp.closest(".accent");             // ec{F}: ganzes Zeichen samt Pfeil
-      if (akzent && akzent.querySelectorAll(".mathnormal").length === 1) ziel = akzent;
+      var akzent = sp.closest(".accent");             // Akzent (z. B. Vektorpfeil)
+      if (akzent && akzent.querySelectorAll(".mathnormal, .mord").length <= 2) ziel = akzent;
       var index = ziel.nextElementSibling;
       var schluessel = [buchstabe];
+      if (buchstabe === "\u210F" || buchstabe === "\u0127") {
+        schluessel = ["\u0127", "\u210F", "hbar"];
+      }
       if (index && index.classList.contains("msupsub")) {
-        var t = indexVon(index);                      // z. B. "E" bei R_	ext{E}^2
-        if (t) schluessel.unshift(buchstabe + "_" + t);
+        var t = indexVon(index);                      // z. B. "E" bei R_\text{E}^2
+        if (t) {
+          if (buchstabe === "\u210F" || buchstabe === "\u0127") {
+            schluessel.unshift("\u0127_" + t, "\u210F_" + t, "hbar_" + t);
+          } else {
+            schluessel.unshift(buchstabe + "_" + t);
+          }
+        }
         /* Buchstabe + Index liegen gemeinsam in einem .mord – den markieren */
         var eltern = ziel.parentElement;
         if (eltern.classList.contains("mord") && eltern.children.length === 2) ziel = eltern;
@@ -1025,7 +1241,7 @@ function starteFormeln() {
     ROOT: ROOT, el: el, iconElement: iconElement, findeThema: findeThema,
     themaLink: themaLink, zaehle: zaehle, kapitelId: kapitelId,
     findeZweig: findeZweig, gebieteVon: gebieteVon, zaehleZweig: zaehleZweig,
-    zweigLink: zweigLink,
+    zweigLink: zweigLink, baumAst: baumAst, baumZeile: baumZeile, baumBeobachten: baumBeobachten,
     baueUebersichten: null,   /* setzt js/uebersichten.js */
     baueEffekte: null         /* setzt js/effekte.js */
   };

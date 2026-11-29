@@ -62,7 +62,7 @@
         // PRÜFEN: Schätzungen für die Diffusionszeit der Strahlung reichen von ~10 000 bis ~170 000 Jahren.
         "Das Sonnenlicht, das du siehst, ist an der Oberfläche gut 8 Minuten alt. Die Energie dafür hat sich aber vorher Zehntausende bis Hunderttausende Jahre vom Kern nach außen gearbeitet."
       ],
-      themen: ["sternentwicklung", "sternleichen", "gravitation", "kepler"]
+      themen: ["sternentwicklung", "sternleichen", "gravitation", "kepler", "relativistische-dynamik", "hohlraumstrahlung", "stoerungstheorie", "bohr", "zeeman", "alkaliatome", "mehrelektronen"]
     },
     {
       id: "merkur", name: "Merkur", art: "Planet · Nr. 1 von 8",
@@ -122,7 +122,7 @@
         "Am Äquator bewegt sich der Boden durch die Erdrotation mit rund 1 670 km/h.",
         "Der mittlere Abstand Erde–Sonne ist so wichtig, dass er eine eigene Einheit hat: die Astronomische Einheit, 1 AE = 149 597 870,7 km."
       ],
-      themen: ["gravitation", "kepler", "impuls-schwerpunkt", "scheinkraefte", "erde-rast"]
+      themen: ["gravitation", "kepler", "impuls-schwerpunkt", "scheinkraefte", "erde-rast", "zeitdilatation", "auswahlregeln"]
     },
     {
       id: "mond", name: "Mond", art: "Begleiter der Erde",

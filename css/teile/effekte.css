@@ -10,7 +10,7 @@
    -------------------------------------------------------------------------
    js/seite.js hängt einen Behälter .rand-deko in den <body>. Er liegt
    fest im Sichtfenster hinter dem Inhalt und zeigt sich nur, wenn links
-   und rechts der Inhaltsspalte genug Platz ist (ab 96rem Fensterbreite).
+   und rechts der Inhaltsspalte genug Platz ist (ab 90rem Fensterbreite).
    Die Positionen sind relativ zur Inhaltsspalte berechnet, nicht zum
    Bildschirmrand – so sitzen die Zeichnungen immer neben dem Text.
    ------------------------------------------------------------------------- */
@@ -70,7 +70,7 @@
   fill: currentColor;
 }
 
-@media (min-width: 96rem) {
+@media (min-width: 90rem) {
   .rand-deko { display: block; }
 }
 
@@ -242,6 +242,35 @@
 .spotlight {
   position: relative;
   transition: transform 0.18s ease, border-color 0.25s ease;
+}
+
+/* Rand-Leuchten der Bereichs-Karten (js/effekte.js, baueRandLeuchten;
+   Wunsch des Betreibers 2026-11-27, Ausnahme von „flach, kein Leuchten“).
+   Ring in der Bereichsfarbe, nur um die Mausposition sichtbar. */
+.rand-leuchten { --rl-naehe: 0; --rl-x: 50%; --rl-y: 50%; }
+/* beim Überfahren keine normale Umrandung, nur das Leuchten */
+.gebiet-karte.rand-leuchten:hover { border-color: transparent; }
+.rand-licht {
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--rl-naehe);
+  transition: opacity 0.2s ease-out;
+  -webkit-mask-image: radial-gradient(circle 320px at calc(var(--rl-x) + 40px) calc(var(--rl-y) + 40px), #000 0%, rgba(0,0,0,0.55) 45%, transparent 100%);
+          mask-image: radial-gradient(circle 320px at calc(var(--rl-x) + 40px) calc(var(--rl-y) + 40px), #000 0%, rgba(0,0,0,0.55) 45%, transparent 100%);
+}
+.rand-licht::before {
+  content: "";
+  position: absolute;
+  inset: 39px;   /* deckt den 1px-Rand der Karte */
+  border-radius: var(--radius-l);
+  border: 2px solid var(--karten-farbe, var(--akzent));
+  box-shadow:
+    0 0 6px  color-mix(in srgb, var(--karten-farbe, var(--akzent)) 50%, transparent),
+    0 0 18px color-mix(in srgb, var(--karten-farbe, var(--akzent)) 30%, transparent),
+    0 0 36px color-mix(in srgb, var(--karten-farbe, var(--akzent)) 15%, transparent),
+    inset 0 0 14px color-mix(in srgb, var(--karten-farbe, var(--akzent)) 18%, transparent);
 }
 
 .einblenden {

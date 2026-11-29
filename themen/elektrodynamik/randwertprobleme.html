@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randwertprobleme und Greensche Funktionen</title>
+  <meta name="description" content="Wie man das Potential findet, wenn Metallflächen im Spiel sind: Randbedingungen, Eindeutigkeit, Greensche Funktion, Spiegelladungen und Separation der Variablen.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "φ": "elektrostatisches Potential",
+    "φ_0": "vorgegebenes Potential auf dem Deckel der Rinne",
+    "φ_1": "erste Lösung der Poisson-Gleichung",
+    "φ_2": "zweite Lösung der Poisson-Gleichung",
+    "ρ": "Raumladungsdichte",
+    "σ": "Flächenladungsdichte (Influenzladung)",
+    "ε_0": "elektrische Feldkonstante, 8,854·10⁻¹² A s/(V m)",
+    "ε_r": "relative Permittivität (Dielektrizitätszahl)",
+    "G": "Greensche Funktion: Potential bei r einer Einheitsladung bei r'",
+    "G_D": "Greensche Funktion für Dirichlet-Randbedingungen (null auf dem Rand)",
+    "G_N": "Greensche Funktion für Neumann-Randbedingungen",
+    "f": "Lösung der Laplace-Gleichung, die G an den Rand anpasst",
+    "ψ": "Hilfsfunktion im Greenschen Satz bzw. Differenz zweier Lösungen",
+    "δ": "Diracsche Delta-Distribution",
+    "V": "betrachtetes Gebiet (Volumen)",
+    "S": "Gesamtfläche des Randes",
+    "A": "Fläche (dA: Flächenelement auf dem Rand)",
+    "r": "Ort des Aufpunkts bzw. Abstand vom Kugelmittelpunkt",
+    "q": "Ladung",
+    "Q": "Ladung",
+    "Q_V": "Ladung im Gebiet V",
+    "a": "Abstand der Ladung von der Platte",
+    "b": "Abstand der Spiegelladung vom Kugelmittelpunkt bzw. Radius der Scheibe",
+    "d": "Abstand der Ladung vom Kugelmittelpunkt",
+    "R": "Radius der Kugel",
+    "s": "Abstand vom Fußpunkt der Ladung auf der Platte",
+    "h": "vorgegebenes Potential auf der Ebene",
+    "E": "elektrische Feldstärke",
+    "E_0": "Feldstärke des äußeren homogenen Feldes",
+    "E_n": "Normalkomponente des Feldes auf dem Rand",
+    "E_z": "z-Komponente des Feldes",
+    "E_y": "y-Komponente des Feldes",
+    "E_r": "radiale Feldkomponente",
+    "F": "Kraft",
+    "F_z": "z-Komponente der Kraft",
+    "W": "Arbeit bzw. Energie",
+    "U": "Spannung bzw. Potential des Deckels",
+    "x": "Ortskoordinate",
+    "y": "Ortskoordinate",
+    "z": "Ortskoordinate (senkrecht zur Platte)",
+    "x_0": "Breite der Rinne",
+    "y_0": "Tiefe der Rinne",
+    "n": "Nummer der Mode (1, 2, 3, …)",
+    "α": "Separationskonstante",
+    "α_n": "Separationskonstante der Mode n, nπ/x₀",
+    "c_n": "Entwicklungskoeffizient der Mode n",
+    "X": "Funktion von x im Separationsansatz",
+    "Y": "Funktion von y im Separationsansatz",
+    "C_1": "Integrationskonstante",
+    "C_2": "Integrationskonstante",
+    "C_3": "Integrationskonstante",
+    "C_4": "Integrationskonstante",
+    "θ": "Winkel zwischen den beiden Ebenen",
+    "D": "Abstand parallel zur Ebene",
+    "P_1": "Legendre-Polynom erster Ordnung, cos ϑ",
+    "A_1": "Koeffizient des Gliedes r cos ϑ",
+    "B_1": "Koeffizient des Dipolgliedes cos ϑ / r²",
+    "c_1": "Koeffizient der ersten Mode",
+    "O": "Mittelpunkt der Kugel",
+    "P": "Punkt auf der Kugeloberfläche",
+    "u": "Hilfsvariable",
+    "μ": "Vorsilbe Mikro (10⁻⁶)",
+    "ϑ": "Polarwinkel zur Feldrichtung",
+    "γ": "Winkel zwischen Aufpunkt und Achse durch die Ladung",
+    "P_l": "Legendre-Polynom der Ordnung l",
+    "A_l": "Koeffizient der mit r wachsenden Lösung",
+    "B_l": "Koeffizient der mit r fallenden Lösung",
+    "l": "Ordnung (0, 1, 2, …)",
+    "p": "Dipolmoment",
+    "k": "Coulomb-Konstante 1/(4π ε₀) = 8,988·10⁹ N m²/C²",
+    "e": "Elementarladung, 1,602·10⁻¹⁹ C",
+    "Δ": "Laplace-Operator",
+    "∇": "Nabla-Operator",
+    "π": "Kreiszahl"
+  }
+  </script>
+</head>
+<body data-thema="randwertprobleme">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Randwert<span class="betont">probleme</span></h1>
+        <p class="untertitel">Wenn Metall im Spiel ist, kennst du die Ladungen nicht, wohl aber das Potential am Rand. Warum das reicht und wie eine Spiegelladung die Rechnung erledigt.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Halte eine geladene Kugel über eine Metallplatte. Wo die Ladung der
+            Kugel sitzt, weißt du. Bei der Platte weißt du es nicht: Ihre
+            Elektronen sind frei beweglich und schieben sich so lange hin und
+            her, bis im Metall kein Feld mehr herrscht. Das Coulomb-Gesetz hilft dir so nicht
+            weiter, denn es braucht alle Ladungen als Eingabe, auch die
+            unbekannten in der Platte.</p>
+          <p>Etwas anderes kennst du aber genau: Ist die Platte geerdet, liegt sie
+            überall auf null Volt. Aufgaben dieser Art heißen
+            <em>Randwertprobleme</em>. Gegeben sind die Ladungen im Raum und das
+            Potential auf dem Rand, also auf den Metallflächen. Gesucht ist das
+            Feld überall dazwischen.</p>
+
+          <h2 id="rand-bestimmt">Der Rand legt alles fest</h2>
+          <p>Wo keine Ladung ist, gehorcht das Potential einer Gleichung, die
+            keine Buckel und keine Mulden zulässt: Jeder Wert ist der Mittelwert
+            seiner Umgebung. Daraus folgt etwas Wichtiges. Kennst du das
+            Potential überall auf dem Rand, gibt es genau eine Lösung. Der
+            höchste und der tiefste Wert liegen dabei immer auf dem Rand, nie
+            mitten im Raum.</p>
+
+          <div class="alltag">
+            <span class="titel">Eine Analogie</span>
+            <p>Biege einen Drahtring in eine wellige Form und tauche ihn in
+              Seifenlauge. Die Haut, die sich aufspannt, hat genau eine Form, und
+              die hängt nur vom Draht ab. Die Höhe einer flach
+              gespannten Seifenhaut gehorcht derselben Gleichung wie das
+              Potential im ladungsfreien Raum.</p>
+          </div>
+
+          <p>Abb. 1 zeigt das für eine lange Metallrinne. Boden und Wände liegen
+            auf null Volt, der Deckel, durch einen schmalen Spalt getrennt, auf
+            100 Volt. Unter dem Deckel drängen sich die
+            Äquipotentiallinien, zum Boden hin werden sie flach. Schon in halber
+            Tiefe der Rinne ist das Potential auf ein Viertel gefallen.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 320 250" role="img" aria-label="Quadratische Rinne: Boden und Seitenwände auf null Volt, Deckel auf hundert Volt; die Äquipotentiallinien drängen sich unter dem Deckel und werden zum Boden hin flach">
+<path class="kurve kupfer duenn" d="M70 30L72.8 63.7L75.1 85.5L76.6 96.8L79.7 114.8L82.3 126L85.4 136.5L89.5 147L93.4 154.5L98.5 161.9L104.3 168L108.9 171.8L113.5 174.7L118 177L127 180.4L137.5 182.9L144.2 183.9L157.8 184.8L170.5 184.4L178.8 183.5L191.7 180.8L199.8 178L205.8 175.1L208.8 173.3L214.8 168.9L220.8 162.8L225.2 156.8L227 153.8L231.5 144.8L234.1 138L237.5 126.8L241.3 109.5L243.5 96L246 75.8L250 30"/>
+<path class="kurve kupfer duenn" d="M70.1 30L75.5 63L78.4 77.2L83.2 96L86.1 105L89.9 114.8L94.2 123.7L97.7 129.8L101.8 135.8L108.2 143.2L114.2 148.5L120.2 152.7L123.2 154.4L132.2 158.5L140.5 161L149.5 162.6L157.8 163.2L168.9 162.8L176.5 161.6L184.8 159.5L193.8 155.9L198.3 153.6L202.7 150.8L208.8 146L215.8 138.8L220.3 132.8L225.8 123.8L230.1 114.8L233.9 105L236.8 96L240 84L243.6 67.5L247 48.7L249.9 30"/>
+<path class="kurve kupfer duenn" d="M70.1 30L74.4 43.5L79.7 58.5L83.2 67.5L88.6 79.5L91.7 85.5L97 94.4L102.2 101.8L106 106.3L110.4 111L116.3 116.2L122.5 120.7L130 124.9L134.5 126.9L142.8 129.6L148.8 130.8L157.8 131.7L164.5 131.6L173 130.5L181 128.5L187 126.3L193 123.4L199 119.7L206.3 114L212.5 108L217.6 102L223.9 93L231.4 79.5L236.8 67.5L241.7 54.8L249.9 30"/>
+<path class="kurve kupfer duenn" d="M70.2 30L72.2 34.4L81 51L91 67.4L95.3 73.5L100 79.4L105.2 85.2L111.1 90.8L117.2 95.7L123.2 99.6L129.2 102.9L133.8 104.9L139.8 107L146.5 108.7L153.2 109.7L160 110L166.8 109.7L173 108.8L181 106.7L187 104.6L197.5 99.2L203.3 95.3L211 88.9L217.8 82L221.8 77.2L225.2 72.8L231.4 63.8L238.6 51.8L245.8 38.3L249.8 30"/>
+<path class="kurve kupfer duenn" d="M70.3 30L71.1 31.5L83.4 48L93.5 60L102.2 68.8L108.2 74L114.2 78.5L120.2 82.3L126.2 85.5L137.5 90L144.2 91.8L148.8 92.6L157.8 93.4L169 92.9L175 91.9L181 90.4L185.5 89L193.8 85.5L199.8 82.3L205.8 78.5L214.8 71.5L220.7 66L226.5 60L238.8 45.2L247.8 33.1L249.7 30"/>
+<path class="kurve kupfer duenn" d="M70.3 30L71.5 31.5L83.5 43.3L93.8 52.5L104.4 60.8L115 67.5L125.5 72.7L132.2 75.3L138.2 77.1L146.1 78.8L157 79.9L168.2 79.5L175 78.6L181.8 77.1L187.8 75.3L194.5 72.7L205 67.5L215.5 60.8L226 52.7L239.4 40.5L249.7 30"/>
+<path class="kurve kupfer duenn" d="M70.4 30L75.2 33.8L84.2 40.2L99.2 49.9L108.2 54.9L120.2 60.4L131.5 64.2L139.8 66.2L151 67.9L160 68.3L169 67.9L179.5 66.4L189.2 64L199.8 60.4L211.8 54.9L223.8 48.1L238.8 38.1L247.8 31.7L249.6 30"/>
+<path class="kurve kupfer duenn" d="M70.5 30L72.2 31.2L84.2 37.2L96.2 42.8L105.2 46.6L114.2 49.9L124.8 53.1L137.5 55.9L144.2 56.9L157.8 57.8L168.2 57.6L178.8 56.5L187.8 54.9L196.8 52.7L205.8 49.9L217.8 45.4L235.8 37.2L249.2 30.5L249.5 30"/>
+<path class="kurve kupfer duenn" d="M70.5 30L74.5 31.5L96.5 38.3L119.5 44L133 46.3L139 47L148 47.8L158.5 48.2L172 47.8L180.2 47.1L187 46.3L200.5 44L210.2 41.8L224.5 38L244 32L249.5 30"/>
+<path class="kurve kupfer duenn" d="M70.6 30L94.5 33.8L115.8 36.5L135.2 38.2L157.8 39L169 38.9L184.8 38.2L201.5 36.8L226.8 33.6L249.4 30"/>
+<rect x="147" y="178.8" width="26" height="12" style="fill:var(--flaeche)"/>
+<text x="160" y="188.8" text-anchor="middle" class="klein">5 V</text>
+<rect x="144" y="157.2" width="32" height="12" style="fill:var(--flaeche)"/>
+<text x="160" y="167.2" text-anchor="middle" class="klein">10 V</text>
+<rect x="144" y="125.7" width="32" height="12" style="fill:var(--flaeche)"/>
+<text x="160" y="135.7" text-anchor="middle" class="klein">20 V</text>
+<rect x="144" y="104" width="32" height="12" style="fill:var(--flaeche)"/>
+<text x="160" y="114" text-anchor="middle" class="klein">30 V</text>
+<rect x="144" y="73.9" width="32" height="12" style="fill:var(--flaeche)"/>
+<text x="160" y="83.9" text-anchor="middle" class="klein">50 V</text>
+<rect x="144" y="51.8" width="32" height="12" style="fill:var(--flaeche)"/>
+<text x="160" y="61.8" text-anchor="middle" class="klein">70 V</text>
+<rect x="144" y="33" width="32" height="12" style="fill:var(--flaeche)"/>
+<text x="160" y="43" text-anchor="middle" class="klein">90 V</text>
+<path class="kurve" d="M70 33 L70 210 L250 210 L250 33"/>
+<line class="kurve kupfer" x1="75" y1="28" x2="245" y2="28"/>
+<text x="160" y="20" text-anchor="middle" class="kupfer">φ = U = 100 V</text>
+<text x="64" y="124.0" text-anchor="end" class="klein">φ = 0</text>
+<text x="256" y="124.0" class="klein">φ = 0</text>
+<text x="160" y="226" text-anchor="middle" class="klein">φ = 0</text>
+<text x="70" y="226" text-anchor="middle" class="klein">x = 0</text>
+<text x="250" y="226" text-anchor="middle" class="klein">x = x₀</text>
+</svg>
+            <figcaption>Abb. 1: Querschnitt einer langen Rinne. Boden und Wände
+              liegen auf $0\,\mathrm{V}$, der Deckel auf $100\,\mathrm{V}$. Die
+              roten Linien verbinden Punkte gleichen Potentials. Sie sind aus
+              der Lösung berechnet, die im Reiter Vertiefung hergeleitet wird.</figcaption>
+          </figure>
+
+          <h2 id="spiegel-kurz">Der Trick mit dem Spiegelbild</h2>
+          <p>Zurück zur Ladung über der Platte. Statt die Gegenladung in der
+            Platte auszurechnen, kann man die Lösung raten. Stell dir vor, die
+            Platte wäre ein Spiegel, und hinter ihr säße das Spiegelbild der
+            Ladung mit umgekehrtem Vorzeichen, genau so tief unter der Oberfläche
+            wie die echte Ladung darüber. Jeder Punkt der Plattenebene ist von
+            beiden Ladungen gleich weit entfernt. Ihre Potentiale heben sich dort
+            auf, die Ebene liegt also auf null Volt, wie die geerdete Platte.
+            Weil es nur eine Lösung gibt, ist das Feld oberhalb der Platte genau
+            das Feld dieses Ladungspaars (Abb. 2). Die Spiegelladung selbst gibt
+            es nicht; im Metall ist das Feld null.</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+              <svg class="abb" viewBox="0 0 260 260" role="img" aria-label="Punktladung über einer geerdeten Metallplatte: die Feldlinien enden senkrecht auf der Platte, wo sich negative Influenzladung sammelt">
+<path class="kurve blau duenn" d="M131.9 46.8L141.9 4.6"/>
+<path class="punkt blau" d="M140.9 8.7 L142.3 16.2 L136.2 14.7 z"/>
+<path class="kurve blau duenn" d="M135.2 48.4L145.8 35.4L156.8 22.6L166.6 11.7L173.9 4.2"/>
+<path class="punkt blau" d="M160.5 18.5 L158.1 25.8 L153.5 21.5 z"/>
+<path class="kurve blau duenn" d="M137.6 51.4L152.8 44.3L168.4 37.9L186.2 31.8L200.5 28.1L210.8 26L221.1 24.5L229.5 23.7L244.2 23.2L256.1 23.8"/>
+<path class="punkt blau" d="M173.6 36 L168.1 41.3 L166 35.4 z"/>
+<path class="kurve blau duenn" d="M138.4 55L148.9 55.1L161.5 55.7L171.9 56.7L186.4 59.2L196.6 61.9L202.5 64L212.1 68.2L219.4 72.3L228 78.4L232.7 82.6L238.3 88.8L244.2 97.5L247 103.2L249.2 109.1L251 117.3L251.5 125"/>
+<path class="punkt blau" d="M177.5 57.5 L170.1 59.5 L171.1 53.3 z"/>
+<path class="kurve blau duenn" d="M137.6 58.6L154.4 67.3L165.1 73.8L170.3 77.4L175.2 81.3L182.8 88.6L186.9 93.4L189.3 96.8L191.5 100.4L194.3 106.1L195.8 110L197.4 116.1L198 120.2L198.2 125"/>
+<path class="punkt blau" d="M171.4 78.3 L164 76.5 L167.8 71.5 z"/>
+<path class="kurve blau duenn" d="M135.2 61.6L143 71.5L149.1 80L154.8 88.9L157.8 94.4L162 104L163.3 108L165.1 116.2L165.8 125"/>
+<path class="punkt blau" d="M157.5 93.8 L151.5 89 L157.1 86.1 z"/>
+<path class="kurve blau duenn" d="M131.9 63.2L136.8 85.8L139 98.2L140.9 114.9L141.2 125"/>
+<path class="punkt blau" d="M139.5 101.6 L135.4 95.1 L141.6 94.3 z"/>
+<path class="kurve blau duenn" d="M128.1 63.2L123.2 85.8L121 98.2L119.1 114.9L118.8 125"/>
+<path class="punkt blau" d="M120.5 101.6 L118.4 94.3 L124.6 95.1 z"/>
+<path class="kurve blau duenn" d="M124.8 61.6L117 71.5L110.9 80L105.2 88.9L102.2 94.4L98 104L96.7 108L94.9 116.2L94.2 125"/>
+<path class="punkt blau" d="M102.5 93.8 L102.9 86.1 L108.5 89 z"/>
+<path class="kurve blau duenn" d="M122.4 58.6L105.6 67.3L94.9 73.8L89.7 77.4L84.8 81.3L77.2 88.6L73.1 93.4L70.7 96.8L68.5 100.4L65.7 106.1L64.2 110L62.6 116.1L62 120.2L61.8 125"/>
+<path class="punkt blau" d="M88.6 78.3 L92.2 71.5 L96 76.5 z"/>
+<path class="kurve blau duenn" d="M121.6 55L111.1 55.1L98.5 55.7L88.1 56.7L73.6 59.2L63.4 61.9L57.5 64L47.9 68.2L40.6 72.3L32 78.4L27.3 82.6L21.7 88.8L15.8 97.5L13 103.2L10.8 109.1L9 117.3L8.5 125"/>
+<path class="punkt blau" d="M82.5 57.5 L88.9 53.3 L89.9 59.5 z"/>
+<path class="kurve blau duenn" d="M122.4 51.4L107.2 44.3L91.6 37.9L73.8 31.8L59.5 28.1L49.2 26L38.9 24.5L30.5 23.7L15.8 23.2L3.9 23.8"/>
+<path class="punkt blau" d="M86.4 36 L94 35.4 L91.9 41.3 z"/>
+<path class="kurve blau duenn" d="M124.8 48.4L114.2 35.4L103.2 22.6L93.4 11.7L86.1 4.2"/>
+<path class="punkt blau" d="M99.5 18.5 L106.5 21.5 L101.9 25.8 z"/>
+<path class="kurve blau duenn" d="M128.1 46.8L118.1 4.6"/>
+<path class="punkt blau" d="M119.1 8.7 L123.8 14.7 L117.7 16.2 z"/>
+<rect class="balken grau" x="6" y="125" width="248" height="16"/>
+<circle class="punkt blau" cx="44.2" cy="128.5" r="2.4"/>
+<circle class="punkt blau" cx="74.7" cy="128.5" r="2.4"/>
+<circle class="punkt blau" cx="93.2" cy="128.5" r="2.4"/>
+<circle class="punkt blau" cx="107.2" cy="128.5" r="2.4"/>
+<circle class="punkt blau" cx="119" cy="128.5" r="2.4"/>
+<circle class="punkt blau" cx="130" cy="128.5" r="2.4"/>
+<circle class="punkt blau" cx="141" cy="128.5" r="2.4"/>
+<circle class="punkt blau" cx="152.8" cy="128.5" r="2.4"/>
+<circle class="punkt blau" cx="166.8" cy="128.5" r="2.4"/>
+<circle class="punkt blau" cx="185.3" cy="128.5" r="2.4"/>
+<circle class="punkt blau" cx="215.8" cy="128.5" r="2.4"/>
+<circle class="punkt kupfer" cx="130" cy="55" r="9"/><text x="130" y="59" text-anchor="middle" style="fill:#fff;font-weight:700">+</text>
+<text x="143" y="47" class="kupfer">+q</text>
+<line class="hilfslinie" x1="30" y1="55" x2="30" y2="125"/><text x="36" y="94" class="klein">a</text>
+<text x="130" y="160" text-anchor="middle" class="klein">geerdete Metallplatte, φ = 0</text>
+<text x="130" y="178" text-anchor="middle" class="klein">darunter: kein Feld</text>
+<text x="130" y="250" text-anchor="middle" class="klein">Wirklichkeit</text>
+</svg>
+              <svg class="abb" viewBox="0 0 260 260" role="img" aria-label="Ersatzbild: dieselbe Ladung und eine Spiegelladung minus q im gleichen Abstand unter der Ebene; die Feldlinien oberhalb der Ebene sind dieselben wie bei der Platte">
+<path class="kurve blau duenn" d="M131.9 46.8L141.9 4.6"/>
+<path class="punkt blau" d="M140.9 8.7 L142.3 16.2 L136.2 14.7 z"/>
+<path class="kurve blau duenn" d="M135.2 48.4L145.8 35.4L156.8 22.6L166.6 11.7L173.9 4.2"/>
+<path class="punkt blau" d="M160.5 18.5 L158.1 25.8 L153.5 21.5 z"/>
+<path class="kurve blau duenn" d="M137.6 51.4L152.8 44.3L168.4 37.9L186.2 31.8L200.5 28.1L210.8 26L221.1 24.5L229.5 23.7L244.2 23.2L256.1 23.8"/>
+<path class="punkt blau" d="M173.6 36 L168.1 41.3 L166 35.4 z"/>
+<path class="kurve blau duenn" d="M138.4 55L148.9 55.1L161.5 55.7L171.9 56.7L186.4 59.2L196.6 61.9L202.5 64L212.1 68.2L219.4 72.3L228 78.4L232.7 82.6L238.3 88.8L244.2 97.5L247.8 105.1L250.2 113.1L251.4 121.5L251.5 127.8L250.8 134L248.8 142.2L245.6 149.9L241.3 157.1L236.1 163.8L230.2 169.7L225.3 173.7L218.3 178.4L211 182.4L203.2 185.7L191.3 189.6L185.1 191.1L176.9 192.6L164.4 194.1L151.8 194.8L137.8 195"/>
+<path class="punkt blau" d="M177.5 57.5 L170.1 59.5 L171.1 53.3 z"/>
+<path class="kurve blau duenn" d="M137.6 58.6L154.4 67.3L165.1 73.8L170.3 77.4L175.2 81.3L182.8 88.6L186.9 93.4L189.3 96.8L192.5 102.3L195.1 108L197.4 116.1L198 120.2L198.2 126.5L197.2 134.9L195.5 140.9L193.9 144.8L192.1 148.6L188.8 154L185 159L182.2 162.1L177.7 166.5L172.9 170.6L162.6 177.9L148 186.2L137.3 191.5"/>
+<path class="punkt blau" d="M171.4 78.3 L164 76.5 L167.8 71.5 z"/>
+<path class="kurve blau duenn" d="M135.2 61.6L143 71.5L149.1 80L154.8 88.9L157.8 94.4L162 104L163.3 108L165.1 116.2L165.8 124.6L165.5 130.9L164.5 137.1L162.3 145.2L159.1 153L155.2 160.4L149.6 169.3L143.5 177.8L134.9 188.9"/>
+<path class="punkt blau" d="M157.5 93.8 L151.5 89 L157.1 86.1 z"/>
+<path class="kurve blau duenn" d="M131.9 63.2L136.8 85.8L139.3 100.2L140.9 114.9L141.2 127.4L140.7 137.9L138.9 152.5L135.8 169L131.7 187.5"/>
+<path class="punkt blau" d="M139.5 101.6 L135.4 95.1 L141.6 94.3 z"/>
+<path class="kurve blau duenn" d="M128.1 63.2L123.2 85.8L120.7 100.2L119.1 114.9L118.8 127.4L119.3 137.9L121.1 152.5L124.2 169L128.3 187.5"/>
+<path class="punkt blau" d="M120.5 101.6 L118.4 94.3 L124.6 95.1 z"/>
+<path class="kurve blau duenn" d="M124.8 61.6L117 71.5L110.9 80L105.2 88.9L102.2 94.4L98 104L96.7 108L94.9 116.2L94.2 124.6L94.5 130.9L95.5 137.1L97.7 145.2L100.9 153L104.8 160.4L110.4 169.3L116.5 177.8L125.1 188.9"/>
+<path class="punkt blau" d="M102.5 93.8 L102.9 86.1 L108.5 89 z"/>
+<path class="kurve blau duenn" d="M122.4 58.6L105.6 67.3L94.9 73.8L89.7 77.4L84.8 81.3L77.2 88.6L73.1 93.4L70.7 96.8L67.5 102.3L64.9 108L62.6 116.1L62 120.2L61.8 126.5L62.8 134.9L64.5 140.9L66.1 144.8L67.9 148.6L71.2 154L75 159L77.8 162.1L82.3 166.5L87.1 170.6L97.4 177.9L112 186.2L122.7 191.5"/>
+<path class="punkt blau" d="M88.6 78.3 L92.2 71.5 L96 76.5 z"/>
+<path class="kurve blau duenn" d="M121.6 55L111.1 55.1L98.5 55.7L88.1 56.7L73.6 59.2L63.4 61.9L57.5 64L47.9 68.2L40.6 72.3L32 78.4L27.3 82.6L21.7 88.8L15.8 97.5L12.2 105.1L9.8 113.1L8.6 121.5L8.5 127.8L9.2 134L11.2 142.2L14.4 149.9L18.7 157.1L23.9 163.8L29.8 169.7L34.7 173.7L41.7 178.4L49 182.4L56.8 185.7L68.7 189.6L74.9 191.1L83.1 192.6L95.6 194.1L108.2 194.8L122.2 195"/>
+<path class="punkt blau" d="M82.5 57.5 L88.9 53.3 L89.9 59.5 z"/>
+<path class="kurve blau duenn" d="M122.4 51.4L107.2 44.3L91.6 37.9L73.8 31.8L59.5 28.1L49.2 26L38.9 24.5L30.5 23.7L15.8 23.2L3.9 23.8"/>
+<path class="punkt blau" d="M86.4 36 L94 35.4 L91.9 41.3 z"/>
+<path class="kurve blau duenn" d="M124.8 48.4L114.2 35.4L103.2 22.6L93.4 11.7L86.1 4.2"/>
+<path class="punkt blau" d="M99.5 18.5 L106.5 21.5 L101.9 25.8 z"/>
+<path class="kurve blau duenn" d="M128.1 46.8L118.1 4.6"/>
+<path class="punkt blau" d="M119.1 8.7 L123.8 14.7 L117.7 16.2 z"/>
+<line class="hilfslinie" x1="6" y1="125" x2="254" y2="125"/>
+<circle class="punkt kupfer" cx="130" cy="55" r="9"/><text x="130" y="59" text-anchor="middle" style="fill:#fff;font-weight:700">+</text>
+<text x="143" y="47" class="kupfer">+q</text>
+<circle cx="130" cy="195" r="9" style="fill:var(--flaeche)"/><circle class="figur vorher" cx="130" cy="195" r="9"/><text x="130" y="199" text-anchor="middle" class="blau">−</text>
+<text x="143" y="213" class="blau">−q</text>
+<text x="250" y="119" text-anchor="end" class="klein halo">φ = 0</text>
+<text x="130" y="250" text-anchor="middle" class="klein">Ersatz mit Spiegelladung</text>
+</svg>
+            </div>
+            <figcaption>Abb. 2: Links eine Ladung $+q$ im Abstand $a$ über einer
+              geerdeten Metallplatte. Die Feldlinien enden senkrecht auf der
+              Platte, wo sich negative Influenzladung sammelt (blaue Punkte, dicht
+              unter der Ladung). Rechts das Ersatzbild: Die Platte ist durch eine
+              Spiegelladung $-q$ ersetzt. Oberhalb der gestrichelten Ebene sind die
+              Feldlinien in beiden Bildern dieselben.</figcaption>
+          </figure>
+
+          <p>Daraus folgt sofort die Kraft auf die Ladung: Die Platte zieht sie
+            an, so stark wie eine Gegenladung im doppelten Abstand,</p>
+          $$ F = \frac{1}{4\pi\varepsilon_0}\,\frac{q^2}{(2a)^2}. $$
+
+          <div class="alltag">
+            <span class="titel">Aus dem Alltag</span>
+            <p>Ein an den Haaren geriebener Luftballon bleibt an einer Metalltür
+              hängen, obwohl die Tür ungeladen ist. Seine Ladung zieht die
+              beweglichen Ladungen der Tür so zurecht, dass die Gegenladung nah am
+              Ballon sitzt, und die zieht den Ballon zurück, als säße hinter
+              der Tür sein Spiegelbild. An einer Tapetenwand klappt es auch, nur
+              schwächer: Dort können sich die Ladungen bloß ein wenig verschieben,
+              das Spiegelbild ist kleiner.</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Ein Randwertproblem fragt nach dem Potential in einem Raum, wenn die
+              Ladungen darin und das Potential auf seinem Rand bekannt sind. Die
+              Lösung ist eindeutig. Darum darf man sie auch raten: Was die
+              Gleichung und den Rand erfüllt, ist die richtige Lösung. Vor einer
+              geerdeten Metallplatte wirkt eine Ladung, als säße hinter der
+              Platte ihr umgekehrt geladenes Spiegelbild.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="problem">Poisson-Gleichung mit Randbedingungen</h2>
+          <p>Die Elektrostatik beruht auf $\nabla\cdot\vec E = \rho/\varepsilon_0$ und
+            $\nabla\times\vec E = 0$. Mit $\vec E = -\nabla\varphi$ folgt die
+            Poisson-Gleichung</p>
+          $$ \Delta\varphi(\vec r) = -\frac{\rho(\vec r)}{\varepsilon_0}. $$
+          <p>Im ganzen Raum, ohne Leiter und mit $\varphi \to 0$ für
+            $r \to \infty$, ist ihre Lösung das Coulomb-Integral</p>
+          $$ \varphi(\vec r) = \frac{1}{4\pi\varepsilon_0}\int \frac{\rho(\vec r')}{|\vec r - \vec r'|}\,\mathrm{d}V'. $$
+          <p>In Anwendungen kommen aber fast immer Leiter vor, deren
+            Oberflächenladung man nicht kennt. Dann betrachtet man ein Gebiet
+            $V$ mit dem Rand $\partial V$, sucht $\varphi$ nur in $V$ und gibt auf
+            dem Rand eine Bedingung vor. Der Rand darf aus mehreren Stücken
+            bestehen, etwa einer äußeren Hülle und den Oberflächen von Leitern
+            im Inneren (Abb. 3). Die Normale $\hat n$ zeigt immer aus $V$ heraus,
+            an einem eingeschlossenen Leiter also in den Leiter hinein. Zwei
+            Arten von Randbedingungen sind üblich:</p>
+          <ul>
+            <li><strong>Dirichlet:</strong> $\varphi$ ist auf $\partial V$ vorgegeben.</li>
+            <li><strong>Neumann:</strong> die Normalableitung
+              $\partial_n\varphi = \hat n\cdot\nabla\varphi = -E_n$ ist auf $\partial V$
+              vorgegeben.</li>
+          </ul>
+          <p>Auf verschiedenen Teilen des Randes darf man verschiedene Arten
+            mischen, auf demselben Stück aber nicht beide zugleich vorgeben. Dann
+            wäre die Aufgabe überbestimmt und hätte im Allgemeinen keine
+            Lösung.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 240" role="img" aria-label="Ein Gebiet V mit äußerem Rand und zwei Leitern darin; die Normale zeigt überall aus dem Gebiet heraus, an den Leitern also in die Leiter hinein">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="flaeche" d="M342 120L342.4 125.2L342.1 130.4L340.2 138.2L336.7 145.8L331.8 153L323.2 161.9L318.2 166L312.8 169.9L307.1 173.6L301.1 177L288.6 183.2L272.3 189.9L252.2 196.8L235.2 201.7L217.6 206.1L210.4 207.6L195.5 210.2L176.1 212.3L164.1 212.8L156 212.8L140 211.7L128.1 209.9L120.4 208.3L112.9 206.3L102.2 202.6L95.6 199.7L86.3 194.9L78.1 189.4L71 183.5L64.9 177.2L59.8 170.7L54.5 161.8L49.7 150.7L46.9 141.9L42.8 124.4L40.6 111L39.7 99.3L40.1 89.6L41.3 82.1L43.5 74.5L46.9 67L51.6 59.6L55.5 54.8L62.6 48L71.1 41.8L77.5 38.1L88.1 33.2L95.8 30.5L103.8 28.2L116.3 25.7L124.9 24.6L138 23.9L146.7 23.9L159.6 24.8L172 26.5L183.9 28.8L202.3 33.8L212.4 37.2L237 46.6L274.8 61.9L286.6 67L298.5 72.8L304.3 76L315.3 83L322.9 89L329.5 95.4L334.9 102.4L337.8 107.3L340 112.3L342 120z"/>
+<path class="kurve" d="M342 120L342.4 125.2L342.1 130.4L340.2 138.2L336.7 145.8L331.8 153L323.2 161.9L318.2 166L312.8 169.9L307.1 173.6L301.1 177L288.6 183.2L272.3 189.9L252.2 196.8L235.2 201.7L217.6 206.1L210.4 207.6L195.5 210.2L176.1 212.3L164.1 212.8L156 212.8L140 211.7L128.1 209.9L120.4 208.3L112.9 206.3L102.2 202.6L95.6 199.7L86.3 194.9L78.1 189.4L71 183.5L64.9 177.2L59.8 170.7L54.5 161.8L49.7 150.7L46.9 141.9L42.8 124.4L40.6 111L39.7 99.3L40.1 89.6L41.3 82.1L43.5 74.5L46.9 67L51.6 59.6L55.5 54.8L62.6 48L71.1 41.8L77.5 38.1L88.1 33.2L95.8 30.5L103.8 28.2L116.3 25.7L124.9 24.6L138 23.9L146.7 23.9L159.6 24.8L172 26.5L183.9 28.8L202.3 33.8L212.4 37.2L237 46.6L274.8 61.9L286.6 67L298.5 72.8L304.3 76L315.3 83L322.9 89L329.5 95.4L334.9 102.4L337.8 107.3L340 112.3L342 120z"/>
+<ellipse class="balken grau" cx="115" cy="105" rx="34" ry="24"/>
+<circle class="balken grau" cx="250" cy="140" r="24"/>
+<text x="115" y="109" text-anchor="middle" class="klein">φ = φ₁</text>
+<text x="250" y="144" text-anchor="middle" class="klein">φ = φ₂</text>
+<circle class="punkt kupfer" cx="170" cy="80" r="3.5"/>
+<circle class="punkt kupfer" cx="190" cy="100" r="3.5"/>
+<circle class="punkt kupfer" cx="175" cy="150" r="3.5"/>
+<circle class="punkt kupfer" cx="205" cy="165" r="3.5"/>
+<circle class="punkt kupfer" cx="150" cy="170" r="3.5"/>
+<text x="196" y="138" class="kupfer">ρ</text>
+<text x="232" y="80" class="blau" style="font-size:18px">V</text>
+<line class="achse" x1="278.8" y1="63.6" x2="290.6" y2="36" marker-end="url(#pfeil-abb3)"/>
+<text x="294.6" y="38">n̂</text>
+<text x="72.5" y="201.7" class="klein" text-anchor="end">∂V</text>
+<line class="achse" x1="79.5" y1="66.8" x2="93.9" y2="89.6" marker-end="url(#pfeil-abb3)"/>
+<text x="65.5" y="66.8">n̂</text>
+<text x="250" y="182" text-anchor="middle" class="klein">Leiter 2</text>
+<text x="115" y="146" text-anchor="middle" class="klein">Leiter 1</text>
+</svg>
+            <figcaption>Abb. 3: Ein Gebiet $V$ (blau) mit Ladungsdichte $\rho$. Sein
+              Rand $\partial V$ besteht aus der äußeren Hülle und den Oberflächen
+              zweier Leiter. Die Normale $\hat n$ zeigt aus $V$ heraus, an den
+              Leitern also hinein. Auf jedem Leiter ist das Potential konstant.</figcaption>
+          </figure>
+
+          <p>Warum Leiter auf Dirichlet-Bedingungen führen, zeigt das
+            Gleichgewicht. In einem Metall sind die Elektronen frei beweglich.
+            Gäbe es im Inneren ein Feld, würden sie fließen. Im Gleichgewicht ist
+            also $\vec E = 0$ im Leiter, das Potential ist dort konstant, und die
+            Oberfläche ist eine Äquipotentialfläche. Unmittelbar außen ist die
+            Tangentialkomponente des Feldes null, und die Normalkomponente springt
+            nach den Grenzflächenbedingungen aus
+            <a href="elektrisches-feld.html">Das elektrische Feld und der Satz von Gauß</a> auf</p>
+          $$ E_n = \frac{\sigma}{\varepsilon_0}, $$
+          <p>mit der Flächenladungsdichte $\sigma$ auf der Oberfläche. Ein Leiter,
+            der geerdet oder an eine Spannungsquelle angeschlossen ist, liefert
+            also ein bekanntes $\varphi$ auf seiner Oberfläche. Die Ladung, die
+            sich dabei einstellt, heißt <em>Influenzladung</em>; sie ist erst ein
+            Ergebnis der Rechnung.</p>
+
+          <h2 id="eindeutigkeit">Die Lösung ist eindeutig</h2>
+          <p>Angenommen, $\varphi_1$ und $\varphi_2$ lösen beide die
+            Poisson-Gleichung mit demselben $\rho$ und erfüllen dieselbe
+            Randbedingung. Ihre Differenz $\psi = \varphi_1 - \varphi_2$ erfüllt dann
+            $\Delta\psi = 0$ in $V$ und auf dem Rand $\psi = 0$ (Dirichlet) bzw.
+            $\partial_n\psi = 0$ (Neumann). Die erste Greensche Identität,
+            $\int_V(\psi\,\Delta\psi + |\nabla\psi|^2)\,\mathrm{d}V = \oint_{\partial V}\psi\,\partial_n\psi\,\mathrm{d}A$,
+            wird damit zu</p>
+          $$ \int_V |\nabla\psi|^2\,\mathrm{d}V = 0. $$
+          <p>Der Integrand ist nirgends negativ, also ist überall
+            $\nabla\psi = 0$ und $\psi$ konstant. Bei Dirichlet-Bedingungen ist die
+            Konstante null, weil $\psi$ auf dem Rand verschwindet. Bei Neumann
+            bleibt sie unbestimmt, aber das Feld $\vec E = -\nabla\varphi$ ist
+            trotzdem eindeutig.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke: Eindeutigkeitssatz</span>
+            <p>Die Poisson-Gleichung in $V$ hat bei vorgegebenem $\varphi$ auf
+              $\partial V$ genau eine Lösung, bei vorgegebenem $\partial_n\varphi$
+              eine Lösung bis auf eine additive Konstante. Jede Funktion, die die
+              Gleichung und die Randbedingung erfüllt, ist darum die Lösung, wie
+              auch immer man sie gefunden hat.</p>
+          </div>
+
+          <p>Für Neumann-Daten gibt es eine Verträglichkeitsbedingung. Nach dem
+            Satz von Gauß ist</p>
+          $$ \oint_{\partial V}\partial_n\varphi\,\mathrm{d}A = \int_V \Delta\varphi\,\mathrm{d}V = -\frac{Q_V}{\varepsilon_0}, $$
+          <p>mit der Ladung $Q_V$ in $V$. Wer das Normalfeld auf dem Rand beliebig
+            vorgibt, verletzt im Allgemeinen diese Bedingung, und dann gibt es gar
+            keine Lösung.</p>
+          <p>Eine zweite Folgerung betrifft ladungsfreie Gebiete. Dort ist der
+            Wert von $\varphi$ in jedem Punkt der Mittelwert über jede Kugel um
+            diesen Punkt, die ganz in $V$ liegt. Ein Maximum oder Minimum im
+            Inneren ist damit ausgeschlossen. Eine Probeladung kann darum in
+            einem elektrostatischen Feld nirgends stabil schweben, denn dazu
+            bräuchte ihre potentielle Energie $q\varphi$ ein Minimum im freien
+            Raum, also $\varphi$ ein Minimum (für $q \gt 0$) oder ein Maximum (für
+            $q \lt 0$). Beides gibt es nicht (Satz von Earnshaw).</p>
+
+          <h2 id="green-darstellung">Vom Greenschen Satz zur Integraldarstellung</h2>
+          <p>Die zweite Greensche Identität verbindet zwei beliebige glatte
+            Funktionen $\varphi$ und $\psi$ in $V$ mit ihren Werten auf dem Rand.
+            Mit $\vec r'$ als Integrationsvariable lautet sie</p>
+          $$ \int_V\bigl(\varphi\,\Delta'\psi - \psi\,\Delta'\varphi\bigr)\,\mathrm{d}V'
+             = \oint_{\partial V}\bigl(\varphi\,\partial_{n'}\psi - \psi\,\partial_{n'}\varphi\bigr)\,\mathrm{d}A'. $$
+          <p>Setzt man $\psi = 1/|\vec r - \vec r'|$ ein und benutzt
+            $\Delta'\,\frac{1}{|\vec r - \vec r'|} = -4\pi\,\delta(\vec r - \vec r')$
+            und $\Delta'\varphi = -\rho/\varepsilon_0$, so folgt für jeden Punkt
+            $\vec r$ in $V$</p>
+          $$ \varphi(\vec r) = \frac{1}{4\pi\varepsilon_0}\int_V\frac{\rho(\vec r')}{|\vec r - \vec r'|}\,\mathrm{d}V'
+             + \frac{1}{4\pi}\oint_{\partial V}\left[\frac{\partial_{n'}\varphi(\vec r')}{|\vec r - \vec r'|}
+             - \varphi(\vec r')\,\partial_{n'}\frac{1}{|\vec r - \vec r'|}\right]\mathrm{d}A'. $$
+          <p>Der erste Term ist das Coulomb-Potential der Ladungen in $V$. Der
+            Randterm ersetzt alles, was außerhalb von $V$ liegt: Er wirkt wie eine
+            Flächenladung und eine Dipolschicht auf $\partial V$. Schiebt man den
+            Rand ins Unendliche, fällt er weg, denn $\varphi \sim 1/r$ und
+            $\partial_n\varphi \sim 1/r^2$ machen den Integranden zu
+            $1/r^3$, während die Fläche nur wie $r^2$ wächst.</p>
+          <p>Als Lösungsformel taugt der Ausdruck noch nicht. Er verlangt auf dem
+            Rand $\varphi$ und $\partial_n\varphi$ zugleich, und nach dem
+            Eindeutigkeitssatz legt schon eine der beiden Größen alles fest. Die
+            andere ist unbekannt. Man braucht eine Funktion $\psi$, mit der einer
+            der beiden Randterme von selbst verschwindet.</p>
+
+          <h2 id="greensche-funktion">Die Greensche Funktion</h2>
+          <p>Diese Funktion ist die <em>Greensche Funktion</em> $G(\vec r, \vec r')$.
+            Sie löst die Poisson-Gleichung für eine Einheitsladung am Ort
+            $\vec r'$,</p>
+          $$ \Delta_r\,G(\vec r, \vec r') = -\frac{\delta(\vec r - \vec r')}{\varepsilon_0}, $$
+          <p>zusammen mit einer passend gewählten Randbedingung. Anschaulich ist
+            $G(\vec r, \vec r')$ das Potential am Ort $\vec r$, das eine Ladung
+            von $1\,\mathrm{C}$ bei $\vec r'$ in Gegenwart der Leiter erzeugt. Man
+            zerlegt sie in</p>
+          $$ G(\vec r, \vec r') = \frac{1}{4\pi\varepsilon_0}\,\frac{1}{|\vec r - \vec r'|} + f(\vec r, \vec r'),
+             \qquad \Delta_r f = 0 \text{ in } V. $$
+          <p>Der erste Teil ist das freie Coulomb-Potential. Der zweite löst in
+            $V$ die Laplace-Gleichung und ist frei wählbar; er beschreibt das Feld
+            der Influenzladungen und dient dazu, den Rand passend zu machen.
+            Setzt man $\psi = G$ in die zweite Greensche Identität ein, ergibt
+            sich</p>
+          $$ \varphi(\vec r) = \int_V G(\vec r, \vec r')\,\rho(\vec r')\,\mathrm{d}V'
+             - \varepsilon_0\oint_{\partial V}\bigl[\varphi(\vec r')\,\partial_{n'}G(\vec r, \vec r') - G(\vec r, \vec r')\,\partial_{n'}\varphi(\vec r')\bigr]\,\mathrm{d}A'. $$
+          <p>Dabei wurde benutzt, dass $G$ in beiden Argumenten symmetrisch ist,
+            $G(\vec r, \vec r') = G(\vec r', \vec r)$. Für $G_D$ lässt sich das mit derselben
+            Identität beweisen, bei $G_N$ erzwingt man es durch die Wahl von $f$.
+            Anschaulich heißt das: Eine Ladung
+            bei $\vec r'$ erzeugt bei $\vec r$ dasselbe Potential wie dieselbe
+            Ladung bei $\vec r$ am Ort $\vec r'$ (Reziprozität).</p>
+
+          <h3 id="dirichlet">Dirichlet-Randbedingungen</h3>
+          <p>Ist $\varphi$ auf dem Rand gegeben, wählt man $f$ so, dass $G$ auf
+            dem Rand verschwindet: $G_D(\vec r, \vec r') = 0$ für $\vec r'$ auf
+            $\partial V$. Dann fällt der Term mit dem unbekannten
+            $\partial_{n'}\varphi$ weg.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke: Lösung mit Dirichlet-Greenscher Funktion</span>
+            $$ \varphi(\vec r) = \int_V G_D(\vec r, \vec r')\,\rho(\vec r')\,\mathrm{d}V' - \varepsilon_0\oint_{\partial V}\varphi(\vec r')\,\partial_{n'}G_D(\vec r, \vec r')\,\mathrm{d}A' $$
+            <p>mit $\Delta_r G_D = -\delta(\vec r - \vec r')/\varepsilon_0$ in $V$ und
+              $G_D = 0$ auf $\partial V$. $G_D$ hängt nur von der Form des Gebiets ab.
+              Einmal gefunden, löst es jede Aufgabe mit diesem Gebiet, für jedes
+              $\rho$ und jedes vorgegebene Randpotential.</p>
+          </div>
+
+          <h3 id="neumann">Neumann-Randbedingungen</h3>
+          <p>Bei vorgegebenem $\partial_n\varphi$ liegt es nahe,
+            $\partial_{n'}G_N = 0$ auf dem Rand zu verlangen. Das geht aber nicht.
+            Nach dem Satz von Gauß ist</p>
+          $$ \oint_{\partial V}\partial_{n'}G_N\,\mathrm{d}A' = \int_V\Delta' G_N\,\mathrm{d}V' = -\frac{1}{\varepsilon_0}, $$
+          <p>denn die Einheitsladung liegt in $V$, und ihr Fluss muss irgendwo
+            durch den Rand treten. Die einfachste erlaubte Wahl verteilt ihn
+            gleichmäßig: $\partial_{n'}G_N = -1/(\varepsilon_0 S)$, mit der
+            Gesamtfläche $S$ des Randes. Damit wird</p>
+          $$ \varphi(\vec r) = \int_V G_N\,\rho\,\mathrm{d}V' + \varepsilon_0\oint_{\partial V}G_N\,\partial_{n'}\varphi\,\mathrm{d}A' + \langle\varphi\rangle_{\partial V}. $$
+          <p>Der letzte Term ist der Mittelwert des Potentials auf dem Rand. Er
+            ist eine Konstante, die die Neumann-Daten nicht festlegen, genau wie
+            es der Eindeutigkeitssatz sagt.</p>
+          <p>Die Greensche Funktion zu finden ist so schwer, wie das Feld einer
+            einzelnen Punktladung im gegebenen Gebiet zu berechnen. Für einfache
+            Formen gelingt das mit Spiegelladungen oder mit Reihen aus
+            Eigenfunktionen, für alle anderen numerisch.</p>
+
+          <h2 id="spiegelebene">Spiegelladung vor der leitenden Ebene</h2>
+          <p>Das Gebiet sei der Halbraum $z \gt 0$ über einer geerdeten, unendlich
+            ausgedehnten Metallplatte bei $z = 0$, also $\varphi = 0$ auf dem Rand
+            und $\varphi \to 0$ für $r \to \infty$. Zu jedem Quellpunkt
+            $\vec r' = (x', y', z')$ gehört der Bildpunkt
+            $\vec r'_B = (x', y', -z')$. Er liegt außerhalb von $V$, und</p>
+          $$ G_D(\vec r, \vec r') = \frac{1}{4\pi\varepsilon_0}\left[\frac{1}{|\vec r - \vec r'|} - \frac{1}{|\vec r - \vec r'_B|}\right] $$
+          <p>erfüllt alles Nötige. Der zweite Summand ist die Funktion $f$: Sein Pol
+            liegt im Bildraum $z \lt 0$, in $V$ gilt also $\Delta f = 0$. Auf der
+            Ebene $z = 0$ sind beide Abstände gleich, und $G_D$ verschwindet. Die
+            zweite Ladung heißt <em>Spiegelladung</em> oder Bildladung. Es gibt sie
+            nicht wirklich; sie ist ein Rechentrick, der nur für $z \gt 0$ gilt.</p>
+          <p>Für eine Punktladung $q$ bei $(0, 0, a)$ wird das Potential im
+            Halbraum</p>
+          $$ \varphi(\vec r) = \frac{q}{4\pi\varepsilon_0}\left[\frac{1}{\sqrt{x^2 + y^2 + (z - a)^2}} - \frac{1}{\sqrt{x^2 + y^2 + (z + a)^2}}\right], $$
+          <p>im Metall ($z \lt 0$) ist $\varphi = 0$. Auf der Oberfläche hat das
+            Feld nur eine $z$-Komponente. Mit dem Abstand $s = \sqrt{x^2 + y^2}$
+            vom Fußpunkt der Ladung ist</p>
+          $$ E_z(s, z = 0) = -\partial_z\varphi\big|_{z = 0} = -\frac{q}{2\pi\varepsilon_0}\,\frac{a}{(s^2 + a^2)^{3/2}}. $$
+          <p>Für $q \gt 0$ zeigt das Feld zur Platte hin. Mit
+            $\sigma = \varepsilon_0 E_n$ und der Normalen $+\hat{e}_z$, die vom
+            Metall in das Gebiet zeigt, folgt die Influenzladungsdichte</p>
+          $$ \sigma(s) = -\frac{q}{2\pi}\,\frac{a}{(s^2 + a^2)^{3/2}}. $$
+          <p>Integriert über die ganze Ebene ergibt sie</p>
+          $$ \int_0^\infty \sigma(s)\,2\pi s\,\mathrm{d}s = -q\,a\int_0^\infty\frac{s\,\mathrm{d}s}{(s^2 + a^2)^{3/2}} = -q. $$
+          <p>Jede Feldlinie, die von $q$ ausgeht, endet auf der Platte. Die Hälfte
+            der Influenzladung sitzt innerhalb von $s = \sqrt{3}\,a$ (Abb. 4).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 210" role="img" aria-label="Betrag der Influenzladungsdichte über dem Abstand vom Fußpunkt als Glockenkurve mit halber Höhe bei 0,77 a, dazu der Anteil der Influenzladung innerhalb des Abstands s, der bei Wurzel drei mal a die Hälfte erreicht">
+<line class="achse" x1="25" y1="170" x2="340" y2="170"/>
+<line class="achse" x1="180" y1="175" x2="180" y2="28"/>
+<line class="achse" x1="30" y1="170" x2="30" y2="174"/><text x="30" y="187" text-anchor="middle" class="klein">−3</text>
+<line class="achse" x1="80" y1="170" x2="80" y2="174"/><text x="80" y="187" text-anchor="middle" class="klein">−2</text>
+<line class="achse" x1="130" y1="170" x2="130" y2="174"/><text x="130" y="187" text-anchor="middle" class="klein">−1</text>
+<line class="achse" x1="180" y1="170" x2="180" y2="174"/><text x="180" y="187" text-anchor="middle" class="klein">0</text>
+<line class="achse" x1="230" y1="170" x2="230" y2="174"/><text x="230" y="187" text-anchor="middle" class="klein">1</text>
+<line class="achse" x1="280" y1="170" x2="280" y2="174"/><text x="280" y="187" text-anchor="middle" class="klein">2</text>
+<line class="achse" x1="330" y1="170" x2="330" y2="174"/><text x="330" y="187" text-anchor="middle" class="klein">3</text>
+<text x="338" y="203" text-anchor="end" class="klein">s / a</text>
+<line class="achse" x1="176" y1="40" x2="184" y2="40"/><text x="164" y="44" text-anchor="end" class="klein">1</text>
+<line class="hilfslinie" x1="141.7" y1="105" x2="266.6" y2="105"/>
+<text x="172" y="101" text-anchor="end" class="klein">½</text>
+<path class="kurve blau" d="M30 165.9L45 164.6L57.5 163L70 160.8L80 158.4L90 155.1L97.5 151.9L105 147.8L112.5 142.6L117.5 138.3L122.5 133.3L127.5 127.4L132.5 120.5L137.5 112.5L145 98.5L160 65.9L167.5 51.3L170 47.4L172.5 44.3L175 41.9L177.5 40.5L180 40L182.5 40.5L185 41.9L187.5 44.3L190 47.4L192.5 51.3L200 65.9L215 98.5L222.5 112.5L227.5 120.5L232.5 127.4L237.5 133.3L242.5 138.3L247.5 142.6L255 147.8L262.5 151.9L270 155.1L280 158.4L290 160.8L302.5 163L315 164.6L330 165.9"/>
+<path class="kurve kupfer" d="M180 170L185 169.4L187.5 168.6L192.5 166.1L197.5 162.7L205 156.3L225 136.6L235 127.4L242.5 121.2L252.5 113.8L265 105.9L280 98.1L295 91.8L302.5 89.1L317.5 84.4L335 79.9"/>
+<line class="hilfslinie" x1="141.7" y1="105" x2="141.7" y2="170"/>
+<line class="hilfslinie" x1="218.3" y1="105" x2="218.3" y2="170"/>
+<line class="hilfslinie" x1="266.6" y1="105" x2="266.6" y2="170"/>
+<text x="85" y="70" class="klein blau" text-anchor="middle">|σ| / |σ(0)|</text>
+<text x="292" y="50" class="klein kupfer" text-anchor="middle">Anteil der Ladung</text><text x="292" y="64" class="klein kupfer" text-anchor="middle">innerhalb s</text>
+</svg>
+            <figcaption>Abb. 4: Blau der Betrag der Influenzladungsdichte, bezogen
+              auf den Wert am Fußpunkt, über dem Abstand $s$ in Einheiten von $a$.
+              Bei $s = 0{,}77\,a$ ist er auf die Hälfte gefallen. Rot der Anteil
+              der gesamten Influenzladung innerhalb des Abstands $s$; er erreicht
+              die Hälfte bei $s = \sqrt 3\,a$.</figcaption>
+          </figure>
+
+          <p>Die Platte zieht die Ladung mit der Kraft der Spiegelladung an:</p>
+          $$ \vec F = -\frac{1}{4\pi\varepsilon_0}\,\frac{q^2}{(2a)^2}\,\hat{e}_z. $$
+          <p>Vorsicht bei der Energie. Die Arbeit, um $q$ aus dem Unendlichen
+            auf den Abstand $a$ heranzuholen, ist</p>
+          $$ W = -\int_\infty^a F_z(z)\,\mathrm{d}z = -\frac{q^2}{16\pi\varepsilon_0}\int_a^\infty\frac{\mathrm{d}z}{z^2} = -\frac{q^2}{16\pi\varepsilon_0\,a}, $$
+          <p>halb so viel wie die Wechselwirkungsenergie zweier echter Ladungen
+            $\pm q$ im Abstand $2a$. Die Spiegelladung wandert mit, und das Feld
+            gibt es nur im oberen Halbraum, also enthält es nur die halbe
+            Feldenergie des Ersatzbildes.</p>
+          <p>Ist die Platte nicht geerdet, sondern liegt auf einem vorgegebenen
+            Potential $h(x, y)$, kommt der Randterm der Merkformel hinzu. Die
+            Normale zeigt aus $V$ heraus, also nach $-z$, und mit
+            $\partial_{n'} = -\partial_{z'}$ folgt</p>
+          $$ \varphi(\vec r) = \int_{z' \gt 0} G_D\,\rho\,\mathrm{d}V' + \frac{z}{2\pi}\iint\frac{h(x', y')\,\mathrm{d}x'\,\mathrm{d}y'}{\bigl[(x - x')^2 + (y - y')^2 + z^2\bigr]^{3/2}}. $$
+          <p>Für $h = U$ überall liefert das Integral genau $U$, wie es sein muss.</p>
+
+          <h3 id="bildladungen">Die Methode der Bildladungen</h3>
+          <p>Allgemein setzt man Bildladungen außerhalb von $V$ so, dass die
+            Randbedingung erfüllt ist. In $V$ ändern sie die Ladungsdichte nicht,
+            und der Eindeutigkeitssatz garantiert, dass das Ergebnis stimmt. Das
+            klappt nur für wenige Formen: die Ebene, zwei Ebenen unter dem Winkel
+            $\pi/n$ (mit $2n - 1$ Bildladungen), die Kugel und, mit
+            Linienladungen, der Zylinder.</p>
+
+          <h3 id="kugel">Die geerdete Kugel</h3>
+          <p>Eine Ladung $q$ sitzt im Abstand $d$ vom Mittelpunkt einer geerdeten
+            Metallkugel mit Radius $R \lt d$. Man versucht eine einzige
+            Bildladung $q'$ auf der Verbindungslinie, im Abstand $b$ vom
+            Mittelpunkt (Abb. 5). Für einen Punkt der Kugeloberfläche unter dem
+            Winkel $\gamma$ zur Achse gilt mit $b = R^2/d$</p>
+          $$ R^2 + b^2 - 2Rb\cos\gamma = \frac{R^2}{d^2}\left(d^2 + R^2 - 2Rd\cos\gamma\right), $$
+          <p>der Abstand zur Bildladung ist also überall das $R/d$-Fache des
+            Abstands zu $q$. Mit</p>
+          $$ q' = -\frac{R}{d}\,q, \qquad b = \frac{R^2}{d} $$
+          <p>heben sich die beiden Potentiale auf der ganzen Kugel auf. Die Kugel
+            zieht $q$ an mit</p>
+          $$ F = \frac{1}{4\pi\varepsilon_0}\,\frac{q\,|q'|}{(d - b)^2} = \frac{1}{4\pi\varepsilon_0}\,\frac{q^2 R\,d}{(d^2 - R^2)^2}. $$
+          <p>Für $d = R + a$ mit $a \ll R$ wird daraus $q^2/(4\pi\varepsilon_0 (2a)^2)$,
+            das Ergebnis der Ebene: Aus der Nähe sieht die Kugel flach aus. Ist
+            die Kugel nicht geerdet, sondern isoliert und ungeladen, setzt man
+            zusätzlich $-q'$ in den Mittelpunkt. Die Oberfläche bleibt eine
+            Äquipotentialfläche, und die Gesamtladung ist null.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 222" role="img" aria-label="Geerdete Kugel mit Radius R, Ladung q im Abstand d vom Mittelpunkt, Spiegelladung im Inneren im Abstand R hoch zwei durch d; ein Punkt P auf der Kugel mit den Verbindungslinien zu beiden Ladungen">
+<circle class="balken grau" cx="105" cy="100" r="72"/>
+<line class="hilfslinie" x1="20" y1="100" x2="345" y2="100"/>
+<line class="kurve kupfer duenn" x1="74.6" y1="34.7" x2="321" y2="100"/>
+<line class="kurve blau duenn" x1="74.6" y1="34.7" x2="129" y2="100"/>
+<line class="achse" x1="105" y1="100" x2="46" y2="141.3"/>
+<text x="64" y="112" class="klein">R</text>
+<circle class="punkt" cx="74.6" cy="34.7" r="3.5"/><text x="70.6" y="25.7">P</text>
+<circle class="punkt" cx="105" cy="100" r="3"/><text x="110" y="93" class="klein">O</text>
+<circle cx="129" cy="100" r="8" style="fill:var(--flaeche)"/><circle class="figur vorher" cx="129" cy="100" r="8"/><text x="129" y="104" text-anchor="middle" class="blau">−</text>
+<circle class="punkt kupfer" cx="321" cy="100" r="9"/><text x="321" y="104" text-anchor="middle" style="fill:#fff;font-weight:700">+</text>
+<text x="321" y="84" class="kupfer" text-anchor="middle">q</text>
+<text x="129" y="124" class="blau klein" text-anchor="middle">q′</text>
+<line class="achse" x1="105" y1="188" x2="321" y2="188"/><line class="achse" x1="105" y1="184" x2="105" y2="192"/><line class="achse" x1="321" y1="184" x2="321" y2="192"/>
+<text x="260.5" y="182" class="klein" text-anchor="middle">d</text>
+<line class="achse" x1="105" y1="210" x2="129" y2="210"/><line class="achse" x1="105" y1="206" x2="105" y2="214"/><line class="achse" x1="129" y1="206" x2="129" y2="214"/>
+<text x="135" y="214" class="klein">b = R²/d</text>
+</svg>
+            <figcaption>Abb. 5: Geerdete Kugel (grau) mit Radius $R$, Ladung $q$ im
+              Abstand $d$ vom Mittelpunkt $O$ und Spiegelladung $q' = -qR/d$ bei
+              $b = R^2/d$. Für jeden Punkt $P$ der Oberfläche ist die blaue Strecke
+              das $R/d$-Fache der roten; darum verschwindet dort das
+              Potential.</figcaption>
+          </figure>
+
+          <h2 id="separation">Separation der Variablen: die Rinne</h2>
+          <p>Der zweite Weg führt über Reihen. Als Beispiel dient die Rinne aus
+            Abb. 1: Sie ist in $z$-Richtung lang, sodass $\varphi$ nur von $x$ und
+            $y$ abhängt. Die Wände bei $x = 0$ und $x = x_0$ und der Boden bei
+            $y = 0$ liegen auf $\varphi = 0$, der Deckel bei $y = y_0$ auf einem
+            vorgegebenen $\varphi_0(x)$. Im Inneren gibt es keine Ladung, also gilt
+            $\partial_x^2\varphi + \partial_y^2\varphi = 0$.</p>
+          <p>Der Ansatz $\varphi(x, y) = X(x)\,Y(y)$ ergibt nach Division durch
+            $XY$</p>
+          $$ \frac{X''(x)}{X(x)} + \frac{Y''(y)}{Y(y)} = 0. $$
+          <p>Der erste Bruch hängt nur von $x$ ab, der zweite nur von $y$. Beide
+            müssen darum konstant sein: $X'' = -\alpha^2 X$ und
+            $Y'' = \alpha^2 Y$, mit der Separationskonstanten $\alpha$. Das sind
+            Schwingungsgleichungen mit den Lösungen</p>
+          $$ X(x) = C_1\cos\alpha x + C_2\sin\alpha x, \qquad Y(y) = C_3\cosh\alpha y + C_4\sinh\alpha y. $$
+          <p>Die Randbedingungen sortieren aus. Aus $X(0) = 0$ folgt $C_1 = 0$, aus
+            $Y(0) = 0$ folgt $C_3 = 0$, und $X(x_0) = 0$ erlaubt nur
+            $\alpha_n = n\pi/x_0$ mit $n = 1, 2, 3, \dots$ Weil die
+            Laplace-Gleichung linear ist, ist jede Summe dieser Lösungen wieder
+            eine:</p>
+          $$ \varphi(x, y) = \sum_{n=1}^{\infty} c_n\,\sin(\alpha_n x)\,\sinh(\alpha_n y). $$
+          <p>Die letzte Bedingung, auf dem Deckel, ist eine Fourier-Sinusreihe für
+            $\varphi_0(x)$. Mit der Orthogonalität
+            $\int_0^{x_0}\sin(\alpha_n x)\sin(\alpha_m x)\,\mathrm{d}x = \frac{x_0}{2}\,\delta_{nm}$
+            folgen die Koeffizienten.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke: Lösung für die Rinne</span>
+            $$ \varphi(x, y) = \sum_{n=1}^{\infty} c_n \sin\frac{n\pi x}{x_0}\,\sinh\frac{n\pi y}{x_0},
+               \qquad c_n = \frac{2}{x_0\sinh(n\pi y_0/x_0)}\int_0^{x_0}\varphi_0(x')\,\sin\frac{n\pi x'}{x_0}\,\mathrm{d}x' $$
+            <p>Für einen Deckel auf konstantem Potential $U$ tragen nur die
+              ungeraden $n$ bei, mit $c_n\sinh(n\pi y_0/x_0) = 4U/(n\pi)$.</p>
+          </div>
+
+          <p>Abb. 1 ist genau diese Reihe für eine quadratische Rinne. Sie zeigt
+            eine allgemeine Eigenschaft solcher Lösungen. Tief in der Rinne ist
+            $\sinh(\alpha_n y)/\sinh(\alpha_n y_0) \approx \mathrm{e}^{-\alpha_n(y_0 - y)}$,
+            und die höheren Glieder sterben schneller ab. Weit unten bleibt nur
+            $n = 1$:</p>
+          $$ \varphi \approx \frac{4U}{\pi}\,\sin\frac{\pi x}{x_0}\,\mathrm{e}^{-\pi(y_0 - y)/x_0}. $$
+          <p>Pro Rinnenbreite $x_0$ Tiefe sinkt das Potential um den Faktor
+            $\mathrm{e}^{\pi} \approx 23$. Darum dringen Felder durch einen Schlitz
+            oder eine Öffnung in einem Metallgehäuse nur etwa so tief ein, wie
+            die Öffnung breit ist. An den Ecken, wo der Deckel auf $U$ an die
+            Wand auf $0$ stößt, springt das Randpotential. Dort konvergiert die
+            Reihe langsam, und in Wirklichkeit sorgt ein schmaler isolierender
+            Spalt für einen steilen, aber stetigen Übergang.</p>
+          <p>Die Funktionen $\sin(\alpha_n x)$ sind Eigenfunktionen des Operators
+            $\partial_x^2$ mit den gegebenen Randbedingungen. Entwickelt man die
+            Greensche Funktion nach ihnen, kommt man auf dieselbe Lösung; die
+            Reihe ist also der zweite Weg zu $G_D$.</p>
+
+          <h2 id="kugelkoordinaten">Separation in Kugelkoordinaten</h2>
+          <p>Bei Kugelflächen trennt man die Laplace-Gleichung in
+            Kugelkoordinaten. Hängt nichts vom Azimut ab, ist die allgemeine
+            Lösung</p>
+          $$ \varphi(r, \vartheta) = \sum_{l=0}^{\infty}\left(A_l\,r^l + \frac{B_l}{r^{l+1}}\right)P_l(\cos\vartheta), $$
+          <p>mit den Legendre-Polynomen $P_l$, wie in der
+            <a href="multipole.html#kugelflaechenfunktionen">Multipolentwicklung</a>.
+            Die $A_l$ und $B_l$ legen die Randbedingungen fest: Soll $\varphi$ im
+            Ursprung endlich bleiben, sind alle $B_l = 0$; soll es im Unendlichen
+            verschwinden, alle $A_l = 0$.</p>
+          <p>Ein Musterbeispiel ist eine ungeladene Metallkugel mit Radius $R$ in
+            einem homogenen Feld $\vec E_0 = E_0\,\hat{e}_z$. Weit weg muss
+            $\varphi \to -E_0 z = -E_0 r\cos\vartheta$ gehen, das ist $A_1 = -E_0$
+            und alle anderen $A_l = 0$. Auf der Kugel ist $\varphi$ konstant, aus
+            Symmetrie null. Das gelingt nur mit $l = 1$ und $B_1 = E_0 R^3$:</p>
+          $$ \varphi(r, \vartheta) = -E_0\left(r - \frac{R^3}{r^2}\right)\cos\vartheta \qquad (r \geq R). $$
+          <p>Der zweite Term ist das Potential eines Dipols mit
+            $p = 4\pi\varepsilon_0 R^3 E_0$ im Mittelpunkt; so viel Dipolmoment
+            ziehen die Influenzladungen auseinander. Das Feld auf der Oberfläche
+            ist radial,</p>
+          $$ E_r(R, \vartheta) = -\partial_r\varphi\big|_{r=R} = 3E_0\cos\vartheta, \qquad
+             \sigma(\vartheta) = 3\varepsilon_0 E_0\cos\vartheta. $$
+          <p>An den Polen ist das Feld dreimal so stark wie das äußere (Abb. 6).
+            An spitzeren Körpern ist die Überhöhung noch größer; davon lebt der
+            Blitzableiter.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 262" role="img" aria-label="Leitende Kugel in einem homogenen Feld von links nach rechts; die Feldlinien biegen sich zur Kugel hin und treffen senkrecht auf; links sammelt sich negative, rechts positive Ladung">
+<path class="kurve blau duenn" d="M14.4 125L134 125"/>
+<path class="punkt blau" d="M74.2 125 L68.2 127.7 L68.2 122.3 z"/>
+<path class="kurve blau duenn" d="M226 125L345.6 125"/>
+<path class="punkt blau" d="M285.8 125 L279.8 127.7 L279.8 122.3 z"/>
+<path class="kurve blau duenn" d="M14.4 109.2L49.4 109.5L88 110.5L104.6 111.5L113.8 112.4L121.1 113.3L134.9 115.7"/>
+<path class="punkt blau" d="M75.1 110.1 L69 112.6 L69.2 107.2 z"/>
+<path class="kurve blau duenn" d="M225.1 115.7L236.1 113.7L250.8 111.9L272.9 110.5L304.2 109.6L345.6 109.2"/>
+<path class="punkt blau" d="M284.9 110.1 L279 112.9 L278.8 107.6 z"/>
+<path class="kurve blau duenn" d="M14.4 140.8L49.4 140.5L88 139.5L104.6 138.5L113.8 137.6L121.1 136.7L134.9 134.3"/>
+<path class="punkt blau" d="M75.1 139.9 L69.2 142.8 L69 137.4 z"/>
+<path class="kurve blau duenn" d="M225.1 134.3L236.1 136.3L250.8 138.1L272.9 139.5L304.2 140.4L345.6 140.8"/>
+<path class="punkt blau" d="M284.9 139.9 L278.8 142.4 L279 137.1 z"/>
+<path class="kurve blau duenn" d="M14.4 93.4L60.4 94.3L91.7 96.1L106.4 97.8L119.3 100.2L128.5 102.8L137.9 106.4"/>
+<path class="punkt blau" d="M77 95.1 L70.8 97.4 L71.1 92 z"/>
+<path class="kurve blau duenn" d="M222.1 106.4L231.5 102.8L240.7 100.2L253.6 97.8L268.3 96.1L299.6 94.3L345.6 93.4"/>
+<path class="punkt blau" d="M284 95 L278.1 98 L277.8 92.6 z"/>
+<path class="kurve blau duenn" d="M14.4 156.6L60.4 155.7L91.7 153.9L106.4 152.2L119.3 149.8L128.5 147.2L137.9 143.6"/>
+<path class="punkt blau" d="M77 154.9 L71.1 158 L70.8 152.6 z"/>
+<path class="kurve blau duenn" d="M222.1 143.6L229.7 146.6L240.7 149.8L253.6 152.2L268.3 153.9L299.6 155.7L345.6 156.6"/>
+<path class="punkt blau" d="M284 155 L277.8 157.4 L278.1 152 z"/>
+<path class="kurve blau duenn" d="M14.4 77.6L51.2 78.4L67.8 79.1L86.2 80.4L104.6 82.6L115.6 84.8L124.8 87.4L130.3 89.5L135.8 92.2L143.4 97.1"/>
+<path class="punkt blau" d="M79.7 79.9 L73.5 82.1 L73.9 76.7 z"/>
+<path class="kurve blau duenn" d="M216.6 97.1L224.2 92.2L229.7 89.5L235.2 87.4L244.4 84.8L255.4 82.6L273.8 80.4L292.2 79.1L308.8 78.4L345.6 77.6"/>
+<path class="punkt blau" d="M281.2 79.8 L275.4 82.9 L275 77.6 z"/>
+<path class="kurve blau duenn" d="M14.4 172.4L51.2 171.6L67.8 170.9L86.2 169.6L104.6 167.4L115.6 165.2L124.8 162.6L130.3 160.5L135.8 157.8L143.4 152.9"/>
+<path class="punkt blau" d="M79.7 170.1 L73.9 173.3 L73.5 167.9 z"/>
+<path class="kurve blau duenn" d="M216.6 152.9L224.2 157.8L229.7 160.5L235.2 162.6L244.4 165.2L255.4 167.4L273.8 169.6L292.2 170.9L308.8 171.6L345.6 172.4"/>
+<path class="punkt blau" d="M281.2 170.2 L275 172.4 L275.4 167.1 z"/>
+<path class="kurve blau duenn" d="M14.4 61.7L45.7 62.4L75.1 63.8L97.2 65.8L111.9 68L121.1 70L128.5 72.1L137.7 75.8L143.2 78.8L146.9 81.5L150.6 84.9L152.9 87.8"/>
+<path class="punkt blau" d="M84.3 64.5 L78.1 66.7 L78.6 61.3 z"/>
+<path class="kurve blau duenn" d="M207.1 87.8L210.4 84L214 80.8L217.7 78.3L223.2 75.3L232.4 71.8L239.8 69.8L250.8 67.5L271.1 64.9L291.3 63.4L320.8 62.2L345.6 61.7"/>
+<path class="punkt blau" d="M276.6 64.5 L270.8 67.6 L270.4 62.3 z"/>
+<path class="kurve blau duenn" d="M14.4 188.3L45.7 187.6L75.1 186.2L97.2 184.2L111.9 182L121.1 180L128.5 177.9L137.7 174.2L143.2 171.2L146.9 168.5L150.6 165.1L152.9 162.2"/>
+<path class="punkt blau" d="M84.3 185.5 L78.6 188.7 L78.1 183.3 z"/>
+<path class="kurve blau duenn" d="M207.1 162.2L210.4 166L214 169.2L217.7 171.7L223.2 174.7L232.4 178.2L239.8 180.2L250.8 182.5L271.1 185.1L291.3 186.6L320.8 187.8L345.6 188.3"/>
+<path class="punkt blau" d="M276.6 185.5 L270.4 187.7 L270.8 182.4 z"/>
+<path class="kurve blau duenn" d="M14.4 43.5L40.2 44L64.1 44.9L84.3 46.1L110.1 48.6L124.8 50.8L137.7 53.4L150.6 56.8L169 62.8L172.6 63.8L178.2 64.8L183.7 64.6L187.4 63.8L209.4 56.8L222.3 53.4L235.2 50.8L249.9 48.6L275.7 46.1L295.9 44.9L319.8 44L345.6 43.5"/>
+<path class="punkt blau" d="M180 64.8 L174.1 67.6 L174 62.2 z"/>
+<path class="kurve blau duenn" d="M14.4 206.5L40.2 206L64.1 205.1L84.3 203.9L110.1 201.4L124.8 199.2L137.7 196.6L150.6 193.2L169 187.2L172.6 186.2L178.2 185.2L183.7 185.4L187.4 186.2L209.4 193.2L222.3 196.6L235.2 199.2L249.9 201.4L275.7 203.9L295.9 205.1L319.8 206L345.6 206.5"/>
+<path class="punkt blau" d="M180 185.2 L174 187.8 L174.1 182.4 z"/>
+<path class="kurve blau duenn" d="M14.4 25.1L60.4 26.3L95.4 28.1L119.3 30L159.8 34.2L174.5 35.1L185.5 35.1L196.6 34.5L240.7 30L264.6 28.1L299.6 26.3L345.6 25.1"/>
+<path class="punkt blau" d="M180 35.1 L174 37.9 L174 32.5 z"/>
+<path class="kurve blau duenn" d="M14.4 224.9L60.4 223.7L95.4 221.9L119.3 220L159.8 215.8L174.5 214.9L185.5 214.9L196.6 215.5L240.7 220L264.6 221.9L299.6 223.7L345.6 224.9"/>
+<path class="punkt blau" d="M180 214.9 L174 217.5 L174 212.1 z"/>
+<circle class="balken grau" cx="180" cy="125" r="46"/>
+<text x="203.8" y="157.3" text-anchor="middle" class="kupfer">+</text>
+<text x="156.2" y="157.3" text-anchor="middle" class="blau">−</text>
+<text x="213.5" y="144.6" text-anchor="middle" class="kupfer">+</text>
+<text x="146.5" y="144.6" text-anchor="middle" class="blau">−</text>
+<text x="217" y="129" text-anchor="middle" class="kupfer">+</text>
+<text x="143" y="129" text-anchor="middle" class="blau">−</text>
+<text x="213.5" y="113.4" text-anchor="middle" class="kupfer">+</text>
+<text x="146.5" y="113.4" text-anchor="middle" class="blau">−</text>
+<text x="203.8" y="100.7" text-anchor="middle" class="kupfer">+</text>
+<text x="156.2" y="100.7" text-anchor="middle" class="blau">−</text>
+<text x="180" y="254" text-anchor="middle" class="klein">weit weg: homogenes Feld E₀ nach rechts</text>
+</svg>
+            <figcaption>Abb. 6: Feldlinien um eine ungeladene Metallkugel in einem
+              Feld, das weit weg homogen nach rechts zeigt. Die Linien biegen zur
+              Kugel hin und treffen senkrecht auf. Links sammelt sich negative,
+              rechts positive Influenzladung, insgesamt bleibt die Kugel neutral.
+              Berechnet aus $\varphi = -E_0(r - R^3/r^2)\cos\vartheta$.</figcaption>
+          </figure>
+
+          <h2 id="diskussion">Gültigkeit und Anwendungen</h2>
+          <p>Geschlossene Lösungen gibt es nur für Gebiete mit viel Symmetrie.
+            Alles andere wird numerisch gelöst, und auch dabei hilft die
+            Mittelwerteigenschaft: Auf einem quadratischen Gitter ist der Wert in
+            einem ladungsfreien Punkt näherungsweise der Mittelwert seiner vier
+            Nachbarn. Man setzt die Randwerte fest, ersetzt immer wieder jeden
+            inneren Wert durch diesen Mittelwert und erhält nach genügend vielen
+            Durchgängen die Lösung (Relaxationsverfahren). Programme für die
+            Feldberechnung in der Technik arbeiten mit verfeinerten Versionen
+            dieser Idee.</p>
+          <p>Spiegelladungen gibt es auch an Grenzflächen zu Isolatoren. Vor
+            einem Dielektrikum mit der Permittivitätszahl $\varepsilon_r$ wirkt
+            eine Ladung $q$ in Luft wie mit der Bildladung
+            $-q\,(\varepsilon_r - 1)/(\varepsilon_r + 1)$. Für Metall
+            ($\varepsilon_r \to \infty$) ist das $-q$, für Vakuum null. Das ist der
+            schwächere Spiegel aus dem Luftballon-Versuch im Reiter Verstehen.</p>
+          <p>Dieselbe Mathematik taucht weit über die Elektrostatik hinaus auf.
+            Die stationäre Temperatur in einem Körper, die Strömung einer
+            wirbelfreien Flüssigkeit und das Schwerepotential gehorchen ebenfalls
+            der Laplace- bzw. Poisson-Gleichung mit Randbedingungen. Die
+            Greensche Funktion kehrt in der Quantenmechanik und in der
+            Wellenausbreitung wieder; für die Wellengleichung führt sie auf die
+            retardierten Potentiale aus
+            <a href="dipolstrahlung.html">Wie Antennen strahlen</a>.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Eine Ladung über einer geerdeten Platte</h3>
+            <p><strong>Gegeben:</strong> Punktladung $q = 1{,}0\,\mathrm{nC}$ im Abstand
+              $a = 2{,}0\,\mathrm{cm}$ über einer großen, geerdeten Metallplatte.<br>
+              <strong>Gesucht:</strong> Influenzladungsdichte am Fußpunkt, der Abstand
+              $s$, bei dem sie auf die Hälfte gefallen ist, der Anteil der
+              Influenzladung innerhalb $s = a$, die Kraft auf die Ladung und die
+              Arbeit, die man aufwenden muss, um sie von der Platte weg ins
+              Unendliche zu ziehen.</p>
+
+            <p><strong>1. Dichte am Fußpunkt</strong> ($s = 0$):
+              $$ \sigma(0) = -\frac{q}{2\pi a^2} = -\frac{1{,}0 \cdot 10^{-9}\,\mathrm{C}}{2\pi\,(0{,}020\,\mathrm{m})^2} = -3{,}98 \cdot 10^{-7}\,\mathrm{C/m^2} $$</p>
+
+            <p><strong>2. Halbwertsabstand.</strong> Aus
+              $\sigma(s)/\sigma(0) = (1 + s^2/a^2)^{-3/2} = \tfrac{1}{2}$ folgt
+              $$ s = a\sqrt{2^{2/3} - 1} = 0{,}766 \cdot 2{,}0\,\mathrm{cm} = 1{,}53\,\mathrm{cm} $$</p>
+
+            <p><strong>3. Ladung innerhalb $s$.</strong> Das Integral aus der Vertiefung,
+              nur bis $s$ statt bis unendlich:
+              $$ Q(s) = -q\,a\int_0^{s}\frac{s'\,\mathrm{d}s'}{(s'^2 + a^2)^{3/2}} = -q\left(1 - \frac{a}{\sqrt{s^2 + a^2}}\right) $$
+              Für $s = a$: $Q = -q\,(1 - 1/\sqrt 2) = -0{,}293\,q = -0{,}29\,\mathrm{nC}$.</p>
+
+            <p><strong>4. Kraft.</strong> Sie ist die Kraft der Spiegelladung im Abstand $2a$:
+              $$ F = \frac{k\,q^2}{(2a)^2} = \frac{8{,}988 \cdot 10^{9}\,\mathrm{N\,m^2/C^2} \cdot (1{,}0 \cdot 10^{-9}\,\mathrm{C})^2}{(0{,}040\,\mathrm{m})^2} = 5{,}62 \cdot 10^{-6}\,\mathrm{N} $$
+              Einheitencheck: $\mathrm{N\,m^2/C^2 \cdot C^2/m^2 = N}$ ✓</p>
+
+            <p><strong>5. Arbeit.</strong> Mit $W = q^2/(16\pi\varepsilon_0 a) = k q^2/(4a)$:
+              $$ W = \frac{8{,}988 \cdot 10^{9}\,\mathrm{N\,m^2/C^2} \cdot (1{,}0 \cdot 10^{-9}\,\mathrm{C})^2}{4 \cdot 0{,}020\,\mathrm{m}} = 1{,}12 \cdot 10^{-7}\,\mathrm{J} $$</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> $\sigma(0) = -0{,}40\,\mu\mathrm{C/m^2}$,
+              Halbwert bei $1{,}5\,\mathrm{cm}$, knapp $30\,\%$ der Influenzladung unter
+              einem Kreis vom Radius $a$, $F = 5{,}6\,\mu\mathrm{N}$, $W = 0{,}11\,\mu\mathrm{J}$.
+              Wer naiv $q$ mal das Potential der Spiegelladung rechnet, erhält
+              $kq^2/(2a) = 0{,}22\,\mu\mathrm{J}$, das Doppelte. Die Kraft entspricht dem
+              Gewicht von etwa $0{,}6\,\mathrm{mg}$: klein, aber für Staub und
+              Papierschnipsel genug.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Das Potential in der Mitte der Rinne</h3>
+            <p><strong>Gegeben:</strong> Lange Rinne mit quadratischem Querschnitt,
+              $x_0 = y_0$. Boden und Wände auf $0\,\mathrm{V}$, Deckel auf
+              $U = 100\,\mathrm{V}$ (Abb. 1).<br>
+              <strong>Gesucht:</strong> Potential in der Mitte des Querschnitts, aus der
+              Reihe und zur Kontrolle ohne Reihe.</p>
+
+            <p><strong>1. Reihe einsetzen.</strong> Mit $c_n\sinh(n\pi) = 4U/(n\pi)$ für
+              ungerade $n$ und dem Punkt $x = x_0/2$, $y = y_0/2$:
+              $$ \varphi = \frac{4U}{\pi}\sum_{n\ \text{ungerade}}\frac{1}{n}\,\sin\frac{n\pi}{2}\,\frac{\sinh(n\pi/2)}{\sinh(n\pi)}
+                 = \frac{2U}{\pi}\sum_{n\ \text{ungerade}}\frac{(-1)^{(n-1)/2}}{n\cosh(n\pi/2)} $$
+              (mit $\sinh 2u = 2\sinh u\cosh u$).</p>
+
+            <p><strong>2. Die ersten Glieder</strong> mit $2U/\pi = 63{,}66\,\mathrm{V}$:
+              $$ n = 1:\ \frac{63{,}66\,\mathrm{V}}{\cosh(1{,}571)} = \frac{63{,}66\,\mathrm{V}}{2{,}509} = 25{,}37\,\mathrm{V} $$
+              $$ n = 3:\ -\frac{63{,}66\,\mathrm{V}}{3 \cdot 55{,}66} = -0{,}381\,\mathrm{V}, \qquad
+                 n = 5:\ +\frac{63{,}66\,\mathrm{V}}{5 \cdot 1288} = +0{,}010\,\mathrm{V} $$
+              Summe: $\varphi = 25{,}00\,\mathrm{V}$.
+              Einheitencheck: Die Reihe ist eine reine Zahl, $\varphi$ hat die Einheit von $U$, also Volt ✓</p>
+
+            <p><strong>3. Kontrolle ohne Reihe.</strong> Lege nacheinander jede der vier
+              Seiten auf $U$ und die übrigen auf $0$. Die Summe der vier Lösungen hat
+              auf dem ganzen Rand den Wert $U$; nach dem Eindeutigkeitssatz ist sie
+              überall gleich $U$. In der Mitte tragen alle vier aus Symmetrie gleich
+              viel bei, also ist jeder Beitrag
+              $$ \varphi_\text{Mitte} = \frac{U}{4} = 25\,\mathrm{V} $$</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> $\varphi = 25{,}0\,\mathrm{V}$.
+              Schon das erste Glied liegt nur $1{,}5\,\%$ daneben, weil $\cosh(n\pi/2)$
+              so schnell wächst. Der Wert passt zu Abb. 1: Die Mitte liegt zwischen der
+              $20$-V- und der $30$-V-Linie, die $50$-V-Linie verläuft deutlich höher, und
+              dicht unter dem Deckel drängen sich die übrigen.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Ladung neben einer geerdeten Kugel</h3>
+            <p><strong>Gegeben:</strong> Geerdete Metallkugel mit $R = 10\,\mathrm{cm}$,
+              Punktladung $q = 5{,}0\,\mathrm{nC}$ im Abstand $d = 30\,\mathrm{cm}$
+              vom Mittelpunkt.<br>
+              <strong>Gesucht:</strong> Spiegelladung und ihr Ort, Kraft auf $q$, die
+              gesamte Influenzladung, Vergleich mit einer Ebene im gleichen
+              Abstand.</p>
+
+            <p><strong>1. Spiegelladung.</strong>
+              $$ q' = -\frac{R}{d}\,q = -\frac{0{,}10\,\mathrm{m}}{0{,}30\,\mathrm{m}} \cdot 5{,}0\,\mathrm{nC} = -1{,}67\,\mathrm{nC}, \qquad
+                 b = \frac{R^2}{d} = \frac{(0{,}10\,\mathrm{m})^2}{0{,}30\,\mathrm{m}} = 3{,}33\,\mathrm{cm} $$</p>
+
+            <p><strong>2. Kraft.</strong> Abstand zwischen $q$ und $q'$:
+              $d - b = 26{,}67\,\mathrm{cm}$.
+              $$ F = \frac{k\,q\,|q'|}{(d - b)^2} = \frac{8{,}988 \cdot 10^{9}\,\mathrm{N\,m^2/C^2} \cdot 5{,}0 \cdot 10^{-9}\,\mathrm{C} \cdot 1{,}667 \cdot 10^{-9}\,\mathrm{C}}{(0{,}2667\,\mathrm{m})^2} = 1{,}05 \cdot 10^{-6}\,\mathrm{N} $$
+              Die Kraft zieht $q$ zur Kugel.
+              Einheitencheck: $\mathrm{N\,m^2/C^2 \cdot C \cdot C/m^2 = N}$ ✓</p>
+
+            <p><strong>3. Influenzladung.</strong> Außerhalb der Kugel ist das Feld das von
+              $q$ und $q'$. Der Fluss durch eine Fläche dicht um die Kugel ist darum
+              derselbe wie der von $q'$ allein, und nach Gauß sitzt auf der Kugel
+              genau die Ladung $q' = -1{,}67\,\mathrm{nC}$.</p>
+
+            <p><strong>4. Vergleich mit der Ebene.</strong> Eine geerdete Ebene im Abstand
+              $d - R = 20\,\mathrm{cm}$ ergäbe
+              $$ F_\text{Ebene} = \frac{k\,q^2}{\bigl(2 \cdot 0{,}20\,\mathrm{m}\bigr)^2} = 1{,}40 \cdot 10^{-6}\,\mathrm{N} $$</p>
+
+            <p><strong>Ergebnis und Plausibilität:</strong> $q' = -1{,}67\,\mathrm{nC}$ bei
+              $3{,}3\,\mathrm{cm}$ vom Mittelpunkt, $F = 1{,}05\,\mu\mathrm{N}$. Die Kugel
+              zieht schwächer als die Ebene, weil auf ihr nur ein Drittel der
+              Gegenladung sitzt; die übrigen Feldlinien von $q$ laufen an ihr vorbei
+              ins Unendliche. Rückt $q$ ganz nah an die Kugel, nähern sich beide
+              Ergebnisse, denn dann sieht die Kugel flach aus.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Alle Leiter sind ideal, die Anordnungen im Vakuum. Verwende
+            $k = \frac{1}{4\pi\varepsilon_0} = 8{,}988 \cdot 10^{9}\,\mathrm{N\,m^2/C^2}$,
+            $\varepsilon_0 = 8{,}854 \cdot 10^{-12}\,\mathrm{A\,s/(V\,m)}$ und
+            $e = 1{,}602 \cdot 10^{-19}\,\mathrm{C}$. „Geerdet“ heißt
+            $\varphi = 0$.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Welche Art von Randbedingung liegt vor, und ist das Potential bzw.
+              das Feld eindeutig bestimmt?</p>
+            <ol type="a">
+              <li>Ein Hohlraum in einem geerdeten Metallblock, im Hohlraum eine
+                Punktladung.</li>
+              <li>Zwei konzentrische Metallkugeln, zwischen denen eine Batterie die
+                Spannung $U$ hält. Gesucht ist das Feld zwischen ihnen.</li>
+              <li>Auf dem ganzen Rand eines Gebiets ist die Normalkomponente
+                $E_n$ des Feldes vorgegeben.</li>
+              <li>Ein kugelförmiges Gebiet enthält keine Ladung. Jemand gibt auf
+                seinem Rand überall $E_n = 5\,\mathrm{V/m}$ nach außen vor. Gibt es
+                eine Lösung?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Dirichlet, $\varphi = 0$ auf der Hohlraumwand. Das Potential im
+                Hohlraum ist eindeutig.</p>
+              <p>(b) Dirichlet auf zwei Randstücken: $\varphi = U$ auf der einen,
+                $\varphi = 0$ auf der anderen Kugel (nur die Differenz zählt).
+                Eindeutig.</p>
+              <p>(c) Neumann, denn $\partial_n\varphi = -E_n$. Das Potential ist bis auf
+                eine Konstante bestimmt, das Feld eindeutig, sofern die Daten die
+                Verträglichkeitsbedingung erfüllen.</p>
+              <p>(d) Nein. Nach Gauß muss
+                $\oint E_n\,\mathrm{d}A = Q_V/\varepsilon_0 = 0$ sein, ein überall nach
+                außen zeigendes Feld liefert aber einen positiven Fluss. Die Daten
+                sind unverträglich.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Ein Elektron befindet sich im Abstand $x$ vor einer ebenen
+              Metalloberfläche.</p>
+            <ol type="a">
+              <li>Berechne die Anziehungskraft für $x = 1{,}0\,\mathrm{nm}$ und
+                $x = 0{,}30\,\mathrm{nm}$.</li>
+              <li>Berechne für beide Abstände die Bildenergie
+                $W = -e^2/(16\pi\varepsilon_0 x)$ in Elektronvolt. Vergleiche mit der
+                Austrittsarbeit typischer Metalle von $4$ bis $5\,\mathrm{eV}$.</li>
+              <li>Warum darf man die Formel nicht bis $x \to 0$ verwenden?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $F = \frac{k e^2}{(2x)^2}$. Für $x = 1{,}0\,\mathrm{nm}$:
+                $F = \frac{8{,}988 \cdot 10^{9} \cdot (1{,}602 \cdot 10^{-19})^2}{4 \cdot (1{,}0 \cdot 10^{-9})^2}\,\mathrm{N} = 5{,}77 \cdot 10^{-11}\,\mathrm{N}$.
+                Für $x = 0{,}30\,\mathrm{nm}$ elfmal so viel:
+                $6{,}41 \cdot 10^{-10}\,\mathrm{N}$.</p>
+              <p>(b) $W = -\frac{k e^2}{4x}$. Für $1{,}0\,\mathrm{nm}$:
+                $W = -5{,}77 \cdot 10^{-20}\,\mathrm{J} = -0{,}36\,\mathrm{eV}$; für
+                $0{,}30\,\mathrm{nm}$: $-1{,}20\,\mathrm{eV}$. Die Bildkraft macht also
+                einen merklichen Teil der Austrittsarbeit aus: Ein Elektron, das das
+                Metall verlässt, muss gegen sein eigenes Spiegelbild anlaufen.</p>
+              <p>(c) Die Formel behandelt das Metall als glatte, ideal leitende
+                Fläche. Auf atomaren Abständen, ab etwa $0{,}1$ bis $0{,}2\,\mathrm{nm}$,
+                stimmt das nicht mehr: Die Oberfläche besteht aus Atomen, und die
+                Elektronen des Metalls reichen ein Stück in den Außenraum. Die
+                Divergenz bei $x \to 0$ ist eine Folge des Modells.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Zwei geerdete Metallhalbebenen bilden eine rechtwinklige Ecke: die
+              Ebene $x = 0$ (für $y \gt 0$) und die Ebene $y = 0$ (für $x \gt 0$).
+              Im Gebiet $x, y \gt 0$ sitzt die Ladung $q$ bei $(a, a, 0)$.</p>
+            <ol type="a">
+              <li>Wo müssen Spiegelladungen sitzen, und welche Ladung tragen sie?</li>
+              <li>Zeige, dass das Potential auf beiden Halbebenen verschwindet.</li>
+              <li>Berechne Betrag und Richtung der Kraft auf $q$ allgemein und für
+                $q = 2{,}0\,\mathrm{nC}$, $a = 3{,}0\,\mathrm{cm}$.</li>
+              <li>Warum funktioniert die Methode für einen Winkel von $120^\circ$
+                nicht?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Drei Bildladungen: $-q$ bei $(-a, a)$, $-q$ bei $(a, -a)$ und
+                $+q$ bei $(-a, -a)$. Die letzte ist das Spiegelbild der beiden
+                anderen.</p>
+              <p>(b) Auf $x = 0$: Die Paare $q$ bei $(a, a)$ und $-q$ bei $(-a, a)$
+                sowie $-q$ bei $(a, -a)$ und $+q$ bei $(-a, -a)$ liegen jeweils
+                spiegelbildlich zur Ebene, ihre Potentiale heben sich dort auf. Auf
+                $y = 0$ gilt dasselbe mit den Paaren, die spiegelbildlich zu
+                $y = 0$ liegen. Alle Bildladungen liegen außerhalb des Gebiets.</p>
+              <p>(c) Die beiden Ladungen $-q$ im Abstand $2a$ ziehen mit je
+                $kq^2/(4a^2)$ in $-x$- bzw. $-y$-Richtung. Die Ladung $+q$ im
+                Abstand $2\sqrt2\,a$ stößt mit $kq^2/(8a^2)$ entlang der Diagonale
+                nach außen ab. In jeder Achsenrichtung bleibt
+                $\frac{kq^2}{a^2}\left(\frac14 - \frac{1}{8\sqrt2}\right)$, zusammen
+                $$ F = \frac{2\sqrt2 - 1}{8}\,\frac{kq^2}{a^2} = 0{,}229\,\frac{kq^2}{a^2}, $$
+                entlang der Diagonale zur Ecke hin. Mit Zahlen:
+                $F = 0{,}2286 \cdot \frac{8{,}988 \cdot 10^{9} \cdot (2{,}0 \cdot 10^{-9})^2}{(0{,}030)^2}\,\mathrm{N} = 9{,}1 \cdot 10^{-6}\,\mathrm{N}$.</p>
+              <p>(d) Beim Spiegeln an zwei Ebenen unter dem Winkel $\theta$ entstehen
+                Bilder, die um Vielfache von $2\theta$ gedreht sind. Nur wenn
+                $\theta = \pi/n$ ist, schließt sich die Kette nach $2n - 1$ Bildern.
+                Bei $120^\circ$ landen Bilder im Gebiet selbst, dort dürfen aber keine
+                zusätzlichen Ladungen sitzen.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Eine Rinne wie in Abb. 1 hat die Breite $x_0 = 2{,}0\,\mathrm{cm}$ und die
+              Tiefe $y_0 = 4{,}0\,\mathrm{cm}$. Wände und Boden sind geerdet. Der Deckel
+              ist in feine Streifen geteilt, die auf
+              $\varphi_0(x) = U\sin(\pi x/x_0)$ mit $U = 100\,\mathrm{V}$ liegen.</p>
+            <ol type="a">
+              <li>Gib $\varphi(x, y)$ an.</li>
+              <li>Berechne das Feld in der Mitte des Bodens und dicht unter der Mitte
+                des Deckels.</li>
+              <li>Welche Flächenladungsdichte sitzt in der Mitte des Bodens?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $\varphi_0$ ist schon die erste Sinusfunktion, also ist nur
+                $c_1 \neq 0$, mit $c_1\sinh(\pi y_0/x_0) = U$:
+                $$ \varphi(x, y) = U\sin\frac{\pi x}{x_0}\,\frac{\sinh(\pi y/x_0)}{\sinh(\pi y_0/x_0)}. $$</p>
+              <p>(b) Bei $x = x_0/2$ hat das Feld nur eine $y$-Komponente,
+                $E_y = -\partial_y\varphi = -\frac{U\pi}{x_0}\,\frac{\cosh(\pi y/x_0)}{\sinh(\pi y_0/x_0)}$.
+                Mit $\pi y_0/x_0 = 2\pi$ und $\sinh 2\pi = 267{,}7$:
+                am Boden $E_y = -\frac{100\,\mathrm{V} \cdot \pi}{0{,}020\,\mathrm{m} \cdot 267{,}7} = -58{,}7\,\mathrm{V/m}$,
+                unter dem Deckel $E_y = -\frac{100\,\mathrm{V} \cdot \pi}{0{,}020\,\mathrm{m}}\coth 2\pi = -1{,}57 \cdot 10^{4}\,\mathrm{V/m}$.
+                Das Feld zeigt nach unten, vom Deckel weg; am Boden ist es um den
+                Faktor $\cosh 2\pi = 268$ schwächer.</p>
+              <p>(c) Die Normale zeigt vom Boden ins Gebiet, also $+\hat{e}_y$:
+                $\sigma = \varepsilon_0 E_y = 8{,}854 \cdot 10^{-12} \cdot (-58{,}7)\,\mathrm{C/m^2} = -5{,}2 \cdot 10^{-10}\,\mathrm{C/m^2}$.
+                Negativ, wie es unter einem positiven Deckel sein muss.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Eine ungeladene, isolierte Metallkugel mit Radius $R$ liegt in einem
+              homogenen Feld $\vec E_0 = E_0\,\hat{e}_z$.</p>
+            <ol type="a">
+              <li>Zeige, dass $\varphi = -E_0\left(r - R^3/r^2\right)\cos\vartheta$ die
+                Laplace-Gleichung außerhalb der Kugel und alle Randbedingungen
+                erfüllt.</li>
+              <li>Bestimme $\sigma(\vartheta)$ und die Ladung auf der Halbkugel mit
+                $z \gt 0$.</li>
+              <li>Rechne für $R = 2{,}0\,\mathrm{cm}$ und $E_0 = 1{,}0 \cdot 10^{5}\,\mathrm{V/m}$:
+                größte Feldstärke, größtes $\sigma$, induziertes Dipolmoment, Ladung
+                auf der Halbkugel.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $r\cos\vartheta = z$ ist linear und damit harmonisch.
+                $\cos\vartheta/r^2$ ist das Potential eines Punktdipols, also die
+                $l = 1$-Lösung $B_1 P_1/r^2$, und für $r \gt 0$ ebenfalls harmonisch.
+                Bei $r = R$ ist die Klammer null, die Kugel liegt auf $\varphi = 0$.
+                Für $r \to \infty$ bleibt $-E_0 z$, das homogene Feld. Die Ladung der
+                Kugel ist null, weil das Potential kein $1/r$-Glied enthält. Nach dem
+                Eindeutigkeitssatz ist das die Lösung.</p>
+              <p>(b) $\sigma = \varepsilon_0 E_r(R) = 3\varepsilon_0 E_0\cos\vartheta$.
+                Auf der oberen Halbkugel:
+                $$ Q = \int_0^{\pi/2} 3\varepsilon_0 E_0\cos\vartheta\;2\pi R^2\sin\vartheta\,\mathrm{d}\vartheta = 3\pi\varepsilon_0 E_0 R^2, $$
+                auf der unteren entsprechend $-Q$.</p>
+              <p>(c) $E_\text{max} = 3E_0 = 3{,}0 \cdot 10^{5}\,\mathrm{V/m}$ an den Polen.
+                $\sigma_\text{max} = 3 \cdot 8{,}854 \cdot 10^{-12} \cdot 1{,}0 \cdot 10^{5}\,\mathrm{C/m^2} = 2{,}66 \cdot 10^{-6}\,\mathrm{C/m^2}$.
+                $p = 4\pi\varepsilon_0 R^3 E_0 = 4\pi \cdot 8{,}854 \cdot 10^{-12} \cdot (0{,}020)^3 \cdot 1{,}0 \cdot 10^{5}\,\mathrm{C\,m} = 8{,}9 \cdot 10^{-11}\,\mathrm{C\,m}$.
+                $Q = 3\pi \cdot 8{,}854 \cdot 10^{-12} \cdot 1{,}0 \cdot 10^{5} \cdot (0{,}020)^2\,\mathrm{C} = 3{,}3 \cdot 10^{-9}\,\mathrm{C}$.</p>
+              <p><strong>Zum Nachdenken:</strong> Die Überhöhung um den Faktor $3$ hängt
+                nicht vom Radius ab. Das muss so sein, denn außer $R$ gibt es keine
+                Länge in der Aufgabe, und ein reiner Zahlenfaktor kann von $R$ nicht
+                abhängen. Bei einem länglichen Körper gibt es zwei Längen, Länge und
+                Krümmungsradius der Spitze, und die Überhöhung wächst mit ihrem
+                Verhältnis. Darum beginnen Entladungen an Spitzen, etwa als
+                Elmsfeuer an Schiffsmasten oder an der Spitze eines
+                Blitzableiters.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Die Ebene $z = 0$ ist leitend und in Stücke geteilt, die auf
+              verschiedenen Potentialen $h(x, y)$ liegen. Der Halbraum $z \gt 0$ ist
+              ladungsfrei.</p>
+            <ol type="a">
+              <li>Leite aus der Dirichlet-Formel mit der Greenschen Funktion der Ebene
+                die Darstellung
+                $\varphi(\vec r) = \frac{z}{2\pi}\iint\frac{h(x', y')\,\mathrm{d}x'\,\mathrm{d}y'}{[(x - x')^2 + (y - y')^2 + z^2]^{3/2}}$
+                her.</li>
+              <li>Eine Kreisscheibe vom Radius $b$ liegt auf $U$, der Rest der Ebene
+                auf $0$ (getrennt durch einen haarfeinen Spalt). Berechne $\varphi$ auf
+                der Achse über dem Mittelpunkt.</li>
+              <li>Prüfe die Grenzfälle $z \to 0$ und $z \gg b$ und rechne für
+                $U = 10\,\mathrm{V}$, $b = 5{,}0\,\mathrm{cm}$ bei $z = 1{,}0$, $5{,}0$
+                und $50\,\mathrm{cm}$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Ohne Ladung bleibt
+                $\varphi = -\varepsilon_0\oint h\,\partial_{n'}G_D\,\mathrm{d}A'$. Die
+                äußere Normale zeigt nach $-z$, also $\partial_{n'} = -\partial_{z'}$.
+                Mit $D^2 = (x - x')^2 + (y - y')^2$ ist
+                $\partial_{z'}\frac{1}{\sqrt{D^2 + (z - z')^2}} = \frac{z - z'}{[\dots]^{3/2}}$ und
+                $\partial_{z'}\frac{1}{\sqrt{D^2 + (z + z')^2}} = -\frac{z + z'}{[\dots]^{3/2}}$.
+                Bei $z' = 0$ wird $\partial_{z'}G_D = \frac{1}{4\pi\varepsilon_0}\,\frac{2z}{(D^2 + z^2)^{3/2}}$, und
+                $$ \varphi = \varepsilon_0\iint h\,\frac{2z}{4\pi\varepsilon_0\,(D^2 + z^2)^{3/2}}\,\mathrm{d}x'\,\mathrm{d}y' = \frac{z}{2\pi}\iint\frac{h\,\mathrm{d}x'\,\mathrm{d}y'}{(D^2 + z^2)^{3/2}}. $$</p>
+              <p>(b) Auf der Achse ist $D$ der Abstand $s'$ vom Mittelpunkt:
+                $$ \varphi(z) = \frac{zU}{2\pi}\int_0^b\frac{2\pi s'\,\mathrm{d}s'}{(s'^2 + z^2)^{3/2}} = zU\left[\frac{1}{z} - \frac{1}{\sqrt{b^2 + z^2}}\right] = U\left(1 - \frac{z}{\sqrt{z^2 + b^2}}\right). $$</p>
+              <p>(c) Für $z \to 0$ geht $\varphi \to U$, das Potential der Scheibe. Für
+                $z \gg b$ ist $z/\sqrt{z^2 + b^2} \approx 1 - b^2/(2z^2)$, also
+                $\varphi \approx U b^2/(2z^2)$: Von weitem wirkt die Scheibe neben der
+                geerdeten Ebene wie ein Dipol und fällt wie $1/z^2$ ab. Zahlen:
+                $z = 1{,}0\,\mathrm{cm}$: $10\,\mathrm{V}\,(1 - 1/\sqrt{26}) = 8{,}04\,\mathrm{V}$;
+                $z = 5{,}0\,\mathrm{cm}$: $10\,\mathrm{V}\,(1 - 1/\sqrt2) = 2{,}93\,\mathrm{V}$;
+                $z = 50\,\mathrm{cm}$: $0{,}0496\,\mathrm{V}$, die Näherung gibt
+                $0{,}050\,\mathrm{V}$.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

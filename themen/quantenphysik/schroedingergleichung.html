@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Die Schrödingergleichung</title>
+  <meta name="description" content="Die Grundgleichung der Quantenmechanik: zeitabhängige und zeitunabhängige Schrödingergleichung, Wahrscheinlichkeitsstrom, stationäre Zustände, Operatoren und Messwerte, Lösen in einer Dimension.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "ψ": "Wellenfunktion",
+    "φ": "ortsabhängiger Teil der Wellenfunktion eines stationären Zustands",
+    "φ_n": "n-te Eigenfunktion des Hamilton-Operators",
+    "ψ_1": "Wellenfunktion des Grundzustands bzw. erste Teillösung",
+    "ψ_2": "Wellenfunktion des ersten angeregten Zustands bzw. zweite Teillösung",
+    "ψ_3": "Wellenfunktion des zweiten angeregten Zustands",
+    "ψ_n": "n-te Eigenfunktion",
+    "λ": "Wellenlänge",
+    "h": "Plancksche Konstante, h = 6,626 · 10⁻³⁴ J s",
+    "p": "Impuls",
+    "m": "Masse des Teilchens",
+    "m_e": "Masse des Elektrons",
+    "E": "Energie",
+    "E_n": "Energie des n-ten Zustands",
+    "E_1": "Energie des Grundzustands",
+    "E_2": "Energie des ersten angeregten Zustands",
+    "E_3": "Energie des zweiten angeregten Zustands",
+    "E_0": "Grundzustandsenergie des Oszillators",
+    "V": "potentielle Energie (Potential)",
+    "V_R": "Realteil des Potentials",
+    "V_c": "konstante Verschiebung des Potentials",
+    "H": "Hamilton-Funktion bzw. Hamilton-Operator",
+    "A": "Amplitude der einlaufenden ebenen Welle",
+    "B": "Amplitude der rücklaufenden ebenen Welle",
+    "C": "Amplitude der abklingenden Lösung",
+    "D": "Amplitude der anwachsenden Lösung",
+    "N": "Normierungskonstante bzw. Gesamtwahrscheinlichkeit",
+    "k": "Wellenzahl, k = 2π/λ",
+    "κ": "Abklingkonstante im verbotenen Bereich",
+    "ω": "Kreisfrequenz",
+    "x": "Ort (Koordinate)",
+    "r": "Ortsvektor",
+    "t": "Zeit",
+    "t_0": "Anfangszeitpunkt",
+    "f": "zeitabhängiger Faktor beim Trennungsansatz",
+    "ρ": "Wahrscheinlichkeitsdichte |ψ|²",
+    "j": "Wahrscheinlichkeitsstromdichte",
+    "c_n": "Gewicht (Koeffizient) des n-ten Zustands in der Überlagerung",
+    "c_1": "Gewicht des Grundzustands",
+    "c_2": "Gewicht des ersten angeregten Zustands",
+    "c_3": "Gewicht des zweiten angeregten Zustands",
+    "L": "Breite des Kastens",
+    "T": "Periode der Schwingung",
+    "n": "Quantenzahl, Nummer des Zustands",
+    "v": "Geschwindigkeit",
+    "e": "Elementarladung",
+    "U": "Beschleunigungsspannung",
+    "I": "Stromstärke",
+    "F": "Querschnittsfläche des Strahls",
+    "a": "Breite der Potentialmulde",
+    "b": "Breite der Gaußfunktion",
+    "u": "dimensionslose Koordinate u = x/a",
+    "τ": "Lebensdauer",
+    "c": "Lichtgeschwindigkeit im Vakuum",
+    "π": "Kreiszahl",
+    "μ": "Vorsilbe Mikro, ein Millionstel"
+  }
+  </script>
+</head>
+<body data-thema="schroedingergleichung">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Die Schrödingergleichung</h1>
+        <p class="untertitel">Newtons Gesetz sagt, wohin ein Ball fliegt. Welche Gleichung sagt, was die Welle eines Elektrons tut?</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Wirfst du einen Ball, kannst du mit Newtons Gesetz ausrechnen, wo er eine Sekunde später ist. Du brauchst dazu nur zwei Angaben: wo er jetzt ist und
+            wie schnell er fliegt. Für ein Elektron geht das so nicht. Es hat keine scharfe Bahn, sondern wird durch eine Welle beschrieben, die
+            <a href="materiewellen.html">Wellenfunktion</a> $\psi$. Ihr Betragsquadrat gibt an, wo man das Elektron mit welcher Wahrscheinlichkeit findet.</p>
+
+          <p>Die Schrödingergleichung, 1926 von Erwin Schrödinger aufgestellt, übernimmt für diese Welle die Rolle von Newtons Gesetz. Kennst du die Wellenfunktion
+            jetzt, liefert sie die Wellenfunktion zu jedem späteren Zeitpunkt. Die Vorhersage ist dabei genauso eindeutig wie in der Mechanik. Der Zufall
+            kommt erst ins Spiel, wenn du misst: Vorhergesagt werden Wahrscheinlichkeiten, nicht einzelne Messwerte.</p>
+
+          <p>Wie die Welle aussieht, hängt an einer einfachen Regel. Wo das Teilchen viel Bewegungsenergie hat, ist sein Impuls groß und die Wellenlänge
+            $\lambda = h/p$ klein. Wo es langsam ist, wird die Welle lang gezogen und höher, denn dort hält es sich länger auf. In Bereichen, die ein klassisches Teilchen
+            nie erreichen könnte, weil seine Energie dafür nicht reicht, schwingt die Welle nicht mehr. Sie fällt dort rasch ab, ist aber nicht sofort null (Abb. 1).
+            Daraus folgt der <a href="potentialtopf.html">Tunneleffekt</a>.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 400 250" role="img" aria-label="Eine Mulde V(x) mit einer Energie E. Innerhalb der Umkehrpunkte schwingt die Wellenfunktion, in der Mitte mit kurzer Wellenlänge und kleiner Amplitude, am Rand mit langer Wellenlänge und großer Amplitude. Außerhalb fällt sie schnell auf null ab."><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><path class="achse" d="M21.4 225L382.4 225" marker-end="url(#pfeil-abb1)"/><text x="382.4" y="241" class="klein" text-anchor="end">Ort x</text><polyline class="kurve kupfer duenn" points="48,17 55.6,37.4 66.3,64.1 77,88.9 83.1,102 89.2,114.6 99.9,134.9 110.6,153.1 121.3,169.3 132,183.4 142.7,195.5 153.4,205.5 161,211.3 168.7,216.2 173.3,218.6 179.4,221.2 187,223.5 191.6,224.4 197.7,225 206.9,224.6 216,222.7 223.7,220 234.4,214.4 239,211.3 246.6,205.5 255.8,197 264.9,187.1 274.1,175.6 283.3,162.6 289.4,153.1 300.1,134.9 310.8,114.6 323,88.9 329.1,75 338.3,52.9 352,17"/><text x="357" y="21" class="klein kupfer">V(x)</text><path class="hilfslinie" d="M25.2 108L374.8 108"/><text x="376.7" y="112" class="klein">E</text><path class="hilfslinie" d="M86 225L86 27.4"/><path class="hilfslinie" d="M314 225L314 27.4"/><text x="200" y="19.6" class="klein" text-anchor="middle">erlaubt: E &gt; V</text><text x="53.7" y="157.4" class="klein" text-anchor="middle">verboten</text><text x="346.3" y="157.4" class="klein" text-anchor="middle">verboten</text><polyline class="kurve blau" points="25.2,107.5 38.3,106.4 47.1,104.7 55,102.1 62,98.6 67.3,95.1 74.3,89.2 82.2,81.2 90,72.5 97,65.6 102.3,61.9 104.9,60.8 107.6,60.3 110.2,60.5 112.8,61.5 114.6,62.6 119,67.1 122.5,72.4 126,79.2 129.5,87.2 141.7,120.2 145.2,129.1 148.7,136.7 153.1,143.8 156.6,146.9 158.4,147.5 160.1,147.5 162.8,146.2 166.3,142.2 168.9,137.6 174.2,125.2 185.5,92 189,83.1 191.7,77.7 194.3,73.5 196.9,70.8 198.7,69.9 201.3,69.9 203.1,70.8 205.7,73.5 208.3,77.7 211,83.1 214.5,92 225.8,125.2 230.2,135.8 233.7,142.2 235.5,144.5 237.2,146.2 239.9,147.5 242.5,147.3 246,144.8 247.8,142.6 251.3,136.7 254.8,129.1 258.3,120.2 270.5,87.2 274,79.2 277.5,72.4 281,67.1 283.7,64.1 286.3,62 289.8,60.5 292.4,60.3 295.9,61.1 299.4,62.9 303,65.6 310,72.5 317.8,81.2 325.7,89.2 332.7,95.1 339.8,99.6 347.6,103.1 354.6,105.1 362.5,106.5 374.8,107.5"/><text x="200" y="154" class="klein blau" text-anchor="middle">ψ(x)</text></svg>
+            <figcaption>Abb. 1: Ein Teilchen in einer Mulde (rot) mit der Energie $E$. Zwischen den Umkehrpunkten schwingt die Wellenfunktion (blau). In der Mitte ist das Teilchen
+              schnell, die Wellenlänge ist kurz und die Amplitude klein. Am Rand ist es langsam, die Welle wird länger und höher. Jenseits der Umkehrpunkte fällt sie schnell ab.</figcaption>
+          </figure>
+
+          <div class="alltag">
+            <span class="titel">Aus dem Alltag: Die Gitarrensaite</span>
+            <p>Eine Gitarrensaite ist an beiden Enden eingespannt. Sie kann nur so schwingen, dass an den Enden Knoten liegen: im Grundton mit einem Bauch, eine Oktave
+              höher mit zwei Bäuchen und so weiter. Töne dazwischen erzeugt dieselbe Saite nicht. Mit einem Elektron, das in einem Atom gefangen ist, ist es genauso.
+              Nur bestimmte Wellenformen passen hinein, und zu jeder gehört eine bestimmte Energie. Deshalb leuchten Atome in scharfen Farben, den Spektrallinien,
+              und nicht in einem verschmierten Regenbogen.</p>
+          </div>
+
+          <p>Für ein Teilchen in einer Mulde passt die Welle nur bei bestimmten Energien. Bei allen anderen läuft sie außerhalb nicht auf null aus, sondern wächst
+            immer weiter, und das kann keine Wahrscheinlichkeit sein. Die erlaubten Energien heißen Energieniveaus. In einem solchen Zustand hat das Teilchen eine
+            scharfe Energie, und seine Aufenthaltswahrscheinlichkeit ändert sich nicht mit der Zeit. Man nennt den Zustand deshalb stationär. Bewegung entsteht
+            erst, wenn sich zwei Niveaus überlagern. Dann schwappt die Aufenthaltswahrscheinlichkeit hin und her, ähnlich wie bei einer Schwebung zweier Töne.</p>
+
+          <p>Die Schrödingergleichung beschreibt Elektronen in Atomen, Molekülen und Festkörpern. Aus ihr folgen die Farben von Leuchtdioden, die Bindung von
+            Molekülen und die Funktion des Rastertunnelmikroskops. Sie gilt allerdings nur für Teilchen, die viel langsamer sind als das Licht.</p>
+
+          <p>Wie das aussieht, kannst du im <a href="../universum/quanten-labor.html#toepfe">Quanten-Labor</a> ausprobieren. Dort rechnet dein Browser die
+            Schrödingergleichung, während du zusiehst, und zeigt die Welle als drehbare Spirale. Schalte im Kasten einen Zustand ein: Die Spirale dreht sich, aber
+            die Aufenthaltswahrscheinlichkeit bleibt stehen. Schalte dann einen zweiten dazu, und alles gerät in Bewegung.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Die Schrödingergleichung legt fest, wie sich die Wellenfunktion eines Teilchens mit der Zeit entwickelt. Wo das Teilchen nach der klassischen Physik
+              sein darf, schwingt die Welle, sonst fällt sie ab. Ein gebundenes Teilchen kann nur bestimmte Energien haben, weil nur bei ihnen die Welle passt.
+              In diesen stationären Zuständen ändert sich die Aufenthaltswahrscheinlichkeit nicht.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="herleitung">Von der ebenen Welle zur Gleichung</h2>
+          <p>Die Schrödingergleichung lässt sich nicht aus der klassischen Physik herleiten, so wenig wie Newtons Gesetze aus etwas Älterem. Man kann sie aber plausibel
+            machen. Ausgangspunkt ist die ebene Welle eines freien Teilchens mit den <a href="materiewellen.html">de-Broglie-Beziehungen</a> $E = \hbar\omega$ und $p = \hbar k$,</p>
+          $$ \psi(x,t) = A\,\mathrm{e}^{\mathrm{i}(kx - \omega t)} = A\,\mathrm{e}^{\mathrm{i}(px - Et)/\hbar} . $$
+          <p>Leitet man einmal nach der Zeit oder zweimal nach dem Ort ab, kommen Energie und Impuls als Faktoren heraus:</p>
+          $$ \mathrm{i}\hbar\,\frac{\partial\psi}{\partial t} = E\,\psi , \qquad -\hbar^2\,\frac{\partial^2\psi}{\partial x^2} = p^2\,\psi . $$
+          <p>Für ein freies, nichtrelativistisches Teilchen ist $E = p^2/2m$. Damit entsteht eine Gleichung, in der nur noch $\psi$ vorkommt und nicht mehr die Werte von
+            $E$ und $p$ einer bestimmten Welle. Weil sie linear ist, gilt sie für jede Überlagerung ebener Wellen, also für jedes Wellenpaket. Mit einer potentiellen Energie
+            $V(\vec{r},t)$ wird aus $E = p^2/2m + V$ die zeitabhängige Schrödingergleichung.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Zeitabhängige Schrödingergleichung</span>
+            $$ \mathrm{i}\hbar\,\frac{\partial}{\partial t}\psi(\vec{r},t) = \hat{H}\,\psi(\vec{r},t) , \qquad \hat{H} = -\frac{\hbar^2}{2m}\,\Delta + V(\vec{r},t) . $$
+            <p>Der Hamilton-Operator $\hat{H}$ entsteht aus der klassischen <a href="../mechanik/hamilton.html">Hamilton-Funktion</a> $H = p^2/2m + V$ durch die Ersetzung
+              $\vec{p} \to \hat{\vec{p}} = (\hbar/\mathrm{i})\nabla$. Er wirkt auf eine Funktion und liefert eine neue Funktion.</p>
+          </div>
+
+          <h2 id="eigenschaften">Eigenschaften der Gleichung</h2>
+          <ul>
+            <li><strong>Linear und homogen.</strong> Sind $\psi_1$ und $\psi_2$ Lösungen, dann auch $c_1\psi_1 + c_2\psi_2$. Auf diesem Superpositionsprinzip beruht jede
+              Interferenz von Materiewellen.</li>
+            <li><strong>Erste Ordnung in der Zeit.</strong> Die Wellenfunktion zu einem Zeitpunkt $t_0$ legt sie für alle späteren und früheren Zeiten eindeutig fest.
+              Anders als bei der schwingenden Saite braucht man keine Anfangsgeschwindigkeit. Die Zeitentwicklung ist deterministisch, der Zufall steckt allein in der Messung.</li>
+            <li><strong>Komplex.</strong> Wegen des Faktors $\mathrm{i}$ vor der ersten Zeitableitung hat die Gleichung keine reellen Lösungen, die sich fortbewegen.
+              Schon die ebene Welle ist komplex (Abb. 2). Ihr Betragsquadrat ist überall gleich, sie hat also keine Knoten, an denen man das Teilchen nie anträfe.</li>
+            <li><strong>Zweite Ordnung im Ort.</strong> Man braucht Randbedingungen. Bei gebundenen Teilchen erzwingen sie diskrete Energien.</li>
+            <li><strong>Nicht relativistisch.</strong> Zeit und Ort treten mit verschiedener Ableitungsordnung auf, die Gleichung ist deshalb nicht
+              <a href="../relativitaet/lorentz.html">Lorentz-invariant</a>. Den Spin enthält sie auch nicht. Beides leistet erst die Dirac-Gleichung.</li>
+          </ul>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 400 190" role="img" aria-label="Ebene Welle: Realteil als Kosinus, Imaginärteil als um eine Viertelwelle verschobener Sinus. Das Betragsquadrat ist überall gleich groß."><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><path class="achse" d="M30 95L386.4 95" marker-end="url(#pfeil-abb2)"/><path class="achse" d="M30 163.8L30 15.2" marker-end="url(#pfeil-abb2)"/><text x="386.4" y="111" class="klein" text-anchor="end">x</text><polyline class="kurve kupfer duenn" points="30,95 38.9,67.7 42.2,59.2 45.4,52 48.7,46.3 51.1,43.2 53.5,41.1 55.2,40.3 56.8,40 58.4,40.2 60,40.9 61.7,42 63.3,43.6 65.7,46.9 69,52.8 75.5,68.8 91.7,118.9 97.4,133.7 100.6,140.3 103.9,145.4 107.1,148.6 110.4,150 113.6,149.4 116.1,147.6 119.3,143.7 122.6,138 125.8,130.8 129.1,122.3 145.3,72.3 147.7,65.5 151.8,55.4 154.2,50.4 158.3,44.1 161.5,41.1 164,40.1 166.4,40.2 169.7,42 172.9,45.7 177,52.8 183.5,68.8 199.7,118.9 204.6,131.8 207.8,138.8 211.1,144.3 214.3,148 217.6,149.8 219.2,150 220.8,149.7 222.5,148.9 224.1,147.6 227.3,143.7 230.6,138 233.8,130.8 237.1,122.3 253.3,72.3 258.2,59.2 262.2,50.4 264.7,46.3 267.9,42.4 270.4,40.6 273.6,40 275.2,40.5 277.7,42 280.9,45.7 285,52.8 291.5,68.8 306.1,114.1 311.8,129.8 316.6,140.3 319.9,145.4 323.1,148.6 326.4,150 328.8,149.7 330.5,148.9 333.7,145.9 337.8,139.6 340.2,134.6 345.1,122.3 354,95"/><polyline class="kurve blau" points="30,40 31.6,40.2 33.2,41 35.7,43 38.1,46 42.2,53.2 47.9,67.1 64.1,117.1 69.8,132.3 73,139.2 76.3,144.6 77.9,146.6 80.3,148.8 83.6,150 85.2,149.9 87.7,148.8 90.1,146.6 92.5,143.4 95.8,137.6 101.5,124 108,104.7 118.5,71.7 124.2,56.8 127.4,50.1 131.5,43.9 133.9,41.5 136.4,40.2 138,40 139.6,40.2 141.2,41 143.7,43 146.1,46 150.2,53.2 155.1,64.9 157.5,71.7 171.3,114.7 176.2,128.3 179.4,135.9 181.8,140.7 185.9,146.6 188.3,148.8 191.6,150 193.2,149.9 195.7,148.8 198.1,146.6 199.7,144.6 203,139.2 206.2,132.3 209.5,124 216,104.7 226.5,71.7 232.2,56.8 235.4,50.1 239.5,43.9 241.9,41.5 244.4,40.2 246,40 247.6,40.2 250.1,41.5 252.5,43.9 256.6,50.1 259.8,56.8 265.5,71.7 276,104.7 282.5,124 285.8,132.3 289,139.2 292.3,144.6 295.5,148.2 298.8,149.9 300.4,150 302,149.6 304.5,148.2 307.7,144.6 311,139.2 314.2,132.3 319.9,117.1 336.1,67.1 341.8,53.2 345.9,46 348.3,43 350.8,41 352.4,40.2 354,40"/><path class="hilfslinie blau" d="M30 40L354 40"/><text x="356.2" y="34" class="klein blau halo" text-anchor="end">|ψ|² = |A|²</text><text x="34.3" y="168" class="klein blau">Re ψ</text><text x="62.4" y="168" class="klein kupfer">Im ψ</text></svg>
+            <figcaption>Abb. 2: Eine ebene Welle $A\,\mathrm{e}^{\mathrm{i}(kx-\omega t)}$ zu einem festen Zeitpunkt. Realteil (blau) und Imaginärteil (rot) sind um eine Viertelwellenlänge
+              gegeneinander verschoben. Ihre Quadrate ergänzen sich zu $|\psi|^2 = |A|^2$, das überall gleich ist.</figcaption>
+          </figure>
+
+          <h2 id="kontinuitaet">Wahrscheinlichkeitsstrom und Erhaltung der Norm</h2>
+          <p>Damit $|\psi|^2$ eine Wahrscheinlichkeitsdichte sein kann, muss die Gesamtwahrscheinlichkeit erhalten bleiben. Multipliziert man die Schrödingergleichung
+            mit $\psi^*$ und zieht davon die komplex konjugierte Gleichung, multipliziert mit $\psi$, ab, fallen die Potentialterme heraus, sofern $V$ reell ist. Übrig bleibt
+            eine Kontinuitätsgleichung:</p>
+          $$ \frac{\partial\rho}{\partial t} + \nabla\cdot\vec{j} = 0 , \qquad \rho = |\psi|^2 , \qquad \vec{j} = \frac{\hbar}{2m\mathrm{i}}\left(\psi^*\nabla\psi - \psi\nabla\psi^*\right) = \frac{\hbar}{m}\,\mathrm{Im}\left(\psi^*\nabla\psi\right) . $$
+          <p>Sie hat dieselbe Form wie die Ladungserhaltung in den <a href="../elektrodynamik/maxwell.html">Maxwell-Gleichungen</a>: Wahrscheinlichkeit verschwindet nicht,
+            sie fließt nur von einem Ort zum anderen. Integriert man über den ganzen Raum und wendet den <a href="../rechenmethoden/integralsaetze.html">Gaußschen Satz</a> an,
+            bleibt nur der Fluss durch eine unendlich ferne Oberfläche, und der ist für eine normierbare Wellenfunktion null. Die Norm $\int |\psi|^2\,\mathrm{d}^3r = 1$
+            bleibt also für alle Zeiten erhalten.</p>
+          <p>Für eine ebene Welle ergibt sich $j = (\hbar k/m)\,|A|^2 = v\,|A|^2$, Dichte mal Geschwindigkeit wie beim Strom einer Flüssigkeit. Ist $\psi$ reell, abgesehen
+            von einem konstanten Phasenfaktor, fließt nichts: $\vec{j} = 0$. Mit dem Strom definiert man später Reflexion und Transmission an
+            <a href="potentialtopf.html#stufe">Potentialstufen</a>.</p>
+
+          <h2 id="stationaer">Stationäre Zustände</h2>
+          <p>Hängt das Potential nicht von der Zeit ab, trennt der Ansatz $\psi(\vec{r},t) = \varphi(\vec{r})\,f(t)$ die Variablen. Einsetzen und Teilen durch $\varphi f$
+            liefert links eine Funktion der Zeit allein und rechts eine des Ortes allein. Beide müssen dieselbe Konstante sein, die man $E$ nennt:</p>
+          $$ \mathrm{i}\hbar\,\frac{\mathrm{d}f}{\mathrm{d}t} = E f \quad\Rightarrow\quad f(t) = \mathrm{e}^{-\mathrm{i}Et/\hbar} , \qquad\qquad \hat{H}\varphi(\vec{r}) = E\,\varphi(\vec{r}) . $$
+
+          <div class="merkkasten">
+            <span class="titel">Zeitunabhängige Schrödingergleichung</span>
+            $$ \left[-\frac{\hbar^2}{2m}\,\Delta + V(\vec{r})\right]\varphi(\vec{r}) = E\,\varphi(\vec{r}) , \qquad \psi(\vec{r},t) = \varphi(\vec{r})\,\mathrm{e}^{-\mathrm{i}Et/\hbar} . $$
+            <p>Sie ist eine Eigenwertgleichung: $\varphi$ ist Eigenfunktion des Hamilton-Operators, der Eigenwert $E$ ist die Energie des Zustands.</p>
+          </div>
+
+          <p>Das ist dieselbe Struktur wie die Eigenwertgleichung $A\vec{v} = \lambda\vec{v}$ einer <a href="../rechenmethoden/matrizen.html">Matrix</a>. Wäre $E$ komplex,
+            würde die Norm wie $\mathrm{e}^{2\,\mathrm{Im}(E)\,t/\hbar}$ wachsen oder schrumpfen. Erhaltene Norm verlangt also ein reelles $E$. Dann ist die Zeitabhängigkeit eine reine
+            Phase, die sich mit der Kreisfrequenz $\omega = E/\hbar$ dreht. Dichte, Strom und alle Erwartungswerte bleiben konstant, deshalb heißt ein solcher Zustand
+            stationär. Seine Energie ist scharf, denn $(\Delta E)^2 = \langle \hat{H}^2\rangle - \langle\hat{H}\rangle^2 = E^2 - E^2 = 0$.</p>
+          <p>Bewegung entsteht erst durch Überlagerung. Weil die Gleichung linear ist, ist</p>
+          $$ \psi(\vec{r},t) = \sum_n c_n\,\varphi_n(\vec{r})\,\mathrm{e}^{-\mathrm{i}E_n t/\hbar} $$
+          <p>ebenfalls eine Lösung. Die Eigenfunktionen von $\hat{H}$ bilden ein vollständiges System, deshalb lässt sich jede Lösung so schreiben. Die Gewichte $c_n$ folgen aus dem
+            Anfangszustand, die Zeitentwicklung ist danach nur noch das Drehen der Phasen. Bei zwei Anteilen enthält $|\psi|^2$ einen Mischterm mit
+            $\cos\big((E_2 - E_1)t/\hbar\big)$. Die Dichte schwappt dann mit der Periode $T = h/(E_2 - E_1)$ hin und her (Abb. 3). Ein Elektron in einer solchen Überlagerung
+            hat ein schwingendes Dipolmoment mit der Frequenz $(E_2 - E_1)/h$. Das passt zur Frequenz des Lichts, das ein Atom beim Übergang zwischen zwei Niveaus aussendet.</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe"><svg class="abb" viewBox="0 0 190 150" role="img" aria-label="Aufenthaltswahrscheinlichkeit im Kasten zur Zeit t = 0, Der Mittelwert des Ortes liegt bei 0,32 L,"><path class="achse" d="M20 125L20 23"/><path class="achse" d="M170 125L170 23"/><path class="achse" d="M20 125L170 125"/><path class="flaeche" d="M20 125L22.3 124.4L25.3 121.7L28.3 117.1L30.6 112.4L33.6 104.9L36.6 96.2L48.6 57.8L53.9 44.2L55.4 41.1L58.4 36.2L59.9 34.5L62.2 32.7L64.5 32.1L66.7 32.5L69.7 34.7L72.8 38.7L75.8 44.2L81.1 56.7L91.6 86.1L97.6 101.3L102.9 111.9L105.9 116.5L108.9 120.1L112 122.6L114.2 123.8L118.7 125L124 124.6L134.6 121.9L138.3 121.2L142.1 120.9L145.9 121L149.6 121.5L161.7 124.2L170 125Z"/><polyline class="kurve blau" points="20,125 22.3,124.4 25.3,121.7 28.3,117.1 30.6,112.4 33.6,104.9 36.6,96.2 48.6,57.8 53.9,44.2 55.4,41.1 58.4,36.2 59.9,34.5 62.2,32.7 64.5,32.1 66.7,32.5 69.7,34.7 72.8,38.7 75.8,44.2 81.1,56.7 91.6,86.1 97.6,101.3 102.9,111.9 105.9,116.5 108.9,120.1 112,122.6 114.2,123.8 118.7,125 124,124.6 134.6,121.9 138.3,121.2 142.1,120.9 145.9,121 149.6,121.5 161.7,124.2 170,125"/><circle class="punkt kupfer" cx="68" cy="125" r="4"/><text x="95" y="16" class="klein" text-anchor="middle">t = 0</text><text x="20" y="140" class="klein" text-anchor="middle">0</text><text x="170" y="140" class="klein" text-anchor="middle">L</text></svg><svg class="abb" viewBox="0 0 190 150" role="img" aria-label="Aufenthaltswahrscheinlichkeit im Kasten zur Zeit t = T/4, Der Mittelwert des Ortes liegt bei 0,50 L,"><path class="achse" d="M20 125L20 23"/><path class="achse" d="M170 125L170 23"/><path class="achse" d="M20 125L170 125"/><path class="flaeche" d="M20 125L22.3 124.7L25.3 123.2L27.5 121.4L30.6 118.1L35.1 111.7L47.1 91.6L52.4 84.5L55.4 81.5L57.7 79.9L60.7 78.5L63 78.1L66.7 78.6L71.3 80.7L86.3 92.2L90.1 94.1L94.6 95L96.9 94.9L99.9 94.1L102.2 93.1L108.2 89L117.2 81.7L121 79.5L124 78.4L126.3 78.1L128.5 78.3L130.8 79.1L133.8 80.9L136.1 82.9L140.6 88.3L145.9 96.4L154.9 111.7L159.4 118.1L162.5 121.4L164.7 123.2L167.7 124.7L170 125Z"/><polyline class="kurve blau" points="20,125 22.3,124.7 25.3,123.2 27.5,121.4 30.6,118.1 35.1,111.7 47.1,91.6 52.4,84.5 55.4,81.5 57.7,79.9 60.7,78.5 63,78.1 66.7,78.6 71.3,80.7 86.3,92.2 90.1,94.1 94.6,95 96.9,94.9 99.9,94.1 102.2,93.1 108.2,89 117.2,81.7 121,79.5 124,78.4 126.3,78.1 128.5,78.3 130.8,79.1 133.8,80.9 136.1,82.9 140.6,88.3 145.9,96.4 154.9,111.7 159.4,118.1 162.5,121.4 164.7,123.2 167.7,124.7 170,125"/><circle class="punkt kupfer" cx="95" cy="125" r="4"/><text x="95" y="16" class="klein" text-anchor="middle">t = T/4</text><text x="20" y="140" class="klein" text-anchor="middle">0</text><text x="170" y="140" class="klein" text-anchor="middle">L</text></svg><svg class="abb" viewBox="0 0 190 150" role="img" aria-label="Aufenthaltswahrscheinlichkeit im Kasten zur Zeit t = T/2, Der Mittelwert des Ortes liegt bei 0,68 L,"><path class="achse" d="M20 125L20 23"/><path class="achse" d="M170 125L170 23"/><path class="achse" d="M20 125L170 125"/><path class="flaeche" d="M20 125L28.3 124.2L38.8 121.8L45.6 120.9L52.4 121.3L66 124.6L71.3 125L75.8 123.8L78 122.6L81.1 120.1L84.1 116.5L87.1 111.9L92.4 101.3L98.4 86.1L108.9 56.7L114.2 44.2L118.7 36.5L121.8 33.4L123.3 32.5L124.8 32.1L127.8 32.7L130.1 34.5L131.6 36.2L134.6 41.1L137.6 47.7L141.4 57.8L153.4 96.2L156.4 104.9L159.4 112.4L161.7 117.1L164.7 121.7L167.7 124.4L170 125Z"/><polyline class="kurve blau" points="20,125 28.3,124.2 38.8,121.8 45.6,120.9 52.4,121.3 66,124.6 71.3,125 75.8,123.8 78,122.6 81.1,120.1 84.1,116.5 87.1,111.9 92.4,101.3 98.4,86.1 108.9,56.7 114.2,44.2 118.7,36.5 121.8,33.4 123.3,32.5 124.8,32.1 127.8,32.7 130.1,34.5 131.6,36.2 134.6,41.1 137.6,47.7 141.4,57.8 153.4,96.2 156.4,104.9 159.4,112.4 161.7,117.1 164.7,121.7 167.7,124.4 170,125"/><circle class="punkt kupfer" cx="122" cy="125" r="4"/><text x="95" y="16" class="klein" text-anchor="middle">t = T/2</text><text x="20" y="140" class="klein" text-anchor="middle">0</text><text x="170" y="140" class="klein" text-anchor="middle">L</text></svg></div>
+            <figcaption>Abb. 3: Gleichgewichtete Überlagerung der beiden tiefsten Zustände eines Teilchens im Kasten. Die Aufenthaltswahrscheinlichkeit schwappt mit der Periode
+              $T = h/(E_2 - E_1)$ von links nach rechts und zurück. Der rote Punkt markiert den Mittelwert $\langle x\rangle$ (Beispiel 3).</figcaption>
+          </figure>
+
+          <h2 id="messung">Messgrößen, Eigenwerte und Erwartungswerte</h2>
+          <p>Jeder Messgröße (Observable) ist ein linearer Operator zugeordnet: dem Ort die Multiplikation mit $x$, dem Impuls $\hat{p} = (\hbar/\mathrm{i})\,\partial/\partial x$,
+            der Energie $\hat{H}$. Als Messergebnis kommen nur Eigenwerte des Operators vor. Ist der Zustand eine Eigenfunktion, liefert jede Messung denselben Wert.
+            Sonst streuen die Ergebnisse, und festgelegt ist nur ihr Mittelwert über viele Messungen an gleich präparierten Teilchen, der Erwartungswert</p>
+          $$ \langle\hat{A}\rangle = \int \psi^*(\vec{r},t)\,\hat{A}\,\psi(\vec{r},t)\,\mathrm{d}^3r = \langle\psi|\hat{A}|\psi\rangle . $$
+          <p>Die Klammerschreibweise von Dirac kürzt die Integrale ab: $|\psi\rangle$ steht für den Zustand und $\langle\varphi|\psi\rangle = \int\varphi^*\psi\,\mathrm{d}^3r$ für das
+            Skalarprodukt. Bei einer Überlagerung stationärer Zustände misst man die Energie $E_n$ mit der Wahrscheinlichkeit $|c_n|^2$, und es gilt
+            $\sum_n |c_n|^2 = 1$. Das vollständige Gerüst mit Hilbertraum und hermiteschen Operatoren folgt beim Formalismus der Quantenmechanik.</p>
+          <p>Ein lehrreicher Fall ist der Impuls im Grundzustand eines Kastens der Breite $L$. Die Energie ist scharf, der Impuls nicht. Man schreibt gern
+            $\sin(kx) = (\mathrm{e}^{\mathrm{i}kx} - \mathrm{e}^{-\mathrm{i}kx})/2\mathrm{i}$ und schließt, eine Impulsmessung ergebe genau $+\hbar k$ oder $-\hbar k$. Das stimmt nur
+            ungefähr, und für den Grundzustand gar nicht. Die Sinuswelle bricht an den Wänden ab, sie ist also keine unendlich ausgedehnte Welle, und ihre Impulsverteilung
+            ist die Fouriertransformierte eines Wellenstücks endlicher Länge. Im Grundzustand ist sie ein einziger breiter Buckel mit dem größten Wert bei $p = 0$ (Abb. 4).
+            Schon ab $n = 2$ liegt das Maximum nicht mehr bei $p = 0$, sondern es gibt zwei Spitzen nahe $\pm n\pi\hbar/L$, die mit wachsendem $n$ schmaler werden. Der Erwartungswert ist in allen Fällen $\langle p\rangle = 0$, weil die
+            Verteilung symmetrisch ist.</p>
+          <figure class="abbildung">
+            <div class="abb-reihe"><svg class="abb" viewBox="0 0 190 150" role="img" aria-label="Impulsverteilung im Zustand n = 1. Ein breiter Buckel mit dem Maximum bei p = 0."><marker id="pfeil-abb5a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><path class="achse" d="M7.8 118L185.3 118" marker-end="url(#pfeil-abb5a)"/><path class="hilfslinie kupfer" d="M84.5 118L84.5 26.2"/><path class="hilfslinie kupfer" d="M105.5 118L105.5 26.2"/><path class="flaeche" d="M11 118L45.7 118L52.5 117.6L64.6 118L67.2 117.4L68.8 116.5L70.3 115L71.9 112.8L73.5 109.8L75.1 105.8L77.2 99.1L79.8 88.5L87.1 53L89.2 44.3L91.3 37.7L92.4 35.5L93.4 33.9L95 33L96.6 33.9L98.2 36.5L100.8 44.3L102.4 50.6L108.1 78.7L112.3 97.2L116 108.6L118.1 112.8L119.7 115L121.2 116.5L122.8 117.4L125.5 118L132.3 117.6L144.4 118L179 118Z"/><polyline class="kurve blau duenn" points="11,118 45.7,118 52.5,117.6 64.6,118 67.2,117.4 68.8,116.5 70.3,115 71.9,112.8 73.5,109.8 75.1,105.8 77.2,99.1 79.8,88.5 87.1,53 89.2,44.3 91.3,37.7 92.4,35.5 93.4,33.9 95,33 96.6,33.9 98.2,36.5 100.8,44.3 102.4,50.6 108.1,78.7 112.3,97.2 116,108.6 118.1,112.8 119.7,115 121.2,116.5 122.8,117.4 125.5,118 132.3,117.6 144.4,118 179,118"/><text x="95" y="16" class="klein" text-anchor="middle">n = 1</text><text x="95" y="133" class="klein" text-anchor="middle">0</text><text x="81.5" y="37.2" class="klein kupfer" text-anchor="end">−ħk</text><text x="108.5" y="37.2" class="klein kupfer">+ħk</text><text x="185.3" y="146" class="klein" text-anchor="end">Impuls p</text></svg><svg class="abb" viewBox="0 0 190 150" role="img" aria-label="Impulsverteilung im Zustand n = 5. Zwei schmale Spitzen nahe plus und minus n pi hquer durch L, bei null fast nichts."><marker id="pfeil-abb5b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><path class="achse" d="M7.8 118L185.3 118" marker-end="url(#pfeil-abb5b)"/><path class="hilfslinie kupfer" d="M42.5 118L42.5 26.2"/><path class="hilfslinie kupfer" d="M147.5 118L147.5 26.2"/><path class="flaeche" d="M11 118L11 115.8L12 115.6L15.2 115.9L20.5 117.9L22 118L23.6 117.3L25.2 115.5L26.8 112.3L28.9 105.5L31 95.7L38.8 47.2L40.9 38L42.5 34L43.5 33L44.1 33L44.6 33.4L45.7 35.1L47.8 42.6L49.9 54.2L56.1 96.9L57.7 105.2L59.8 113.1L61.4 116.5L62.5 117.6L63.5 118L64.6 117.7L66.7 115.8L70.8 111L72.4 110.2L73.5 110.2L75.1 110.7L80.8 116.3L82.9 117.7L84 118L85.6 117.9L86.6 117.5L91.9 113.6L93.4 112.8L94.5 112.6L96.6 112.8L98.2 113.6L103.4 117.5L105 118L106.5 117.9L109.2 116.3L114.4 111.1L116.5 110.2L117.6 110.2L119.2 111L123.9 116.4L125.5 117.7L126.5 118L128.1 117.2L129.7 114.5L130.7 111.5L131.8 107.5L133.9 96.9L139.6 57.6L142.2 42.6L144.4 35.1L145.4 33.4L146.4 33L147.5 34L148.6 36.3L150.7 44.5L152.8 56.2L158.5 92.9L160.6 103.3L163.2 112.3L164.8 115.5L166.4 117.3L167.4 117.8L169.6 117.9L174.8 115.9L177.9 115.6L179 115.8L179 118Z"/><polyline class="kurve blau duenn" points="11,115.8 12,115.6 14.7,115.8 20.5,117.9 22,118 23.6,117.3 25.2,115.5 26.8,112.3 28.9,105.5 31,95.7 38.8,47.2 40.9,38 42.5,34 43.5,33 44.1,33 44.6,33.4 45.7,35.1 47.8,42.6 49.9,54.2 56.1,96.9 57.7,105.2 59.8,113.1 61.4,116.5 62.5,117.6 63.5,118 64.6,117.7 66.7,115.8 70.8,111 72.4,110.2 73.5,110.2 75.1,110.7 80.8,116.3 82.9,117.7 84,118 85.6,117.9 86.6,117.5 91.9,113.6 93.4,112.8 94.5,112.6 96.6,112.8 98.2,113.6 103.4,117.5 105,118 106.5,117.9 109.2,116.3 114.4,111.1 116.5,110.2 117.6,110.2 119.2,111 123.9,116.4 125.5,117.7 126.5,118 128.1,117.2 129.7,114.5 130.7,111.5 131.8,107.5 133.9,96.9 139.6,57.6 142.2,42.6 143.8,36.5 144.9,34.1 145.9,33 147,33.3 148.6,36.3 150.7,44.5 152.8,56.2 158.5,92.9 160.6,103.3 163.2,112.3 164.8,115.5 166.4,117.3 168,118 169.6,117.9 175.3,115.8 176.4,115.6 179,115.8"/><text x="95" y="16" class="klein" text-anchor="middle">n = 5</text><text x="95" y="133" class="klein" text-anchor="middle">0</text><text x="42.5" y="133" class="klein kupfer" text-anchor="middle">−ħk</text><text x="147.5" y="133" class="klein kupfer" text-anchor="middle">+ħk</text><text x="185.3" y="146" class="klein" text-anchor="end">Impuls p</text></svg></div>
+            <figcaption>Abb. 4: Wahrscheinlichkeitsdichte des Impulses für ein Teilchen im Kasten, links im Grundzustand, rechts im Zustand $n = 5$. Gestrichelt sind die Werte
+              $\pm n\pi\hbar/L$ der beiden laufenden Wellen, aus denen sich die Sinuswelle zusammensetzt. Im Grundzustand ist $p = 0$ sogar der wahrscheinlichste Wert.</figcaption>
+          </figure>
+
+          <h2 id="eindimensional">Lösen in einer Dimension</h2>
+          <p>In einer Dimension lautet die zeitunabhängige Gleichung</p>
+          $$ \frac{\mathrm{d}^2\varphi}{\mathrm{d}x^2} = \frac{2m}{\hbar^2}\,\big(V(x) - E\big)\,\varphi(x) . $$
+          <p>Die rechte Seite sagt, wie die Kurve gekrümmt ist. Daraus kann man das Aussehen der Lösung ablesen, ohne zu rechnen:</p>
+          <ul>
+            <li><strong>$E \gt V$, klassisch erlaubt.</strong> $\varphi''$ hat das umgekehrte Vorzeichen wie $\varphi$, die Kurve biegt sich zur Achse hin und schwingt. Bei konstantem $V$ ist
+              $\varphi = A\,\mathrm{e}^{\mathrm{i}kx} + B\,\mathrm{e}^{-\mathrm{i}kx}$ mit $k = \sqrt{2m(E-V)}/\hbar$. Die örtliche Wellenlänge $\lambda = h/\sqrt{2m(E-V)}$ ist kurz, wo die
+              Bewegungsenergie groß ist.</li>
+            <li><strong>$E \lt V$, klassisch verboten.</strong> $\varphi''$ hat dasselbe Vorzeichen wie $\varphi$, die Kurve biegt sich von der Achse weg. Bei konstantem $V$ ist
+              $\varphi = C\,\mathrm{e}^{-\kappa x} + D\,\mathrm{e}^{\kappa x}$ mit $\kappa = \sqrt{2m(V-E)}/\hbar$.</li>
+            <li><strong>$E = V$.</strong> Hier hat $\varphi$ einen Wendepunkt. Das ist der klassische Umkehrpunkt.</li>
+          </ul>
+          <p>Dass die Amplitude dort groß ist, wo das Teilchen langsam ist (Abb. 1), entspricht dem klassischen Bild: Dort hält es sich länger auf.</p>
+          <p><strong>Anschlussbedingungen.</strong> Springt $V$ an einer Stelle um einen endlichen Betrag, ist $\varphi''$ dort unstetig, bleibt aber endlich. Integriert man die Gleichung
+            über ein kleines Intervall um die Sprungstelle, folgt: $\varphi$ und $\varphi'$ sind stetig. Nur an einer unendlich hohen Wand und an einem Deltapotential darf $\varphi'$
+            springen. $\varphi$ selbst bleibt stetig und ist an einer unendlich hohen Wand null.</p>
+          <p><strong>Quantisierung.</strong> Löst man die Gleichung für eine Mulde Schritt für Schritt von links nach rechts und beginnt mit der abklingenden Lösung, so wächst
+            $\varphi$ rechts im verbotenen Gebiet für fast jede Energie exponentiell an (Abb. 5). Nur bei einzelnen Energien läuft die Lösung auf null aus und ist normierbar.
+            Das sind die Eigenwerte. Dieses Schießverfahren ist auch das Rezept, mit dem man die Gleichung am Rechner löst. Mit jedem höheren Niveau kommt ein Knoten dazu:
+            Der Grundzustand hat keinen, der $n$-te angeregte Zustand hat $n$ Knoten. Ist das Potential symmetrisch, $V(-x) = V(x)$, sind die Eigenfunktionen abwechselnd
+            gerade und ungerade. Ausgerechnete Fälle sind der <a href="potentialtopf.html">Potentialtopf</a> und der harmonische Oszillator.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 400 240" role="img" aria-label="Numerische Lösung der Schrödingergleichung im Oszillatorpotential von links nach rechts. Bei der richtigen Energie läuft die Lösung rechts auf null aus, bei etwas zu kleiner oder zu großer Energie läuft sie nach oben oder unten weg."><marker id="pfeil-abb4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><path class="achse" d="M15.2 120L389 120" marker-end="url(#pfeil-abb4)"/><text x="389" y="136" class="klein" text-anchor="end">Ort x</text><polyline class="kurve kupfer duenn" points="19.4,120 60.7,119.7 80.2,118.6 88.2,117.6 97.6,115.7 106.3,113 112.1,110.5 118.6,107 125.1,102.6 130.9,97.9 136.7,92.5 142.5,86.3 149.7,77.9 172.1,49.8 181.5,40 185.9,36.4 190.2,33.6 195.3,31.3 199.6,30.3 204,30.2 209.8,31.4 212.7,32.6 216.3,34.6 221.4,38.2 225.7,41.9 231.5,47.6 245.2,62.6 253.9,71.6 260.4,77.5 265.5,81.3 271.3,84.6 276.4,86.4 282.2,87 287.2,86.1 292.3,83.5 295.2,81.1 297.4,78.8 300.3,74.9 302.4,71.4 306.8,62.3 309.7,54.3 312.6,44.6 315.5,32.5 319.1,13.6"/><polyline class="kurve kupfer duenn" points="19.4,120 57,119.8 77.3,118.9 85.3,118.1 94,116.7 104.1,114.1 109.2,112.3 116.4,109 121.5,106.1 128,101.7 135.9,95.2 146.1,85.3 169.2,60.2 177.9,52.3 181.5,49.7 185.2,47.4 188.8,45.7 194.6,44.1 200.4,44 206.9,45.7 211.9,48.3 215.6,50.8 221.4,55.8 227.9,62.5 236.6,72.7 257.5,98.6 269.1,111.5 288.7,131.9 297.4,143 301,148.7 306.8,160.1 309.7,167.2 312.6,175.7 315.5,185.7 319.1,201.2 323.4,225.5"/><polyline class="kurve blau" points="19.4,120 56.3,119.8 79.5,118.7 90.3,117.3 96.9,116 106.3,113.2 112.1,110.8 119.3,107 124.4,103.7 130.9,98.7 136.7,93.5 146.1,83.8 169.2,56.8 178.6,47.4 184.4,42.9 189.5,39.9 192.4,38.7 196,37.7 198.9,37.4 204,37.7 207.6,38.7 212.7,41 218.5,45 222.1,48 230.8,56.8 253.9,83.8 263.3,93.5 269.1,98.7 275.6,103.7 280.7,107 287.9,110.8 293.7,113.2 303.1,116 309.7,117.3 320.5,118.7 343.7,119.8 380.6,120"/><text x="288.2" y="26.5" class="klein kupfer" text-anchor="end">E zu klein</text><text x="288.2" y="221.5" class="klein kupfer" text-anchor="end">E zu groß</text><text x="137" y="51.8" class="klein blau halo" text-anchor="end">E = E₀</text></svg>
+            <figcaption>Abb. 5: Schießverfahren im Oszillatorpotential $V = m\omega^2x^2/2$. Die Lösung startet links als abklingende Funktion. Nur bei der Energie $E_0 = \hbar\omega/2$
+              läuft sie rechts auf null aus (blau). Bei 6 % weniger oder mehr Energie läuft sie nach oben oder unten weg (rot).</figcaption>
+          </figure>
+
+          <h2 id="ehrenfest">Der klassische Grenzfall</h2>
+          <p>Wie kommt die klassische Mechanik zurück? Leitet man die Erwartungswerte von Ort und Impuls mit Hilfe der Schrödingergleichung nach der Zeit ab, erhält man das
+            Ehrenfest-Theorem (1927):</p>
+          $$ \frac{\mathrm{d}}{\mathrm{d}t}\langle x\rangle = \frac{\langle p\rangle}{m} , \qquad \frac{\mathrm{d}}{\mathrm{d}t}\langle p\rangle = -\left\langle \frac{\partial V}{\partial x}\right\rangle . $$
+          <p>Das sieht aus wie Newtons Gesetz, aber rechts steht der Mittelwert der Kraft über das Wellenpaket, nicht die Kraft am mittleren Ort. Beides stimmt überein, wenn sich
+            die Kraft über die Breite des Pakets kaum ändert. Bei konstanter Kraft und beim harmonischen Oszillator stimmt es sogar exakt, dort folgt der Schwerpunkt des Pakets genau
+            der klassischen Bahn. Bei einem Ball ist das Wellenpaket winzig gegen jede Länge, auf der sich die Kraft ändert. Deshalb reicht für ihn die klassische Mechanik.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Wie dicht ist ein Elektronenstrahl?</h3>
+            <p><strong>Gegeben:</strong> Ein Elektronenstrahl, beschleunigt mit $U = 100\,\mathrm{V}$, Strom $I = 1{,}0\,\mu\mathrm{A}$, Querschnitt $F = 1{,}0\,\mathrm{mm^2}$.
+              Er wird als ebene Welle $\psi = A\,\mathrm{e}^{\mathrm{i}(kx-\omega t)}$ beschrieben, deren Betragsquadrat die Zahl der Elektronen pro Volumen angibt.
+              <strong>Gesucht:</strong> Geschwindigkeit, Stromdichte $j$ der Elektronen, $|A|^2$ und der Abstand aufeinanderfolgender Elektronen.</p>
+            <ol>
+              <li><strong>Geschwindigkeit.</strong> $v = \sqrt{2eU/m_e} = \sqrt{2 \cdot 1{,}602 \cdot 10^{-19}\,\mathrm{C} \cdot 100\,\mathrm{V}/9{,}109 \cdot 10^{-31}\,\mathrm{kg}} = 5{,}93 \cdot 10^{6}\,\mathrm{m/s}$,
+                knapp 2 % der Lichtgeschwindigkeit. Nichtrelativistisch zu rechnen ist erlaubt.</li>
+              <li><strong>Teilchenstromdichte.</strong> $j = \dfrac{I}{eF} = \dfrac{1{,}0 \cdot 10^{-6}\,\mathrm{A}}{1{,}602 \cdot 10^{-19}\,\mathrm{C} \cdot 1{,}0 \cdot 10^{-6}\,\mathrm{m^2}} = 6{,}24 \cdot 10^{18}\,\mathrm{m^{-2}\,s^{-1}}$.</li>
+              <li><strong>Dichte.</strong> Aus $j = v\,|A|^2$ folgt $|A|^2 = j/v = 6{,}24 \cdot 10^{18}\,\mathrm{m^{-2}\,s^{-1}}/5{,}93 \cdot 10^{6}\,\mathrm{m/s} = 1{,}05 \cdot 10^{12}\,\mathrm{m^{-3}}$.
+                Das ist ein Elektron in einem Würfel von etwa $0{,}1\,\mathrm{mm}$ Kantenlänge.</li>
+              <li><strong>Abstand längs des Strahls.</strong> Pro Sekunde kommen $I/e = 6{,}24 \cdot 10^{12}$ Elektronen an, der Abstand ist also $v\,e/I = 5{,}93 \cdot 10^{6}\,\mathrm{m/s}/6{,}24 \cdot 10^{12}\,\mathrm{s^{-1}} = 9{,}5 \cdot 10^{-7}\,\mathrm{m}$.</li>
+              <li><strong>Einheitencheck.</strong> $\mathrm{A}/(\mathrm{C\,m^2}) = \mathrm{m^{-2}\,s^{-1}}$ und $(\mathrm{m^{-2}\,s^{-1}})/(\mathrm{m/s}) = \mathrm{m^{-3}}$.</li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> $|A|^2 \approx 1 \cdot 10^{12}\,\mathrm{m^{-3}}$. Die Elektronen folgen im Mittel knapp $1\,\mu\mathrm{m}$ aufeinander, ihre
+              de-Broglie-Wellenlänge ist mit $0{,}12\,\mathrm{nm}$ etwa achttausendmal kleiner. Sie beeinflussen sich kaum, und jedes Elektron darf mit einer eigenen Wellenfunktion
+              beschrieben werden. Mehr Strom bei gleicher Spannung erhöht $|A|^2$, nicht die Geschwindigkeit.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Eine Mulde mit genau einem Zustand</h3>
+            <p><strong>Gegeben:</strong> Ein Elektron in der Mulde $V(x) = -\dfrac{\hbar^2}{m_e a^2}\,\dfrac{1}{\cosh^2(x/a)}$ mit $a = 0{,}10\,\mathrm{nm}$.
+              <strong>Gesucht:</strong> Zeige, dass $\varphi(x) = N/\cosh(x/a)$ die zeitunabhängige Schrödingergleichung löst. Bestimme $E$, die Normierung $N$ und die Wahrscheinlichkeit,
+              das Elektron im klassisch verbotenen Bereich zu finden. Verwende $\hbar^2/(2m_e) = 0{,}0381\,\mathrm{eV\,nm^2}$.</p>
+            <ol>
+              <li><strong>Ableitungen.</strong> Mit $u = x/a$ und $\tanh^2 u = 1 - 1/\cosh^2 u$ gilt $\varphi' = -\dfrac{N}{a}\,\dfrac{\tanh u}{\cosh u}$ und
+                $\varphi'' = \dfrac{N}{a^2}\,\dfrac{1}{\cosh u}\left(1 - \dfrac{2}{\cosh^2 u}\right)$.</li>
+              <li><strong>Einsetzen.</strong> $-\dfrac{\hbar^2}{2m_e}\varphi'' + V\varphi = -\dfrac{\hbar^2}{2m_e a^2}\varphi + \dfrac{\hbar^2}{m_e a^2}\,\dfrac{\varphi}{\cosh^2 u} - \dfrac{\hbar^2}{m_e a^2}\,\dfrac{\varphi}{\cosh^2 u} = -\dfrac{\hbar^2}{2m_e a^2}\,\varphi$.
+                Die ortsabhängigen Terme heben sich auf, $\varphi$ ist Eigenfunktion.</li>
+              <li><strong>Energie.</strong> $E = -\dfrac{\hbar^2}{2m_e a^2} = -\dfrac{0{,}0381\,\mathrm{eV\,nm^2}}{(0{,}10\,\mathrm{nm})^2} = -3{,}81\,\mathrm{eV}$. Die Mulde ist in der Mitte
+                $V(0) = -7{,}62\,\mathrm{eV}$ tief, das Niveau liegt also genau auf halber Tiefe.</li>
+              <li><strong>Normierung.</strong> $\int_{-\infty}^{\infty} \dfrac{\mathrm{d}x}{\cosh^2(x/a)} = a\,\big[\tanh u\big]_{-\infty}^{\infty} = 2a$, also $N = 1/\sqrt{2a} = 1/\sqrt{2 \cdot 1{,}0 \cdot 10^{-10}\,\mathrm{m}} = 7{,}1 \cdot 10^{4}\,\mathrm{m^{-1/2}}$.</li>
+              <li><strong>Verbotener Bereich.</strong> Die Umkehrpunkte liegen bei $V = E$, also $\cosh^2 u = 2$ und $x_\pm = \pm a\,\mathrm{arcosh}\sqrt{2} = \pm 0{,}088\,\mathrm{nm}$. Außerhalb liegt die
+                Wahrscheinlichkeit $2\int_{x_+}^{\infty} |\varphi|^2\,\mathrm{d}x = 1 - \tanh(0{,}881) = 1 - 0{,}707 = 0{,}29$.</li>
+              <li><strong>Einheitencheck.</strong> $\hbar^2/(m_e a^2)$ hat die Einheit $\mathrm{J^2\,s^2}/(\mathrm{kg\,m^2}) = \mathrm{J}$, und $N^2$ hat die Einheit $1/\mathrm{m}$, wie es eine Dichte in einer Dimension braucht.</li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> $E = -3{,}8\,\mathrm{eV}$ bei einer Muldentiefe von $7{,}6\,\mathrm{eV}$. Das Elektron hält sich zu 29 % außerhalb der Umkehrpunkte
+              auf, klassisch wären es 0 %. Die Funktion hat keinen Knoten, sie ist also der Grundzustand. Man kann zeigen, dass diese Mulde keinen weiteren gebundenen Zustand hat.</p>
+            </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Ein schwappendes Elektron</h3>
+            <p><strong>Gegeben:</strong> Ein Elektron in einem Kasten der Breite $L = 1{,}0\,\mathrm{nm}$ mit unendlich hohen Wänden im Zustand $\psi = (\psi_1 + \psi_2)/\sqrt{2}$.
+              Dabei sind $\psi_n = \sqrt{2/L}\,\sin(n\pi x/L)\,\mathrm{e}^{-\mathrm{i}E_n t/\hbar}$ und $E_n = n^2\pi^2\hbar^2/(2m_e L^2)$ (siehe <a href="potentialtopf.html#kasten">Potentialtopf</a>).
+              <strong>Gesucht:</strong> Messwahrscheinlichkeiten und Mittelwert der Energie, ihre Unschärfe, die Periode der Bewegung und $\langle x\rangle(t)$.</p>
+            <ol>
+              <li><strong>Energien.</strong> $E_1 = \dfrac{\pi^2 \cdot 0{,}0381\,\mathrm{eV\,nm^2}}{(1{,}0\,\mathrm{nm})^2} = 0{,}376\,\mathrm{eV}$ und $E_2 = 4E_1 = 1{,}504\,\mathrm{eV}$.</li>
+              <li><strong>Messung der Energie.</strong> $|c_1|^2 = |c_2|^2 = 1/2$. Man misst entweder $0{,}376\,\mathrm{eV}$ oder $1{,}504\,\mathrm{eV}$, nie den Mittelwert
+                $\langle E\rangle = (E_1 + E_2)/2 = 0{,}940\,\mathrm{eV}$. Die Unschärfe ist $\Delta E = \sqrt{\langle E^2\rangle - \langle E\rangle^2} = (E_2 - E_1)/2 = 0{,}564\,\mathrm{eV}$.</li>
+              <li><strong>Periode.</strong> $T = \dfrac{h}{E_2 - E_1} = \dfrac{4{,}136 \cdot 10^{-15}\,\mathrm{eV\,s}}{1{,}128\,\mathrm{eV}} = 3{,}67 \cdot 10^{-15}\,\mathrm{s}$.</li>
+              <li><strong>Mittlerer Ort.</strong> $\langle x\rangle = \tfrac12\langle x\rangle_1 + \tfrac12\langle x\rangle_2 + x_{12}\cos(2\pi t/T)$ mit $\langle x\rangle_{1} = \langle x\rangle_2 = L/2$
+                und $x_{12} = \int_0^L \psi_1 x\,\psi_2\,\mathrm{d}x = -\dfrac{16L}{9\pi^2} = -0{,}180\,L$. Also $\langle x\rangle(t) = L/2 - 0{,}180\,L\,\cos(2\pi t/T)$: Der Mittelwert pendelt zwischen
+                $0{,}32\,\mathrm{nm}$ und $0{,}68\,\mathrm{nm}$.</li>
+              <li><strong>Einheitencheck.</strong> $\mathrm{eV\,s}/\mathrm{eV} = \mathrm{s}$, und $x_{12}$ hat wie $L$ die Einheit einer Länge.</li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Das Elektron pendelt mit einer Periode von $3{,}7\,\mathrm{fs}$. Ein Dipol, der so schwingt, strahlt Licht der Wellenlänge
+              $cT = 1{,}10\,\mu\mathrm{m}$ ab, das ist nahes Infrarot. Genau diese Wellenlänge gehört auch zur Energiedifferenz $E_2 - E_1$. Zu Beginn ($t = 0$) überwiegt die
+              linke Hälfte, weil sich $\psi_1$ und $\psi_2$ dort addieren (Abb. 3).</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+          <p>Konstanten: $h = 6{,}626 \cdot 10^{-34}\,\mathrm{J\,s} = 4{,}136 \cdot 10^{-15}\,\mathrm{eV\,s}$, $\hbar = 1{,}0546 \cdot 10^{-34}\,\mathrm{J\,s}$,
+            $m_e = 9{,}109 \cdot 10^{-31}\,\mathrm{kg}$, $\hbar^2/(2m_e) = 0{,}0381\,\mathrm{eV\,nm^2}$. Im Kasten der Breite $L$ mit unendlich hohen Wänden gilt
+            $E_n = n^2\pi^2\hbar^2/(2mL^2)$, für ein Elektron und $L = 1\,\mathrm{nm}$ ist $E_1 = 0{,}376\,\mathrm{eV}$.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1 <span class="schwierigkeit" data-stufe="leicht">leicht</span></h3>
+            <p>Prüfe für ein freies Teilchen ($V = 0$), ob die Funktion Eigenfunktion des Impulsoperators $\hat{p} = (\hbar/\mathrm{i})\,\mathrm{d}/\mathrm{d}x$ und des Hamilton-Operators
+              $\hat{H} = -(\hbar^2/2m)\,\mathrm{d}^2/\mathrm{d}x^2$ ist, und gib gegebenenfalls den Eigenwert an:</p>
+            <ol type="a">
+              <li>$\mathrm{e}^{\mathrm{i}kx}$</li>
+              <li>$\cos(kx)$</li>
+              <li>$\mathrm{e}^{-x^2/2b^2}$</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $\hat{p}\,\mathrm{e}^{\mathrm{i}kx} = (\hbar/\mathrm{i})\,\mathrm{i}k\,\mathrm{e}^{\mathrm{i}kx} = \hbar k\,\mathrm{e}^{\mathrm{i}kx}$, Eigenwert $\hbar k$. Ebenso
+                $\hat{H}\,\mathrm{e}^{\mathrm{i}kx} = (\hbar^2k^2/2m)\,\mathrm{e}^{\mathrm{i}kx}$, Eigenwert $\hbar^2k^2/2m$.</p>
+              <p>(b) $\hat{p}\cos(kx) = \mathrm{i}\hbar k\sin(kx)$ ist kein Vielfaches von $\cos(kx)$, also keine Eigenfunktion des Impulses. Aber
+                $\hat{H}\cos(kx) = (\hbar^2k^2/2m)\cos(kx)$: Eigenfunktion der Energie. Der Kosinus ist eine Überlagerung der Impulse $+\hbar k$ und $-\hbar k$ mit gleicher Energie.</p>
+              <p>(c) $\hat{p}\,\mathrm{e}^{-x^2/2b^2} = \mathrm{i}\hbar\,(x/b^2)\,\mathrm{e}^{-x^2/2b^2}$, der Faktor hängt von $x$ ab: keine Eigenfunktion. Ebenso
+                $\hat{H}\,\mathrm{e}^{-x^2/2b^2} = -\dfrac{\hbar^2}{2m}\left(\dfrac{x^2}{b^4} - \dfrac{1}{b^2}\right)\mathrm{e}^{-x^2/2b^2}$: keine Eigenfunktion des freien Teilchens.
+                Ein lokalisiertes Paket hat weder scharfen Impuls noch scharfe Energie. Mit passendem Potential wird es aber zur Eigenfunktion (Aufgabe 5).</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2 <span class="schwierigkeit" data-stufe="leicht">leicht</span></h3>
+            <p>Ein stationärer Zustand hat die Form $\psi(x,t) = \varphi(x)\,\mathrm{e}^{-\mathrm{i}Et/\hbar}$.</p>
+            <ol type="a">
+              <li>Zeige, dass $|\psi(x,t)|^2$ nicht von der Zeit abhängt.</li>
+              <li>Nach welcher Zeit hat sich die Phase einmal ganz gedreht, wenn $E = 1{,}0\,\mathrm{eV}$ bzw. $E = 2{,}0\,\mathrm{eV}$ ist?</li>
+              <li>Verschiebt man das Potential um eine Konstante, $V \to V + V_c$, ändern sich alle Energien um $V_c$. Warum ändert das kein Messergebnis?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $|\psi|^2 = \psi^*\psi = \varphi^*\,\mathrm{e}^{+\mathrm{i}Et/\hbar}\,\varphi\,\mathrm{e}^{-\mathrm{i}Et/\hbar} = |\varphi(x)|^2$, weil $E$ reell ist.</p>
+              <p>(b) Eine volle Drehung braucht $Et/\hbar = 2\pi$, also $t = h/E$. Für $1{,}0\,\mathrm{eV}$: $t = 4{,}14 \cdot 10^{-15}\,\mathrm{s}$, für $2{,}0\,\mathrm{eV}$: $t = 2{,}07 \cdot 10^{-15}\,\mathrm{s}$.</p>
+              <p>(c) Jede Lösung bekommt denselben zusätzlichen Faktor $\mathrm{e}^{-\mathrm{i}V_ct/\hbar}$. Ein gemeinsamer Phasenfaktor fällt in $|\psi|^2$ und in allen Erwartungswerten
+                $\int\psi^*\hat{A}\psi\,\mathrm{d}x$ heraus. Messbar sind nur Energiedifferenzen, so wie in der klassischen Mechanik.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3 <span class="schwierigkeit" data-stufe="mittel">mittel</span></h3>
+            <p>Eine Welle besteht aus einem nach rechts und einem nach links laufenden Anteil, $\psi(x) = A\,\mathrm{e}^{\mathrm{i}kx} + B\,\mathrm{e}^{-\mathrm{i}kx}$.</p>
+            <ol type="a">
+              <li>Berechne die Wahrscheinlichkeitsstromdichte $j = (\hbar/m)\,\mathrm{Im}(\psi^*\psi')$. Was fällt bei den Mischtermen auf?</li>
+              <li>Was ergibt sich für die stehende Welle $\sin(kx)$?</li>
+              <li>Ein Elektron mit $E = 4{,}0\,\mathrm{eV}$ läuft auf ein Hindernis zu, und 36 % der Elektronen werden zurückgeworfen. Wie groß ist $|B|^2$, wenn $|A|^2 = 1$ ist, und welche Stromdichte bleibt?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $\psi^*\psi' = \mathrm{i}k\left(|A|^2 - |B|^2\right) + \mathrm{i}k\left(A B^*\mathrm{e}^{2\mathrm{i}kx} - A^*B\,\mathrm{e}^{-2\mathrm{i}kx}\right)$. Die zweite Klammer ist
+                $2\mathrm{i}\,\mathrm{Im}(AB^*\mathrm{e}^{2\mathrm{i}kx})$, also rein imaginär, und mit dem Faktor $\mathrm{i}k$ davor wird sie reell. Im Imaginärteil bleibt nur der
+                erste Term: $j = \dfrac{\hbar k}{m}\left(|A|^2 - |B|^2\right)$. Die Mischterme tragen nicht zum Strom bei, obwohl sie in $|\psi|^2$ ein Streifenmuster erzeugen.</p>
+              <p>(b) $\sin(kx) = (\mathrm{e}^{\mathrm{i}kx} - \mathrm{e}^{-\mathrm{i}kx})/2\mathrm{i}$ hat $|A| = |B| = 1/2$, also $j = 0$. Eine stehende Welle transportiert nichts, wie jede reelle Wellenfunktion.</p>
+              <p>(c) $|B|^2 = 0{,}36$. Mit $k = \sqrt{2m_eE}/\hbar$ ist $\hbar k/m_e = v = \sqrt{2E/m_e} = \sqrt{2 \cdot 4{,}0 \cdot 1{,}602 \cdot 10^{-19}\,\mathrm{J}/9{,}109 \cdot 10^{-31}\,\mathrm{kg}} = 1{,}19 \cdot 10^{6}\,\mathrm{m/s}$.
+                Netto bleibt $j = 0{,}64\,v\,|A|^2$ mit $0{,}64\,v = 7{,}6 \cdot 10^{5}\,\mathrm{m/s}$, genau der durchgelassene Anteil.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4 <span class="schwierigkeit" data-stufe="mittel">mittel</span></h3>
+            <p>Ein Elektron im Kasten ($L = 1{,}0\,\mathrm{nm}$, unendlich hohe Wände) ist im Zustand $\psi = \tfrac12\left(\sqrt{3}\,\psi_1 + \psi_3\right)$.</p>
+            <ol type="a">
+              <li>Welche Energien misst man mit welcher Wahrscheinlichkeit?</li>
+              <li>Berechne $\langle E\rangle$ und $\Delta E$.</li>
+              <li>Mit welcher Periode ändert sich $|\psi(x,t)|^2$?</li>
+              <li>Wie bewegt sich $\langle x\rangle$? Begründe ohne Integral.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $|c_1|^2 = 3/4$, $|c_3|^2 = 1/4$ (Summe 1). Gemessen wird $E_1 = 0{,}376\,\mathrm{eV}$ mit 75 % und $E_3 = 9E_1 = 3{,}38\,\mathrm{eV}$ mit 25 % Wahrscheinlichkeit.</p>
+              <p>(b) $\langle E\rangle = \tfrac34 E_1 + \tfrac14 \cdot 9E_1 = 3E_1 = 1{,}13\,\mathrm{eV}$. $\langle E^2\rangle = \tfrac34 E_1^2 + \tfrac14 \cdot 81E_1^2 = 21E_1^2$, also
+                $\Delta E = \sqrt{21 - 9}\,E_1 = 2\sqrt{3}\,E_1 = 1{,}30\,\mathrm{eV}$.</p>
+              <p>(c) Der Mischterm schwingt mit $(E_3 - E_1)/\hbar$, die Periode ist $T = h/(8E_1) = 4{,}136 \cdot 10^{-15}\,\mathrm{eV\,s}/3{,}01\,\mathrm{eV} = 1{,}37 \cdot 10^{-15}\,\mathrm{s}$.</p>
+              <p>(d) $\langle x\rangle$ bleibt bei $L/2$ stehen. $\psi_1$ und $\psi_3$ sind beide spiegelsymmetrisch zur Kastenmitte, also auch $|\psi|^2$ zu jeder Zeit. Die Dichte atmet
+                symmetrisch, ihr Schwerpunkt bewegt sich nicht. Zum Pendeln braucht man Zustände verschiedener Symmetrie wie in Beispiel 3.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5 <span class="schwierigkeit" data-stufe="schwer">schwer</span></h3>
+            <p>Die Gaußfunktion $\varphi(x) = N\,\mathrm{e}^{-x^2/2b^2}$ mit $b = 0{,}10\,\mathrm{nm}$ soll Eigenfunktion eines Elektrons in einem Potential $V(x)$ mit $V(0) = 0$ sein.</p>
+            <ol type="a">
+              <li>Löse die zeitunabhängige Schrödingergleichung nach $V(x)$ auf und bestimme $V(x)$ und $E$.</li>
+              <li>Um welches Potential handelt es sich? Gib $\hbar\omega$ in eV an und vergleiche $E$ damit.</li>
+              <li>Warum ist $\varphi$ sicher der Grundzustand dieses Potentials?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Aus $-\frac{\hbar^2}{2m}\varphi'' + V\varphi = E\varphi$ folgt $V(x) = E + \dfrac{\hbar^2}{2m}\dfrac{\varphi''}{\varphi}$. Mit $\varphi''/\varphi = x^2/b^4 - 1/b^2$ wird
+                $V(x) = E - \dfrac{\hbar^2}{2mb^2} + \dfrac{\hbar^2 x^2}{2mb^4}$. Aus $V(0) = 0$ folgt $E = \dfrac{\hbar^2}{2m_eb^2} = \dfrac{0{,}0381\,\mathrm{eV\,nm^2}}{(0{,}10\,\mathrm{nm})^2} = 3{,}81\,\mathrm{eV}$
+                und $V(x) = \dfrac{\hbar^2}{2m_eb^4}\,x^2$.</p>
+              <p>(b) Das ist ein harmonisches Potential $V = \tfrac12 m_e\omega^2x^2$ mit $m_e\omega^2 = \hbar^2/(m_eb^4)$, also $\omega = \hbar/(m_eb^2)$ und
+                $\hbar\omega = \hbar^2/(m_eb^2) = 2 \cdot 3{,}81\,\mathrm{eV} = 7{,}62\,\mathrm{eV}$. Es gilt $E = \hbar\omega/2$, die bekannte Nullpunktsenergie des Oszillators.</p>
+              <p>(c) $\varphi$ hat keinen Knoten. In einer Dimension hat der $n$-te angeregte Zustand genau $n$ Knoten, also ist eine knotenfreie Eigenfunktion der Grundzustand.</p>
+              <p><em>Zum Nachdenken:</em> Der Trick funktioniert für jede Funktion ohne Nullstellen. Hat $\varphi$ eine Nullstelle, wird $\varphi''/\varphi$ dort im Allgemeinen unendlich, und das
+                Potential hätte eine Singularität.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6 <span class="schwierigkeit" data-stufe="schwer">schwer</span></h3>
+            <p>Ein instabiler Zustand lässt sich mit einem komplexen Potential $V = V_R(\vec{r}) - \mathrm{i}\Gamma/2$ beschreiben, $\Gamma \gt 0$ konstant.</p>
+            <ol type="a">
+              <li>Wiederhole die Herleitung der Kontinuitätsgleichung. Welcher Zusatzterm erscheint?</li>
+              <li>Zeige, dass die Gesamtwahrscheinlichkeit $N(t) = \int|\psi|^2\,\mathrm{d}^3r$ exponentiell abnimmt, und gib die Lebensdauer $\tau$ an.</li>
+              <li>Berechne $\tau$ für $\Gamma = 1{,}0\,\mu\mathrm{eV}$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Aus $\mathrm{i}\hbar\,\partial_t\psi = \hat{H}\psi$ und der konjugierten Gleichung folgt
+                $\mathrm{i}\hbar\,\partial_t|\psi|^2 = \psi^*\hat{H}\psi - \psi(\hat{H}\psi)^* = [\text{Terme des Stroms}] + (V - V^*)|\psi|^2$. Mit $V - V^* = -\mathrm{i}\Gamma$ ergibt sich
+                $\dfrac{\partial\rho}{\partial t} + \nabla\cdot\vec{j} = -\dfrac{\Gamma}{\hbar}\,\rho$. Wahrscheinlichkeit verschwindet an jedem Ort mit der Rate $\Gamma/\hbar$.</p>
+              <p>(b) Integration über den ganzen Raum: Der Strom liefert nach dem Gaußschen Satz null, also $\dfrac{\mathrm{d}N}{\mathrm{d}t} = -\dfrac{\Gamma}{\hbar}N$ und
+                $N(t) = N(0)\,\mathrm{e}^{-t/\tau}$ mit $\tau = \hbar/\Gamma$. In einem stationären Ansatz entspricht das der komplexen Energie $E - \mathrm{i}\Gamma/2$.</p>
+              <p>(c) $\tau = \dfrac{6{,}582 \cdot 10^{-16}\,\mathrm{eV\,s}}{1{,}0 \cdot 10^{-6}\,\mathrm{eV}} = 6{,}6 \cdot 10^{-10}\,\mathrm{s}$.</p>
+              <p><em>Zum Nachdenken:</em> $\Gamma = \hbar/\tau$ ist die natürliche Linienbreite aus der <a href="materiewellen.html">Energie-Zeit-Unschärfe</a>. Ein Zustand, der zerfällt,
+                hat keine scharfe Energie.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

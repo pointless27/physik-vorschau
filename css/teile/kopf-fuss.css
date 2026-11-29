@@ -38,19 +38,22 @@
   color: var(--text);
 }
 
+/* Logo (SVG aus js/seite.js, LOGO_SVG): größer als der alte Kreis, weil
+   die Umlaufbahn über die Scheibe hinausragt; negativer Rand hält die
+   Kopfzeile gleich hoch. */
 .marke-symbol {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 50%;
-  background: var(--akzent);
-  color: #fff;
-  font-family: var(--schrift-titel);
-  font-style: italic;
-  font-size: 1.25rem;
+  width: 2.9rem;
+  height: 2.9rem;
+  margin: -0.4rem -0.15rem -0.4rem -0.35rem;
 }
+.marke-zeichen { width: 100%; height: 100%; overflow: visible; }
+.marke-zeichen .marke-scheibe { fill: var(--marke-blau); }
+.marke-zeichen .marke-psi { fill: #fff; }
+.marke-zeichen .marke-psi-aussen { fill: var(--marke-bahn); }
+.marke-zeichen .marke-bahn { fill: none; stroke: var(--marke-bahn); stroke-width: 5.5; stroke-linecap: round; }
+.marke-zeichen .marke-luecke { fill: none; stroke: var(--marke-blau); stroke-width: 11; stroke-linecap: round; }
+.marke-zeichen .marke-elektron { fill: var(--marke-elektron); }
 
 .hauptnav {
   display: flex;
@@ -71,9 +74,11 @@
 .hauptnav > a.aktiv { color: var(--akzent); background: var(--akzent-sanft); }
 
 /* Aufklappmenü "Themen" (baueThemenMenue() in seite.js): Knopf wie die
-   Menü-Links, darunter eine Karte mit den vier Bereichen. Breit unter dem
-   Knopf zentriert, am Handy über die ganze Kopfzeile. */
-.nav-menue { position: relative; }
+   Menü-Links, darunter eine Karte in zwei Spalten (seit 2026-11-25):
+   links die Bereiche + Interaktives Universum, rechts „Nachschlagen“.
+   Rechtsbündig unter der Kopfzeile (bezogen auf .seitenkopf-innen), am
+   Handy über die ganze Kopfzeile und einspaltig. */
+.seitenkopf-innen { position: relative; }
 .nav-knopf {
   display: inline-flex;
   align-items: center;
@@ -105,11 +110,13 @@
 
 .themen-menue {
   position: absolute;
-  top: calc(100% + 0.6rem);
-  left: 50%;
-  width: 21rem;
-  margin-left: -10.5rem;
-  padding: 0.45rem;
+  top: 100%;
+  right: 1.5rem;
+  width: min(40rem, calc(100vw - 3rem));
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  column-gap: 0.4rem;
+  padding: 0.5rem;
   background: var(--flaeche);
   border: 1px solid var(--rand);
   border-radius: var(--radius-l);
@@ -120,7 +127,9 @@
   transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s;
 }
 /* unsichtbare Brücke, damit die Maus auf dem Weg zum Menü nicht "herausfällt" */
-.themen-menue::before { content: ""; position: absolute; left: 0; right: 0; top: -0.7rem; height: 0.7rem; }
+.themen-menue::before { content: ""; position: absolute; left: 0; right: 0; top: -0.8rem; height: 0.8rem; }
+.menue-spalte { display: flex; flex-direction: column; min-width: 0; }
+.menue-nachschlagen { padding-left: 0.4rem; border-left: 1px solid var(--rand); }
 .nav-menue.offen .themen-menue {
   visibility: visible;
   opacity: 1;
@@ -147,8 +156,9 @@
 .menue-zeile { font-size: 0.82rem; color: var(--text-schwach); line-height: 1.35; }
 .menue-eintrag[aria-current="page"] .menue-name { color: var(--akzent); }
 .menue-alle {
+  grid-column: 1 / -1;
   display: block;
-  margin: 0.3rem 0.2rem 0;
+  margin: 0.4rem 0.2rem 0;
   padding: 0.6rem 0.5rem 0.35rem;
   border-top: 1px solid var(--rand);
   font-size: 0.88rem;
@@ -156,13 +166,12 @@
   text-decoration: none;
 }
 .menue-alle:hover { text-decoration: underline; }
-/* Zusatz-Eintrag unter den vier Bereichen (Interaktives Universum) */
-.menue-zusatz { margin-top: 0.3rem; border-top: 1px dashed var(--rand); border-radius: 0 0 var(--radius-m) var(--radius-m); }
-/* Gruppe „Nachschlagen“ (SITE.extras): kleinere Einträge unter einer Zwischenzeile */
+/* Zusatz-Eintrag unter den Bereichen (Interaktives Universum) */
+.menue-zusatz { margin-top: 0.3rem; position: relative; }
+.menue-zusatz::before { content: ""; position: absolute; left: 0.65rem; right: 0.65rem; top: -0.15rem; border-top: 1px dashed var(--rand); }
+/* Spaltenköpfe „Bereiche“ und „Nachschlagen“; rechts kleinere Einträge */
 .menue-gruppe {
-  margin: 0.45rem 0.65rem 0.1rem;
-  padding-top: 0.45rem;
-  border-top: 1px dashed var(--rand);
+  margin: 0.35rem 0.65rem 0.25rem;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -174,6 +183,34 @@
 .menue-klein .karten-icon svg { width: 1rem; height: 1rem; }
 .menue-klein .menue-name { font-size: 0.9rem; }
 .menue-klein .menue-zeile { font-size: 0.78rem; }
+/* Bereiche als Baum (2026-11-27, Bausteine baumAst in seite.js, Grund-CSS
+   .baum-* in uebersichten.css): Kopf sieht aus wie ein Menüeintrag, der
+   Pfeil steht rechts; der Stamm hängt unter der Mitte des Icons. */
+.menue-bereiche .baum-ast + .baum-ast { margin-top: 0; }
+.menue-bereiche .baum-knopf {
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--radius-m);
+  color: var(--text);
+  transition: background 0.15s ease;
+}
+.menue-bereiche .baum-knopf:hover { background: var(--flaeche-2); }
+.menue-bereiche .baum-knopf:focus-visible { outline-offset: -2px; }
+.menue-bereiche .baum-knopf .karten-icon { width: 2.3rem; height: 2.3rem; margin: 0; flex: none; }
+.menue-bereiche .baum-knopf .karten-icon svg { width: 1.2rem; height: 1.2rem; }
+.menue-bereiche .baum-ast[data-offen] .karten-icon,
+.menue-bereiche .baum-knopf:hover .karten-icon { color: var(--karten-farbe); }
+.menue-bereiche .baum-ast[data-hier] .menue-name { color: var(--akzent); }
+.menue-bereiche .baum-pfeil { order: 3; margin-left: auto; text-align: center; }
+.menue-bereiche .baum-innen { padding: 0 0 0.35rem; }
+.menue-bereiche .baum-linien { left: calc(1.8rem - 10px); }
+.menue-bereiche .baum-liste { padding-left: calc(1.8rem + 28px); }
+.menue-bereiche .baum-zeile a { padding: 0.3rem 0.65rem 0.3rem 0; font-size: 0.88rem; }
+.menue-bereiche .baum-zeile a[aria-current] { color: var(--karten-farbe); font-weight: 600; }
+.baum-ganz a { font-weight: 600; color: var(--text); }
+.baum-ganz a::after, .menue-bereiche .baum-zeile a::after { display: none; }
+.baum-zeile.baum-ganz .baum-zahl { margin-left: 0.2rem; color: inherit; }
 /* langes Menü nur auf niedrigen Bildschirmen scrollbar (sonst würde
    overflow die unsichtbare Brücke ::before abschneiden) */
 @media (max-height: 46rem) {
@@ -240,7 +277,9 @@
 @media (max-width: 40rem) {
   .seitenkopf-innen { position: relative; }
   .nav-menue, .nav-suche { position: static; }
-  .themen-menue { left: 0.75rem; right: 0.75rem; width: auto; margin-left: 0; }
+  .themen-menue { left: 0.75rem; right: 0.75rem; width: auto; grid-template-columns: 1fr;
+    max-height: calc(100vh - 5rem); max-height: calc(100dvh - 5rem); overflow-y: auto; overscroll-behavior: contain; }
+  .menue-nachschlagen { padding-left: 0; border-left: 0; margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px dashed var(--rand); }
   .such-feld { left: 0.75rem; right: 0.75rem; width: auto; }
 }
 
@@ -267,7 +306,7 @@
 
 .seitenfuss {
   border-top: 1px solid var(--rand);
-  margin-top: 4rem;
+  margin-top: 1.5rem;   /* plus 4rem Innenabstand von main (2026-11-27 verkleinert) */
   padding: 2rem 1.5rem 3rem;
   text-align: center;
   color: var(--text-schwach);

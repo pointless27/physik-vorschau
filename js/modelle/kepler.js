@@ -104,7 +104,7 @@
       teil.status.textContent = z.e === 0
         ? "Eine Kreisbahn: Der Planet läuft gleichmäßig, alle zwölf Flächenstücke sind gleich geformt."
         : "Im Perihel ist der Planet " + zahl((1 + z.e) / (1 - z.e), 1) +
-          "-mal so schnell wie im Aphel – genau im umgekehrten Verhältnis der Abstände. Darum sind die Flächenstücke nahe der Sonne kurz und breit, weit draußen lang und schmal, aber alle gleich groß.";
+          "-mal so schnell wie im Aphel, genau im umgekehrten Verhältnis der Abstände. Darum sind die Flächenstücke nahe der Sonne kurz und breit, weit draußen lang und schmal, aber alle gleich groß.";
     }
     zeichne();
   }

@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kristallgitter und reziprokes Gitter</title>
+  <meta name="description" content="Wie Atome im Kristall geordnet sind: Gitter und Basis, Elementarzelle und Wigner-Seitz-Zelle, Symmetrien und die 14 Bravais-Gitter, kubische und hexagonale Strukturen, Packungsdichte, reziprokes Gitter, Millersche Indizes und Brillouin-Zonen.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/kristallgitter.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "A": "Würfelkante des reziproken fcc-Gitters",
+    "G": "reziproker Gittervektor",
+    "G_hkl": "reziproker Gittervektor senkrecht zu den Ebenen (hkl)",
+    "M": "molare Masse",
+    "N_A": "Avogadro-Konstante",
+    "T": "Gittervektor (Translationsvektor)",
+    "V_Z": "Volumen der Elementarzelle",
+    "a": "Gitterkonstante",
+    "a_1": "erster Basisvektor des Gitters",
+    "a_2": "zweiter Basisvektor des Gitters",
+    "a_3": "dritter Basisvektor des Gitters",
+    "a_i": "Basisvektor des Gitters",
+    "b": "zweite Gitterkonstante",
+    "b_1": "erster Basisvektor des reziproken Gitters",
+    "b_2": "zweiter Basisvektor des reziproken Gitters",
+    "b_3": "dritter Basisvektor des reziproken Gitters",
+    "b_i": "Basisvektor des reziproken Gitters",
+    "b_j": "Basisvektor des reziproken Gitters",
+    "c": "dritte Gitterkonstante (beim hexagonalen Gitter die Höhe der Zelle)",
+    "d": "Netzebenenabstand",
+    "d_111": "Abstand der Ebenen (111)",
+    "d_220": "Abstand der Ebenen (220)",
+    "d_400": "Abstand der Ebenen (400)",
+    "d_hkl": "Abstand benachbarter Netzebenen (hkl)",
+    "e": "Eulersche Zahl",
+    "e_x": "Einheitsvektor in x-Richtung",
+    "e_y": "Einheitsvektor in y-Richtung",
+    "e_z": "Einheitsvektor in z-Richtung",
+    "f": "gitterperiodische Eigenschaft des Kristalls",
+    "h": "erster Millerscher Index",
+    "j": "Nummer des Atoms in der Basis",
+    "k": "zweiter Millerscher Index; als Vektor: Wellenvektor",
+    "l": "dritter Millerscher Index",
+    "m": "ganze Zahl",
+    "n": "Elektronendichte bzw. Teilchendichte",
+    "n_1": "ganze Zahl",
+    "n_2": "ganze Zahl",
+    "n_3": "ganze Zahl",
+    "n_G": "Fourier-Koeffizient der Dichte",
+    "n_m": "Fourier-Koeffizient der Dichte",
+    "n_−m": "Fourier-Koeffizient zu −m",
+    "r": "Ort (als Vektor) bzw. Kugelradius",
+    "r_+": "Radius des Kations",
+    "r_−": "Radius des Anions",
+    "r_j": "Lage des Atoms j der Basis",
+    "u": "erster Richtungsindex",
+    "v": "zweiter Richtungsindex",
+    "w": "dritter Richtungsindex",
+    "x": "x-Koordinate",
+    "x_j": "Koordinate des Basisatoms j längs a₁",
+    "y": "y-Koordinate",
+    "y_j": "Koordinate des Basisatoms j längs a₂",
+    "z": "Koordinationszahl bzw. z-Koordinate",
+    "z_j": "Koordinate des Basisatoms j längs a₃",
+    "α": "Winkel zwischen b- und c-Achse",
+    "β": "Winkel zwischen a- und c-Achse",
+    "γ": "Winkel zwischen a- und b-Achse",
+    "δ_ij": "Kronecker-Delta",
+    "θ": "Glanzwinkel (Bragg-Winkel)",
+    "θ_111": "Bragg-Winkel der Ebenen (111)",
+    "θ_220": "Bragg-Winkel der Ebenen (220)",
+    "θ_400": "Bragg-Winkel der Ebenen (400)",
+    "λ": "Wellenlänge",
+    "π": "Kreiszahl",
+    "φ": "Drehwinkel",
+    "ϱ": "Dichte"
+  }
+  </script>
+</head>
+<body data-thema="kristallgitter">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Kristallgitter und reziprokes Gitter</h1>
+        <p class="untertitel">Salzkörner sind kleine Würfel, Schneeflocken sechseckig. In einem Kristall wiederholt sich dieselbe Anordnung von
+          Atomen millionenfach in alle Richtungen. Welche Ordnungen dabei möglich sind und wie man sie beschreibt, ist die Grundlage der
+          Festkörperphysik.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Schau dir Kochsalz mit einer Lupe an: Die Körner sind kleine Würfel mit glatten Flächen. Schneeflocken haben immer sechs Arme,
+            Bergkristall wächst in sechseckigen Säulen. Diese Formen verraten, was im Inneren los ist. Die Atome sitzen in einer streng regelmäßigen
+            Ordnung, die sich über Millionen von Atomabständen gleich wiederholt. Ein solcher Stoff heißt <strong>Kristall</strong>. Fehlt diese
+            Fernordnung, wie im Fensterglas, spricht man von einem amorphen Festkörper, gewissermaßen einer erstarrten Flüssigkeit.</p>
+
+          <p>Zur Beschreibung reichen zwei Dinge, genau wie bei einer Tapete. Das <strong>Gitter</strong> legt fest, an welchen Stellen sich das Muster
+            wiederholt. Die <strong>Basis</strong> ist das Motiv, das an jede dieser Stellen gesetzt wird. Bei einem Metall wie Kupfer besteht die Basis
+            aus einem einzigen Atom, beim Kochsalz aus einem Natrium- und einem Chlorion. Gitter und Basis zusammen ergeben die Kristallstruktur
+            (Abb. 1).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 560 215" role="img" aria-label="Links ein schiefwinkliges ebenes Punktgitter mit den Gittervektoren a1 und a2, in der Mitte eine Basis aus einem großen blauen und einem kleinen roten Atom, rechts die Kristallstruktur: An jedem Gitterpunkt sitzt dasselbe Atompaar.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs>
+<circle class="punkt" cx="18" cy="78" r="2.6"/>
+<circle class="punkt" cx="32" cy="44" r="2.6"/>
+<circle class="punkt" cx="14" cy="180" r="2.6"/>
+<circle class="punkt" cx="28" cy="146" r="2.6"/>
+<circle class="punkt" cx="42" cy="112" r="2.6"/>
+<circle class="punkt" cx="56" cy="78" r="2.6"/>
+<circle class="punkt" cx="70" cy="44" r="2.6"/>
+<circle class="punkt" cx="52" cy="180" r="2.6"/>
+<circle class="punkt" cx="66" cy="146" r="2.6"/>
+<circle class="punkt" cx="80" cy="112" r="2.6"/>
+<circle class="punkt" cx="94" cy="78" r="2.6"/>
+<circle class="punkt" cx="108" cy="44" r="2.6"/>
+<circle class="punkt" cx="90" cy="180" r="2.6"/>
+<circle class="punkt" cx="104" cy="146" r="2.6"/>
+<circle class="punkt" cx="118" cy="112" r="2.6"/>
+<circle class="punkt" cx="132" cy="78" r="2.6"/>
+<circle class="punkt" cx="146" cy="44" r="2.6"/>
+<circle class="punkt" cx="128" cy="180" r="2.6"/>
+<circle class="punkt" cx="142" cy="146" r="2.6"/>
+<circle class="punkt" cx="156" cy="112" r="2.6"/>
+<path class="kurve blau duenn" d="M14 180L52 180" marker-end="url(#pfeil-abb1)"/>
+<path class="kurve blau duenn" d="M14 180L28 146" marker-end="url(#pfeil-abb1)"/>
+<text x="33" y="196" class="blau" text-anchor="middle">a₁</text>
+<text x="18" y="152" class="blau" text-anchor="end">a₂</text>
+<text x="83" y="205" text-anchor="middle">Gitter</text>
+<text x="186" y="112" text-anchor="middle">+</text>
+<circle class="ball blau" cx="240" cy="104" r="9"/>
+<circle class="ball" cx="256" cy="96" r="5"/>
+<circle class="punkt" cx="240" cy="104" r="2"/>
+<text x="248" y="205" text-anchor="middle">Basis</text>
+<text x="305" y="112" text-anchor="middle">=</text>
+<circle class="ball blau" cx="364" cy="78" r="8"/>
+<circle class="ball" cx="377" cy="71" r="4.5"/>
+<circle class="ball blau" cx="378" cy="44" r="8"/>
+<circle class="ball" cx="391" cy="37" r="4.5"/>
+<circle class="ball blau" cx="360" cy="180" r="8"/>
+<circle class="ball" cx="373" cy="173" r="4.5"/>
+<circle class="ball blau" cx="374" cy="146" r="8"/>
+<circle class="ball" cx="387" cy="139" r="4.5"/>
+<circle class="ball blau" cx="388" cy="112" r="8"/>
+<circle class="ball" cx="401" cy="105" r="4.5"/>
+<circle class="ball blau" cx="402" cy="78" r="8"/>
+<circle class="ball" cx="415" cy="71" r="4.5"/>
+<circle class="ball blau" cx="416" cy="44" r="8"/>
+<circle class="ball" cx="429" cy="37" r="4.5"/>
+<circle class="ball blau" cx="398" cy="180" r="8"/>
+<circle class="ball" cx="411" cy="173" r="4.5"/>
+<circle class="ball blau" cx="412" cy="146" r="8"/>
+<circle class="ball" cx="425" cy="139" r="4.5"/>
+<circle class="ball blau" cx="426" cy="112" r="8"/>
+<circle class="ball" cx="439" cy="105" r="4.5"/>
+<circle class="ball blau" cx="440" cy="78" r="8"/>
+<circle class="ball" cx="453" cy="71" r="4.5"/>
+<circle class="ball blau" cx="454" cy="44" r="8"/>
+<circle class="ball" cx="467" cy="37" r="4.5"/>
+<circle class="ball blau" cx="436" cy="180" r="8"/>
+<circle class="ball" cx="449" cy="173" r="4.5"/>
+<circle class="ball blau" cx="450" cy="146" r="8"/>
+<circle class="ball" cx="463" cy="139" r="4.5"/>
+<circle class="ball blau" cx="464" cy="112" r="8"/>
+<circle class="ball" cx="477" cy="105" r="4.5"/>
+<circle class="ball blau" cx="478" cy="78" r="8"/>
+<circle class="ball" cx="491" cy="71" r="4.5"/>
+<circle class="ball blau" cx="492" cy="44" r="8"/>
+<circle class="ball" cx="505" cy="37" r="4.5"/>
+<circle class="ball blau" cx="474" cy="180" r="8"/>
+<circle class="ball" cx="487" cy="173" r="4.5"/>
+<circle class="ball blau" cx="488" cy="146" r="8"/>
+<circle class="ball" cx="501" cy="139" r="4.5"/>
+<circle class="ball blau" cx="502" cy="112" r="8"/>
+<circle class="ball" cx="515" cy="105" r="4.5"/>
+<text x="430" y="205" text-anchor="middle">Kristallstruktur</text>
+</svg>
+<figcaption>Abb. 1: Ein ebenes Gitter (links), aufgespannt von zwei Gittervektoren, und eine Basis aus zwei verschiedenen Atomen (Mitte).
+              Setzt man die Basis an jeden Gitterpunkt, entsteht die Kristallstruktur (rechts).</figcaption>
+          </figure>
+
+          <p>Nicht jedes Muster lässt sich als Gitter wiederholen. Mit gleichen Dreiecken, Quadraten oder Sechsecken kannst du einen Boden lückenlos
+            fliesen, mit regelmäßigen Fünfecken nicht. Deshalb gibt es in Kristallen nur Drehsymmetrien, bei denen eine Drehung um ein Halb, ein
+            Drittel, ein Viertel oder ein Sechstel des Vollkreises alles mit sich selbst zur Deckung bringt. Eine fünfzählige Symmetrie ist für ein
+            Gitter unmöglich. Umso größer war 1982 die Überraschung, als Dan Shechtman in einer Aluminium-Mangan-Legierung genau diese Symmetrie
+            fand. Solche <strong>Quasikristalle</strong> sind geordnet, wiederholen sich aber nie exakt. Shechtman bekam dafür 2011 den Nobelpreis
+            für Chemie.</p>
+
+          <div class="alltag">
+            <span class="titel">Aus dem Alltag</span>
+            <p>Auf dem Wochenmarkt liegen Orangen in Pyramiden. In jeder Lage sitzt eine Orange zwischen sechs Nachbarn. Die nächste Lage legt sich
+              in die Mulden darunter. Für die dritte Lage gibt es zwei Möglichkeiten: genau über der ersten oder in die noch freien Mulden. Beide
+              Stapel füllen 74&nbsp;% des Raums, dichter geht es mit gleichen Kugeln nicht. Viele Metalle wählen eine dieser beiden Packungen,
+              Kupfer und Gold die zweite, Magnesium und Zink die erste.</p>
+          </div>
+
+          <p>Wie sieht man Atome, die viel kleiner sind als jede Lichtwellenlänge? Man schickt Röntgenstrahlung durch den Kristall. Seine regelmäßig
+            angeordneten Atome wirken wie ein dreidimensionales Beugungsgitter, und auf dem Schirm entsteht ein Muster aus hellen Punkten. Auch diese
+            Punkte bilden ein Gitter, das <strong>reziproke Gitter</strong>. Es ist eine Art Übersetzung des Kristallgitters: Große Abstände im
+            Kristall werden zu kleinen Abständen im Beugungsbild und umgekehrt. Physiker arbeiten mit beiden Bildern, weil sich Wellen im Kristall,
+            ob Röntgenlicht, Elektronen oder Schall, im reziproken Gitter am einfachsten beschreiben lassen.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Ein Kristall besteht aus einem Gitter, das angibt, wo sich etwas wiederholt, und einer Basis, die angibt, was sich wiederholt. Gitter
+              erlauben nur zwei-, drei-, vier- und sechszählige Drehsymmetrie. Gleiche Kugeln packen sich höchstens zu 74&nbsp;% dicht. Das reziproke
+              Gitter ist das Gitter, das man im Beugungsbild sieht; große Abstände im Kristall werden dort klein.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="gitter-basis">Gitter und Basis</h2>
+          <p>Ein idealer Kristall ist eine unendliche, periodische Anordnung identischer Baugruppen mit gleicher Orientierung. Das zugrunde liegende
+            <strong>Punktgitter</strong> (Bravais-Gitter) ist die Menge aller Punkte</p>
+          $$ \vec T = n_1\vec a_1 + n_2\vec a_2 + n_3\vec a_3, \qquad n_1, n_2, n_3 \in \mathbb{Z} , $$
+          <p>mit drei linear unabhängigen <strong>Basisvektoren</strong> $\vec a_1, \vec a_2, \vec a_3$. Ihre Beträge heißen Gitterkonstanten
+            $a$, $b$, $c$. Jeder Gitterpunkt hat dieselbe Umgebung: Verschiebt man den Kristall um einen <strong>Gittervektor</strong>
+            $\vec T$, sieht er genauso aus wie vorher. Für jede Eigenschaft $f$ des Kristalls, etwa die Elektronendichte, gilt daher
+            $f(\vec r + \vec T) = f(\vec r)$.</p>
+          <p>Die <strong>Basis</strong> ist die Baugruppe, die an jeden Gitterpunkt gesetzt wird. Das Atom $j$ der Basis sitzt relativ zum Gitterpunkt
+            bei</p>
+          $$ \vec r_j = x_j\,\vec a_1 + y_j\,\vec a_2 + z_j\,\vec a_3, \qquad 0 \le x_j, y_j, z_j \lt 1 . $$
+          <p>Kurz: Gitter und Basis ergeben zusammen die Kristallstruktur. Mathematisch ist das eine Faltung der Basis mit dem Punktgitter, was
+            später bei der Beugung wichtig wird.</p>
+
+          <h2 id="elementarzelle">Elementarzelle und Wigner-Seitz-Zelle</h2>
+          <p>Das von den Basisvektoren aufgespannte Parallelepiped heißt <strong>Elementarzelle</strong>. Aneinandergereiht füllt es den Raum
+            lückenlos. Sein Volumen ist das Spatprodukt</p>
+          $$ V_Z = \vec a_1 \cdot (\vec a_2 \times \vec a_3) . $$
+          <p>Die Wahl ist nicht eindeutig. Eine <strong>primitive</strong> Zelle enthält genau einen Gitterpunkt (Eckpunkte zählen zu je einem Achtel)
+            und hat das kleinstmögliche Volumen. Oft nimmt man trotzdem eine größere, <strong>konventionelle</strong> Zelle, weil sie die Symmetrie
+            besser zeigt, etwa einen Würfel statt eines schiefen Rhomboeders.</p>
+          <p>Eine primitive Zelle mit der vollen Symmetrie des Gitters ist die <strong>Wigner-Seitz-Zelle</strong>. Man konstruiert sie so: Verbinde
+            einen Gitterpunkt mit seinen Nachbarn, errichte auf jeder Verbindungslinie die mittelsenkrechte Ebene und nimm das kleinste Gebiet um den
+            Punkt, das diese Ebenen einschließen. Sie enthält alle Orte, die näher an diesem Gitterpunkt liegen als an jedem anderen. Im
+            hexagonalen Gitter der Ebene ist sie ein regelmäßiges Sechseck (Abb. 2), im kubisch raumzentrierten Gitter ein abgestumpftes Oktaeder, im
+            kubisch flächenzentrierten ein Rhombendodekaeder.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 560 320" role="img" aria-label="Hexagonales Punktgitter. Um einen Gitterpunkt ist die Wigner-Seitz-Zelle als rotes Sechseck eingezeichnet, gestrichelt die Verbindungslinien zu den sechs Nachbarn. Daneben eine blaue Raute aus den Vektoren a1 und a2 als primitive Zelle und ein gestricheltes Rechteck mit einem Gitterpunkt in der Mitte als nicht primitive Zelle.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="flaeche kupfer" d="M232 171.5L200 153L168 171.5L168 208.5L200 227L232 208.5Z"/>
+<path class="hilfslinie" d="M200 190L264 190"/>
+<path class="hilfslinie" d="M200 190L232 134.6"/>
+<path class="hilfslinie" d="M200 190L168 134.6"/>
+<path class="hilfslinie" d="M200 190L136 190"/>
+<path class="hilfslinie" d="M200 190L168 245.4"/>
+<path class="hilfslinie" d="M200 190L232 245.4"/>
+<path class="kurve kupfer duenn" d="M232 171.5L200 153L168 171.5L168 208.5L200 227L232 208.5L232 171.5"/>
+<path class="flaeche" d="M392 190L456 190L488 134.6L424 134.6Z"/>
+<path class="kurve blau duenn" d="M392 190L456 190" marker-end="url(#pfeil-abb2)"/>
+<path class="kurve blau duenn" d="M392 190L424 134.6" marker-end="url(#pfeil-abb2)"/>
+<path class="hilfslinie blau" d="M456 190L488 134.6L424 134.6"/>
+<text x="424" y="208" class="blau" text-anchor="middle">a₁</text>
+<text x="416" y="152.6" class="blau halo" text-anchor="end">a₂</text>
+<path class="hilfslinie" d="M40 245.4L104 245.4L104 134.6L40 134.6L40 245.4"/>
+<circle class="punkt" cx="40" cy="23.7" r="3.2"/>
+<circle class="punkt" cx="40" cy="134.6" r="3.2"/>
+<circle class="punkt" cx="72" cy="79.1" r="3.2"/>
+<circle class="punkt" cx="104" cy="23.7" r="3.2"/>
+<circle class="punkt" cx="40" cy="245.4" r="3.2"/>
+<circle class="punkt" cx="72" cy="190" r="3.2"/>
+<circle class="punkt" cx="104" cy="134.6" r="3.2"/>
+<circle class="punkt" cx="136" cy="79.1" r="3.2"/>
+<circle class="punkt" cx="168" cy="23.7" r="3.2"/>
+<circle class="punkt" cx="72" cy="300.9" r="3.2"/>
+<circle class="punkt" cx="104" cy="245.4" r="3.2"/>
+<circle class="punkt" cx="136" cy="190" r="3.2"/>
+<circle class="punkt" cx="168" cy="134.6" r="3.2"/>
+<circle class="punkt" cx="200" cy="79.1" r="3.2"/>
+<circle class="punkt" cx="232" cy="23.7" r="3.2"/>
+<circle class="punkt" cx="136" cy="300.9" r="3.2"/>
+<circle class="punkt" cx="168" cy="245.4" r="3.2"/>
+<circle class="punkt" cx="200" cy="190" r="3.2"/>
+<circle class="punkt" cx="232" cy="134.6" r="3.2"/>
+<circle class="punkt" cx="264" cy="79.1" r="3.2"/>
+<circle class="punkt" cx="296" cy="23.7" r="3.2"/>
+<circle class="punkt" cx="200" cy="300.9" r="3.2"/>
+<circle class="punkt" cx="232" cy="245.4" r="3.2"/>
+<circle class="punkt" cx="264" cy="190" r="3.2"/>
+<circle class="punkt" cx="296" cy="134.6" r="3.2"/>
+<circle class="punkt" cx="328" cy="79.1" r="3.2"/>
+<circle class="punkt" cx="360" cy="23.7" r="3.2"/>
+<circle class="punkt" cx="264" cy="300.9" r="3.2"/>
+<circle class="punkt" cx="296" cy="245.4" r="3.2"/>
+<circle class="punkt" cx="328" cy="190" r="3.2"/>
+<circle class="punkt" cx="360" cy="134.6" r="3.2"/>
+<circle class="punkt" cx="392" cy="79.1" r="3.2"/>
+<circle class="punkt" cx="424" cy="23.7" r="3.2"/>
+<circle class="punkt" cx="328" cy="300.9" r="3.2"/>
+<circle class="punkt" cx="360" cy="245.4" r="3.2"/>
+<circle class="punkt" cx="392" cy="190" r="3.2"/>
+<circle class="punkt" cx="424" cy="134.6" r="3.2"/>
+<circle class="punkt" cx="456" cy="79.1" r="3.2"/>
+<circle class="punkt" cx="488" cy="23.7" r="3.2"/>
+<circle class="punkt" cx="392" cy="300.9" r="3.2"/>
+<circle class="punkt" cx="424" cy="245.4" r="3.2"/>
+<circle class="punkt" cx="456" cy="190" r="3.2"/>
+<circle class="punkt" cx="488" cy="134.6" r="3.2"/>
+<circle class="punkt" cx="520" cy="79.1" r="3.2"/>
+<circle class="punkt" cx="456" cy="300.9" r="3.2"/>
+<circle class="punkt" cx="488" cy="245.4" r="3.2"/>
+<circle class="punkt" cx="520" cy="190" r="3.2"/>
+<circle class="punkt" cx="520" cy="300.9" r="3.2"/>
+<circle class="punkt kupfer" cx="200" cy="190" r="4.5"/>
+<text x="200" y="245" class="kupfer halo" text-anchor="middle">Wigner-Seitz-Zelle</text>
+<text x="444" y="226" class="blau halo" text-anchor="middle">primitive Zelle</text>
+<text x="72" y="263.4" class="halo" text-anchor="middle">nicht primitiv</text>
+</svg>
+<figcaption>Abb. 2: Drei Elementarzellen desselben hexagonalen Gitters. Die Raute aus $\vec a_1$ und $\vec a_2$ (blau) ist primitiv. Das
+              Rechteck (gestrichelt) enthält zwei Gitterpunkte und ist nicht primitiv. Die Wigner-Seitz-Zelle (rot) ist das Sechseck aus den
+              Mittelsenkrechten zu den sechs Nachbarn und hat dieselbe Fläche wie die Raute.</figcaption>
+          </figure>
+
+          <h2 id="symmetrie">Symmetrien und die erlaubten Drehachsen</h2>
+          <p>Neben den Translationen kann ein Gitter Punktsymmetrien haben, bei denen mindestens ein Punkt festbleibt: Drehungen um eine Achse,
+            Spiegelungen an einer Ebene (etwa $x \to -x$), die Inversion $\vec r \to -\vec r$ und Drehinversionen (Drehung, dann Inversion).
+            Translationssymmetrie schränkt die möglichen Drehungen stark ein.</p>
+          <p>Eine Drehung um den Winkel $\varphi$, die das Gitter in sich überführt, bildet jeden Basisvektor auf einen Gittervektor ab. In der Basis
+            $\vec a_1, \vec a_2, \vec a_3$ hat ihre Matrix deshalb nur ganzzahlige Einträge, ihre Spur ist eine ganze Zahl. Die Spur hängt nicht von der
+            Basis ab. In einer kartesischen Basis mit der Drehachse als $z$-Achse lautet sie $1 + 2\cos\varphi$. Also muss gelten</p>
+          $$ 2\cos\varphi \in \{-2, -1, 0, 1, 2\} \quad\Rightarrow\quad \varphi = 180^\circ, 120^\circ, 90^\circ, 60^\circ, 360^\circ . $$
+          <p>Erlaubt sind nur zwei-, drei-, vier-, sechs- und einzählige Drehachsen. Eine fünfzählige Achse hätte $2\cos 72^\circ = 0{,}618$ und ist
+            mit einem Gitter unverträglich. Quasikristalle mit fünf- oder zehnzähliger Symmetrie sind deshalb nicht periodisch. In zwei Dimensionen
+            beschreibt man sie mit Penrose-Mustern aus zwei Sorten von Rauten.</p>
+
+          <h2 id="bravais">Die Bravais-Gitter</h2>
+          <p>Ordnet man die Gitter nach ihren Symmetrien, gibt es in der Ebene genau fünf: schiefwinklig ($a \ne b$, $\gamma$ beliebig), rechtwinklig
+            ($a \ne b$, $\gamma = 90^\circ$), rechtwinklig zentriert, quadratisch ($a = b$, $\gamma = 90^\circ$) und hexagonal ($a = b$,
+            $\gamma = 120^\circ$). Beim zentrierten Rechteck ist die übliche Zelle nicht primitiv; beim Quadrat oder Sechseck ergäbe eine Zentrierung
+            nur wieder ein Quadrat- bzw. hexagonales Gitter. Im Raum gibt es sieben <strong>Kristallsysteme</strong> mit zusammen 14 Gittern:</p>
+          <div class="tabelle-huelle">
+            <table>
+              <thead><tr><th>System</th><th>Gitterkonstanten</th><th>Winkel</th><th>höchste Drehachse</th><th>Gitter</th></tr></thead>
+              <tbody>
+                <tr><td>triklin</td><td>$a \ne b \ne c$</td><td>$\alpha \ne \beta \ne \gamma$</td><td>1</td><td>P</td></tr>
+                <tr><td>monoklin</td><td>$a \ne b \ne c$</td><td>$\alpha = \gamma = 90^\circ \ne \beta$</td><td>2</td><td>P, C</td></tr>
+                <tr><td>orthorhombisch</td><td>$a \ne b \ne c$</td><td>$\alpha = \beta = \gamma = 90^\circ$</td><td>2</td><td>P, C, I, F</td></tr>
+                <tr><td>tetragonal</td><td>$a = b \ne c$</td><td>$\alpha = \beta = \gamma = 90^\circ$</td><td>4</td><td>P, I</td></tr>
+                <tr><td>trigonal (rhomboedrisch)</td><td>$a = b = c$</td><td>$\alpha = \beta = \gamma \ne 90^\circ$, $\lt 120^\circ$</td><td>3</td><td>R</td></tr>
+                <tr><td>hexagonal</td><td>$a = b \ne c$</td><td>$\alpha = \beta = 90^\circ$, $\gamma = 120^\circ$</td><td>6</td><td>P</td></tr>
+                <tr><td>kubisch</td><td>$a = b = c$</td><td>$\alpha = \beta = \gamma = 90^\circ$</td><td>4 (dazu vier 3er)</td><td>P, I, F</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Dabei steht P für primitiv, I für innenzentriert (ein Punkt in der Raummitte), F für allseitig flächenzentriert, C für zentriert auf einem
+            Flächenpaar und R für rhomboedrisch.</p>
+
+          <h2 id="strukturen">Wichtige Kristallstrukturen</h2>
+          <p>Zwei Kennzahlen unterscheiden die Strukturen. Die <strong>Koordinationszahl</strong> $z$ ist die Zahl der nächsten Nachbarn. Die
+            <strong>Packungsdichte</strong> ist der Raumanteil, den gleich große, sich berührende Kugeln auf den Atomplätzen ausfüllen.</p>
+          <p><strong>Kubisch primitiv</strong> (sc, simple cubic): ein Atom je Würfel, sechs Nachbarn im Abstand $a$. Die Kugeln mit $r = a/2$ füllen
+            $\frac{4\pi r^3/3}{a^3} = \pi/6 = 52\,\%$. Das ist so locker, dass unter den Elementen nur Polonium diese Struktur hat.</p>
+          <p><strong>Kubisch raumzentriert</strong> (bcc, body-centered cubic): Zusätzlich zu den Ecken sitzt ein Atom in der Würfelmitte. Die
+            konventionelle Zelle enthält $8 \cdot \tfrac18 + 1 = 2$ Atome, jedes hat acht Nachbarn im Abstand $a\sqrt3/2$. Packungsdichte
+            $\pi\sqrt3/8 = 68\,\%$. Beispiele: die Alkalimetalle, Eisen bei Zimmertemperatur, Chrom, Wolfram. Primitive Vektoren:</p>
+          $$ \vec a_1 = \tfrac a2(-1, 1, 1), \qquad \vec a_2 = \tfrac a2(1, -1, 1), \qquad \vec a_3 = \tfrac a2(1, 1, -1) . $$
+          <p><strong>Kubisch flächenzentriert</strong> (fcc, face-centered cubic): Atome auf den Ecken und in allen sechs Flächenmitten, also
+            $8 \cdot \tfrac18 + 6 \cdot \tfrac12 = 4$ Atome je Würfel. Die Kugeln berühren sich längs der Flächendiagonale, $4r = a\sqrt2$. Jedes Atom
+            hat zwölf Nachbarn im Abstand $a/\sqrt2$, und die Packungsdichte ist</p>
+          $$ \frac{4 \cdot \tfrac43\pi r^3}{a^3} = \frac{4 \cdot \tfrac43\pi\,(a\sqrt2/4)^3}{a^3} = \frac{\pi}{3\sqrt2} = 0{,}740 . $$
+          <p>Das ist die dichteste Packung gleicher Kugeln. Beispiele: Kupfer, Silber, Gold, Aluminium, Nickel, die schweren Edelgase. Primitive
+            Vektoren:</p>
+          $$ \vec a_1 = \tfrac a2(0, 1, 1), \qquad \vec a_2 = \tfrac a2(1, 0, 1), \qquad \vec a_3 = \tfrac a2(1, 1, 0) . $$
+          <p><strong>Hexagonal dichteste Packung</strong> (hcp, hexagonal close-packed): Dichte Kugelschichten lassen sich auf zwei Arten stapeln.
+            Folgt auf Schicht A eine Schicht B in den Mulden und darauf wieder A (Folge ABAB…), entsteht hcp. Belegt die dritte Schicht die noch freien
+            Mulden C (Folge ABCABC…), entsteht fcc; die dichten Schichten sind dann die Ebenen senkrecht zur Raumdiagonale des Würfels. Beide haben
+            $z = 12$ und 74&nbsp;% Packungsdichte. Das hcp-Gitter ist hexagonal mit einer zweiatomigen Basis bei $0$ und
+            $\tfrac23\vec a_1 + \tfrac13\vec a_2 + \tfrac12\vec a_3$; für ideale Kugeln ist $c/a = \sqrt{8/3} = 1{,}633$ (Aufgabe 6). Beispiele:
+            Magnesium, Zink, Titan, Kobalt.</p>
+
+          <p>Viele Verbindungen und Halbleiter haben eine Basis aus mehreren Atomen:</p>
+          <ul>
+            <li><strong>Kochsalzstruktur</strong> (NaCl, KCl, MgO): fcc-Gitter mit Na bei $(0, 0, 0)$ und Cl bei $\tfrac a2(1, 1, 1)$. Das sind zwei
+              ineinandergestellte fcc-Untergitter, $z = 6$.</li>
+            <li><strong>Cäsiumchloridstruktur</strong> (CsCl, CsBr): kubisch primitives Gitter mit Cs bei $(0, 0, 0)$ und Cl in der Würfelmitte,
+              $z = 8$. Das ist kein bcc-Gitter, denn die beiden Plätze sind mit verschiedenen Atomen besetzt.</li>
+            <li><strong>Diamantstruktur</strong> (C, Si, Ge): fcc-Gitter mit zwei gleichen Atomen bei $(0, 0, 0)$ und $\tfrac a4(1, 1, 1)$. Jedes Atom sitzt
+              in der Mitte eines Tetraeders aus vier Nachbarn im Abstand $a\sqrt3/4$, passend zu den sp³-Bindungen
+              (<a href="bindungstypen.html#kovalente-kristalle">kovalente Kristalle</a>). Acht Atome je Würfel, Packungsdichte nur
+              $\pi\sqrt3/16 = 34\,\%$.</li>
+            <li><strong>Zinkblende</strong> (ZnS, GaAs, InP): wie Diamant, aber die beiden Plätze sind mit verschiedenen Atomen besetzt.</li>
+          </ul>
+
+          <p>Bei Ionenkristallen entscheidet das Verhältnis der Ionenradien. Ein Kation passt nur dann in eine Lücke, wenn es die umgebenden Anionen
+            berührt, ohne dass diese sich überlappen. Daraus folgen Grenzwerte für $r_+/r_-$ (Aufgabe 5): Cäsiumchlorid ab $0{,}73$, Kochsalz
+            zwischen $0{,}41$ und $0{,}73$, Zinkblende zwischen $0{,}23$ und $0{,}41$. Mit tabellierten Radien passt das gut: CsCl $0{,}96$, NaCl
+            $0{,}56$, ZnS $0{,}33$.</p>
+
+          <p>Die Zelle unten zeigt die Strukturen räumlich. Mit der Nachbar-Ansicht siehst du, wie die Koordinationszahl zustande kommt.</p>
+          <figure class="interaktiv" data-modell="kristallzelle">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Die konventionelle Zelle der gewählten Struktur. Zieh mit der Maus oder dem Finger an der Zelle, um sie zu drehen (mit der
+              Tastatur: Pfeiltasten). „Nachbarn“ hebt ein Atom und seine nächsten Nachbarn hervor, „berührende Kugeln“ zeigt die Atome so groß, dass
+              sich nächste Nachbarn gerade berühren.</figcaption>
+          </figure>
+
+          <div class="tabelle-huelle">
+            <table>
+              <thead><tr><th>Struktur</th><th>Atome je konv. Zelle</th><th>$z$</th><th>Nachbarabstand</th><th>Packungsdichte</th><th>Beispiel ($a$ in Å)</th></tr></thead>
+              <tbody>
+                <tr><td>sc</td><td>1</td><td>6</td><td>$a$</td><td>0,52</td><td>Po 3,35</td></tr>
+                <tr><td>bcc</td><td>2</td><td>8</td><td>$a\sqrt3/2$</td><td>0,68</td><td>Fe 2,87, Na 4,29, W 3,17</td></tr>
+                <tr><td>fcc</td><td>4</td><td>12</td><td>$a/\sqrt2$</td><td>0,74</td><td>Cu 3,61, Al 4,05, Au 4,08</td></tr>
+                <tr><td>hcp</td><td>2</td><td>12</td><td>$a$</td><td>0,74</td><td>Mg: $a$ = 3,21, $c$ = 5,21</td></tr>
+                <tr><td>Diamant</td><td>8</td><td>4</td><td>$a\sqrt3/4$</td><td>0,34</td><td>C 3,57, Si 5,43, Ge 5,66</td></tr>
+                <tr><td>NaCl</td><td>4 + 4</td><td>6</td><td>$a/2$</td><td></td><td>NaCl 5,64, KCl 6,29</td></tr>
+                <tr><td>CsCl</td><td>1 + 1</td><td>8</td><td>$a\sqrt3/2$</td><td></td><td>CsCl 4,12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="reziprokes-gitter">Das reziproke Gitter</h2>
+          <p>Jede gitterperiodische Funktion, etwa die Elektronendichte $n(\vec r)$, lässt sich als Fourier-Reihe schreiben. In einer Dimension mit
+            der Periode $a$ ist</p>
+          $$ n(x) = \sum_{m=-\infty}^{\infty} n_m\,\mathrm{e}^{\mathrm{i}\,m\,2\pi x/a}, \qquad n_m = \frac1a\int_0^a n(x)\,\mathrm{e}^{-\mathrm{i}\,m\,2\pi x/a}\,\mathrm{d}x . $$
+          <p>Der Faktor $2\pi/a$ sorgt für die Periodizität, und weil $n$ reell ist, gilt $n_{-m} = n_m^*$. Es kommen nur die Wellenzahlen
+            $m \cdot 2\pi/a$ vor, also selbst die Punkte eines Gitters mit der Konstanten $2\pi/a$. In drei Dimensionen schreibt man</p>
+          $$ n(\vec r) = \sum_{\vec G} n_{\vec G}\,\mathrm{e}^{\mathrm{i}\vec G\cdot\vec r}, \qquad n_{\vec G} = \frac{1}{V_Z}\int_{V_Z} n(\vec r)\,\mathrm{e}^{-\mathrm{i}\vec G\cdot\vec r}\,\mathrm{d}^3r . $$
+          <p>Welche $\vec G$ sind erlaubt? Aus $n(\vec r + \vec T) = n(\vec r)$ folgt $\mathrm{e}^{\mathrm{i}\vec G\cdot\vec T} = 1$ für jeden
+            Gittervektor, also</p>
+          $$ \vec G \cdot \vec T = 2\pi m, \qquad m \in \mathbb{Z} . $$
+          <p>Die Lösungen bilden das <strong>reziproke Gitter</strong> $\vec G = h\vec b_1 + k\vec b_2 + l\vec b_3$ mit ganzen $h, k, l$. Seine
+            Basisvektoren sind durch</p>
+          $$ \vec a_i \cdot \vec b_j = 2\pi\,\delta_{ij} $$
+          <p>festgelegt: $\vec b_1$ steht senkrecht auf $\vec a_2$ und $\vec a_3$ und so fort. Mit dem <a href="../rechenmethoden/vektoren.html#kreuzprodukt">Kreuzprodukt</a>
+            erhält man sie direkt:</p>
+          $$ \vec b_1 = \frac{2\pi}{V_Z}\,\vec a_2 \times \vec a_3, \qquad \vec b_2 = \frac{2\pi}{V_Z}\,\vec a_3 \times \vec a_1, \qquad \vec b_3 = \frac{2\pi}{V_Z}\,\vec a_1 \times \vec a_2 . $$
+          <p>Das reziproke Gitter hat die Einheit einer Wellenzahl (1/Länge) und lebt im $\vec k$-Raum. Seine Elementarzelle hat das Volumen
+            $V_Z^* = (2\pi)^3/V_Z$. Es hat dieselben Drehungen und Spiegelungen wie das Kristallgitter. Das reziproke Gitter des kubisch primitiven
+            Gitters ist wieder kubisch primitiv mit der Konstanten $2\pi/a$. Das reziproke Gitter von bcc ist fcc und umgekehrt
+            (<a href="#beispiele">Beispiel 2</a>).</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke: Reziprokes Gitter</span>
+            <p>$$ \vec a_i \cdot \vec b_j = 2\pi\,\delta_{ij}, \qquad \vec b_1 = \frac{2\pi}{V_Z}\,\vec a_2 \times \vec a_3 \text{ (zyklisch)}, \qquad \mathrm{e}^{\mathrm{i}\vec G\cdot\vec T} = 1 $$</p>
+            <p>Die Vektoren $\vec G$ sind genau die Wellenvektoren, die in der Fourier-Reihe einer gitterperiodischen Funktion vorkommen.</p>
+          </div>
+
+          <p>Warum der Aufwand? Eine Welle $\mathrm{e}^{\mathrm{i}\vec k\cdot\vec r}$ wird am Kristall gestreut, und die Streuamplitude ist im
+            Wesentlichen die Fourier-Transformierte der Elektronendichte. Weil die Dichte nur Komponenten $\vec G$ hat, beugt der Kristall nur dann,
+            wenn sich der Wellenvektor um einen reziproken Gittervektor ändert. Das Beugungsbild zeigt also direkt das reziproke Gitter. Wie man
+            daraus die Struktur bestimmt, steht im Thema <a href="strukturbestimmung.html">Strukturbestimmung</a>.</p>
+
+          <h2 id="miller">Netzebenen und Millersche Indizes</h2>
+          <p>Durch jeden Kristall kann man Scharen paralleler, gleich weit entfernter Ebenen legen, die alle Gitterpunkte enthalten. So eine
+            <strong>Netzebene</strong> bezeichnet man mit den <strong>Millerschen Indizes</strong> $(hkl)$:</p>
+          <ol>
+            <li>Schnittpunkte der Ebene mit den Achsen in Einheiten von $a_1, a_2, a_3$ bestimmen, etwa $3, 2, 1$.</li>
+            <li>Kehrwerte bilden: $\tfrac13, \tfrac12, 1$.</li>
+            <li>Mit dem kleinsten gemeinsamen Nenner auf ganze Zahlen bringen: $(236)$.</li>
+          </ol>
+          <p>Eine zu einer Achse parallele Ebene schneidet sie im Unendlichen, der Index ist 0. Negative Indizes schreibt man mit Querstrich, etwa
+            $(1\bar10)$. Geschweifte Klammern $\{100\}$ fassen alle symmetrisch gleichwertigen Ebenen zusammen, eckige Klammern $[uvw]$ bezeichnen
+            Richtungen.</p>
+          <p>Der Zusammenhang mit dem reziproken Gitter ist eng. Der Vektor $\vec G_{hkl} = h\vec b_1 + k\vec b_2 + l\vec b_3$ steht senkrecht auf
+            den Ebenen $(hkl)$, denn die Ebene enthält die Differenzvektoren ihrer Achsenschnittpunkte, etwa $\vec a_1/h - \vec a_2/k$, und es gilt
+            $\vec G_{hkl}\cdot(\vec a_1/h - \vec a_2/k) = 2\pi - 2\pi = 0$. Der Abstand benachbarter Ebenen der Schar ist</p>
+          $$ d_{hkl} = \frac{2\pi}{|\vec G_{hkl}|} . $$
+          <p>Im kubischen Gitter ist $\vec G_{hkl} = \tfrac{2\pi}{a}(h, k, l)$, also</p>
+          $$ d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}} . $$
+          <p>Je größer die Indizes, desto dichter liegen die Ebenen und desto weniger Gitterpunkte enthält jede einzelne (Abb. 3).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 560 235" role="img" aria-label="Drei gleiche Quadratgitter. Links Netzebenen (10) als senkrechte Linien, Abstand a. In der Mitte Netzebenen (11) als Diagonalen, Abstand a durch Wurzel 2. Rechts Netzebenen (21), steiler und enger, Abstand a durch Wurzel 5. Jeweils zeigt ein roter Pfeil G senkrecht zu den Ebenen.">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="kurve blau duenn" d="M30 40L30 180"/>
+<path class="kurve blau duenn" d="M60 40L60 180"/>
+<path class="kurve blau duenn" d="M90 40L90 180"/>
+<path class="kurve blau duenn" d="M120 40L120 180"/>
+<path class="kurve blau duenn" d="M150 40L150 180"/>
+<circle class="punkt" cx="30" cy="170" r="2.6"/>
+<circle class="punkt" cx="30" cy="140" r="2.6"/>
+<circle class="punkt" cx="30" cy="110" r="2.6"/>
+<circle class="punkt" cx="30" cy="80" r="2.6"/>
+<circle class="punkt" cx="30" cy="50" r="2.6"/>
+<circle class="punkt" cx="60" cy="170" r="2.6"/>
+<circle class="punkt" cx="60" cy="140" r="2.6"/>
+<circle class="punkt" cx="60" cy="110" r="2.6"/>
+<circle class="punkt" cx="60" cy="80" r="2.6"/>
+<circle class="punkt" cx="60" cy="50" r="2.6"/>
+<circle class="punkt" cx="90" cy="170" r="2.6"/>
+<circle class="punkt" cx="90" cy="140" r="2.6"/>
+<circle class="punkt" cx="90" cy="110" r="2.6"/>
+<circle class="punkt" cx="90" cy="80" r="2.6"/>
+<circle class="punkt" cx="90" cy="50" r="2.6"/>
+<circle class="punkt" cx="120" cy="170" r="2.6"/>
+<circle class="punkt" cx="120" cy="140" r="2.6"/>
+<circle class="punkt" cx="120" cy="110" r="2.6"/>
+<circle class="punkt" cx="120" cy="80" r="2.6"/>
+<circle class="punkt" cx="120" cy="50" r="2.6"/>
+<circle class="punkt" cx="150" cy="170" r="2.6"/>
+<circle class="punkt" cx="150" cy="140" r="2.6"/>
+<circle class="punkt" cx="150" cy="110" r="2.6"/>
+<circle class="punkt" cx="150" cy="80" r="2.6"/>
+<circle class="punkt" cx="150" cy="50" r="2.6"/>
+<path class="kurve kupfer" d="M30 170L76 170" marker-end="url(#pfeil-abb3)"/>
+<text x="84" y="164" class="kupfer halo">G</text>
+<text x="90" y="205" text-anchor="middle">(10)</text>
+<text x="90" y="224" class="klein" text-anchor="middle">d = a</text>
+<path class="kurve blau duenn" d="M205 160L225 180"/>
+<path class="kurve blau duenn" d="M205 130L255 180"/>
+<path class="kurve blau duenn" d="M205 100L285 180"/>
+<path class="kurve blau duenn" d="M205 70L315 180"/>
+<path class="kurve blau duenn" d="M205 40L345 180"/>
+<path class="kurve blau duenn" d="M235 40L345 150"/>
+<path class="kurve blau duenn" d="M265 40L345 120"/>
+<path class="kurve blau duenn" d="M295 40L345 90"/>
+<path class="kurve blau duenn" d="M325 40L345 60"/>
+<circle class="punkt" cx="215" cy="170" r="2.6"/>
+<circle class="punkt" cx="215" cy="140" r="2.6"/>
+<circle class="punkt" cx="215" cy="110" r="2.6"/>
+<circle class="punkt" cx="215" cy="80" r="2.6"/>
+<circle class="punkt" cx="215" cy="50" r="2.6"/>
+<circle class="punkt" cx="245" cy="170" r="2.6"/>
+<circle class="punkt" cx="245" cy="140" r="2.6"/>
+<circle class="punkt" cx="245" cy="110" r="2.6"/>
+<circle class="punkt" cx="245" cy="80" r="2.6"/>
+<circle class="punkt" cx="245" cy="50" r="2.6"/>
+<circle class="punkt" cx="275" cy="170" r="2.6"/>
+<circle class="punkt" cx="275" cy="140" r="2.6"/>
+<circle class="punkt" cx="275" cy="110" r="2.6"/>
+<circle class="punkt" cx="275" cy="80" r="2.6"/>
+<circle class="punkt" cx="275" cy="50" r="2.6"/>
+<circle class="punkt" cx="305" cy="170" r="2.6"/>
+<circle class="punkt" cx="305" cy="140" r="2.6"/>
+<circle class="punkt" cx="305" cy="110" r="2.6"/>
+<circle class="punkt" cx="305" cy="80" r="2.6"/>
+<circle class="punkt" cx="305" cy="50" r="2.6"/>
+<circle class="punkt" cx="335" cy="170" r="2.6"/>
+<circle class="punkt" cx="335" cy="140" r="2.6"/>
+<circle class="punkt" cx="335" cy="110" r="2.6"/>
+<circle class="punkt" cx="335" cy="80" r="2.6"/>
+<circle class="punkt" cx="335" cy="50" r="2.6"/>
+<path class="kurve kupfer" d="M215 170L247.5 137.5" marker-end="url(#pfeil-abb3)"/>
+<text x="255.5" y="131.5" class="kupfer halo">G</text>
+<text x="275" y="205" text-anchor="middle">(11)</text>
+<text x="275" y="224" class="klein" text-anchor="middle">d = a/√2</text>
+<path class="kurve blau duenn" d="M390 150L405 180"/>
+<path class="kurve blau duenn" d="M390 120L420 180"/>
+<path class="kurve blau duenn" d="M390 90L435 180"/>
+<path class="kurve blau duenn" d="M390 60L450 180"/>
+<path class="kurve blau duenn" d="M395 40L465 180"/>
+<path class="kurve blau duenn" d="M410 40L480 180"/>
+<path class="kurve blau duenn" d="M425 40L495 180"/>
+<path class="kurve blau duenn" d="M440 40L510 180"/>
+<path class="kurve blau duenn" d="M455 40L525 180"/>
+<path class="kurve blau duenn" d="M470 40L530 160"/>
+<path class="kurve blau duenn" d="M485 40L530 130"/>
+<path class="kurve blau duenn" d="M500 40L530 100"/>
+<path class="kurve blau duenn" d="M515 40L530 70"/>
+<circle class="punkt" cx="400" cy="170" r="2.6"/>
+<circle class="punkt" cx="400" cy="140" r="2.6"/>
+<circle class="punkt" cx="400" cy="110" r="2.6"/>
+<circle class="punkt" cx="400" cy="80" r="2.6"/>
+<circle class="punkt" cx="400" cy="50" r="2.6"/>
+<circle class="punkt" cx="430" cy="170" r="2.6"/>
+<circle class="punkt" cx="430" cy="140" r="2.6"/>
+<circle class="punkt" cx="430" cy="110" r="2.6"/>
+<circle class="punkt" cx="430" cy="80" r="2.6"/>
+<circle class="punkt" cx="430" cy="50" r="2.6"/>
+<circle class="punkt" cx="460" cy="170" r="2.6"/>
+<circle class="punkt" cx="460" cy="140" r="2.6"/>
+<circle class="punkt" cx="460" cy="110" r="2.6"/>
+<circle class="punkt" cx="460" cy="80" r="2.6"/>
+<circle class="punkt" cx="460" cy="50" r="2.6"/>
+<circle class="punkt" cx="490" cy="170" r="2.6"/>
+<circle class="punkt" cx="490" cy="140" r="2.6"/>
+<circle class="punkt" cx="490" cy="110" r="2.6"/>
+<circle class="punkt" cx="490" cy="80" r="2.6"/>
+<circle class="punkt" cx="490" cy="50" r="2.6"/>
+<circle class="punkt" cx="520" cy="170" r="2.6"/>
+<circle class="punkt" cx="520" cy="140" r="2.6"/>
+<circle class="punkt" cx="520" cy="110" r="2.6"/>
+<circle class="punkt" cx="520" cy="80" r="2.6"/>
+<circle class="punkt" cx="520" cy="50" r="2.6"/>
+<path class="kurve kupfer" d="M400 170L441.1 149.4" marker-end="url(#pfeil-abb3)"/>
+<text x="449.1" y="143.4" class="kupfer halo">G</text>
+<text x="460" y="205" text-anchor="middle">(21)</text>
+<text x="460" y="224" class="klein" text-anchor="middle">d = a/√5</text>
+</svg>
+<figcaption>Abb. 3: Drei Netzebenenscharen im Quadratgitter. Die Ebenen (10) haben den Abstand $a$, die Ebenen (11) den Abstand
+              $a/\sqrt2$, die Ebenen (21) den Abstand $a/\sqrt5$. Der Pfeil $\vec G$ steht jeweils senkrecht auf der Schar.</figcaption>
+          </figure>
+
+          <div class="merkkasten">
+            <span class="titel">Merke: Netzebenenabstand</span>
+            <p>$$ d_{hkl} = \frac{2\pi}{|\vec G_{hkl}|}, \qquad \text{kubisch: } d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}} $$</p>
+            <p>$\vec G_{hkl}$ steht senkrecht auf den Ebenen $(hkl)$.</p>
+          </div>
+
+          <h2 id="brillouin">Brillouin-Zonen</h2>
+          <p>Die Wigner-Seitz-Zelle des reziproken Gitters heißt <strong>erste Brillouin-Zone</strong>. Man konstruiert sie genauso: Vom Ursprung
+            zieht man die Vektoren $\vec G$ zu den Nachbarpunkten und errichtet auf jedem die mittelsenkrechte Ebene. Ein Wellenvektor $\vec k$ liegt
+            genau dann auf so einer Ebene, wenn er gleich weit vom Ursprung und von $\vec G$ entfernt ist:</p>
+          $$ |\vec k| = |\vec k - \vec G| \quad\Leftrightarrow\quad \vec k \cdot \frac{\vec G}{|\vec G|} = \frac{|\vec G|}{2} . $$
+          <p>Wellen mit solchen $\vec k$ werden vom Kristall reflektiert; die Bedingung ist eine Form der Bragg-Bedingung
+            (<a href="../atomphysik/roentgen.html#spektrometer">Röntgenspektrometer</a>). An den Zonengrenzen überlagern sich deshalb einlaufende und
+            reflektierte Welle zu stehenden Wellen. Für Elektronen öffnen sich dort Energielücken, für Gitterschwingungen endet dort die
+            Dispersionskurve.</p>
+          <p>In einer Dimension mit der Gitterkonstanten $a$ reicht die erste Zone von $-\pi/a$ bis $\pi/a$. Die zweite Zone besteht aus den beiden
+            Stücken zwischen $\pi/a$ und $2\pi/a$ bzw. $-2\pi/a$ und $-\pi/a$, jede weitere Zone hat ebenfalls die Gesamtlänge $2\pi/a$. In zwei
+            Dimensionen setzen sich die höheren Zonen aus Stücken zusammen, die sich zur Fläche der ersten Zone zusammenschieben lassen (Abb. 4). Im
+            Raum ist die erste Zone des fcc-Gitters ein abgestumpftes Oktaeder (die Wigner-Seitz-Zelle von bcc), die des bcc-Gitters ein
+            Rhombendodekaeder.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 420 400" role="img" aria-label="Reziprokes Quadratgitter mit den ersten drei Brillouin-Zonen um den Ursprung. Zone 1 ist ein blaues Quadrat, Zone 2 besteht aus vier roten Dreiecken, die zusammen ein auf die Spitze gestelltes Quadrat ergänzen, Zone 3 aus acht kleineren Dreiecken bis zum großen Quadrat mit der doppelten Kantenlänge.">
+<path class="flaeche" d="M169 241L251 241L251 159L169 159Z"/>
+<path class="flaeche kupfer" d="M251 241L292 200L251 159Z"/>
+<path class="flaeche kupfer" d="M169 159L210 118L251 159Z"/>
+<path class="flaeche kupfer" d="M169 241L128 200L169 159Z"/>
+<path class="flaeche kupfer" d="M169 241L210 282L251 241Z"/>
+<path class="kurve blau duenn" d="M169 241L251 241L251 159L169 159L169 241"/>
+<path class="kurve kupfer duenn" d="M292 200L210 118L128 200L210 282L292 200"/>
+<path class="kurve duenn" d="M169 118L251 118"/>
+<path class="kurve duenn" d="M169 282L251 282"/>
+<path class="kurve duenn" d="M292 241L292 159"/>
+<path class="kurve duenn" d="M128 241L128 159"/>
+<path class="kurve duenn" d="M169 159L169 118"/>
+<path class="kurve duenn" d="M169 241L169 282"/>
+<path class="kurve duenn" d="M251 241L292 241"/>
+<path class="kurve duenn" d="M169 241L128 241"/>
+<path class="kurve duenn" d="M251 159L251 118"/>
+<path class="kurve duenn" d="M251 241L251 282"/>
+<path class="kurve duenn" d="M251 159L292 159"/>
+<path class="kurve duenn" d="M169 159L128 159"/>
+<path class="hilfslinie" d="M17.3 200L402.7 200"/>
+<path class="hilfslinie" d="M210 384.5L210 11.4"/>
+<text x="402.7" y="192" text-anchor="end">kₓ</text>
+<text x="218" y="15.4">kᵧ</text>
+<circle class="punkt" cx="46" cy="364" r="3.2"/>
+<circle class="punkt" cx="46" cy="282" r="3.2"/>
+<circle class="punkt" cx="46" cy="200" r="3.2"/>
+<circle class="punkt" cx="46" cy="118" r="3.2"/>
+<circle class="punkt" cx="46" cy="36" r="3.2"/>
+<circle class="punkt" cx="128" cy="364" r="3.2"/>
+<circle class="punkt" cx="128" cy="282" r="3.2"/>
+<circle class="punkt" cx="128" cy="200" r="3.2"/>
+<circle class="punkt" cx="128" cy="118" r="3.2"/>
+<circle class="punkt" cx="128" cy="36" r="3.2"/>
+<circle class="punkt" cx="210" cy="364" r="3.2"/>
+<circle class="punkt" cx="210" cy="282" r="3.2"/>
+<circle class="punkt" cx="210" cy="200" r="3.2"/>
+<circle class="punkt" cx="210" cy="118" r="3.2"/>
+<circle class="punkt" cx="210" cy="36" r="3.2"/>
+<circle class="punkt" cx="292" cy="364" r="3.2"/>
+<circle class="punkt" cx="292" cy="282" r="3.2"/>
+<circle class="punkt" cx="292" cy="200" r="3.2"/>
+<circle class="punkt" cx="292" cy="118" r="3.2"/>
+<circle class="punkt" cx="292" cy="36" r="3.2"/>
+<circle class="punkt" cx="374" cy="364" r="3.2"/>
+<circle class="punkt" cx="374" cy="282" r="3.2"/>
+<circle class="punkt" cx="374" cy="200" r="3.2"/>
+<circle class="punkt" cx="374" cy="118" r="3.2"/>
+<circle class="punkt" cx="374" cy="36" r="3.2"/>
+<text x="217.7" y="190.3" class="blau halo">1</text>
+<text x="269" y="199.5" class="kupfer halo" text-anchor="middle">2</text>
+<text x="218.5" y="145" class="kupfer halo" text-anchor="middle">2</text>
+<text x="237.1" y="135.9" class="halo" text-anchor="middle">3</text>
+<text x="278.1" y="176.9" class="halo" text-anchor="middle">3</text>
+<text x="296" y="216" class="klein halo">2π/a</text>
+</svg>
+<figcaption>Abb. 4: Die ersten drei Brillouin-Zonen des Quadratgitters mit der Gitterkonstanten $a$. Die Punkte sind reziproke
+              Gittervektoren im Abstand $2\pi/a$. Die erste Zone (blau) ist ein Quadrat, die zweite (rot) besteht aus vier Dreiecken, die dritte (ohne
+              Füllung) aus acht kleineren. Alle drei haben dieselbe Fläche $(2\pi/a)^2$.</figcaption>
+          </figure>
+
+          <p>Für Wellen in einem Gitter sind $\vec k$ und $\vec k + \vec G$ gleichwertig: An den Gitterpunkten nimmt
+            $\mathrm{e}^{\mathrm{i}(\vec k + \vec G)\cdot\vec T}$ dieselben Werte an wie $\mathrm{e}^{\mathrm{i}\vec k\cdot\vec T}$. Deshalb genügt es,
+            alle Wellenvektoren in der ersten Brillouin-Zone anzugeben. Das nutzt die Festkörperphysik bei Gitterschwingungen und bei den Elektronen
+            in Kristallen.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Gitterkonstante von Kupfer aus der Dichte</h3>
+            <p>Kupfer ist kubisch flächenzentriert. Berechne die Gitterkonstante, den Abstand nächster Nachbarn und die Zahl der Atome je Kubikmeter.</p>
+            <p><strong>Gegeben:</strong> Dichte $\varrho = 8{,}96\,\mathrm{g/cm^3}$; molare Masse $M = 63{,}55\,\mathrm{g/mol}$;
+              $N_A = 6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}}$; 4 Atome je konventioneller Zelle.<br>
+              <strong>Gesucht:</strong> $a$, Nachbarabstand, Teilchendichte $n$.</p>
+            <ol class="schritte">
+              <li>
+                <p><strong>Masse einer Zelle</strong> = Dichte mal Volumen:</p>
+                $$ \frac{4M}{N_A} = \varrho\,a^3 \quad\Rightarrow\quad a^3 = \frac{4M}{\varrho N_A} = \frac{4 \cdot 63{,}55\,\mathrm{g/mol}}{8{,}96\,\mathrm{g/cm^3} \cdot 6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}}} = 4{,}711 \cdot 10^{-23}\,\mathrm{cm^3} . $$
+              </li>
+              <li>
+                <p><strong>Gitterkonstante:</strong></p>
+                $$ a = \sqrt[3]{4{,}711 \cdot 10^{-23}\,\mathrm{cm^3}} = 3{,}612 \cdot 10^{-8}\,\mathrm{cm} = 3{,}61\,\text{Å} . $$
+              </li>
+              <li>
+                <p><strong>Nachbarabstand</strong> längs der Flächendiagonale:</p>
+                $$ \frac{a}{\sqrt2} = \frac{3{,}612\,\text{Å}}{1{,}414} = 2{,}55\,\text{Å} . $$
+                <p>Berührende Kugeln hätten den Radius $1{,}28\,\text{Å}$.</p>
+              </li>
+              <li>
+                <p><strong>Teilchendichte:</strong></p>
+                $$ n = \frac{4}{a^3} = \frac{4}{4{,}711 \cdot 10^{-29}\,\mathrm{m^3}} = 8{,}49 \cdot 10^{28}\,\mathrm{m^{-3}} . $$
+              </li>
+              <li>
+                <p><strong>Einheitencheck:</strong> $(\mathrm{g/mol})/(\mathrm{g/cm^3} \cdot \mathrm{mol^{-1}}) = \mathrm{cm^3}$; die dritte Wurzel gibt eine Länge.</p>
+              </li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> $a = 3{,}61\,\text{Å}$, das ist der Wert aus Röntgenmessungen. Der Atomabstand von
+              $2{,}55\,\text{Å}$ liegt im typischen Bereich von 2 bis 3&nbsp;Å. Jedes Kupferatom gibt ein Leitungselektron ab, $8{,}5 \cdot 10^{28}$
+              je Kubikmeter ist also auch die Dichte der freien Elektronen im Kupfer.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Das reziproke Gitter des bcc-Gitters</h3>
+            <p>Berechne aus den primitiven Vektoren des kubisch raumzentrierten Gitters die Vektoren des reziproken Gitters und bestimme dessen Typ.</p>
+            <p><strong>Gegeben:</strong> $\vec a_1 = \tfrac a2(-1, 1, 1)$, $\vec a_2 = \tfrac a2(1, -1, 1)$, $\vec a_3 = \tfrac a2(1, 1, -1)$.<br>
+              <strong>Gesucht:</strong> $V_Z$, $\vec b_1, \vec b_2, \vec b_3$, Gittertyp.</p>
+            <ol class="schritte">
+              <li>
+                <p><strong>Kreuzprodukt:</strong></p>
+                $$ \vec a_2 \times \vec a_3 = \frac{a^2}{4}\,(1, -1, 1) \times (1, 1, -1) = \frac{a^2}{4}\,\bigl((-1)(-1) - 1\cdot1,\; 1\cdot1 - 1\cdot(-1),\; 1\cdot1 - (-1)\cdot1\bigr) = \frac{a^2}{4}\,(0, 2, 2) . $$
+              </li>
+              <li>
+                <p><strong>Volumen der primitiven Zelle:</strong></p>
+                $$ V_Z = \vec a_1 \cdot (\vec a_2 \times \vec a_3) = \frac a2(-1, 1, 1) \cdot \frac{a^2}{4}(0, 2, 2) = \frac{a^3}{8} \cdot 4 = \frac{a^3}{2} . $$
+                <p>Das passt: Der Würfel $a^3$ enthält zwei Gitterpunkte.</p>
+              </li>
+              <li>
+                <p><strong>Erster reziproker Vektor:</strong></p>
+                $$ \vec b_1 = \frac{2\pi}{a^3/2} \cdot \frac{a^2}{4}(0, 2, 2) = \frac{2\pi}{a}(0, 1, 1) . $$
+                <p>Ebenso (zyklisch) $\vec b_2 = \tfrac{2\pi}{a}(1, 0, 1)$ und $\vec b_3 = \tfrac{2\pi}{a}(1, 1, 0)$.</p>
+              </li>
+              <li>
+                <p><strong>Probe:</strong> $\vec a_1 \cdot \vec b_1 = \tfrac a2 \cdot \tfrac{2\pi}{a}\,(0 + 1 + 1) = 2\pi$ und
+                  $\vec a_2 \cdot \vec b_1 = \tfrac a2 \cdot \tfrac{2\pi}{a}\,(0 - 1 + 1) = 0$.</p>
+              </li>
+              <li>
+                <p><strong>Gittertyp:</strong> Die $\vec b_i$ haben genau die Form der primitiven fcc-Vektoren $\tfrac{A}{2}(0, 1, 1)$ usw. mit
+                  $A/2 = 2\pi/a$, also $A = 4\pi/a$.</p>
+              </li>
+              <li>
+                <p><strong>Einheitencheck:</strong> $\vec b_i$ hat die Einheit 1/Länge; $V_Z^* = (2\pi)^3/V_Z = 2(2\pi)^3/a^3$ ebenso 1/Länge³.</p>
+              </li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Das reziproke Gitter von bcc ist fcc mit der Würfelkante $4\pi/a$. Kontrolle über das
+              Volumen: Die fcc-Zelle $(4\pi/a)^3$ enthält vier Punkte, also hat die primitive Zelle $(4\pi/a)^3/4 = 16\pi^3/a^3 = 2(2\pi)^3/a^3$. Das ist
+              genau $(2\pi)^3/V_Z$. Umgekehrt ist das reziproke Gitter von fcc ein bcc-Gitter.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Netzebenen im Silizium</h3>
+            <p>Silizium hat Diamantstruktur. Bestimme die Millerschen Indizes einer Ebene durch die Achsenpunkte $a$, $2a$ und $3a$, die Abstände der
+              Ebenen (111), (220) und (400) und ihre Bragg-Winkel für Kupfer-Kα-Strahlung. (220) und (400) sind keine Millerschen Indizes im
+              engeren Sinn, denn sie haben einen gemeinsamen Teiler. Man schreibt so die Reflexe zweiter bzw. vierter Ordnung der Scharen (110)
+              und (100) und behandelt sie wie Ebenen mit halbem bzw. viertel Abstand; die Formel für $d_{hkl}$ gilt dann unverändert.</p>
+            <p><strong>Gegeben:</strong> $a = 5{,}431\,\text{Å}$; $\lambda = 1{,}541\,\text{Å}$; Bragg-Bedingung erster Ordnung
+              $2d\sin\theta = \lambda$.<br>
+              <strong>Gesucht:</strong> $(hkl)$ der Ebene, $d_{111}$, $d_{220}$, $d_{400}$ und die Winkel $\theta$.</p>
+            <ol class="schritte">
+              <li>
+                <p><strong>Millersche Indizes:</strong> Schnittpunkte $1, 2, 3$, Kehrwerte $1, \tfrac12, \tfrac13$, mal 6: $(632)$.</p>
+              </li>
+              <li>
+                <p><strong>Abstände:</strong></p>
+                $$ d_{111} = \frac{5{,}431\,\text{Å}}{\sqrt3} = 3{,}136\,\text{Å}, \qquad d_{220} = \frac{5{,}431\,\text{Å}}{\sqrt8} = 1{,}920\,\text{Å}, \qquad d_{400} = \frac{5{,}431\,\text{Å}}{4} = 1{,}358\,\text{Å} . $$
+              </li>
+              <li>
+                <p><strong>Bragg-Winkel:</strong> $\sin\theta = \lambda/(2d)$:</p>
+                $$ \theta_{111} = \arcsin\frac{1{,}541}{6{,}272} = 14{,}2^\circ, \qquad \theta_{220} = \arcsin\frac{1{,}541}{3{,}840} = 23{,}7^\circ, \qquad \theta_{400} = \arcsin\frac{1{,}541}{2{,}716} = 34{,}6^\circ . $$
+              </li>
+              <li>
+                <p><strong>Einheitencheck:</strong> $d$ hat die Einheit von $a$; im Bruch $\lambda/(2d)$ kürzt sich Å.</p>
+              </li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Ebenen (111) liegen am weitesten auseinander und reflektieren unter dem kleinsten
+              Winkel. Bei einem Silizium-Pulver liegen die Reflexe also bei $2\theta = 28{,}4^\circ$, $47{,}3^\circ$ und $69{,}1^\circ$. Im Pulverdiagramm von Silizium ist
+              (111) die stärkste Linie. Reflexe wie (100) oder (200) fehlen, weil sich die Wellen der
+              Atome in der Diamantstruktur dort gegenseitig auslöschen. Erlaubt sind nur Indizes, die alle ungerade sind, oder alle gerade mit
+              durch 4 teilbarer Summe $h + k + l$; (111), (220) und (400) erfüllen das, (200) nicht.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Gitterkonstanten in Å ($1\,\text{Å} = 10^{-10}\,\mathrm{m}$), $N_A = 6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}}$. Kugeln auf Gitterplätzen sind
+            gleich groß und berühren ihre nächsten Nachbarn, wenn nichts anderes gesagt ist.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1: Millersche Indizes
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>In einem kubischen Kristall mit $a = 4{,}00\,\text{Å}$ schneiden Ebenen die Achsen an den folgenden Stellen (in Einheiten von $a$):</p>
+            <ol type="a">
+              <li>bei 1, 1 und 1;</li>
+              <li>bei 2 auf der $x$-Achse, parallel zu $y$ und $z$;</li>
+              <li>bei 1 und 2 auf $x$ und $y$, parallel zu $z$;</li>
+              <li>bei $-1$, 1 und $\tfrac12$.</li>
+            </ol>
+            <p>Bestimme jeweils die Millerschen Indizes und den Abstand benachbarter Ebenen der Schar.</p>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> Kehrwerte $1, 1, 1$: $(111)$, $d = 4{,}00\,\text{Å}/\sqrt3 = 2{,}31\,\text{Å}$.</p>
+              <p><strong>Teil b:</strong> Kehrwerte $\tfrac12, 0, 0$, mal 2: $(100)$, $d = 4{,}00\,\text{Å}$. Die Ebene durch $x = 2a$ gehört zur selben
+                Schar wie die durch $x = a$.</p>
+              <p><strong>Teil c:</strong> Kehrwerte $1, \tfrac12, 0$, mal 2: $(210)$, $d = 4{,}00\,\text{Å}/\sqrt5 = 1{,}79\,\text{Å}$.</p>
+              <p><strong>Teil d:</strong> Kehrwerte $-1, 1, 2$: $(\bar112)$, $d = 4{,}00\,\text{Å}/\sqrt6 = 1{,}63\,\text{Å}$.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2: Wolfram
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Wolfram kristallisiert kubisch raumzentriert, seine Dichte ist $19{,}25\,\mathrm{g/cm^3}$, die molare Masse $183{,}8\,\mathrm{g/mol}$.</p>
+            <ol type="a">
+              <li>Berechne die Gitterkonstante und den Abstand nächster Nachbarn.</li>
+              <li>Wie viele Atome enthält ein Würfel von $1\,\mathrm{mm}$ Kantenlänge?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> Zwei Atome je Würfel:</p>
+              $$ a^3 = \frac{2 \cdot 183{,}8\,\mathrm{g/mol}}{19{,}25\,\mathrm{g/cm^3} \cdot 6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}}} = 3{,}171 \cdot 10^{-23}\,\mathrm{cm^3}, \qquad a = 3{,}17\,\text{Å} . $$
+              <p>Die nächsten Nachbarn sitzen längs der halben Raumdiagonale: $a\sqrt3/2 = 2{,}74\,\text{Å}$.</p>
+              <p><strong>Teil b:</strong> $1\,\mathrm{mm^3} = 10^{-3}\,\mathrm{cm^3}$ enthält $10^{-3}/3{,}171 \cdot 10^{-23} = 3{,}15 \cdot 10^{19}$ Zellen,
+                also $6{,}3 \cdot 10^{19}$ Atome. Probe: $19{,}25\,\mathrm{mg}$ Wolfram sind $1{,}047 \cdot 10^{-4}\,\mathrm{mol}$, mal $N_A$ ebenfalls
+                $6{,}3 \cdot 10^{19}$.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3: Graphen
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>In Graphen bilden die Kohlenstoffatome ein ebenes Wabenmuster aus regelmäßigen Sechsecken mit dem Atomabstand $1{,}42\,\text{Å}$.</p>
+            <ol type="a">
+              <li>Zeige, dass die Wabe selbst kein Bravais-Gitter ist. Welches Gitter und welche Basis beschreiben sie?</li>
+              <li>Berechne die Gitterkonstante und die Fläche der primitiven Zelle.</li>
+              <li>Wie viele Atome sitzen auf einem Quadratzentimeter, und wie viel wiegt ein Quadratmeter Graphen ($M = 12{,}01\,\mathrm{g/mol}$)?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> Die Atome haben zwei verschiedene Umgebungen: Bei der einen Hälfte zeigen die drei Bindungen nach oben links,
+                oben rechts und unten, bei der anderen genau umgekehrt. Verschiebt man das Muster um den Vektor von einem Atom zu seinem Nachbarn, landet
+                es nicht auf sich selbst. Die Wabe ist ein hexagonales Gitter mit einer Basis aus zwei Atomen.</p>
+              <p><strong>Teil b:</strong> Gleichwertige Atome sind die übernächsten Nachbarn. Ihr Abstand ist die Gitterkonstante,
+                $a = \sqrt3 \cdot 1{,}42\,\text{Å} = 2{,}46\,\text{Å}$. Die Raute aus zwei Vektoren der Länge $a$ unter $60^\circ$ hat die Fläche
+                $\tfrac{\sqrt3}{2}a^2 = 5{,}24\,\text{Å}^2$.</p>
+              <p><strong>Teil c:</strong> Zwei Atome je $5{,}24 \cdot 10^{-16}\,\mathrm{cm^2}$, also $3{,}82 \cdot 10^{15}$ Atome je Quadratzentimeter.
+                Je Quadratmeter $3{,}82 \cdot 10^{19}$ Atome mit je $12{,}01\,\mathrm{g/mol}/N_A = 1{,}99 \cdot 10^{-23}\,\mathrm{g}$, zusammen
+                $0{,}76\,\mathrm{mg}$. Ein Quadratmeter dieser einen Atomlage wiegt weniger als ein Milligramm.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4: Netzebenen im orthorhombischen Gitter
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Ein orthorhombisch primitives Gitter hat die Basisvektoren $\vec a_1 = a\,\hat e_x$, $\vec a_2 = b\,\hat e_y$, $\vec a_3 = c\,\hat e_z$.</p>
+            <ol type="a">
+              <li>Berechne die Basisvektoren des reziproken Gitters.</li>
+              <li>Leite daraus eine Formel für $d_{hkl}$ her.</li>
+              <li>Berechne $d_{111}$ für $a = 3$, $b = 4$, $c = 5\,\text{Å}$. Prüfe, dass sich für $a = b = c$ die kubische Formel ergibt.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $V_Z = abc$, $\vec a_2 \times \vec a_3 = bc\,\hat e_x$, also $\vec b_1 = \tfrac{2\pi}{a}\hat e_x$. Ebenso
+                $\vec b_2 = \tfrac{2\pi}{b}\hat e_y$ und $\vec b_3 = \tfrac{2\pi}{c}\hat e_z$.</p>
+              <p><strong>Teil b:</strong> $\vec G_{hkl} = 2\pi\,(h/a,\, k/b,\, l/c)$ und $d = 2\pi/|\vec G|$:</p>
+              $$ \frac{1}{d_{hkl}^2} = \frac{h^2}{a^2} + \frac{k^2}{b^2} + \frac{l^2}{c^2} . $$
+              <p><strong>Teil c:</strong> $1/d^2 = (1/9 + 1/16 + 1/25)\,\text{Å}^{-2} = 0{,}2136\,\text{Å}^{-2}$, also $d_{111} = 2{,}16\,\text{Å}$. Mit
+                $a = b = c$ wird $1/d^2 = (h^2 + k^2 + l^2)/a^2$, die kubische Formel.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5: Wann passt ein Kation in die Lücke?
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>In einem Ionenkristall berühren sich Kation (Radius $r_+$) und Anion (Radius $r_-$, größer). Eine Struktur ist stabil, solange sich die
+              Anionen untereinander nicht berühren, denn sonst stoßen sie sich ab, bevor die Kationen ihre Nachbarn erreichen.</p>
+            <ol type="a">
+              <li>In der CsCl-Struktur sitzt das Kation in der Mitte eines Würfels aus acht Anionen. Zeige, dass sich die Anionen berühren, wenn
+                $r_+/r_- = \sqrt3 - 1$.</li>
+              <li>Zeige ebenso für die NaCl-Struktur (Kation im Oktaeder aus sechs Anionen) den Grenzwert $\sqrt2 - 1$ und für die Zinkblende (Kation im
+                Tetraeder aus vier Anionen) den Grenzwert $\sqrt{3/2} - 1$.</li>
+              <li>Mit $r(\mathrm{Na^+}) = 1{,}02\,\text{Å}$ und $r(\mathrm{Cl^-}) = 1{,}81\,\text{Å}$: Welche Struktur erwartest du für NaCl? Wie groß ist dann
+                die Gitterkonstante?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> Würfelkante $a$. Kation und Anion berühren sich längs der halben Raumdiagonale, $r_+ + r_- = a\sqrt3/2$.
+                Benachbarte Anionen sitzen auf einer Kante, sie berühren sich bei $2r_- = a$. Beides zusammen gibt $r_+ + r_- = \sqrt3\,r_-$, also
+                $r_+/r_- = \sqrt3 - 1 = 0{,}732$. Darunter klappert das Kation in seiner Lücke, und eine Struktur mit weniger Nachbarn wird günstiger.</p>
+              <p><strong>Teil b:</strong> NaCl: Kation und Anion berühren sich längs der Würfelkante, $r_+ + r_- = a/2$. Die Anionen sitzen auf einem
+                fcc-Untergitter und berühren sich längs der Flächendiagonale bei $4r_- = a\sqrt2$. Also $r_+ + r_- = \sqrt2\,r_-$ und
+                $r_+/r_- = \sqrt2 - 1 = 0{,}414$. Zinkblende: Kation und Anion berühren sich längs einer Viertel-Raumdiagonale,
+                $r_+ + r_- = a\sqrt3/4$. Die Anionen bilden wieder ein fcc-Gitter, $4r_- = a\sqrt2$. Dann
+                $r_+ + r_- = \tfrac{\sqrt3}{4} \cdot 2\sqrt2\,r_- = \sqrt{3/2}\,r_-$ und $r_+/r_- = \sqrt{3/2} - 1 = 0{,}225$.</p>
+              <p><strong>Teil c:</strong> $r_+/r_- = 1{,}02/1{,}81 = 0{,}56$ liegt zwischen 0,414 und 0,732: NaCl-Struktur. Die Ionen berühren sich längs
+                der Kante, $a = 2(1{,}02 + 1{,}81)\,\text{Å} = 5{,}66\,\text{Å}$. Gemessen sind $5{,}64\,\text{Å}$. Die Radien sind aus vielen Kristallen
+                gemittelt, die Übereinstimmung ist also gut.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6: Die ideale hexagonale Packung
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>In der hcp-Struktur liegen Kugeln vom Radius $r$ in dichten Schichten, Folge ABAB… Die Gitterkonstante in der Schicht ist $a = 2r$, die
+              Höhe der hexagonalen Zelle $c$ umfasst zwei Schichten.</p>
+            <ol type="a">
+              <li>Eine Kugel der Schicht B liegt in der Mulde über drei sich berührenden Kugeln der Schicht A. Zeige, dass der Schichtabstand
+                $a\sqrt{2/3}$ beträgt und daher $c/a = \sqrt{8/3}$.</li>
+              <li>Berechne die Packungsdichte. Die Zelle aus $\vec a_1$, $\vec a_2$ (Winkel $120^\circ$) und $\vec a_3 = c\,\hat e_z$ enthält zwei Atome.</li>
+              <li>Magnesium hat $a = 3{,}21\,\text{Å}$ und $c = 5{,}21\,\text{Å}$, Zink $a = 2{,}66\,\text{Å}$ und $c = 4{,}95\,\text{Å}$. Wie gut sind
+                beide durch dicht gepackte Kugeln beschrieben?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> Die Mittelpunkte der drei A-Kugeln bilden ein gleichseitiges Dreieck mit der Seite $a$. Der Fußpunkt der B-Kugel
+                liegt im Schwerpunkt, im Abstand $a/\sqrt3$ von jeder Ecke. Die B-Kugel berührt alle drei, ihr Mittelpunkt ist von jedem A-Mittelpunkt $a$
+                entfernt. Mit Pythagoras ist die Höhe</p>
+              $$ h = \sqrt{a^2 - \frac{a^2}{3}} = a\sqrt{\frac23}, \qquad c = 2h = a\sqrt{\frac83} = 1{,}633\,a . $$
+              <p><strong>Teil b:</strong> Grundfläche der Zelle $\tfrac{\sqrt3}{2}a^2$, Volumen $\tfrac{\sqrt3}{2}a^2 c = \tfrac{\sqrt3}{2}a^3\sqrt{8/3} = \sqrt2\,a^3$.
+                Zwei Kugeln mit $r = a/2$ haben das Volumen $2 \cdot \tfrac43\pi\,\tfrac{a^3}{8} = \tfrac{\pi}{3}a^3$. Packungsdichte
+                $\tfrac{\pi}{3\sqrt2} = 0{,}740$, genau wie fcc.</p>
+              <p><strong>Teil c:</strong> Magnesium: $c/a = 1{,}623$, nur 0,6&nbsp;% unter dem Idealwert, fast perfekte Kugeln. Zink: $c/a = 1{,}86$, 14&nbsp;%
+                darüber. Die Schichten liegen weiter auseinander, als Kugeln es verlangen; die Bindung in der Schicht ist stärker als zwischen den
+                Schichten. Zink ist deshalb nur näherungsweise eine Kugelpackung.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

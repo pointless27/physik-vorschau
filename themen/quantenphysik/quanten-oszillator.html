@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Der quantenmechanische Oszillator</title>
+  <meta name="description" content="Der harmonische Oszillator in der Quantenmechanik: gleich weit entfernte Energieniveaus, Nullpunktsenergie, Leiteroperatoren, Hermite-Funktionen, kohärente Zustände und Molekülschwingungen.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "ω": "Kreisfrequenz des Oszillators",
+        "m": "Masse des Teilchens",
+    "x": "Ort (Auslenkung aus der Ruhelage)",
+    "y": "dimensionsloser Ort, y = x/b",
+    "p": "Impuls",
+    "V": "potentielle Energie (Potential)",
+    "H": "Hamiltonoperator (Energieoperator)",
+    "E": "Energie",
+    "E_n": "Energie des n-ten Zustands",
+    "E_0": "Nullpunktsenergie, Energie des Grundzustands",
+    "n": "Quantenzahl, Nummer des Zustands",
+    "N": "Besetzungszahloperator bzw. Gesamtquantenzahl im 3D-Oszillator",
+    "b": "Oszillatorlänge, b = √(ħ/(mω))",
+    "a": "Absteigeoperator",
+        "φ_n": "Eigenfunktion des n-ten Zustands",
+    "φ_0": "Eigenfunktion des Grundzustands",
+    "H_n": "Hermite-Polynom n-ten Grades",
+    "Q": "dimensionsloser Ortsoperator",
+    "P": "dimensionsloser Impulsoperator",
+    "α": "komplexer Eigenwert des Absteigeoperators (kohärenter Zustand)",
+    "c_n": "Entwicklungskoeffizient des Zustands nach den |n⟩",
+    "t": "Zeit",
+    "T": "Schwingungsdauer bzw. Temperatur",
+    "x_0": "Amplitude der Schwingung bzw. klassischer Umkehrpunkt",
+    "w": "klassische Aufenthaltswahrscheinlichkeit",
+    "D": "Federkonstante bzw. Dissoziationsenergie",
+    "k_B": "Boltzmann-Konstante",
+    "k": "Federkonstante",
+    "μ": "reduzierte Masse des Moleküls",
+    "c": "Lichtgeschwindigkeit im Vakuum",
+    "ν": "Frequenz bzw. Wellenzahl",
+    "λ": "Wellenlänge",
+    "π": "Kreiszahl",
+    "F": "Rückstellkraft",
+    "Z": "Zustandssumme",
+    "h": "Plancksche Konstante",
+    "q": "Hilfsgröße q = e^(−x) in der geometrischen Reihe",
+    "z": "dritte Ortskoordinate",
+    "φ": "Eigenfunktion (Ansatz in der Potenzreihe)",
+    "φ_4": "Eigenfunktion des Zustands n = 4",
+    "φ_nx": "Eigenfunktion in x-Richtung",
+    "φ_ny": "Eigenfunktion in y-Richtung",
+    "φ_nz": "Eigenfunktion in z-Richtung",
+    "ϵ": "dimensionslose Energie ε = E/(ħω)",
+    "ψ": "Wellenfunktion",
+    "ρ": "Dichteoperator des thermischen Zustands",
+    "P_n": "Wahrscheinlichkeit, n Quanten zu finden",
+        "u": "atomare Masseneinheit bzw. Hilfsfunktion im Potenzreihenansatz",
+        "m_e": "Masse des Elektrons"
+  }
+  </script>
+</head>
+<body data-thema="quanten-oszillator">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Der quantenmechanische Oszillator</h1>
+        <p class="untertitel">Warum auch das ruhigste Pendel der Welt nie ganz stillsteht und warum seine Energie nur in gleich großen Stufen wächst.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Zieh an einem Gewicht, das an einer Feder hängt, und lass los. Es schwingt auf und ab, immer um dieselbe Ruhelage. Je weiter du es auslenkst, desto stärker zieht
+            die Feder zurück. Solche Schwingungen findest du überall: bei der Schaukel, der Stimmgabel, der Saite einer Gitarre. Auch jedes Atom in einem Molekül oder in einem Kristall wackelt so um seinen Platz, gehalten von den Kräften seiner Nachbarn. In der
+            Mechanik nennt man das einen <strong>harmonischen Oszillator</strong>. Er ist der wichtigste Fall der ganzen Physik, weil sich fast jede kleine Schwingung um eine stabile
+            Ruhelage so beschreiben lässt.</p>
+
+          <p>Klassisch kann das Gewicht jede Energie haben, von null (es hängt still) bis beliebig groß. Für ein Atom ist das anders. Auch seine
+            <a href="materiewellen.html">Materiewelle</a> sitzt in einer Mulde, deren Form eine Parabel ist: Je weiter weg von der Ruhelage, desto höher die Energie. Wie bei jedem
+            <a href="potentialtopf.html">eingesperrten Teilchen</a> passen nur bestimmte Wellen in die Mulde, und jede gehört zu einer festen Energie (Abb. 1).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 460 300" role="img" aria-label="Parabelförmiges Potential mit vier gleich weit auseinander liegenden Energieniveaus. Auf jedem Niveau die Wellenfunktion: der Grundzustand ohne Knoten, darüber Zustände mit einem, zwei und drei Knoten. Die Wellen reichen ein Stück über die Parabel hinaus."><path class="achse" d="M16 270 L364 270"/><path class="achse" d="M190 270 L190 18"/><text x="370" y="284" class="klein" text-anchor="middle">x</text><text x="190" y="284" class="klein" text-anchor="middle">0</text><polyline class="kurve kupfer" points="18.9,26.3 30.3,57.7 41.7,87.0 53.1,114.1 64.5,139.0 70.2,150.6 81.6,172.3 93.0,191.8 104.4,209.1 115.9,224.2 121.6,231.0 133.0,242.9 138.7,248.1 144.4,252.7 155.8,260.3 167.2,265.7 172.9,267.6 178.6,268.9 184.3,269.7 190.0,270.0 195.7,269.7 201.4,268.9 207.1,267.6 212.8,265.7 224.2,260.3 235.6,252.7 241.3,248.1 247.0,242.9 258.4,231.0 264.1,224.2 275.5,209.1 281.3,200.7 292.7,182.3 304.1,161.7 315.5,139.0 326.9,114.1 338.3,87.0 349.7,57.7 361.1,26.3"/><text x="331" y="18" class="klein kupfer">V(x)</text><path class="hilfslinie" d="M16 242 L364 242"/><polyline class="kurve blau" points="16.0,241.7 47.9,240.9 62.4,240.0 82.7,237.9 105.9,234.0 149.4,224.0 161.0,221.7 175.5,219.7 190.0,219.0 204.5,219.7 219.0,221.7 236.4,225.3 268.3,232.8 279.9,235.1 297.3,237.9 311.8,239.5 332.1,240.9 364.0,241.7"/><text x="376" y="246" class="klein">E₀ = ½ ħω</text><path class="hilfslinie" d="M16 186 L364 186"/><polyline class="kurve blau" points="16.0,187.1 30.5,188.0 53.7,190.8 71.1,194.1 108.8,203.1 120.4,205.0 132.0,205.7 143.6,204.9 149.4,203.8 158.1,201.4 166.8,198.0 175.5,193.9 201.6,179.6 213.2,174.0 221.9,170.6 227.7,168.9 236.4,167.1 242.2,166.5 250.9,166.3 262.5,167.4 274.1,169.5 300.2,175.9 320.5,180.2 337.9,182.8 349.5,184.0 364.0,184.9"/><text x="376" y="190" class="klein">E₁ = 3⁄2 ħω</text><path class="hilfslinie" d="M16 130 L364 130"/><polyline class="kurve blau" points="16.0,126.9 27.6,125.3 42.1,122.5 74.0,114.6 85.6,112.4 97.2,111.4 105.9,111.8 111.7,112.7 117.5,114.2 123.3,116.2 129.1,118.7 137.8,123.3 161.0,137.2 166.8,140.2 172.6,142.7 175.5,143.8 181.3,145.3 190.0,146.2 198.7,145.3 204.5,143.8 207.4,142.7 213.2,140.2 219.0,137.2 242.2,123.3 250.9,118.7 256.7,116.2 262.5,114.2 268.3,112.7 274.1,111.8 282.8,111.4 294.4,112.4 306.0,114.6 337.9,122.5 352.4,125.3 364.0,126.9"/><text x="376" y="134" class="klein">E₂ = 5⁄2 ħω</text><path class="hilfslinie" d="M16 74 L364 74"/><polyline class="kurve blau" points="16.0,80.6 50.8,89.2 59.5,90.9 71.1,92.0 79.8,91.5 88.5,89.7 94.3,87.7 100.1,85.2 108.8,80.4 129.1,67.6 137.8,63.0 146.5,59.9 149.4,59.3 155.2,58.8 163.9,60.0 169.7,62.0 178.4,66.4 198.7,79.8 207.4,84.7 216.1,88.0 224.8,89.2 230.6,88.7 233.5,88.1 242.2,85.0 250.9,80.4 271.2,67.6 279.9,62.8 285.7,60.3 291.5,58.3 300.2,56.5 308.9,56.0 320.5,57.1 329.2,58.8 364.0,67.4"/><text x="376" y="78" class="klein">E₃ = 7⁄2 ħω</text></svg>
+            <figcaption>Abb. 1: Ein Teilchen in einer parabelförmigen Mulde (rot). Auf jedem erlaubten Energieniveau ist die zugehörige Welle (blau) eingezeichnet. Die Niveaus
+              liegen gleich weit auseinander, und die Wellen ragen an den Rändern ein Stück über die Parabel hinaus.</figcaption>
+          </figure>
+
+          <p>Zwei Dinge fallen auf. Erstens liegen die Niveaus <strong>gleich weit auseinander</strong>. Beim Kasten wuchsen die Abstände nach oben, hier sind sie überall gleich groß,
+            und zwar genau so groß wie ein Energiequant der Schwingung, $\hbar\omega$. Ein Oszillator nimmt Energie also nur in solchen Portionen auf oder gibt sie so ab. Zweitens ist die tiefste Energie nicht null. Der Oszillator zittert
+            immer ein wenig, selbst am absoluten Nullpunkt der Temperatur. Diese <strong>Nullpunktsenergie</strong> beträgt genau ein halbes Quant, $\tfrac12\hbar\omega$. Sie
+            folgt aus der <a href="materiewellen.html#unschaerfe">Unschärferelation</a>: Läge das Teilchen ganz still in der Mitte, wären Ort und Impuls gleichzeitig scharf.</p>
+
+          <div class="alltag">
+            <span class="titel">Aus dem Alltag: Warum CO₂ die Wärme festhält</span>
+            <p>Ein Molekül wie Kohlendioxid ist ein winziges Federsystem: Die Atome schwingen gegeneinander. Jede Schwingungsart hat ihre eigene Stufenleiter mit einem festen
+              Abstand $\hbar\omega$. Trifft Infrarotlicht (Wärmestrahlung) ein, dessen Photonen genau diese Energie haben, wird es geschluckt und das Molekül springt eine Stufe
+              höher. Das Licht anderer Farben geht unbeeinflusst durch. Deshalb schlucken Treibhausgase die Wärmestrahlung der Erde nur bei ganz bestimmten Wellenlängen.</p>
+          </div>
+
+          <p>Wie sehen die Wellen aus? Im Grundzustand ist es eine einzige glockenförmige Welle, die mit nichts als der Mulde zusammenpasst: Sie ist in der Mitte am größten und reicht
+            ein Stück über die Grenzen hinaus, die für ein klassisches Teilchen mit dieser Energie gelten würden. Der Oszillator hält sich also mit einer gewissen Wahrscheinlichkeit
+            dort auf, wo er klassisch gar nicht hinkäme (Abb. 2, erstes Bild). Bei höheren Niveaus gibt es immer mehr Knoten, und bei sehr hohen Zuständen entspricht die Verteilung im Mittel
+            der klassischen: Ein schwingendes Pendel hält sich vor allem an den Umkehrpunkten auf, wo es langsam wird, und huscht durch die Mitte (Abb. 2, zweites Bild).</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe"><svg class="abb" viewBox="0 0 300 200" role="img" aria-label="Aufenthaltswahrscheinlichkeit im Grundzustand: eine Glocke, die über die klassischen Umkehrpunkte hinausreicht; gestrichelt die klassische Verteilung, die an den Umkehrpunkten ansteigt."><path class="achse" d="M20 170 L280 170"/><polygon class="flaeche" points="20.0,170.0 50.3,169.8 65.5,168.8 72.0,167.7 77.4,166.2 81.8,164.5 88.2,160.8 92.6,157.4 98.0,152.0 102.3,146.6 106.7,140.3 114.3,127.2 129.4,98.2 135.9,87.7 140.2,82.4 142.4,80.4 146.8,77.8 150.0,77.2 153.2,77.8 157.6,80.4 159.8,82.4 164.1,87.7 170.6,98.2 186.8,129.2 193.3,140.3 197.7,146.6 202.0,152.0 207.4,157.4 211.7,160.8 218.2,164.5 222.6,166.2 228.0,167.7 234.5,168.8 249.7,169.8 280.0,170.0 20.0,170"/><polyline class="kurve blau" points="20.0,170.0 50.3,169.8 65.5,168.8 72.0,167.7 77.4,166.2 81.8,164.5 88.2,160.8 92.6,157.4 98.0,152.0 102.3,146.6 106.7,140.3 114.3,127.2 129.4,98.2 135.9,87.7 140.2,82.4 142.4,80.4 146.8,77.8 150.0,77.2 153.2,77.8 157.6,80.4 159.8,82.4 164.1,87.7 170.6,98.2 186.8,129.2 193.3,140.3 197.7,146.6 202.0,152.0 207.4,157.4 211.7,160.8 218.2,164.5 222.6,166.2 228.0,167.7 234.5,168.8 249.7,169.8 280.0,170.0"/><polyline class="kurve kupfer" stroke-dasharray="5 4" points="110.4,22.0 112.0,22.0 113.6,51.9 114.8,65.0 116.0,74.3 118.4,86.7 121.6,96.8 124.0,101.9 126.4,105.7 130.0,109.9 133.6,112.8 136.8,114.7 140.8,116.3 144.4,117.2 149.6,117.7 155.6,117.2 159.2,116.3 163.2,114.7 166.4,112.8 170.0,109.9 173.6,105.7 176.0,101.9 178.4,96.8 181.6,86.7 184.0,74.3 185.2,65.0 186.4,51.9 188.0,22.0 189.6,22.0"/><path class="hilfslinie" d="M109.4 170 L109.4 18"/><path class="hilfslinie" d="M190.6 170 L190.6 18"/><text x="150.0" y="186" class="klein" text-anchor="middle">x/b</text></svg><svg class="abb" viewBox="0 0 300 200" role="img" aria-label="Aufenthaltswahrscheinlichkeit im Zustand mit n gleich 10: schnell oszillierende Dichte, die im Mittel der gestrichelten klassischen Verteilung folgt."><path class="achse" d="M20 170 L280 170"/><polygon class="flaeche" points="20.0,169.7 23.2,169.3 26.5,168.3 29.8,166.1 31.9,163.6 34.1,159.8 35.2,157.3 37.3,150.7 39.5,141.8 42.8,123.4 49.2,74.4 51.4,59.8 53.6,50.3 54.7,48.2 55.8,48.3 56.8,50.8 57.9,55.7 59.0,63.1 61.2,84.4 66.6,150.5 68.8,166.6 69.8,169.7 70.9,169.3 72.0,165.2 73.1,157.8 78.5,102.0 79.6,94.8 80.7,91.3 81.8,91.9 82.8,96.6 85.0,116.2 88.2,154.1 89.3,163.3 90.4,168.8 91.5,169.8 92.6,166.3 93.7,158.7 98.0,112.5 99.1,105.0 100.2,101.8 101.2,103.4 102.3,109.7 106.7,156.8 107.8,165.4 108.8,169.7 109.9,168.9 111.0,163.3 115.3,117.8 116.4,109.9 117.5,106.6 118.6,108.5 119.7,115.4 124.0,161.8 125.1,168.3 126.2,169.9 127.3,166.1 128.3,157.7 131.6,121.6 132.7,113.0 133.8,109.0 134.8,110.4 135.9,116.9 140.2,162.8 141.3,168.8 142.4,169.7 143.5,165.1 144.6,156.0 147.8,120.0 148.9,112.3 150.0,109.6 151.1,112.3 152.2,120.0 155.4,156.0 156.5,165.1 157.6,169.7 158.7,168.8 159.8,162.8 164.1,116.9 165.2,110.4 166.2,109.0 167.3,113.0 168.4,121.6 171.7,157.7 172.7,166.1 173.8,169.9 174.9,168.3 176.0,161.8 180.3,115.4 181.4,108.5 182.5,106.6 183.6,109.9 184.7,117.8 189.0,163.3 190.1,168.9 191.2,169.7 192.3,165.4 193.3,156.8 197.7,109.7 198.8,103.4 199.8,101.8 200.9,105.0 202.0,112.5 206.3,158.7 207.4,166.3 208.5,169.8 209.6,168.8 210.7,163.3 211.8,154.1 215.0,116.2 217.2,96.6 218.2,91.9 219.3,91.3 220.4,94.8 221.5,102.0 226.9,157.8 228.0,165.2 229.1,169.3 230.2,169.7 231.2,166.6 233.4,150.5 238.8,84.4 241.0,63.1 242.1,55.7 243.2,50.8 244.2,48.3 245.3,48.2 246.4,50.3 248.6,59.8 250.8,74.4 257.2,123.4 260.5,141.8 262.7,150.7 264.8,157.3 265.9,159.8 268.1,163.6 270.2,166.1 273.5,168.3 276.8,169.3 280.0,169.7 280.0,170 20.0,170"/><polyline class="kurve blau" points="20.0,169.7 23.2,169.3 26.5,168.3 29.8,166.1 31.9,163.6 34.1,159.8 35.2,157.3 37.3,150.7 39.5,141.8 42.8,123.4 49.2,74.4 51.4,59.8 53.6,50.3 54.7,48.2 55.8,48.3 56.8,50.8 57.9,55.7 59.0,63.1 61.2,84.4 66.6,150.5 68.8,166.6 69.8,169.7 70.9,169.3 72.0,165.2 73.1,157.8 78.5,102.0 79.6,94.8 80.7,91.3 81.8,91.9 82.8,96.6 85.0,116.2 88.2,154.1 89.3,163.3 90.4,168.8 91.5,169.8 92.6,166.3 93.7,158.7 98.0,112.5 99.1,105.0 100.2,101.8 101.2,103.4 102.3,109.7 106.7,156.8 107.8,165.4 108.8,169.7 109.9,168.9 111.0,163.3 115.3,117.8 116.4,109.9 117.5,106.6 118.6,108.5 119.7,115.4 124.0,161.8 125.1,168.3 126.2,169.9 127.3,166.1 128.3,157.7 131.6,121.6 132.7,113.0 133.8,109.0 134.8,110.4 135.9,116.9 140.2,162.8 141.3,168.8 142.4,169.7 143.5,165.1 144.6,156.0 147.8,120.0 148.9,112.3 150.0,109.6 151.1,112.3 152.2,120.0 155.4,156.0 156.5,165.1 157.6,169.7 158.7,168.8 159.8,162.8 164.1,116.9 165.2,110.4 166.2,109.0 167.3,113.0 168.4,121.6 171.7,157.7 172.7,166.1 173.8,169.9 174.9,168.3 176.0,161.8 180.3,115.4 181.4,108.5 182.5,106.6 183.6,109.9 184.7,117.8 189.0,163.3 190.1,168.9 191.2,169.7 192.3,165.4 193.3,156.8 197.7,109.7 198.8,103.4 199.8,101.8 200.9,105.0 202.0,112.5 206.3,158.7 207.4,166.3 208.5,169.8 209.6,168.8 210.7,163.3 211.8,154.1 215.0,116.2 217.2,96.6 218.2,91.9 219.3,91.3 220.4,94.8 221.5,102.0 226.9,157.8 228.0,165.2 229.1,169.3 230.2,169.7 231.2,166.6 233.4,150.5 238.8,84.4 241.0,63.1 242.1,55.7 243.2,50.8 244.2,48.3 245.3,48.2 246.4,50.3 248.6,59.8 250.8,74.4 257.2,123.4 260.5,141.8 262.7,150.7 264.8,157.3 265.9,159.8 268.1,163.6 270.2,166.1 273.5,168.3 276.8,169.3 280.0,169.7"/><polyline class="kurve kupfer" stroke-dasharray="5 4" points="46.3,33.5 47.3,54.2 48.4,67.6 49.4,77.1 52.5,94.6 54.6,101.8 57.8,109.4 60.9,114.7 65.1,119.8 69.3,123.6 76.7,128.3 85.0,131.8 91.3,133.8 102.8,136.3 118.6,138.4 129.0,139.2 146.9,139.8 162.6,139.6 174.1,139.0 190.9,137.3 202.4,135.3 210.8,133.2 220.2,129.8 226.5,126.5 232.8,121.9 237.0,117.5 241.2,111.3 243.3,107.2 245.4,101.8 247.5,94.6 250.6,77.1 251.6,67.6 252.7,54.2 253.7,33.5"/><path class="hilfslinie" d="M43.6 170 L43.6 18"/><path class="hilfslinie" d="M256.4 170 L256.4 18"/><text x="150.0" y="186" class="klein" text-anchor="middle">x/b</text></svg></div>
+            <figcaption>Abb. 2: Aufenthaltswahrscheinlichkeit im Grundzustand (oben bzw. links) und im zehnten angeregten Zustand (unten bzw. rechts), gemessen in der Oszillatorlänge $b$. Gestrichelt: die klassische
+              Verteilung eines Pendels mit derselben Energie. Die senkrechten Linien sind die klassischen Umkehrpunkte. Beim Grundzustand liegt ein kleiner Teil der Fläche außerhalb davon, beim zehnten Zustand
+              folgt die Quantenverteilung im Mittel der klassischen.</figcaption>
+          </figure>
+
+          <p>Ein Alltagspendel hat etwa $10^{29}$ Energiequanten. Die Stufen sind für uns unsichtbar fein, und deshalb sieht seine Schwingung klassisch und kontinuierlich aus. Erst bei
+            Atomen und Molekülen, wo nur wenige Quanten im Spiel sind, wird die Körnigkeit spürbar.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Ein Teilchen in einer parabelförmigen Mulde hat Energien, die in gleich großen Stufen von $\hbar\omega$ aufsteigen. Die kleinste Energie ist ein halbes Quant und nicht
+              null: Der Oszillator ruht nie. Je höher das Niveau, desto mehr ähnelt die Quantenverteilung der klassischen.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="hamilton">Der Hamiltonoperator und die Oszillatorlänge</h2>
+          <p>Klassisch ist der Oszillator durch die lineare Rückstellkraft $F = -m\omega^2 x$ bestimmt, also durch das Potential $V(x) = \tfrac12 m\omega^2 x^2$. Quantenmechanisch lautet
+            der Energieoperator
+            $$ \hat H = \frac{\hat p^{\,2}}{2m} + \frac12 m\omega^2 \hat x^2 , \qquad \hat p = -\mathrm{i}\hbar\frac{\mathrm{d}}{\mathrm{d}x} . $$
+            Aus $\hbar$, $m$ und $\omega$ lässt sich genau eine Länge bilden, die <strong>Oszillatorlänge</strong> $b = \sqrt{\hbar/(m\omega)}$. Misst man den Ort in Einheiten von $b$ und den Impuls in Einheiten von $\hbar/b$,
+            verschwinden alle Konstanten. Mit $y = x/b$ ist $\hat Q = \hat x/b$ und $\hat P = (b/\hbar)\,\hat p = -\mathrm{i}\,\mathrm{d}/\mathrm{d}y$:</p>
+          $$ \hat H = \frac{\hbar\omega}{2}\left(\hat P^{\,2} + \hat Q^{\,2}\right) , \qquad [\hat Q, \hat P] = \mathrm{i} . $$
+          <p>Die Vorlesung erwartet ein rein diskretes Spektrum, denn das Potential wächst nach außen unbegrenzt, jede Lösung ist also gebunden. Je stärker die Krümmung der Parabel, desto größer die Energien.
+            Die Schrödingergleichung lässt sich auf zwei Wegen lösen: algebraisch mit Leiteroperatoren, ganz ohne Differentialgleichung, oder mit einem Potenzreihenansatz. Der algebraische Weg ist
+            kürzer und wird in der Quantenfeldtheorie ständig gebraucht, daher beginnen wir mit ihm.</p>
+
+          <h2 id="leiter">Leiteroperatoren und Spektrum</h2>
+          <p>Man faktorisiert den Hamiltonoperator, so wie man $Q^2 + P^2 = (Q + \mathrm{i}P)(Q - \mathrm{i}P)$ für Zahlen schreiben würde. Für die Operatoren bleibt dabei ein Rest, weil $\hat Q$ und $\hat P$ nicht vertauschen:</p>
+          $$ \hat a = \frac{1}{\sqrt 2}\left(\hat Q + \mathrm{i}\hat P\right) , \qquad \hat a^\dagger = \frac{1}{\sqrt 2}\left(\hat Q - \mathrm{i}\hat P\right) , \qquad [\hat a, \hat a^\dagger] = 1 , \qquad \hat H = \hbar\omega\left(\hat a^\dagger\hat a + \tfrac12\right) . $$
+          <p>Umgekehrt ist $\hat Q = (\hat a + \hat a^\dagger)/\sqrt 2$ und $\hat P = (\hat a - \hat a^\dagger)/(\sqrt 2\,\mathrm{i})$. In Ortsdarstellung ist $\hat a = \tfrac{1}{\sqrt 2}\left(y + \tfrac{\mathrm{d}}{\mathrm{d}y}\right)$ und $\hat a^\dagger = \tfrac{1}{\sqrt 2}\left(y - \tfrac{\mathrm{d}}{\mathrm{d}y}\right)$.
+            Beide Operatoren sind nicht hermitesch, sie sind aber zueinander adjungiert. Es genügt also, die Eigenwerte von $\hat N = \hat a^\dagger\hat a$ zu finden, der <strong>Besetzungszahl</strong>.
+            Das geht in vier Schritten:</p>
+          <ol>
+            <li><strong>Der Eigenwert ist nicht negativ.</strong> Aus $\hat N|\lambda\rangle = \lambda|\lambda\rangle$ folgt $\lambda = \langle\lambda|\hat a^\dagger\hat a|\lambda\rangle = \|\hat a|\lambda\rangle\|^2 \ge 0$.</li>
+            <li><strong>$\hat a^\dagger$ erhöht, $\hat a$ erniedrigt den Eigenwert um 1.</strong> Mit $\hat a\hat a^\dagger = 1 + \hat a^\dagger\hat a$ ist $\hat N\,\hat a^\dagger|\lambda\rangle = \hat a^\dagger(1 + \hat N)|\lambda\rangle = (\lambda + 1)\,\hat a^\dagger|\lambda\rangle$. Ebenso gilt $\hat N\,\hat a|\lambda\rangle = (\lambda - 1)\,\hat a|\lambda\rangle$.</li>
+            <li><strong>Die Leiter muss unten enden.</strong> Wiederholtes Anwenden von $\hat a$ würde irgendwann einen negativen Eigenwert liefern, was Schritt 1 verbietet. Das geht nur, wenn die Kette bei einem Zustand abbricht, für den $\hat a|\lambda - n\rangle = 0$ ist. Dann ist $0 = \hat a^\dagger\hat a|\lambda - n\rangle = (\lambda - n)|\lambda - n\rangle$, also $\lambda = n$.</li>
+            <li><strong>Folge.</strong> Die Eigenwerte von $\hat N$ sind genau die Zahlen $0, 1, 2, \dots$ und die Leiter beginnt mit dem Grundzustand $|0\rangle$, der $\hat a|0\rangle = 0$ erfüllt.</li>
+          </ol>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 380 290" role="img" aria-label="Leiter der Energieniveaus null bis vier. Der Aufsteigeoperator führt eine Stufe nach oben mit dem Faktor Wurzel aus n plus eins, der Absteigeoperator eine Stufe nach unten mit dem Faktor Wurzel aus n. Unter dem Grundzustand ist nichts mehr."><marker id="pfeil-abb3a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb3b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker><path class="achse" d="M90 250 L290 250"/><text x="80" y="254" class="klein" text-anchor="end">|0⟩</text><text x="300" y="254" class="klein">½ ħω</text><path class="achse" d="M90 204 L290 204"/><text x="80" y="208" class="klein" text-anchor="end">|1⟩</text><text x="300" y="208" class="klein">3⁄2 ħω</text><path class="achse" d="M90 158 L290 158"/><text x="80" y="162" class="klein" text-anchor="end">|2⟩</text><text x="300" y="162" class="klein">5⁄2 ħω</text><path class="achse" d="M90 112 L290 112"/><text x="80" y="116" class="klein" text-anchor="end">|3⟩</text><text x="300" y="116" class="klein">7⁄2 ħω</text><path class="achse" d="M90 66 L290 66"/><text x="80" y="70" class="klein" text-anchor="end">|4⟩</text><text x="300" y="70" class="klein">9⁄2 ħω</text><path class="kurve blau" d="M135 247 L135 209" marker-end="url(#pfeil-abb3a)"/><text x="125" y="231" class="klein blau" text-anchor="end">√1</text><path class="kurve kupfer" d="M245 207 L245 245" marker-end="url(#pfeil-abb3b)"/><text x="255" y="231" class="klein kupfer">√1</text><path class="kurve blau" d="M135 201 L135 163" marker-end="url(#pfeil-abb3a)"/><text x="125" y="185" class="klein blau" text-anchor="end">√2</text><path class="kurve kupfer" d="M245 161 L245 199" marker-end="url(#pfeil-abb3b)"/><text x="255" y="185" class="klein kupfer">√2</text><path class="kurve blau" d="M135 155 L135 117" marker-end="url(#pfeil-abb3a)"/><text x="125" y="139" class="klein blau" text-anchor="end">√3</text><path class="kurve kupfer" d="M245 115 L245 153" marker-end="url(#pfeil-abb3b)"/><text x="255" y="139" class="klein kupfer">√3</text><path class="kurve blau" d="M135 109 L135 71" marker-end="url(#pfeil-abb3a)"/><text x="125" y="93" class="klein blau" text-anchor="end">√4</text><path class="kurve kupfer" d="M245 69 L245 107" marker-end="url(#pfeil-abb3b)"/><text x="255" y="93" class="klein kupfer">√4</text><text x="135" y="44" class="klein blau" text-anchor="middle">a†</text><text x="245" y="44" class="klein kupfer" text-anchor="middle">a</text><path class="hilfslinie" d="M90 275 L290 275"/><text x="190" y="291" class="klein" text-anchor="middle">a|0⟩ = 0: hier endet die Leiter</text></svg>
+            <figcaption>Abb. 3: Die Leiter der Zustände. Der Aufsteigeoperator $\hat a^\dagger$ (blau) hebt um eine Stufe und liefert den Faktor $\sqrt{n+1}$, der Absteigeoperator $\hat a$ (rot) senkt um eine Stufe
+              mit dem Faktor $\sqrt n$. Beim Grundzustand liefert $\hat a$ null, die Leiter hat dort ihr unteres Ende.</figcaption>
+          </figure>
+
+          <p>Die Normierung folgt aus $\|\hat a^\dagger|n\rangle\|^2 = \langle n|\hat a\hat a^\dagger|n\rangle = n + 1$ und $\|\hat a|n\rangle\|^2 = n$. Damit ergibt sich alles:</p>
+          <div class="merkkasten">
+            <span class="titel">Spektrum des harmonischen Oszillators</span>
+            $$ E_n = \hbar\omega\left(n + \tfrac12\right) , \qquad \hat a^\dagger|n\rangle = \sqrt{n+1}\,|n+1\rangle , \qquad \hat a|n\rangle = \sqrt n\,|n-1\rangle , \qquad |n\rangle = \frac{(\hat a^\dagger)^n}{\sqrt{n!}}\,|0\rangle , \qquad n = 0, 1, 2, \dots $$
+          </div>
+          <p>Das Spektrum ist äquidistant mit Abstand $\hbar\omega$. Die Vorlesung bemerkt, dass die Niveaus damit weniger weit auseinanderrücken als beim Kasten, wo die Abstände wie $n$ wachsen. Der
+            Operator $\hat a^\dagger$ erzeugt ein Energiequant, $\hat a$ vernichtet eines. In der Quantenfeldtheorie wird genau diese Sprache für Photonen und Phononen benutzt.</p>
+
+          <h2 id="funktionen">Die Eigenfunktionen</h2>
+          <p>Der Grundzustand ist durch $\hat a|0\rangle = 0$ festgelegt. In Ortsdarstellung heißt das $(y + \mathrm{d}/\mathrm{d}y)\,\varphi_0(y) = 0$ mit der Lösung
+            $\varphi_0(y) = \pi^{-1/4}\,\mathrm{e}^{-y^2/2}$, einer Gaußfunktion. Die höheren Zustände entstehen durch wiederholtes Anwenden von $\hat a^\dagger$:</p>
+          <div class="merkkasten">
+            <span class="titel">Eigenfunktionen</span>
+            $$ \varphi_n(y) = \frac{1}{\sqrt{2^n\,n!\,\sqrt\pi}}\;H_n(y)\,\mathrm{e}^{-y^2/2} , \qquad y = \frac{x}{b} , \qquad H_0 = 1 , \quad H_1 = 2y , \quad H_2 = 4y^2 - 2 , \quad H_3 = 8y^3 - 12y . $$
+          </div>
+          <p>Hier ist $H_n$ das Hermite-Polynom $n$-ten Grades. Es erfüllt die Rekursion $H_{n+1} = 2yH_n - 2nH_{n-1}$ und die Differentialgleichung $H_n'' - 2yH_n' + 2nH_n = 0$. Als Funktion von $x$ kommt noch der Faktor $1/\sqrt b$ dazu,
+            damit $\int|\varphi_n|^2\,\mathrm{d}x = 1$ bleibt. Die Funktion $\varphi_n$ hat $n$ Nullstellen, und sie ist für gerades $n$ symmetrisch, für ungerades $n$ antisymmetrisch zum Ursprung (Abb. 4).
+            Die Funktionen sind orthonormal und bilden ein vollständiges System.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 400 320" role="img" aria-label="Die ersten fünf Eigenfunktionen des Oszillators untereinander. Der Grundzustand ist eine Glocke, jede höhere Funktion hat einen Knoten mehr und wechselt abwechselnd zwischen symmetrisch und antisymmetrisch."><path class="achse" d="M60 38 L380 38"/><path class="hilfslinie" d="M189.2 14 L189.2 62"/><path class="hilfslinie" d="M250.8 14 L250.8 62"/><polyline class="kurve blau" points="60.0,38.0 122.4,37.8 135.2,37.2 149.6,35.3 159.2,32.7 170.4,27.8 180.0,21.9 199.2,8.1 205.6,4.3 210.4,2.2 213.6,1.2 220.0,0.4 226.4,1.2 229.6,2.2 234.4,4.3 240.8,8.1 260.0,21.9 269.6,27.8 280.8,32.7 290.4,35.3 304.8,37.2 317.6,37.8 380.0,38.0"/><text x="52" y="42" class="klein" text-anchor="end">n = 0</text><path class="achse" d="M60 94 L380 94"/><path class="hilfslinie" d="M166.7 70 L166.7 118"/><path class="hilfslinie" d="M273.3 70 L273.3 118"/><polyline class="kurve blau" points="60.0,94.0 93.6,94.0 112.8,94.4 120.8,94.9 128.8,95.9 136.8,97.7 143.2,99.9 151.2,103.7 159.2,108.9 170.4,117.4 178.4,122.8 183.2,125.1 188.0,126.2 192.8,125.8 196.0,124.6 199.2,122.6 202.4,119.8 207.2,114.3 212.0,107.4 228.0,80.6 234.4,71.7 239.2,66.7 242.4,64.3 245.6,62.7 248.8,61.9 253.6,62.0 256.8,62.9 260.0,64.3 266.4,68.3 280.8,79.1 288.8,84.3 292.0,86.0 298.4,88.7 308.0,91.5 319.2,93.1 327.2,93.6 346.4,94.0 380.0,94.0"/><text x="52" y="98" class="klein" text-anchor="end">n = 1</text><path class="achse" d="M60 150 L380 150"/><path class="hilfslinie" d="M151.2 126 L151.2 174"/><path class="hilfslinie" d="M288.8 126 L288.8 174"/><polyline class="kurve blau" points="60.0,150.0 82.4,150.0 103.2,149.5 112.8,148.6 122.4,146.7 128.8,144.6 136.8,140.7 143.2,136.5 159.2,124.3 162.4,122.3 165.6,120.8 170.4,119.6 173.6,119.8 176.8,120.8 180.0,122.9 183.2,125.8 186.4,129.7 191.2,137.1 204.0,160.7 208.8,168.3 213.6,173.7 215.2,175.0 218.4,176.4 221.6,176.4 224.8,175.0 229.6,170.4 236.0,160.7 247.2,139.9 253.6,129.7 256.8,125.8 260.0,122.9 263.2,120.8 266.4,119.8 268.0,119.6 271.2,119.8 274.4,120.8 277.6,122.3 284.0,126.6 296.8,136.5 303.2,140.7 311.2,144.6 317.6,146.7 327.2,148.6 336.8,149.5 357.6,150.0 380.0,150.0"/><text x="52" y="154" class="klein" text-anchor="end">n = 2</text><path class="achse" d="M60 206 L380 206"/><path class="hilfslinie" d="M138.6 182 L138.6 230"/><path class="hilfslinie" d="M301.4 182 L301.4 230"/><polyline class="kurve blau" points="60.0,206.0 85.6,206.2 96.8,206.8 104.8,207.8 112.8,209.7 119.2,212.1 127.2,216.5 148.0,232.1 152.8,234.5 157.6,235.4 160.8,234.9 164.0,233.3 167.2,230.7 170.4,226.9 175.2,219.6 188.0,195.0 191.2,189.7 194.4,185.4 196.0,183.8 197.6,182.5 200.8,181.3 202.4,181.3 205.6,182.7 207.2,184.0 210.4,187.9 215.2,196.1 224.8,215.9 228.0,221.6 229.6,224.1 232.8,228.0 234.4,229.3 237.6,230.7 240.8,230.3 242.4,229.5 245.6,226.6 248.8,222.3 252.0,217.0 263.2,195.3 268.0,187.3 271.2,183.1 274.4,179.9 277.6,177.8 280.8,176.8 284.0,176.7 288.8,178.1 293.6,180.9 304.8,189.7 312.8,195.5 320.8,199.9 327.2,202.3 335.2,204.2 343.2,205.2 354.4,205.8 380.0,206.0"/><text x="52" y="210" class="klein" text-anchor="end">n = 3</text><path class="achse" d="M60 262 L380 262"/><path class="hilfslinie" d="M127.7 238 L127.7 286"/><path class="hilfslinie" d="M312.3 238 L312.3 286"/><polyline class="kurve blau" points="60.0,262.0 79.2,261.7 90.4,260.9 100.0,259.2 104.8,257.7 109.6,255.7 116.0,252.2 124.0,246.4 130.4,241.1 136.8,236.4 141.6,234.0 144.8,233.4 148.0,233.6 151.2,234.9 154.4,237.4 157.6,241.1 162.4,248.6 173.6,270.9 178.4,279.1 181.6,283.1 184.8,285.3 186.4,285.7 188.0,285.7 189.6,285.1 191.2,284.0 194.4,280.4 199.2,272.1 207.2,254.7 212.0,245.6 213.6,243.3 216.8,240.1 218.4,239.3 220.0,239.0 221.6,239.3 223.2,240.1 226.4,243.3 228.0,245.6 232.8,254.7 240.8,272.1 244.0,277.9 245.6,280.4 248.8,284.0 250.4,285.1 252.0,285.7 255.2,285.3 258.4,283.1 260.0,281.3 264.8,273.9 276.0,251.6 280.8,243.4 284.0,239.1 287.2,236.0 290.4,234.1 292.0,233.6 296.8,233.6 298.4,234.0 301.6,235.5 306.4,238.6 316.0,246.4 324.0,252.2 330.4,255.7 335.2,257.7 340.0,259.2 349.6,260.9 360.8,261.7 380.0,262.0"/><text x="52" y="266" class="klein" text-anchor="end">n = 4</text><text x="220.0" y="314" class="klein" text-anchor="middle">x/b</text><path class="hilfslinie" d="M220.0 8 L220.0 302"/></svg>
+            <figcaption>Abb. 4: Die Eigenfunktionen $\varphi_0$ bis $\varphi_4$ in Einheiten der Oszillatorlänge $b$. Jede Funktion hat einen Knoten mehr als die vorige. Die gestrichelten Linien sind
+              die klassischen Umkehrpunkte $\pm\sqrt{2n+1}\,b$ der jeweiligen Energie.</figcaption>
+          </figure>
+
+          <p>Wer lieber mit der Differentialgleichung rechnet: Der Ansatz $\varphi = u(y)\,\mathrm{e}^{-y^2/2}$ führt auf $u'' - 2yu' + 2(\epsilon - \tfrac12)u = 0$ mit $\epsilon = E/(\hbar\omega)$. Eine Potenzreihe in $y$ hat Koeffizienten
+            $c_{k+2} = \dfrac{2(k + \frac12 - \epsilon)}{(k+1)(k+2)}\,c_k$. Bricht sie nicht ab, wächst $u$ wie $\mathrm{e}^{y^2}$, und $\varphi$ ist nicht normierbar. Normierbar wird die Lösung nur, wenn die Reihe abbricht,
+            und das verlangt $\epsilon = n + \tfrac12$. Dasselbe Spektrum kommt heraus, aber man sieht anschaulich: Die Quantisierung entsteht aus der Forderung, dass die Welle im Unendlichen verschwindet.</p>
+
+          <h2 id="unschaerfe">Unschärfe und Nullpunktsenergie</h2>
+          <p>Mit $\hat Q = \sqrt{\hbar/(2m\omega)}\,(\hat a + \hat a^\dagger)$ und $\hat P = \sqrt{m\omega\hbar/2}\,(\hat a - \hat a^\dagger)/\mathrm{i}$ (jetzt dimensionsbehaftet, also Ort und Impuls selbst) lassen sich alle Erwartungswerte ohne Integral berechnen.
+            Weil $\hat a$ und $\hat a^\dagger$ den Zustand $|n\rangle$ in $|n \pm 1\rangle$ überführen, verschwinden $\langle x\rangle_n$ und $\langle p\rangle_n$. Für die Quadrate bleibt nur der Anteil
+            $\hat a^\dagger\hat a + \hat a\hat a^\dagger = 2\hat N + 1$ übrig, die Terme $\hat a^2$ und $\hat a^{\dagger 2}$ führen zu $|n \pm 2\rangle$ und tragen nichts bei:</p>
+          $$ (\Delta x)_n^2 = \langle x^2\rangle_n = \frac{\hbar}{2m\omega}\,(2n+1) , \qquad (\Delta p)_n^2 = \langle p^2\rangle_n = \frac{m\omega\hbar}{2}\,(2n+1) , \qquad \Delta x\,\Delta p = \hbar\left(n + \tfrac12\right) . $$
+          <p>Im Grundzustand ist das Produkt genau $\hbar/2$, das Minimum, das die Unschärferelation erlaubt. Genau die Gaußfunktionen erreichen dieses Minimum.
+            Damit versteht man die Nullpunktsenergie: Aus $\langle H\rangle = \frac{(\Delta p)^2}{2m} + \frac12 m\omega^2(\Delta x)^2$ und $\Delta x\,\Delta p \ge \hbar/2$ folgt
+            durch Minimieren $E \ge \tfrac12\hbar\omega$. Ein stärkerer Einschluss (kleineres $\Delta x$) kostet mehr kinetische Energie, ein größerer Aufenthaltsbereich mehr potentielle. Das Gleichgewicht liegt bei $\Delta x = b/\sqrt 2$.
+            Kinetische und potentielle Energie tragen in jedem Eigenzustand je die Hälfte: $\langle T\rangle_n = \langle V\rangle_n = \tfrac12 E_n$. Das ist der Virialsatz für ein Potential $\propto x^2$.</p>
+
+          <h2 id="klassisch">Verbotener Bereich und klassischer Grenzfall</h2>
+          <p>Ein klassisches Teilchen der Energie $E_n$ kommt nur bis zu den Umkehrpunkten $x_0 = \pm\sqrt{2E_n/(m\omega^2)} = \pm b\sqrt{2n+1}$. Die Quantenfunktion reicht darüber hinaus. Im Grundzustand ist $x_0 = b$, und
+            die Wahrscheinlichkeit, das Teilchen bei $|x| \gt b$ zu finden, ist $\mathrm{erfc}(1) = 15{,}7\,\%$ (Beispiel 3). Die klassische Aufenthaltswahrscheinlichkeit hat die Form
+            $$ w(x) = \frac{1}{\pi}\,\frac{1}{\sqrt{x_0^2 - x^2}} , $$
+            weil das Pendel an den Umkehrpunkten langsam ist. Für große $n$ oszilliert $|\varphi_n|^2$ schnell um diese Kurve (Abb. 2, zweites Bild). Der Grenzübergang $n \to \infty$ geht also in die klassische Verteilung über, aber nicht Punkt für Punkt, sondern im Mittel über viele Knoten.
+            Auch die Bohr-Sommerfeld-Quantisierung $\frac{1}{2\pi\hbar}\oint p\,\mathrm{d}x = n + \tfrac12$ liefert für den Oszillator das exakte Spektrum, auch für kleine $n$.</p>
+
+          <h2 id="zeit">Zeitentwicklung und kohärente Zustände</h2>
+          <p>Ein Energieeigenzustand ändert sich nicht: Alle Erwartungswerte sind konstant. Ein schwingendes Wellenpaket braucht eine Überlagerung mehrerer Zustände. Aus $|\psi(0)\rangle = \sum_n c_n|n\rangle$ wird
+            $$ |\psi(t)\rangle = \sum_n c_n\,\mathrm{e}^{-\mathrm{i}\omega(n+\frac12)t}\,|n\rangle . $$
+            Wegen der gleichen Abstände ist nach einer Periode $T = 2\pi/\omega$ jeder Summand mit demselben Faktor $\mathrm{e}^{-\mathrm{i}\pi(2n+1)} = -1$ multipliziert. Der Zustand ist also bis auf ein globales Vorzeichen wieder derselbe, und
+            die Wahrscheinlichkeitsdichte wiederholt sich exakt nach $T$. Der Erwartungswert des Ortes folgt aus der Ehrenfest-Gleichung. Da die Kraft linear ist, gilt sie ohne Näherung:
+            $$ \frac{\mathrm{d}\langle x\rangle}{\mathrm{d}t} = \frac{\langle p\rangle}{m} , \qquad \frac{\mathrm{d}\langle p\rangle}{\mathrm{d}t} = -m\omega^2\langle x\rangle \quad\Rightarrow\quad \langle x\rangle(t) = \langle x\rangle(0)\cos\omega t + \frac{\langle p\rangle(0)}{m\omega}\sin\omega t . $$
+            Der Mittelwert schwingt für <em>jeden</em> Anfangszustand exakt wie ein klassisches Pendel. Die Form der Verteilung kann sich dabei aber verändern.</p>
+          <p>Es gibt Zustände, bei denen sich die Form gar nicht ändert: die <strong>kohärenten Zustände</strong>. Sie sind die Eigenzustände des Absteigeoperators, $\hat a|\alpha\rangle = \alpha|\alpha\rangle$ mit einer komplexen Zahl $\alpha$ (ein Aufsteigeoperator
+            besitzt dagegen keine Eigenzustände, wie man durch Koeffizientenvergleich sieht). Explizit
+            $$ |\alpha\rangle = \mathrm{e}^{-|\alpha|^2/2}\sum_{n=0}^\infty \frac{\alpha^n}{\sqrt{n!}}\,|n\rangle , \qquad P_n = |c_n|^2 = \mathrm{e}^{-|\alpha|^2}\,\frac{|\alpha|^{2n}}{n!} . $$
+            Die Besetzung der Niveaus folgt also einer Poisson-Verteilung mit Mittelwert $|\alpha|^2$. Ein kohärenter Zustand ist ein um $x_0 = \sqrt 2\,b\,\alpha$ verschobener Grundzustand, eine Gaußglocke mit
+            derselben Breite $b/\sqrt 2$ und $\Delta x\,\Delta p = \hbar/2$. Mit der Zeit dreht sich $\alpha$ nur in der komplexen Ebene, $\alpha(t) = \alpha\,\mathrm{e}^{-\mathrm{i}\omega t}$, und die Glocke pendelt unverändert hin und her (Abb. 5):
+            $$ |\psi(x,t)|^2 = \frac{1}{b\sqrt\pi}\,\exp\!\left(-\frac{(x - x_0\cos\omega t)^2}{b^2}\right) . $$
+            Das Paket zerfließt nie, im Gegensatz zu einem freien Paket. Es ist der Zustand, der einem klassischen Pendel am nächsten kommt, und beschreibt zum Beispiel das Licht eines Lasers. Bei großem $|\alpha|$ ist die Breite $b/\sqrt 2$
+            winzig gegen die Amplitude $x_0$, und der Zustand sieht klassisch aus.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 400 330" role="img" aria-label="Kohärenter Zustand zu vier Zeiten einer Schwingungsperiode: Die Aufenthaltswahrscheinlichkeit ist immer dieselbe Glocke wie im Grundzustand und pendelt zwischen den Orten plus und minus drei Oszillatorlängen hin und her."><path class="achse" d="M30 66 L370 66"/><polygon class="flaeche" points="30.0,66.0 215.3,66.0 227.2,65.8 239.1,65.0 247.6,63.6 251.0,62.7 259.5,59.4 268.0,54.4 285.0,41.4 290.1,38.0 295.2,35.6 298.6,34.7 302.0,34.4 305.4,34.7 308.8,35.6 313.9,38.0 319.0,41.4 336.0,54.4 341.1,57.6 346.2,60.2 353.0,62.7 356.4,63.6 363.2,64.8 370.0,65.4 370.0,66 30.0,66"/><polyline class="kurve blau" points="30.0,66.0 215.3,66.0 227.2,65.8 239.1,65.0 247.6,63.6 251.0,62.7 259.5,59.4 268.0,54.4 285.0,41.4 290.1,38.0 295.2,35.6 298.6,34.7 302.0,34.4 305.4,34.7 308.8,35.6 313.9,38.0 319.0,41.4 336.0,54.4 341.1,57.6 346.2,60.2 353.0,62.7 356.4,63.6 363.2,64.8 370.0,65.4"/><path class="hilfslinie kupfer" d="M302.0 66 L302.0 4"/><text x="30" y="16" class="klein">t = 0</text><path class="achse" d="M30 144 L370 144"/><polygon class="flaeche" points="30.0,144.0 125.2,143.8 137.1,143.0 145.6,141.6 154.1,138.9 162.6,134.6 171.1,128.7 183.0,119.4 188.1,116.0 193.2,113.6 196.6,112.7 200.0,112.4 203.4,112.7 206.8,113.6 211.9,116.0 217.0,119.4 232.3,131.2 237.4,134.6 245.9,138.9 254.4,141.6 262.9,143.0 274.8,143.8 370.0,144.0 30.0,144"/><polyline class="kurve blau" points="30.0,144.0 125.2,143.8 137.1,143.0 145.6,141.6 154.1,138.9 162.6,134.6 171.1,128.7 183.0,119.4 188.1,116.0 193.2,113.6 196.6,112.7 200.0,112.4 203.4,112.7 206.8,113.6 211.9,116.0 217.0,119.4 232.3,131.2 237.4,134.6 245.9,138.9 254.4,141.6 262.9,143.0 274.8,143.8 370.0,144.0"/><path class="hilfslinie kupfer" d="M200.0 144 L200.0 82"/><text x="30" y="94" class="klein">t = T/4</text><path class="achse" d="M30 222 L370 222"/><polygon class="flaeche" points="30.0,221.4 36.8,220.8 43.6,219.6 47.0,218.7 53.8,216.2 58.9,213.6 64.0,210.4 81.0,197.4 86.1,194.0 91.2,191.6 94.6,190.7 98.0,190.4 101.4,190.7 104.8,191.6 109.9,194.0 115.0,197.4 132.0,210.4 140.5,215.4 149.0,218.7 152.4,219.6 160.9,221.0 172.8,221.8 184.7,222.0 370.0,222.0 30.0,222"/><polyline class="kurve blau" points="30.0,221.4 36.8,220.8 43.6,219.6 47.0,218.7 53.8,216.2 58.9,213.6 64.0,210.4 81.0,197.4 86.1,194.0 91.2,191.6 94.6,190.7 98.0,190.4 101.4,190.7 104.8,191.6 109.9,194.0 115.0,197.4 132.0,210.4 140.5,215.4 149.0,218.7 152.4,219.6 160.9,221.0 172.8,221.8 184.7,222.0 370.0,222.0"/><path class="hilfslinie kupfer" d="M98.0 222 L98.0 160"/><text x="30" y="172" class="klein">t = T/2</text><path class="achse" d="M30 300 L370 300"/><polygon class="flaeche" points="30.0,300.0 125.2,299.8 137.1,299.0 145.6,297.6 149.0,296.7 155.8,294.2 162.6,290.6 171.1,284.7 183.0,275.4 188.1,272.0 193.2,269.6 196.6,268.7 200.0,268.4 203.4,268.7 206.8,269.6 211.9,272.0 217.0,275.4 228.9,284.7 237.4,290.6 244.2,294.2 251.0,296.7 254.4,297.6 262.9,299.0 274.8,299.8 370.0,300.0 30.0,300"/><polyline class="kurve blau" points="30.0,300.0 125.2,299.8 137.1,299.0 145.6,297.6 149.0,296.7 155.8,294.2 162.6,290.6 171.1,284.7 183.0,275.4 188.1,272.0 193.2,269.6 196.6,268.7 200.0,268.4 203.4,268.7 206.8,269.6 211.9,272.0 217.0,275.4 228.9,284.7 237.4,290.6 244.2,294.2 251.0,296.7 254.4,297.6 262.9,299.0 274.8,299.8 370.0,300.0"/><path class="hilfslinie kupfer" d="M200.0 300 L200.0 238"/><text x="30" y="250" class="klein">t = 3T/4</text></svg>
+            <figcaption>Abb. 5: Kohärenter Zustand mit der Auslenkung $x_0 = 3b$ zu vier Zeiten einer Periode $T$. Die Wahrscheinlichkeitsdichte (blau) behält ihre Form und pendelt zwischen $+x_0$ und $-x_0$.
+              Der rote Strich markiert die klassische Pendelposition.</figcaption>
+          </figure>
+
+          <p>Zwei weitere Familien sollen wenigstens genannt werden. Ein <em>gequetschter</em> Zustand hat eine Breite, die mit der doppelten Frequenz $2\omega$ pulsiert, und eine Unschärfe, die in Ort oder Impuls kleiner als die des Grundzustands ist; er wird in der Messtechnik
+            genutzt. Ein <em>thermischer</em> Zustand ist ein Gemisch von Eigenzuständen $|n\rangle$ mit Boltzmann-Gewichten und kein Ket mehr, sondern ein Dichteoperator $\hat\rho = \mathrm{e}^{-\hat H/(k_\mathrm{B}T)}/Z$. Die mittlere Besetzung ist
+            $$ \bar n = \frac{1}{\mathrm{e}^{\hbar\omega/(k_\mathrm{B}T)} - 1} , \qquad \langle E\rangle = \hbar\omega\left(\bar n + \tfrac12\right) . $$
+            Formal gleicht das der Bose-Einstein-Verteilung, hat aber einen anderen Sinn: Hier ist es ein einzelner Oszillator, dort sind es viele Teilchen. Für $k_\mathrm{B}T \ll \hbar\omega$ ist $\bar n \to 0$ und der Oszillator sitzt im Grundzustand. Für $k_\mathrm{B}T \gg \hbar\omega$ ist $\langle E\rangle \to k_\mathrm{B}T$,
+            wie die klassische Gleichverteilung verlangt (Aufgabe 5).</p>
+
+          <h2 id="mehrdim">Mehrere Dimensionen und echte Moleküle</h2>
+          <p>Im dreidimensionalen Oszillator $V = \tfrac m2(\omega_x^2x^2 + \omega_y^2y^2 + \omega_z^2z^2)$ zerfällt der Hamiltonoperator in drei unabhängige Anteile. Die Eigenfunktionen sind Produkte $\varphi_{n_x}(x)\varphi_{n_y}(y)\varphi_{n_z}(z)$ und die Energien Summen:
+            $$ E_{n_xn_yn_z} = \hbar\omega_x\left(n_x + \tfrac12\right) + \hbar\omega_y\left(n_y + \tfrac12\right) + \hbar\omega_z\left(n_z + \tfrac12\right) . $$
+            Für gleiche Frequenzen ist $E_N = \hbar\omega(N + \tfrac32)$ mit $N = n_x + n_y + n_z$, die Nullpunktsenergie beträgt $\tfrac32\hbar\omega$. Das Niveau $N$ ist $\tfrac12(N+1)(N+2)$-fach entartet:</p>
+          <div class="tabelle-huelle">
+            <table>
+              <thead><tr><th>$N$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+              <tbody>
+                <tr><td>Energie</td><td>$\tfrac32\hbar\omega$</td><td>$\tfrac52\hbar\omega$</td><td>$\tfrac72\hbar\omega$</td><td>$\tfrac92\hbar\omega$</td><td>$\tfrac{11}2\hbar\omega$</td></tr>
+                <tr><td>Entartung</td><td>1</td><td>3</td><td>6</td><td>10</td><td>15</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Im zweidimensionalen Fall wäre die Entartung $N + 1$. In Kugelkoordinaten ordnen sich dieselben Zustände nach Radialquantenzahl $n_r$ und Drehimpuls $\ell$ mit $E = \hbar\omega(2n_r + \ell + \tfrac32)$, wie später beim
+            Drehimpuls gezeigt wird. Der Oszillator ist deshalb auch ein einfaches Modell für den Atomkern.</p>
+          <p>Reale Potentiale sind nur in der Nähe ihres Minimums parabelförmig. Entwickelt man $V$ um das Minimum, ist der erste nichtverschwindende Term der quadratische, und das erklärt, warum der Oszillator so oft passt: für die Schwingung zweier Atome im
+            Molekül, für die Gitterschwingungen eines Kristalls (<em>Phononen</em>) und für jede Mode des elektromagnetischen Feldes. Weiter oben im Potential macht sich die Abweichung bemerkbar (Abb. 6): Die Niveaus rücken zusammen, und über der Dissoziationsgrenze ist das Molekül zerbrochen.
+            Man spricht von <em>Anharmonizität</em>. Wie man sie in Molekülspektren misst, zeigt die Seite
+            <a href="../atomphysik/molekuelspektren.html#morse">Rotation und Schwingung von Molekülen</a>.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 400 300" role="img" aria-label="Potentialkurve eines Moleküls (Morse-Potential) mit gestrichelter Parabel. Nahe dem Minimum stimmen beide überein, bei großen Abständen verflacht die echte Kurve zur Dissoziationsgrenze. Die Niveaus liegen unten fast gleich weit auseinander und rücken nach oben zusammen."><path class="achse" d="M70 270 L354 270"/><path class="achse" d="M128 270 L128 23"/><polyline class="kurve kupfer" points="70.0,10.5 75.7,75.1 78.5,102.5 81.4,126.9 84.2,148.6 87.1,167.9 89.9,184.9 92.8,199.8 95.6,212.8 98.5,224.1 101.3,233.8 107.0,249.1 112.7,259.5 115.6,263.2 118.4,266.0 121.2,268.0 124.1,269.3 126.9,269.9 129.8,269.9 135.5,268.5 141.2,265.3 144.0,263.2 152.6,255.3 164.0,242.3 198.1,197.5 218.0,173.0 229.4,160.4 240.8,148.9 246.5,143.5 260.7,131.3 272.1,122.7 283.5,115.1 294.9,108.3 303.5,103.8 314.8,98.4 331.9,91.5 343.3,87.6 354.7,84.3"/><polyline class="kurve schwach" stroke-dasharray="5 4" points="46.1,38.1 55.5,87.8 59.2,106.0 66.7,139.5 72.3,162.2 76.1,176.1 81.7,195.1 87.3,212.0 92.9,226.7 98.5,239.3 104.2,249.8 107.9,255.5 113.5,262.3 119.1,267.0 122.9,268.9 126.6,269.9 128.5,270.0 130.4,269.9 134.1,268.9 137.9,267.0 143.5,262.3 149.1,255.5 152.8,249.8 158.5,239.3 164.1,226.7 169.7,212.0 175.3,195.1 180.9,176.1 184.7,162.2 190.3,139.5 197.8,106.0 201.5,87.8 210.9,38.1"/><path class="hilfslinie" d="M70 62 L354 62"/><text x="354" y="56" class="klein" text-anchor="end">Dissoziationsgrenze</text><path class="achse" d="M111.2 257.2 L150.7 257.2"/><path class="achse" d="M101.0 232.8 L171.4 232.8"/><path class="achse" d="M95.0 210.1 L188.5 210.1"/><path class="achse" d="M90.7 189.0 L204.8 189.0"/><path class="achse" d="M87.3 169.5 L221.2 169.5"/><path class="achse" d="M84.6 151.6 L238.1 151.6"/><path class="achse" d="M82.5 135.3 L255.9 135.3"/><path class="achse" d="M80.6 120.7 L275.0 120.7"/><text x="206" y="296" class="klein" text-anchor="middle">Kernabstand (Abweichung vom Gleichgewicht)</text><text x="229" y="182" class="klein kupfer">echte Kurve</text><text x="218" y="36" class="klein">Parabel</text></svg>
+            <figcaption>Abb. 6: Potential eines zweiatomigen Moleküls (rot, Morse-Potential mit der Tiefe $8\,\hbar\omega$, nur zur Veranschaulichung gewählt) und die Oszillatornäherung (grau gestrichelt). Die Niveaus liegen im unteren Teil fast gleich weit
+              auseinander und rücken nach oben zusammen.</figcaption>
+          </figure>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Wie viele Quanten hat ein Federpendel?</h3>
+            <p><strong>Gegeben:</strong> Ein Gewicht der Masse $m = 0{,}10\,\mathrm{kg}$ hängt an einer Feder mit der Federkonstante $D = 10\,\mathrm{N/m}$ und schwingt mit der Amplitude $x_0 = 1{,}0\,\mathrm{cm}$, $\hbar = 1{,}055 \cdot 10^{-34}\,\mathrm{J\,s}$.
+              <strong>Gesucht:</strong> Kreisfrequenz, Nullpunktsenergie, Oszillatorlänge und die Quantenzahl $n$ der Schwingung.</p>
+            <ol>
+              <li><strong>Kreisfrequenz.</strong> $\omega = \sqrt{D/m} = \sqrt{10\,\mathrm{N/m}\,/\,0{,}10\,\mathrm{kg}} = 10\,\mathrm{s^{-1}}$.</li>
+              <li><strong>Energiequant.</strong> $\hbar\omega = 1{,}055 \cdot 10^{-34}\,\mathrm{J\,s} \cdot 10\,\mathrm{s^{-1}} = 1{,}06 \cdot 10^{-33}\,\mathrm{J}$, die Nullpunktsenergie ist die Hälfte, $5{,}3 \cdot 10^{-34}\,\mathrm{J}$.</li>
+              <li><strong>Oszillatorlänge.</strong> $b = \sqrt{\hbar/(m\omega)} = \sqrt{\dfrac{1{,}055 \cdot 10^{-34}\,\mathrm{J\,s}}{0{,}10\,\mathrm{kg} \cdot 10\,\mathrm{s^{-1}}}} = 1{,}0 \cdot 10^{-17}\,\mathrm{m}$.</li>
+              <li><strong>Gesamtenergie.</strong> $E = \tfrac12 D x_0^2 = \tfrac12 \cdot 10\,\mathrm{N/m} \cdot (0{,}010\,\mathrm{m})^2 = 5{,}0 \cdot 10^{-4}\,\mathrm{J}$.</li>
+              <li><strong>Quantenzahl.</strong> $n \approx E/(\hbar\omega) = \dfrac{5{,}0 \cdot 10^{-4}\,\mathrm{J}}{1{,}06 \cdot 10^{-33}\,\mathrm{J}} = 4{,}7 \cdot 10^{29}$ (die $\tfrac12$ ist daneben nicht zu merken).</li>
+              <li><strong>Einheitencheck.</strong> $\mathrm{J\,s}/(\mathrm{kg\,s^{-1}}) = \mathrm{kg\,m^2\,s^{-1}}/(\mathrm{kg\,s^{-1}}) = \mathrm{m^2}$, die Wurzel gibt Meter.</li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Schwingung hat rund $5 \cdot 10^{29}$ Quanten, die Oszillatorlänge ist mit $10^{-17}\,\mathrm{m}$ etwa hundertmal kleiner als ein Atomkern, und eine Stufe ist
+              nur ein Teil von $10^{-30}$ der Gesamtenergie. Deshalb sieht die Schwingung klassisch aus. Die Quantelung steckt zwar in der Rechnung, ist aber nicht messbar.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Das Kohlenmonoxid-Molekül als Oszillator</h3>
+            <p><strong>Gegeben:</strong> Die Schwingung des CO-Moleküls absorbiert Infrarotlicht mit der Wellenzahl $\tilde\nu = 2143\,\mathrm{cm^{-1}}$ (gemessene Grundschwingung; die rein harmonische Näherung liegt bei etwa $2170\,\mathrm{cm^{-1}}$, der Unterschied ist die Anharmonizität). Reduzierte Masse $\mu = 6{,}856\,\mathrm{u}$ mit $1\,\mathrm{u} = 1{,}6605 \cdot 10^{-27}\,\mathrm{kg}$, Bindungslänge $112{,}8\,\mathrm{pm}$.
+              <strong>Gesucht:</strong> $\omega$, Federkonstante, Nullpunktsenergie, Oszillatorlänge, Besetzung bei $300\,\mathrm{K}$.</p>
+            <ol>
+              <li><strong>Kreisfrequenz.</strong> $\omega = 2\pi c\,\tilde\nu = 2\pi \cdot 2{,}998 \cdot 10^{10}\,\mathrm{cm/s} \cdot 2143\,\mathrm{cm^{-1}} = 4{,}04 \cdot 10^{14}\,\mathrm{s^{-1}}$.</li>
+              <li><strong>Federkonstante.</strong> $k = \mu\omega^2 = 6{,}856 \cdot 1{,}6605 \cdot 10^{-27}\,\mathrm{kg} \cdot (4{,}04 \cdot 10^{14}\,\mathrm{s^{-1}})^2 = 1{,}86 \cdot 10^{3}\,\mathrm{N/m}$.</li>
+              <li><strong>Energiequant.</strong> $\hbar\omega = hc\tilde\nu = 1{,}2398 \cdot 10^{-4}\,\mathrm{eV\,cm} \cdot 2143\,\mathrm{cm^{-1}} = 0{,}2657\,\mathrm{eV}$, also $E_0 = 0{,}133\,\mathrm{eV}$.</li>
+              <li><strong>Oszillatorlänge.</strong> $b = \sqrt{\hbar/(\mu\omega)} = 4{,}79\,\mathrm{pm}$, die Breite des Grundzustands ist $\Delta x_0 = b/\sqrt 2 = 3{,}39\,\mathrm{pm}$, etwa $3\,\%$ der Bindungslänge.</li>
+              <li><strong>Besetzung.</strong> Bei $300\,\mathrm{K}$ ist $k_\mathrm{B}T = 0{,}0259\,\mathrm{eV}$, also $\hbar\omega/(k_\mathrm{B}T) = 10{,}3$ und $\bar n = 1/(\mathrm{e}^{10{,}3} - 1) = 3{,}4 \cdot 10^{-5}$.</li>
+              <li><strong>Wellenlänge.</strong> $\lambda = 1/\tilde\nu = 4{,}67\,\mu\mathrm{m}$ im mittleren Infrarot.</li>
+              <li><strong>Einheitencheck.</strong> $\mathrm{kg\,s^{-2}} = \mathrm{N/m}$, und $\mathrm{eV\,cm \cdot cm^{-1}} = \mathrm{eV}$.</li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Bindung ist mit $1860\,\mathrm{N/m}$ gut hundertmal steifer als die Feder aus Beispiel 1 (die Dreifachbindung ist sehr fest). Bei Raumtemperatur sitzt praktisch jedes Molekül im Grundzustand, nur eines von etwa $30\,000$ ist
+              angeregt. Das ist der Grund, warum die Infrarotabsorption fast nur von $n = 0$ nach $n = 1$ geht. Die Nullpunktsbewegung ist mit $3\,\%$ der Bindungslänge klein, aber nicht vernachlässigbar.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Unschärfe und der verbotene Bereich</h3>
+            <p><strong>Gegeben:</strong> Der CO-Oszillator aus Beispiel 2 mit $b = 4{,}79\,\mathrm{pm}$ und $\hbar\omega = 0{,}2657\,\mathrm{eV}$.
+              <strong>Gesucht:</strong> (a) Unschärfen und Energien im Zustand $n = 2$, (b) die Wahrscheinlichkeit, den Grundzustand außerhalb des klassischen Bereichs zu finden.</p>
+            <ol>
+              <li><strong>Ortsunschärfe.</strong> $\Delta x_2 = b\sqrt{n + \tfrac12} = 4{,}79\,\mathrm{pm} \cdot \sqrt{2{,}5} = 7{,}57\,\mathrm{pm}$.</li>
+              <li><strong>Impulsunschärfe.</strong> $\Delta p_2 = \dfrac{\hbar}{b}\sqrt{n + \tfrac12} = \dfrac{1{,}055 \cdot 10^{-34}\,\mathrm{J\,s}}{4{,}79 \cdot 10^{-12}\,\mathrm{m}} \cdot 1{,}581 = 3{,}48 \cdot 10^{-23}\,\mathrm{kg\,m/s}$.</li>
+              <li><strong>Produkt.</strong> $\Delta x\,\Delta p = 7{,}57 \cdot 10^{-12}\,\mathrm{m} \cdot 3{,}48 \cdot 10^{-23}\,\mathrm{kg\,m/s} = 2{,}63 \cdot 10^{-34}\,\mathrm{J\,s} = 2{,}5\,\hbar$, das Fünffache des Minimums $\hbar/2$.</li>
+              <li><strong>Energie.</strong> $E_2 = \tfrac52\hbar\omega = 0{,}664\,\mathrm{eV}$, davon je die Hälfte kinetisch und potentiell: $\langle T\rangle = \langle V\rangle = 0{,}332\,\mathrm{eV}$.</li>
+              <li><strong>Verbotener Bereich.</strong> Der klassische Umkehrpunkt für $n = 0$ liegt bei $x_0 = b$. Die Wahrscheinlichkeit außerhalb ist $P = 2\displaystyle\int_1^\infty \frac{\mathrm{e}^{-y^2}}{\sqrt\pi}\,\mathrm{d}y = \mathrm{erfc}(1) = 0{,}157$.</li>
+              <li><strong>Einheitencheck.</strong> $\mathrm{m \cdot kg\,m/s} = \mathrm{kg\,m^2/s} = \mathrm{J\,s}$.</li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Im Zustand $n = 2$ sind Ort und Impuls fünfmal unschärfer als im Grundzustand, und die Energie verteilt sich zur Hälfte auf Bewegung und Spannung. Der Grundzustand hält sich in fast
+              $16\,\%$ der Zeit dort auf, wo ein klassisches Teilchen mit derselben Energie nie wäre. Das passt zur Abb. 2: Die Gaußglocke ragt sichtbar über die gestrichelten Linien hinaus.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Alle Oszillatoren sind eindimensional, sofern nichts anderes dasteht. Rechne mit $\hbar^2/(2m_e) = 0{,}0381\,\mathrm{eV\,nm^2}$ und $hc = 1240\,\mathrm{eV\,nm}$.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1 <span class="schwierigkeit" data-stufe="leicht">leicht</span></h3>
+            <p>Ein Elektron sitzt in einem harmonischen Potential mit $\hbar\omega = 0{,}50\,\mathrm{eV}$.</p>
+            <ol type="a">
+              <li>Wie groß sind $E_0$, $E_1$ und $E_2$?</li>
+              <li>Welche Wellenlänge hat Licht, das den Übergang $0 \to 1$ anregt?</li>
+              <li>Wie groß ist die Oszillatorlänge $b$, und wie breit ist die Grundzustandsdichte ($\Delta x_0$)?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $E_n = \hbar\omega(n + \tfrac12)$: $E_0 = 0{,}25\,\mathrm{eV}$, $E_1 = 0{,}75\,\mathrm{eV}$, $E_2 = 1{,}25\,\mathrm{eV}$.</p>
+              <p>(b) $\Delta E = \hbar\omega = 0{,}50\,\mathrm{eV}$, also $\lambda = \dfrac{1240\,\mathrm{eV\,nm}}{0{,}50\,\mathrm{eV}} = 2480\,\mathrm{nm}$, Infrarot. Der Übergang $1 \to 2$ hat dieselbe Energie, das Spektrum hat nur eine Linie.</p>
+              <p>(c) $b^2 = \dfrac{\hbar}{m\omega} = \dfrac{\hbar^2}{m\,\hbar\omega} = \dfrac{2 \cdot 0{,}0381\,\mathrm{eV\,nm^2}}{0{,}50\,\mathrm{eV}} = 0{,}152\,\mathrm{nm^2}$, also $b = 0{,}39\,\mathrm{nm}$ und $\Delta x_0 = b/\sqrt 2 = 0{,}28\,\mathrm{nm}$.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2 <span class="schwierigkeit" data-stufe="leicht">leicht</span></h3>
+            <p>Wende die Leiteroperatoren auf den Zustand $|3\rangle$ an.</p>
+            <ol type="a">
+              <li>Berechne $\hat a|3\rangle$, $\hat a^\dagger|3\rangle$, $\hat a^\dagger\hat a|3\rangle$ und $\hat a\hat a^\dagger|3\rangle$.</li>
+              <li>Überprüfe damit $[\hat a, \hat a^\dagger]|3\rangle = |3\rangle$.</li>
+              <li>Zeige, dass $(\hat a^\dagger)^2|1\rangle = \sqrt 6\,|3\rangle$ gilt.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $\hat a|3\rangle = \sqrt 3\,|2\rangle$, $\hat a^\dagger|3\rangle = \sqrt 4\,|4\rangle = 2|4\rangle$. Danach $\hat a^\dagger\hat a|3\rangle = \sqrt 3\,\hat a^\dagger|2\rangle = \sqrt 3\sqrt 3\,|3\rangle = 3|3\rangle$ und $\hat a\hat a^\dagger|3\rangle = 2\,\hat a|4\rangle = 2\sqrt 4\,|3\rangle = 4|3\rangle$.</p>
+              <p>(b) $[\hat a, \hat a^\dagger]|3\rangle = (4 - 3)|3\rangle = |3\rangle$.</p>
+              <p>(c) $\hat a^\dagger|1\rangle = \sqrt 2\,|2\rangle$ und $\hat a^\dagger|2\rangle = \sqrt 3\,|3\rangle$, zusammen $(\hat a^\dagger)^2|1\rangle = \sqrt 2\sqrt 3\,|3\rangle = \sqrt 6\,|3\rangle$. Das passt zur allgemeinen Formel $|n\rangle = (\hat a^\dagger)^{n-m}|m\rangle \cdot \sqrt{m!/n!}$ mit $n = 3$, $m = 1$: $\sqrt{1/6}$.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3 <span class="schwierigkeit" data-stufe="mittel">mittel</span></h3>
+            <p>Das Wasserstoffmolekül H₂ hat die harmonische Wellenzahl $\tilde\nu = 4401\,\mathrm{cm^{-1}}$ (die gemessene Grundschwingung liegt wegen der Anharmonizität bei $4161\,\mathrm{cm^{-1}}$). Das schwere Molekül D₂ (Deuterium, doppelte Atommasse) hat im selben Potential eine doppelt so große reduzierte Masse.</p>
+            <ol type="a">
+              <li>Wie hängt die Frequenz von der Masse ab, und welche Wellenzahl hat D₂?</li>
+              <li>Berechne die Nullpunktsenergien beider Moleküle in eV.</li>
+              <li>Um wie viel liegt der Grundzustand von D₂ tiefer, und was folgt für die Bindung?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Aus $D = \mu\omega^2$ und demselben Potential (gleiches $D$) folgt $\omega \propto 1/\sqrt\mu$. Mit $\mu_{\mathrm{D_2}} = 2\mu_{\mathrm{H_2}}$ ist $\tilde\nu_{\mathrm{D_2}} = 4401/\sqrt 2\,\mathrm{cm^{-1}} = 3112\,\mathrm{cm^{-1}}$.</p>
+              <p>(b) $E_0 = \tfrac12 hc\tilde\nu$ mit $hc = 1{,}2398 \cdot 10^{-4}\,\mathrm{eV\,cm}$: $E_0(\mathrm{H_2}) = \tfrac12 \cdot 0{,}5457\,\mathrm{eV} = 0{,}273\,\mathrm{eV}$ und $E_0(\mathrm{D_2}) = 0{,}273\,\mathrm{eV}/\sqrt 2 = 0{,}193\,\mathrm{eV}$.</p>
+              <p>(c) Der Unterschied ist $0{,}273\,\mathrm{eV} - 0{,}193\,\mathrm{eV} = 0{,}080\,\mathrm{eV}$, das sind etwa $7{,}7\,\mathrm{kJ/mol}$. Weil das Potential selbst beim Isotopenaustausch gleich bleibt (die Elektronen merken keinen Unterschied), liegt der Grundzustand von D₂ tiefer unter der Dissoziationsgrenze. Das Molekül ist um $0{,}08\,\mathrm{eV}$ stärker gebunden. Dieser Isotopeneffekt ist bei H/D wegen des Massenverhältnisses 2 besonders groß und wird bei Reaktionsgeschwindigkeiten messbar.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4 <span class="schwierigkeit" data-stufe="mittel">mittel</span></h3>
+            <p>Ein Oszillator ist im kohärenten Zustand $|\alpha\rangle$ mit reellem $\alpha = 2$.</p>
+            <ol type="a">
+              <li>Wie groß sind die mittlere Quantenzahl und die mittlere Energie?</li>
+              <li>Berechne die Wahrscheinlichkeiten $P_0$, $P_3$ und $P_4$. Welche Niveaus sind am wahrscheinlichsten?</li>
+              <li>Wie groß ist die Amplitude $x_0$ in Einheiten von $b$, und wo befindet sich der Mittelwert $\langle x\rangle$ nach einer Viertelperiode?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $\bar n = |\alpha|^2 = 4$ und $\langle E\rangle = \hbar\omega(|\alpha|^2 + \tfrac12) = 4{,}5\,\hbar\omega$.</p>
+              <p>(b) $P_n = \mathrm{e}^{-4}\,4^n/n!$. Es ist $P_0 = \mathrm{e}^{-4} = 0{,}018$, $P_3 = \mathrm{e}^{-4}\cdot 64/6 = 0{,}195$ und $P_4 = \mathrm{e}^{-4}\cdot 256/24 = 0{,}195$. Die Niveaus $n = 3$ und $n = 4$ sind gleich wahrscheinlich und die häufigsten (bei ganzzahligem $|\alpha|^2$ immer die Werte $|\alpha|^2 - 1$ und $|\alpha|^2$).</p>
+              <p>(c) $x_0 = \sqrt 2\,b\,\alpha = 2{,}83\,b$. Mit $\langle x\rangle(t) = x_0\cos\omega t$ ist $\langle x\rangle(T/4) = 0$: Das Paket geht gerade durch die Ruhelage, mit maximalem Impuls.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5 <span class="schwierigkeit" data-stufe="schwer">schwer</span></h3>
+            <p>Ein thermischer CO-Oszillator ($\hbar\omega = 0{,}2657\,\mathrm{eV}$) hat die Besetzungswahrscheinlichkeiten $P_n \propto \mathrm{e}^{-E_n/(k_\mathrm{B}T)}$ und $k_\mathrm{B} = 8{,}617 \cdot 10^{-5}\,\mathrm{eV/K}$.</p>
+            <ol type="a">
+              <li>Zeige mit der geometrischen Reihe, dass $\bar n = 1/(\mathrm{e}^{x} - 1)$ mit $x = \hbar\omega/(k_\mathrm{B}T)$ gilt.</li>
+              <li>Berechne $\bar n$ und $\langle E\rangle$ bei $300\,\mathrm{K}$ und bei $3000\,\mathrm{K}$ und vergleiche mit $k_\mathrm{B}T$.</li>
+              <li>Bei welcher Temperatur ist $\bar n = \tfrac12$?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Mit $q = \mathrm{e}^{-x}$ ist $P_n = (1 - q)q^n$, denn $\sum_n q^n = 1/(1-q)$. Der Mittelwert ist $\bar n = \sum_n nP_n = (1-q)\,q\,\dfrac{\mathrm{d}}{\mathrm{d}q}\dfrac{1}{1-q} = \dfrac{q}{1-q} = \dfrac{1}{\mathrm{e}^{x} - 1}$.</p>
+              <p>(b) Bei $300\,\mathrm{K}$: $k_\mathrm{B}T = 0{,}02585\,\mathrm{eV}$, $x = 10{,}28$, $\bar n = 3{,}4 \cdot 10^{-5}$ und $\langle E\rangle = 0{,}1329\,\mathrm{eV}$, praktisch die Nullpunktsenergie. Bei $3000\,\mathrm{K}$: $k_\mathrm{B}T = 0{,}2585\,\mathrm{eV}$, $x = 1{,}028$, $\bar n = 0{,}557$ und $\langle E\rangle = 0{,}2657\,\mathrm{eV}\cdot 1{,}057 = 0{,}281\,\mathrm{eV}$. Das ist etwas mehr als $k_\mathrm{B}T$. Für $x \to 0$ gilt $\langle E\rangle \to k_\mathrm{B}T$, die klassische Gleichverteilung.</p>
+              <p>(c) $\bar n = \tfrac12$ gibt $\mathrm{e}^x = 3$, also $x = \ln 3 = 1{,}099$ und $T = \dfrac{0{,}2657\,\mathrm{eV}}{8{,}617 \cdot 10^{-5}\,\mathrm{eV/K} \cdot 1{,}099} = 2810\,\mathrm{K}$. Erst bei solchen Temperaturen ist die Schwingung des CO-Moleküls angeregt, deshalb tragen die Schwingungen bei Raumtemperatur kaum zur Wärmekapazität des Gases bei.</p>
+              <p><strong>Zum Nachdenken:</strong> Warum ist die klassische Gleichverteilung $k_\mathrm{B}T$ je Schwingungsfreiheitsgrad (kinetisch plus potentiell) die Hochtemperaturgrenze und nicht ein beliebiger Wert?</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6 <span class="schwierigkeit" data-stufe="schwer">schwer</span></h3>
+            <p>Ein Oszillator startet im Zustand $|\psi(0)\rangle = \tfrac{1}{\sqrt 2}\left(|0\rangle + |1\rangle\right)$.</p>
+            <ol type="a">
+              <li>Berechne $\langle x\rangle(t)$ mit $\hat x = \tfrac{b}{\sqrt 2}(\hat a + \hat a^\dagger)$.</li>
+              <li>Berechne $\langle p\rangle(t)$ und überprüfe damit $\mathrm{d}\langle x\rangle/\mathrm{d}t = \langle p\rangle/m$.</li>
+              <li>Wie groß ist $\langle E\rangle$, und wie groß ist die Schwingungsdauer der Wahrscheinlichkeitsdichte?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $|\psi(t)\rangle = \tfrac{1}{\sqrt 2}\left(\mathrm{e}^{-\mathrm{i}\omega t/2}|0\rangle + \mathrm{e}^{-3\mathrm{i}\omega t/2}|1\rangle\right)$. Nur der gemischte Term trägt zu $\langle\hat a\rangle$ bei: $\langle\hat a\rangle = c_0^*c_1\sqrt 1 = \tfrac12\,\mathrm{e}^{-\mathrm{i}\omega t}$. Damit
+                $\langle x\rangle = \tfrac{b}{\sqrt 2}\,2\,\mathrm{Re}\langle\hat a\rangle = \tfrac{b}{\sqrt 2}\cos\omega t$.</p>
+              <p>(b) Mit $\hat p = \dfrac{\hbar}{b}\dfrac{\hat a - \hat a^\dagger}{\sqrt 2\,\mathrm{i}}$ ist $\langle p\rangle = \dfrac{\hbar}{b}\sqrt 2\,\mathrm{Im}\langle\hat a\rangle = -\dfrac{\hbar}{\sqrt 2\,b}\sin\omega t$. Andererseits ist $m\,\mathrm{d}\langle x\rangle/\mathrm{d}t = -\dfrac{m\omega b}{\sqrt 2}\sin\omega t$, und mit $m\omega b = \hbar/b$ stimmt das überein.</p>
+              <p>(c) $\langle E\rangle = \tfrac12(\tfrac12 + \tfrac32)\hbar\omega = \hbar\omega$, zeitlich konstant. Die Dichte hängt nur von der Phase $\mathrm{e}^{-\mathrm{i}\omega t}$ des Interferenzterms ab, also wiederholt sie sich nach $T = 2\pi/\omega$.</p>
+              <p><strong>Zum Nachdenken:</strong> Der Erwartungswert schwingt wie ein klassisches Pendel, aber die Form der Dichte ist keine bewegte Gaußglocke. Woran sieht man das, und was unterscheidet den Zustand vom kohärenten Zustand $|\alpha\rangle$?</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

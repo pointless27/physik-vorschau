@@ -10,23 +10,20 @@
    ------------------------------------------------------------------------- */
 .seitenkopf-text { max-width: 46rem; }
 
-/* Leiste der Bereichsseite: Sprungmarken zu den Fachgebieten + Alle auf/zu */
+/* Zeile über den aufklappbaren Fachgebieten: Überschrift + Alle auf/zu.
+   Seit 2026-11-25 gibt es darüber keine Kacheln mehr (waren doppelt). */
 .baum-leiste {
+  margin-top: 2.4rem;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.8rem;
-  padding-bottom: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  padding-bottom: 0.8rem;
   border-bottom: 1px solid var(--rand);
 }
-.baum-sprung { display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; }
-.baum-sprung a {
-  color: var(--akzent);
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-}
-.baum-sprung a:hover { text-decoration: underline; }
+.baum-titel { margin: 0; font-size: 1.5rem; }
+.baum-titel .zweig-zaehler { display: inline; margin: 0 0 0 0.7rem; font-weight: 500; }
 .baum-knoepfe { display: flex; gap: 0.5rem; }
 .knopf-leise {
   font: inherit;
@@ -42,19 +39,21 @@
 }
 .knopf-leise:hover { border-color: var(--akzent); color: var(--akzent); }
 
-/* Zähler im Kopf der Bereichsseite (handschriftlich) */
+/* Zähler neben „Fachgebiete“: normale Schrift in Lila
+   (bis 2026-11-25 handschriftlich, Wunsch des Betreibers) */
 .zweig-zaehler {
   margin: 0.25rem 0 0;
-  font-family: var(--schrift-hand);
-  font-size: 1.2rem;
+  font-family: var(--schrift-text);
+  font-size: 0.9rem;
   color: var(--akzent-lila);
 }
 
+/* Fachgebiete untereinander als eine ruhige Liste: zugeklappt eine Zeile
+   je Fachgebiet, aufgeklappt Kapitel und Themen darunter (nichts springt) */
 .zweig-gebiete {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
-  gap: 1rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
 }
 
 /* Ein Fachgebiet: <details>, Kopfzeile klappt Kapitel und Themen auf/zu */
@@ -64,7 +63,11 @@
   border-radius: var(--radius-l);
   padding: 0;
 }
-.gebiet-abschnitt[open] { padding-bottom: 1.2rem; grid-column: 1 / -1; }
+.gebiet-abschnitt[open] { padding-bottom: 1.2rem; }
+details.gebiet-abschnitt { transition: border-color 0.15s ease; }
+details.gebiet-abschnitt:hover,
+details.gebiet-abschnitt[open] { border-color: var(--rand-stark); }
+details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var(--rand); padding-top: 0.9rem; }
 
 /* Kapitel im offenen Fachgebiet: ab 60rem zwei Spalten, Kapitel nie zerteilt */
 .gebiet-inhalt { column-gap: 2rem; }
@@ -78,7 +81,7 @@
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  padding: 1rem 1.2rem 1rem 1.4rem;
+  padding: 0.7rem 1.2rem 0.7rem 1.4rem;
   cursor: pointer;
   list-style: none;
   border-radius: var(--radius-l);
@@ -86,16 +89,16 @@
 .gebiet-abschnitt > summary::-webkit-details-marker { display: none; }
 .gebiet-abschnitt > summary:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
 .gebiet-abschnitt > summary .karten-icon {
-  width: 2.3rem;
-  height: 2.3rem;
+  width: 2.1rem;
+  height: 2.1rem;
   margin: 0;
   flex: none;
 }
-.gebiet-abschnitt > summary .karten-icon svg { width: 1.2rem; height: 1.2rem; }
+.gebiet-abschnitt > summary .karten-icon svg { width: 1.1rem; height: 1.1rem; }
 
-.gebiet-titel { display: flex; flex-direction: column; min-width: 0; }
-.gebiet-titel h3 { margin: 0; font-size: 1.3rem; line-height: 1.25; }
-.gebiet-zaehler { font-size: 0.82rem; color: var(--text-schwach); margin-top: 0.15rem; }
+.gebiet-titel { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.1rem 0.8rem; min-width: 0; }
+.gebiet-titel h3 { margin: 0; font-size: 1.15rem; line-height: 1.25; transition: color 0.15s ease; }
+.gebiet-zaehler { font-size: 0.82rem; color: var(--text-schwach); white-space: nowrap; }
 
 /* Pfeil rechts: zeigt nach unten, im offenen Zustand nach oben */
 .aufklapp-pfeil {
@@ -112,13 +115,11 @@
 .gebiet-abschnitt > summary:hover .aufklapp-pfeil { border-color: var(--akzent); }
 .gebiet-abschnitt > summary:hover h3 { color: var(--akzent); }
 
+/* Kurztext des Fachgebiets, erste Zeile im aufgeklappten Teil */
 .gebiet-beschreibung {
   color: var(--text-schwach);
-  margin-top: 0;
-  margin-bottom: 0.4rem;
-  font-size: 0.97rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--rand);
+  font-size: 0.95rem;
+  margin: 0 0 0.2rem;
 }
 
 /* Bereichs-Karten (Startseite und Themenübersicht): eine breite Karte je
@@ -171,9 +172,11 @@
   line-height: 1.2;
   color: var(--akzent-lila);
 }
-.bereich-karte .fortschritt { padding-top: 1rem; }
+/* Icons und Themenzahl oben zusammen, der Link unten (2026-11-27) */
+.bereich-karte .fortschritt { margin-top: 0; padding-top: 0.7rem; }
 .bereich-weiter {
-  margin-top: 0.9rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
   font-weight: 600;
   font-size: 0.92rem;
   color: var(--akzent);
@@ -214,6 +217,16 @@
   border: 1px solid var(--rand);
 }
 .reiter-icon svg { width: 1.15rem; height: 1.15rem; }
+/* Startseiten-Karten: Reiter nur als Icon-Zeile (Namen im Tooltip) */
+.bereich-reiter.nur-icons { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .gebiet-karte p.bereich-seitenart-text,
 .bereich-seitenart-text {
   margin: 0.7rem 0 0;
@@ -235,8 +248,7 @@
 .bereich-kopf h1 .karten-icon svg { width: 1.55rem; height: 1.55rem; }
 .bereich-kopf .hero-text { margin: 0 0 1.2rem; }
 .bereich-kopf .bereich-reiter { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
-.bereich-kopf .zweig-zaehler { margin-top: 1rem; }
-.bereich-hinweis { margin: 0.2rem 0 0; font-size: 0.88rem; color: var(--text-schwach); }
+.bereich-hinweis { margin: 1.2rem 0 0; font-size: 0.85rem; color: var(--text-schwach); }
 .zweig-gebiete { margin-top: 1.2rem; }
 .gebiet-flach { padding: 0.3rem 0 1.2rem; }
 
@@ -275,57 +287,86 @@
   color: var(--akzent-lila);
 }
 
+/* Kapitel-Überschrift (2026-11-28, Wunsch Betreiber „Variante 1“): wie eine
+   Zwischenüberschrift im Heft, Serif in voller Textfarbe mit kurzem blauem
+   Strich davor (vorher kleine graue Großbuchstaben) */
 .kapitel-titel {
-  font-family: var(--schrift-text);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-schwach);
-  margin: 1.4rem 0 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--schrift-titel);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+  margin: 1.4rem 0 0.55rem;
+}
+.kapitel-titel::before {
+  content: "";
+  flex: none;
+  width: 0.9rem;
+  height: 2px;
+  background: var(--akzent);
 }
 
+/* Themen eines Kapitels als ruhige Liste wie ein Inhaltsverzeichnis
+   (2026-11-25): eine Zeile je Thema, feine Trennlinie, Pfeil rechts;
+   geplante Themen blass. Vorher graue Kästen. */
 .themen-liste {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 0.3rem;
+  border-top: 1px solid var(--rand);
 }
-.themen-liste li { margin: 0; }
+.themen-liste li { margin: 0; border-bottom: 1px solid var(--rand); }
 
 .themen-liste a,
 .themen-liste .geplant-eintrag {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.55rem 0.9rem;
-  border-radius: var(--radius-m);
-  border: 1px solid transparent;
+  padding: 0.55rem 0.4rem;
   text-decoration: none;
   color: var(--text);
   font-weight: 500;
   font-size: 0.97rem;
-  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  line-height: 1.4;
+  transition: color 0.15s ease, background 0.15s ease;
 }
-.themen-liste a { background: var(--flaeche-2); }
 .themen-liste a::after {
-  content: "→";
+  content: "›";
   margin-left: auto;
-  color: var(--akzent);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  padding-left: 0.5rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--text-schwach);
+  transition: color 0.15s ease, transform 0.25s ease;
 }
-.themen-liste a:hover {
-  transform: translateX(3px);
-  border-color: var(--akzent);
-  background: var(--akzent-sanft);
+/* Hover (2026-11-28, Variante „B3“): ein dünner Strich zeichnet sich von
+   links unter dem Titel, genau so lang wie der Text; Pfeil rückt nach rechts */
+.themen-liste .thema-titel { position: relative; padding-bottom: 2px; }
+.themen-liste .thema-titel::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--akzent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
 }
-.themen-liste a:hover::after { opacity: 1; transform: translateX(0); }
+.themen-liste a:hover { color: var(--akzent); }
+/* zeigt die Maus auf ein Thema, treten die übrigen Zeilen der Liste zurück */
+.themen-liste li > * { transition: color 0.15s ease, opacity 0.25s ease; }
+.themen-liste:has(a:hover) li > :not(:hover) { opacity: 0.4; }
+.themen-liste a:hover .thema-titel::after,
+.themen-liste a:focus-visible .thema-titel::after { transform: scaleX(1); }
+.themen-liste a:hover::after { color: var(--akzent); transform: translateX(4px); }.themen-liste a:focus-visible { outline: 2px solid var(--akzent); outline-offset: -2px; }
 
 .themen-liste .geplant-eintrag {
-  border: 1px dashed var(--rand-stark);
   color: var(--text-schwach);
   font-weight: 400;
 }
@@ -427,6 +468,158 @@
   background: color-mix(in srgb, var(--karten-farbe) 13%, var(--flaeche));
 }
 .universum-start .karte-gebiete .geplant-marke { margin-right: 0.4rem; }
+
+/* ---- Themenbaum (themen/index.html, js/uebersichten.js baueThemenBaum)
+   Idee "Branched Menu" (React Bits, MIT), flach im Heft-Stil: dünne
+   Linien in --rand-stark, beim Überfahren eine Spur in der Bereichsfarbe. */
+.themen-baum {
+  max-width: 44rem;
+  margin-top: 1.5rem;
+  border-left: 2px solid var(--rand);
+  padding-left: 0.9rem;
+}
+.baum-ast[data-zweig="methoden"]      { --karten-farbe: var(--zweig-methoden); }
+.baum-ast[data-zweig="physik"]        { --karten-farbe: var(--zweig-physik); }
+.baum-ast[data-zweig="mathematik"]    { --karten-farbe: var(--zweig-mathematik); }
+.baum-ast[data-zweig="kosmos"]        { --karten-farbe: var(--zweig-kosmos); }
+.baum-ast[data-zweig="alltagsphysik"] { --karten-farbe: var(--zweig-alltag); }
+.baum-ast[data-zweig="universum"]     { --karten-farbe: var(--zweig-universum); }
+.baum-ast + .baum-ast { margin-top: 0.15rem; }
+
+.baum-kopf {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.baum-knopf {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0.55rem 0;
+  border: 0;
+  background: none;
+  color: var(--text-schwach);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.baum-knopf:hover, .baum-ast[data-offen] .baum-knopf { color: var(--text); }
+.baum-knopf:focus-visible, .baum-zeile a:focus-visible, .baum-bereich:focus-visible {
+  outline: 2px solid var(--akzent);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+.baum-pfeil {
+  display: inline-block;
+  width: 0.8rem;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--text-schwach);
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.baum-ast[data-offen] .baum-pfeil { transform: rotate(90deg); }
+.baum-titel {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--schrift-titel);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.baum-titel .karten-icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  margin: 0;
+  flex: none;
+  color: var(--karten-farbe, var(--akzent));
+}
+.baum-titel .karten-icon svg { width: 1rem; height: 1rem; }
+.baum-knopf .baum-zahl { margin-left: auto; }
+.baum-zahl {
+  flex: none;
+  font-size: 0.85rem;
+  color: var(--text-schwach);
+  font-variant-numeric: tabular-nums;
+}
+.baum-bereich {
+  flex: none;
+  font-size: 0.85rem;
+  color: var(--text-schwach);
+  text-decoration: none;
+}
+.baum-bereich:hover { color: var(--karten-farbe, var(--akzent)); }
+
+/* Auf- und Zuklappen über grid-template-rows (0fr ↔ 1fr) */
+.baum-koerper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.baum-ast[data-offen] .baum-koerper { grid-template-rows: 1fr; }
+.baum-falte { min-height: 0; overflow: hidden; }
+.baum-innen { position: relative; padding: 0 0 0.5rem 0.85rem; }
+
+.baum-linien {
+  position: absolute;
+  top: 0;
+  left: 0.85rem;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.baum-ast[data-offen] .baum-linien { opacity: 1; transition: opacity 0.25s ease 0.1s; }
+.baum-grund, .baum-spur {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.baum-grund { stroke: var(--rand-stark); }
+.baum-spur {
+  stroke: var(--karten-farbe, var(--akzent));
+  transition: stroke-dashoffset 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.baum-spur[data-an], .baum-spur[data-fest] { stroke-dashoffset: 0 !important; }
+
+.baum-liste { list-style: none; margin: 0; padding: 0 0 0 2.4rem; }
+.baum-zeile a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.42rem 0;
+  color: var(--text-schwach);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+/* Punktlinie wie im Inhaltsverzeichnis zwischen Name und Zahl */
+.baum-zeile a::after {
+  content: "";
+  order: 1;
+  flex: 1 1 1rem;
+  border-bottom: 1px dotted var(--rand-stark);
+  transform: translateY(-0.25em);
+}
+.baum-zeile .baum-zahl { order: 2; }
+.baum-zeile a:hover, .baum-zeile a:focus-visible { color: var(--karten-farbe, var(--akzent)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .baum-koerper, .baum-spur, .baum-pfeil { transition: none; }
+}
+
+@media (max-width: 40rem) {
+  .themen-baum { padding-left: 0.6rem; }
+  .baum-titel { font-size: 1.05rem; }
+  .baum-titel .karten-icon { display: none; }
+  .baum-bereich { display: none; }
+  .baum-zeile a::after { display: none; }
+  .baum-zeile .baum-zahl { margin-left: auto; }
+}
 
 @media (max-width: 30rem) {
   .gebiet-abschnitt > summary { padding: 0.85rem 1rem 0.85rem 1.1rem; }

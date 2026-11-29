@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strukturbestimmung mit Röntgenbeugung</title>
+  <meta name="description" content="Wie man mit Röntgenstrahlen, Neutronen und Elektronen in Kristalle hineinschaut: Streuvektor und Streuamplitude, Laue- und Bragg-Bedingung, Ewald-Kugel, Strukturfaktor und Auslöschungsregeln, Atomformfaktor, Debye-Waller-Faktor und die wichtigsten Messverfahren.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "A": "Streuamplitude",
+    "E": "Energie der Sonde",
+    "F": "Strukturfaktor",
+    "F_100": "Strukturfaktor des Reflexes (100)",
+    "F_110": "Strukturfaktor des Reflexes (110)",
+    "F_hkl": "Strukturfaktor des Reflexes (hkl)",
+    "G": "reziproker Gittervektor",
+    "G_hkl": "reziproker Gittervektor senkrecht zu den Ebenen (hkl)",
+    "I": "Streuintensität",
+    "I_0": "Intensität ohne Wärmebewegung",
+    "N": "Zahl der Netzebenen bzw. Gitterzellen",
+    "T": "Temperatur; als Vektor: Gittervektor",
+    "V": "bestrahltes Probenvolumen",
+    "V_Z": "Volumen der Elementarzelle",
+    "Z": "Ordnungszahl (Zahl der Elektronen)",
+    "a": "Gitterkonstante",
+    "a_0": "Bohrscher Radius",
+    "a_i": "Basisvektor des Gitters",
+    "b": "Streulänge eines Kerns für Neutronen",
+    "c": "Lichtgeschwindigkeit",
+    "d": "Netzebenenabstand",
+    "d_hkl": "Abstand benachbarter Netzebenen (hkl)",
+    "e": "Eulersche Zahl",
+    "f": "Atomformfaktor",
+    "f_j": "Atomformfaktor des Basisatoms j",
+    "h": "erster Millerscher Index; allein auch Plancksches Wirkungsquantum",
+    "j": "Nummer des Atoms in der Basis",
+    "k": "Betrag des Wellenvektors; als Index: zweiter Millerscher Index",
+    "k_B": "Boltzmann-Konstante",
+    "l": "dritter Millerscher Index",
+    "m": "Masse",
+    "m_n": "Masse des Neutrons",
+    "m_e": "Masse des Elektrons",
+    "n": "Beugungsordnung; als n(r): Streudichte",
+    "n_G": "Fourier-Koeffizient der Streudichte",
+    "q": "Streuvektor (Impulsübertrag durch ħ)",
+    "r": "Ort (als Vektor) bzw. Abstand vom Kern",
+    "r_j": "Lage des Basisatoms j",
+    "t": "Zeit",
+    "u": "Auslenkung eines Atoms aus der Ruhelage",
+    "u_j": "Koordinate des Basisatoms j längs a₁",
+    "v_j": "Koordinate des Basisatoms j längs a₂",
+    "w_j": "Koordinate des Basisatoms j längs a₃",
+    "δ": "Dirac-Delta",
+    "θ": "Glanzwinkel (Bragg-Winkel), halber Streuwinkel",
+    "θ_E": "Einstein-Temperatur",
+    "λ": "Wellenlänge",
+    "π": "Kreiszahl",
+    "φ": "Phase",
+    "ω": "Kreisfrequenz",
+    "ħ": "reduziertes Plancksches Wirkungsquantum"
+  }
+  </script>
+</head>
+<body data-thema="strukturbestimmung">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Strukturbestimmung mit Röntgenbeugung</h1>
+        <p class="untertitel">Atome sind tausendmal kleiner als die Wellenlänge des Lichts, kein Mikroskop zeigt sie direkt. Trotzdem kennt man die
+          Lage jedes Atoms in Kochsalz, Silizium und sogar in Eiweißen. Der Trick: Man schickt Wellen passender Wellenlänge in den Kristall und
+          liest die Struktur aus dem Muster ab, das herauskommt.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Halte eine CD schräg ins Licht: Du siehst Regenbogenfarben. Die Spur der CD besteht aus Rillen im Abstand von etwa 1,6&nbsp;Mikrometern,
+            und an diesem regelmäßigen Muster wird das Licht gebeugt. Jede Farbe läuft unter einem anderen Winkel weg. Aus dem Winkel könntest du
+            den Rillenabstand ausrechnen, ohne die Rillen je gesehen zu haben.</p>
+
+          <p>Ein Kristall ist ein solches Gitter, nur viel feiner und dreidimensional. Seine Atome sitzen ein paar zehnmillionstel Millimeter
+            auseinander, also einige Ångström ($1\,\text{Å} = 10^{-10}\,\mathrm{m}$). Sichtbares Licht ist dafür viel zu langwellig. Röntgenstrahlung
+            hat dagegen genau die passende Wellenlänge. 1912 schickte Max von Laue sie durch einen Kristall und fand auf der Fotoplatte ein Muster aus
+            scharfen Punkten. Damit war zugleich bewiesen, dass Röntgenstrahlen Wellen sind und dass Kristalle aus regelmäßig angeordneten Atomen
+            bestehen.</p>
+
+          <p>Ein Jahr später fanden Vater und Sohn Bragg ein einfaches Bild dafür. Man denkt sich den Kristall aus übereinanderliegenden Ebenen von
+            Atomen, den <strong>Netzebenen</strong>. Jede Ebene wirft einen kleinen Teil der Strahlung zurück wie ein schwach spiegelndes Glas. Die
+            Wellen aus der zweiten Ebene haben einen etwas längeren Weg als die aus der ersten (Abb. 1). Nur wenn dieser Umweg eine ganze Zahl von
+            Wellenlängen beträgt, verstärken sich alle Teilwellen. Bei jedem anderen Winkel löschen sie sich aus. So entsteht statt eines
+            verwaschenen Lichtflecks eine Handvoll scharfer Reflexe.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 560 250" role="img" aria-label="Drei waagerechte Reihen von Atomen als Netzebenen im Abstand d. Zwei parallele blaue Strahlen fallen unter dem Winkel theta ein, der eine wird an der oberen, der andere an der zweiten Ebene reflektiert. Der zweite Strahl hat einen Umweg aus zwei roten Stücken von je d sin theta.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb1b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb1k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="hilfslinie" d="M30 96L530 96"/>
+<circle class="punkt" cx="40" cy="96" r="4"/>
+<circle class="punkt" cx="70" cy="96" r="4"/>
+<circle class="punkt" cx="100" cy="96" r="4"/>
+<circle class="punkt" cx="130" cy="96" r="4"/>
+<circle class="punkt" cx="160" cy="96" r="4"/>
+<circle class="punkt" cx="190" cy="96" r="4"/>
+<circle class="punkt" cx="220" cy="96" r="4"/>
+<circle class="punkt" cx="250" cy="96" r="4"/>
+<circle class="punkt" cx="280" cy="96" r="4"/>
+<circle class="punkt" cx="310" cy="96" r="4"/>
+<circle class="punkt" cx="340" cy="96" r="4"/>
+<circle class="punkt" cx="370" cy="96" r="4"/>
+<circle class="punkt" cx="400" cy="96" r="4"/>
+<circle class="punkt" cx="430" cy="96" r="4"/>
+<circle class="punkt" cx="460" cy="96" r="4"/>
+<circle class="punkt" cx="490" cy="96" r="4"/>
+<circle class="punkt" cx="520" cy="96" r="4"/>
+<path class="hilfslinie" d="M30 158L530 158"/>
+<circle class="punkt" cx="40" cy="158" r="4"/>
+<circle class="punkt" cx="70" cy="158" r="4"/>
+<circle class="punkt" cx="100" cy="158" r="4"/>
+<circle class="punkt" cx="130" cy="158" r="4"/>
+<circle class="punkt" cx="160" cy="158" r="4"/>
+<circle class="punkt" cx="190" cy="158" r="4"/>
+<circle class="punkt" cx="220" cy="158" r="4"/>
+<circle class="punkt" cx="250" cy="158" r="4"/>
+<circle class="punkt" cx="280" cy="158" r="4"/>
+<circle class="punkt" cx="310" cy="158" r="4"/>
+<circle class="punkt" cx="340" cy="158" r="4"/>
+<circle class="punkt" cx="370" cy="158" r="4"/>
+<circle class="punkt" cx="400" cy="158" r="4"/>
+<circle class="punkt" cx="430" cy="158" r="4"/>
+<circle class="punkt" cx="460" cy="158" r="4"/>
+<circle class="punkt" cx="490" cy="158" r="4"/>
+<circle class="punkt" cx="520" cy="158" r="4"/>
+<path class="hilfslinie" d="M30 220L530 220"/>
+<circle class="punkt" cx="40" cy="220" r="4"/>
+<circle class="punkt" cx="70" cy="220" r="4"/>
+<circle class="punkt" cx="100" cy="220" r="4"/>
+<circle class="punkt" cx="130" cy="220" r="4"/>
+<circle class="punkt" cx="160" cy="220" r="4"/>
+<circle class="punkt" cx="190" cy="220" r="4"/>
+<circle class="punkt" cx="220" cy="220" r="4"/>
+<circle class="punkt" cx="250" cy="220" r="4"/>
+<circle class="punkt" cx="280" cy="220" r="4"/>
+<circle class="punkt" cx="310" cy="220" r="4"/>
+<circle class="punkt" cx="340" cy="220" r="4"/>
+<circle class="punkt" cx="370" cy="220" r="4"/>
+<circle class="punkt" cx="400" cy="220" r="4"/>
+<circle class="punkt" cx="430" cy="220" r="4"/>
+<circle class="punkt" cx="460" cy="220" r="4"/>
+<circle class="punkt" cx="490" cy="220" r="4"/>
+<circle class="punkt" cx="520" cy="220" r="4"/>
+<path class="kurve blau duenn" d="M138 14L274.8 93" marker-end="url(#pfeil-abb1b)"/>
+<path class="kurve blau duenn" d="M280 96L422 14" marker-end="url(#pfeil-abb1b)"/>
+<path class="kurve blau duenn" d="M30.6 14L274.8 155" marker-end="url(#pfeil-abb1b)"/>
+<path class="kurve blau duenn" d="M280 158L529.4 14" marker-end="url(#pfeil-abb1b)"/>
+<path class="hilfslinie" d="M280 96L253.2 142.5"/>
+<path class="hilfslinie" d="M280 96L306.8 142.5"/>
+<path class="kurve kupfer" d="M253.2 142.5L280 158"/>
+<path class="kurve kupfer" d="M280 158L306.8 142.5"/>
+<text x="245.2" y="164.5" class="klein kupfer halo" text-anchor="end">d sin θ</text>
+<text x="314.8" y="164.5" class="klein kupfer halo" text-anchor="start">d sin θ</text>
+<path class="achse" d="M234 96A46 46 0 0 1 240.2 73"/>
+<text x="218" y="86" text-anchor="middle">θ</text>
+<path class="achse" d="M319.8 73A46 46 0 0 1 326 96"/>
+<text x="342" y="86" text-anchor="middle">θ</text>
+<path class="achse" d="M505 100L505 154" marker-end="url(#pfeil-abb1)"/>
+<path class="achse" d="M505 154L505 100" marker-end="url(#pfeil-abb1)"/>
+<text x="515" y="131" class="halo" text-anchor="start">d</text>
+<text x="70" y="26" class="klein blau" text-anchor="start">einfallend</text>
+<text x="490" y="26" class="klein blau" text-anchor="end">reflektiert</text>
+<text x="30" y="246" class="klein" text-anchor="start">Netzebenen</text>
+</svg>
+<figcaption>Abb. 1: Röntgenstrahlen treffen unter dem Winkel θ auf parallele Netzebenen im Abstand d. Der an der unteren Ebene reflektierte
+              Strahl läuft den rot markierten Umweg 2d sin θ. Ist er ein Vielfaches der Wellenlänge, verstärken sich die Strahlen.</figcaption>
+          </figure>
+
+          <p>Aus den Winkeln der Reflexe folgen die Abstände der Ebenen und damit Form und Größe der Elementarzelle. Wo genau in der Zelle die Atome
+            sitzen, verrät die Helligkeit der einzelnen Reflexe. Manche Reflexe fehlen sogar ganz, weil sich die Wellen verschiedener Atome derselben
+            Zelle gerade auslöschen. Schwierig ist, dass der Detektor nur die Helligkeit misst und nicht, wann genau die Wellenberge ankommen. Ein Teil
+            der Information geht dadurch verloren und muss mit Modellen ergänzt werden.</p>
+
+          <div class="alltag">
+            <span class="titel">Aus der Geschichte</span>
+            <p>1952 nahm Rosalind Franklin in London das Röntgenbild einer Faser aus DNA auf, das als „Foto 51“ berühmt wurde. Es zeigt ein großes X
+              aus Flecken. Für Kenner ist das die Handschrift einer Schraube. James Watson und Francis Crick erkannten darin die Doppelhelix. Heute
+              sind die Strukturen von rund 200&nbsp;000 Eiweißen und Viren bekannt, die meisten mit Röntgenbeugung bestimmt. Viele Medikamente
+              wurden passgenau für solche Strukturen entworfen.</p>
+          </div>
+
+          <p>Röntgenstrahlen sehen die Elektronenhülle der Atome. Leichte Atome wie Wasserstoff haben fast keine Elektronen und bleiben deshalb
+            beinahe unsichtbar. Hier helfen Neutronen aus Forschungsreaktoren: Sie werden an den Atomkernen gestreut und finden Wasserstoff ebenso gut
+            wie Blei. Elektronenstrahlen dringen dagegen kaum ein und zeigen nur die obersten Atomlagen einer Oberfläche.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Ein Kristall beugt Wellen, deren Wellenlänge zum Atomabstand passt: Röntgenstrahlen, Neutronen oder Elektronen. Es entstehen scharfe
+              Reflexe genau unter den Winkeln, bei denen sich die Teilwellen aller Netzebenen verstärken. Die Lage der Reflexe verrät das Gitter, ihre
+              Helligkeit die Anordnung der Atome in der Zelle.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="streuexperiment">Das Streuexperiment</h2>
+          <p>Bei der Strukturbestimmung bestrahlt man eine Probe mit einer ebenen Welle und misst, wie viel unter welchem Winkel gestreut wird. Damit
+            sich daraus die Lage der Atome ablesen lässt, setzt man Folgendes voraus:</p>
+          <ol>
+            <li>Die Wellenlänge ist vergleichbar mit dem Atomabstand, also etwa $0{,}5$ bis $3\,\text{Å}$.</li>
+            <li>Die Streuung ist <strong>kohärent</strong>: Die von verschiedenen Atomen ausgehenden Teilwellen haben eine feste Phasenbeziehung und
+              können interferieren.</li>
+            <li>Die Streuung ist <strong>elastisch</strong>: Die Energie der Welle bleibt erhalten, $|\vec k'| = |\vec k|$. Das liefert die statische
+              Struktur. Inelastische Streuung, bei der die Welle Energie abgibt oder aufnimmt, misst die Bewegung der Atome
+              (<a href="phononen.html#messung">Phononen</a>).</li>
+            <li>Der Detektor ist weit weg (Fernfeld): Die von jedem Atom ausgehende Kugelwelle kommt dort als ebene Welle mit dem Wellenvektor
+              $\vec k'$ an.</li>
+            <li>Jede Welle wird höchstens einmal gestreut (<strong>Bornsche Näherung</strong>). Für Röntgenstrahlen und Neutronen ist das gut erfüllt,
+              weil die Wechselwirkung schwach ist.</li>
+          </ol>
+          <p>Drei Sonden erfüllen die erste Bedingung. Ihre Energie bei gleicher Wellenlänge unterscheidet sich um Größenordnungen, weil für Photonen
+            $E = hc/\lambda$ gilt, für Teilchen mit Masse dagegen $E = h^2/(2m\lambda^2)$:</p>
+          <div class="tabelle-huelle">
+            <table>
+              <thead>
+                <tr><th>Sonde</th><th>streut an</th><th>Energie bei $\lambda = 1\,\text{Å}$</th><th>Eindringtiefe</th><th>Einsatz</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Röntgen-Photonen</td><td>Elektronenhülle</td><td>$12{,}4\,\mathrm{keV}$</td><td>µm bis mm</td><td>Standardverfahren, Labor und Synchrotron</td></tr>
+                <tr><td>Neutronen</td><td>Atomkernen (und magnetischen Momenten)</td><td>$82\,\mathrm{meV}$</td><td>cm</td><td>leichte Atome, Magnetismus, Gitterschwingungen</td></tr>
+                <tr><td>Elektronen</td><td>Kernen und Hülle (Coulomb-Kraft)</td><td>$150\,\mathrm{eV}$</td><td>wenige Atomlagen</td><td>Oberflächen (LEED), dünne Schichten im Elektronenmikroskop</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Neutronen mit $\lambda = 1\,\text{Å}$ haben eine Energie wie Gitterschwingungen (einige meV bis 100&nbsp;meV), deshalb eignen sie sich
+            zugleich für Struktur und Dynamik. Thermische Neutronen aus einem Reaktor, $E \approx 25\,\mathrm{meV}$, haben $\lambda \approx 1{,}8\,\text{Å}$.</p>
+
+          <h2 id="streuamplitude">Streuvektor und Streuamplitude</h2>
+          <p>Die einfallende Welle $\mathrm{e}^{\mathrm{i}\vec k\cdot\vec r}$ regt an jedem Ort $\vec r$ der Probe eine Kugelwelle an, deren Stärke
+            proportional zur <strong>Streudichte</strong> $n(\vec r)$ ist. Bei Röntgenstrahlen ist das die Elektronendichte. Die Teilwelle von
+            $\vec r$ hat gegenüber der vom Ursprung einen Wegunterschied: Auf dem Hinweg kommt sie um $\hat k\cdot\vec r$ später an, auf dem Rückweg ist
+            sie um $\hat k'\cdot\vec r$ früher am Detektor. Ihre Phase relativ zum Ursprung ist</p>
+          $$ \Delta\varphi = (\vec k - \vec k')\cdot\vec r = -\vec q\cdot\vec r, \qquad \vec q = \vec k' - \vec k . $$
+          <p>Der <strong>Streuvektor</strong> $\vec q$ ist die Änderung des Wellenvektors, $\hbar\vec q$ die Impulsänderung der Welle (die Probe erhält $-\hbar\vec q$). Bei
+            elastischer Streuung um den Streuwinkel $2\theta$ bilden $\vec k$, $\vec k'$ und $\vec q$ ein gleichschenkliges Dreieck, und es ist</p>
+          $$ q = |\vec q| = 2k\sin\theta = \frac{4\pi}{\lambda}\sin\theta . $$
+          <p>Summiert man alle Teilwellen phasenrichtig, erhält man die <strong>Streuamplitude</strong></p>
+          $$ A(\vec q) \propto \int_V n(\vec r)\,\mathrm{e}^{-\mathrm{i}\vec q\cdot\vec r}\,\mathrm{d}^3r . $$
+          <p>Sie ist die <strong>Fourier-Transformierte</strong> der Streudichte. Ein Streuexperiment misst also die Struktur nicht im Ortsraum,
+            sondern im Raum der Wellenvektoren, dem reziproken Raum. Gemessen wird allerdings nur die Intensität</p>
+          $$ I(\vec q) = |A(\vec q)|^2 . $$
+          <p>Dabei geht die Phase von $A$ verloren. Kennte man sie, könnte man $n(\vec r)$ durch Rücktransformation direkt berechnen. So aber braucht
+            man Zusatzwissen. Dieses <strong>Phasenproblem</strong> ist die zentrale Schwierigkeit der Kristallographie. Man löst es, indem man ein
+            Modell der Struktur verfeinert, bis die berechneten Intensitäten zu den gemessenen passen, mit statistischen „direkten Methoden“
+            (Nobelpreis für Chemie 1985 an Hauptman und Karle) oder mit eingebauten schweren Atomen, deren Beitrag man kennt.</p>
+
+          <h2 id="laue">Streuung am Kristall: die Laue-Bedingung</h2>
+          <p>Im Kristall ist die Streudichte gitterperiodisch und lässt sich als Fourier-Reihe über die Vektoren $\vec G$ des
+            <a href="kristallgitter.html#reziprokes-gitter">reziproken Gitters</a> schreiben, $n(\vec r) = \sum_{\vec G} n_{\vec G}\,\mathrm{e}^{\mathrm{i}\vec G\cdot\vec r}$.
+            Eingesetzt:</p>
+          $$ A(\vec q) \propto \sum_{\vec G} n_{\vec G} \int_V \mathrm{e}^{\mathrm{i}(\vec G - \vec q)\cdot\vec r}\,\mathrm{d}^3r . $$
+          <p>Das Integral über einen großen Kristall ist praktisch null, weil sich die Schwingungen des Integranden wegmitteln. Nur wenn der
+            Exponent verschwindet, ergibt es das Volumen $V$. Ein Reflex entsteht also genau dann, wenn</p>
+          $$ \vec q = \vec k' - \vec k = \vec G . $$
+          <p>Das ist die <strong>Laue-Bedingung</strong>: Der Kristall ändert den Wellenvektor nur um einen reziproken Gittervektor. Mit
+            $\vec G = h\vec b_1 + k\vec b_2 + l\vec b_3$ und $\vec a_i\cdot\vec b_j = 2\pi\delta_{ij}$ lässt sie sich als drei Gleichungen schreiben,
+            $\vec a_1\cdot\vec q = 2\pi h$, $\vec a_2\cdot\vec q = 2\pi k$, $\vec a_3\cdot\vec q = 2\pi l$. Jede verlangt, dass die Teilwellen längs
+            einer Gitterachse in Phase sind.</p>
+          <p>Wie scharf ist ein Reflex? Bei einem Kristall aus $N$ Zellen längs einer Richtung ist das Integral eine Summe aus $N$ Zeigern, genau wie
+            beim <a href="../optik/beugung.html">optischen Gitter</a>. Die Höhe des Reflexes wächst mit $N^2$, seine Breite schrumpft mit $1/N$. In
+            drei Dimensionen wächst die Spitze also mit $V^2$, das Volumen des Reflexes im $\vec q$-Raum schrumpft mit $1/V$, und die über den Reflex
+            integrierte Intensität ist proportional zu $V$. Für einen unendlichen Kristall wird jeder Reflex zur Delta-Funktion. Nanokristalle mit nur
+            wenigen Dutzend Zellen geben dagegen merklich verbreiterte Reflexe. Aus der Breite kann man ihre Größe bestimmen.</p>
+
+          <h2 id="bragg">Bragg-Bedingung und Ewald-Kugel</h2>
+          <p>Die Laue-Bedingung und Braggs Bild der spiegelnden Netzebenen sagen dasselbe. Der Vektor $\vec G_{hkl}$ steht senkrecht auf den Ebenen
+            $(hkl)$, ihr Abstand ist $d_{hkl} = 2\pi/|\vec G_{hkl}|$. Ist $\vec G$ das $n$-Fache des kürzesten Gittervektors in dieser Richtung, gilt
+            $|\vec G| = 2\pi n/d$. Mit $q = 4\pi\sin\theta/\lambda$ wird aus $q = |\vec G|$</p>
+          $$ 2d\sin\theta = n\lambda . $$
+          <p>Der Winkel $\theta$ ist der <strong>Glanzwinkel</strong> zwischen Strahl und Netzebene, nicht zum Lot, und der Streuwinkel ist $2\theta$.
+            Einen Reflex $n$-ter Ordnung an den Ebenen $(hkl)$ behandelt man meist als Reflex erster Ordnung an gedachten Ebenen $(nh\,nk\,nl)$ mit
+            dem Abstand $d/n$. Dann schreibt man einfach $2d_{hkl}\sin\theta = \lambda$. Aus $\sin\theta \le 1$ folgt außerdem: Netzebenen mit
+            $d \lt \lambda/2$ geben keinen Reflex.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke: Beugungsbedingung</span>
+            <p>$$ \vec k' - \vec k = \vec G \quad\Longleftrightarrow\quad 2d_{hkl}\sin\theta = \lambda, \qquad q = \frac{4\pi}{\lambda}\sin\theta $$</p>
+            <p>Ein Reflex entsteht nur, wenn der Streuvektor ein Vektor des reziproken Gitters ist.</p>
+          </div>
+
+          <p>Welche Reflexe man bei gegebener Wellenlänge und Lage des Kristalls sieht, zeigt die <strong>Ewald-Konstruktion</strong> (Abb. 2). Man
+            zeichnet das reziproke Gitter und trägt den Wellenvektor $\vec k$ so ein, dass seine Spitze auf einem Gitterpunkt liegt, dem Ursprung $0$.
+            Um den Anfangspunkt von $\vec k$ schlägt man eine Kugel mit dem Radius $k = 2\pi/\lambda$; sie läuft durch $0$. Jeder Gitterpunkt, der auf
+            der Kugel liegt, erfüllt $|\vec k + \vec G| = |\vec k|$ und gibt einen Reflex in Richtung $\vec k' = \vec k + \vec G$. Quadriert man diese
+            Bedingung, erhält man die gleichwertige Form $2\vec k\cdot\vec G + G^2 = 0$.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 560 300" role="img" aria-label="Quadratisches Punktgitter als reziprokes Gitter. Ein Kreis, die Ewald-Kugel, geht durch den Ursprung 0. Vom Kreismittelpunkt zeigt der blaue Vektor k auf den Ursprung, der blaue Vektor k-Strich auf einen zweiten Gitterpunkt auf dem Kreis. Der rote Vektor q gleich G verbindet den Ursprung mit diesem Gitterpunkt; zwischen k und k-Strich liegt der Winkel zwei theta.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<circle class="punkt" cx="40" cy="278" r="2.6"/>
+<circle class="punkt" cx="40" cy="242" r="2.6"/>
+<circle class="punkt" cx="40" cy="206" r="2.6"/>
+<circle class="punkt" cx="40" cy="170" r="2.6"/>
+<circle class="punkt" cx="40" cy="134" r="2.6"/>
+<circle class="punkt" cx="40" cy="98" r="2.6"/>
+<circle class="punkt" cx="40" cy="62" r="2.6"/>
+<circle class="punkt" cx="40" cy="26" r="2.6"/>
+<circle class="punkt" cx="76" cy="278" r="2.6"/>
+<circle class="punkt" cx="76" cy="242" r="2.6"/>
+<circle class="punkt" cx="76" cy="206" r="2.6"/>
+<circle class="punkt" cx="76" cy="170" r="2.6"/>
+<circle class="punkt" cx="76" cy="134" r="2.6"/>
+<circle class="punkt" cx="76" cy="98" r="2.6"/>
+<circle class="punkt" cx="76" cy="62" r="2.6"/>
+<circle class="punkt" cx="76" cy="26" r="2.6"/>
+<circle class="punkt" cx="112" cy="278" r="2.6"/>
+<circle class="punkt" cx="112" cy="242" r="2.6"/>
+<circle class="punkt" cx="112" cy="206" r="2.6"/>
+<circle class="punkt" cx="112" cy="170" r="2.6"/>
+<circle class="punkt" cx="112" cy="134" r="2.6"/>
+<circle class="punkt" cx="112" cy="98" r="2.6"/>
+<circle class="punkt" cx="112" cy="62" r="2.6"/>
+<circle class="punkt" cx="112" cy="26" r="2.6"/>
+<circle class="punkt" cx="148" cy="278" r="2.6"/>
+<circle class="punkt" cx="148" cy="242" r="2.6"/>
+<circle class="punkt" cx="148" cy="206" r="2.6"/>
+<circle class="punkt" cx="148" cy="170" r="2.6"/>
+<circle class="punkt" cx="148" cy="134" r="2.6"/>
+<circle class="punkt" cx="148" cy="98" r="2.6"/>
+<circle class="punkt" cx="148" cy="62" r="2.6"/>
+<circle class="punkt" cx="148" cy="26" r="2.6"/>
+<circle class="punkt" cx="184" cy="278" r="2.6"/>
+<circle class="punkt" cx="184" cy="242" r="2.6"/>
+<circle class="punkt" cx="184" cy="206" r="2.6"/>
+<circle class="punkt" cx="184" cy="170" r="2.6"/>
+<circle class="punkt" cx="184" cy="134" r="2.6"/>
+<circle class="punkt" cx="184" cy="98" r="2.6"/>
+<circle class="punkt" cx="184" cy="62" r="2.6"/>
+<circle class="punkt" cx="184" cy="26" r="2.6"/>
+<circle class="punkt" cx="220" cy="278" r="2.6"/>
+<circle class="punkt" cx="220" cy="242" r="2.6"/>
+<circle class="punkt" cx="220" cy="206" r="2.6"/>
+<circle class="punkt" cx="220" cy="170" r="2.6"/>
+<circle class="punkt" cx="220" cy="134" r="2.6"/>
+<circle class="punkt" cx="220" cy="98" r="2.6"/>
+<circle class="punkt" cx="220" cy="62" r="2.6"/>
+<circle class="punkt" cx="220" cy="26" r="2.6"/>
+<circle class="punkt" cx="256" cy="278" r="2.6"/>
+<circle class="punkt" cx="256" cy="242" r="2.6"/>
+<circle class="punkt" cx="256" cy="206" r="2.6"/>
+<circle class="punkt" cx="256" cy="170" r="2.6"/>
+<circle class="punkt" cx="256" cy="134" r="2.6"/>
+<circle class="punkt" cx="256" cy="98" r="2.6"/>
+<circle class="punkt" cx="256" cy="62" r="2.6"/>
+<circle class="punkt" cx="256" cy="26" r="2.6"/>
+<circle class="punkt" cx="292" cy="278" r="2.6"/>
+<circle class="punkt" cx="292" cy="242" r="2.6"/>
+<circle class="punkt" cx="292" cy="206" r="2.6"/>
+<circle class="punkt" cx="292" cy="170" r="2.6"/>
+<circle class="punkt" cx="292" cy="134" r="2.6"/>
+<circle class="punkt" cx="292" cy="98" r="2.6"/>
+<circle class="punkt" cx="292" cy="62" r="2.6"/>
+<circle class="punkt" cx="292" cy="26" r="2.6"/>
+<circle class="punkt" cx="328" cy="278" r="2.6"/>
+<circle class="punkt" cx="328" cy="242" r="2.6"/>
+<circle class="punkt" cx="328" cy="206" r="2.6"/>
+<circle class="punkt" cx="328" cy="170" r="2.6"/>
+<circle class="punkt" cx="328" cy="134" r="2.6"/>
+<circle class="punkt" cx="328" cy="98" r="2.6"/>
+<circle class="punkt" cx="328" cy="62" r="2.6"/>
+<circle class="punkt" cx="328" cy="26" r="2.6"/>
+<circle class="punkt" cx="364" cy="278" r="2.6"/>
+<circle class="punkt" cx="364" cy="242" r="2.6"/>
+<circle class="punkt" cx="364" cy="206" r="2.6"/>
+<circle class="punkt" cx="364" cy="170" r="2.6"/>
+<circle class="punkt" cx="364" cy="134" r="2.6"/>
+<circle class="punkt" cx="364" cy="98" r="2.6"/>
+<circle class="punkt" cx="364" cy="62" r="2.6"/>
+<circle class="punkt" cx="364" cy="26" r="2.6"/>
+<circle class="punkt" cx="400" cy="278" r="2.6"/>
+<circle class="punkt" cx="400" cy="242" r="2.6"/>
+<circle class="punkt" cx="400" cy="206" r="2.6"/>
+<circle class="punkt" cx="400" cy="170" r="2.6"/>
+<circle class="punkt" cx="400" cy="134" r="2.6"/>
+<circle class="punkt" cx="400" cy="98" r="2.6"/>
+<circle class="punkt" cx="400" cy="62" r="2.6"/>
+<circle class="punkt" cx="400" cy="26" r="2.6"/>
+<circle class="punkt" cx="436" cy="278" r="2.6"/>
+<circle class="punkt" cx="436" cy="242" r="2.6"/>
+<circle class="punkt" cx="436" cy="206" r="2.6"/>
+<circle class="punkt" cx="436" cy="170" r="2.6"/>
+<circle class="punkt" cx="436" cy="134" r="2.6"/>
+<circle class="punkt" cx="436" cy="98" r="2.6"/>
+<circle class="punkt" cx="436" cy="62" r="2.6"/>
+<circle class="punkt" cx="436" cy="26" r="2.6"/>
+<circle class="punkt" cx="472" cy="278" r="2.6"/>
+<circle class="punkt" cx="472" cy="242" r="2.6"/>
+<circle class="punkt" cx="472" cy="206" r="2.6"/>
+<circle class="punkt" cx="472" cy="170" r="2.6"/>
+<circle class="punkt" cx="472" cy="134" r="2.6"/>
+<circle class="punkt" cx="472" cy="98" r="2.6"/>
+<circle class="punkt" cx="472" cy="62" r="2.6"/>
+<circle class="punkt" cx="472" cy="26" r="2.6"/>
+<circle class="punkt" cx="508" cy="278" r="2.6"/>
+<circle class="punkt" cx="508" cy="242" r="2.6"/>
+<circle class="punkt" cx="508" cy="206" r="2.6"/>
+<circle class="punkt" cx="508" cy="170" r="2.6"/>
+<circle class="punkt" cx="508" cy="134" r="2.6"/>
+<circle class="punkt" cx="508" cy="98" r="2.6"/>
+<circle class="punkt" cx="508" cy="62" r="2.6"/>
+<circle class="punkt" cx="508" cy="26" r="2.6"/>
+<circle class="punkt" cx="544" cy="278" r="2.6"/>
+<circle class="punkt" cx="544" cy="242" r="2.6"/>
+<circle class="punkt" cx="544" cy="206" r="2.6"/>
+<circle class="punkt" cx="544" cy="170" r="2.6"/>
+<circle class="punkt" cx="544" cy="134" r="2.6"/>
+<circle class="punkt" cx="544" cy="98" r="2.6"/>
+<circle class="punkt" cx="544" cy="62" r="2.6"/>
+<circle class="punkt" cx="544" cy="26" r="2.6"/>
+<circle class="kurve duenn" cx="302.9" cy="173.6" r="97.2"/>
+<circle class="punkt" cx="302.9" cy="173.6" r="2"/>
+<path class="kurve blau" d="M302.9 173.6L400 170" marker-end="url(#pfeil-abb2b)"/>
+<path class="kurve blau" d="M302.9 173.6L364 98" marker-end="url(#pfeil-abb2b)"/>
+<path class="kurve kupfer" d="M400 170L364 98" marker-end="url(#pfeil-abb2k)"/>
+<circle class="punkt kupfer" cx="400" cy="170" r="4.5"/>
+<circle class="punkt kupfer" cx="364" cy="98" r="4.5"/>
+<text x="351.4" y="189.8" class="blau halo" text-anchor="middle">k</text>
+<text x="327.4" y="125.8" class="blau halo" text-anchor="middle">k′</text>
+<text x="396" y="128" class="kupfer halo" text-anchor="start">q = G</text>
+<text x="410" y="188" class="halo" text-anchor="start">0</text>
+<path class="achse" d="M321.7 150.2A30 30 0 0 1 332.8 172.5"/>
+<text x="344" y="157" class="halo" text-anchor="middle">2θ</text>
+<text x="296.9" y="264.8" text-anchor="middle"></text>
+<text x="232.9" y="261.6" class="klein halo" text-anchor="end">Ewald-Kugel</text>
+</svg>
+<figcaption>Abb. 2: Ewald-Konstruktion in einer Ebene des reziproken Gitters. Der Wellenvektor k (blau) endet im Ursprung 0, die Kugel mit
+              Radius k = 2π/λ läuft durch 0. Liegt ein weiterer Gitterpunkt auf ihr, ist k′ = k + G und es entsteht ein Reflex. Rot: der Streuvektor
+              q = G.</figcaption>
+          </figure>
+
+          <p>Liegt der Kristall beliebig im Strahl, trifft die Kugel im Allgemeinen keinen weiteren Gitterpunkt. Man sieht nichts. Die Messverfahren
+            unterscheiden sich darin, wie sie das ändern: Entweder man nimmt viele Wellenlängen (viele Kugeln), man dreht den Kristall (das Gitter dreht
+            sich durch die Kugel) oder man nimmt ein Pulver aus Kristallen in allen Lagen.</p>
+
+          <h2 id="strukturfaktor">Strukturfaktor und Auslöschung</h2>
+          <p>Die Laue-Bedingung legt nur fest, <em>wo</em> Reflexe liegen. Ihre Intensität ist proportional zu $|n_{\vec G}|^2$, also zum Quadrat des
+            Fourier-Koeffizienten der Streudichte einer Zelle. Man zerlegt die Dichte in die Beiträge der Atome $j$ der Basis an den Orten
+            $\vec r_j$ und erhält</p>
+          $$ V_Z\,n_{\vec G} = F_{hkl} = \sum_j f_j\,\mathrm{e}^{-\mathrm{i}\vec G\cdot\vec r_j} . $$
+          <p>$F_{hkl}$ heißt <strong>Strukturfaktor</strong>, $f_j$ ist der Atomformfaktor des einzelnen Atoms (nächster Abschnitt). Schreibt man die
+            Lage in Bruchteilen der Gittervektoren, $\vec r_j = u_j\vec a_1 + v_j\vec a_2 + w_j\vec a_3$, so wird
+            $\vec G_{hkl}\cdot\vec r_j = 2\pi(hu_j + kv_j + lw_j)$ und</p>
+          $$ F_{hkl} = \sum_j f_j\,\mathrm{e}^{-2\pi\mathrm{i}(hu_j + kv_j + lw_j)} . $$
+          <p>Beschreibt man ein kubisch raumzentriertes Gitter mit dem Würfel als Zelle, enthält diese zwei gleiche Atome bei $(0, 0, 0)$ und
+            $(\tfrac12, \tfrac12, \tfrac12)$. Dann ist</p>
+          $$ F_{hkl} = f\,\bigl(1 + \mathrm{e}^{-\mathrm{i}\pi(h+k+l)}\bigr) = \begin{cases} 2f & h+k+l \text{ gerade}, \\ 0 & h+k+l \text{ ungerade}. \end{cases} $$
+          <p>Der Reflex (100) fehlt: Zwischen zwei Würfelflächen liegt genau in der Mitte eine gleich stark besetzte Ebene, deren Welle um eine halbe
+            Wellenlänge verschoben ist. Solche <strong>Auslöschungsregeln</strong> verraten das Gitter auf einen Blick:</p>
+          <div class="tabelle-huelle">
+            <table>
+              <thead>
+                <tr><th>Struktur (kubische Zelle)</th><th>Reflex vorhanden, wenn</th><th>erste Reflexe</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>kubisch primitiv</td><td>immer</td><td>100, 110, 111, 200, 210</td></tr>
+                <tr><td>kubisch raumzentriert (bcc)</td><td>$h+k+l$ gerade</td><td>110, 200, 211, 220, 310</td></tr>
+                <tr><td>kubisch flächenzentriert (fcc)</td><td>$h, k, l$ alle gerade oder alle ungerade</td><td>111, 200, 220, 311, 222</td></tr>
+                <tr><td>Diamant (fcc mit zwei Atomen)</td><td>wie fcc, bei geraden zusätzlich $h+k+l$ durch 4 teilbar</td><td>111, 220, 311, 400, 331</td></tr>
+                <tr><td>Kochsalz (fcc, A und B)</td><td>wie fcc; ungerade: $F = 4(f_A - f_B)$, gerade: $F = 4(f_A + f_B)$</td><td>111 (schwach), 200, 220</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Ordnet man die Reflexe eines kubischen Kristalls nach $h^2 + k^2 + l^2$, erscheinen beim fcc-Gitter die Folge 3, 4, 8, 11, 12, beim
+            bcc-Gitter 2, 4, 6, 8, 10. Das nutzt man, um ein Pulverdiagramm zu „indizieren“ (<a href="#beispiele">Beispiel 1</a>).</p>
+
+          <h2 id="formfaktor">Atomformfaktor: Röntgen und Neutronen</h2>
+          <p>Der <strong>Atomformfaktor</strong> ist die Fourier-Transformierte der Streudichte eines einzelnen Atoms. Für eine kugelsymmetrische
+            Elektronenwolke $n(r)$ hängt er nur vom Betrag $q$ ab:</p>
+          $$ f(q) = \int_0^\infty 4\pi r^2\,n(r)\,\frac{\sin qr}{qr}\,\mathrm{d}r . $$
+          <p>In Vorwärtsrichtung ($q \to 0$) geht $\sin(qr)/(qr) \to 1$ und es bleibt die Zahl der Elektronen: $f(0) = Z$. Bei größerem $q$ geraten die
+            Teilwellen aus verschiedenen Teilen der Wolke außer Phase, und $f$ fällt ab. Für das Wasserstoffatom im Grundzustand ergibt das Integral
+            $f(q) = \bigl(1 + (qa_0/2)^2\bigr)^{-2}$ (Abb. 3). Röntgenreflexe unter großen Winkeln sind deshalb schwach, und schwere Atome mit großem
+            $Z$ überstrahlen leichte. Wasserstoff ist mit Röntgenstrahlen kaum zu finden.</p>
+          <p>Neutronen werden am Kern gestreut, der rund $10^{-15}\,\mathrm{m}$ groß ist, viel kleiner als die Wellenlänge. Für sie ist das Atom ein
+            Punkt und der Formfaktor eine Konstante, die <strong>Streulänge</strong> $b$. Sie hängt von den Einzelheiten der Kernkraft ab und springt
+            unregelmäßig von Element zu Element, sogar von Isotop zu Isotop. Bei den meisten Kernen ist $b$ positiv, bei einigen negativ, etwa beim
+            gewöhnlichen Wasserstoff. Das Vorzeichen fällt bei einem einzelnen Element aus der Intensität heraus, wirkt aber bei der Interferenz
+            verschiedener Atome mit.</p>
+          <div class="tabelle-huelle">
+            <table>
+              <thead>
+                <tr><th>Kern</th><th>¹H</th><th>²H (D)</th><th>O</th><th>Na</th><th>Cl</th><th>K</th><th>V</th><th>Fe</th><th>Pb</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>$b$ in fm</td><td>$-3{,}74$</td><td>$6{,}67$</td><td>$5{,}80$</td><td>$3{,}63$</td><td>$9{,}58$</td><td>$3{,}67$</td><td>$-0{,}38$</td><td>$9{,}45$</td><td>$9{,}41$</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Deshalb sieht man mit Neutronen Wasserstoff neben Blei, und Probenbehälter baut man aus Vanadium, das für Neutronen fast unsichtbar ist.
+            Da Neutronen außerdem ein magnetisches Moment haben, zeigen sie auch die Ordnung der Spins in Magneten.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 560 290" role="img" aria-label="Diagramm des normierten Atomformfaktors über q von 0 bis 8 pro Ångström. Die blaue Kurve für Röntgenstrahlen am Wasserstoffatom beginnt bei 1 und fällt glockenförmig bis fast null. Eine rote gestrichelte Waagerechte bei 1 steht für Neutronen.">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb3b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb3k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="achse" d="M60 250L534 250" marker-end="url(#pfeil-abb3)"/>
+<path class="achse" d="M60 250L60 46" marker-end="url(#pfeil-abb3)"/>
+<path class="achse" d="M60 250L60 255"/>
+<text x="60" y="269" class="klein" text-anchor="middle">0</text>
+<path class="achse" d="M175 250L175 255"/>
+<text x="175" y="269" class="klein" text-anchor="middle">2</text>
+<path class="achse" d="M290 250L290 255"/>
+<text x="290" y="269" class="klein" text-anchor="middle">4</text>
+<path class="achse" d="M405 250L405 255"/>
+<text x="405" y="269" class="klein" text-anchor="middle">6</text>
+<path class="achse" d="M520 250L520 255"/>
+<text x="520" y="269" class="klein" text-anchor="middle">8</text>
+<text x="530" y="284" class="klein" text-anchor="end">q in 1/Å</text>
+<path class="achse" d="M55 250L60 250"/>
+<text x="51" y="254" class="klein" text-anchor="end">0</text>
+<path class="achse" d="M55 163.6L60 163.6"/>
+<text x="51" y="167.6" class="klein" text-anchor="end">0,5</text>
+<path class="achse" d="M55 77.3L60 77.3"/>
+<text x="51" y="81.3" class="klein" text-anchor="end">1</text>
+<text x="68" y="56" class="klein" text-anchor="start">f(q)/f(0)</text>
+<path class="achse" d="M60 40L520 40"/>
+<path class="achse" d="M60 40L60 35"/>
+<text x="60" y="30" class="klein" text-anchor="middle">0,0</text>
+<path class="achse" d="M204.5 40L204.5 35"/>
+<text x="204.5" y="30" class="klein" text-anchor="middle">0,2</text>
+<path class="achse" d="M349 40L349 35"/>
+<text x="349" y="30" class="klein" text-anchor="middle">0,4</text>
+<path class="achse" d="M493.5 40L493.5 35"/>
+<text x="493.5" y="30" class="klein" text-anchor="middle">0,6</text>
+<text x="520" y="14" class="klein" text-anchor="end">sin θ/λ in 1/Å</text>
+<polyline class="kurve blau" points="60,77.3 68,77.7 72.7,78.4 79.5,80 89.9,83.6 98,87.3 103.7,90.4 111.8,95.3 126.7,105.7 140.5,116.4 184.2,151.9 201.4,164.8 215.2,174.3 229,183 238.2,188.3 250.9,195 268.1,203 287.7,210.8 309.5,217.9 330.2,223.4 357.8,229.2 385.4,233.6 413,237 442.9,239.8 490.1,242.9 520,244.2"/>
+<path class="hilfslinie kupfer" d="M60 77.3L520 77.3"/>
+<text x="359" y="69.3" class="kupfer klein halo" text-anchor="start">Neutronen: f = b</text>
+<text x="192.2" y="177.5" class="blau klein halo" text-anchor="start">Röntgen, Wasserstoff</text>
+</svg>
+<figcaption>Abb. 3: Atomformfaktor über dem Streuvektor q, normiert auf den Wert bei q = 0. Blau: Röntgenstreuung am Wasserstoffatom, f fällt
+              ab, weil die Elektronenwolke ausgedehnt ist. Rot gestrichelt: Neutronenstreuung am Kern, f = b bleibt konstant. Die Skala oben zeigt
+              sin θ/λ.</figcaption>
+          </figure>
+
+          <h2 id="debye-waller">Wärmebewegung: der Debye-Waller-Faktor</h2>
+          <p>Die Atome sitzen nicht still, sondern schwingen um ihre Ruhelage $\vec r_j$ mit einer kleinen Auslenkung $\vec u(t)$. Im Strukturfaktor
+            steht dann der zeitliche Mittelwert von $\mathrm{e}^{-\mathrm{i}\vec G\cdot(\vec r_j + \vec u)}$. Für kleine, in alle Richtungen gleich
+            wahrscheinliche Auslenkungen ist $\langle\vec G\cdot\vec u\rangle = 0$ und $\langle(\vec G\cdot\vec u)^2\rangle = \tfrac13 G^2\langle u^2\rangle$,
+            also</p>
+          $$ \langle\mathrm{e}^{-\mathrm{i}\vec G\cdot\vec u}\rangle \approx 1 - \tfrac16 G^2\langle u^2\rangle \approx \mathrm{e}^{-G^2\langle u^2\rangle/6}, \qquad
+             I = I_0\,\mathrm{e}^{-G^2\langle u^2\rangle/3} . $$
+          <p>Der Exponentialfaktor heißt <strong>Debye-Waller-Faktor</strong>. Die Reflexe bleiben scharf, werden aber schwächer, und zwar umso
+            stärker, je größer $G$ und je höher die Temperatur ist; bei hohen Temperaturen wächst $\langle u^2\rangle$ proportional zu $T$. Die fehlende
+            Intensität geht nicht verloren, sondern landet als diffuser Untergrund zwischen den Reflexen.</p>
+
+          <h2 id="verfahren">Messverfahren</h2>
+          <p>Alle Verfahren müssen dafür sorgen, dass Punkte des reziproken Gitters auf die Ewald-Kugel fallen:</p>
+          <ul>
+            <li><strong>Laue-Verfahren:</strong> Ein ruhender Einkristall wird mit Röntgenlicht aus einem breiten Wellenlängenbereich („weiß“)
+              bestrahlt. Zwischen der kleinsten und der größten Kugel liegen viele Gitterpunkte, alle Reflexe erscheinen gleichzeitig. Das Muster
+              zeigt die Symmetrie und dient zum Ausrichten von Kristallen. Abstände liefert es nicht direkt, weil man nicht weiß, welche Wellenlänge
+              welchen Reflex erzeugt.</li>
+            <li><strong>Drehkristall- bzw. Einkristalldiffraktometer:</strong> Monochromatische Strahlung, etwa die Kα-Linie von Kupfer
+              ($1{,}54\,\text{Å}$) oder Molybdän ($0{,}71\,\text{Å}$). Der Kristall wird gedreht, die Gitterpunkte wandern nacheinander durch die
+              Kugel, ein Detektor misst Richtung und Intensität jedes Reflexes. So bestimmt man vollständige Strukturen bis hin zu Eiweißen.</li>
+            <li><strong>Debye-Scherrer-Verfahren (Pulverdiffraktometrie):</strong> Monochromatische Strahlung auf ein feines Pulver. Die Kristallite
+              liegen in allen Richtungen, jeder Gitterpunkt $\vec G$ wird zu einer Kugelschale vom Radius $G$. Sie schneidet die Ewald-Kugel in einem
+              Kreis, die gebeugten Strahlen bilden Kegel mit dem Öffnungswinkel $4\theta$, auf einem Film entstehen Ringe. Ein Diffraktometer fährt
+              den Winkel $2\theta$ ab und liefert ein Pulverdiagramm (Abb. 4). Es ist das wichtigste Verfahren zur Bestimmung von Phasen und
+              Gitterkonstanten in Werkstoffen.</li>
+          </ul>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 560 275" role="img" aria-label="Pulverdiagramm von Aluminium: senkrechte blaue Linien bei 38,5, 44,7, 65,1, 78,2 und 82,4 Grad mit den Bezeichnungen 111, 200, 220, 311 und 222, die erste am höchsten. Kurze graue gestrichelte Striche markieren Lagen 100, 110, 210, 211, 300, 310 und 320, an denen kein Reflex auftritt.">
+<defs><marker id="pfeil-abb4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb4k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="achse" d="M50 230L544 230" marker-end="url(#pfeil-abb4)"/>
+<path class="achse" d="M50 230L50 36" marker-end="url(#pfeil-abb4)"/>
+<path class="achse" d="M82 230L82 235"/>
+<text x="82" y="249" class="klein" text-anchor="middle">20°</text>
+<path class="achse" d="M146 230L146 235"/>
+<text x="146" y="249" class="klein" text-anchor="middle">30°</text>
+<path class="achse" d="M210 230L210 235"/>
+<text x="210" y="249" class="klein" text-anchor="middle">40°</text>
+<path class="achse" d="M274 230L274 235"/>
+<text x="274" y="249" class="klein" text-anchor="middle">50°</text>
+<path class="achse" d="M338 230L338 235"/>
+<text x="338" y="249" class="klein" text-anchor="middle">60°</text>
+<path class="achse" d="M402 230L402 235"/>
+<text x="402" y="249" class="klein" text-anchor="middle">70°</text>
+<path class="achse" d="M466 230L466 235"/>
+<text x="466" y="249" class="klein" text-anchor="middle">80°</text>
+<path class="achse" d="M530 230L530 235"/>
+<text x="530" y="249" class="klein" text-anchor="middle">90°</text>
+<text x="540" y="266" class="klein" text-anchor="end">Streuwinkel 2θ</text>
+<text x="58" y="46" class="klein" text-anchor="start">Intensität</text>
+<path class="hilfslinie" d="M94.4 230L94.4 196"/>
+<text x="94.4" y="190" class="klein" text-anchor="middle">100</text>
+<path class="hilfslinie" d="M153.8 230L153.8 196"/>
+<text x="153.8" y="190" class="klein" text-anchor="middle">110</text>
+<path class="hilfslinie" d="M276.2 230L276.2 196"/>
+<text x="276.2" y="190" class="klein" text-anchor="middle">210</text>
+<path class="hilfslinie" d="M309.5 230L309.5 196"/>
+<text x="309.5" y="190" class="klein" text-anchor="middle">211</text>
+<path class="hilfslinie" d="M399.4 230L399.4 196"/>
+<text x="399.4" y="190" class="klein" text-anchor="middle">300</text>
+<path class="hilfslinie" d="M427.3 230L427.3 196"/>
+<text x="427.3" y="190" class="klein" text-anchor="middle">310</text>
+<path class="hilfslinie" d="M508.3 230L508.3 196"/>
+<text x="508.3" y="190" class="klein" text-anchor="middle">320</text>
+<path class="kurve blau" d="M200.2 230L200.2 50"/>
+<text x="200.2" y="43" class="blau klein halo" text-anchor="middle">111</text>
+<path class="kurve blau" d="M240.2 230L240.2 145.4"/>
+<text x="240.2" y="138.4" class="blau klein halo" text-anchor="middle">200</text>
+<path class="kurve blau" d="M370.6 230L370.6 190.4"/>
+<text x="370.6" y="183.4" class="blau klein halo" text-anchor="middle">220</text>
+<path class="kurve blau" d="M454.7 230L454.7 186.8"/>
+<text x="446.7" y="179.8" class="blau klein halo" text-anchor="middle">311</text>
+<path class="kurve blau" d="M481.6 230L481.6 217.4"/>
+<text x="489.6" y="210.4" class="blau klein halo" text-anchor="middle">222</text>
+</svg>
+<figcaption>Abb. 4: Pulverdiagramm von Aluminium (fcc, a = 4,05 Å) mit Kupfer-Kα-Strahlung. Die Linien liegen bei den Winkeln aus
+              2d sin θ = λ, ihre Höhe gibt die gemessene relative Intensität an. Grau gestrichelt die Stellen, an denen ein kubisch primitives Gitter
+              derselben Zelle zusätzliche Reflexe hätte; beim fcc-Gitter löschen sie sich aus.</figcaption>
+          </figure>
+          <p>Neben Röntgenröhren dienen heute Synchrotrons als Quelle. Ihr Strahl ist millionenfach heller und in der Wellenlänge frei wählbar.
+            Neutronen kommen aus Forschungsreaktoren wie dem Institut Laue-Langevin in Grenoble oder aus Spallationsquellen. Für Oberflächen nutzt man
+            die Beugung langsamer Elektronen (LEED), mit der Davisson und Germer 1927 die Wellennatur des Elektrons nachwiesen.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Ein Pulverdiagramm indizieren</h3>
+            <p>Ein kubisches Metallpulver gibt mit Kupfer-Kα-Strahlung die ersten fünf Linien bei $2\theta = 38{,}47^\circ$, $44{,}72^\circ$,
+              $65{,}10^\circ$, $78{,}23^\circ$ und $82{,}44^\circ$. Bestimme den Gittertyp und die Gitterkonstante.</p>
+            <p><strong>Gegeben:</strong> $\lambda = 1{,}5406\,\text{Å}$; $2\theta$-Werte wie oben; kubische Zelle mit
+              $d_{hkl} = a/\sqrt{h^2+k^2+l^2}$.<br>
+              <strong>Gesucht:</strong> Gittertyp (sc, bcc oder fcc), $a$.</p>
+            <ol class="schritte">
+              <li>
+                <p><strong>Ansatz:</strong> Aus $2d\sin\theta = \lambda$ und $d = a/\sqrt{h^2+k^2+l^2}$ folgt</p>
+                $$ \sin^2\theta = \frac{\lambda^2}{4a^2}\,(h^2+k^2+l^2) . $$
+                <p>Die Werte $\sin^2\theta$ verhalten sich also wie ganze Zahlen.</p>
+              </li>
+              <li>
+                <p><strong>$\sin^2\theta$ berechnen</strong> (halbe Winkel $19{,}24^\circ$, $22{,}36^\circ$, $32{,}55^\circ$, $39{,}12^\circ$, $41{,}22^\circ$):</p>
+                $$ \sin^2\theta = 0{,}1086;\; 0{,}1447;\; 0{,}2895;\; 0{,}3980;\; 0{,}4342 . $$
+              </li>
+              <li>
+                <p><strong>Verhältnisse</strong> zur ersten Linie:</p>
+                $$ 1 : 1{,}333 : 2{,}667 : 3{,}667 : 4{,}000 \;=\; 3 : 4 : 8 : 11 : 12 . $$
+                <p>Mit dem Faktor 3 werden alle Werte ganzzahlig. Die Folge 3, 4, 8, 11, 12 gehört zu den Reflexen (111), (200), (220), (311), (222),
+                  also zum fcc-Gitter. Beim bcc-Gitter stünden die Werte im Verhältnis 2 : 4 : 6 : 8 : 10 = 1 : 2 : 3 : 4 : 5.</p>
+              </li>
+              <li>
+                <p><strong>Gitterkonstante</strong> aus der Linie (111):</p>
+                $$ a = \frac{\lambda}{2\sin\theta}\sqrt{3} = \frac{1{,}5406\,\text{Å}}{2\sqrt{0{,}10855}}\cdot\sqrt3 = \frac{1{,}5406\,\text{Å}}{0{,}6589}\cdot 1{,}7321 = 4{,}050\,\text{Å} . $$
+                <p>Die anderen Linien ergeben denselben Wert auf $0{,}001\,\text{Å}$ genau.</p>
+              </li>
+              <li>
+                <p><strong>Einheitencheck:</strong> $\sin\theta$ und $\sqrt{h^2+k^2+l^2}$ sind Zahlen, $a$ hat die Einheit von $\lambda$.</p>
+              </li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Ein fcc-Metall mit $a = 4{,}05\,\text{Å}$, das ist Aluminium. Der Atomabstand
+              $a/\sqrt2 = 2{,}86\,\text{Å}$ ist typisch für Metalle. In der Praxis nimmt man für $a$ die Linien bei großen Winkeln, weil dort ein
+              kleiner Fehler in $\theta$ den kleinsten Fehler in $d$ macht.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Cäsiumchlorid ist kein bcc-Gitter</h3>
+            <p>In CsCl sitzen Cs⁺ auf den Würfelecken und Cl⁻ in der Würfelmitte. Vergleiche die Intensität der Röntgenreflexe (100) und (110) und
+              erkläre, warum CsI fast wie ein bcc-Gitter aussieht.</p>
+            <p><strong>Gegeben:</strong> Basis Cs⁺ bei $(0, 0, 0)$, Cl⁻ bei $(\tfrac12, \tfrac12, \tfrac12)$; Formfaktoren in Vorwärtsnäherung
+              $f \approx Z_\text{Ion}$: Cs⁺ 54, Cl⁻ 18, I⁻ 54 Elektronen.<br>
+              <strong>Gesucht:</strong> $F_{100}$, $F_{110}$ und das Verhältnis der Strukturfaktor-Quadrate $I_{100}/I_{110}$ (ohne Vielfachheit und
+              Winkelfaktoren).</p>
+            <ol class="schritte">
+              <li>
+                <p><strong>Strukturfaktor:</strong></p>
+                $$ F_{hkl} = f_\text{Cs} + f_\text{Cl}\,\mathrm{e}^{-\mathrm{i}\pi(h+k+l)} = \begin{cases} f_\text{Cs} + f_\text{Cl} & h+k+l \text{ gerade} \\ f_\text{Cs} - f_\text{Cl} & h+k+l \text{ ungerade} \end{cases} $$
+              </li>
+              <li>
+                <p><strong>Einsetzen:</strong> $F_{110} = 54 + 18 = 72$ und $F_{100} = 54 - 18 = 36$.</p>
+              </li>
+              <li>
+                <p><strong>Intensitätsverhältnis:</strong></p>
+                $$ \frac{I_{100}}{I_{110}} = \frac{36^2}{72^2} = 0{,}25 . $$
+              </li>
+              <li>
+                <p><strong>CsI:</strong> Cs⁺ und I⁻ haben beide 54 Elektronen. Dann ist $F_{100} \approx 54 - 54 = 0$. Die Reflexe mit ungeradem
+                  $h+k+l$ verschwinden fast, das Diagramm sieht aus wie das eines bcc-Gitters aus gleichen Atomen.</p>
+              </li>
+              <li>
+                <p><strong>Einheitencheck:</strong> Formfaktoren zählen Elektronen und sind reine Zahlen; im Verhältnis der Intensitäten kürzen sich alle
+                  gemeinsamen Faktoren wie Strahlstärke und Probenvolumen.</p>
+              </li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Bei CsCl hat (100) ein Viertel des Strukturfaktor-Quadrats von (110), deutlich vorhanden; das unterscheidet
+              es von einem bcc-Metall, bei dem (100) ganz fehlt. Die Rechnung mit $f = Z$ ist eine Näherung für kleine Winkel. Bei größerem $q$ fallen
+              beide Formfaktoren ab, das Verhältnis bleibt aber ähnlich. Das Gitter von CsCl ist kubisch primitiv mit zweiatomiger Basis, nicht bcc.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Wie stark schwächt die Wärmebewegung die Reflexe?</h3>
+            <p>Kupfer (fcc, $a = 3{,}615\,\text{Å}$) wird bei Raumtemperatur mit Molybdän-Kα-Strahlung gemessen. Berechne den Debye-Waller-Faktor für die
+              Reflexe (111) und (444).</p>
+            <p><strong>Gegeben:</strong> mittleres Auslenkungsquadrat (alle drei Richtungen) $\langle u^2\rangle = 0{,}0209\,\text{Å}^2$ (Messwert bei
+              $295\,\mathrm{K}$); $\lambda = 0{,}7107\,\text{Å}$.<br>
+              <strong>Gesucht:</strong> $G_{111}$, $G_{444}$, $I/I_0$ und die Bragg-Winkel.</p>
+            <ol class="schritte">
+              <li>
+                <p><strong>Reziproke Gittervektoren</strong> im kubischen Gitter, $G = \tfrac{2\pi}{a}\sqrt{h^2+k^2+l^2}$:</p>
+                $$ G_{111} = \frac{2\pi}{3{,}615\,\text{Å}}\sqrt3 = 3{,}010\,\text{Å}^{-1}, \qquad G_{444} = 4\,G_{111} = 12{,}04\,\text{Å}^{-1} . $$
+              </li>
+              <li>
+                <p><strong>Exponent</strong> $G^2\langle u^2\rangle/3$:</p>
+                $$ (111):\; \frac{9{,}063\,\text{Å}^{-2}\cdot 0{,}0209\,\text{Å}^2}{3} = 0{,}063, \qquad (444):\; \frac{145{,}0\,\text{Å}^{-2}\cdot 0{,}0209\,\text{Å}^2}{3} = 1{,}01 . $$
+              </li>
+              <li>
+                <p><strong>Debye-Waller-Faktor:</strong></p>
+                $$ \frac{I_{111}}{I_0} = \mathrm{e}^{-0{,}063} = 0{,}94, \qquad \frac{I_{444}}{I_0} = \mathrm{e}^{-1{,}01} = 0{,}36 . $$
+              </li>
+              <li>
+                <p><strong>Bragg-Winkel</strong> aus $\sin\theta = \lambda G/(4\pi)$: $\sin\theta_{111} = 0{,}170$, also $\theta_{111} = 9{,}8^\circ$;
+                  $\sin\theta_{444} = 0{,}681$, also $\theta_{444} = 42{,}9^\circ$.</p>
+              </li>
+              <li>
+                <p><strong>Einheitencheck:</strong> $\text{Å}^{-2}\cdot\text{Å}^2$ ist eine reine Zahl, wie es im Exponenten sein muss.</p>
+              </li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Der Reflex (111) verliert durch die Wärmebewegung nur 6&nbsp;%, der Reflex (444) fast zwei
+              Drittel. Die Atome zittern um $\sqrt{\langle u^2\rangle} = 0{,}14\,\text{Å}$, knapp 6&nbsp;% des Nachbarabstands von $2{,}56\,\text{Å}$. Für die feinen Ebenen
+              von (444) mit $d = 0{,}52\,\text{Å}$ ist das schon ein Viertel des Abstands. Mit Kupfer-Kα wäre (444) übrigens gar nicht messbar:
+              $\lambda/(2d) = 1{,}48 \gt 1$.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Wellenlängen: Kupfer-Kα $1{,}5406\,\text{Å}$, Molybdän-Kα $0{,}7107\,\text{Å}$. Konstanten: $hc = 12{,}398\,\mathrm{keV}\,\text{Å}$,
+            $m_n = 1{,}675 \cdot 10^{-27}\,\mathrm{kg}$, $m_e = 9{,}109 \cdot 10^{-31}\,\mathrm{kg}$, $h = 6{,}626 \cdot 10^{-34}\,\mathrm{J\,s}$,
+            $k_B = 1{,}381 \cdot 10^{-23}\,\mathrm{J/K}$. Röntgen-Formfaktoren in Vorwärtsnäherung $f = $ Zahl der Elektronen des Ions.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1: Bragg-Reflexe am Steinsalz
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Kochsalz hat die Gitterkonstante $a = 5{,}640\,\text{Å}$. Ein Kristall wird so geschnitten, dass seine Oberfläche eine Würfelfläche ist.</p>
+            <ol type="a">
+              <li>Wie groß ist der Abstand der Ebenen (200)? (Die Ebenen (100) geben bei NaCl keinen Reflex.)</li>
+              <li>Unter welchem Glanzwinkel reflektieren sie Molybdän-Kα-Strahlung?</li>
+              <li>Bis zu welcher Ordnung $n$ ist eine Reflexion an dieser Ebenenschar möglich?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $d_{200} = a/2 = 2{,}820\,\text{Å}$. Zwischen zwei Würfelflächen liegt in der Mitte eine gleich besetzte
+                Ebene aus Na und Cl, darum ist der wirksame Abstand $a/2$.</p>
+              <p><strong>Teil b:</strong> $\sin\theta = \lambda/(2d) = 0{,}7107/5{,}640 = 0{,}1260$, also $\theta = 7{,}24^\circ$.</p>
+              <p><strong>Teil c:</strong> $\sin\theta = n\lambda/(2d) \le 1$ verlangt $n \le 2d/\lambda = 7{,}94$. Möglich sind die Ordnungen 1 bis 7,
+                also die Reflexe (200), (400), …, (14&nbsp;0&nbsp;0). Die siebte Ordnung liegt bei $\theta = 61{,}9^\circ$.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2: Drei Sonden mit gleicher Wellenlänge
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Für eine Messung wird eine Wellenlänge von $1{,}54\,\text{Å}$ gebraucht.</p>
+            <ol type="a">
+              <li>Welche Energie haben Photonen, Neutronen und Elektronen dieser Wellenlänge?</li>
+              <li>Eine typische Gitterschwingung hat die Energie $20\,\mathrm{meV}$. Um wie viel Prozent ändert sich die Energie von Photon bzw.
+                Neutron, wenn sie eine solche Schwingung anregen? Welche Sonde eignet sich zum Messen?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> Photon: $E = hc/\lambda = 12{,}398\,\mathrm{keV}\,\text{Å}/1{,}54\,\text{Å} = 8{,}05\,\mathrm{keV}$. Neutron:
+                $E = h^2/(2m_n\lambda^2) = (6{,}626 \cdot 10^{-34})^2/(2 \cdot 1{,}675 \cdot 10^{-27} \cdot (1{,}54 \cdot 10^{-10})^2)\,\mathrm{J}
+                = 5{,}53 \cdot 10^{-21}\,\mathrm{J} = 34{,}5\,\mathrm{meV}$. Elektron: dieselbe Formel mit $m_e$, Faktor $m_n/m_e = 1839$ größer:
+                $63{,}4\,\mathrm{eV}$.</p>
+              <p><strong>Teil b:</strong> Photon: $20\,\mathrm{meV}/8{,}05\,\mathrm{keV} = 2{,}5 \cdot 10^{-6}$, also $0{,}00025\,\%$. Neutron:
+                $20/34{,}5 = 58\,\%$. Die Energieänderung des Neutrons ist leicht messbar, die des Röntgenphotons nur mit extremem Aufwand. Neutronen
+                sind die Sonde der Wahl für Gitterschwingungen.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3: Die Auslöschungsregel des fcc-Gitters
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Die kubische Zelle eines fcc-Gitters aus gleichen Atomen enthält vier Atome bei $(0, 0, 0)$, $(\tfrac12, \tfrac12, 0)$, $(\tfrac12, 0, \tfrac12)$
+              und $(0, \tfrac12, \tfrac12)$.</p>
+            <ol type="a">
+              <li>Berechne den Strukturfaktor $F_{hkl}$ und leite die Auslöschungsregel her.</li>
+              <li>Nenne die ersten fünf erlaubten Reflexe und ihre Werte $h^2+k^2+l^2$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong></p>
+              $$ F_{hkl} = f\,\bigl(1 + \mathrm{e}^{-\mathrm{i}\pi(h+k)} + \mathrm{e}^{-\mathrm{i}\pi(h+l)} + \mathrm{e}^{-\mathrm{i}\pi(k+l)}\bigr) . $$
+              <p>Jeder Exponentialterm ist $+1$, wenn die Summe im Exponenten gerade ist, sonst $-1$. Sind $h, k, l$ alle gerade oder alle ungerade,
+                sind alle drei Summen gerade und $F = 4f$. Sind sie gemischt, etwa zwei ungerade und eine gerade, dann ist genau eine der drei Summen
+                gerade: $F = f(1 + 1 - 1 - 1) = 0$. Dasselbe gilt für zwei gerade und eine ungerade.</p>
+              <p><strong>Teil b:</strong> (111) mit 3, (200) mit 4, (220) mit 8, (311) mit 11, (222) mit 12. Es fehlen zum Beispiel (100), (110), (210)
+                und (211).</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4: Ein Monochromator aus Graphit
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Um aus dem breiten Spektrum eines Reaktors eine Wellenlänge herauszufiltern, lässt man die Neutronen an einem großen Graphitkristall
+              reflektieren. Seine Ebenen (002) haben den Abstand $3{,}354\,\text{Å}$; der Kristall steht unter dem Glanzwinkel $\theta = 20{,}0^\circ$.</p>
+            <ol type="a">
+              <li>Welche Wellenlänge und Energie haben die reflektierten Neutronen?</li>
+              <li>Unter demselben Winkel reflektieren auch die Ebenen (004). Welche Neutronen kommen dadurch zusätzlich mit?</li>
+              <li>Warum stört das, und wie kann man es verhindern?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $\lambda = 2d\sin\theta = 2 \cdot 3{,}354\,\text{Å} \cdot 0{,}3420 = 2{,}294\,\text{Å}$. Energie
+                $E = h^2/(2m_n\lambda^2) = 15{,}5\,\mathrm{meV}$.</p>
+              <p><strong>Teil b:</strong> (004) hat den halben Abstand, reflektiert also $\lambda/2 = 1{,}147\,\text{Å}$ mit der vierfachen Energie
+                $62{,}2\,\mathrm{meV}$. Ebenso kommen $\lambda/3$ von (006) usw. mit, wenn das Spektrum sie enthält.</p>
+              <p><strong>Teil c:</strong> Die Probe sieht zwei Wellenlängen. Jeder Reflex (hkl) bei $\lambda$ erscheint unter demselben Winkel noch
+                einmal als (2h&nbsp;2k&nbsp;2l) bei $\lambda/2$, und man ordnet Intensitäten falsch zu. Abhilfe ist ein Filter, das die schnellen
+                Neutronen schluckt und die langsamen durchlässt, etwa ein Filter aus pyrolytischem Graphit, das die Neutronen mit $\lambda/2$ herausstreut, oder ein
+                rotierender Geschwindigkeitswähler.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5: Kaliumchlorid täuscht ein kleineres Gitter vor
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>NaCl und KCl haben beide die Kochsalzstruktur: fcc-Gitter mit Basis A bei $(0, 0, 0)$ und B bei $(\tfrac12, 0, 0)$. Die Gitterkonstante von
+              KCl ist $6{,}293\,\text{Å}$. Elektronen der Ionen: Na⁺ 10, K⁺ 18, Cl⁻ 18. Streulängen für Neutronen: Na 3,63 fm, K 3,67 fm, Cl 9,58 fm.</p>
+            <ol type="a">
+              <li>Zeige, dass bei erlaubten fcc-Reflexen $F = 4(f_A + f_B)$ für gerade und $F = 4(f_A - f_B)$ für ungerade Indizes gilt.</li>
+              <li>Berechne mit Röntgenstrahlen das Verhältnis $I_{111}/I_{200}$ der Strukturfaktor-Quadrate (ohne Vielfachheit und
+                Winkelfaktoren) für NaCl und für KCl.</li>
+              <li>Welches Gitter würde man aus dem Röntgendiagramm von KCl ablesen, und mit welcher Gitterkonstante?</li>
+              <li>Wie sieht das Verhältnis $I_{111}/I_{200}$ für KCl mit Neutronen aus?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> Die Basis besteht aus A bei $(0, 0, 0)$ und B bei $(\tfrac12, 0, 0)$, auf jedes der vier fcc-Gitterpunkte gesetzt.
+                Der Strukturfaktor zerfällt in den fcc-Faktor (4 oder 0, Aufgabe 3) mal den Faktor der Basis
+                $f_A + f_B\,\mathrm{e}^{-\mathrm{i}\pi h}$. Bei erlaubten Reflexen sind alle Indizes gleich gerade oder ungerade, also ist
+                $\mathrm{e}^{-\mathrm{i}\pi h} = +1$ bzw. $-1$.</p>
+              <p><strong>Teil b:</strong> NaCl: $I_{111}/I_{200} = (18 - 10)^2/(18 + 10)^2 = 64/784 = 0{,}082$. KCl: $(18 - 18)^2/36^2 = 0$. Der Reflex
+                (111) fehlt bei KCl fast ganz.</p>
+              <p><strong>Teil c:</strong> Für Röntgenstrahlen sind K⁺ und Cl⁻ praktisch gleich. Man sieht ein kubisch primitives Gitter aus „gleichen“
+                Atomen mit dem Abstand $a/2 = 3{,}147\,\text{Å}$. Dessen Reflexe (100), (110), (111) entsprechen (200), (220), (222) der wahren Zelle.
+                So erschien KCl tatsächlich in den ersten Messungen der Braggs als einfacheres Gitter.</p>
+              <p><strong>Teil d:</strong> $(9{,}58 - 3{,}67)^2/(9{,}58 + 3{,}67)^2 = 34{,}9/175{,}6 = 0{,}20$. Mit Neutronen ist (111) gut sichtbar,
+                und man erkennt die richtige fcc-Zelle mit $a = 6{,}29\,\text{Å}$. Kleine Unterschiede durch den Debye-Waller-Faktor und die Lage der
+                Reflexe sind hier vernachlässigt.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6: Debye-Waller-Faktor aus dem Einstein-Modell
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Schätze die Wärmebewegung in Kupfer ab, indem du jedes Atom als dreidimensionalen harmonischen Oszillator mit der Kreisfrequenz
+              $\omega = k_B\theta_E/\hbar$ betrachtest. Einstein-Temperatur $\theta_E = 240\,\mathrm{K}$, Atommasse $63{,}55\,\mathrm{u}$
+              ($1\,\mathrm{u} = 1{,}661 \cdot 10^{-27}\,\mathrm{kg}$), $a = 3{,}615\,\text{Å}$.</p>
+            <ol type="a">
+              <li>Zeige mit dem Gleichverteilungssatz, dass bei hohen Temperaturen $\langle u^2\rangle = 3k_BT/(m\omega^2)$ gilt.</li>
+              <li>Berechne $\langle u^2\rangle$ und $\sqrt{\langle u^2\rangle}$ bei $300\,\mathrm{K}$ und bei $600\,\mathrm{K}$.</li>
+              <li>Um welchen Faktor sinkt die Intensität des Reflexes (400), wenn man von $300\,\mathrm{K}$ auf $600\,\mathrm{K}$ heizt?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> In jeder der drei Richtungen hat die potentielle Energie $\tfrac12 m\omega^2 u_x^2$ im Mittel den Wert
+                $\tfrac12 k_BT$. Also $\langle u_x^2\rangle = k_BT/(m\omega^2)$ und mit drei Richtungen $\langle u^2\rangle = 3k_BT/(m\omega^2)$.</p>
+              <p><strong>Teil b:</strong> $\omega = 1{,}381 \cdot 10^{-23} \cdot 240/1{,}0546 \cdot 10^{-34}\,\mathrm{s^{-1}} = 3{,}14 \cdot 10^{13}\,\mathrm{s^{-1}}$,
+                $m = 1{,}055 \cdot 10^{-25}\,\mathrm{kg}$. Bei $300\,\mathrm{K}$:</p>
+              $$ \langle u^2\rangle = \frac{3 \cdot 1{,}381 \cdot 10^{-23} \cdot 300}{1{,}055 \cdot 10^{-25} \cdot (3{,}14 \cdot 10^{13})^2}\,\mathrm{m^2} = 1{,}19 \cdot 10^{-22}\,\mathrm{m^2} = 0{,}0119\,\text{Å}^2 , $$
+              <p>also $\sqrt{\langle u^2\rangle} = 0{,}11\,\text{Å}$. Bei $600\,\mathrm{K}$ doppelt so groß: $0{,}0239\,\text{Å}^2$, $0{,}15\,\text{Å}$.</p>
+              <p><strong>Teil c:</strong> $G_{400} = 2\pi \cdot 4/3{,}615\,\text{Å} = 6{,}95\,\text{Å}^{-1}$, $G^2 = 48{,}3\,\text{Å}^{-2}$. Exponenten
+                $G^2\langle u^2\rangle/3 = 0{,}192$ und $0{,}384$, Faktoren $0{,}825$ und $0{,}681$. Das Verhältnis ist $0{,}681/0{,}825 = 0{,}83$:
+                Die Linie verliert beim Heizen 17&nbsp;% ihrer Intensität und bleibt dabei an derselben Stelle (abgesehen von der Wärmeausdehnung).</p>
+              <p><strong>Zum Nachdenken:</strong> Der Messwert bei Raumtemperatur ist $\langle u^2\rangle \approx 0{,}021\,\text{Å}^2$ (Beispiel 3), fast
+                doppelt so viel wie die Abschätzung. Im echten Kristall gibt es neben der mittleren Frequenz viele langsamere, langwellige Schwingungen
+                (akustische <a href="phononen.html">Phononen</a>). Weil $\langle u^2\rangle \propto 1/\omega^2$ ist, tragen gerade sie viel zur
+                Auslenkung bei, das Einstein-Modell unterschätzt sie.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>
