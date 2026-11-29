@@ -54,6 +54,11 @@
 
 var SITE = {
 
+  /* Startseiten-Karten (2026-11-29): kartentext ersetzt dort die
+     beschreibung (die bleibt Kopf der Bereichsseite), weiter = Linktext
+     unten rechts, breit = breite Karte im Abschnitt „Physik von Grund
+     auf“, sonst schmale Karte im Abschnitt „Zum Staunen und
+     Ausprobieren“ (neben dem Interaktiven Universum). */
   zweige: [
     {
       id: "methoden",
@@ -63,7 +68,10 @@ var SITE = {
       untertitel: "Vektoren, Koordinaten, Integrale",
       beschreibung: "Um Physik zu verstehen, brauchen wir etwas Mathematik. Hier wird sie erklärt: Vektoren, Koordinaten und Vektoranalysis, anschaulich und ohne Umweg über Beweise.",
       reiter: ["verstehen", "beispiele", "aufgaben"],
-      seitenart: "Drei Reiter: „Verstehen“ erklärt die Mathematik selbst, dazu Beispielrechnungen und Aufgaben."
+      seitenart: "Drei Reiter: „Verstehen“ erklärt die Mathematik selbst, dazu Beispielrechnungen und Aufgaben.",
+      kartentext: "Bevor es losgeht, brauchst du etwas Werkzeug. Hier lernst du, mit Vektoren und Integralen zu rechnen. Beweise gibt es keine.",
+      weiter: "Zum Werkzeugkasten →",
+      breit: true
     },
     {
       id: "physik",
@@ -72,7 +80,13 @@ var SITE = {
       untertitel: "Von der Mechanik bis zur Kernphysik",
       beschreibung: "Von der Mechanik bis zur Kernphysik. Experiment und Theorie stehen zusammen: Jede Seite zeigt das Phänomen und seine Herleitung.",
       reiter: ["verstehen", "vertiefung", "beispiele", "aufgaben"],
-      seitenart: "Vier Reiter: anschaulich für alle, mit Herleitung, Beispielrechnungen und Aufgaben fürs Studium."
+      seitenart: "Vier Reiter: anschaulich für alle, mit Herleitung, Beispielrechnungen und Aufgaben fürs Studium.",
+      kartentext: "Der größte Teil dieser Seite. Zu jedem Thema stehen der Versuch aus der Vorlesung und die Theorie dahinter zusammen, nicht in zwei getrennten Skripten.",
+      weiter: "Zu den Physik-Themen →",
+      breit: true,
+      /* Einstiegs-Empfehlung auf der Startseiten-Karte (2026-11-29):
+         lila Hinweis, Link auf <datei>#<ziel> (Fachgebiet aufgeklappt) */
+      einstieg: { text: "Neu hier? Fang bei der Mechanik an, darauf baut fast alles auf.", ziel: "mechanik" }
     },
     {
       id: "mathematik",
@@ -81,7 +95,10 @@ var SITE = {
       untertitel: "Analysis, Lineare Algebra, DGL",
       beschreibung: "Die Mathe-Module des Studiums: Analysis, Lineare Algebra, Differentialgleichungen und Funktionentheorie.",
       reiter: ["verstehen", "vertiefung", "beispiele", "aufgaben"],
-      seitenart: "Vier Reiter: anschaulich für alle, mit Definitionen und Herleitungen, Beispielrechnungen und Aufgaben fürs Studium."
+      seitenart: "Vier Reiter: anschaulich für alle, mit Definitionen und Herleitungen, Beispielrechnungen und Aufgaben fürs Studium.",
+      kartentext: "Achtung, hier wird's mathematisch. Das sind die Mathe-Vorlesungen aus dem Physikstudium, mit Definitionen und Sätzen.",
+      weiter: "Zur Mathematik →",
+      breit: true
     },
     {
       id: "kosmos",
@@ -91,7 +108,9 @@ var SITE = {
       untertitel: "Sterne, Galaxien, Universum",
       beschreibung: "Wie Sterne leuchten, leben und sterben, was Galaxien zusammenhält und wie das Universum entstanden ist.",
       reiter: [],
-      seitenart: "Erklärseiten: ein durchgehender Text zum Lesen. Wer nachrechnen möchte, klappt die Rechenkästen auf."
+      seitenart: "Erklärseiten: ein durchgehender Text zum Lesen. Wer nachrechnen möchte, klappt die Rechenkästen auf.",
+      kartentext: "Warum kann ein Stern Milliarden Jahre lang leuchten? Von den Sternen über die Galaxien bis zum Universum als Ganzem.",
+      weiter: "Ab zu den Sternen →"
     },
     {
       id: "alltagsphysik",
@@ -101,7 +120,8 @@ var SITE = {
       untertitel: "Himmel, Strom, Technik, Wetter",
       beschreibung: "Warum ist der Himmel blau? Wie funktioniert Strom? Die Physik hinter den Dingen, die uns jeden Tag begegnen.",
       reiter: [],
-      seitenart: "Erklärseiten: ein durchgehender Text zum Lesen. Wer nachrechnen möchte, klappt die Rechenkästen auf."
+      seitenart: "Erklärseiten: ein durchgehender Text zum Lesen. Wer nachrechnen möchte, klappt die Rechenkästen auf.",
+      weiter: "Was steckt im Alltag? →"
     }
   ],
 

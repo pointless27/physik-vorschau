@@ -24,20 +24,22 @@
     var ziel = document.getElementById("site-zahlen");
     if (!ziel) return;
 
-    /* nur die Gesamtzahl der Themen (Wunsch des Betreibers 2026-11-27:
-       kein "geplant"/"online" mehr, wie bei den Karten und Fachgebieten) */
-    var themen = 0;
-    SITE.fachgebiete.forEach(function (g) { themen += zaehle(g).gesamt; });
-
-    [
-      [SITE.zweige.length, "Bereiche"],
-      [SITE.fachgebiete.length, "Fachgebiete"],
-      [themen, "Themen"]
-    ].forEach(function (paar) {
-      var box = el("div", "zahl");
-      box.append(el("b", null, String(paar[0])), el("span", null, paar[1]));
-      ziel.append(box);
+    /* Ein Satz statt drei Kennzahlen (Wunsch des Betreibers 2026-11-29):
+       wie viele Themen schon lesbar sind und wie viele noch kommen. Die
+       Zahlen stehen in .zahl b, damit der Count-Up sie hochzählt. */
+    var online = 0, gesamt = 0;
+    SITE.fachgebiete.forEach(function (g) {
+      var z = zaehle(g); online += z.online; gesamt += z.gesamt;
     });
+    function zahl(n) { var s = el("span", "zahl"); s.append(el("b", null, String(n))); return s; }
+    var satz = el("p", "zahlensatz");
+    if (gesamt > online) {
+      satz.append(zahl(online), " Themen kannst du schon lesen, ",
+        zahl(gesamt - online), " weitere kommen nach und nach dazu.");
+    } else {
+      satz.append("Alle ", zahl(online), " Themen kannst du schon lesen.");
+    }
+    ziel.append(satz);
   }
 
   /* Themenzahl "103 Themen" (Wunsch des Betreibers 2026-11-13: nur die
@@ -118,22 +120,28 @@
   }
 
   function bereichKarte(zweig) {
-    var karte = el("section", "gebiet-karte bereich-karte einblenden");
+    var karte = el("section", "gebiet-karte bereich-karte einblenden" + (zweig.breit ? " bereich-karte-breit" : " bereich-karte-schmal"));
     karte.id = "bereich-" + zweig.id;
     karte.setAttribute("data-zweig", zweig.id);   /* Hover-Farbe, siehe CSS */
 
     var haupt = el("div", "bereich-haupt");
     var titel = el("div", "bereich-titel");
-    var h2 = el("h2");
+    var h3 = el("h3");   /* unter den Abschnitts-Überschriften (h2) */
     var link = el("a", "bereich-link", zweig.name);   /* deckt per ::after die ganze Karte ab */
     link.href = zweigLink(zweig);
-    h2.append(link);
-    titel.append(iconElement(zweig.id), h2);
-    haupt.append(titel, el("p", "bereich-text", zweig.beschreibung), gliederungElement(zweig));
+    h3.append(link);
+    titel.append(iconElement(zweig.id), h3);
+    haupt.append(titel, el("p", "bereich-text", zweig.kartentext || zweig.beschreibung), gliederungElement(zweig));
 
     var seite = el("div", "bereich-seite");
     seite.append(seitenartElement(zweig, true), fortschrittElement(zaehleZweig(zweig)));
-    var weiter = el("span", "bereich-weiter", "Alle Themen des Bereichs →");
+    /* Einstiegs-Empfehlung (zweig.einstieg in js/daten.js, 2026-11-29) */
+    if (zweig.einstieg) {
+      var einstieg = el("a", "bereich-einstieg", zweig.einstieg.text);
+      einstieg.href = zweigLink(zweig, zweig.einstieg.ziel);
+      seite.append(einstieg);
+    }
+    var weiter = el("span", "bereich-weiter", zweig.weiter || "Alle Themen des Bereichs →");
     weiter.setAttribute("aria-hidden", "true");
     seite.append(weiter);
 
@@ -145,8 +153,15 @@
   function baueBereiche() {
     var ziel = document.getElementById("bereiche");
     if (!ziel) return;
+    /* schmale Karten (ohne zweig.breit) in den zweiten Abschnitt, vor die
+       feste Karte „Interaktives Universum“ */
+    var reihe = document.getElementById("bereiche-entdecken");
+    var universum = reihe && reihe.querySelector(".universum-start");
     SITE.zweige.forEach(function (zweig) {
-      if (gebieteVon(zweig).length > 0) ziel.append(bereichKarte(zweig));
+      if (gebieteVon(zweig).length === 0) return;
+      var karte = bereichKarte(zweig);
+      if (reihe && !zweig.breit) reihe.insertBefore(karte, universum);
+      else ziel.append(karte);
     });
   }
 
@@ -178,36 +193,59 @@
         umschalten: function (a, offen) { merkeBaum(schluessel, offen); }
       });
     }
-    function titel(icon, name) {
+    /* Titel mit Untertitel aus daten.js darunter (2026-11-29) */
+    function titel(icon, name, untertitel) {
       var t = el("span", "baum-titel");
-      t.append(iconElement(icon), el("span", null, name));
+      var text = el("span", "baum-titel-text");
+      text.append(el("span", null, name));
+      if (untertitel) text.append(el("span", "baum-untertitel", untertitel));
+      t.append(iconElement(icon), text);
       return t;
     }
+    /* Einstiegs-Empfehlung (zweig.einstieg) als Marke in der Zeile */
+    function zeile(zweig, name, ziel, zahl) {
+      var z = Seite.baumZeile(name, zweigLink(zweig, ziel), zahl);
+      if (zweig.einstieg && zweig.einstieg.ziel === ziel) {
+        z.querySelector(".baum-name").after(el("span", "baum-marke", "hier anfangen"));
+      }
+      return z;
+    }
 
+    /* Zwei Gruppen wie Startseite und Menü (2026-11-29): Zweige mit
+       breit unter „Physik von Grund auf“, die übrigen plus Interaktives
+       Universum nach einer gestrichelten Linie */
+    ziel.append(el("h2", "baum-gruppe", "Physik von Grund auf"));
+    var zweiteGruppe = false;
     SITE.zweige.forEach(function (zweig) {
       var gebiete = gebieteVon(zweig);
       if (!gebiete.length) return;
+      if (!zweig.breit && !zweiteGruppe) {
+        zweiteGruppe = true;
+        ziel.append(el("h2", "baum-gruppe baum-gruppe-trenn", "Zum Staunen und Ausprobieren"));
+      }
       var zeilen = gebiete.length === 1
         ? gebiete[0].kapitel.map(function (k) {
-            return Seite.baumZeile(k.name, zweigLink(zweig, kapitelId(gebiete[0], k)), k.themen.length);
+            return zeile(zweig, k.name, kapitelId(gebiete[0], k), k.themen.length);
           })
         : gebiete.map(function (g) {
-            return Seite.baumZeile(g.name, zweigLink(zweig, g.id), zaehle(g).gesamt);
+            return zeile(zweig, g.name, g.id, zaehle(g).gesamt);
           });
       var zum = el("a", "baum-bereich", "Zum Bereich ›");
       zum.href = zweigLink(zweig);
       zum.setAttribute("aria-label", "Bereichsseite " + zweig.name);
       ziel.append(ast(zweig.id,
-        [titel(zweig.id, zweig.name), el("span", "baum-zahl", themenText(zaehleZweig(zweig).gesamt))],
+        [titel(zweig.id, zweig.name, zweig.untertitel), el("span", "baum-zahl", themenText(zaehleZweig(zweig).gesamt))],
         [zum], zeilen, zweig.id));
     });
 
     /* Zusatz wie im Menü: Interaktives Universum und Nachschlagen */
-    ziel.append(ast("universum", [titel("universum", "Interaktives Universum")], [],
+    ziel.append(ast("universum", [titel("universum", "Interaktives Universum", "Modelle zum Ausprobieren")], [],
       [Seite.baumZeile("Alle 3D-Modelle", ROOT + "themen/interaktives-universum.html", null)], "universum"));
     if (SITE.extras && SITE.extras.length) {
-      ziel.append(ast("nachschlagen", [titel("landkarte", "Nachschlagen")], [],
-        SITE.extras.map(function (x) { return Seite.baumZeile(x.name, ROOT + x.datei, x.zeile); }), null));
+      var nach = ast("nachschlagen", [titel("landkarte", "Nachschlagen")], [],
+        SITE.extras.map(function (x) { return Seite.baumZeile(x.name, ROOT + x.datei, x.zeile); }), null);
+      nach.classList.add("baum-ast-trenn");   /* eigene Linie wie die Spalte im Menü */
+      ziel.append(nach);
     }
     Seite.baumBeobachten(ziel);
   }

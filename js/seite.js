@@ -410,7 +410,12 @@ function starteFormeln() {
     var menue = el("div", "themen-menue");
     menue.id = "themen-menue";
     var links = el("div", "menue-spalte menue-bereiche");
-    links.append(el("p", "menue-gruppe", "Bereiche"));
+    /* Zwei Gruppen wie auf der Startseite (2026-11-29): oben die Bereiche
+       mit zweig.breit („Physik von Grund auf“), nach einer gestrichelten
+       Linie die übrigen plus Interaktives Universum („Zum Staunen und
+       Ausprobieren“). */
+    links.append(el("p", "menue-gruppe", "Physik von Grund auf"));
+    var zweiteGruppe = false;
     /* Bereiche als Baum (Wunsch des Betreibers 2026-11-27): Kopf wie
        bisher (Icon, Name, Untertitel) klappt die Fachgebiete auf (bei
        Mathe-Grundlagen die Kapitel), letzte Zeile führt zur Bereichsseite.
@@ -448,10 +453,14 @@ function starteFormeln() {
       });
       if (z.id === aktuell) ast.setAttribute("data-hier", "");
       aeste.push(ast);
+      if (!z.breit && !zweiteGruppe) {
+        zweiteGruppe = true;
+        links.append(el("p", "menue-gruppe menue-gruppe-trenn", "Zum Staunen und Ausprobieren"));
+      }
       links.append(ast);
     });
-    /* Zusatz unter den Bereichen: Übersicht der geplanten 3D-Modelle */
-    var uni = el("a", "menue-eintrag menue-zusatz");
+    /* Interaktives Universum: letzter Eintrag der zweiten Gruppe */
+    var uni = el("a", "menue-eintrag");
     uni.href = ROOT + "themen/interaktives-universum.html";
     if (document.body.getAttribute("data-seite") === "universum") uni.setAttribute("aria-current", "page");
     var uniText = el("span", "menue-text");

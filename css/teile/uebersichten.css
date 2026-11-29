@@ -9,6 +9,7 @@
    5. THEMENÜBERSICHT UND BEREICHSSEITEN
    ------------------------------------------------------------------------- */
 .seitenkopf-text { max-width: 46rem; }
+[data-uebersicht] .seitenkopf-text { margin: 0 0 0.8rem; }
 
 /* Zeile über den aufklappbaren Fachgebieten: Überschrift + Alle auf/zu.
    Seit 2026-11-25 gibt es darüber keine Kacheln mehr (waren doppelt). */
@@ -128,7 +129,10 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
    Fortschritt. Der Name-Link deckt per ::after die ganze Karte ab; die
    Fachgebiets-Links liegen darüber und bleiben einzeln anklickbar. */
 #bereiche { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
-.bereiche-start #bereiche { margin-top: 2rem; }
+.bereiche-start #bereiche { margin-top: 1.5rem; }
+/* Startseite: zwei Abschnitte mit eigener Überschrift (2026-11-29) */
+.bereiche-gruppe { margin-top: 3.2rem; }
+.bereiche-gruppe > h2 { margin-bottom: 0.4rem; }
 .gebiet-karte.bereich-karte {
   position: relative;
   display: grid;
@@ -138,7 +142,7 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
 }
 .bereich-titel { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.7rem; }
 .bereich-titel .karten-icon { margin: 0; flex: none; }
-.bereich-karte h2 { margin: 0; font-size: 1.75rem; line-height: 1.2; }
+.bereich-karte h2, .bereich-karte h3 { margin: 0; font-size: 1.75rem; line-height: 1.2; }
 .bereich-link { color: var(--text); text-decoration: none; transition: color 0.2s ease; }
 .bereich-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .bereich-karte:hover .bereich-link { color: var(--karten-farbe, var(--akzent)); }
@@ -183,6 +187,25 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
   transition: color 0.2s ease;
 }
 .bereich-karte:hover .bereich-weiter { color: var(--karten-farbe, var(--akzent)); }
+/* Einstiegs-Empfehlung als kleiner lila Hinweis (zweig.einstieg,
+   2026-11-29, normale Schrift); liegt wie die Fachgebiets-Links über dem
+   Karten-Link */
+.bereich-einstieg {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  max-width: 19rem;
+  margin-top: 1rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--akzent-lila);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--akzent-lila);
+  text-decoration: none;
+}
+.bereich-einstieg:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.bereich-einstieg:focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; border-radius: var(--radius-s); }
 
 /* Reiter der Themenseiten eines Bereichs (Karten und Bereichsseite):
    kleines Icon in der Ebenen-Farbe + Name */
@@ -235,10 +258,61 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
   color: var(--text-schwach);
 }
 
+/* Startseite (2026-11-29): oben Grundlagen, Physik, Mathematik breit
+   (Physik mit Bereichsfarbe am linken Rand und größerem Titel); unten
+   Astrophysik, Alltag und Universum als drei schmale Karten
+   nebeneinander (.bereiche-reihe), innen einspaltig, ohne den Satz zur
+   Seitenart (sagt die Abschnitts-Einleitung). Unter 68rem alle breit. */
+.bereiche-reihe {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.bereiche-reihe .universum-start { margin-top: 0; }
+.bereiche-reihe .bereich-seitenart-text { display: none; }
+.bereiche-start .bereich-karte[data-zweig="physik"] {
+  padding-top: 1.9rem;
+  padding-bottom: 1.8rem;
+  border-left: 3px solid var(--karten-farbe);
+}
+.bereiche-start .bereich-karte[data-zweig="physik"] h3 { font-size: 2.1rem; }
+.bereiche-start .bereich-karte-schmal {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 1rem;
+  padding: 1.4rem 1.4rem 1.3rem;
+}
+.bereiche-start .bereich-karte-schmal h3 { font-size: 1.4rem; }
+.bereiche-start .bereich-karte-schmal .bereich-seite {
+  padding: 1rem 0 0;
+  border-left: 0;
+  border-top: 1px dashed var(--rand-stark);
+}
+@media (max-width: 68rem) {
+  .bereiche-reihe { grid-template-columns: minmax(0, 1fr); }
+  .bereiche-start .bereich-karte-schmal {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 1.2rem 2.4rem;
+    padding: 1.6rem 1.8rem 1.5rem;
+  }
+  .bereiche-start .bereich-karte-schmal h3 { font-size: 1.75rem; }
+  .bereiche-start .bereich-karte-schmal .bereich-seite {
+    padding: 0 0 0 2.4rem;
+    border-top: 0;
+    border-left: 1px dashed var(--rand-stark);
+  }
+}
+
 @media (max-width: 52rem) {
   .gebiet-karte.bereich-karte { grid-template-columns: minmax(0, 1fr); padding: 1.3rem 1.2rem; }
+  .bereiche-start .bereich-karte-schmal { grid-template-columns: minmax(0, 1fr); padding: 1.3rem 1.2rem; }
+  .bereiche-start .bereich-karte-schmal .bereich-seite { padding: 1.1rem 0 0; border-left: 0; border-top: 1px dashed var(--rand-stark); }
+  .bereiche-start .bereich-karte[data-zweig="physik"] h3,
+  .bereiche-start .bereich-karte-schmal h3 { font-size: 1.45rem; }
   .bereich-seite { padding: 1.1rem 0 0; border-left: 0; border-top: 1px dashed var(--rand-stark); }
-  .bereich-karte h2 { font-size: 1.45rem; }
+  .bereich-karte h2, .bereich-karte h3 { font-size: 1.45rem; }
 }
 
 /* Bereichsseite (themen/<bereich>.html) */
@@ -485,6 +559,22 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
 .baum-ast[data-zweig="alltagsphysik"] { --karten-farbe: var(--zweig-alltag); }
 .baum-ast[data-zweig="universum"]     { --karten-farbe: var(--zweig-universum); }
 .baum-ast + .baum-ast { margin-top: 0.15rem; }
+/* Gruppenköpfe wie im Menü (2026-11-29), die zweite Gruppe und
+   „Nachschlagen“ mit gestrichelter Linie darüber */
+.baum-gruppe {
+  margin: 0 0 0.2rem;
+  font-family: var(--schrift-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-schwach);
+}
+.baum-gruppe-trenn, .baum-ast.baum-ast-trenn {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--rand-stark);
+}
 
 .baum-kopf {
   display: flex;
@@ -606,6 +696,22 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
   transform: translateY(-0.25em);
 }
 .baum-zeile .baum-zahl { order: 2; }
+/* Untertitel unter dem Bereichsnamen und Einstiegs-Marke (2026-11-29) */
+.baum-titel-text { display: flex; flex-direction: column; min-width: 0; }
+.baum-untertitel {
+  font-family: var(--schrift-text);
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text-schwach);
+}
+.baum-marke {
+  flex: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--akzent-lila);
+}
 .baum-zeile a:hover, .baum-zeile a:focus-visible { color: var(--karten-farbe, var(--akzent)); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -619,6 +725,7 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
   .baum-bereich { display: none; }
   .baum-zeile a::after { display: none; }
   .baum-zeile .baum-zahl { margin-left: auto; }
+  .baum-untertitel { display: none; }
 }
 
 @media (max-width: 30rem) {
