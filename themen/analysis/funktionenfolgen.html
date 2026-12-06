@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funktionenfolgen und Potenzreihen</title>
+  <meta name="description" content="Wie Reihen aus Potenzen unendliche Polynome werden, warum sin x und e^x darin stecken und wann eine Folge von Funktionen gegen eine Grenzfunktion konvergiert.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "x": "Variable, hier die Stelle, an der die Funktion ausgewertet wird",
+    "x_0": "Entwicklungspunkt der Potenzreihe",
+    "n": "Laufindex bzw. Gliedanzahl",
+    "a_n": "Koeffizient des n-ten Gliedes der Potenzreihe",
+    "r": "Konvergenzradius",
+    "ρ": "Hilfsgröße für den Konvergenzradius (Limes superior)",
+    "f": "Grenzfunktion bzw. zu entwickelnde Funktion",
+    "f_n": "n-tes Glied der Funktionenfolge",
+    "g": "Ableitung der Potenzreihe, bzw. eine zweite Funktion",
+    "ε": "beliebig kleine Toleranz",
+    "θ": "Auslenkwinkel des Pendels",
+    "λ": "Zerfallskonstante",
+    "t": "Zeit",
+    "N": "Anzahl der noch nicht zerfallenen Kerne",
+    "c": "Lichtgeschwindigkeit bzw. Konstante",
+    "v": "Geschwindigkeit",
+    "β": "Verhältnis v/c",
+    "γ": "Lorentzfaktor",
+    "m": "Masse",
+    "S_3": "Partialsumme",
+    "S_4": "Partialsumme",
+    "S_5": "Partialsumme",
+    "a_k": "Koeffizient der einen Reihe im Cauchy-Produkt",
+    "b_n−k": "Koeffizient der anderen Reihe im Cauchy-Produkt",
+    "e": "Eulersche Zahl",
+    "D": "Definitionsbereich der Funktionenfolge",
+    "E_kin": "kinetische Energie",
+    "S_1": "Partialsumme",
+    "S_2": "Partialsumme",
+    "u": "Hilfsvariable in der binomischen Reihe",
+    "y": "Hilfsvariable nach der Substitution",
+    "α": "Abstand vom Nullpunkt bei einem Teilintervall",
+    "α_n": "Nullfolge als Schranke für den Fehler",
+    "a": "linke Intervallgrenze",
+    "b": "rechte Intervallgrenze",
+    "a_0": "nullter Koeffizient, im Zerfallsbeispiel die Anfangszahl der Kerne",
+    "a_n+1": "Koeffizient des nächsten Gliedes",
+    "c_n": "Koeffizient des Cauchy-Produkts bzw. Schranke im Weierstraß-Test",
+    "k": "Laufindex",
+    "x_k": "Folge von Stellen, die gegen x_0 strebt",
+    "h": "Plancksches Wirkungsquantum",
+    "ν": "Frequenz der Strahlung",
+    "k_B": "Boltzmann-Konstante",
+    "T": "Temperatur",
+    "i": "imaginäre Einheit",
+    "π": "Kreiszahl",
+    "ϱ": "Radius eines kleineren Kreises innerhalb des Konvergenzbereichs",
+    "N_0": "Anzahl der Kerne zur Zeit null"
+  }
+  </script>
+</head>
+<body data-thema="funktionenfolgen">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Funktionenfolgen und Potenzreihen</h1>
+        <p class="untertitel">Wie aus einer unendlichen Summe von Potenzen eine
+          Funktion wird, die sich überall ausrechnen lässt, und wann man
+          unendlich viele Funktionen gleichzeitig grenzwertig behandeln darf.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Ein Pendel schwingt. Die Kraft, die es zurückzieht, hängt vom
+            Winkel $\theta$ ab, aber nicht linear: Sie ist proportional zu
+            $\sin\theta$. Erst bei kleinen Winkeln darf man $\sin\theta \approx \theta$
+            setzen, und dann wird die Bewegung zu einer einfachen harmonischen
+            Schwingung. Wie gut ist diese Näherung, und woher weiß man, dass
+            der Fehler klein bleibt?</p>
+
+          <p>Die Antwort liefert eine unendliche Summe aus Potenzen von $x$. Der
+            Sinus ist genau so eine Summe, und die ersten Glieder sind
+            $x - \tfrac{x^3}{6} + \tfrac{x^5}{120} - \dots$ Für kleine $x$ sind die
+            höheren Potenzen winzig, und schon das erste Glied trifft den Sinus
+            gut. Eine solche Summe heißt <strong>Potenzreihe</strong>. Man kann
+            sie als Polynom mit unendlich vielen Gliedern lesen.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \sin x = \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!}\,x^{2n+1} = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots $$
+              <p><strong>Sinus als Potenzreihe.</strong> Der Sinus lässt sich
+                ganz aus Potenzen von $x$ aufbauen, mit abwechselnden
+                Vorzeichen und Fakultäten im Nenner.</p>
+            </div>
+          </div>
+
+          <p>Bricht man die Summe nach einigen Gliedern ab, erhält man ein
+            gewöhnliches Polynom. Abbildung 1 zeigt, wie sich diese Polynome mit
+            jedem weiteren Glied über ein längeres Stück an die Sinuskurve
+            schmiegen. Weit draußen laufen sie davon, aber mit genug Gliedern
+            kommt man an jeder Stelle beliebig nahe an den Sinus heran.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 460 240" role="img" aria-label="Die Sinuskurve von minus 6,6 bis 6,6 zusammen mit drei Abbruchsummen ihrer Potenzreihe: der Geraden x, dem Polynom x minus x hoch drei durch 6 und dem Polynom bis x hoch 9. Je mehr Glieder, desto länger schmiegt sich das Polynom an den Sinus.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line class="achse" x1="15.7" y1="120.0" x2="447.5" y2="120.0" marker-end="url(#pfeil-abb1)"/>
+<line class="achse" x1="230.0" y1="222.5" x2="230.0" y2="15.0" marker-end="url(#pfeil-abb1)"/>
+<polyline class="kurve schwach" points="167.6,219.0 292.4,21.0"/>
+<polyline class="kurve kupfer duenn" points="132.2,26.4 136.4,50.2 142.6,81.1 146.8,98.7 153.0,120.7 157.2,132.8 163.4,147.1 165.5,150.9 169.7,157.3 173.8,161.9 178.0,165.1 180.1,166.1 182.2,166.8 186.3,167.1 190.5,166.3 192.6,165.4 196.7,163.0 198.8,161.4 205.0,155.5 213.4,145.2 223.8,129.8 242.5,100.7 248.7,92.0 255.0,84.5 259.1,80.4 263.3,77.0 269.5,73.7 273.7,72.9 275.8,72.9 279.9,73.9 284.1,76.3 286.2,78.1 290.3,82.7 292.4,85.7 296.6,92.9 298.6,97.2 304.9,113.0 311.1,133.4 317.4,158.9 323.6,189.8 327.8,213.6"/>
+<polyline class="kurve blau duenn" points="58.1,216.3 60.8,192.3 65.0,162.5 69.1,139.1 73.3,121.0 77.5,107.4 80.2,100.4 83.0,94.9 85.8,90.7 88.6,87.7 91.3,85.7 94.1,84.6 98.3,84.6 102.4,86.0 106.6,88.8 112.1,94.1 120.5,104.6 142.6,138.2 152.3,151.4 157.9,157.7 163.4,162.9 169.0,166.7 171.8,168.1 175.9,169.5 180.1,170.0 182.9,169.9 188.4,168.4 191.2,167.2 195.3,164.6 200.9,159.9 207.8,152.4 213.4,145.2 224.5,128.8 239.7,104.8 246.6,94.8 252.2,87.6 259.1,80.1 264.7,75.4 268.8,72.8 271.6,71.6 277.1,70.1 279.9,70.0 284.1,70.5 288.2,71.9 293.8,75.0 296.6,77.1 302.1,82.3 307.7,88.6 314.6,97.8 331.2,123.1 340.9,137.3 345.1,142.7 352.0,150.0 356.2,153.2 360.3,155.1 364.5,155.6 365.9,155.4 368.7,154.3 371.4,152.3 374.2,149.3 377.0,145.1 379.8,139.6 383.9,128.5 388.1,113.5 390.9,100.9 395.0,77.5 399.2,47.7 401.9,23.7"/>
+<polyline class="kurve" points="22.0,135.6 44.2,101.1 52.5,89.7 59.4,81.7 66.4,75.6 71.9,72.3 77.5,70.4 80.2,70.0 84.4,70.2 87.2,70.8 91.3,72.4 96.9,75.8 102.4,80.6 108.0,86.6 119.1,101.5 135.7,127.5 145.4,142.1 152.3,151.3 159.3,159.1 163.4,162.9 166.2,165.0 171.8,168.1 175.9,169.5 178.7,169.9 182.9,169.9 185.6,169.3 191.2,167.2 195.3,164.6 198.1,162.4 203.7,157.1 209.2,150.7 213.4,145.2 220.3,135.2 235.5,111.2 242.5,100.7 248.0,92.9 256.3,82.9 261.9,77.6 264.7,75.4 268.8,72.8 273.0,71.1 277.1,70.1 281.3,70.1 284.1,70.5 288.2,71.9 293.8,75.0 296.6,77.1 300.7,80.9 306.3,87.0 317.4,101.9 335.4,130.1 343.7,142.5 350.6,151.7 356.2,158.0 361.7,163.1 367.3,166.9 372.8,169.2 375.6,169.8 379.8,170.0 383.9,169.3 388.1,167.7 390.9,166.2 396.4,162.2 400.6,158.3 403.3,155.3 410.3,146.7 415.8,138.9 438.0,104.4"/>
+<line class="achse" x1="40.9" y1="117.0" x2="40.9" y2="123.0"/>
+<text class="klein halo" x="40.9" y="136.0" text-anchor="middle">−6</text>
+<line class="achse" x1="135.5" y1="117.0" x2="135.5" y2="123.0"/>
+<text class="klein halo" x="135.5" y="136.0" text-anchor="middle">−3</text>
+<line class="achse" x1="324.5" y1="117.0" x2="324.5" y2="123.0"/>
+<text class="klein halo" x="324.5" y="136.0" text-anchor="middle">3</text>
+<line class="achse" x1="419.1" y1="117.0" x2="419.1" y2="123.0"/>
+<text class="klein halo" x="419.1" y="136.0" text-anchor="middle">6</text>
+<line class="achse" x1="227.0" y1="170.0" x2="233.0" y2="170.0"/>
+<text class="klein" x="224.0" y="174.0" text-anchor="end">−1</text>
+<line class="achse" x1="227.0" y1="70.0" x2="233.0" y2="70.0"/>
+<text class="klein" x="224.0" y="74.0" text-anchor="end">1</text>
+<text class="klein halo" x="278.8" y="32.5">x</text>
+<text class="klein kupfer halo" x="297.8" y="207.5">x − x³/6</text>
+<text class="klein blau halo" x="375.0" y="42.5">bis x⁹</text>
+<text class="klein halo" x="66.1" y="57.5">sin x</text>
+</svg>
+<figcaption>Abb. 1: Die Sinuskurve (dick) und drei Abbruchsummen
+              ihrer Potenzreihe: nur das erste Glied $x$ (grau), $x - x^3/6$ (rot)
+              und die Summe bis $x^9$ (blau). Nahe null passen alle, je mehr
+              Glieder, desto weiter reicht die Übereinstimmung.</figcaption>
+          </figure>
+
+          <p>Wie weit man eine Potenzreihe treiben kann, sagt ihr
+            <strong>Konvergenzradius</strong>: Innerhalb dieses Abstands um den
+            Entwicklungspunkt konvergiert die Reihe, außerhalb nicht. Beim Sinus
+            ist er unendlich groß. Die einfachste Reihe mit endlichem Radius ist
+            die geometrische Reihe.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \frac{1}{1-x} = \sum_{n=0}^{\infty} x^n = 1 + x + x^2 + \dots \qquad (|x| \lt 1) $$
+              <p><strong>Geometrische Reihe.</strong> Sie stellt $1/(1-x)$ nur
+                im Bereich zwischen $-1$ und $1$ dar. Bei $x = 1$ wird die
+                Funktion unendlich. Der Konvergenzbereich reicht vom
+                Entwicklungspunkt $0$ genau bis zu dieser Stelle, und zwar in
+                beide Richtungen gleich weit, also auch nur bis $-1$.</p>
+            </div>
+          </div>
+
+          <p>Jede Abbruchsumme ist eine Funktion. Nimmt man immer mehr Glieder
+            dazu, entsteht eine <strong>Folge von Funktionen</strong>, und man
+            fragt, ob und wie sie sich einer Grenzfunktion nähert. Ein
+            einfaches Beispiel sind die Potenzen $x^n$ auf dem Intervall von $0$
+            bis $1$ (Abb. 2). Jede einzelne Kurve ist glatt. Mit wachsendem $n$
+            bleiben sie aber immer länger bei null und steigen erst kurz vor
+            $x = 1$ steil an. Die Grenzfunktion ist null bis auf den Endpunkt und
+            springt dort auf $1$. Sie ist also unstetig, obwohl jede Kurve der
+            Folge stetig ist.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 400 225" role="img" aria-label="Die Potenzen x hoch n auf dem Intervall von 0 bis 1 für n gleich 1, 2, 5 und 20. Mit wachsendem n bleibt die Kurve länger nahe null und steigt erst kurz vor x gleich 1 steil an. Gestrichelt die Grenzfunktion: null bis kurz vor 1, bei x gleich 1 der Wert 1.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line class="achse" x1="27.2" y1="200.0" x2="392.0" y2="200.0" marker-end="url(#pfeil-abb2)"/>
+<line class="achse" x1="40.0" y1="206.8" x2="40.0" y2="9.6" marker-end="url(#pfeil-abb2)"/>
+<polyline class="kurve schwach" points="40.0,200.0 360.0,30.0"/>
+<polyline class="kurve schwach" points="40.0,200.0 60.8,199.3 78.4,197.6 100.8,193.9 120.0,189.4 139.2,183.7 156.8,177.4 177.6,168.6 196.8,159.2 216.0,148.6 238.4,134.7 260.8,119.1 275.2,108.2 299.2,88.5 321.6,68.4 337.6,53.0 360.0,30.0"/>
+<polyline class="kurve kupfer duenn" points="40.0,200.0 102.4,200.0 132.8,199.7 161.6,198.7 179.2,197.4 200.0,194.7 209.6,192.9 222.4,189.8 232.0,186.8 240.0,183.8 252.8,177.9 259.2,174.4 270.4,167.1 276.8,162.3 284.8,155.5 292.8,147.7 300.8,138.9 312.0,124.6 318.4,115.3 324.8,105.1 336.0,84.9 347.2,61.4 355.2,42.4 360.0,30.0"/>
+<polyline class="kurve blau" points="40.0,200.0 270.4,199.8 288.0,199.0 297.6,197.8 307.2,195.4 313.6,192.6 316.8,190.7 321.6,186.8 324.8,183.5 329.6,176.9 332.8,171.2 336.0,164.2 339.2,155.7 342.4,145.2 347.2,124.9 352.0,97.5 356.8,61.0 360.0,30.0"/>
+<line class="hilfslinie" x1="40.0" y1="198.5" x2="360.0" y2="198.5"/>
+<line class="hilfslinie" x1="360.0" y1="200.0" x2="360.0" y2="30.0"/>
+<circle class="punkt" cx="360.0" cy="30.0" r="3.6"/>
+<circle class="punkt weg" cx="360.0" cy="200.0" r="3.6"/>
+<text class="klein" x="40.0" y="216.0" text-anchor="middle">0</text>
+<text class="klein" x="360.0" y="216.0" text-anchor="middle">1</text>
+<text class="klein" x="32.0" y="34.0" text-anchor="end">1</text>
+<text class="klein halo" x="200.0" y="104.8" text-anchor="end">n = 1</text>
+<text class="klein halo" x="238.4" y="149.0" text-anchor="start">n = 2</text>
+<text class="klein kupfer" x="59.2" y="38.5">n = 5</text>
+<text class="klein blau" x="59.2" y="53.8">n = 20</text>
+</svg>
+<figcaption>Abb. 2: Die Potenzen $x^n$ auf $[0,1]$ für $n = 1, 2, 5, 20$.
+              Mit wachsendem $n$ bleibt die Kurve bis fast zum Rand bei null und
+              steigt dort steil an. Die Grenzfunktion ist null auf $[0,1)$ und springt
+              bei $x = 1$ auf $1$ (gestrichelte Linie).</figcaption>
+          </figure>
+
+          <p>Deshalb unterscheidet man zwei Arten der Annäherung.
+            <strong>Punktweise</strong> heißt: An jeder festen Stelle nähern sich
+            die Werte dem Grenzwert, an manchen Stellen aber viel langsamer als an
+            anderen. <strong>Gleichmäßig</strong> heißt: Ab einem gewissen Glied
+            liegt die ganze Kurve in einem schmalen Schlauch um die
+            Grenzfunktion. Bei $x^n$ gelingt das nicht, denn nahe $x = 1$ gibt es
+            für jedes $n$ Stellen, an denen die Kurve noch weit von null entfernt
+            ist. Nur gleichmäßige Konvergenz garantiert, dass Eigenschaften wie
+            die Stetigkeit erhalten bleiben.</p>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li>Der Sinus im Pendel wird durch die ersten Glieder seiner Reihe
+                ersetzt (<a href="../schwingungen-wellen/harmonische-schwingung.html">Der harmonische Oszillator</a>).
+                Bei kleinen Winkeln bleibt nur $\theta$ übrig, das nächste Glied
+                $-\theta^3/6$ zeigt, wie groß der Fehler ist.</li>
+              <li>Der radioaktive Zerfall $N(t) = N_0\,\mathrm{e}^{-\lambda t}$ wird
+                für kurze Zeiten durch die ersten Glieder der Exponentialreihe
+                angenähert: $N \approx N_0\,(1 - \lambda t)$
+                (<a href="../kernphysik/radioaktiver-zerfall.html">Radioaktiver Zerfall</a>).</li>
+              <li>Die kinetische Energie eines schnellen Teilchens lässt sich als
+                Reihe in $v/c$ schreiben. Ihr erstes Glied ist das bekannte
+                $\tfrac12 mv^2$, die weiteren sind relativistische Korrekturen.
+                Die Reihe konvergiert nur für $v \lt c$, weil die Energie bei
+                $v = c$ unendlich wird
+                (<a href="../relativitaet/relativistische-dynamik.html">Relativistische Energie und Impuls</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Eine Potenzreihe ist ein Polynom mit unendlich vielen Gliedern.
+              Innerhalb ihres Konvergenzradius stellt sie eine Funktion dar, und
+              ihre Abbruchsummen sind Näherungen, deren Fehler man abschätzen
+              kann. Eine Folge von Funktionen kann gegen eine Grenzfunktion
+              konvergieren, aber Eigenschaften wie die Stetigkeit gehen nur bei
+              gleichmäßiger Konvergenz sicher auf den Grenzwert über.</p>
+          </div>
+
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="potenzreihen">Potenzreihen und Konvergenzradius</h2>
+          <p>Eine <strong>Potenzreihe</strong> mit Entwicklungspunkt $x_0$ ist
+            $\sum_{n\ge 0} a_n (x - x_0)^n$ mit Koeffizienten $a_n$ aus
+            $\mathbb{R}$ oder $\mathbb{C}$. Sie konvergiert immer bei $x = x_0$.
+            Für die übrigen $x$ entscheidet das Wurzelkriterium, angewandt auf die
+            Glieder: Mit $\rho := \limsup_{n\to\infty} |a_n|^{1/n}$ ist
+            $\limsup_{n\to\infty} |a_n (x-x_0)^n|^{1/n} = |x - x_0|\,\rho$. Daraus
+            folgt der Satz von Cauchy und Hadamard.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Konvergenzradius (Cauchy-Hadamard)</span>
+            $$ r = \frac{1}{\limsup_{n\to\infty} \sqrt[n]{|a_n|}} $$
+            <p>mit $r = \infty$, falls der Limes superior null ist, und $r = 0$,
+              falls die Folge $\sqrt[n]{|a_n|}$ unbeschränkt ist. Für
+              $|x - x_0| \lt r$ konvergiert die Reihe absolut, für
+              $|x - x_0| \gt r$ divergiert sie.</p>
+          </div>
+
+          <p>Oft ist das Quotientenkriterium bequemer: Existiert der Grenzwert
+            $\lim_{n\to\infty} |a_n / a_{n+1}|$, so ist er der Konvergenzradius. Für die
+            Exponentialreihe $\sum x^n/n!$ ist $|a_n/a_{n+1}| = n + 1 \to \infty$,
+            also $r = \infty$. Weil diese Reihe überall konvergiert, liefert die
+            Formel von Hadamard umgekehrt $\sqrt[n]{n!} \to \infty$.</p>
+
+          <p>Am Rand $|x - x_0| = r$ sagt die Formel nichts, dort kann alles
+            passieren. Drei Beispiele mit $r = 1$ (der Radius folgt jeweils aus
+            $\sqrt[n]{n} \to 1$) zeigen das:</p>
+          <ul>
+            <li>$\sum x^n$ divergiert in beiden Randpunkten.</li>
+            <li>$\sum x^n/n$ konvergiert für $x = -1$ (alternierende harmonische Reihe), divergiert aber für $x = 1$ (harmonische Reihe).</li>
+            <li>$\sum x^n/n^2$ konvergiert auf dem ganzen Rand, also auf $[-1, 1]$.</li>
+          </ul>
+          <p>Fehlen Potenzen, wie in $\sum_n 2^{-n} x^{2n}$, substituiert man
+            $y = x^2$. Die Reihe $\sum 2^{-n} y^n$ hat den Radius $2$, die
+            ursprüngliche Reihe konvergiert also für $|x| \lt \sqrt2$.</p>
+
+          <div class="alltag">
+            <span class="titel">Aus der Physik</span>
+            <p>Der Konvergenzradius reicht bis zur nächsten Stelle, an der die
+              dargestellte Funktion unendlich wird, und diese Stelle darf auch
+              komplex sein. Die Funktion
+              $\frac{x}{\mathrm{e}^x - 1} = 1 - \frac{x}{2} + \frac{x^2}{12} - \dots$
+              ist für alle reellen $x$ glatt, ihre Reihe hat trotzdem nur den
+              Radius $2\pi$, weil der Nenner bei $x = \pm 2\pi\mathrm{i}$ null wird.
+              Genau diese Funktion steckt mit $x = h\nu/(k_\text{B}T)$ im
+              Planckschen Strahlungsgesetz. Ihr erstes Glied liefert für kleine
+              Frequenzen das klassische Rayleigh-Jeans-Gesetz
+              (<a href="../quantenphysik/hohlraumstrahlung.html#rayleigh-jeans">Hohlraumstrahlung</a>).</p>
+          </div>
+
+          <h2 id="exp-sin-cos">Exponentialfunktion, Sinus und Cosinus</h2>
+          <p>Diese drei Funktionen werden in der Analysis über ihre Reihen
+            definiert:</p>
+          $$ \exp x := \sum_{n\ge 0} \frac{x^n}{n!}, \qquad
+             \cos x := \sum_{n\ge 0} \frac{(-1)^n x^{2n}}{(2n)!}, \qquad
+             \sin x := \sum_{n\ge 0} \frac{(-1)^n x^{2n+1}}{(2n+1)!}. $$
+          <p>Alle drei haben den Konvergenzradius $\infty$. Beim Cosinus etwa ist
+            der Quotient zweier aufeinanderfolgender Glieder
+            $x^2/\bigl((2n+1)(2n+2)\bigr)$, und der geht für jedes feste $x$ gegen
+            null. Viele bekannte Eigenschaften folgen direkt aus den Reihen. So
+            ist $\frac{\sin x}{x} = \sum_{n\ge 0} \frac{(-1)^n x^{2n}}{(2n+1)!}$
+            wieder eine Potenzreihe mit Radius $\infty$ und dem Wert $1$ bei
+            $x = 0$. Weil Potenzreihen stetig sind (nächster Abschnitt), folgt
+            $\lim_{x\to 0}\frac{\sin x}{x} = 1$.</p>
+
+          <p>Das <strong>Cauchy-Produkt</strong> zweier Potenzreihen mit gleichem
+            Entwicklungspunkt hat die Koeffizienten $c_n = \sum_{k=0}^n a_k b_{n-k}$.
+            Sein Konvergenzradius ist mindestens das Minimum der beiden Radien,
+            und dort ist es gleich dem Produkt der beiden Summen. Für die
+            Exponentialreihe liefert der binomische Lehrsatz
+            $\sum_{k=0}^n \frac{x^k}{k!}\,\frac{y^{n-k}}{(n-k)!} = \frac{(x+y)^n}{n!}$,
+            also die Funktionalgleichung $\exp(x)\exp(y) = \exp(x+y)$.</p>
+
+          <h2 id="ableiten">Stetigkeit, gliedweises Ableiten, Identitätssatz</h2>
+          <p>Eine Potenzreihe mit Radius $r \gt 0$ ist für $|x - x_0| \lt r$
+            stetig. Sie ist dort sogar differenzierbar, und man darf Summand für
+            Summand ableiten.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Gliedweises Ableiten</span>
+            $$ f(x) = \sum_{n=0}^{\infty} a_n (x - x_0)^n \quad\Longrightarrow\quad
+               f'(x) = \sum_{n=1}^{\infty} n\,a_n (x - x_0)^{n-1} \qquad (|x - x_0| \lt r). $$
+            <p>Die abgeleitete Reihe hat denselben Konvergenzradius $r$.</p>
+          </div>
+
+          <p>Dass der Radius gleich bleibt, folgt aus $\sqrt[n]{n} \to 1$ und der
+            Formel von Hadamard. Für die Differenzierbarkeit zerlegt man
+            $x^n - x_0^n = (x - x_0)\sum_{k=0}^{n-1} x^k x_0^{n-1-k}$ und schätzt den
+            Rest mit dem Mittelwertsatz ab. Wendet man den Satz immer wieder an,
+            ist eine Potenzreihe im Inneren beliebig oft differenzierbar, und
+            Einsetzen von $x = x_0$ liefert $a_n = f^{(n)}(x_0)/n!$. Die
+            Koeffizienten sind also genau die Taylor-Koeffizienten. Gliedweises
+            Ableiten der Reihen oben ergibt sofort $\exp' = \exp$ und
+            $\sin' = \cos$.</p>
+
+          <p>Der Satz funktioniert auch rückwärts. Die Reihe
+            $f(x) = \sum_{n\ge 0} (-1)^n \frac{x^{n+1}}{n+1}$ hat den Radius $1$ und
+            die Ableitung $\sum (-x)^n = \frac{1}{1+x}$. Auch $\ln(1+x)$ hat diese
+            Ableitung, und beide Funktionen sind bei $x = 0$ null. Also gilt</p>
+          $$ \ln(1+x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \dots \qquad (|x| \lt 1). $$
+          <p>Im Randpunkt $x = 1$ konvergiert die Reihe noch (alternierende
+            harmonische Reihe). Dass ihr Wert dort $\ln 2$ ist, folgt aus dem
+            Abelschen Grenzwertsatz, der die Stetigkeit bis an den Rand
+            sichert, wenn die Reihe dort konvergiert.</p>
+
+          <p>Der <strong>Identitätssatz</strong> sagt: Stimmen zwei Potenzreihen
+            um $x_0$ auf einer Folge von Punkten $x_k \ne x_0$ mit $x_k \to x_0$
+            überein, so sind alle ihre Koeffizienten gleich. Eine Funktion hat
+            also um einen Punkt höchstens eine Potenzreihe, und man darf
+            Koeffizienten vergleichen.</p>
+
+          <div class="alltag">
+            <span class="titel">Aus der Physik</span>
+            <p>Der Identitätssatz macht den <strong>Potenzreihenansatz</strong>
+              für Differentialgleichungen möglich. Für den Zerfall
+              $\dot N = -\lambda N$ setzt man $N(t) = \sum a_n t^n$ an. Gliedweises
+              Ableiten und Koeffizientenvergleich geben
+              $(n+1)\,a_{n+1} = -\lambda\,a_n$, also $a_n = a_0\,(-\lambda)^n/n!$
+              und damit $N(t) = N_0\,\mathrm{e}^{-\lambda t}$ mit $N_0 = a_0$
+              (<a href="../kernphysik/radioaktiver-zerfall.html">Radioaktiver Zerfall</a>).
+              Auf dieselbe Weise löst man in der Quantenmechanik die
+              Schrödingergleichung des harmonischen Oszillators.</p>
+          </div>
+
+          <h2 id="punktweise">Funktionenfolgen: punktweise Konvergenz</h2>
+          <p>Eine Folge von Funktionen $f_n : D \to \mathbb{K}$ konvergiert
+            <strong>punktweise</strong> gegen $f$, wenn für jedes feste $x \in D$
+            die Zahlenfolge $f_n(x)$ gegen $f(x)$ konvergiert. Wie schnell das
+            geht, darf von der Stelle abhängen:
+            $\forall x\,\forall \varepsilon \gt 0\,\exists n_0(\varepsilon, x)\,\forall n \ge n_0 : |f_n(x) - f(x)| \lt \varepsilon$.
+            Potenzreihen sind ein Spezialfall: Ihre Partialsummen konvergieren
+            punktweise für $|x - x_0| \lt r$.</p>
+          <p>Zwei Beispiele, die man sich merken sollte:</p>
+          <ul>
+            <li>$f_n(x) = x^n$ auf $[0,1]$ konvergiert punktweise gegen $f(x) = 0$ für $x \lt 1$ und $f(1) = 1$ (Abb. 2). Alle $f_n$ sind stetig, $f$ ist es nicht.</li>
+            <li>$f_n(x) = \dfrac{nx}{1 + n^2x^2}$ auf $[0,1]$ konvergiert punktweise gegen $0$. Der Höcker bei $x = 1/n$ hat aber immer die Höhe $\tfrac12$ und wandert zum Nullpunkt (Abb. 3).</li>
+          </ul>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 400 240" role="img" aria-label="Die Funktionen n x durch 1 plus n hoch 2 x hoch 2 für n gleich 1, 4 und 16 auf dem Intervall von 0 bis 1. Jeder Höcker hat die Spitze bei einem Halb und wandert mit wachsendem n zum Nullpunkt."><line class="achse" x1="30" y1="200" x2="380" y2="200"/><line class="achse" x1="40" y1="215" x2="40" y2="20"/><line class="hilfslinie" x1="40" y1="115.0" x2="380" y2="115.0"/><polyline class="kurve" fill="none" points="40.0,200.0 70.2,184.5 92.2,173.7 111.5,164.8 130.8,156.5 147.2,150.0 166.5,143.2 180.2,138.8 202.2,132.7 224.2,127.6 243.5,124.0 260.0,121.5 282.0,118.9 317.8,116.2 342.5,115.3 370.0,115.0"/><polyline class="kurve blau" fill="none" points="40.0,200.0 51.0,177.7 59.2,162.4 64.8,153.2 70.2,145.1 78.5,134.9 81.2,132.0 86.8,127.1 89.5,125.0 95.0,121.5 103.2,117.9 108.8,116.4 114.2,115.5 119.8,115.0 125.3,115.0 141.8,116.8 163.8,121.5 221.5,136.0 246.2,141.4 268.2,145.7 298.5,150.8 323.2,154.4 370.0,160.0"/><polyline class="kurve kupfer" fill="none" points="40.0,200.0 45.5,157.7 48.2,141.4 51.0,129.4 53.8,121.5 56.5,117.1 59.2,115.2 62.0,115.2 64.8,116.4 67.5,118.4 84.0,134.7 89.5,139.6 97.8,146.2 106.0,151.6 114.2,156.2 122.5,160.0 130.8,163.3 139.0,166.1 155.5,170.6 177.5,175.1 199.5,178.4 238.0,182.5 268.2,184.8 301.2,186.7 370.0,189.4"/><text class="klein" x="34" y="214">0</text><text class="klein" x="356" y="214">1</text><text class="klein" x="22" y="111.0">½</text><text class="klein" x="250" y="47.0">n = 1</text><text class="klein blau" x="250" y="87.8">n = 4</text><text class="klein kupfer" x="250" y="128.6">n = 16</text></svg>
+<figcaption>Abb. 3: Die Funktionen $f_n(x) = nx/(1 + n^2x^2)$ für
+              $n = 1, 4, 16$. Jeder Höcker hat die Spitze $\tfrac12$ bei $x = 1/n$.
+              An jeder festen Stelle gehen die Werte gegen null, aber die
+              Höcker bleiben gleich hoch. Deshalb ist die Konvergenz nicht
+              gleichmäßig.</figcaption>
+          </figure>
+
+          <h2 id="gleichmaessig">Gleichmäßige Konvergenz</h2>
+          <p>Die Folge konvergiert <strong>gleichmäßig</strong> gegen $f$ auf $D$,
+            wenn es zu jedem $\varepsilon \gt 0$ ein $n_0$ gibt, das für alle $x \in D$
+            gleichzeitig passt:
+            $\forall \varepsilon \gt 0\,\exists n_0(\varepsilon)\,\forall n \ge n_0\,\forall x \in D : |f_n(x) - f(x)| \lt \varepsilon$.
+            Der Unterschied ist nur die Stellung des Quantors $\forall x$, aber
+            die Wirkung ist groß. Gleichwertig ist
+            $\sup_{x \in D} |f_n(x) - f(x)| \to 0$. Anschaulich liegen ab $n_0$
+            alle Graphen in einem $\varepsilon$-Schlauch um den Graphen von $f$
+            (Abb. 4). Gleichmäßig konvergent ist immer punktweise konvergent,
+            aber nicht umgekehrt.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 420 260" role="img" aria-label="Die Knickfunktion Betrag von x mit einem getönten Schlauch der Breite plus minus epsilon gleich 0,25. Die glatte Kurve f 2 verlässt den Schlauch bei x gleich 0, die Kurve f 8 liegt ganz darin.">
+<defs><marker id="pfeil-abb4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line class="achse" x1="31.5" y1="235.0" x2="397.0" y2="235.0" marker-end="url(#pfeil-abb4)"/>
+<line class="achse" x1="210.0" y1="235.0" x2="210.0" y2="57.6" marker-end="url(#pfeil-abb4)"/>
+<polygon class="flaeche" points="40.0,67.0 210.0,201.4 380.0,67.0 380.0,134.2 252.5,235.0 167.5,235.0 40.0,134.2"/>
+<polyline class="hilfslinie blau" points="40.0,67.0 210.0,201.4 380.0,67.0"/>
+<polyline class="hilfslinie blau" points="40.0,134.2 167.5,235.0 252.5,235.0 380.0,134.2"/>
+<polyline class="kurve kupfer duenn" points="40.0,84.8 78.2,111.1 95.2,122.1 120.8,137.6 142.0,149.0 154.8,154.9 163.2,158.3 171.8,161.3 180.2,163.8 184.5,164.9 197.2,167.1 210.0,167.8 222.8,167.1 235.5,164.9 239.8,163.8 248.3,161.3 256.8,158.3 265.2,154.9 278.0,149.0 299.2,137.6 324.8,122.1 341.8,111.1 380.0,84.8"/>
+<polyline class="kurve blau duenn" points="40.0,99.6 119.3,161.4 153.3,187.2 170.3,199.4 184.5,208.8 193.0,213.5 198.7,216.0 201.5,216.9 207.2,218.1 210.0,218.2 212.8,218.1 218.5,216.9 221.3,216.0 227.0,213.5 235.5,208.8 249.7,199.4 266.7,187.2 300.7,161.4 380.0,99.6"/>
+<polyline class="kurve" points="40.0,100.6 210.0,235.0 380.0,100.6"/>
+<text class="klein" x="40.0" y="251.0" text-anchor="middle">−1</text>
+<text class="klein" x="380.0" y="251.0" text-anchor="middle">1</text>
+<text class="klein kupfer halo" x="155.6" y="143.6" text-anchor="middle">f₂</text>
+<text class="klein blau halo" x="210.0" y="185.3" text-anchor="middle">f₈</text>
+<text class="klein blau" x="40.0" y="49.6">Schlauch ± ε um f</text>
+<text class="klein" x="40.0" y="30.8">f(x) = |x|</text>
+</svg>
+<figcaption>Abb. 4: Die glatten Funktionen
+              $f_n(x) = \sqrt{x^2 + 1/n^2}$ konvergieren gleichmäßig gegen
+              $f(x) = |x|$, denn $0 \le f_n(x) - |x| \le 1/n$ für alle $x$. Für
+              $\varepsilon = 0{,}25$ ragt $f_2$ noch aus dem Schlauch heraus, ab
+              $n = 5$ liegt jede Kurve ganz darin. Der Grenzwert ist stetig, am
+              Knick aber nicht differenzierbar.</figcaption>
+          </figure>
+
+          <p>Ein praktisches Kriterium: Gibt es eine Nullfolge $\alpha_n$ mit
+            $|f_n(x) - f(x)| \le \alpha_n$ für alle $x \in D$ und fast alle $n$, so
+            konvergiert die Folge gleichmäßig. Für $x^n$ auf $[0,1]$ ist das
+            unmöglich: An der Stelle $x = 2^{-1/n}$ ist $x^n = \tfrac12$, der Abstand
+            zur Grenzfunktion also für jedes $n$ mindestens $\tfrac12$. Auf
+            $[0, \alpha]$ mit $\alpha \lt 1$ gilt dagegen $\sup |x^n| = \alpha^n \to 0$,
+            dort ist die Konvergenz gleichmäßig. Eine Folge, die auf jeder
+            kompakten Teilmenge von $D$ gleichmäßig konvergiert, heißt
+            <strong>lokal gleichmäßig</strong> konvergent. Die Folge $x^n$ ist
+            also auf $[0,1)$ lokal gleichmäßig, aber nicht gleichmäßig
+            konvergent.</p>
+
+          <p>Für Reihen gibt es den <strong>Weierstraß-Test</strong>: Gilt
+            $|f_n(x)| \le c_n$ für alle $x \in D$ und konvergiert $\sum c_n$, so
+            konvergiert $\sum f_n$ gleichmäßig und an jeder Stelle absolut. Daraus
+            folgt, dass jede Potenzreihe im Inneren ihres Konvergenzbereichs
+            lokal gleichmäßig konvergiert: Für $|x - x_0| \le \varrho \lt r$ ist
+            $|a_n (x - x_0)^n| \le |a_n|\,\varrho^n$, und $\sum |a_n|\,\varrho^n$
+            konvergiert. Auf dem ganzen offenen Intervall muss die Konvergenz
+            aber nicht gleichmäßig sein. Für die geometrische Reihe auf $(-1,1)$
+            ist der Rest $\sum_{k \gt n} x^k = \frac{x^{n+1}}{1-x}$ für $x \to 1$
+            unbeschränkt, egal wie groß $n$ ist.</p>
+
+          <h2 id="vertauschen">Was gleichmäßige Konvergenz erlaubt</h2>
+          <div class="merkkasten">
+            <span class="titel">Gleichmäßige Konvergenz und Stetigkeit</span>
+            <p>Konvergiert $f_n$ lokal gleichmäßig gegen $f$ und sind alle $f_n$
+              in $x_0$ stetig, so ist auch $f$ in $x_0$ stetig.</p>
+          </div>
+          <p>Beweis mit dem $\varepsilon/3$-Argument: Sei $x_k \to x_0$. Die Menge
+            $\{x_k\} \cup \{x_0\}$ ist kompakt, also gibt es ein $m$ mit
+            $|f_m - f| \lt \varepsilon/3$ auf dieser Menge. Dann ist</p>
+          $$ |f(x_k) - f(x_0)| \le |f(x_k) - f_m(x_k)| + |f_m(x_k) - f_m(x_0)| + |f_m(x_0) - f(x_0)|, $$
+          <p>und alle drei Terme sind für große $k$ kleiner als $\varepsilon/3$,
+            der mittlere wegen der Stetigkeit von $f_m$. Daraus folgt, dass
+            Potenzreihen stetig sind, und dass $x^n$ auf $[0,1]$ nicht gleichmäßig
+            konvergieren kann, denn die Grenzfunktion ist unstetig. Man kann den
+            Satz auch als Vertauschen zweier Grenzwerte lesen:
+            $\lim_{x\to x_0}\lim_{n\to\infty} f_n(x) = \lim_{n\to\infty}\lim_{x\to x_0} f_n(x)$.
+            Bei $x^n$ mit $x \to 1$ von links ergibt die linke Seite $0$, die
+            rechte $1$.</p>
+
+          <p><strong>Integral.</strong> Auf einem kompakten Intervall darf man bei
+            gleichmäßiger Konvergenz Grenzwert und Integral vertauschen, denn
+            $\left|\int_a^b f_n - \int_a^b f\right| \le (b-a)\,\sup|f_n - f|$. Für
+            Potenzreihen heißt das: Man darf gliedweise integrieren. So wird aus
+            $\frac{1}{1+t^2} = \sum_{n\ge0} (-1)^n t^{2n}$ für $|x| \lt 1$ die Reihe
+            $\arctan x = \int_0^x \frac{\mathrm{d}t}{1+t^2} = x - \frac{x^3}{3} + \frac{x^5}{5} - \dots$
+            Ein Gegenbeispiel bei nur punktweiser Konvergenz steht auf der Seite
+            <a href="integration.html#grenzwert">Integration</a>.</p>
+
+          <p><strong>Ableitung.</strong> Hier reicht die gleichmäßige Konvergenz
+            der $f_n$ nicht. Die Funktionen $f_n(x) = \frac{\sin(n^2 x)}{n}$
+            konvergieren gleichmäßig gegen $0$, ihre Ableitungen
+            $n\cos(n^2 x)$ aber nicht einmal punktweise (bei $x = 0$ sind sie
+            gleich $n$). Man braucht die gleichmäßige Konvergenz der
+            Ableitungen.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Grenzwert und Ableitung</span>
+            <p>Sind die $f_n$ auf einem beschränkten Intervall stetig
+              differenzierbar, konvergieren die Ableitungen $f_n'$ dort gleichmäßig
+              gegen $g$ und konvergiert $f_n(x_0)$ an einer Stelle $x_0$, so
+              konvergiert $f_n$ gleichmäßig gegen eine differenzierbare Funktion
+              $f$ mit $f' = g$.</p>
+          </div>
+          <p>Beweisidee: Nach dem Hauptsatz ist
+            $f_n(x) = f_n(x_0) + \int_{x_0}^x f_n'(t)\,\mathrm{d}t$, und darin darf
+            man Grenzwert und Integral vertauschen. Abb. 4 zeigt, was ohne die
+            Bedingung an die Ableitungen passieren kann: Glatte Funktionen
+            konvergieren gleichmäßig gegen eine Funktion mit Knick, denn ihre
+            Ableitungen $x/\sqrt{x^2 + 1/n^2}$ springen nahe null immer steiler
+            von $-1$ auf $1$.</p>
+
+          <div class="alltag">
+            <span class="titel">Aus der Physik</span>
+            <p>Eine Rechteckspannung lässt sich als Fourier-Reihe aus
+              Sinusschwingungen zusammensetzen
+              (<a href="../schwingungen-wellen/ueberlagerung.html#fourier">Überlagerung und Fourier-Zerlegung</a>).
+              Jede Partialsumme ist stetig, die Grenzfunktion springt. Nach dem
+              Satz oben kann die Konvergenz daher nicht gleichmäßig sein, und
+              tatsächlich schießen die Partialsummen an jedem Sprung um rund
+              9&nbsp;% der Sprunghöhe über (Gibbs-Phänomen), egal wie viele
+              Glieder man nimmt. In der Signalverarbeitung sieht man diese
+              Überschwinger als Klingeln an steilen Flanken.</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Warnung</span>
+            <p>Punktweise Konvergenz reicht nicht, um Grenzwert und Integral,
+              Grenzwert und Ableitung oder zwei Grenzwerte zu vertauschen. Vorher
+              muss man prüfen, ob die Konvergenz (lokal) gleichmäßig ist.</p>
+          </div>
+
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Wie gut ist die Näherung beim Pendel?</h3>
+            <p><strong>Gegeben:</strong> Ein Pendel mit Auslenkung $\theta = 0{,}20\,\mathrm{rad}$.
+              Die Potenzreihe des Sinus liefert $\sin\theta = \theta - \theta^3/6 + \dots$.
+              <strong>Gesucht:</strong> der Fehler der Näherung $\sin\theta \approx \theta$.</p>
+            <p><strong>Schritt 1:</strong> Der Fehler ist $\sin\theta - \theta$. Mit dem ersten Korrekturglied
+              $-\theta^3/6$ ergibt sich</p>
+            $$ \frac{\theta^3}{6} = \frac{(0{,}20)^3}{6} = \frac{0{,}008}{6} = 0{,}0013333. $$
+            <p><strong>Schritt 2:</strong> Der exakte Wert ist $\sin 0{,}20 = 0{,}1986693$. Die Näherung
+              $\theta = 0{,}2000000$ weicht also um $0{,}0013307$ ab. Das Korrekturglied
+              $\theta^3/6$ liefert $0{,}0013333$, der Rest mit dem nächsten Glied
+              $\theta^5/120$ ist $2{,}7\cdot 10^{-6}$, wie die Differenz zeigt.</p>
+            <p><strong>Schritt 3:</strong> Relativer Fehler: $0{,}0013307 / 0{,}1986693 = 6{,}7\cdot 10^{-3}$, also knapp $0{,}7\,\%$.</p>
+            <p><strong>Einheitencheck:</strong> Ein Winkel im Bogenmaß ist dimensionslos, Rad ist eine Zahl.
+              Der Fehler ist daher eine reine Zahl und die Rechnung ist einheitenfrei.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Bei $0{,}20\,\mathrm{rad}$, also gut $11^\circ$,
+              weicht die Näherung um knapp ein Prozent ab. Das ist für die
+              Schwingungsdauer tragbar. Das Korrekturglied $\theta^3/6$ hat in der Rechnung
+              den größten Anteil, und das passt zur Reihe: Die nächsten Glieder sind schon
+              um Größenordnungen kleiner.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Zerfall für kurze Zeiten</h3>
+            <p><strong>Gegeben:</strong> $N(t) = N_0\,\mathrm{e}^{-\lambda t}$ mit
+              $\lambda = 2\cdot 10^{-4}\,\mathrm{s^{-1}}$ und $t = 100\,\mathrm{s}$.
+              <strong>Gesucht:</strong> $N(t)/N_0$ und die Genauigkeit der linearen Näherung.</p>
+            <p><strong>Schritt 1:</strong> Das Produkt $\lambda t$ ist dimensionslos:
+              $2\cdot 10^{-4}\,\mathrm{s^{-1}} \cdot 100\,\mathrm{s} = 0{,}02$.</p>
+            <p><strong>Schritt 2:</strong> Exakt ist $\mathrm{e}^{-0{,}02} = 0{,}980199$.
+              Die Exponentialreihe liefert $\mathrm{e}^{-x} = 1 - x + x^2/2 - \dots$, also
+              linear $1 - 0{,}02 = 0{,}98$ und quadratisch $0{,}98 + 0{,}0002 = 0{,}9802$.</p>
+            <p><strong>Schritt 3:</strong> Fehler der linearen Näherung:
+              $0{,}980199 - 0{,}98 = 0{,}000199$, also etwa $0{,}02\,\%$. Mit dem
+              quadratischen Glied sinkt der Fehler auf $10^{-6}$.</p>
+            <p><strong>Einheitencheck:</strong> $\lambda$ hat die Einheit $1/\mathrm{s}$, $t$ die Einheit $\mathrm{s}$.
+              Das Produkt ist dimensionslos, und das ist die Voraussetzung für $\mathrm{e}^{-\lambda t}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Nach $100\,\mathrm{s}$ sind etwa $2\,\%$ der Kerne
+              zerfallen, und die lineare Näherung $1 - \lambda t$ trifft dieses Ergebnis
+              fast genau. Das Fehlerglied ist $(\lambda t)^2/2 = 2\cdot 10^{-4}$, und das
+              passt zu den $0{,}02\,\%$.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Der Logarithmus als Reihe</h3>
+            <p><strong>Gegeben:</strong> $\ln(1+x) = \sum_{n\ge 0}(-1)^n x^{n+1}/(n+1)$ für $|x|\lt 1$,
+              mit $x = 0{,}5$. <strong>Gesucht:</strong> die Partialsummen und der Wert von $\ln 1{,}5$.</p>
+            <p><strong>Schritt 1:</strong> Die ersten Partialsummen:
+              $S_1 = 0{,}5$, $S_2 = 0{,}375$, $S_3 = 0{,}416\,667$, $S_4 = 0{,}401\,042$, $S_5 = 0{,}407\,292$.</p>
+            <p><strong>Schritt 2:</strong> Die Reihe ist alternierend mit fallenden Beträgen. Der Wert liegt
+              deshalb zwischen zwei aufeinanderfolgenden Partialsummen, hier zwischen $S_4$ und $S_5$.</p>
+            <p><strong>Schritt 3:</strong> Der exakte Wert ist $\ln 1{,}5 = 0{,}405\,465$, und er liegt
+              tatsächlich zwischen $0{,}401\,042$ und $0{,}407\,292$.</p>
+            <p><strong>Einheitencheck:</strong> Alle Größen sind reine Zahlen, das Ergebnis ist dimensionslos.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Partialsummen springen um den Wert herum und
+              nähern sich ihm. Die tatsächliche Abweichung nach fünf Gliedern ist $0{,}0018$. Sie liegt unter
+              der Schranke $x^6/6 = 0{,}0026$, also dem Betrag des nächsten Gliedes.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Die Aufgaben setzen die Grundlagen aus
+            <a href="stetigkeit.html">Funktionen und Stetigkeit</a> voraus. Für die
+            Aufgaben 2 bis 4 darfst du die Potenzreihen von Sinus und Exponentialfunktion
+            benutzen. Lösungen sind zugeklappt.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Bestimme den Konvergenzradius und das Verhalten auf dem Rand:</p>
+            <ol type="a">
+              <li>$\displaystyle\sum_{n\ge 1} \frac{x^n}{n^2}$,</li>
+              <li>$\displaystyle\sum_{n\ge 0} n!\,x^n$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Quotientenkriterium: $\frac{1/(n+1)^2}{1/n^2} \to 1$, also $r = 1$. Am Rand $x = 1$ konvergiert $\sum 1/n^2$, und bei $x = -1$ konvergiert $\sum (-1)^n/n^2$ absolut. Die Reihe konvergiert also auf $[-1,1]$.</li>
+                <li>Quotient $\frac{(n+1)!}{n!} = n+1 \to \infty$, also $r = 0$. Die Reihe konvergiert nur für $x = 0$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Ein Pendel darf nur mit $\sin\theta \approx \theta$ gerechnet werden,
+              wenn der relative Fehler höchstens $1\,\%$ beträgt. Bis zu welchem Winkel
+              $\theta$ (in rad und in Grad) gilt das?</p>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>Der relative Fehler ist $\dfrac{\theta - \sin\theta}{\sin\theta}$, und bei
+                kleinen Winkeln gilt näherungsweise $\dfrac{\theta^3/6}{\theta} = \dfrac{\theta^2}{6}$.
+                Die Bedingung $\theta^2/6 \le 0{,}01$ ergibt näherungsweise
+                $\theta \le \sqrt{0{,}06} \approx 0{,}245\,\mathrm{rad}$.
+                Probe mit $\theta = 0{,}24\,\mathrm{rad}$: der Fehler beträgt $0{,}97\,\%$.
+                Genau gerechnet liegt die Grenze bei $0{,}244\,\mathrm{rad}$,
+                also rund $14^\circ$. Die Näherung über das erste Korrekturglied
+                liegt also nur knapp daneben.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Für einen Teilchenstrahl gilt der Lorentzfaktor $\gamma = (1 - \beta^2)^{-1/2}$
+              mit $\beta = v/c$.</p>
+            <ol type="a">
+              <li>Zeige, dass die Reihe $\gamma = 1 + \tfrac12\beta^2 + \tfrac38\beta^4 + \dots$ gilt, und bestimme den Konvergenzradius in $\beta$.</li>
+              <li>Berechne die kinetische Energie $E_\text{kin} = mc^2(\gamma - 1)$ bis zum Glied mit $\beta^4$ und vergleiche sie für $v = 0{,}1\,c$ mit dem exakten Wert von $\gamma$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Mit der binomischen Reihe $(1 - u)^{-1/2} = 1 + \tfrac12 u + \tfrac38 u^2 + \dots$ und $u = \beta^2$ folgt die Reihe. Der Konvergenzradius in $u$ ist $1$, die Reihe konvergiert also für $|\beta| \lt  1$. Die Singularität bei $\beta = \pm 1$ bestimmt den Radius.</li>
+                <li>$E_\text{kin} = mc^2\left(\tfrac12\beta^2 + \tfrac38\beta^4\right) = \tfrac12 mv^2\left(1 + \tfrac34\beta^2\right)$. Für $\beta = 0{,}1$: exakt $\gamma = 1/\sqrt{0{,}99} = 1{,}0050378$, die Reihe bis $\beta^4$ liefert $1{,}0050375$. Der Fehler ist $3\cdot 10^{-7}$, also praktisch vernachlässigbar.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Beim Zerfall nähert man $\mathrm{e}^{-\lambda t}$ durch $1 - \lambda t$ an.
+              Berechne den absoluten und den relativen Fehler dieser Näherung für
+              $\lambda t = 0{,}10$ und für $\lambda t = 0{,}01$. Wie hängt der Fehler von $\lambda t$ ab?</p>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>Für $\lambda t = 0{,}10$: exakt $\mathrm{e}^{-0{,}1} = 0{,}904\,837$, Näherung $0{,}9$. Absoluter Fehler $0{,}004\,837$, relativer Fehler $0{,}53\,\%$.
+                Für $\lambda t = 0{,}01$: exakt $0{,}990\,050$, Näherung $0{,}99$, absoluter Fehler $5{,}0\cdot 10^{-5}$, relativ $0{,}005\,\%$.
+                Der Fehler wächst wie $(\lambda t)^2/2$: Verzehnfacht man $\lambda t$, wird der Fehler etwa hundertmal größer.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Sei $f_n(x) = n x (1-x)^n$ auf $[0,1]$. Zeige, dass $f_n$ punktweise gegen $0$
+              konvergiert, aber nicht gleichmäßig.</p>
+            <p><em>Zum Nachdenken:</em> Bestimme das Maximum von $f_n$ durch Ableiten.</p>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>Punktweise: Für $x \in [0,1)$ ist $(1-x)^n \to 0$ schneller als $n$ wächst, also $f_n(x) \to 0$; bei $x = 1$ ist $f_n(1) = 0$.
+                Ableiten: $f_n'(x) = n(1-x)^{n-1}\bigl[(1-x) - nx\bigr]$, die Nullstelle im Inneren ist $x_n = 1/(n+1)$.
+                Dort ist $f_n(x_n) = \left(\frac{n}{n+1}\right)^{n+1} \to \mathrm{e}^{-1}$. Der Abstand $\sup|f_n - 0|$ bleibt also nahe $\mathrm{e}^{-1} \ne 0$, und die Konvergenz ist nicht gleichmäßig.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Zeige, dass die Reihe $\sum_{n\ge 1} \dfrac{\sin(nx)}{n^2}$ auf ganz $\mathbb{R}$
+              gleichmäßig konvergiert, und begründe, warum ihre Summe stetig ist.</p>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>Wegen $|\sin(nx)| \le 1$ gilt $|\sin(nx)/n^2| \le 1/n^2$ für alle $x$. Da $\sum 1/n^2$ konvergiert,
+                liefert der Weierstraß-Test gleichmäßige Konvergenz auf $\mathbb{R}$. Jeder Summand ist stetig,
+                und nach dem Satz über den gleichmäßigen Grenzwert ist die Summe deshalb stetig.</p>
+            </details>
+          </div>
+        </section>
+
+      </div>
+    </article>
+  </main>
+</body>
+</html>

@@ -100,6 +100,17 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
 .gebiet-titel { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.1rem 0.8rem; min-width: 0; }
 .gebiet-titel h3 { margin: 0; font-size: 1.15rem; line-height: 1.25; transition: color 0.15s ease; }
 .gebiet-zaehler { font-size: 0.82rem; color: var(--text-schwach); white-space: nowrap; }
+/* Einstiegs-Empfehlung (zweig.einstieg) auf der Bereichsseite, 2026-11-29:
+   gleiche Marke wie im Themenbaum, dazu eine lila Linie links */
+.gebiet-einstieg { border-left: 3px solid var(--akzent-lila); }
+.einstieg-marke {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--akzent-lila);
+  white-space: nowrap;
+}
+.bereich-reihenfolge { margin: 0 0 1rem; font-size: 0.92rem; color: var(--text-schwach); max-width: 44rem; }
 
 /* Pfeil rechts: zeigt nach unten, im offenen Zustand nach oben */
 .aufklapp-pfeil {
@@ -123,89 +134,51 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
   margin: 0 0 0.2rem;
 }
 
-/* Bereichs-Karten (Startseite und Themenübersicht): eine breite Karte je
-   Hauptzweig. Links Name, Text und Fachgebiete; rechts, durch eine
-   gestrichelte Linie getrennt, die Reiter der Themenseiten und der
-   Fortschritt. Der Name-Link deckt per ::after die ganze Karte ab; die
-   Fachgebiets-Links liegen darüber und bleiben einzeln anklickbar. */
-#bereiche { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
-.bereiche-start #bereiche { margin-top: 1.5rem; }
+/* Bereichs-Karten der Startseite, schlank seit 2026-11-29 (Wunsch des
+   Betreibers): Icon und Name, darunter der Untertitel, unten Themenzahl
+   und Link. Der Name-Link deckt per ::after die ganze Karte ab.
+   Anordnung: oben Physik über die ganze Breite, Grundlagen und Mathematik
+   nebeneinander; unten drei schmale Karten (.bereiche-reihe). */
+#bereiche {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+#bereiche .bereich-karte[data-zweig="physik"] { grid-column: 1 / -1; }
 /* Startseite: zwei Abschnitte mit eigener Überschrift (2026-11-29) */
 .bereiche-gruppe { margin-top: 3.2rem; }
 .bereiche-gruppe > h2 { margin-bottom: 0.4rem; }
 .gebiet-karte.bereich-karte {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: 1.2rem 2.4rem;
-  padding: 1.6rem 1.8rem 1.5rem;
+  padding: 1.4rem 1.5rem 1.3rem;
 }
-.bereich-titel { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.7rem; }
+.bereich-titel { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.55rem; }
 .bereich-titel .karten-icon { margin: 0; flex: none; }
-.bereich-karte h2, .bereich-karte h3 { margin: 0; font-size: 1.75rem; line-height: 1.2; }
+.bereich-karte h2, .bereich-karte h3 { margin: 0; font-size: 1.4rem; line-height: 1.2; }
 .bereich-link { color: var(--text); text-decoration: none; transition: color 0.2s ease; }
 .bereich-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .bereich-karte:hover .bereich-link { color: var(--karten-farbe, var(--akzent)); }
 .bereich-link:focus-visible { outline: none; }
 .bereich-link:focus-visible::after { outline: 2px solid var(--akzent); outline-offset: 3px; }
-.gebiet-karte p.karte-gebiete {
-  margin-top: 0.9rem;
-  font-size: 0.88rem;
-  color: var(--text-schwach);
-  line-height: 1.7;
-}
-.karte-gebiete a {
-  position: relative;   /* über dem Karten-Link */
-  z-index: 1;
-  color: var(--text);
-  text-decoration: none;
-  border-bottom: 1px solid var(--rand-stark);
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-.karte-gebiete a:hover { color: var(--karten-farbe, var(--akzent)); border-color: currentColor; }
-.bereich-seite {
+.gebiet-karte p.bereich-text { margin: 0; max-width: 46rem; }   /* Lesebreite auf der breiten Physik-Karte */
+.bereich-fuss {
   display: flex;
-  flex-direction: column;
-  padding-left: 2.4rem;
-  border-left: 1px dashed var(--rand-stark);
-}
-.gebiet-karte p.bereich-notiz {
-  margin: -0.3rem 0 0.55rem;
-  font-family: var(--schrift-hand);
-  font-size: 1.2rem;
-  line-height: 1.2;
-  color: var(--akzent-lila);
-}
-/* Icons und Themenzahl oben zusammen, der Link unten (2026-11-27) */
-.bereich-karte .fortschritt { margin-top: 0; padding-top: 0.7rem; }
-.bereich-weiter {
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
   margin-top: auto;
-  padding-top: 0.9rem;
+  padding-top: 1rem;
+}
+.bereich-zahl { font-size: 0.82rem; color: var(--text-schwach); }
+.bereich-weiter {
   font-weight: 600;
   font-size: 0.92rem;
   color: var(--akzent);
   transition: color 0.2s ease;
 }
 .bereich-karte:hover .bereich-weiter { color: var(--karten-farbe, var(--akzent)); }
-/* Einstiegs-Empfehlung als kleiner lila Hinweis (zweig.einstieg,
-   2026-11-29, normale Schrift); liegt wie die Fachgebiets-Links über dem
-   Karten-Link */
-.bereich-einstieg {
-  position: relative;
-  z-index: 1;
-  align-self: flex-start;
-  max-width: 19rem;
-  margin-top: 1rem;
-  padding-left: 0.75rem;
-  border-left: 2px solid var(--akzent-lila);
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--akzent-lila);
-  text-decoration: none;
-}
-.bereich-einstieg:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-.bereich-einstieg:focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; border-radius: var(--radius-s); }
 
 /* Reiter der Themenseiten eines Bereichs (Karten und Bereichsseite):
    kleines Icon in der Ebenen-Farbe + Name */
@@ -258,11 +231,8 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
   color: var(--text-schwach);
 }
 
-/* Startseite (2026-11-29): oben Grundlagen, Physik, Mathematik breit
-   (Physik mit Bereichsfarbe am linken Rand und größerem Titel); unten
-   Astrophysik, Alltag und Universum als drei schmale Karten
-   nebeneinander (.bereiche-reihe), innen einspaltig, ohne den Satz zur
-   Seitenart (sagt die Abschnitts-Einleitung). Unter 68rem alle breit. */
+/* Untere Reihe: drei schmale Karten; Physik oben mit Bereichsfarbe am
+   linken Rand und größerem Titel */
 .bereiche-reihe {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -270,49 +240,16 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
   margin-top: 1.5rem;
 }
 .bereiche-reihe .universum-start { margin-top: 0; }
-.bereiche-reihe .bereich-seitenart-text { display: none; }
-.bereiche-start .bereich-karte[data-zweig="physik"] {
-  padding-top: 1.9rem;
-  padding-bottom: 1.8rem;
-  border-left: 3px solid var(--karten-farbe);
-}
-.bereiche-start .bereich-karte[data-zweig="physik"] h3 { font-size: 2.1rem; }
-.bereiche-start .bereich-karte-schmal {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  gap: 1rem;
-  padding: 1.4rem 1.4rem 1.3rem;
-}
-.bereiche-start .bereich-karte-schmal h3 { font-size: 1.4rem; }
-.bereiche-start .bereich-karte-schmal .bereich-seite {
-  padding: 1rem 0 0;
-  border-left: 0;
-  border-top: 1px dashed var(--rand-stark);
-}
+.bereiche-start .bereich-karte[data-zweig="physik"] { border-left: 3px solid var(--karten-farbe); }
+.bereiche-start .bereich-karte[data-zweig="physik"] h3 { font-size: 1.75rem; }
 @media (max-width: 68rem) {
   .bereiche-reihe { grid-template-columns: minmax(0, 1fr); }
-  .bereiche-start .bereich-karte-schmal {
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    grid-template-rows: auto;
-    gap: 1.2rem 2.4rem;
-    padding: 1.6rem 1.8rem 1.5rem;
-  }
-  .bereiche-start .bereich-karte-schmal h3 { font-size: 1.75rem; }
-  .bereiche-start .bereich-karte-schmal .bereich-seite {
-    padding: 0 0 0 2.4rem;
-    border-top: 0;
-    border-left: 1px dashed var(--rand-stark);
-  }
 }
-
 @media (max-width: 52rem) {
-  .gebiet-karte.bereich-karte { grid-template-columns: minmax(0, 1fr); padding: 1.3rem 1.2rem; }
-  .bereiche-start .bereich-karte-schmal { grid-template-columns: minmax(0, 1fr); padding: 1.3rem 1.2rem; }
-  .bereiche-start .bereich-karte-schmal .bereich-seite { padding: 1.1rem 0 0; border-left: 0; border-top: 1px dashed var(--rand-stark); }
+  #bereiche { grid-template-columns: minmax(0, 1fr); }
+  .gebiet-karte.bereich-karte { padding: 1.2rem 1.2rem 1.1rem; }
   .bereiche-start .bereich-karte[data-zweig="physik"] h3,
-  .bereiche-start .bereich-karte-schmal h3 { font-size: 1.45rem; }
-  .bereich-seite { padding: 1.1rem 0 0; border-left: 0; border-top: 1px dashed var(--rand-stark); }
-  .bereich-karte h2, .bereich-karte h3 { font-size: 1.45rem; }
+  .bereich-karte h2, .bereich-karte h3 { font-size: 1.3rem; }
 }
 
 /* Bereichsseite (themen/<bereich>.html) */
@@ -536,12 +473,10 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
    untereinander statt zweispaltig, Hover in Violett (eigene Farbe,
    damit sie sich von „Astrophysik & Alltag“ in Kupfer abhebt) */
 .universum-start { margin-top: 1.25rem; --karten-farbe: var(--zweig-universum); }
-.universum-start .bereich-reiter { grid-template-columns: minmax(0, 1fr); }
 .universum-start:hover .karten-icon {
   color: var(--karten-farbe);
   background: color-mix(in srgb, var(--karten-farbe) 13%, var(--flaeche));
 }
-.universum-start .karte-gebiete .geplant-marke { margin-right: 0.4rem; }
 
 /* ---- Themenbaum (themen/index.html, js/uebersichten.js baueThemenBaum)
    Idee "Branched Menu" (React Bits, MIT), flach im Heft-Stil: dünne

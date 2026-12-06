@@ -54,49 +54,54 @@
 
 var SITE = {
 
-  /* Startseiten-Karten (2026-11-29): kartentext ersetzt dort die
-     beschreibung (die bleibt Kopf der Bereichsseite), weiter = Linktext
+  /* Reihenfolge seit 2026-11-29 (Wunsch des Betreibers): Physik zuerst,
+     dann die Mathe-Grundlagen zum Nachschlagen, dann die tiefere Mathematik.
+     Startseiten-Karten (schlank seit 2026-11-29): zeigen kartentext
+     (kurz, wofür der Bereich ist, mit Beispielen; Wunsch 2026-11-29),
+     sonst untertitel (beschreibung ist Kopf der Bereichsseite), weiter = Linktext
      unten rechts, breit = breite Karte im Abschnitt „Physik von Grund
      auf“, sonst schmale Karte im Abschnitt „Zum Staunen und
      Ausprobieren“ (neben dem Interaktiven Universum). */
   zweige: [
+    {
+      id: "physik",
+      name: "Physik",
+      datei: "themen/physik.html",
+      untertitel: "Von der Mechanik bis zur Kernphysik",
+      kartentext: "Wie sich Körper bewegen, was Licht ist und woraus Atome bestehen, von der Mechanik bis zur Kernphysik. Jedes Thema zeigt erst, was passiert, und dann, warum.",
+      beschreibung: "Von der Mechanik bis zur Kernphysik. Experiment und Theorie stehen zusammen: Jede Seite zeigt das Phänomen und seine Herleitung.",
+      reiter: ["verstehen", "vertiefung", "beispiele", "aufgaben"],
+      seitenart: "Vier Reiter: anschaulich für Neugierige, dazu Herleitungen, Beispielrechnungen und Aufgaben für Fortgeschrittene.",
+      weiter: "Zu den Physik-Themen →",
+      breit: true,
+      /* Einstiegs-Empfehlung auf der Startseiten-Karte (2026-11-29):
+         lila Hinweis, Link auf <datei>#<ziel> (Fachgebiet aufgeklappt) */
+      einstieg: { text: "Neu hier? Fang bei der Mechanik an, darauf baut fast alles auf.", ziel: "mechanik" },
+      /* Satz über der Fachgebiet-Liste der Bereichsseite (2026-11-29) */
+      reihenfolge: "Die Reihenfolge folgt ungefähr dem Studium. Von oben nach unten lesen geht also gut, muss aber nicht sein."
+    },
     {
       id: "methoden",
       name: "Mathematische Grundlagen der Physik",
       kurzname: "Mathe-Grundlagen",
       datei: "themen/grundlagen.html",
       untertitel: "Vektoren, Koordinaten, Integrale",
+      kartentext: "Vektoren, Koordinaten, Integrale: die Mathematik, ohne die Physik nicht auskommt. Hier schlägst du nach, wenn dir beim Rechnen ein Werkzeug fehlt.",
       beschreibung: "Um Physik zu verstehen, brauchen wir etwas Mathematik. Hier wird sie erklärt: Vektoren, Koordinaten und Vektoranalysis, anschaulich und ohne Umweg über Beweise.",
       reiter: ["verstehen", "beispiele", "aufgaben"],
       seitenart: "Drei Reiter: „Verstehen“ erklärt die Mathematik selbst, dazu Beispielrechnungen und Aufgaben.",
-      kartentext: "Bevor es losgeht, brauchst du etwas Werkzeug. Hier lernst du, mit Vektoren und Integralen zu rechnen. Beweise gibt es keine.",
       weiter: "Zum Werkzeugkasten →",
       breit: true
-    },
-    {
-      id: "physik",
-      name: "Physik",
-      datei: "themen/physik.html",
-      untertitel: "Von der Mechanik bis zur Kernphysik",
-      beschreibung: "Von der Mechanik bis zur Kernphysik. Experiment und Theorie stehen zusammen: Jede Seite zeigt das Phänomen und seine Herleitung.",
-      reiter: ["verstehen", "vertiefung", "beispiele", "aufgaben"],
-      seitenart: "Vier Reiter: anschaulich für alle, mit Herleitung, Beispielrechnungen und Aufgaben fürs Studium.",
-      kartentext: "Der größte Teil dieser Seite. Zu jedem Thema stehen der Versuch aus der Vorlesung und die Theorie dahinter zusammen, nicht in zwei getrennten Skripten.",
-      weiter: "Zu den Physik-Themen →",
-      breit: true,
-      /* Einstiegs-Empfehlung auf der Startseiten-Karte (2026-11-29):
-         lila Hinweis, Link auf <datei>#<ziel> (Fachgebiet aufgeklappt) */
-      einstieg: { text: "Neu hier? Fang bei der Mechanik an, darauf baut fast alles auf.", ziel: "mechanik" }
     },
     {
       id: "mathematik",
       name: "Mathematik",
       datei: "themen/mathematik.html",
       untertitel: "Analysis, Lineare Algebra, DGL",
-      beschreibung: "Die Mathe-Module des Studiums: Analysis, Lineare Algebra, Differentialgleichungen und Funktionentheorie.",
+      kartentext: "Die Mathematik des Physikstudiums mit Definitionen und Herleitungen, und an jeder Stelle die Physik, in der du sie wirklich brauchst.",
+      beschreibung: "Die Mathe-Module des Studiums: Analysis, Lineare Algebra, gewöhnliche und partielle Differentialgleichungen und Funktionentheorie. Jedes Thema zeigt, wo es in der Physik angewendet wird.",
       reiter: ["verstehen", "vertiefung", "beispiele", "aufgaben"],
-      seitenart: "Vier Reiter: anschaulich für alle, mit Definitionen und Herleitungen, Beispielrechnungen und Aufgaben fürs Studium.",
-      kartentext: "Achtung, hier wird's mathematisch. Das sind die Mathe-Vorlesungen aus dem Physikstudium, mit Definitionen und Sätzen.",
+      seitenart: "Vier Reiter: anschaulich für Neugierige, dazu Definitionen, Herleitungen, Beispielrechnungen und Aufgaben für Fortgeschrittene.",
       weiter: "Zur Mathematik →",
       breit: true
     },
@@ -106,10 +111,10 @@ var SITE = {
       kurzname: "Astrophysik",
       datei: "themen/astrophysik-kosmologie.html",
       untertitel: "Sterne, Galaxien, Universum",
+      kartentext: "Wie ein Stern entsteht, wie lange er leuchtet und was am Ende von ihm übrig bleibt. Dazu Galaxien und das Universum als Ganzes, zum Lesen ohne Vorwissen.",
       beschreibung: "Wie Sterne leuchten, leben und sterben, was Galaxien zusammenhält und wie das Universum entstanden ist.",
       reiter: [],
       seitenart: "Erklärseiten: ein durchgehender Text zum Lesen. Wer nachrechnen möchte, klappt die Rechenkästen auf.",
-      kartentext: "Warum kann ein Stern Milliarden Jahre lang leuchten? Von den Sternen über die Galaxien bis zum Universum als Ganzem.",
       weiter: "Ab zu den Sternen →"
     },
     {
@@ -118,6 +123,7 @@ var SITE = {
       kurzname: "Alltag",
       datei: "themen/physik-im-alltag.html",
       untertitel: "Himmel, Strom, Technik, Wetter",
+      kartentext: "Warum ist der Himmel blau, und wie kommt der Strom in die Steckdose? Antworten auf Fragen aus Technik, Wetter und dem täglichen Leben.",
       beschreibung: "Warum ist der Himmel blau? Wie funktioniert Strom? Die Physik hinter den Dingen, die uns jeden Tag begegnen.",
       reiter: [],
       seitenart: "Erklärseiten: ein durchgehender Text zum Lesen. Wer nachrechnen möchte, klappt die Rechenkästen auf.",
@@ -185,7 +191,7 @@ var SITE = {
       id: "mechanik",
       zweig: "physik",
       name: "Klassische Mechanik",
-      beschreibung: "Bewegung, Kräfte, Energie und Impuls, von der fallenden Kaffeetasse bis zur Planetenbahn.",
+      beschreibung: "Hier fängt alles an. Für die fallende Kaffeetasse gelten dieselben Gesetze von Kraft, Energie und Impuls wie für eine Planetenbahn.",
       kapitel: [
         {
           name: "Kinematik",
@@ -255,7 +261,7 @@ var SITE = {
       id: "thermodynamik",
       zweig: "physik",
       name: "Thermodynamik & Statistische Physik",
-      beschreibung: "Wärme, Temperatur und die Frage, warum manche Vorgänge nur in eine Richtung laufen. Vom Gas im Kolben bis zur Statistik vieler Teilchen.",
+      beschreibung: "Warum schmilzt ein Eiswürfel im warmen Raum, gefriert dort aber nie von selbst? Es geht um Wärme, Temperatur und Vorgänge, die nur in eine Richtung laufen. Am Ende steht die Statistik vieler Teilchen.",
       kapitel: [
         {
           name: "Gase",
@@ -322,7 +328,7 @@ var SITE = {
       id: "elektrodynamik",
       zweig: "physik",
       name: "Elektrodynamik",
-      beschreibung: "Ladungen, Ströme und Felder bis zu den Maxwell-Gleichungen und dem Licht als elektromagnetischer Welle.",
+      beschreibung: "Es beginnt mit Ladungen, Strömen und Feldern. Am Ende stehen die Maxwell-Gleichungen, und aus ihnen folgt, dass Licht eine elektromagnetische Welle ist.",
       kapitel: [
         {
           name: "Elektrostatik",
@@ -475,7 +481,7 @@ var SITE = {
       id: "atomphysik",
       zweig: "physik",
       name: "Atom- & Molekülphysik",
-      beschreibung: "Vom Wasserstoffatom bis zum Periodensystem: warum Atome scharfe Spektrallinien haben und wie Moleküle zusammenhalten.",
+      beschreibung: "Ein leuchtendes Gas sendet nur bei ganz bestimmten Wellenlängen, den scharfen Spektrallinien. Warum, zeigt das Wasserstoffatom. Danach geht es bis zum Periodensystem und zur Frage, wie Moleküle zusammenhalten.",
       kapitel: [
         {
           name: "Atome und ihre Bausteine",
@@ -538,10 +544,10 @@ var SITE = {
         {
           name: "Elektronen im Festkörper",
           themen: [
-            { id: "elektronengas", titel: "Das freie Elektronengas", datei: "themen/festkoerper/elektronengas.html", status: "geplant" },
-            { id: "baender", titel: "Energiebänder: Metall, Halbleiter, Isolator", datei: "themen/festkoerper/baender.html", status: "geplant" },
-            { id: "magnetismus-festkoerper", titel: "Magnetismus im Festkörper", datei: "themen/festkoerper/magnetismus-festkoerper.html", status: "geplant" },
-            { id: "spintronik", titel: "Spintronik: Elektronik mit dem Spin", datei: "themen/festkoerper/spintronik.html", status: "geplant" }
+            { id: "elektronengas", titel: "Das freie Elektronengas", datei: "themen/festkoerper/elektronengas.html", status: "online", braucht: ["quantenstatistik", "strom-widerstand", "waermekapazitaet-gitter"], stichworte: ["Leitungselektron", "Drude-Modell", "Sommerfeld-Modell", "periodische Randbedingungen", "k-Raum", "Fermi-Kugel", "Fermi-Fläche", "Fermi-Energie", "Fermi-Wellenzahl", "Fermi-Geschwindigkeit", "Fermi-Temperatur", "Entartung", "Austrittsarbeit", "Zustandsdichte", "Entartungsdruck", "Fermi-Dirac-Verteilung", "chemisches Potential", "Sommerfeld-Entwicklung", "Elektronen-Wärmekapazität", "Sommerfeld-Koeffizient", "effektive Masse", "Stoßzeit", "freie Weglänge", "Matthiessen-Regel", "Restwiderstand", "Wiedemann-Franz-Gesetz", "Lorenz-Zahl", "zweidimensionales Elektronengas"] },
+            { id: "baender", titel: "Energiebänder: Metall, Halbleiter, Isolator", datei: "themen/festkoerper/baender.html", status: "online", braucht: ["elektronengas", "kristallgitter", "molekuelbindung"], stichworte: ["Energieband", "Bandlücke", "periodisches Potential", "Zentralgleichung", "Bloch-Theorem", "Bloch-Funktion", "Kristallimpuls", "Bandindex", "leeres Gitter", "Zonenschema", "reduziertes Zonenschema", "quasifreie Elektronen", "Bragg-Reflexion", "stehende Welle", "Zwei-Komponenten-Näherung", "Tight-Binding", "LCAO", "Hüpfintegral", "Gruppengeschwindigkeit", "effektive Masse", "Loch", "Valenzband", "Leitungsband", "Metall", "Halbleiter", "Isolator", "Halbmetall", "Absorptionskante", "Photoemission", "Bloch-Oszillation"] },
+            { id: "magnetismus-festkoerper", titel: "Magnetismus im Festkörper", datei: "themen/festkoerper/magnetismus-festkoerper.html", status: "online", braucht: ["magnetismus-materie", "zeeman", "baender"], stichworte: ["Ferromagnetismus", "Antiferromagnetismus", "Ferrimagnetismus", "Diamagnetismus", "Paramagnetismus", "Suszeptibilität", "Landé-Faktor", "Hundsche Regeln", "Brillouin-Funktion", "Curie-Gesetz", "effektive Magnetonenzahl", "Quenching", "Pauli-Paramagnetismus", "Molekularfeld", "Weiss", "Curie-Temperatur", "Curie-Weiss-Gesetz", "Austauschwechselwirkung", "Heisenberg-Modell", "Néel-Temperatur", "Superaustausch", "RKKY", "Stoner-Modell", "Stoner-Kriterium", "Austauschaufspaltung", "Spinwelle", "Magnon", "Blochsches T^3/2-Gesetz", "Formanisotropie", "Entmagnetisierungsfaktor", "Kristallanisotropie", "Domäne", "Domänenwand", "Stoner-Wohlfarth", "Anisotropiefeld", "Brownsches Paradoxon", "Superparamagnetismus", "Néel-Arrhenius", "Blocking-Temperatur", "Magnetit"] },
+            { id: "spintronik", titel: "Spintronik: Elektronik mit dem Spin", datei: "themen/festkoerper/spintronik.html", status: "online", braucht: ["magnetismus-festkoerper", "potentialtopf", "strom-widerstand"], stichworte: ["Spintronik", "Spinpolarisation", "Zwei-Strom-Modell", "Mott", "Magnetowiderstand", "AMR", "anisotroper Magnetowiderstand", "planarer Hall-Effekt", "GMR", "Riesenmagnetowiderstand", "Spinventil", "Zwischenschichtkopplung", "Exchange Bias", "CIP", "CPP", "TMR", "Tunnelmagnetowiderstand", "magnetischer Tunnelkontakt", "Jullière-Modell", "MgO-Barriere", "Symmetriefilter", "Halbmetall", "Heusler", "Landau-Lifshitz-Gilbert", "Präzession", "Gilbert-Dämpfung", "Spinstrom", "Spin-Transfer-Torque", "Spin-Hall-Effekt", "Spin-Hall-Winkel", "Spin-Bahn-Moment", "MRAM", "Lesekopf", "Festplatte", "Fert", "Grünberg"] }
           ]
         }
       ]
@@ -556,22 +562,22 @@ var SITE = {
         {
           name: "Atomkerne",
           themen: [
-            { id: "kernaufbau", titel: "Aufbau und Größe der Atomkerne", datei: "themen/kernphysik/kernaufbau.html", status: "geplant" },
-            { id: "bindungsenergie", titel: "Bindungsenergie und Kernmodelle", datei: "themen/kernphysik/bindungsenergie.html", status: "geplant" }
+            { id: "kernaufbau", titel: "Aufbau und Größe der Atomkerne", datei: "themen/kernphysik/kernaufbau.html", status: "online", braucht: ["bohr", "streutheorie", "relativistische-dynamik"], stichworte: ["Atomkern", "Nukleon", "Nuklid", "Isotop", "Isobar", "Isoton", "Spiegelkern", "Isospin", "Nuklidkarte", "Rutherford-Streuung", "Geiger-Marsden-Versuch", "Wirkungsquerschnitt", "barn", "Streifwinkel", "Elektronenstreuung", "Mott-Streuung", "Formfaktor", "Kernradius", "Fermi-Verteilung", "Kerndichte", "Halokern", "Neutronenhaut", "PREX", "Kernkraft", "Deuteron", "Tensorkraft", "Yukawa-Potential", "Pion"] },
+            { id: "bindungsenergie", titel: "Bindungsenergie und Kernmodelle", datei: "themen/kernphysik/bindungsenergie.html", status: "online", braucht: ["kernaufbau", "relativistische-dynamik", "elektronengas"], stichworte: ["Massendefekt", "Bindungsenergie pro Nukleon", "Massenexzess", "atomare Masseneinheit", "Separationsenergie", "Drip-Line", "Tröpfchenmodell", "Bethe-Weizsäcker-Formel", "Weizsäcker-Formel", "Massenformel", "Paarungsenergie", "Asymmetrieenergie", "Massenparabel", "Tal der Stabilität", "Spaltbarkeitsparameter", "Fermigas-Modell", "magische Zahlen", "Schalenmodell", "Spin-Bahn-Kopplung im Kern", "doppelt magisch", "Woods-Saxon-Potential"] }
           ]
         },
         {
           name: "Radioaktivität",
           themen: [
-            { id: "radioaktiver-zerfall", titel: "Radioaktiver Zerfall", datei: "themen/kernphysik/radioaktiver-zerfall.html", status: "geplant" },
-            { id: "strahlung-materie", titel: "Strahlung in Materie und Detektoren", datei: "themen/kernphysik/strahlung-materie.html", status: "geplant" }
+            { id: "radioaktiver-zerfall", titel: "Radioaktiver Zerfall", datei: "themen/kernphysik/radioaktiver-zerfall.html", status: "online", braucht: ["bindungsenergie", "potentialtopf", "stoerungstheorie"], stichworte: ["Radioaktivität", "Zerfallsgesetz", "Zerfallskonstante", "Halbwertszeit", "mittlere Lebensdauer", "Aktivität", "Becquerel", "Curie", "Poisson-Verteilung", "Zerfallsbreite", "Breit-Wigner", "Q-Wert", "Zerfallsschema", "Verzweigungsverhältnis", "Kalium-40", "Zerfallskette", "Bateman", "säkulares Gleichgewicht", "laufendes Gleichgewicht", "Zerfallsreihe", "Uran-Radium-Reihe", "Radon", "Radiokarbonmethode", "C-14", "Datierung", "Alphazerfall", "Gamow-Faktor", "Tunneleffekt", "Geiger-Nuttall-Regel", "Betazerfall", "Elektroneneinfang", "Positron", "Neutrino", "Fermi-Funktion", "Kurie-Plot", "ft-Wert", "Fermi-Übergang", "Gamow-Teller-Übergang", "verbotener Übergang", "Paritätsverletzung", "KATRIN", "Neutrinomasse", "Gammazerfall", "Multipolstrahlung", "Weisskopf-Abschätzung", "Isomer", "Technetium-99m", "innere Konversion", "Mößbauer-Effekt", "Clusterzerfall", "Zwei-Protonen-Zerfall"] },
+            { id: "strahlung-materie", titel: "Strahlung in Materie und Detektoren", datei: "themen/kernphysik/strahlung-materie.html", status: "online", braucht: ["radioaktiver-zerfall", "kernaufbau", "photoeffekt"], stichworte: ["Ionisation", "Bethe-Bloch-Formel", "Energieverlust", "Bremsvermögen", "minimal ionisierend", "Reichweite", "Bragg-Peak", "Bragg-Kleeman-Regel", "Reichweitenstreuung", "Landau-Verteilung", "Protonentherapie", "Schwerionentherapie", "Bremsstrahlung", "kritische Energie", "Strahlungslänge", "Schauer", "Kalorimeter", "Tscherenkow-Strahlung", "Cherenkov", "Photoeffekt", "Compton-Effekt", "Paarbildung", "Schwächungskoeffizient", "Halbwertsdicke", "Aufbaufaktor", "Abschirmung", "Neutronenmoderation", "Moderator", "Geiger-Müller-Zählrohr", "Ionisationskammer", "Proportionalzählrohr", "Szintillator", "Natriumiodid", "Germaniumdetektor", "Halbleiterdetektor", "Fano-Faktor", "Gammaspektrum", "Compton-Kante", "Rückstreupeak", "Zählstatistik", "Untergrund", "Totzeit", "Energiedosis", "Gray", "Äquivalentdosis", "Sievert", "effektive Dosis", "Strahlenschutz", "Dosisleistung"] }
           ]
         },
         {
           name: "Kernreaktionen & Teilchen",
           themen: [
-            { id: "spaltung-fusion", titel: "Kernspaltung und Kernfusion", datei: "themen/kernphysik/spaltung-fusion.html", status: "geplant" },
-            { id: "standardmodell", titel: "Elementarteilchen und Standardmodell", datei: "themen/kernphysik/standardmodell.html", status: "geplant" }
+            { id: "spaltung-fusion", titel: "Kernspaltung und Kernfusion", datei: "themen/kernphysik/spaltung-fusion.html", status: "online", braucht: ["bindungsenergie", "radioaktiver-zerfall", "potentialtopf"], stichworte: ["Kernspaltung", "Kernfusion", "Kernreaktion", "Q-Wert", "Schwellenenergie", "Compound-Kern", "Zwischenkern", "Spaltbarriere", "Spaltbarkeitsparameter", "Bohr-Wheeler", "spontane Spaltung", "Spaltisomer", "thermische Neutronen", "Uran-235", "Plutonium", "Spaltprodukte", "Kettenreaktion", "Multiplikationsfaktor", "Vierfaktorformel", "kritische Masse", "Moderator", "Steuerstab", "verzögerte Neutronen", "prompt kritisch", "Nachzerfallswärme", "Kernreaktor", "Oklo", "Coulomb-Wall", "Gamow-Fenster", "Gamow-Energie", "pp-Kette", "CNO-Zyklus", "Sonnenneutrinos", "Deuterium-Tritium", "Lawson-Kriterium", "Tripelprodukt", "Tokamak", "ITER", "Stellarator", "Trägheitsfusion", "NIF"] },
+            { id: "standardmodell", titel: "Elementarteilchen und Standardmodell", datei: "themen/kernphysik/standardmodell.html", status: "online", braucht: ["kernaufbau", "radioaktiver-zerfall", "dirac", "relativistische-dynamik"], stichworte: ["Standardmodell", "Elementarteilchen", "Quark", "Lepton", "Neutrino", "Familie", "Generation", "Eichboson", "Photon", "Gluon", "W-Boson", "Z-Boson", "Higgs-Boson", "Higgs-Mechanismus", "Feynman-Diagramm", "virtuelles Teilchen", "Propagator", "Yukawa-Potential", "Pion", "Reichweite", "Hadron", "Baryon", "Meson", "Farbladung", "Confinement", "asymptotische Freiheit", "Quantenchromodynamik", "Cornell-Potential", "Jet", "R-Verhältnis", "Strangeness", "Gell-Mann-Nishijima", "Fermi-Konstante", "Myonzerfall", "Paritätsverletzung", "Wu-Experiment", "PREX", "CKM-Matrix", "Weinberg-Winkel", "elektroschwache Vereinigung", "Neutrino-Oszillation", "KATRIN", "Baryonenzahl", "Leptonenzahl", "Antiteilchen", "Teilchenbeschleuniger", "Zyklotron", "Synchrotron", "LHC", "magnetische Steifigkeit", "natürliche Einheiten", "Dunkle Materie"] }
           ]
         }
       ]
@@ -584,22 +590,22 @@ var SITE = {
       id: "analysis",
       zweig: "mathematik",
       name: "Analysis",
-      beschreibung: "Analysis 1 und 2: von Zahlen und Grenzwerten bis zur Integration in mehreren Dimensionen.",
+      beschreibung: "Analysis 1 und 2. Es beginnt harmlos mit Zahlen und Grenzwerten und endet bei Integralen in mehreren Dimensionen.",
       kapitel: [
         {
           name: "Analysis 1: Zahlen, Folgen, Reihen",
           themen: [
-            { id: "zahlen", titel: "Reelle und komplexe Zahlen", datei: "themen/analysis/zahlen.html", status: "geplant" },
-            { id: "folgen-reihen", titel: "Folgen und Reihen", datei: "themen/analysis/folgen-reihen.html", status: "geplant" }
+            { id: "zahlen", titel: "Reelle und komplexe Zahlen", datei: "themen/analysis/zahlen.html", status: "online", braucht: [], stichworte: ["natürliche Zahlen", "rationale Zahlen", "reelle Zahlen", "Körperaxiome", "Körper", "Anordnung", "Betrag", "Dreiecksungleichung", "Supremum", "Infimum", "Vollständigkeit", "Vollständigkeitsaxiom", "Archimedes", "vollständige Induktion", "Wohlordnung", "Bernoulli-Ungleichung", "Binomialformel", "Binomialkoeffizient", "geometrische Summe", "Wurzel 2 irrational", "Dichtheit", "komplexe Zahlen", "imaginäre Einheit", "Gaußsche Zahlenebene", "Realteil", "Imaginärteil", "konjugiert komplex", "Eulersche Formel", "Polarform", "de Moivre", "Einheitswurzeln", "Fundamentalsatz der Algebra", "Zeiger", "Impedanz"] },
+            { id: "folgen-reihen", titel: "Folgen und Reihen", datei: "themen/analysis/folgen-reihen.html", status: "online", braucht: ["zahlen"], stichworte: ["Folge", "Grenzwert", "Limes", "Konvergenz", "Divergenz", "bestimmte Divergenz", "Nullfolge", "Grenzwertsätze", "Sandwich", "Monotoniekriterium", "rekursive Folge", "Heron-Verfahren", "Eulersche Zahl", "Teilfolge", "Häufungswert", "Bolzano-Weierstraß", "Limes superior", "Limes inferior", "Cauchy-Folge", "Cauchy-Kriterium", "Reihe", "Partialsumme", "geometrische Reihe", "Teleskopreihe", "harmonische Reihe", "Majorantenkriterium", "Minorantenkriterium", "Wurzelkriterium", "Quotientenkriterium", "Leibniz-Kriterium", "absolute Konvergenz", "bedingte Konvergenz", "Riemannscher Umordnungssatz", "Cauchy-Produkt", "Exponentialreihe", "abzählbar", "überabzählbar", "Diagonalverfahren", "Madelung-Konstante", "Bücherstapel"] }
           ]
         },
         {
           name: "Analysis 1: Funktionen einer Variablen",
           themen: [
-            { id: "stetigkeit", titel: "Funktionen und Stetigkeit", datei: "themen/analysis/stetigkeit.html", status: "geplant" },
-            { id: "ableitung", titel: "Die Ableitung: Begriff und Techniken", datei: "themen/analysis/ableitung.html", status: "geplant" },
-            { id: "integration", titel: "Integration", datei: "themen/analysis/integration.html", status: "geplant" },
-            { id: "funktionenfolgen", titel: "Funktionenfolgen und Potenzreihen", datei: "themen/analysis/funktionenfolgen.html", status: "geplant" },
+            { id: "stetigkeit", titel: "Funktionen und Stetigkeit", datei: "themen/analysis/stetigkeit.html", status: "online", braucht: ["folgen-reihen"], stichworte: ["Funktion", "Monotonie", "Häufungspunkt", "Grenzwert einer Funktion", "einseitiger Grenzwert", "uneigentlicher Grenzwert", "Stetigkeit", "ε-δ-Kriterium", "Folgenkriterium", "Sprungstelle", "Polstelle", "stetige Fortsetzung", "Dirichlet-Funktion", "sin x / x", "Zwischenwertsatz", "Nullstellensatz", "Bolzano", "Bisektion", "Intervallhalbierung", "Extremwertsatz", "kompakt", "abgeschlossen", "Umkehrfunktion", "Logarithmus", "allgemeine Potenz", "gleichmäßige Stetigkeit", "Lipschitz-Stetigkeit", "Satz von Heine", "Fixpunkt", "Wiensches Verschiebungsgesetz"] },
+            { id: "ableitung", titel: "Die Ableitung: Begriff und Techniken", datei: "themen/analysis/ableitung.html", status: "online", braucht: ["stetigkeit"], stichworte: ["Ableitung", "Differenzierbarkeit", "Differenzenquotient", "Sekante", "Tangente", "Momentangeschwindigkeit", "Änderungsrate", "Linearisierung", "lineare Näherung", "Produktregel", "Quotientenregel", "Kettenregel", "Umkehrregel", "Ableitung der Umkehrfunktion", "logarithmische Ableitung", "Potenzregel", "Exponentialfunktion", "Logarithmus", "Sinus", "Kosinus", "Tangens", "Arkustangens", "Arkussinus", "Sinus hyperbolicus", "Kosinus hyperbolicus", "Extremum", "lokales Maximum", "Satz von Rolle", "Mittelwertsatz", "Monotonie", "verallgemeinerter Mittelwertsatz", "Regel von de l'Hospital", "höhere Ableitung", "zweite Ableitung", "stetig differenzierbar", "Ruck", "Leistungsanpassung", "Lennard-Jones-Potential", "Abschnittskontrolle"] },
+            { id: "integration", titel: "Integration", datei: "themen/analysis/integration.html", status: "online", braucht: ["ableitung"] },
+            { id: "funktionenfolgen", titel: "Funktionenfolgen und Potenzreihen", datei: "themen/analysis/funktionenfolgen.html", status: "online", braucht: ["stetigkeit", "ableitung"] },
             { id: "taylor", titel: "Taylorentwicklung", datei: "themen/analysis/taylor.html", status: "geplant" }
           ]
         },
@@ -674,10 +680,43 @@ var SITE = {
     },
 
     {
+      id: "pdgl",
+      zweig: "mathematik",
+      name: "Partielle Differentialgleichungen",
+      beschreibung: "Die Gleichungen für Felder: Wellen, Wärme, Potentiale und Wellenfunktionen hängen von Ort und Zeit zugleich ab.",
+      kapitel: [
+        {
+          name: "Grundlagen",
+          themen: [
+            { id: "pdgl-grundlagen", titel: "Was ist eine partielle Differentialgleichung?", datei: "themen/pdgl/pdgl-grundlagen.html", status: "geplant" },
+            { id: "charakteristiken", titel: "Gleichungen erster Ordnung und Charakteristiken", datei: "themen/pdgl/charakteristiken.html", status: "geplant" }
+          ]
+        },
+        {
+          name: "Die drei klassischen Gleichungen",
+          themen: [
+            { id: "pdgl-wellen", titel: "Die Wellengleichung", datei: "themen/pdgl/pdgl-wellen.html", status: "geplant" },
+            { id: "pdgl-waerme", titel: "Die Wärmeleitungsgleichung", datei: "themen/pdgl/pdgl-waerme.html", status: "geplant" },
+            { id: "pdgl-laplace", titel: "Laplace- und Poisson-Gleichung", datei: "themen/pdgl/pdgl-laplace.html", status: "geplant" }
+          ]
+        },
+        {
+          name: "Lösungsmethoden",
+          themen: [
+            { id: "separation", titel: "Separation der Variablen und Fourierreihen", datei: "themen/pdgl/separation.html", status: "geplant" },
+            { id: "sturm-liouville", titel: "Sturm-Liouville-Probleme und spezielle Funktionen", datei: "themen/pdgl/sturm-liouville.html", status: "geplant" },
+            { id: "fourier-methode", titel: "Lösen mit der Fouriertransformation", datei: "themen/pdgl/fourier-methode.html", status: "geplant" },
+            { id: "greensche-funktion", titel: "Greensche Funktionen", datei: "themen/pdgl/greensche-funktion.html", status: "geplant" }
+          ]
+        }
+      ]
+    },
+
+    {
       id: "funktionentheorie",
       zweig: "mathematik",
       name: "Funktionentheorie",
-      beschreibung: "Analysis mit komplexen Zahlen, mit dem Residuensatz als Werkzeug für schwierige Integrale.",
+      beschreibung: "Analysis mit komplexen Zahlen. Das Ziel ist der Residuensatz, mit dem sich Integrale lösen lassen, an denen man im Reellen verzweifelt.",
       kapitel: [
         {
           name: "Holomorphe Funktionen",

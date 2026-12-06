@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strahlung in Materie und Detektoren</title>
+  <meta name="description" content="Wie Alpha-, Beta-, Gamma- und Neutronenstrahlung Materie durchdringen: Bethe-Bloch-Formel, Reichweite und Bragg-Peak, Bremsstrahlung und Tscherenkow-Licht, Photoeffekt, Compton-Effekt und Paarbildung, Abschwächung, Neutronenmoderation, Detektoren, Zählstatistik und Dosimetrie.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/strahlung-materie.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "A": "Massenzahl des Absorbers (molare Masse in g/mol); bei Quellen: Aktivität",
+    "D": "Energiedosis",
+    "E": "Energie; in der Dosimetrie: effektive Dosis",
+    "E_0": "Anfangsenergie",
+    "E_c": "kritische Energie (Ionisation gleich Bremsstrahlung)",
+    "E_γ": "Energie des Photons",
+    "F": "Fano-Faktor",
+    "H": "Äquivalentdosis",
+    "H_T": "Organdosis des Gewebes T",
+    "I": "Intensität; in der Bethe-Bloch-Formel: mittlere Anregungsenergie",
+    "I_0": "Intensität vor dem Absorber",
+    "K": "Konstante der Bethe-Bloch-Formel, 0,307 MeV cm²/mol",
+    "M": "Masse des einfallenden Teilchens",
+    "M_1": "Masse des ersten Teilchens",
+    "M_2": "Masse des zweiten Teilchens",
+    "M_p": "Masse des Protons",
+    "M_α": "Masse des Alphateilchens",
+    "N": "Zahl der Ladungsträgerpaare bzw. der gezählten Ereignisse",
+    "N_A": "Avogadro-Konstante",
+    "N_Q": "Zahl der Ereignisse mit Quelle",
+    "N_U": "Zahl der Ereignisse ohne Quelle (Untergrund)",
+    "Q": "Q-Wert: bei der Reaktion frei werdende Energie",
+    "R": "Reichweite",
+    "T": "kinetische Energie",
+    "T_max": "größte Energie, die bei einem Stoß auf ein Elektron übergehen kann",
+    "X_0": "Strahlungslänge",
+    "Z": "Ordnungszahl des Absorbers",
+    "b": "Stoßparameter",
+    "c": "Lichtgeschwindigkeit",
+    "e": "Elementarladung; in Exponenten Eulersche Zahl",
+    "m": "Zählrate des Detektors (gemessen); sonst Masse",
+    "m_e": "Masse des Elektrons",
+    "n": "Teilchenzahldichte der Atome; bei Tscherenkow: Brechungsindex; sonst wahre Zählrate",
+    "n_e": "Elektronendichte des Absorbers",
+    "p": "Impuls",
+    "r": "Zählrate; sonst Abstand",
+    "r_Q": "Zählrate mit Quelle",
+    "r_U": "Zählrate des Untergrunds",
+    "r_e": "klassischer Elektronenradius (2,82 fm)",
+    "t": "Messzeit",
+    "t_Q": "Messzeit mit Quelle",
+    "t_U": "Messzeit des Untergrunds",
+    "v": "Geschwindigkeit",
+    "w": "mittlere Energie pro Ladungsträgerpaar",
+    "w_R": "Strahlungs-Wichtungsfaktor",
+    "w_T": "Gewebe-Wichtungsfaktor",
+    "x": "Dicke des Absorbers bzw. durchlaufene Strecke",
+    "x_1/2": "Halbwertsdicke",
+    "z": "Ladungszahl des einfallenden Teilchens",
+    "α": "Anteil der Energie, der dem Neutron nach einem zentralen Stoß bleibt",
+    "β": "Geschwindigkeit in Einheiten von c",
+    "γ": "Lorentz-Faktor; sonst Photon",
+    "δ": "Dichtekorrektur der Bethe-Bloch-Formel",
+    "ε": "Photonenenergie in Einheiten von m_e c²",
+    "ε_0": "elektrische Feldkonstante",
+    "θ": "Streuwinkel bzw. Öffnungswinkel des Tscherenkow-Kegels",
+    "μ": "linearer Schwächungskoeffizient; bei Poisson: Erwartungswert",
+    "ξ": "mittlerer logarithmischer Energieverlust pro Stoß",
+    "π": "Kreiszahl",
+    "ρ": "Dichte",
+    "σ": "Wirkungsquerschnitt; in der Statistik: Standardabweichung",
+    "τ": "Totzeit des Zählers"
+  }
+  </script>
+</head>
+<body data-thema="strahlung-materie">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Strahlung in <span class="betont">Materie</span> und Detektoren</h1>
+        <p class="untertitel">Ein Blatt Papier hält Alphastrahlung auf, Gammastrahlung dringt durch Beton, Neutrinos durch die ganze Erde. Warum
+          das so ist, entscheidet sich in einzelnen Stößen mit Elektronen und Kernen. Dieselben Stöße machen Strahlung messbar, schädlich und
+          in der Krebstherapie nützlich.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Ein Alphastrahler in einer Glasampulle ist von außen kaum zu messen. Seine Teilchen kommen nicht einmal durch ein Blatt Papier, in
+            Luft nur wenige Zentimeter weit. Betastrahlung schafft einige Meter Luft und wird erst von ein paar Millimetern Aluminium gestoppt.
+            Gammastrahlung wird von Blei nur geschwächt, nie ganz aufgehalten. Und Neutronen gehen durch Blei fast ungehindert, bleiben aber in
+            Wasser hängen (Abb. 1).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 540 250" role="img" aria-label="Schema: Vier Strahlenarten treffen von links auf Papier, Aluminium, Blei und Wasser. Alphateilchen enden im Papier, Betaelektronen im Aluminium. Gammastrahlung geht geschwächt durch Blei und Wasser. Neutronen gehen durch Blei und werden im Wasser in Zickzack-Stößen gebremst.">
+<defs><marker id="pfeil-sm1k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<defs><marker id="pfeil-sm1b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs>
+<defs><marker id="pfeil-sm1s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="flaeche" x="150" y="34" width="4" height="198" rx="1"/>
+<text x="152" y="24" class="klein" text-anchor="middle">Papier</text>
+<rect class="flaeche" x="240" y="34" width="14" height="198" rx="1"/>
+<text x="247" y="24" class="klein" text-anchor="middle">Aluminium</text>
+<rect class="flaeche" x="330" y="34" width="34" height="198" rx="1"/>
+<text x="347" y="24" class="klein" text-anchor="middle">Blei</text>
+<rect class="flaeche" x="430" y="34" width="70" height="198" rx="1"/>
+<text x="465" y="24" class="klein" text-anchor="middle">Wasser</text>
+<text x="460" y="246" class="klein" text-anchor="middle"></text>
+<text x="20" y="75" text-anchor="middle">α</text>
+<text x="20" y="120" text-anchor="middle">β</text>
+<text x="20" y="165" text-anchor="middle">γ</text>
+<text x="20" y="210" text-anchor="middle">n</text>
+<path class="kurve kupfer" d="M36 70L146 70" marker-end="url(#pfeil-sm1k)"/>
+<path class="kurve blau" d="M36 115L150 115L160 113L200 117L238 115L244 112L249 118" fill="none" marker-end="url(#pfeil-sm1b)"/>
+<path class="kurve" d="M36 160L37.5 163.5L39 163.5L42 156.5L43.5 156.5L46.5 163.5L48 163.5L51 156.5L52.5 156.5L55.5 163.5L57 163.5L60 156.5L61.5 156.5L64.5 163.5L66 163.5L69 156.5L70.5 156.5L73.5 163.5L75 163.5L78 156.5L79.5 156.5L82.5 163.5L84 163.5L87 156.5L88.5 156.5L91.5 163.5L93 163.5L96 156.5L97.5 156.5L100.5 163.5L102 163.5L105 156.5L106.5 156.5L109.5 163.5L111 163.5L114 156.5L115.5 156.5L118.5 163.5L120 163.5L123 156.5L124.5 156.5L127.5 163.5L129 163.5L132 156.5L133.5 156.5L136.5 163.5L138 163.5L141 156.5L142.5 156.5L145.5 163.5L147 163.5L150 156.5L151.5 156.5L154.5 163.5L156 163.5L159 156.5L160.5 156.5L163.5 163.5L165 163.5L168 156.5L169.5 156.5L172.5 163.5L174 163.5L177 156.5L178.5 156.5L181.5 163.5L183 163.5L186 156.5L187.5 156.5L190.5 163.5L192 163.5L195 156.5L196.5 156.5L199.5 163.5L201 163.5L204 156.5L205.5 156.5L208.5 163.5L210 163.5L213 156.5L214.5 156.5L217.5 163.5L219 163.5L222 156.5L223.5 156.5L226.5 163.5L228 163.5L231 156.5L232.5 156.5L235.5 163.5L237 163.5L240 156.5L241.5 156.5L244.5 163.5L246 163.5L249 156.5L250.5 156.5L253.5 163.5L255 163.5L258 156.5L259.5 156.5L262.5 163.5L264 163.5L267 156.5L268.5 156.5L271.5 163.5L273 163.5L276 156.5L277.5 156.5L280.5 163.5L282 163.5L285 156.5L286.5 156.5L289.5 163.5L291 163.5L294 156.5L295.5 156.5L298.5 163.5L300 163.5L303 156.5L304.5 156.5L307.5 163.5L309 163.5L312 156.5L313.5 156.5L316.5 163.5L318 163.5L321 156.5L322.5 156.8L324 160L325.5 161.9L327 161.3L328.5 160L330 160" fill="none"/>
+<path class="kurve duenn" d="M364 160L365.5 163.5L367 163.5L370 156.5L371.5 156.5L374.5 163.5L376 163.5L379 156.5L380.5 156.5L383.5 163.5L385 163.5L388 156.5L389.5 156.5L392.5 163.5L394 163.5L397 156.5L398.5 156.5L401.5 163.5L403 163.5L406 156.5L407.5 156.5L410.5 163.5L412 163.5L415 156.5L416.5 156.5L419.5 163.5L421 163.5L424 157.4L425.5 158.1L427 160L428.5 160.6L430 160" fill="none"/>
+<path class="hilfslinie" d="M500 160L501.5 163.5L503 163.5L506 156.5L507.5 156.5L510.5 163.5L512 163.5L515 156.5L516.5 156.5L519.5 163.5L521 163.5L524 157.4L525.5 158.1L527 160L528.5 160.6L530 160" fill="none"/>
+<text x="397" y="148" class="klein" text-anchor="middle">schwächer</text>
+<path class="kurve duenn" d="M36 205L428 205"/>
+<path class="kurve duenn" d="M428 205L447 195L458 214L470 201L480 210L489 204" fill="none" marker-end="url(#pfeil-sm1s)"/>
+<text x="470" y="228" class="klein" text-anchor="middle">Stöße</text>
+</svg>
+<figcaption>Abb. 1: Wie weit Strahlung kommt. Alphateilchen enden schon im Papier, Elektronen in einigen Millimetern Aluminium.
+              Gammastrahlung wird in jeder Bleischicht nur um einen festen Bruchteil geschwächt. Neutronen bremst erst Wasser mit seinen leichten
+              Wasserstoffkernen.</figcaption>
+          </figure>
+
+          <p>Der Grund liegt darin, wie die Teilchen ihre Energie abgeben. Ein geladenes Teilchen zerrt im Vorbeifliegen an den Elektronen der
+            Atome, an Millionen nacheinander. Jeder einzelne Stoß kostet es nur ein paar Elektronenvolt, reißt aber oft ein Elektron aus seinem
+            Atom: Die Strahlung <strong>ionisiert</strong>. So bremst das Teilchen gleichmäßig ab wie ein Auto, das durch tiefen Schnee fährt, und
+            bleibt nach einer festen Strecke liegen, der <strong>Reichweite</strong>. Je langsamer es wird, desto länger verweilt es bei jedem
+            Elektron und desto mehr Energie verliert es. Kurz vor dem Stillstand gibt es deshalb am meisten ab.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ -\frac{\mathrm{d}E}{\mathrm{d}x} \;\propto\; \frac{z^2\,n_e}{v^2} $$
+              <p><strong>Bethe-Formel (Kern).</strong> Der Energieverlust pro Wegstück wächst mit dem Quadrat der Ladung $z$ des Teilchens und
+                der Elektronendichte $n_e$ des Stoffs und ist umso größer, je langsamer das Teilchen ist.</p>
+            </div>
+          </div>
+
+          <p>Die Spitze am Ende heißt <strong>Bragg-Peak</strong>, und die Medizin nutzt sie. Ein Protonenstrahl gibt auf dem Weg durch gesundes
+            Gewebe wenig Energie ab, den größten Teil erst in der Tiefe, die man über seine Energie einstellt. Röntgenstrahlung dagegen gibt ihre
+            meiste Energie kurz unter der Haut ab und dringt auch hinter dem Tumor weiter.</p>
+
+          <figure class="interaktiv" data-modell="bragg">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Energie, die ein Strahl in Wasser (ähnlich wie Körpergewebe) pro Zentimeter abgibt, über der Tiefe. Rot getönt ein
+              Tumor in 12 bis 17&nbsp;cm Tiefe. Stelle die Energie so ein, dass der Bragg-Peak im Tumor liegt. „Tumor ausfüllen“ überlagert
+              mehrere Strahlen verschiedener Energie, wie bei einer echten Bestrahlung; zum Vergleich erscheint dann grau die Kurve der
+              Röntgenstrahlung. Berechnet aus der Bethe-Bloch-Formel, Kernreaktionen grob genähert.</figcaption>
+          </figure>
+
+          <p>Photonen, also Gamma- und Röntgenstrahlung, verhalten sich ganz anders. Ein Photon wird nicht allmählich langsamer. Es fliegt
+            entweder ungestört weiter oder wird in einem einzigen Stoß verschluckt oder abgelenkt. Jede Schicht gleicher Dicke hält deshalb
+            denselben Bruchteil auf. Eine Reichweite gibt es nicht, nur eine <strong>Halbwertsdicke</strong>: Für die Gammastrahlung von Cäsium-137
+            sind das gut 5&nbsp;mm Blei oder 8&nbsp;cm Wasser.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ I(x) = I_0\,\mathrm{e}^{-\mu x} $$
+              <p><strong>Schwächungsgesetz.</strong> Hinter einer Schicht der Dicke $x$ ist von der Intensität $I_0$ noch $I(x)$ übrig; der
+                Schwächungskoeffizient $\mu$ hängt vom Stoff und von der Photonenenergie ab.</p>
+            </div>
+          </div>
+
+          <p>Fast jeder <strong>Detektor</strong> misst diese Ionisation. Im Geigerzähler lösen die freien Elektronen in einem Gas eine Lawine
+            aus, die man als Knacken hört. Ein Szintillator verwandelt die Energie in einen schwachen Lichtblitz. In einem Halbleiterkristall
+            entstehen Paare aus Elektronen und Löchern, deren Zahl die Energie sehr genau verrät.</p>
+
+          <p>Auch der Schaden im Körper entsteht durch Ionisation, vor allem an der Erbsubstanz. Die <strong>Energiedosis</strong> in Gray ist die
+            pro Kilogramm aufgenommene Energie. Weil Alphateilchen ihre Energie auf engstem Raum abgeben und dabei mehr zerstören, wiegt man jede
+            Strahlenart mit einem Faktor zur <strong>Äquivalentdosis</strong> in Sievert.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ D = \frac{\mathrm{d}E}{\mathrm{d}m}, \qquad H = w_R\,D $$
+              <p><strong>Energiedosis und Äquivalentdosis.</strong> $1\,\mathrm{Gy} = 1\,\mathrm{J/kg}$. Der Faktor $w_R$ ist 1 für Photonen
+                und Elektronen und 20 für Alphateilchen.</p>
+            </div>
+          </div>
+
+          <div class="alltag">
+            <span class="titel">Aus dem Alltag</span>
+            <p>Aus Boden, Luft, Nahrung und Weltall bekommt jeder Mensch in Deutschland im Mittel 2,1 Millisievert im Jahr, gut die Hälfte davon
+              durch das Radon in der Atemluft. Ein Hin- und Rückflug nach New York bringt durch die kosmische Strahlung etwa 0,1 Millisievert.
+              Eine Computertomographie des Bauchs liegt bei rund 10 Millisievert. Erst ab etwa 1000 Millisievert auf einmal wird man
+              strahlenkrank.</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Geladene Teilchen verlieren ihre Energie in vielen kleinen Ionisationsstößen; sie haben eine feste Reichweite und geben am Ende am
+              meisten ab (Bragg-Peak). Photonen verschwinden einzeln in seltenen Stößen; ihre Intensität fällt exponentiell. Neutronen spüren nur
+              Kerne und werden von leichten Kernen am besten gebremst. Detektoren und biologische Wirkung beruhen beide auf der Ionisation.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="ueberblick">Überblick: Teilchen und ihre Wechselwirkungen</h2>
+          <p>Welcher Prozess überwiegt, hängt vor allem von Ladung und Masse des Teilchens ab:</p>
+          <div class="tabelle-huelle">
+            <table>
+              <thead>
+                <tr><th>Teilchen</th><th>wichtigste Prozesse</th><th>Verhalten</th><th>Beispiel</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>schwere geladene (p, α, Ionen)</td><td>Ionisation, Anregung</td><td>feste Reichweite, Bragg-Peak</td><td>α mit 5&nbsp;MeV: 3,5&nbsp;cm Luft</td></tr>
+                <tr><td>Elektronen, Positronen</td><td>Ionisation, Bremsstrahlung</td><td>Zickzack-Bahn, unscharfe Reichweite</td><td>β mit 2&nbsp;MeV: 1&nbsp;cm Wasser</td></tr>
+                <tr><td>Photonen</td><td>Photoeffekt, Compton-Effekt, Paarbildung</td><td>exponentielle Schwächung</td><td>662&nbsp;keV: 5,5&nbsp;mm Blei halbieren</td></tr>
+                <tr><td>Neutronen</td><td>Stöße mit Kernen, Einfang</td><td>Abbremsen in leichten Stoffen</td><td>2&nbsp;MeV → thermisch in Wasser: rund 20 Stöße</td></tr>
+                <tr><td>Neutrinos</td><td>schwache Wechselwirkung</td><td>praktisch ungehindert</td><td>freie Weglänge in Blei: Lichtjahre</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="abschwaechung">Wirkungsquerschnitt und Schwächung</h2>
+          <p>Fliegt ein Strahl durch eine dünne Schicht $\mathrm{d}x$ mit $n$ Atomen pro Volumen, so nimmt jedes Atom ihm die Fläche $\sigma$
+            weg, den <a href="kernaufbau.html#wirkungsquerschnitt">Wirkungsquerschnitt</a> für alle Prozesse, die das Teilchen aus dem Strahl
+            entfernen. Der Bruchteil der getroffenen Teilchen ist $n\sigma\,\mathrm{d}x$:</p>
+          $$ \mathrm{d}I = -n\sigma\,I\,\mathrm{d}x \quad\Rightarrow\quad I(x) = I_0\,\mathrm{e}^{-\mu x}, \qquad \mu = n\sigma . $$
+          <p>$\mu$ heißt (linearer) <strong>Schwächungskoeffizient</strong>, $1/\mu$ ist die mittlere freie Weglänge und
+            $x_{1/2} = \ln 2/\mu$ die Halbwertsdicke. Tabelliert wird meist der Massenschwächungskoeffizient $\mu/\rho$ in
+            $\mathrm{cm^2/g}$, der kaum vom Zustand des Stoffs abhängt. Das Gesetz gilt streng nur für einen schmalen Strahl, bei dem jedes
+            gestreute Teilchen verloren ist. Hinter einer dicken Abschirmung kommen zusätzlich gestreute Photonen an; man korrigiert mit einem
+            <strong>Aufbaufaktor</strong>, der bei einigen Halbwertsdicken 2 bis 5 erreichen kann.</p>
+          <p>Für die $662$-keV-Strahlung von ${}^{137}\mathrm{Cs}$ ist $\mu/\rho = 0{,}111\,\mathrm{cm^2/g}$ in Blei
+            ($\rho = 11{,}35\,\mathrm{g/cm^3}$, also $\mu = 1{,}26\,\mathrm{cm^{-1}}$, $x_{1/2} = 5{,}5\,\mathrm{mm}$) und
+            $0{,}0857\,\mathrm{cm^2/g}$ in Wasser ($x_{1/2} = 8{,}1\,\mathrm{cm}$). Pro Gramm schwächt Blei also nur wenig stärker; dass es so gut
+            abschirmt, liegt vor allem an seiner Dichte.</p>
+
+          <h2 id="bethe-bloch">Energieverlust schwerer geladener Teilchen</h2>
+          <p><strong>Klassische Abschätzung nach Bohr.</strong> Ein Teilchen der Ladung $ze$ fliegt mit der Geschwindigkeit $v$ im Abstand $b$
+            (Stoßparameter) an einem freien, ruhenden Elektron vorbei. Weil das Teilchen viel schwerer ist, bleibt seine Bahn gerade. Längs der Bahn
+            hebt sich die Kraft heraus, quer dazu überträgt sie den Impuls</p>
+          $$ \Delta p = \int F_\perp\,\mathrm{d}t = \frac{1}{v}\int_{-\infty}^{\infty} \frac{ze^2}{4\pi\varepsilon_0}\,\frac{b}{(b^2 + x^2)^{3/2}}\,\mathrm{d}x
+                      = \frac{2ze^2}{4\pi\varepsilon_0\,bv} , $$
+          <p>das Elektron erhält also $\Delta E = \Delta p^2/(2m_e)$. Auf dem Weg $\mathrm{d}x$ liegen im Ring zwischen $b$ und $b + \mathrm{d}b$
+            gerade $n_e\,2\pi b\,\mathrm{d}b\,\mathrm{d}x$ Elektronen. Summiert über alle Ringe:</p>
+          $$ -\frac{\mathrm{d}E}{\mathrm{d}x} = \int \frac{\Delta p^2}{2m_e}\,n_e\,2\pi b\,\mathrm{d}b
+             = \frac{4\pi n_e z^2}{m_e v^2}\left(\frac{e^2}{4\pi\varepsilon_0}\right)^2 \ln\frac{b_\text{max}}{b_\text{min}} . $$
+          <p>Das Integral divergiert an beiden Enden logarithmisch. Nah am Elektron begrenzt der größte mögliche Energieübertrag den Stoß, weit weg
+            reagiert das gebundene Elektron adiabatisch, wenn die Stoßdauer $b/v$ länger als seine Umlaufzeit wird. Alles Wesentliche steht
+            schon da: $z^2$, $n_e$ und $1/v^2$, die Masse des Teilchens dagegen nicht.</p>
+          <p><strong>Die Bethe-Bloch-Formel.</strong> Die quantenmechanische Rechnung von Bethe (1930) mit relativistischen Korrekturen liefert den
+            mittleren Energieverlust pro Flächendichte (Einheit $\mathrm{MeV\,cm^2/g}$):</p>
+          $$ -\left\langle\frac{\mathrm{d}E}{\rho\,\mathrm{d}x}\right\rangle = K z^2\,\frac{Z}{A}\,\frac{1}{\beta^2}\left[\frac12\ln\frac{2m_ec^2\beta^2\gamma^2\,T_\text{max}}{I^2}
+               - \beta^2 - \frac{\delta(\beta\gamma)}{2}\right], \qquad K = 4\pi N_A r_e^2 m_ec^2 = 0{,}307\,\mathrm{\frac{MeV\,cm^2}{mol}} . $$
+          <p>Dabei ist $T_\text{max} \approx 2m_ec^2\beta^2\gamma^2$ (für $\gamma m_e \ll M$) die größte Energie, die bei einem Stoß auf ein
+            Elektron übergehen kann, und $I$ die mittlere Anregungsenergie des Stoffs, grob $10\,\mathrm{eV} \cdot Z$, für Wasser $75\,\mathrm{eV}$.
+            $\delta$ ist die Dichtekorrektur: Bei sehr schnellen Teilchen schirmt die Polarisation des Mediums das Feld ab.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 330" role="img" aria-label="Energieverlust nach Bethe-Bloch in Wasser über beta gamma von 0,1 bis 1000, doppelt logarithmisch. Die Kurve fällt von etwa 60 MeV cm² pro g steil ab, erreicht bei beta gamma 3,5 das Minimum von 2,0 und steigt danach langsam wieder an; mit Dichtekorrektur flacht sie bei etwa 2,3 ab, ohne steigt sie weiter. Darunter zwei Skalen: kinetische Energie von Protonen und Myonen.">
+<path class="achse" d="M60 220L500 220"/>
+<path class="achse" d="M60 220L60 14"/>
+<path class="achse" d="M60 220L60 224"/>
+<text x="60" y="236" class="klein" text-anchor="middle">0,1</text>
+<path class="achse" d="M170 220L170 224"/>
+<text x="170" y="236" class="klein" text-anchor="middle">1</text>
+<path class="achse" d="M280 220L280 224"/>
+<text x="280" y="236" class="klein" text-anchor="middle">10</text>
+<path class="achse" d="M390 220L390 224"/>
+<text x="390" y="236" class="klein" text-anchor="middle">100</text>
+<path class="achse" d="M500 220L500 224"/>
+<text x="500" y="236" class="klein" text-anchor="middle">1000</text>
+<path class="achse" d="M56 220L60 220"/>
+<text x="53" y="224" class="klein" text-anchor="end">1</text>
+<path class="gitter" d="M60 220L500 220"/>
+<path class="achse" d="M56 189L60 189"/>
+<text x="53" y="193" class="klein" text-anchor="end">2</text>
+<path class="gitter" d="M60 189L500 189"/>
+<path class="achse" d="M56 148L60 148"/>
+<text x="53" y="152" class="klein" text-anchor="end">5</text>
+<path class="gitter" d="M60 148L500 148"/>
+<path class="achse" d="M56 117L60 117"/>
+<text x="53" y="121" class="klein" text-anchor="end">10</text>
+<path class="gitter" d="M60 117L500 117"/>
+<path class="achse" d="M56 86L60 86"/>
+<text x="53" y="90" class="klein" text-anchor="end">20</text>
+<path class="gitter" d="M60 86L500 86"/>
+<path class="achse" d="M56 45L60 45"/>
+<text x="53" y="49" class="klein" text-anchor="end">50</text>
+<path class="gitter" d="M60 45L500 45"/>
+<path class="achse" d="M56 14L60 14"/>
+<text x="53" y="18" class="klein" text-anchor="end">100</text>
+<path class="gitter" d="M60 14L500 14"/>
+<text x="500" y="250" class="klein" text-anchor="end">βγ = p/(Mc)</text>
+<text x="66" y="24" class="klein" text-anchor="start">−dE/(ρ dx) in MeV cm²/g</text>
+<path class="hilfslinie blau" d="M203 185.7L211.9 187.2L220.8 187.9L234.2 187.9L244.6 187.3L271.3 184.6L329.2 177.4L387.1 170.9L452.5 164.7L500 160.9" fill="none"/>
+<path class="kurve blau" d="M60 21.6L110.6 97.6L121.6 113.6L134.8 131.8L143.6 143L152.4 153.2L156.8 157.8L161.2 162.2L170 169.8L176.6 174.5L181 177.2L187.6 180.6L194.2 183.2L203 185.9L209.6 187.3L216.2 188.2L229.4 189.1L247 188.9L264.6 187.9L339.4 182L387.8 178.7L447.2 175.3L500 172.9" fill="none"/>
+<circle class="punkt kupfer" cx="234.9" cy="189.1" r="3.5"/>
+<text x="234.9" y="207.1" class="klein kupfer halo" text-anchor="middle">minimal ionisierend</text>
+<text x="103.8" y="79.4" class="klein halo" text-anchor="start">∝ 1/β²</text>
+<text x="442.5" y="157.6" class="klein blau halo" text-anchor="end">ohne Dichtekorrektur</text>
+<path class="gitter" d="M60 272L500 272"/>
+<text x="53" y="276" class="klein" text-anchor="end">Proton</text>
+<path class="achse" d="M78.2 268L78.2 276"/>
+<text x="78.2" y="289" class="klein" text-anchor="middle">10 MeV</text>
+<path class="achse" d="M134.3 268L134.3 276"/>
+<text x="134.3" y="289" class="klein" text-anchor="middle">100 MeV</text>
+<path class="achse" d="M198.3 268L198.3 276"/>
+<text x="198.3" y="289" class="klein" text-anchor="middle">1 GeV</text>
+<path class="achse" d="M287.2 268L287.2 276"/>
+<text x="287.2" y="289" class="klein" text-anchor="middle">10 GeV</text>
+<path class="gitter" d="M60 306L500 306"/>
+<text x="53" y="310" class="klein" text-anchor="end">Myon</text>
+<path class="achse" d="M131.3 302L131.3 310"/>
+<text x="131.3" y="323" class="klein" text-anchor="middle">10 MeV</text>
+<path class="achse" d="M194.5 302L194.5 310"/>
+<text x="194.5" y="323" class="klein" text-anchor="middle">100 MeV</text>
+<path class="achse" d="M281.9 302L281.9 310"/>
+<text x="281.9" y="323" class="klein" text-anchor="middle">1 GeV</text>
+<path class="achse" d="M387.9 302L387.9 310"/>
+<text x="387.9" y="323" class="klein" text-anchor="middle">10 GeV</text>
+<path class="achse" d="M497.4 302L497.4 310"/>
+<text x="497.4" y="323" class="klein" text-anchor="middle">100 GeV</text>
+</svg>
+<figcaption>Abb. 2: Bethe-Bloch-Formel für ein einfach geladenes Teilchen in Wasser über $\beta\gamma = p/(Mc)$, doppelt logarithmisch.
+              Unterhalb des Minimums gilt grob $1/\beta^2$; bei $\beta\gamma \approx 3{,}5$ liegt das Minimum mit $2{,}0\,\mathrm{MeV\,cm^2/g}$,
+              danach steigt die Kurve langsam an, bis die Dichtekorrektur sie abflacht (gestrichelt: ohne Dichtekorrektur). Darunter: wo Protonen
+              und Myonen bestimmter Energie liegen.</figcaption>
+          </figure>
+
+          <p>Die Kurve hängt nur von $\beta\gamma$ ab, nicht von der Masse. Daraus folgen drei Dinge:</p>
+          <ul>
+            <li>Teilchen im flachen Minimum bei $\beta\gamma \approx 3$ bis $4$ heißen <strong>minimal ionisierend</strong>. Kosmische Myonen auf
+              Meereshöhe sind fast alle in diesem Bereich und verlieren etwa $2\,\mathrm{MeV}$ pro $\mathrm{g/cm^2}$; für fast alle Stoffe außer Wasserstoff liegt der
+              Wert zwischen 1 und 2 (Blei 1,1, Wasser 2,0).</li>
+            <li>Misst man $\mathrm{d}E/\mathrm{d}x$ und unabhängig den Impuls $p = \beta\gamma Mc$ (Krümmung im Magnetfeld), erhält man die Masse.
+              So unterscheiden Spurdetektoren Pionen, Kaonen und Protonen.</li>
+            <li>$Z/A \approx 0{,}5$ für fast alle Stoffe (Wasserstoff: 1). Pro Flächendichte bremsen deshalb Luft, Wasser und Blei grob ähnlich stark, bis auf einen Faktor 2.</li>
+          </ul>
+
+          <h2 id="reichweite">Reichweite und Bragg-Peak</h2>
+          <p>Integriert man den Energieverlust bis zum Stillstand, erhält man die Reichweite (in der Näherung des stetigen Abbremsens):</p>
+          $$ R(E_0) = \int_0^{E_0} \frac{\mathrm{d}E}{|\mathrm{d}E/\mathrm{d}x|} . $$
+          <p>Für Protonen in Wasser zwischen 10 und 250&nbsp;MeV gilt recht gut die Bragg-Kleeman-Regel $R \approx 0{,}0022\,\mathrm{cm} \cdot (E_0/\mathrm{MeV})^{1{,}77}$:
+            $100\,\mathrm{MeV}$ reichen $7{,}7\,\mathrm{cm}$, $200\,\mathrm{MeV}$ schon $26\,\mathrm{cm}$. Weil $\mathrm{d}E/\mathrm{d}x$ nur von der
+            Geschwindigkeit abhängt, lassen sich Reichweiten verschiedener Teilchen umrechnen. Bei gleicher Geschwindigkeit gilt</p>
+          $$ R_2 = \frac{M_2}{M_1}\,\frac{z_1^2}{z_2^2}\,R_1 , $$
+          <p>wobei $M$ die Massen und $z$ die Ladungszahlen sind. Ein Alphateilchen fliegt so weit wie ein Proton mit einem Viertel seiner
+            Energie, ein Kohlenstoffion mit gleicher Energie pro Nukleon ein Drittel so weit wie das Proton.</p>
+          <p>Trägt man den Energieverlust längs der Bahn auf, steigt er zum Ende hin stark an: der <strong>Bragg-Peak</strong>. Dass er nicht
+            unendlich hoch wird, liegt an der <strong>Reichweitenstreuung</strong>. Die Zahl der Stöße schwankt statistisch, und die Reichweiten
+            einzelner Protonen streuen um etwa $1{,}2\,\%$; bei schwereren Ionen ist die Streuung kleiner und der Peak schärfer. In dünnen
+            Schichten schwankt auch der Energieverlust selbst stark, mit einem langen Ausläufer zu großen Verlusten (Landau-Verteilung), weil
+            gelegentlich ein Stoß ein energiereiches Elektron (δ-Elektron) herausschlägt.</p>
+          <p>Für Alphateilchen von 4 bis 7&nbsp;MeV in Luft gibt die Geiger-Regel $R \approx 0{,}31\,\mathrm{cm} \cdot (E/\mathrm{MeV})^{3/2}$
+            gute Werte, für $5\,\mathrm{MeV}$ also $3{,}5\,\mathrm{cm}$. In Gewebe ist es rund tausendmal weniger, $40\,\mu\mathrm{m}$, wenige
+            Zellen. Von außen schaden Alphastrahler deshalb kaum, eingeatmet oder verschluckt umso mehr.</p>
+
+          <h2 id="elektronen">Elektronen: Bremsstrahlung und Tscherenkow-Licht</h2>
+          <p>Elektronen verlieren Energie ebenfalls durch Ionisation, aber mit Unterschieden: Sie stoßen mit Teilchen gleicher Masse, können also
+            bis zur Hälfte ihrer Energie auf einmal abgeben und werden stark abgelenkt. Ihre Bahn ist ein Zickzack, die Reichweite unscharf. Als
+            Faustregel reicht ein Elektron von einigen MeV in Wasser etwa einen halben Zentimeter pro MeV.</p>
+          <p>Dazu kommt die <strong>Bremsstrahlung</strong>: Im Feld der Kerne abgelenkt, strahlt das Elektron Photonen ab. Ihr Anteil wächst wie
+            $Z^2E/m^2$, ist also für Elektronen um $(m_p/m_e)^2 \approx 3 \cdot 10^6$ größer als für Protonen. Oberhalb der
+            <strong>kritischen Energie</strong> $E_c \approx 610\,\mathrm{MeV}/(Z + 1{,}24)$ überwiegt sie (Blei $7\,\mathrm{MeV}$, Wasser
+            $78\,\mathrm{MeV}$). Dann fällt die Energie exponentiell ab,</p>
+          $$ E(x) = E_0\,\mathrm{e}^{-x/X_0} , $$
+          <p>mit der <strong>Strahlungslänge</strong> $X_0$: $0{,}56\,\mathrm{cm}$ in Blei, $36\,\mathrm{cm}$ in Wasser, $300\,\mathrm{m}$ in Luft.
+            Ein hochenergetisches Elektron erzeugt so einen Schauer aus Photonen und Elektron-Positron-Paaren, den <strong>Kalorimeter</strong> in
+            großen Experimenten vollständig auffangen und dessen Energie sie messen. In der Röntgenröhre wird die Bremsstrahlung genutzt.</p>
+          <p>Ist ein geladenes Teilchen in einem Medium schneller als das Licht dort, $v \gt c/n$, sendet es <strong>Tscherenkow-Strahlung</strong>
+            aus, eine Art optischen Überschallknall. Das Licht läuft auf einem Kegel mit</p>
+          $$ \cos\theta = \frac{1}{n\beta} . $$
+          <p>In Wasser ($n = 1{,}33$) beginnt das bei Elektronen ab $0{,}26\,\mathrm{MeV}$, der größte Winkel ist $41^\circ$. Das blaue Leuchten
+            im Wasserbecken eines Forschungsreaktors stammt von Betaelektronen der Spaltprodukte. Riesige Wassertanks wie Super-Kamiokande sehen so
+            Neutrinos, deren Reaktionen schnelle Elektronen oder Myonen erzeugen.</p>
+
+          <h2 id="photonen">Photonen: Photoeffekt, Compton-Effekt und Paarbildung</h2>
+          <p>Drei Prozesse entfernen ein Photon aus dem Strahl (Abb. 3):</p>
+          <ul>
+            <li><strong>Photoeffekt</strong>: Ein gebundenes Elektron schluckt das ganze Photon und tritt mit $E_\gamma$ minus seiner Bindungsenergie
+              aus. Ein freies Elektron kann das nicht (Impulserhaltung); der Kern nimmt den Rückstoß auf. Der Querschnitt fällt grob wie
+              $Z^{4\ldots5}/E_\gamma^{3{,}5}$ und springt an den Absorptionskanten, wo eine neue Schale ionisierbar wird (K-Kante von Blei bei
+              $88\,\mathrm{keV}$).</li>
+            <li><strong><a href="../quantenphysik/photoeffekt.html#compton">Compton-Effekt</a></strong>: Das Photon stößt elastisch mit einem
+              praktisch freien Elektron und fliegt mit kleinerer Energie weiter,
+              $$ E_\gamma' = \frac{E_\gamma}{1 + \varepsilon(1 - \cos\theta)}, \qquad \varepsilon = \frac{E_\gamma}{m_ec^2} . $$
+              Das Elektron erhält höchstens $T_\text{max} = E_\gamma\,2\varepsilon/(1 + 2\varepsilon)$ (Rückstreuung, $\theta = 180^\circ$). Der
+              Querschnitt (Klein-Nishina) ist pro Elektron fast unabhängig vom Stoff, pro Atom also proportional zu $Z$.</li>
+            <li><strong>Paarbildung</strong>: Im Feld eines Kerns verwandelt sich das Photon in ein Elektron-Positron-Paar, ab der Schwelle
+              $2m_ec^2 = 1{,}022\,\mathrm{MeV}$. Der Querschnitt wächst wie $Z^2$ und erreicht bei hohen Energien
+              $\mu_\text{Paar} \approx 7/(9X_0)$. Das Positron zerstrahlt später in zwei $511$-keV-Photonen.</li>
+          </ul>
+          <p>In Blei überwiegt der Photoeffekt bis etwa $0{,}5\,\mathrm{MeV}$, die Paarbildung ab etwa $5\,\mathrm{MeV}$. In Wasser und Gewebe
+            beherrscht der Compton-Effekt den ganzen Bereich von etwa $30\,\mathrm{keV}$ bis $20\,\mathrm{MeV}$. Deshalb hat ein Röntgenbild
+            Kontrast: Bei 50&nbsp;keV dominiert im Knochen (Calcium, $Z = 20$) noch der Photoeffekt mit seinem starken $Z$-Anstieg.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 560 200" role="img" aria-label="Drei Skizzen. Photoeffekt: Ein Photon trifft ein Atom und verschwindet, ein Elektron fliegt heraus. Compton-Effekt: Ein Photon trifft ein Elektron, ein langwelligeres Photon fliegt schräg nach oben weiter, das Elektron schräg nach unten. Paarbildung: Ein Photon fliegt nahe an einem Kern vorbei und wird zu einem Elektron und einem Positron.">
+<defs><marker id="pfeil-sm3b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs>
+<defs><marker id="pfeil-sm3k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<circle class="hilfslinie" cx="120" cy="105" r="26" fill="none"/>
+<circle class="punkt" cx="120" cy="105" r="6"/>
+<path class="kurve" d="M12 105L13.5 108.5L15 108.4L18 101.5L19.5 101.6L22.6 108.6L24.1 108.4L27.1 101.4L28.6 101.7L31.6 108.6L33.1 108.3L36.2 101.3L37.7 101.8L40.7 108.7L42.2 108.2L45.2 101.3L46.7 101.9L49.7 108.7L51.2 108.1L54.3 101.2L55.8 102L58.8 108.8L60.3 108L61.8 104.1L63.3 101.2L64.8 102.1L67.8 108.8L69.4 107.9L70.9 104L72.4 101.1L73.9 102.2L75.4 106.1L76.9 108.9L78.4 107.7L79.9 103.8L81.4 101.1L82.9 102.3L84.5 106.2L86 108L89 104.5L90.5 104.3L92 105" fill="none"/>
+<circle class="punkt blau" cx="138" cy="87" r="3.5"/>
+<path class="kurve blau" d="M141 84L175 50" marker-end="url(#pfeil-sm3b)"/>
+<text x="180" y="47" class="klein blau" text-anchor="start">e⁻</text>
+<text x="30" y="91" class="klein" text-anchor="middle">γ</text>
+<text x="95" y="185" class="klein" text-anchor="middle">Photoeffekt</text>
+<path class="kurve" d="M200 105L201.5 108.7L203 107.8L204.5 103.3L206.1 101L207.6 103.7L209.1 108L210.6 108.5L213.6 101.2L215.2 102.6L216.7 107L218.2 109L219.7 105.9L221.2 101.7L222.7 101.7L225.8 108.9L227.3 107.1L228.8 102.6L230.3 101.1L233.4 108.5L234.9 108.1L236.4 103.8L237.9 101L239.4 103.2L240.9 107.7L242.5 108.8L245.5 101.3L247 102.2L248.5 106.6L250 109L251.5 106.4L253.1 102L254.6 101.4L257.6 108.8L259.1 107.5L260.6 103.1L262.2 101L263.7 104L265.2 108.2L266.7 108.4L269.7 101.1L271.3 102.8L272.8 107.3L274.3 108.9L277.3 101.6L278.8 101.8L280.4 106.1L281.9 109L283.4 106.9L284.9 102.4L286.4 101.4L287.9 104.8L289.5 107.1L292.5 104.7L294 105" fill="none"/>
+<circle class="punkt blau" cx="300" cy="105" r="3.5"/>
+<path class="kurve" d="M304 101L306.9 102.1L308.9 102.1L309.6 100.5L308.5 94.6L308.5 92.2L309.7 91.3L317.8 93.8L319.3 93.2L319.4 91L318.3 85L318.8 83.2L320.6 83L326.4 85.1L328.5 85.3L329.4 84L328.2 75.6L329.3 74.5L331.7 75L337.4 77L339 76.5L339.3 74.5L338.1 68.4L338.5 66.5L340.2 66.2L345.9 68.2L348.2 68.6L349.2 67.4L348 59L349 57.8L351.2 58L356.9 60.1L358.7 59.8L359.1 58L358 51.9L358.2 49.9L359.7 49.3L365.3 51.2L367.2 51.1L367.9 49.6L368.1 47.5L368.7 45.8L370 45" fill="none"/>
+<path class="kurve blau" d="M303 108L350 150" marker-end="url(#pfeil-sm3b)"/>
+<text x="374" y="43" class="klein" text-anchor="start">γ′</text>
+<text x="354" y="159" class="klein blau" text-anchor="start">e⁻</text>
+<text x="216" y="91" class="klein" text-anchor="middle">γ</text>
+<text x="298" y="75" class="klein" text-anchor="middle">θ</text>
+<path class="hilfslinie" d="M300 105L360 105" fill="none"/>
+<text x="300" y="185" class="klein" text-anchor="middle">Compton-Effekt</text>
+<circle class="punkt" cx="470" cy="129" r="7"/>
+<text x="470" y="151" class="klein" text-anchor="middle">Kern</text>
+<path class="kurve" d="M380 105L381.5 108.5L383 108.4L386 101.5L387.5 101.6L390.6 108.5L392.1 108.4L395.1 101.4L396.6 101.7L399.6 108.6L401.1 108.3L404.1 101.4L405.6 101.8L408.7 108.7L410.2 108.2L413.2 101.3L414.7 101.9L417.7 108.7L419.2 108.1L422.2 101.2L423.8 101.9L426.8 108.8L428.3 108L431.3 101.2L432.8 102L434.3 105.9L435.8 108.8L437.3 107.9L438.8 104.1L440.4 101.2L441.9 102.1L443.4 106L444.9 108.9L446.4 107.8L447.9 103.9L449.4 101.1L450.9 102.2L452.4 106.2L453.9 108.9L455.4 107.7L456.9 103.8L458.5 101.3L460 103L461.5 105.7L463 106.5L464.5 105.5L466 105" fill="none"/>
+<path class="kurve blau" d="M468 105L525 65" marker-end="url(#pfeil-sm3b)"/>
+<path class="kurve kupfer" d="M468 105L530 103" marker-end="url(#pfeil-sm3k)"/>
+<text x="530" y="61" class="klein blau" text-anchor="start">e⁻</text>
+<text x="534" y="107" class="klein kupfer" text-anchor="start">e⁺</text>
+<text x="396" y="91" class="klein" text-anchor="middle">γ</text>
+<text x="470" y="185" class="klein" text-anchor="middle">Paarbildung</text>
+</svg>
+<figcaption>Abb. 3: Die drei Wechselwirkungen eines Photons (schematisch). Photoeffekt: Das Photon verschwindet, ein Elektron der
+              Hülle fliegt heraus. Compton-Effekt: Das Photon gibt einen Teil seiner Energie an ein Elektron ab und fliegt abgelenkt weiter.
+              Paarbildung: Im Feld des Kerns entsteht aus dem Photon ein Elektron und ein Positron.</figcaption>
+          </figure>
+
+          <h2 id="neutronen">Neutronen: Abbremsen und Einfangen</h2>
+          <p>Neutronen spüren die Elektronen nicht und ionisieren nicht direkt. Sie verlieren Energie in Stößen mit Kernen. Bei einem elastischen
+            Stoß mit einem Kern der Massenzahl $A$ bleibt dem Neutron zwischen $\alpha E$ und $E$ mit</p>
+          $$ \alpha = \left(\frac{A - 1}{A + 1}\right)^2 . $$
+          <p>Am Wasserstoff ($\alpha = 0$) kann es seine ganze Energie auf einmal verlieren, an Blei ($\alpha = 0{,}98$) höchstens 2&nbsp;%. Im Mittel
+            sinkt $\ln E$ pro Stoß um</p>
+          $$ \xi = 1 + \frac{\alpha\ln\alpha}{1 - \alpha} , $$
+          <p>bei Wasserstoff um $\xi = 1$, bei Kohlenstoff um $0{,}158$. Von $2\,\mathrm{MeV}$ bis zur thermischen Energie von $0{,}025\,\mathrm{eV}$
+            braucht ein Neutron $\ln(8 \cdot 10^{7})/\xi$ Stöße: 18 in Wasserstoff, 115 in Kohlenstoff. Wasser und Paraffin sind deshalb die besten
+            Abschirmungen und Moderatoren, Blei ist nutzlos. Langsame Neutronen werden schließlich eingefangen, mit Querschnitten, die oft wie
+            $1/v$ wachsen. Nachgewiesen werden sie über Kernreaktionen mit geladenen Produkten, etwa
+            ${}^{3}\mathrm{He}(n, p)\,{}^{3}\mathrm{H}$ mit $Q = 0{,}764\,\mathrm{MeV}$ oder ${}^{10}\mathrm{B}(n, \alpha)\,{}^{7}\mathrm{Li}$.</p>
+
+          <h2 id="detektoren">Detektoren</h2>
+          <p>Ein Detektor wandelt die deponierte Energie in ein elektrisches Signal. Wie viel Energie man für ein Ladungsträgerpaar braucht, legt
+            fest, wie genau er messen kann:</p>
+          <ul>
+            <li><strong>Gasdetektoren</strong> ($w \approx 26$ bis $34\,\mathrm{eV}$ pro Elektron-Ion-Paar). Bei kleiner Spannung sammelt die
+              <em>Ionisationskammer</em> nur die erzeugten Ladungen ein; sie misst Dosisleistungen. Im <em>Proportionalzählrohr</em> vervielfacht
+              das starke Feld am dünnen Draht jedes Elektron in einer Lawine, das Signal bleibt proportional zur Energie. Im
+              <em>Geiger-Müller-Zählrohr</em> breitet sich die Entladung über das ganze Rohr aus: Jedes Teilchen gibt denselben großen Puls,
+              die Energie geht verloren, und danach ist das Rohr für etwa $100\,\mu\mathrm{s}$ blind (Totzeit).</li>
+            <li><strong>Szintillatoren</strong> wie NaI(Tl) senden pro keV etwa 40 Photonen aus, die ein Photomultiplier oder Silizium-Photosensor
+              in Strom verwandelt. Sie sind groß, schnell und billig, ihre Energieauflösung bei $662\,\mathrm{keV}$ aber nur 6 bis 7&nbsp;%.</li>
+            <li><strong>Halbleiterdetektoren</strong> brauchen nur $3{,}6\,\mathrm{eV}$ (Silizium) bzw. $2{,}96\,\mathrm{eV}$ (Germanium) pro
+              Elektron-Loch-Paar. Die Paare entstehen nicht ganz unabhängig, die Schwankung ist um den <strong>Fano-Faktor</strong>
+              $F \approx 0{,}1$ kleiner als nach Poisson:
+              $$ \frac{\Delta E_\text{FWHM}}{E} = 2{,}355\sqrt{\frac{F\,w}{E}} . $$
+              Germanium muss mit flüssigem Stickstoff gekühlt werden, erreicht aber Auflösungen um $0{,}2\,\%$. Silizium-Streifen und -Pixel bilden
+              die innersten Spurdetektoren am LHC.</li>
+          </ul>
+          <p>Wie ein Gammaspektrum aussieht, zeigt Abb. 4. Nur wenn das Photon seine ganze Energie im Kristall lässt (Photoeffekt, oder Compton
+            und danach Photoeffekt), landet es in der <strong>Photolinie</strong>. Entkommt das gestreute Photon, bleibt die Compton-Energie des
+            Elektrons: ein Kontinuum bis zur <strong>Compton-Kante</strong>. Photonen, die in der Umgebung um $180^\circ$ zurückgestreut wurden,
+            bilden den Rückstreupeak.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 540 310" role="img" aria-label="Gammaspektrum von Cäsium-137, Zählrate logarithmisch über der Energie von 0 bis 750 keV. Germanium (blau): scharfe Photolinie bei 662 keV, flaches Compton-Kontinuum bis zur scharfen Kante bei 477 keV, Rückstreupeak bei 184 keV, Röntgenlinie bei 32 keV. Natriumiodid (rot): dieselben Strukturen, aber breit verschmiert, die Photolinie ein breiter Buckel.">
+<path class="achse" d="M50 260L520 260"/>
+<path class="achse" d="M50 260L50 16"/>
+<path class="achse" d="M50 260L50 264"/>
+<text x="50" y="276" class="klein" text-anchor="middle">0</text>
+<path class="achse" d="M112.7 260L112.7 264"/>
+<text x="112.7" y="276" class="klein" text-anchor="middle">100</text>
+<path class="achse" d="M175.3 260L175.3 264"/>
+<text x="175.3" y="276" class="klein" text-anchor="middle">200</text>
+<path class="achse" d="M238 260L238 264"/>
+<text x="238" y="276" class="klein" text-anchor="middle">300</text>
+<path class="achse" d="M300.7 260L300.7 264"/>
+<text x="300.7" y="276" class="klein" text-anchor="middle">400</text>
+<path class="achse" d="M363.3 260L363.3 264"/>
+<text x="363.3" y="276" class="klein" text-anchor="middle">500</text>
+<path class="achse" d="M426 260L426 264"/>
+<text x="426" y="276" class="klein" text-anchor="middle">600</text>
+<path class="achse" d="M488.7 260L488.7 264"/>
+<text x="488.7" y="276" class="klein" text-anchor="middle">700</text>
+<text x="285" y="294" class="klein" text-anchor="middle">Energie in keV</text>
+<path class="achse" d="M46 232.9L50 232.9"/>
+<text x="43" y="236.9" class="klein" text-anchor="end">10⁻⁴</text>
+<path class="achse" d="M46 178.7L50 178.7"/>
+<text x="43" y="182.7" class="klein" text-anchor="end">10⁻³</text>
+<path class="achse" d="M46 124.4L50 124.4"/>
+<text x="43" y="128.4" class="klein" text-anchor="end">10⁻²</text>
+<path class="achse" d="M46 70.2L50 70.2"/>
+<text x="43" y="74.2" class="klein" text-anchor="end">10⁻¹</text>
+<path class="achse" d="M46 16L50 16"/>
+<text x="43" y="20" class="klein" text-anchor="end">1</text>
+<text x="56" y="24" class="klein" text-anchor="start">Zählrate (relativ)</text>
+<path class="kurve kupfer duenn" d="M57.5 149.5L60.7 149.5L61.6 149.2L62.7 148.2L63.5 146.6L65.4 138.4L68.3 121.2L69.4 117.9L70.2 117.2L70.7 117.5L71.5 119.2L72.6 123.7L75.2 140L76.6 146.4L78 149.3L78.8 150L79.9 150.4L127.5 152.7L134.3 152.9L139.6 152.7L143.5 152L147.8 150.4L160.4 142.3L163.7 141.3L166.1 141.2L169.1 141.9L171.6 143.1L180.8 150L185 152.6L188.3 153.9L191.5 154.7L198.1 155.4L213.9 155.8L246.8 155.5L265.7 154.4L275.9 153.4L287.7 151.8L306 148.2L327.1 142.4L331.7 141.6L334.8 141.5L338.1 142L340.6 142.9L343 144.2L345.8 146.4L348.8 149.5L351.6 153L363.6 170.8L368 175.4L372.1 178L377.1 179.5L383.9 180.1L407.7 180.2L417.1 179.8L421.3 178.8L424.3 177.1L427.3 174L429.8 170L432 165.3L434.8 157.9L442.4 134.7L447.1 121.9L450.4 114.4L454 107.9L457.6 103.2L459.8 101.3L463 99.8L466.4 99.9L468.5 100.9L471 102.8L473.8 106.2L476 109.7L480.4 118.9L485.1 132L489.5 147.3L493.4 163.3L497.8 183.8L506.8 229.4L509.3 239.9L511.5 246.9L514 252.3L516.7 255.4L518.7 256.6L520.9 257.3L526.3 257.7" fill="none"/>
+<path class="kurve blau duenn" d="M57.5 119.2L69.6 119.8L70.2 51.8L70.5 109.6L70.8 119.8L138.5 123L146.8 123.1L152 122.4L161.7 118.9L165.1 118.4L167.7 118.7L170 119.4L176.1 122.3L180.2 123.8L187.2 124.9L217.9 125.7L239.4 125.6L255.7 125L267.3 124.2L281.4 122.7L293.8 120.8L306 118.3L316.5 115.6L328.6 111.8L339.7 107.6L348.3 103.8L348.8 105.4L349.1 113.8L349.7 154.1L350.2 159.1L463 159.1L463.3 155.7L464.2 34.8L464.7 16L465.2 40.6L466.1 216L466.6 257.7L526.3 257.8" fill="none"/>
+<text x="464.7" y="8" class="klein halo" text-anchor="middle">Photolinie</text>
+<text x="349.2" y="93.8" class="klein halo" text-anchor="middle">Compton-Kante</text>
+<text x="165.5" y="108.4" class="klein halo" text-anchor="middle">Rückstreupeak</text>
+<text x="76.2" y="43.8" class="klein halo" text-anchor="start">Ba-Röntgen</text>
+<text x="238" y="173.7" class="klein kupfer halo" text-anchor="middle">Natriumiodid</text>
+<text x="238" y="117.6" class="klein blau halo" text-anchor="middle">Germanium</text>
+</svg>
+<figcaption>Abb. 4: Gammaspektrum einer Cäsium-137-Quelle, gemessen mit einem Natriumiodid-Szintillator (rot) und einem
+              Germaniumdetektor (blau), Zählrate logarithmisch (berechnet; Höhen der Anteile angenommen). Photolinie bei 662&nbsp;keV,
+              Compton-Kante bei 477&nbsp;keV, Rückstreupeak bei 184&nbsp;keV, links die Röntgenlinie des Bariums um 32&nbsp;keV. Germanium
+              trennt Linien, die im Szintillator zu einem Buckel verschmelzen.</figcaption>
+          </figure>
+
+          <h2 id="zaehlstatistik">Zählstatistik</h2>
+          <p>Zerfälle und Detektortreffer kommen zufällig mit konstanter Rate; die Zahl $N$ in einer Messzeit folgt der
+            <a href="radioaktiver-zerfall.html#statistik">Poisson-Verteilung</a> mit $\sigma = \sqrt{N}$ (Abb. 5). Aus der Zählrate $r = N/t$
+            folgt $\sigma_r = \sqrt{N}/t$.</p>
+          <p><strong>Untergrund.</strong> Jede Messung enthält Ereignisse aus Umgebung und Höhenstrahlung. Man misst $N_Q$ Ereignisse in $t_Q$
+            mit Quelle und $N_U$ in $t_U$ ohne. Erst die Raten dürfen abgezogen werden, die Fehler addieren sich quadratisch:</p>
+          $$ r_\text{netto} = \frac{N_Q}{t_Q} - \frac{N_U}{t_U}, \qquad \sigma_\text{netto} = \sqrt{\frac{N_Q}{t_Q^2} + \frac{N_U}{t_U^2}} . $$
+          <p>Steht insgesamt die Zeit $t_Q + t_U$ zur Verfügung, wird der Fehler am kleinsten für $t_Q/t_U = \sqrt{r_Q/r_U}$.</p>
+          <p><strong>Totzeit.</strong> Ist der Zähler nach jedem Ereignis für die Zeit $\tau$ blind, misst er statt der wahren Rate $n$ nur
+            $m = n/(1 + n\tau)$. Umgekehrt ist $n = m/(1 - m\tau)$. Bei $m\tau = 0{,}1$ fehlen schon 10&nbsp;% der Ereignisse.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 270" role="img" aria-label="Poisson-Verteilungen für Mittelwert 2, 10 und 40. Bei 2 ist die Verteilung schief mit Maximum bei 1 und 2 und etwa 27 Prozent; bei 10 liegt das Maximum bei 9 und 10 mit 12,5 Prozent; bei 40 ist sie eine fast symmetrische Glocke mit 6 Prozent im Maximum. Gestrichelt die Gauß-Kurve für 40.">
+<path class="achse" d="M50 226L500 226"/>
+<path class="achse" d="M50 226L50 16"/>
+<path class="achse" d="M50 226L50 230"/>
+<text x="50" y="242" class="klein" text-anchor="middle">0</text>
+<path class="achse" d="M125 226L125 230"/>
+<text x="125" y="242" class="klein" text-anchor="middle">10</text>
+<path class="achse" d="M200 226L200 230"/>
+<text x="200" y="242" class="klein" text-anchor="middle">20</text>
+<path class="achse" d="M275 226L275 230"/>
+<text x="275" y="242" class="klein" text-anchor="middle">30</text>
+<path class="achse" d="M350 226L350 230"/>
+<text x="350" y="242" class="klein" text-anchor="middle">40</text>
+<path class="achse" d="M425 226L425 230"/>
+<text x="425" y="242" class="klein" text-anchor="middle">50</text>
+<path class="achse" d="M500 226L500 230"/>
+<text x="500" y="242" class="klein" text-anchor="middle">60</text>
+<text x="275" y="260" class="klein" text-anchor="middle">Zahl n der Ereignisse</text>
+<path class="achse" d="M46 226L50 226"/>
+<text x="43" y="230" class="klein" text-anchor="end">0,0</text>
+<path class="achse" d="M46 156L50 156"/>
+<text x="43" y="160" class="klein" text-anchor="end">0,1</text>
+<path class="achse" d="M46 86L50 86"/>
+<text x="43" y="90" class="klein" text-anchor="end">0,2</text>
+<path class="achse" d="M46 16L50 16"/>
+<text x="43" y="20" class="klein" text-anchor="end">0,3</text>
+<text x="56" y="24" class="klein" text-anchor="start">Wahrscheinlichkeit</text>
+<path class="kurve duenn kupfer" d="M50 226L50 131.3"/>
+<circle class="punkt kupfer" cx="50" cy="131.3" r="2.4"/>
+<path class="kurve duenn kupfer" d="M57.5 226L57.5 36.5"/>
+<circle class="punkt kupfer" cx="57.5" cy="36.5" r="2.4"/>
+<path class="kurve duenn kupfer" d="M65 226L65 36.5"/>
+<circle class="punkt kupfer" cx="65" cy="36.5" r="2.4"/>
+<path class="kurve duenn kupfer" d="M72.5 226L72.5 99.7"/>
+<circle class="punkt kupfer" cx="72.5" cy="99.7" r="2.4"/>
+<path class="kurve duenn kupfer" d="M80 226L80 162.8"/>
+<circle class="punkt kupfer" cx="80" cy="162.8" r="2.4"/>
+<path class="kurve duenn kupfer" d="M87.5 226L87.5 200.7"/>
+<circle class="punkt kupfer" cx="87.5" cy="200.7" r="2.4"/>
+<path class="kurve duenn kupfer" d="M95 226L95 217.6"/>
+<circle class="punkt kupfer" cx="95" cy="217.6" r="2.4"/>
+<path class="kurve duenn kupfer" d="M102.5 226L102.5 223.6"/>
+<circle class="punkt kupfer" cx="102.5" cy="223.6" r="2.4"/>
+<path class="kurve duenn" d="M65 226L65 224.4"/>
+<circle class="punkt" cx="65" cy="224.4" r="2.4"/>
+<path class="kurve duenn" d="M72.5 226L72.5 220.7"/>
+<circle class="punkt" cx="72.5" cy="220.7" r="2.4"/>
+<path class="kurve duenn" d="M80 226L80 212.8"/>
+<circle class="punkt" cx="80" cy="212.8" r="2.4"/>
+<path class="kurve duenn" d="M87.5 226L87.5 199.5"/>
+<circle class="punkt" cx="87.5" cy="199.5" r="2.4"/>
+<path class="kurve duenn" d="M95 226L95 181.9"/>
+<circle class="punkt" cx="95" cy="181.9" r="2.4"/>
+<path class="kurve duenn" d="M102.5 226L102.5 162.9"/>
+<circle class="punkt" cx="102.5" cy="162.9" r="2.4"/>
+<path class="kurve duenn" d="M110 226L110 147.2"/>
+<circle class="punkt" cx="110" cy="147.2" r="2.4"/>
+<path class="kurve duenn" d="M117.5 226L117.5 138.4"/>
+<circle class="punkt" cx="117.5" cy="138.4" r="2.4"/>
+<path class="kurve duenn" d="M125 226L125 138.4"/>
+<circle class="punkt" cx="125" cy="138.4" r="2.4"/>
+<path class="kurve duenn" d="M132.5 226L132.5 146.4"/>
+<circle class="punkt" cx="132.5" cy="146.4" r="2.4"/>
+<path class="kurve duenn" d="M140 226L140 159.7"/>
+<circle class="punkt" cx="140" cy="159.7" r="2.4"/>
+<path class="kurve duenn" d="M147.5 226L147.5 175"/>
+<circle class="punkt" cx="147.5" cy="175" r="2.4"/>
+<path class="kurve duenn" d="M155 226L155 189.5"/>
+<circle class="punkt" cx="155" cy="189.5" r="2.4"/>
+<path class="kurve duenn" d="M162.5 226L162.5 201.7"/>
+<circle class="punkt" cx="162.5" cy="201.7" r="2.4"/>
+<path class="kurve duenn" d="M170 226L170 210.8"/>
+<circle class="punkt" cx="170" cy="210.8" r="2.4"/>
+<path class="kurve duenn" d="M177.5 226L177.5 217.1"/>
+<circle class="punkt" cx="177.5" cy="217.1" r="2.4"/>
+<path class="kurve duenn" d="M185 226L185 221"/>
+<circle class="punkt" cx="185" cy="221" r="2.4"/>
+<path class="kurve duenn" d="M192.5 226L192.5 223.4"/>
+<circle class="punkt" cx="192.5" cy="223.4" r="2.4"/>
+<path class="kurve duenn blau" d="M237.5 226L237.5 223.8"/>
+<circle class="punkt blau" cx="237.5" cy="223.8" r="2.4"/>
+<path class="kurve duenn blau" d="M245 226L245 222.7"/>
+<circle class="punkt blau" cx="245" cy="222.7" r="2.4"/>
+<path class="kurve duenn blau" d="M252.5 226L252.5 221.1"/>
+<circle class="punkt blau" cx="252.5" cy="221.1" r="2.4"/>
+<path class="kurve duenn blau" d="M260 226L260 219"/>
+<circle class="punkt blau" cx="260" cy="219" r="2.4"/>
+<path class="kurve duenn blau" d="M267.5 226L267.5 216.3"/>
+<circle class="punkt blau" cx="267.5" cy="216.3" r="2.4"/>
+<path class="kurve duenn blau" d="M275 226L275 213.1"/>
+<circle class="punkt blau" cx="275" cy="213.1" r="2.4"/>
+<path class="kurve duenn blau" d="M282.5 226L282.5 209.3"/>
+<circle class="punkt blau" cx="282.5" cy="209.3" r="2.4"/>
+<path class="kurve duenn blau" d="M290 226L290 205.2"/>
+<circle class="punkt blau" cx="290" cy="205.2" r="2.4"/>
+<path class="kurve duenn blau" d="M297.5 226L297.5 200.7"/>
+<circle class="punkt blau" cx="297.5" cy="200.7" r="2.4"/>
+<path class="kurve duenn blau" d="M305 226L305 196.3"/>
+<circle class="punkt blau" cx="305" cy="196.3" r="2.4"/>
+<path class="kurve duenn blau" d="M312.5 226L312.5 192"/>
+<circle class="punkt blau" cx="312.5" cy="192" r="2.4"/>
+<path class="kurve duenn blau" d="M320 226L320 188.2"/>
+<circle class="punkt blau" cx="320" cy="188.2" r="2.4"/>
+<path class="kurve duenn blau" d="M327.5 226L327.5 185.2"/>
+<circle class="punkt blau" cx="327.5" cy="185.2" r="2.4"/>
+<path class="kurve duenn blau" d="M335 226L335 183"/>
+<circle class="punkt blau" cx="335" cy="183" r="2.4"/>
+<path class="kurve duenn blau" d="M342.5 226L342.5 181.9"/>
+<circle class="punkt blau" cx="342.5" cy="181.9" r="2.4"/>
+<path class="kurve duenn blau" d="M350 226L350 181.9"/>
+<circle class="punkt blau" cx="350" cy="181.9" r="2.4"/>
+<path class="kurve duenn blau" d="M357.5 226L357.5 183"/>
+<circle class="punkt blau" cx="357.5" cy="183" r="2.4"/>
+<path class="kurve duenn blau" d="M365 226L365 185.1"/>
+<circle class="punkt blau" cx="365" cy="185.1" r="2.4"/>
+<path class="kurve duenn blau" d="M372.5 226L372.5 187.9"/>
+<circle class="punkt blau" cx="372.5" cy="187.9" r="2.4"/>
+<path class="kurve duenn blau" d="M380 226L380 191.4"/>
+<circle class="punkt blau" cx="380" cy="191.4" r="2.4"/>
+<path class="kurve duenn blau" d="M387.5 226L387.5 195.2"/>
+<circle class="punkt blau" cx="387.5" cy="195.2" r="2.4"/>
+<path class="kurve duenn blau" d="M395 226L395 199.2"/>
+<circle class="punkt blau" cx="395" cy="199.2" r="2.4"/>
+<path class="kurve duenn blau" d="M402.5 226L402.5 203.2"/>
+<circle class="punkt blau" cx="402.5" cy="203.2" r="2.4"/>
+<path class="kurve duenn blau" d="M410 226L410 207"/>
+<circle class="punkt blau" cx="410" cy="207" r="2.4"/>
+<path class="kurve duenn blau" d="M417.5 226L417.5 210.5"/>
+<circle class="punkt blau" cx="417.5" cy="210.5" r="2.4"/>
+<path class="kurve duenn blau" d="M425 226L425 213.6"/>
+<circle class="punkt blau" cx="425" cy="213.6" r="2.4"/>
+<path class="kurve duenn blau" d="M432.5 226L432.5 216.3"/>
+<circle class="punkt blau" cx="432.5" cy="216.3" r="2.4"/>
+<path class="kurve duenn blau" d="M440 226L440 218.5"/>
+<circle class="punkt blau" cx="440" cy="218.5" r="2.4"/>
+<path class="kurve duenn blau" d="M447.5 226L447.5 220.4"/>
+<circle class="punkt blau" cx="447.5" cy="220.4" r="2.4"/>
+<path class="kurve duenn blau" d="M455 226L455 221.8"/>
+<circle class="punkt blau" cx="455" cy="221.8" r="2.4"/>
+<path class="kurve duenn blau" d="M462.5 226L462.5 223"/>
+<circle class="punkt blau" cx="462.5" cy="223" r="2.4"/>
+<path class="kurve duenn blau" d="M470 226L470 223.8"/>
+<circle class="punkt blau" cx="470" cy="223.8" r="2.4"/>
+<path class="kurve duenn blau" d="M477.5 226L477.5 224.5"/>
+<circle class="punkt blau" cx="477.5" cy="224.5" r="2.4"/>
+<path class="hilfslinie blau" d="M200 225.7L224.4 224.7L235.6 223.6L248.8 221.5L260 218.7L269.4 215.6L282.5 210L291.9 205.2L316.2 191.7L327.5 186.5L335 184L340.6 182.7L350 181.8L359.4 182.7L365 184L372.5 186.5L383.8 191.7L408.1 205.2L417.5 210L430.6 215.6L440 218.7L451.2 221.5L464.4 223.6L475.6 224.7L500 225.7" fill="none"/>
+<text x="75" y="41" class="klein kupfer" text-anchor="start">μ = 2</text>
+<text x="133" y="130.5" class="klein" text-anchor="start">μ = 10</text>
+<text x="350" y="171.9" class="klein blau" text-anchor="middle">μ = 40</text>
+</svg>
+<figcaption>Abb. 5: Poisson-Verteilungen für die mittleren Zählraten $\mu = 2$, $10$ und $40$ pro Messintervall. Bei kleinem $\mu$ ist
+              die Verteilung schief, und null Ereignisse sind wahrscheinlich; bei großem $\mu$ wird sie zur Gauß-Glocke der Breite $\sqrt{\mu}$.</figcaption>
+          </figure>
+
+          <h2 id="dosimetrie">Dosimetrie</h2>
+          <p>Die <strong>Energiedosis</strong> $D = \mathrm{d}E/\mathrm{d}m$ wird in Gray gemessen, $1\,\mathrm{Gy} = 1\,\mathrm{J/kg}$. Sie allein
+            beschreibt die Wirkung aber nicht. Dicht ionisierende Strahlung (hoher linearer Energietransfer, kurz LET) erzeugt mehrere Schäden auf
+            engstem Raum, etwa Doppelstrangbrüche der DNA, die die Zelle schlecht reparieren kann. Die <strong>Äquivalentdosis</strong> wichtet
+            mit dem Strahlungs-Wichtungsfaktor:</p>
+          $$ H = w_R\,D, \qquad [H] = 1\,\mathrm{Sv} . $$
+          <div class="tabelle-huelle">
+            <table>
+              <thead><tr><th>Strahlung</th><th>$w_R$</th></tr></thead>
+              <tbody>
+                <tr><td>Photonen, Elektronen, Myonen</td><td>1</td></tr>
+                <tr><td>Protonen</td><td>2</td></tr>
+                <tr><td>Neutronen</td><td>2,5 bis 20, je nach Energie (am größten um 1&nbsp;MeV)</td></tr>
+                <tr><td>Alphateilchen, Spaltfragmente, schwere Ionen</td><td>20</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Organe sind verschieden empfindlich. Die <strong>effektive Dosis</strong> $E = \sum_T w_T H_T$ summiert die Organdosen $H_T$ mit
+            Gewebe-Wichtungsfaktoren $w_T$, die zusammen 1 ergeben (Lunge, Magen, Dickdarm, rotes Knochenmark und Brust je 0,12, Keimdrüsen 0,08,
+            Schilddrüse 0,04). Sie macht Teilbestrahlungen mit einer Ganzkörperbestrahlung vergleichbar, ist aber eine Schutzgröße für viele
+            Menschen, keine Aussage über einen Einzelnen.</p>
+          <p><strong>Punktquelle.</strong> Eine Gammaquelle der Aktivität $A$, die pro Zerfall mit der Wahrscheinlichkeit $p$ ein Photon der
+            Energie $E_\gamma$ aussendet, erzeugt im Abstand $r$ in Luft die Dosisleistung</p>
+          $$ \dot D = \frac{p\,A}{4\pi r^2}\,E_\gamma\,\frac{\mu_\text{en}}{\rho} , $$
+          <p>mit dem Massen-Energieabsorptionskoeffizienten $\mu_\text{en}/\rho$ der Luft. Das quadratische Abstandsgesetz ist der einfachste
+            Strahlenschutz: doppelter Abstand, ein Viertel der Dosis. Zusammen mit kurzer Aufenthaltszeit und Abschirmung bildet es die drei
+            Grundregeln des Strahlenschutzes.</p>
+          <p><strong>Größenordnungen.</strong> Natürliche Strahlung in Deutschland im Mittel $2{,}1\,\mathrm{mSv}$ pro Jahr; Grenzwert für die
+            Bevölkerung aus künstlichen Quellen $1\,\mathrm{mSv}$, für beruflich Strahlenexponierte $20\,\mathrm{mSv}$ pro Jahr. Ab etwa
+            $0{,}5$ bis $1\,\mathrm{Gy}$ auf einmal treten Akutschäden auf (deterministische Wirkung mit Schwelle), um $4\,\mathrm{Gy}$
+            Ganzkörperdosis stirbt ohne Behandlung die Hälfte der Betroffenen. Darunter rechnet der Strahlenschutz mit einem zusätzlichen
+            Krebsrisiko von etwa 5&nbsp;% pro Sievert ohne Schwelle (stochastische Wirkung). In der Strahlentherapie erhält ein Tumor in vielen
+            Sitzungen 60&nbsp;Gy und mehr, verteilt so, dass das gesunde Gewebe es übersteht.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke: Strahlung in Materie</span>
+            $$ -\left\langle\frac{\mathrm{d}E}{\rho\,\mathrm{d}x}\right\rangle = K z^2\,\frac{Z}{A}\,\frac{1}{\beta^2}\left[\frac12\ln\frac{2m_ec^2\beta^2\gamma^2\,T_\text{max}}{I^2}
+               - \beta^2 - \frac{\delta}{2}\right], \qquad R(E_0) = \int_0^{E_0} \frac{\mathrm{d}E}{|\mathrm{d}E/\mathrm{d}x|} $$
+            $$ I(x) = I_0\,\mathrm{e}^{-\mu x}, \qquad \mu = n\sigma, \qquad x_{1/2} = \frac{\ln 2}{\mu}, \qquad E(x) = E_0\,\mathrm{e}^{-x/X_0}, \qquad \cos\theta = \frac{1}{n\beta} $$
+            $$ \sigma_N = \sqrt{N}, \qquad H = w_R\,D, \qquad E = \sum_T w_T H_T $$
+          </div>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Ein Therapieproton in Wasser</h3>
+            <p>Berechne mit der Bethe-Bloch-Formel den Energieverlust eines Protons von $100\,\mathrm{MeV}$ in Wasser und schätze die Reichweite.</p>
+            <p><strong>Gegeben:</strong> $m_pc^2 = 938{,}27\,\mathrm{MeV}$, $m_ec^2 = 0{,}511\,\mathrm{MeV}$, Wasser: $Z/A = 0{,}5551\,\mathrm{mol/g}$,
+              $I = 75\,\mathrm{eV}$, $K = 0{,}3071\,\mathrm{MeV\,cm^2/mol}$; Dichtekorrektur bei dieser Energie vernachlässigbar.<br>
+              <strong>Gesucht:</strong> $-\mathrm{d}E/(\rho\,\mathrm{d}x)$, Reichweite $R$.</p>
+            <ol class="schritte">
+              <li>
+                <p><strong>Kinematik:</strong></p>
+                $$ \gamma = 1 + \frac{T}{m_pc^2} = 1 + \frac{100}{938{,}27} = 1{,}1066, \qquad \beta^2 = 1 - \frac{1}{\gamma^2} = 0{,}1834, \qquad
+                   \beta\gamma = 0{,}4738 . $$
+              </li>
+              <li>
+                <p><strong>Größter Energieübertrag</strong> auf ein Elektron:</p>
+                $$ T_\text{max} \approx 2m_ec^2\beta^2\gamma^2 = 2 \cdot 0{,}511\,\mathrm{MeV} \cdot 0{,}2245 = 0{,}229\,\mathrm{MeV} . $$
+              </li>
+              <li>
+                <p><strong>Logarithmus</strong> (alles in MeV):</p>
+                $$ \frac12\ln\frac{2m_ec^2\beta^2\gamma^2\,T_\text{max}}{I^2} = \frac12\ln\frac{0{,}2294 \cdot 0{,}2292}{(75 \cdot 10^{-6})^2}
+                   = \frac12\ln(9{,}35 \cdot 10^{6}) = 8{,}025 . $$
+              </li>
+              <li>
+                <p><strong>Energieverlust:</strong></p>
+                $$ -\frac{\mathrm{d}E}{\rho\,\mathrm{d}x} = 0{,}3071 \cdot 0{,}5551 \cdot \frac{1}{0{,}1834}\,(8{,}025 - 0{,}183)\,\mathrm{\frac{MeV\,cm^2}{g}}
+                   = 0{,}9296 \cdot 7{,}842\,\mathrm{\frac{MeV\,cm^2}{g}} = 7{,}29\,\mathrm{\frac{MeV\,cm^2}{g}} . $$
+              </li>
+              <li>
+                <p><strong>Reichweite</strong> nach Bragg-Kleeman:</p>
+                $$ R \approx 0{,}0022\,\mathrm{cm} \cdot 100^{1{,}77} = 0{,}0022\,\mathrm{cm} \cdot 3467 = 7{,}6\,\mathrm{cm} . $$
+              </li>
+              <li>
+                <p><strong>Einheitencheck:</strong> $K$ in $\mathrm{MeV\,cm^2/mol}$ mal $Z/A$ in $\mathrm{mol/g}$ ergibt $\mathrm{MeV\,cm^2/g}$;
+                  mal $\rho = 1\,\mathrm{g/cm^3}$ wird daraus $\mathrm{MeV/cm}$.</p>
+              </li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Am Eintritt verliert das Proton $7{,}3\,\mathrm{MeV}$ pro Zentimeter Wasser, die
+              Tabellen des NIST (PSTAR) geben $7{,}29\,\mathrm{MeV\,cm^2/g}$ und eine Reichweite von $7{,}72\,\mathrm{cm}$. Würde es so gleichmäßig
+              weiter verlieren, käme es $100/7{,}3 = 13{,}7\,\mathrm{cm}$ weit; weil der Verlust mit sinkender Energie wächst, endet es schon bei
+              $7{,}7\,\mathrm{cm}$, mit dem größten Verlust am Ende.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Eine Cäsiumquelle abschirmen</h3>
+            <p>Eine Quelle mit $1\,\mathrm{GBq}$ Cäsium-137 sendet in 85,1&nbsp;% der Zerfälle ein Photon von $662\,\mathrm{keV}$ aus. Wie groß ist die
+              Dosisleistung in $1\,\mathrm{m}$ Abstand, und wie viel Blei braucht man, um sie auf ein Tausendstel zu senken?</p>
+            <p><strong>Gegeben:</strong> $A = 10^9\,\mathrm{Bq}$, $p = 0{,}851$, $E_\gamma = 0{,}662\,\mathrm{MeV}$, Luft:
+              $\mu_\text{en}/\rho = 0{,}0294\,\mathrm{cm^2/g}$; Blei: $\mu = 1{,}26\,\mathrm{cm^{-1}}$.<br>
+              <strong>Gesucht:</strong> $\dot D$ in $1\,\mathrm{m}$, Bleidicke $x$.</p>
+            <ol class="schritte">
+              <li>
+                <p><strong>Photonenflussdichte</strong> in $r = 100\,\mathrm{cm}$:</p>
+                $$ \frac{pA}{4\pi r^2} = \frac{0{,}851 \cdot 10^9\,\mathrm{s^{-1}}}{4\pi \cdot 10^4\,\mathrm{cm^2}} = 6{,}77 \cdot 10^3\,\mathrm{cm^{-2}\,s^{-1}} . $$
+              </li>
+              <li>
+                <p><strong>Dosisleistung</strong> in Luft:</p>
+                $$ \dot D = 6{,}77 \cdot 10^3\,\mathrm{cm^{-2}\,s^{-1}} \cdot 0{,}662\,\mathrm{MeV} \cdot 0{,}0294\,\mathrm{cm^2/g}
+                   = 132\,\mathrm{\frac{MeV}{g\,s}} . $$
+                $$ \dot D = 132 \cdot 1{,}602 \cdot 10^{-13}\,\mathrm{J} / 10^{-3}\,\mathrm{kg\,s} = 2{,}11 \cdot 10^{-8}\,\mathrm{Gy/s} = 76\,\mu\mathrm{Gy/h} . $$
+              </li>
+              <li>
+                <p><strong>Bleidicke</strong> für den Faktor 1000:</p>
+                $$ x = \frac{\ln 1000}{\mu} = \frac{6{,}91}{1{,}26\,\mathrm{cm^{-1}}} = 5{,}5\,\mathrm{cm} . $$
+              </li>
+              <li>
+                <p><strong>Einheitencheck:</strong> $\mathrm{cm^{-2}\,s^{-1}} \cdot \mathrm{MeV} \cdot \mathrm{cm^2/g} = \mathrm{MeV/(g\,s)}$, eine
+                  Energie pro Masse und Zeit, also eine Dosisleistung.</p>
+              </li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> $76\,\mu\mathrm{Gy/h}$, also etwa $76\,\mu\mathrm{Sv/h}$, rund 700-mal mehr als die
+              natürliche Umgebungsstrahlung (etwa $0{,}1\,\mu\mathrm{Sv/h}$); in einer Stunde kämen gut 7&nbsp;% des Jahresgrenzwerts von $1\,\mathrm{mSv}$ für künstliche Quellen
+              zusammen. Zehn Halbwertsdicken ($5{,}5\,\mathrm{cm}$ Blei) senken das auf $0{,}08\,\mu\mathrm{Sv/h}$, rechnet man den Aufbaufaktor ein,
+              braucht man etwa einen Zentimeter mehr. Ohne Blei genügt auch Abstand: In $10\,\mathrm{m}$ sind es $0{,}76\,\mu\mathrm{Sv/h}$.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Compton-Kante und Energieauflösung</h3>
+            <p>Ein Germanium- und ein Natriumiodid-Detektor messen die $662$-keV-Linie von Cäsium-137. Wo liegen Compton-Kante und Rückstreupeak, und
+              welche Linienbreite ist im Germanium grundsätzlich möglich?</p>
+            <p><strong>Gegeben:</strong> $E_\gamma = 661{,}7\,\mathrm{keV}$, $m_ec^2 = 511{,}0\,\mathrm{keV}$; Germanium $w = 2{,}96\,\mathrm{eV}$,
+              $F = 0{,}10$; NaI(Tl) 38 Photonen pro keV, davon werden etwa 20&nbsp;% zu Photoelektronen im Photomultiplier.<br>
+              <strong>Gesucht:</strong> $E_\gamma'(180^\circ)$, $T_\text{max}$, $\Delta E_\text{FWHM}$ für beide.</p>
+            <ol class="schritte">
+              <li>
+                <p><strong>Rückgestreutes Photon</strong> ($\varepsilon = 661{,}7/511{,}0 = 1{,}295$):</p>
+                $$ E_\gamma'(180^\circ) = \frac{661{,}7\,\mathrm{keV}}{1 + 2 \cdot 1{,}295} = \frac{661{,}7\,\mathrm{keV}}{3{,}590} = 184{,}3\,\mathrm{keV} . $$
+              </li>
+              <li>
+                <p><strong>Compton-Kante:</strong> $T_\text{max} = 661{,}7 - 184{,}3\,\mathrm{keV} = 477{,}4\,\mathrm{keV}$.</p>
+              </li>
+              <li>
+                <p><strong>Germanium:</strong></p>
+                $$ N = \frac{661{,}7\,\mathrm{keV}}{2{,}96\,\mathrm{eV}} = 2{,}24 \cdot 10^5, \qquad \sigma_N = \sqrt{F N} = 150, $$
+                $$ \Delta E_\text{FWHM} = 2{,}355 \cdot 150 \cdot 2{,}96\,\mathrm{eV} = 1{,}04\,\mathrm{keV} . $$
+              </li>
+              <li>
+                <p><strong>Natriumiodid:</strong> $38 \cdot 661{,}7 = 2{,}5 \cdot 10^4$ Photonen, davon $5{,}0 \cdot 10^3$ Photoelektronen. Diese
+                  folgen Poisson:</p>
+                $$ \frac{\Delta E_\text{FWHM}}{E} = \frac{2{,}355}{\sqrt{5{,}0 \cdot 10^3}} = 3{,}3\,\% , \qquad \Delta E_\text{FWHM} = 22\,\mathrm{keV} . $$
+              </li>
+              <li>
+                <p><strong>Einheitencheck:</strong> Energie durch Energie pro Paar ist eine Anzahl; $\sigma_N$ Paare mal $w$ ist wieder eine Energie.</p>
+              </li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Compton-Kante bei $477\,\mathrm{keV}$, Rückstreupeak bei $184\,\mathrm{keV}$, wie in
+              Abb. 4. Germanium kann die Linie auf $1\,\mathrm{keV}$ genau messen; reale Geräte erreichen mit Elektronikrauschen etwa
+              $1{,}3\,\mathrm{keV}$. Für Natriumiodid sagt die Statistik $3\,\%$, gemessen werden 6 bis 7&nbsp;%: Die Lichtausbeute ist nicht streng
+              proportional zur Energie und schwankt im Kristall.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Für $662\,\mathrm{keV}$: Blei $\mu = 1{,}26\,\mathrm{cm^{-1}}$, Wasser $\mu = 0{,}0857\,\mathrm{cm^{-1}}$, Beton
+            ($\rho = 2{,}3\,\mathrm{g/cm^3}$) $\mu/\rho = 0{,}0775\,\mathrm{cm^2/g}$. Protonen in Wasser: $R \approx 0{,}0022\,\mathrm{cm} \cdot (E/\mathrm{MeV})^{1{,}77}$.
+            Massen: $m_ec^2 = 0{,}511\,\mathrm{MeV}$, $m_\mu c^2 = 105{,}7\,\mathrm{MeV}$, $m_pc^2 = 938{,}3\,\mathrm{MeV}$.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1: Halbwertsdicken
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <ol type="a">
+              <li>Berechne die Halbwertsdicke von Blei, Wasser und Beton für $662\,\mathrm{keV}$.</li>
+              <li>Wie dick muss jede Schicht sein, um die Intensität auf 1&nbsp;% zu senken?</li>
+              <li>Vergleiche die Flächendichten $\rho x$ der drei Schichten. Was fällt auf?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $x_{1/2} = \ln 2/\mu$: Blei $0{,}55\,\mathrm{cm}$, Wasser $8{,}1\,\mathrm{cm}$, Beton
+                $\mu = 0{,}178\,\mathrm{cm^{-1}}$, also $3{,}9\,\mathrm{cm}$.</p>
+              <p><strong>Teil b:</strong> $x = \ln 100/\mu = 6{,}6\,x_{1/2}$: Blei $3{,}7\,\mathrm{cm}$, Wasser $54\,\mathrm{cm}$, Beton $26\,\mathrm{cm}$.</p>
+              <p><strong>Teil c:</strong> $\rho x$ = Blei $41\,\mathrm{g/cm^2}$, Wasser $54\,\mathrm{g/cm^2}$, Beton $59\,\mathrm{g/cm^2}$. Pro Gramm sind
+                alle drei ähnlich, weil bei $662\,\mathrm{keV}$ der Compton-Effekt überwiegt, der nur von der Elektronenzahl abhängt, und $Z/A \approx 0{,}5$
+                überall gilt. Blei ist vor allem kompakt; bei kleinen Energien kommt der Photoeffekt hinzu, dann ist es pro Gramm viel besser.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2: Gray oder Sievert?
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Die Lunge (Masse $1\,\mathrm{kg}$) nimmt durch eingeatmete Radon-Folgeprodukte $2\,\mathrm{mJ}$ Energie aus Alphateilchen auf.</p>
+            <ol type="a">
+              <li>Berechne Energiedosis und Äquivalentdosis der Lunge.</li>
+              <li>Welche effektive Dosis ergibt das ($w_T = 0{,}12$)?</li>
+              <li>Welche Gammadosis der Lunge hätte dieselbe Äquivalentdosis?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $D = 2 \cdot 10^{-3}\,\mathrm{J}/1\,\mathrm{kg} = 2\,\mathrm{mGy}$, $H = 20 \cdot 2\,\mathrm{mGy} = 40\,\mathrm{mSv}$.</p>
+              <p><strong>Teil b:</strong> $E = 0{,}12 \cdot 40\,\mathrm{mSv} = 4{,}8\,\mathrm{mSv}$, mehr als die gesamte mittlere natürliche Jahresdosis.</p>
+              <p><strong>Teil c:</strong> Mit $w_R = 1$ wären $40\,\mathrm{mGy}$ Gammastrahlung nötig, zwanzigmal so viel Energie.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3: Messen mit Untergrund
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Mit einer schwachen Probe zählt ein Detektor in $300\,\mathrm{s}$ insgesamt $5400$ Ereignisse, ohne Probe in $600\,\mathrm{s}$ nur $1200$.</p>
+            <ol type="a">
+              <li>Berechne die Nettorate mit Fehler.</li>
+              <li>Für eine neue Messung steht eine Stunde zur Verfügung. Wie teilst du sie auf, und welcher Fehler ergibt sich?</li>
+              <li>Ein Geigerzähler mit $\tau = 100\,\mu\mathrm{s}$ zeigt $2000$ Ereignisse pro Sekunde. Wie groß ist die wahre Rate?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $r_Q = 18{,}0\,\mathrm{s^{-1}}$, $r_U = 2{,}0\,\mathrm{s^{-1}}$, netto $16{,}0\,\mathrm{s^{-1}}$.
+                $\sigma = \sqrt{5400/300^2 + 1200/600^2}\,\mathrm{s^{-1}} = \sqrt{0{,}0600 + 0{,}0033}\,\mathrm{s^{-1}} = 0{,}25\,\mathrm{s^{-1}}$, also
+                $(16{,}0 \pm 0{,}25)\,\mathrm{s^{-1}}$ oder 1,6&nbsp;%.</p>
+              <p><strong>Teil b:</strong> $t_Q/t_U = \sqrt{18/2} = 3$: $t_Q = 45\,\mathrm{min}$, $t_U = 15\,\mathrm{min}$.
+                $\sigma = \sqrt{r_Q/t_Q + r_U/t_U} = \sqrt{18/2700 + 2/900}\,\mathrm{s^{-1}} = 0{,}094\,\mathrm{s^{-1}}$, 0,6&nbsp;%.</p>
+              <p><strong>Teil c:</strong> $n = m/(1 - m\tau) = 2000/(1 - 0{,}2)\,\mathrm{s^{-1}} = 2500\,\mathrm{s^{-1}}$. Ein Fünftel der Ereignisse
+                fällt in die Totzeit.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4: Tscherenkow-Licht in Wasser
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <ol type="a">
+              <li>Ab welcher kinetischen Energie strahlen Elektronen, Myonen und Protonen in Wasser ($n = 1{,}33$) Tscherenkow-Licht ab?</li>
+              <li>Unter welchem Winkel strahlt ein Myon mit $1\,\mathrm{GeV}$ kinetischer Energie?</li>
+              <li>Ein Wassertank soll Neutrinos über Elektronen nachweisen, aber kein Licht von radioaktiven Betastrahlern mit unter $0{,}3\,\mathrm{MeV}$
+                sehen. Geht das?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> Schwelle $\beta = 1/n = 0{,}752$, also $\gamma = 1/\sqrt{1 - \beta^2} = 1{,}517$ und $T = (\gamma - 1)mc^2$:
+                Elektron $0{,}26\,\mathrm{MeV}$, Myon $55\,\mathrm{MeV}$, Proton $485\,\mathrm{MeV}$.</p>
+              <p><strong>Teil b:</strong> $E = 1105{,}7\,\mathrm{MeV}$, $pc = \sqrt{E^2 - (mc^2)^2} = 1100{,}6\,\mathrm{MeV}$, $\beta = 0{,}9954$,
+                $\cos\theta = 1/(1{,}33 \cdot 0{,}9954) = 0{,}755$, $\theta = 40{,}9^\circ$, fast der Grenzwert $41{,}2^\circ$.</p>
+              <p><strong>Teil c:</strong> Nur knapp: Elektronen mit $0{,}26$ bis $0{,}3\,\mathrm{MeV}$ strahlen schon, wenn auch sehr schwach (wenige
+                Photonen, kleiner Winkel). In der Praxis setzt man die Nachweisschwelle über die Zahl der Photonen bei einigen MeV.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5: Protonen, Alphateilchen, Kohlenstoff
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <ol type="a">
+              <li>Welche Energie brauchen Protonen für einen Tumor in $20\,\mathrm{cm}$ Wassertiefe?</li>
+              <li>Wie weit kommt ein Alphateilchen mit $400\,\mathrm{MeV}$ in Wasser? Rechne mit dem Skalierungsgesetz.</li>
+              <li>Kohlenstoffionen (${}^{12}\mathrm{C}^{6+}$) sollen ebenfalls $20\,\mathrm{cm}$ erreichen. Welche Energie pro Nukleon und welche
+                Gesamtenergie brauchen sie?</li>
+              <li>Am Eintritt verlieren Kohlenstoffionen dieser Energie pro Zentimeter wie viel mehr Energie als die Protonen aus Teil a?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $E = (20/0{,}0022)^{1/1{,}77}\,\mathrm{MeV} = 9091^{0{,}565}\,\mathrm{MeV} = 172\,\mathrm{MeV}$.</p>
+              <p><strong>Teil b:</strong> Gleiche Geschwindigkeit hat ein Proton mit $E_p = 400\,\mathrm{MeV} \cdot m_p/m_\alpha \approx 100\,\mathrm{MeV}$
+                (Reichweite $7{,}6\,\mathrm{cm}$). Mit $M_\alpha/M_p \approx 4$ und $z^2 = 4$ gilt $R_\alpha = (4/4) \cdot 7{,}6\,\mathrm{cm} = 7{,}6\,\mathrm{cm}$.</p>
+              <p><strong>Teil c:</strong> $R_\text{C} = (12/36)\,R_p$ bei gleicher Energie pro Nukleon. Gesucht ist also das Proton mit
+                $R_p = 60\,\mathrm{cm}$: $E = (60/0{,}0022)^{0{,}565}\,\mathrm{MeV} = 321\,\mathrm{MeV}$ pro Nukleon, gesamt $3{,}85\,\mathrm{GeV}$. (Die
+                Regel ist hier schon etwas überdehnt; Tabellen geben gut $330\,\mathrm{MeV}$ pro Nukleon.)</p>
+              <p><strong>Teil d:</strong> Bei gleicher Geschwindigkeit wäre es $z^2 = 36$-mal so viel. Die Kohlenstoffionen sind aber schneller
+                ($321$ statt $172\,\mathrm{MeV}$ pro Nukleon); mit $\mathrm{d}E/\mathrm{d}x \propto 1/\beta^2$ grob: $\beta^2 = 0{,}446$ bzw. $0{,}286$,
+                also etwa $36 \cdot 0{,}286/0{,}446 = 23$-mal so viel. Pro Ion deponiert Kohlenstoff viel dichter, darum ist sein LET höher und
+                seine biologische Wirkung im Tumor stärker.</p>
+              <p><strong>Zum Nachdenken:</strong> Warum ist die Reichweitenstreuung bei Kohlenstoff kleiner? (Relative Streuung $\propto 1/\sqrt{M}$:
+                mehr Stöße pro Teilchen bei gleicher Reichweite mitteln besser.)</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6: Neutronen bremsen
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Spaltneutronen haben etwa $2\,\mathrm{MeV}$, ein Reaktor braucht thermische Neutronen mit $0{,}025\,\mathrm{eV}$.</p>
+            <ol type="a">
+              <li>Zeige mit Impuls- und Energieerhaltung, dass bei einem zentralen Stoß mit einem ruhenden Kern der Massenzahl $A$ der Anteil
+                $\alpha = \left(\frac{A-1}{A+1}\right)^2$ der Energie beim Neutron bleibt.</li>
+              <li>Berechne $\xi$ und die Zahl der Stöße bis zur thermischen Energie für Wasserstoff, Deuterium und Kohlenstoff.</li>
+              <li>Warum verwenden viele Reaktoren trotzdem schweres Wasser oder Graphit statt normalen Wassers?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> Neutron (Masse 1) mit $v$ trifft Kern (Masse $A$). Eindimensionaler elastischer Stoß:
+                $v' = v\,(1 - A)/(1 + A)$. Also $E'/E = v'^2/v^2 = \left(\frac{A-1}{A+1}\right)^2$.</p>
+              <p><strong>Teil b:</strong> $\ln(2 \cdot 10^6/0{,}025) = \ln(8 \cdot 10^7) = 18{,}2$. Wasserstoff: $\alpha = 0$, $\xi = 1$, 18 Stöße.
+                Deuterium: $\alpha = 1/9$, $\xi = 1 + \frac{(1/9)\ln(1/9)}{8/9} = 1 - 0{,}275 = 0{,}725$, 25 Stöße. Kohlenstoff: $\alpha = 0{,}716$,
+                $\xi = 1 + \frac{0{,}716 \cdot (-0{,}334)}{0{,}284} = 0{,}158$, 115 Stöße.</p>
+              <p><strong>Teil c:</strong> Normaler Wasserstoff fängt Neutronen merklich ein ($n + p \to \mathrm{d} + \gamma$); deshalb braucht ein Reaktor
+                mit leichtem Wasser angereichertes Uran. Deuterium und Kohlenstoff fangen fast nichts ein, der Reaktor läuft dann sogar mit
+                Natururan, braucht aber mehr Moderatorvolumen.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

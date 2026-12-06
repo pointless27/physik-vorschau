@@ -4,6 +4,97 @@
    Nach neuen/geänderten Themenseiten neu erzeugen:
      python -X utf8 werkzeuge/formelsammlung.py */
 var FORMELSAMMLUNG = {
+ "ableitung": {
+  "kaesten": [
+   {
+    "html": "<p>$f\\colon I \\to \\mathbb R$ (oder $\\mathbb C$) heißt\n<strong>differenzierbar in</strong> $x_0 \\in I$, wenn der Grenzwert\n$$ f'(x_0) = \\lim_{x\\to x_0}\\frac{f(x) - f(x_0)}{x - x_0} = \\lim_{h\\to 0}\\frac{f(x_0 + h) - f(x_0)}{h} $$\nexistiert. $f'(x_0)$ heißt <strong>Ableitung</strong>, der Bruch\n<strong>Differenzenquotient</strong>. Ist $f$ in jedem Punkt von\n$I$ differenzierbar, heißt $f$ differenzierbar und\n$f'\\colon I \\to \\mathbb R$ die Ableitungsfunktion.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Ist $f$ in $x_0$ differenzierbar, so ist $f$ in $x_0$ stetig.\nDie Umkehrung ist falsch.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz"
+   },
+   {
+    "html": "<p>$f$ ist genau dann in $x_0$ differenzierbar mit\n$f'(x_0) = a$, wenn\n$$ f(x) = f(x_0) + a\\,(x - x_0) + r(x) \\quad\\text{mit}\\quad \\lim_{x\\to x_0}\\frac{r(x)}{|x - x_0|} = 0 . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Linearisierung)"
+   },
+   {
+    "html": "<p>Sind $f$ und $g$ in $x_0$ differenzierbar und $c$ eine\nKonstante, so gilt dort\n$$ (f + g)' = f' + g', \\quad (cf)' = cf', \\quad (fg)' = f'g + fg', \\quad \\Bigl(\\frac fg\\Bigr)' = \\frac{f'g - fg'}{g^2}\\ (g(x_0) \\ne 0) . $$\n<strong>Kettenregel:</strong> Ist $g$ in $x_0$ und $f$ in\n$g(x_0)$ differenzierbar, so ist\n$(f\\circ g)'(x_0) = f'\\bigl(g(x_0)\\bigr)\\,g'(x_0)$.</p>",
+    "tab": "vertiefung",
+    "titel": "Rechenregeln"
+   },
+   {
+    "html": "<p>Ist $f$ auf $I$ stetig und streng monoton, in $x_0$\ndifferenzierbar und $f'(x_0) \\ne 0$, so ist $f^{-1}$ in\n$y_0 = f(x_0)$ differenzierbar mit\n$$ (f^{-1})'(y_0) = \\frac{1}{f'(x_0)} = \\frac{1}{f'\\bigl(f^{-1}(y_0)\\bigr)} . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Ableitung der Umkehrfunktion"
+   },
+   {
+    "html": "<p>Hat $f$ auf einem <em>offenen</em> Intervall in $x_0$ ein lokales\nExtremum und ist dort differenzierbar, so gilt $f'(x_0) = 0$.</p>",
+    "tab": "vertiefung",
+    "titel": "Notwendige Bedingung"
+   },
+   {
+    "html": "<p>Ist $f\\colon [a, b] \\to \\mathbb R$ stetig und auf $(a, b)$\ndifferenzierbar, so gibt es ein $\\xi \\in (a, b)$ mit\n$$ \\frac{f(b) - f(a)}{b - a} = f'(\\xi) . $$\nSonderfall $f(a) = f(b)$: <strong>Satz von Rolle</strong>,\n$f'(\\xi) = 0$.</p>",
+    "tab": "vertiefung",
+    "titel": "Mittelwertsatz"
+   },
+   {
+    "html": "<p>Seien $f, g$ auf $(a, b)$ differenzierbar, $g' \\ne 0$, und gelte\nentweder $f(x) \\to 0$ und $g(x) \\to 0$ oder $|g(x)| \\to \\infty$\nfür $x \\to a$. Existiert\n$L = \\lim_{x\\to a}\\frac{f'(x)}{g'(x)}$ (auch $\\pm\\infty$), so ist\n$$ \\lim_{x\\to a}\\frac{f(x)}{g(x)} = L . $$\nDasselbe gilt für $x \\to b$ und für $a = -\\infty$ bzw.\n$b = \\infty$.</p>",
+    "tab": "vertiefung",
+    "titel": "Regel von de l'Hospital"
+   },
+   {
+    "html": "<p>Die Ableitung ist der Grenzwert des Differenzenquotienten,\ngleichwertig die Steigung der besten linearen Näherung;\ndifferenzierbar impliziert stetig. Summen-, Produkt-, Quotienten-\nund Kettenregel sowie die Umkehrregel liefern alle elementaren\nAbleitungen. An inneren Extremstellen ist $f' = 0$. Der\nMittelwertsatz verbindet $f'$ mit dem Verlauf von $f$\n(Monotonie, Konstanz, Abschätzungen) und begründet die Regel von\nde l'Hospital. Die Klassen $C^n$ sind echt ineinander\ngeschachtelt.</p>",
+    "tab": "vertiefung",
+    "titel": "Zusammenfassung"
+   }
+  ],
+  "symbole": {
+   "A": "Amplitude",
+   "C": "Klasse der stetig differenzierbaren Funktionen",
+   "F": "Kraft",
+   "I": "Intervall",
+   "L": "Grenzwert des Quotienten der Ableitungen",
+   "N": "Zahl der noch nicht zerfallenen Kerne",
+   "N_0": "Anfangszahl der Kerne",
+   "P": "Leistung",
+   "R": "Lastwiderstand",
+   "R_i": "Innenwiderstand",
+   "T": "Temperatur",
+   "U_0": "Quellenspannung",
+   "V": "potentielle Energie",
+   "V_0": "Tiefe der Potentialmulde",
+   "a": "linker Intervallrand",
+   "b": "rechter Intervallrand",
+   "c": "Konstante",
+   "e": "Eulersche Zahl 2,718…",
+   "f": "Funktion",
+   "g": "zweite Funktion bzw. Fallbeschleunigung",
+   "h": "kleine Schrittweite",
+   "k": "Summationsindex bzw. Federkonstante",
+   "m": "Masse",
+   "n": "natürliche Zahl (Exponent)",
+   "r": "Restfehler der linearen Näherung",
+   "r_0": "Gleichgewichtsabstand",
+   "s": "zurückgelegter Weg",
+   "t": "Zeit",
+   "t_0": "betrachteter Zeitpunkt",
+   "v": "Geschwindigkeit",
+   "x": "Stelle bzw. Ort",
+   "x_0": "betrachtete Stelle",
+   "y": "Stelle im Bildbereich",
+   "y_0": "Bild der Stelle x₀",
+   "α": "reeller Exponent",
+   "ν": "Frequenz",
+   "ξ": "Zwischenstelle aus dem Mittelwertsatz",
+   "π": "Kreiszahl 3,14…",
+   "τ": "Zeitkonstante bzw. Zeitpunkt",
+   "ω": "Kreisfrequenz"
+  }
+ },
  "alkaliatome": {
   "kaesten": [
    {
@@ -401,6 +492,79 @@ var FORMELSAMMLUNG = {
    "ϑ": "Polarwinkel"
   }
  },
+ "baender": {
+  "kaesten": [
+   {
+    "html": "<p>Die Eigenfunktionen eines Elektrons im gitterperiodischen Potential sind Bloch-Funktionen,\n$$ \\psi_{n\\vec k}(\\vec r) = u_{n\\vec k}(\\vec r)\\,\\mathrm{e}^{\\mathrm{i}\\vec k\\cdot\\vec r}, \\qquad u_{n\\vec k}(\\vec r + \\vec R) = u_{n\\vec k}(\\vec r) . $$\nGleichwertig: $\\psi_{n\\vec k}(\\vec r + \\vec R) = \\mathrm{e}^{\\mathrm{i}\\vec k\\cdot\\vec R}\\,\\psi_{n\\vec k}(\\vec r)$.</p>",
+    "tab": "vertiefung",
+    "titel": "Bloch-Theorem"
+   },
+   {
+    "html": "<p>$$ E_{s,a} = E^0_{g/2} \\mp |V_g|, \\qquad \\Delta E = E_a - E_s = 2\\,|V_g| $$</p>\n<p>Am Rand der Brillouin-Zone öffnet das Gitterpotential eine Lücke, deren Breite das Doppelte des zugehörigen Fourier-Koeffizienten ist. Die\nBänder laufen waagerecht in den Zonenrand ein.</p>",
+    "tab": "vertiefung",
+    "titel": "Bandlücke quasifreier Elektronen"
+   }
+  ],
+  "symbole": {
+   "C_k": "Entwicklungskoeffizient der ebenen Welle zum Wellenvektor k",
+   "C_k′": "Entwicklungskoeffizient der ebenen Welle zum Wellenvektor k′",
+   "C_k−G": "Entwicklungskoeffizient der ebenen Welle zum Wellenvektor k − G",
+   "C_k−G′": "Entwicklungskoeffizient der ebenen Welle zum Wellenvektor k − G′",
+   "C_k−g": "Entwicklungskoeffizient der ebenen Welle zum Wellenvektor k − g",
+   "E": "Energie",
+   "E_a": "Energie der antisymmetrischen stehenden Welle (oberer Bandrand)",
+   "E_g": "Bandlücke (Energie zwischen Valenz- und Leitungsband)",
+   "E_g/2": "Energie des freien Elektrons am Zonenrand",
+   "E_k": "Energie des freien Elektrons mit Wellenvektor k",
+   "E_k−g": "Energie des freien Elektrons mit Wellenvektor k − g",
+   "E_n": "Energie im n-ten Band",
+   "E_s": "Energie der symmetrischen stehenden Welle (unterer Bandrand)",
+   "F": "äußere Kraft",
+   "G": "reziproker Gittervektor",
+   "H": "Hamilton-Operator",
+   "L": "Länge der Kette bzw. Kantenlänge des Kristalls",
+   "N": "Zahl der Elementarzellen (Atome)",
+   "R": "Gittervektor",
+   "T": "Temperatur",
+   "T_B": "Periode der Bloch-Oszillation",
+   "T_R": "Translationsoperator um den Gittervektor R",
+   "V": "potentielle Energie des Gitters",
+   "V_G": "Fourier-Koeffizient des Gitterpotentials",
+   "V_g": "Fourier-Koeffizient zum kleinsten reziproken Gittervektor",
+   "a": "Gitterkonstante",
+   "c": "Lichtgeschwindigkeit",
+   "e": "Elementarladung; in Exponenten Eulersche Zahl",
+   "f": "Frequenz des Lichts",
+   "g": "kleinster reziproker Gittervektor 2π/a",
+   "h": "Plancksches Wirkungsquantum",
+   "i": "imaginäre Einheit",
+   "k": "Wellenvektor bzw. Wellenzahl (Kristallimpuls ħk)",
+   "k_B": "Boltzmann-Konstante",
+   "m": "Masse",
+   "m_e": "Masse des freien Elektrons",
+   "n": "Bandindex; bei Abzählungen ganze Zahl",
+   "q": "Abstand des Wellenvektors vom Zonenrand",
+   "r": "Ortsvektor",
+   "t": "Hüpfintegral (Überlapp benachbarter Atomorbitale); bei Bewegung: Zeit",
+   "u": "gitterperiodischer Anteil der Bloch-Funktion",
+   "u_k": "gitterperiodischer Anteil der Bloch-Funktion",
+   "u_nk": "gitterperiodischer Anteil der Bloch-Funktion im Band n",
+   "v": "Geschwindigkeit",
+   "v_g": "Gruppengeschwindigkeit",
+   "x": "Ort entlang der Kette",
+   "z": "Zahl der Valenzelektronen pro Elementarzelle",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "ε_0": "Mitte des Bandes (verschobenes Atomniveau)",
+   "λ": "Wellenlänge",
+   "μ": "Vorsilbe Mikro, ein Millionstel",
+   "π": "Kreiszahl",
+   "τ": "Stoßzeit",
+   "φ": "Atomorbital",
+   "ψ": "Wellenfunktion (Bloch-Funktion)",
+   "ψ_a": "antisymmetrische stehende Welle am Zonenrand",
+   "ψ_s": "symmetrische stehende Welle am Zonenrand"
+  }
+ },
  "beugung": {
   "kaesten": [
    {
@@ -478,6 +642,7 @@ var FORMELSAMMLUNG = {
    "b": "Integrationskonstante (Ort bei t = 0)",
    "c": "Reibungskonstante des Luftwiderstands (Einheit 1/s)",
    "d": "Höhe der untersten Kugel über dem Boden",
+   "e": "Eulersche Zahl",
    "g": "Fallbeschleunigung",
    "h": "Fallhöhe",
    "r": "Ortsvektor",
@@ -574,9 +739,75 @@ var FORMELSAMMLUNG = {
    "z_A": "Höhe des Affen",
    "z_G": "Höhe des Geschosses",
    "z_max": "Scheitelhöhe",
-   "α": "Vorhaltewinkel gegen die Strömung",
    "β": "Aufprallwinkel gegen die Waagerechte",
    "φ": "Abwurfwinkel gegen die Waagerechte"
+  }
+ },
+ "bindungsenergie": {
+  "kaesten": [
+   {
+    "html": "<p>$$ B(Z, A) = a_V A - a_S A^{2/3} - a_C \\frac{Z(Z - 1)}{A^{1/3}} - a_A \\frac{(N - Z)^2}{A} + \\delta $$</p>\n<p>$a_V = 15{,}7\\,\\mathrm{MeV}$, $a_S = 17{,}7\\,\\mathrm{MeV}$, $a_C = 0{,}71\\,\\mathrm{MeV}$, $a_A = 23{,}4\\,\\mathrm{MeV}$,\n$a_P = 11{,}2\\,\\mathrm{MeV}$. Für $A \\ge 16$ weicht $B/A$ meist um weniger als $0{,}1\\,\\mathrm{MeV}$ von den Messwerten ab.</p>",
+    "tab": "vertiefung",
+    "titel": "Bethe-Weizsäcker-Formel"
+   }
+  ],
+  "symbole": {
+   "A": "Massenzahl (Zahl der Nukleonen)",
+   "B": "Bindungsenergie des Kerns (positiv)",
+   "E": "Energie",
+   "E_C": "Coulomb-Energie",
+   "E_F": "Fermi-Energie",
+   "E_S": "Oberflächenenergie",
+   "J": "Kernspin (Gesamtdrehimpuls-Quantenzahl)",
+   "N": "Neutronenzahl",
+   "Q": "Q-Wert: bei einer Reaktion frei werdende Energie",
+   "R": "Kernradius; R_nl: Radialteil der Wellenfunktion",
+   "S": "Separationsenergie des letzten Nukleons",
+   "S_2n": "Zwei-Neutronen-Separationsenergie",
+   "S_n": "Neutronen-Separationsenergie",
+   "S_p": "Protonen-Separationsenergie",
+   "V": "Volumen; als Funktion von r: Potential",
+   "V_0": "Tiefe des Kernpotentials",
+   "Y_lm": "Kugelflächenfunktion",
+   "Z": "Ordnungszahl (Zahl der Protonen)",
+   "Z_0": "Protonenzahl des stabilsten Isobars",
+   "a": "Randbreite des Woods-Saxon-Potentials",
+   "a_A": "Koeffizient des Asymmetrieterms",
+   "a_C": "Koeffizient des Coulomb-Terms",
+   "a_P": "Koeffizient des Paarungsterms",
+   "a_S": "Koeffizient des Oberflächenterms",
+   "a_V": "Koeffizient des Volumenterms",
+   "c": "Lichtgeschwindigkeit",
+   "e": "Elementarladung; in Exponenten Eulersche Zahl",
+   "i_13/2": "Orbital 1i (Bahndrehimpuls l = 6) mit j = 13/2",
+   "j": "Gesamtdrehimpuls-Quantenzahl eines Nukleons",
+   "l": "Bahndrehimpuls-Quantenzahl",
+   "m": "Masse eines Kerns",
+   "m_A": "Masse des neutralen Atoms",
+   "m_H": "Masse des Wasserstoffatoms",
+   "m_N": "Masse eines Nukleons",
+   "m_e": "Masse des Elektrons",
+   "m_n": "Masse des Neutrons",
+   "m_p": "Masse des Protons",
+   "n": "Hauptquantenzahl (Zahl der Knoten + 1)",
+   "p": "Impuls",
+   "p_F": "Fermi-Impuls",
+   "q": "Ladung des Ions",
+   "r": "Abstand vom Kernmittelpunkt",
+   "r_0": "Radiuskonstante (rund 1,2 fm)",
+   "s": "Spin eines Nukleons",
+   "u": "atomare Masseneinheit",
+   "v": "Geschwindigkeit",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "γ": "Photon (Gammaquant)",
+   "δ": "Paarungsterm",
+   "ε": "Verformungsparameter",
+   "ν_e": "Elektron-Neutrino (mit Strich: Antineutrino)",
+   "π": "Parität; sonst Kreiszahl",
+   "ρ": "Bahnradius im Magnetfeld",
+   "φ": "Azimutwinkel (Kugelkoordinaten)",
+   "ω": "Kreisfrequenz des Oszillators",
+   "ϑ": "Polarwinkel (Kugelkoordinaten)"
   }
  },
  "bindungstypen": {
@@ -769,6 +1000,124 @@ var FORMELSAMMLUNG = {
    "ρ": "Raumladungsdichte",
    "σ": "Flächenladungsdichte",
    "φ": "Azimutwinkel um die Senkrechte"
+  }
+ },
+ "dgl-physik": {
+  "kaesten": [
+   {
+    "html": "$$ \\frac{\\mathrm{d}N}{\\mathrm{d}t} = -\\lambda N \\quad\\Longrightarrow\\quad N(t) = N_0\\,\\mathrm{e}^{-\\lambda t} $$\n$$ x(t) = x_\\text{h}(t) + x_\\text{p}(t) $$\n$$ \\ddot x + 2\\gamma\\dot x + \\omega_0^2\\, x = 0, \\qquad \\lambda_{1,2} = -\\gamma \\pm \\sqrt{\\gamma^2 - \\omega_0^2} $$\n$$ \\text{Schwingfall:} \\quad x(t) = A\\,\\mathrm{e}^{-\\gamma t}\\cos(\\omega_\\text{d} t + \\varphi), \\qquad \\omega_\\text{d} = \\sqrt{\\omega_0^2 - \\gamma^2} $$\n$$ A(\\Omega) = \\frac{F_0/m}{\\sqrt{\\left(\\omega_0^2 - \\Omega^2\\right)^2 + 4\\gamma^2\\Omega^2}} $$",
+    "tab": "verstehen",
+    "titel": "Die wichtigsten Lösungen"
+   }
+  ],
+  "symbole": {
+   "A": "Amplitude",
+   "B": "zweiter Koeffizient im Ansatz",
+   "C": "Integrationskonstante",
+   "C_1": "erste Integrationskonstante",
+   "C_2": "zweite Integrationskonstante",
+   "F": "Kraft",
+   "F_0": "Amplitude der antreibenden Kraft",
+   "F_R": "Reibungskraft",
+   "N": "Zahl der noch nicht zerfallenen Kerne",
+   "N_0": "Zahl der Kerne am Anfang",
+   "R": "elektrischer Widerstand",
+   "T": "Temperatur",
+   "T_0": "Anfangstemperatur",
+   "T_U": "Umgebungstemperatur",
+   "U": "Spannung am Kondensator",
+   "U_0": "Spannung der Batterie",
+   "b": "Reibungskoeffizient (Reibungskraft pro Geschwindigkeit)",
+   "c_1": "erste Konstante der allgemeinen Lösung",
+   "c_2": "zweite Konstante der allgemeinen Lösung",
+   "e": "Eulersche Zahl",
+   "f": "rechte Seite der DGL (Störglied)",
+   "g": "Fallbeschleunigung 9,81 m/s²",
+   "h": "Faktor der rechten Seite, der nur von t abhängt",
+   "i": "imaginäre Einheit, i² = −1",
+   "k": "Federkonstante",
+   "m": "Masse",
+   "n": "Nummer des Schritts bzw. Ordnung der DGL",
+   "p": "Faktor der rechten Seite, der nur von x abhängt",
+   "r": "Radius des Tröpfchens",
+   "t": "Zeit",
+   "t_1/2": "Halbwertszeit",
+   "u": "Abstand zur Umgebungstemperatur",
+   "v": "Geschwindigkeit",
+   "v_0": "Anfangsgeschwindigkeit",
+   "v_∞": "Endgeschwindigkeit",
+   "x": "gesuchte Funktion, meist die Auslenkung",
+   "x_0": "Anfangswert von x",
+   "x_h": "allgemeine Lösung der homogenen Gleichung",
+   "x_n": "Näherungswert nach n Euler-Schritten",
+   "x_p": "partikuläre Lösung (eine Lösung der vollen Gleichung)",
+   "z": "Höhe (z-Achse nach oben)",
+   "z_0": "Anfangshöhe",
+   "Ω": "Kreisfrequenz des Antriebs",
+   "γ": "Abklingkonstante, γ = b/(2m)",
+   "η": "Viskosität der Luft",
+   "λ": "Zerfallskonstante bzw. Exponent im Exponentialansatz",
+   "λ_1": "erste Lösung der charakteristischen Gleichung",
+   "λ_2": "zweite Lösung der charakteristischen Gleichung",
+   "μ": "Vorsilbe Mikro, ein Millionstel",
+   "π": "Kreiszahl 3,14159…",
+   "τ": "Zeitkonstante",
+   "φ": "Phase",
+   "ω_0": "Eigenkreisfrequenz ohne Dämpfung",
+   "ω_d": "Kreisfrequenz der gedämpften Schwingung"
+  }
+ },
+ "differentialoperatoren": {
+  "kaesten": [
+   {
+    "html": "$$ \\operatorname{grad} f = \\nabla f = \\frac{\\partial f}{\\partial x}\\,\\hat e_x + \\frac{\\partial f}{\\partial y}\\,\\hat e_y + \\frac{\\partial f}{\\partial z}\\,\\hat e_z, \\qquad \\vec F = -\\nabla V $$\n$$ \\operatorname{div}\\vec F = \\nabla\\cdot\\vec F = \\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y} + \\frac{\\partial F_z}{\\partial z} $$\n$$ \\operatorname{rot}\\vec F = \\nabla\\times\\vec F = \\begin{pmatrix} \\partial F_z/\\partial y - \\partial F_y/\\partial z \\\\ \\partial F_x/\\partial z - \\partial F_z/\\partial x \\\\ \\partial F_y/\\partial x - \\partial F_x/\\partial y \\end{pmatrix} $$\n$$ \\Delta f = \\nabla\\cdot\\nabla f = \\frac{\\partial^2 f}{\\partial x^2} + \\frac{\\partial^2 f}{\\partial y^2} + \\frac{\\partial^2 f}{\\partial z^2} $$\n$$ \\nabla\\times(\\nabla f) = \\vec 0, \\qquad \\nabla\\cdot(\\nabla\\times\\vec F) = 0 $$",
+    "tab": "verstehen",
+    "titel": "Gradient, Divergenz, Rotation"
+   }
+  ],
+  "symbole": {
+   "B": "magnetische Flussdichte",
+   "C": "beliebige Konstante",
+   "D": "Temperaturleitfähigkeit",
+   "E": "elektrisches Feld",
+   "F": "Vektorfeld (z. B. Kraft)",
+   "F_x": "x-Komponente des Feldes F",
+   "F_y": "y-Komponente des Feldes F",
+   "F_z": "z-Komponente des Feldes F",
+   "G": "zweites Vektorfeld bzw. Gravitationskonstante",
+   "M": "Masse des anziehenden Körpers",
+   "P": "betrachteter Punkt",
+   "T": "Temperatur",
+   "V": "potentielle Energie (Potential)",
+   "a": "Halbachse des Hügels in x-Richtung bzw. beliebiger Vektor",
+   "b": "Halbachse des Hügels in y-Richtung bzw. beliebiger Vektor",
+   "c": "beliebiger Vektor",
+   "d": "kleiner Abstand",
+   "e": "Eulersche Zahl",
+   "e_r": "Einheitsvektor vom Ursprung weg",
+   "e_x": "Einheitsvektor in x-Richtung",
+   "e_y": "Einheitsvektor in y-Richtung",
+   "e_z": "Einheitsvektor in z-Richtung",
+   "f": "Skalarfeld (eine Zahl an jedem Ort)",
+   "g": "zweites Skalarfeld",
+   "h": "Höhe des Geländes",
+   "j": "Stromdichte",
+   "m": "Masse des angezogenen Körpers",
+   "n": "Einheitsvektor der gewählten Richtung",
+   "p": "Druck",
+   "r": "Ortsvektor; ohne Pfeil: Abstand vom Ursprung",
+   "s": "zurückgelegte Strecke",
+   "t": "Zeit",
+   "v": "Geschwindigkeit (Strömungsfeld)",
+   "x": "x-Koordinate",
+   "y": "y-Koordinate",
+   "z": "z-Koordinate",
+   "α": "Winkel zwischen Gradient und gewählter Richtung",
+   "ε_0": "elektrische Feldkonstante",
+   "μ_0": "magnetische Feldkonstante",
+   "π": "Kreiszahl 3,14159…",
+   "ρ": "Ladungs- bzw. Massendichte",
+   "ω": "Winkelgeschwindigkeit"
   }
  },
  "dipolstrahlung": {
@@ -1006,7 +1355,7 @@ var FORMELSAMMLUNG = {
     "titel": "Steinerscher Satz"
    },
    {
-    "html": "<p>Wirkt kein äußeres Drehmoment ($\\vec{D} = 0$), so ist der\nGesamtdrehimpuls konstant: $\\vec{L} = \\text{const}$ – genau wie\n$\\vec{p} = \\text{const}$ bei $\\vec{F} = 0$. Bei fester Achse heißt\ndas $I_1 \\omega_1 = I_2 \\omega_2$.</p>",
+    "html": "<p>Wirkt kein äußeres Drehmoment ($\\vec{D} = 0$), so ist der\nGesamtdrehimpuls konstant: $\\vec{L} = \\text{const}$, genau wie\n$\\vec{p} = \\text{const}$ bei $\\vec{F} = 0$. Bei fester Achse heißt\ndas $I_1 \\omega_1 = I_2 \\omega_2$.</p>",
     "tab": "vertiefung",
     "titel": "Drehimpulserhaltung"
    }
@@ -1310,6 +1659,7 @@ var FORMELSAMMLUNG = {
    "ε_∥": "Dehnung in Zugrichtung",
    "ε_⊥": "Dehnung quer zur Zugrichtung",
    "κ": "Kompressibilität (Kehrwert des Kompressionsmoduls)",
+   "μ": "Vorsilbe Mikro, ein Millionstel",
    "ν": "Poissonzahl (Querkontraktionszahl)",
    "π": "Kreiszahl π ≈ 3,14159",
    "ρ": "Dichte",
@@ -1354,6 +1704,85 @@ var FORMELSAMMLUNG = {
    "ρ_0": "Ladungsdichte im Zentrum bzw. Konstante der Ladungsdichte",
    "σ": "Flächenladungsdichte",
    "φ": "Potential"
+  }
+ },
+ "elektronengas": {
+  "kaesten": [
+   {
+    "html": "<p>$$ k_F = \\left(3\\pi^2 n\\right)^{1/3}, \\qquad E_F = \\frac{\\hbar^2 k_F^2}{2m_e} = \\frac{\\hbar^2}{2m_e}\\left(3\\pi^2 n\\right)^{2/3},\n\\qquad v_F = \\frac{\\hbar k_F}{m_e}, \\qquad T_F = \\frac{E_F}{k_B} $$</p>\n<p>Die <strong>Fermi-Energie</strong> ist die Energie des höchsten besetzten Zustands bei $T = 0$.</p>",
+    "tab": "vertiefung",
+    "titel": "Fermi-Größen"
+   },
+   {
+    "html": "<p>$$ c_V = \\gamma\\,T, \\qquad \\gamma = \\frac{\\pi^2}{3}\\,D(E_F)\\,k_B^2 \\qquad\\Longrightarrow\\qquad\nc_V = \\frac{\\pi^2}{2}\\,\\frac{T}{T_F}\\,nk_B = \\frac{\\pi^2}{3}\\,\\frac{T}{T_F}\\cdot\\frac32\\,nk_B $$</p>\n<p>Gegenüber dem klassischen Wert $\\tfrac32 nk_B$ ist sie um den Faktor $\\tfrac{\\pi^2}{3}\\,T/T_F$ verkleinert. Sie misst die Zustandsdichte an\nder Fermi-Kante.</p>",
+    "tab": "vertiefung",
+    "titel": "Wärmekapazität des Elektronengases"
+   },
+   {
+    "html": "<p>$$ \\frac{\\kappa}{\\sigma} = L_0\\,T, \\qquad L_0 = \\frac{\\pi^2}{3}\\left(\\frac{k_B}{e}\\right)^2 = 2{,}44 \\cdot 10^{-8}\\,\\mathrm{W\\,\\Omega/K^2} $$</p>\n<p>Gute elektrische Leiter sind gute Wärmeleiter, und das Verhältnis ist für alle Metalle gleich.</p>",
+    "tab": "vertiefung",
+    "titel": "Wiedemann-Franz-Gesetz"
+   }
+  ],
+  "symbole": {
+   "B": "Kompressionsmodul",
+   "C": "Wärmekapazität pro Mol",
+   "C_el": "Wärmekapazität der Leitungselektronen",
+   "D": "Zustandsdichte pro Volumen und Energieintervall",
+   "E": "Energie eines Elektrons; bei Strom und Feld: elektrische Feldstärke",
+   "E_F": "Fermi-Energie",
+   "E_kin": "kinetische Energie",
+   "F": "freie Energie",
+   "L": "Kantenlänge des Kristallwürfels",
+   "L_0": "Lorenz-Zahl",
+   "N": "Zahl der Leitungselektronen",
+   "R": "allgemeine Gaskonstante",
+   "R_H": "Hall-Koeffizient",
+   "S_k": "Zahl der Zustände pro Volumen im k-Raum",
+   "T": "Temperatur",
+   "T_F": "Fermi-Temperatur",
+   "U": "innere Energie",
+   "V": "Volumen des Kristalls",
+   "W": "Tiefe des Potentialtopfs (Boden des Bandes bis Vakuumniveau)",
+   "a": "Gitterkonstante",
+   "c_V": "Wärmekapazität pro Volumen",
+   "e": "Elementarladung; in Exponenten Eulersche Zahl",
+   "f": "Fermi-Dirac-Verteilung (Besetzungswahrscheinlichkeit)",
+   "h": "Plancksches Wirkungsquantum",
+   "j": "Stromdichte",
+   "k": "Wellenvektor bzw. Wellenzahl",
+   "k_B": "Boltzmann-Konstante",
+   "k_F": "Fermi-Wellenzahl (Radius der Fermi-Kugel)",
+   "k_i": "Komponente des Wellenvektors",
+   "l": "mittlere freie Weglänge",
+   "m": "Masse",
+   "m_e": "Masse des Elektrons",
+   "n": "Elektronendichte (Zahl pro Volumen)",
+   "n_2": "Elektronendichte pro Fläche",
+   "n_i": "ganze Zahl (Abzählung der Wellenvektoren)",
+   "p": "Druck",
+   "r": "Ortsvektor",
+   "t": "Zeit",
+   "u": "Energiedichte (innere Energie pro Volumen)",
+   "v": "Geschwindigkeit",
+   "v_D": "Driftgeschwindigkeit",
+   "v_F": "Fermi-Geschwindigkeit",
+   "v_th": "mittlere thermische Geschwindigkeit (klassisch)",
+   "x": "Ortskoordinate; in der Wärmekapazität dimensionslose Energie (E − μ)/k_BT",
+   "y": "Ortskoordinate",
+   "z": "Zahl der Leitungselektronen pro Atom",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "β": "Koeffizient des T³-Gesetzes der Phononen",
+   "γ": "Sommerfeld-Koeffizient",
+   "δ": "kleine Verschiebung",
+   "κ": "Wärmeleitfähigkeit",
+   "λ_F": "Fermi-Wellenlänge",
+   "μ": "chemisches Potential; vor Einheiten: Mikro",
+   "π": "Kreiszahl",
+   "ρ": "spezifischer Widerstand",
+   "σ": "elektrische Leitfähigkeit",
+   "τ": "Stoßzeit (mittlere Zeit zwischen zwei Stößen)",
+   "ψ": "Wellenfunktion"
   }
  },
  "em-wellen": {
@@ -1653,6 +2082,116 @@ var FORMELSAMMLUNG = {
    "ψ": "Wellenfunktion"
   }
  },
+ "folgen-reihen": {
+  "kaesten": [
+   {
+    "html": "<p>$(a_n)$ <strong>konvergiert</strong> gegen $a \\in \\mathbb R$,\nwenn es zu jedem $\\varepsilon \\gt 0$ ein $n_0 \\in \\mathbb N$ gibt\nmit $|a_n - a| \\lt \\varepsilon$ für alle $n \\ge n_0$. Man schreibt\n$\\lim_{n\\to\\infty} a_n = a$ oder $a_n \\to a$. Eine Folge, die\ngegen keine Zahl konvergiert, heißt <strong>divergent</strong>.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Aus $a_n \\to a$ und $b_n \\to b$ folgt\n$a_n \\pm b_n \\to a \\pm b$, $a_n b_n \\to ab$, $|a_n| \\to |a|$ und,\nfalls $b \\ne 0$ und alle $b_n \\ne 0$, $\\frac{a_n}{b_n} \\to \\frac ab$.\nAus $a_n \\le b_n$ für fast alle $n$ folgt $a \\le b$.\n<strong>Sandwich:</strong> Ist $a_n \\le c_n \\le b_n$ und\n$a = b$, so konvergiert auch $c_n$ gegen $a$.</p>",
+    "tab": "vertiefung",
+    "titel": "Grenzwertsätze"
+   },
+   {
+    "html": "<p>Die Folgen $a_n = \\bigl(1 + \\frac1n\\bigr)^n$ und\n$b_n = \\sum_{k=0}^{n} \\frac{1}{k!}$ wachsen streng, sind durch\n$3$ beschränkt und haben denselben Grenzwert, die\n<strong>Eulersche Zahl</strong></p>\n$$ \\mathrm e = \\lim_{n\\to\\infty}\\Bigl(1 + \\frac1n\\Bigr)^n = \\sum_{k=0}^{\\infty}\\frac{1}{k!} = 2{,}718281828\\ldots $$",
+    "tab": "vertiefung",
+    "titel": "Satz und Definition"
+   },
+   {
+    "html": "<p>$(a_n)$ heißt <strong>Cauchy-Folge</strong>, wenn es zu jedem\n$\\varepsilon \\gt 0$ ein $n_0$ gibt mit $|a_n - a_m| \\lt \\varepsilon$\nfür alle $n, m \\ge n_0$. Eine reelle Folge konvergiert genau dann,\nwenn sie eine Cauchy-Folge ist.</p>",
+    "tab": "vertiefung",
+    "titel": "Cauchy-Kriterium"
+   },
+   {
+    "html": "<p>Konvergiert $\\sum a_k$, so ist $(a_k)$ eine Nullfolge. Die\nUmkehrung ist falsch.</p>",
+    "tab": "vertiefung",
+    "titel": "Notwendiges Kriterium"
+   },
+   {
+    "html": "<p><strong>Majorante:</strong> Ist $|a_k| \\le b_k$ für fast alle\n$k$ und konvergiert $\\sum b_k$, so konvergiert $\\sum a_k$ absolut.\n<strong>Minorante:</strong> Ist $a_k \\ge b_k \\ge 0$ und divergiert\n$\\sum b_k$, so divergiert $\\sum a_k$.</p>",
+    "tab": "vertiefung",
+    "titel": "Vergleichskriterien"
+   },
+   {
+    "html": "<p>Sei $\\alpha = \\limsup \\sqrt[k]{|a_k|}$. Für $\\alpha \\lt 1$\nkonvergiert $\\sum a_k$ absolut, für $\\alpha \\gt 1$ divergiert sie.\nEbenso: Ist $\\bigl|\\frac{a_{k+1}}{a_k}\\bigr| \\le q \\lt 1$ für fast\nalle $k$, konvergiert die Reihe absolut; ist der Quotient fast\nimmer $\\ge 1$, divergiert sie. Bei $\\alpha = 1$ bzw. Quotient\ngegen 1 ist keine Aussage möglich.</p>",
+    "tab": "vertiefung",
+    "titel": "Wurzel- und Quotientenkriterium"
+   },
+   {
+    "html": "<p>Ist $(a_k)$ eine monoton fallende Nullfolge, so konvergiert\n$\\sum (-1)^{k+1} a_k$, und der Fehler nach $n$ Gliedern ist höchstens\ndas erste weggelassene Glied: $|s - s_n| \\le a_{n+1}$.</p>",
+    "tab": "vertiefung",
+    "titel": "Leibniz-Kriterium"
+   },
+   {
+    "html": "<p>Eine absolut konvergente Reihe hat bei jeder Umordnung denselben\nWert. Ist eine Reihe dagegen konvergent, aber nicht absolut\nkonvergent, so gibt es zu jeder Zahl $S$ (auch $\\pm\\infty$) eine\nUmordnung mit dem Wert $S$.</p>",
+    "tab": "vertiefung",
+    "titel": "Riemannscher Umordnungssatz"
+   },
+   {
+    "html": "$$ \\exp(x + y) = \\exp(x)\\,\\exp(y), \\qquad \\exp(1) = \\mathrm e, \\qquad \\exp(x) = \\mathrm e^x . $$\n<p>Die letzte Gleichung folgt aus den ersten beiden direkt für\nrationale $x$; für alle reellen $x$ nimmt man sie als Definition\nvon $\\mathrm e^x$. Daraus folgen $\\exp(x) \\gt 0$ und $\\exp(-x) = 1/\\exp(x)$. Mit\nderselben Reihe definiert man $\\mathrm e^z$ für komplexe $z$,\nwas zur Eulerschen Formel führt.</p>",
+    "tab": "vertiefung",
+    "titel": "Exponentialfunktion"
+   },
+   {
+    "html": "<p>Konvergenz heißt: fast alle Glieder in jedem ε-Schlauch.\nWerkzeuge sind Grenzwertsätze, Sandwich, Monotoniekriterium,\nBolzano-Weierstraß und Cauchy-Kriterium. Eine Reihe konvergiert,\nwenn ihre Partialsummen konvergieren; $a_k \\to 0$ ist notwendig,\nnicht hinreichend. Vergleich mit $\\sum q^k$ und\n$\\sum 1/k^\\alpha$ (konvergent genau für $\\alpha \\gt 1$), Wurzel-\nund Quotientenkriterium, Leibniz für alternierende Reihen. Nur\nabsolut konvergente Reihen darf man umordnen.</p>",
+    "tab": "vertiefung",
+    "titel": "Merke"
+   }
+  ],
+  "symbole": {
+   "C": "Schranke",
+   "E": "Energie",
+   "H_30": "30. harmonische Zahl",
+   "H_31": "31. harmonische Zahl",
+   "H_n": "n-te harmonische Zahl 1 + 1/2 + … + 1/n",
+   "L": "Länge eines Buchs",
+   "N_0": "Anfangszahl der Kerne",
+   "N_n": "Zahl der Kerne nach n Halbwertszeiten",
+   "Q": "Ladung eines Ions",
+   "R": "Widerstand",
+   "S": "beliebiger Zielwert der Umordnung",
+   "T": "Gesamtzeit bis zur Ruhe",
+   "U_0": "Anfangsspannung",
+   "a": "Grenzwert einer Folge",
+   "a_k": "k-tes Glied einer Folge bzw. Reihe",
+   "a_m": "m-tes Glied einer Folge",
+   "a_n": "n-tes Glied einer Folge",
+   "b": "Grenzwert einer zweiten Folge",
+   "b_k": "k-tes Glied einer zweiten Reihe",
+   "b_n": "n-tes Glied einer zweiten Folge",
+   "c": "Lichtgeschwindigkeit",
+   "c_n": "n-tes Glied einer dritten Folge",
+   "d": "Abstand benachbarter Ionen",
+   "e": "Eulersche Zahl 2,718…",
+   "f": "Funktion, die die Rekursion festlegt",
+   "g": "Erdbeschleunigung",
+   "h": "Steighöhe",
+   "h_0": "Fallhöhe beim ersten Fall",
+   "h_k": "Steighöhe nach dem k-ten Aufprall",
+   "k": "Summationsindex",
+   "m": "Index (natürliche Zahl)",
+   "n": "Index (natürliche Zahl)",
+   "n_0": "Index, ab dem die Folge im ε-Schlauch bleibt",
+   "q": "Quotient der geometrischen Folge bzw. Reihe",
+   "r": "Stoßzahl (Verhältnis der Geschwindigkeiten nach und vor dem Aufprall)",
+   "s": "Gesamtweg",
+   "s_n": "n-te Partialsumme",
+   "t": "Zeit",
+   "t_0": "Fallzeit aus der Anfangshöhe",
+   "v": "Geschwindigkeit",
+   "x": "reelle Zahl",
+   "y": "reelle Zahl",
+   "z": "komplexe Zahl",
+   "α": "Exponent bzw. Grenzwert im Wurzelkriterium",
+   "ε": "beliebig kleine positive Zahl (Breite des Schlauchs)",
+   "ε_0": "elektrische Feldkonstante",
+   "π": "Kreiszahl 3,14…",
+   "τ": "Zeitkonstante",
+   "φ": "Auslenkwinkel des Pendels"
+  }
+ },
  "formalismus": {
   "kaesten": [
    {
@@ -1723,6 +2262,80 @@ var FORMELSAMMLUNG = {
    "χ": "Hilfszustandsvektor",
    "ψ": "Zustandsvektor oder Wellenfunktion",
    "ω": "Kreisfrequenz"
+  }
+ },
+ "funktionenfolgen": {
+  "kaesten": [
+   {
+    "html": "$$ r = \\frac{1}{\\limsup_{n\\to\\infty} \\sqrt[n]{|a_n|}} $$\n<p>mit $r = \\infty$, falls der Limes superior null ist, und $r = 0$,\nfalls die Folge $\\sqrt[n]{|a_n|}$ unbeschränkt ist. Für\n$|x - x_0| \\lt r$ konvergiert die Reihe absolut, für\n$|x - x_0| \\gt r$ divergiert sie.</p>",
+    "tab": "vertiefung",
+    "titel": "Konvergenzradius (Cauchy-Hadamard)"
+   },
+   {
+    "html": "$$ f(x) = \\sum_{n=0}^{\\infty} a_n (x - x_0)^n \\quad\\Longrightarrow\\quad\nf'(x) = \\sum_{n=1}^{\\infty} n\\,a_n (x - x_0)^{n-1} \\qquad (|x - x_0| \\lt r). $$\n<p>Die abgeleitete Reihe hat denselben Konvergenzradius $r$.</p>",
+    "tab": "vertiefung",
+    "titel": "Gliedweises Ableiten"
+   },
+   {
+    "html": "<p>Konvergiert $f_n$ lokal gleichmäßig gegen $f$ und sind alle $f_n$\nin $x_0$ stetig, so ist auch $f$ in $x_0$ stetig.</p>",
+    "tab": "vertiefung",
+    "titel": "Gleichmäßige Konvergenz und Stetigkeit"
+   },
+   {
+    "html": "<p>Sind die $f_n$ auf einem beschränkten Intervall stetig\ndifferenzierbar, konvergieren die Ableitungen $f_n'$ dort gleichmäßig\ngegen $g$ und konvergiert $f_n(x_0)$ an einer Stelle $x_0$, so\nkonvergiert $f_n$ gleichmäßig gegen eine differenzierbare Funktion\n$f$ mit $f' = g$.</p>",
+    "tab": "vertiefung",
+    "titel": "Grenzwert und Ableitung"
+   }
+  ],
+  "symbole": {
+   "D": "Definitionsbereich der Funktionenfolge",
+   "E_kin": "kinetische Energie",
+   "N": "Anzahl der noch nicht zerfallenen Kerne",
+   "N_0": "Anzahl der Kerne zur Zeit null",
+   "S_1": "Partialsumme",
+   "S_2": "Partialsumme",
+   "S_3": "Partialsumme",
+   "S_4": "Partialsumme",
+   "S_5": "Partialsumme",
+   "T": "Temperatur",
+   "a": "linke Intervallgrenze",
+   "a_0": "nullter Koeffizient, im Zerfallsbeispiel die Anfangszahl der Kerne",
+   "a_k": "Koeffizient der einen Reihe im Cauchy-Produkt",
+   "a_n": "Koeffizient des n-ten Gliedes der Potenzreihe",
+   "a_n+1": "Koeffizient des nächsten Gliedes",
+   "b": "rechte Intervallgrenze",
+   "b_n−k": "Koeffizient der anderen Reihe im Cauchy-Produkt",
+   "c": "Lichtgeschwindigkeit bzw. Konstante",
+   "c_n": "Koeffizient des Cauchy-Produkts bzw. Schranke im Weierstraß-Test",
+   "e": "Eulersche Zahl",
+   "f": "Grenzfunktion bzw. zu entwickelnde Funktion",
+   "f_n": "n-tes Glied der Funktionenfolge",
+   "g": "Ableitung der Potenzreihe, bzw. eine zweite Funktion",
+   "h": "Plancksches Wirkungsquantum",
+   "i": "imaginäre Einheit",
+   "k": "Laufindex",
+   "k_B": "Boltzmann-Konstante",
+   "m": "Masse",
+   "n": "Laufindex bzw. Gliedanzahl",
+   "r": "Konvergenzradius",
+   "t": "Zeit",
+   "u": "Hilfsvariable in der binomischen Reihe",
+   "v": "Geschwindigkeit",
+   "x": "Variable, hier die Stelle, an der die Funktion ausgewertet wird",
+   "x_0": "Entwicklungspunkt der Potenzreihe",
+   "x_k": "Folge von Stellen, die gegen x_0 strebt",
+   "y": "Hilfsvariable nach der Substitution",
+   "α": "Abstand vom Nullpunkt bei einem Teilintervall",
+   "α_n": "Nullfolge als Schranke für den Fehler",
+   "β": "Verhältnis v/c",
+   "γ": "Lorentzfaktor",
+   "ε": "beliebig kleine Toleranz",
+   "θ": "Auslenkwinkel des Pendels",
+   "λ": "Zerfallskonstante",
+   "ν": "Frequenz der Strahlung",
+   "π": "Kreiszahl",
+   "ρ": "Hilfsgröße für den Konvergenzradius (Limes superior)",
+   "ϱ": "Radius eines kleineren Kreises innerhalb des Konvergenzbereichs"
   }
  },
  "gekoppelte-schwingungen": {
@@ -1918,6 +2531,7 @@ var FORMELSAMMLUNG = {
    "y": "zweite Variable",
    "y_i": "neue Phasenraumvariable",
    "z": "Höhe (z-Achse nach oben)",
+   "ħ": "reduziertes Plancksches Wirkungsquantum h/2π",
    "α": "Konstanten der Bewegung (neue Impulse)",
    "α_i": "i-te Konstante der Bewegung",
    "β": "Konstanten der Bewegung (neue Koordinaten)",
@@ -2143,6 +2757,7 @@ var FORMELSAMMLUNG = {
    "V_1": "Volumen von Behälter 1 bzw. Anfangsvolumen",
    "V_2": "Volumen von Behälter 2 bzw. Endvolumen",
    "V_m": "Molvolumen V/n",
+   "e": "Eulersche Zahl",
    "f": "Verteilungsdichte der Geschwindigkeiten (Maxwell-Boltzmann)",
    "i": "Laufindex der Komponenten bzw. Teilchen",
    "k_B": "Boltzmann-Konstante, 1,381·10⁻²³ J/K",
@@ -2214,6 +2829,7 @@ var FORMELSAMMLUNG = {
    "a_i": "Beschleunigung des i-ten Teilchens",
    "a_s": "Beschleunigung des Schwerpunkts",
    "d": "Abstand Erde–Mond",
+   "e": "Eulersche Zahl",
    "g": "Fallbeschleunigung",
    "i": "Nummer des Teilchens",
    "m": "Masse",
@@ -2309,6 +2925,137 @@ var FORMELSAMMLUNG = {
    "π": "Kreiszahl",
    "τ": "Zeitkonstante L/R",
    "ω": "Kreisfrequenz der Drehung"
+  }
+ },
+ "integralsaetze": {
+  "kaesten": [
+   {
+    "html": "$$ \\text{Gauß:} \\quad \\oint_{\\partial V} \\vec F\\cdot\\mathrm{d}\\vec A = \\int_V \\nabla\\cdot\\vec F\\,\\mathrm{d}V $$\n$$ \\text{Stokes:} \\quad \\oint_{\\partial A} \\vec F\\cdot\\mathrm{d}\\vec r = \\int_A (\\nabla\\times\\vec F)\\cdot\\mathrm{d}\\vec A $$\n$$ \\frac{\\partial\\rho}{\\partial t} + \\nabla\\cdot\\vec j = 0, \\qquad \\oint_{\\partial V} \\vec E\\cdot\\mathrm{d}\\vec A = \\frac{Q_\\text{innen}}{\\varepsilon_0} $$\n$$ \\int_V \\bigl(f\\,\\Delta g - g\\,\\Delta f\\bigr)\\,\\mathrm{d}V = \\oint_{\\partial V} \\bigl(f\\,\\nabla g - g\\,\\nabla f\\bigr)\\cdot\\mathrm{d}\\vec A $$",
+    "tab": "verstehen",
+    "titel": "Die Integralsätze"
+   }
+  ],
+  "symbole": {
+   "A": "Fläche bzw. Flächeninhalt",
+   "B": "magnetische Flussdichte",
+   "C": "geschlossene Kurve",
+   "E": "elektrisches Feld",
+   "F": "Vektorfeld (z. B. Strömung oder Kraft)",
+   "F_x": "x-Komponente des Feldes F",
+   "F_y": "y-Komponente des Feldes F",
+   "F_z": "z-Komponente des Feldes F",
+   "G": "Gravitationskonstante",
+   "I": "elektrischer Strom",
+   "M_innen": "eingeschlossene Masse",
+   "P": "Punkt",
+   "P_0": "fester Bezugspunkt",
+   "P_1": "Anfangspunkt des Weges",
+   "P_2": "Endpunkt des Weges",
+   "Q": "elektrische Ladung",
+   "Q_innen": "eingeschlossene Ladung",
+   "R": "Radius",
+   "U": "potentielle Energie (Potential)",
+   "V": "Volumen",
+   "a": "linke Intervallgrenze",
+   "b": "rechte Intervallgrenze",
+   "e": "Eulersche Zahl",
+   "e_r": "Einheitsvektor vom Ursprung weg",
+   "e_x": "Einheitsvektor in x-Richtung",
+   "e_y": "Einheitsvektor in y-Richtung",
+   "e_z": "Einheitsvektor in z-Richtung",
+   "e_φ": "Einheitsvektor in Umlaufrichtung um die z-Achse",
+   "f": "Funktion bzw. Skalarfeld",
+   "g": "zweites Skalarfeld",
+   "j": "Stromdichte (Strom pro Fläche)",
+   "n": "Normaleneinheitsvektor (senkrecht auf der Fläche)",
+   "r": "Ortsvektor; ohne Pfeil: Abstand vom Ursprung",
+   "t": "Zeit",
+   "u": "Differenz zweier Lösungen",
+   "v": "Strömungsgeschwindigkeit",
+   "x": "x-Koordinate",
+   "y": "y-Koordinate",
+   "z": "z-Koordinate",
+   "ε_0": "elektrische Feldkonstante",
+   "μ": "Vorsilbe Mikro, ein Millionstel",
+   "μ_0": "magnetische Feldkonstante",
+   "π": "Kreiszahl 3,14159…",
+   "ρ": "Ladungsdichte",
+   "φ": "Azimutwinkel (Winkel um die z-Achse)",
+   "ϑ": "Polarwinkel (Kugelkoordinaten)",
+   "ϱ": "Abstand von der z-Achse"
+  }
+ },
+ "integration": {
+  "kaesten": [
+   {
+    "html": "$$ \\int_a^b f(x)\\,\\mathrm{d}x := \\lim_{n\\to\\infty} \\int_a^b \\varphi_n(x)\\,\\mathrm{d}x\n\\quad\\text{für Treppenfunktionen } \\varphi_n \\to f \\text{ gleichmäßig.} $$\n<p>Stetige, monotone und stückweise stetige Funktionen auf $[a,b]$\nsind integrierbar.</p>",
+    "tab": "vertiefung",
+    "titel": "Regelintegral"
+   },
+   {
+    "html": "<p>Sei $f$ stetig auf $I$ und $c \\in I$.</p>\n<p>(a) $F_c(x) = \\int_c^x f(s)\\,\\mathrm{d}s$ ist differenzierbar mit $F_c' = f$.</p>\n<p>(b) Ist $\\varphi$ differenzierbar mit $\\varphi' = f$, so gilt\n$\\varphi(x) = \\varphi(c) + \\int_c^x f(s)\\,\\mathrm{d}s$.</p>",
+    "tab": "vertiefung",
+    "titel": "Hauptsatz der Differential- und Integralrechnung"
+   },
+   {
+    "html": "<p>Integrierbarkeit und Stammfunktion sind verschiedene Dinge. Die\nVorzeichenfunktion ($-1$ für $x \\lt 0$, $1$ für $x \\ge 0$) ist eine\nTreppenfunktion und damit integrierbar, hat aber keine\nStammfunktion: Ableitungen nehmen jeden Zwischenwert an (Satz von\nDarboux), diese Funktion lässt aber $0$ aus. Umgekehrt ist\n$F(x) = x^{3/2}\\sin(1/x)$ mit $F(0) = 0$ auf $[0,1]$\ndifferenzierbar, aber $F'$ ist bei $0$ unbeschränkt und damit\nnicht sprungstetig. Für stetiges $f$ gibt es immer beides.</p>",
+    "tab": "vertiefung",
+    "titel": "Warnung"
+   },
+   {
+    "html": "$$ \\int_1^\\infty \\frac{\\mathrm{d}x}{x^s} = \\frac{1}{s-1} \\ \\ (s \\gt 1), \\qquad\n\\int_0^1 \\frac{\\mathrm{d}x}{x^s} = \\frac{1}{1-s} \\ \\ (s \\lt 1). $$\n<p>Für alle anderen $s$ divergieren die beiden Integrale. Die Grenze\nliegt jeweils bei $s = 1$.</p>",
+    "tab": "vertiefung",
+    "titel": "Merke"
+   },
+   {
+    "html": "$$ \\Gamma(x+1) = x\\,\\Gamma(x), \\qquad \\Gamma(n+1) = n! \\quad (n \\in \\mathbb{N}_0). $$\n<p>Die Gamma-Funktion setzt die Fakultät auf alle positiven reellen\nZahlen fort.</p>",
+    "tab": "vertiefung",
+    "titel": "Gamma-Funktion"
+   }
+  ],
+  "symbole": {
+   "C": "beliebige Integrationskonstante",
+   "E_pot": "potentielle Energie",
+   "F": "eine Stammfunktion von f",
+   "G": "Gravitationskonstante",
+   "I": "Intervall, über das integriert wird (bzw. Strom im Beispiel)",
+   "I_0": "Anfangsstromstärke",
+   "M": "Masse eines Zentralkörpers bzw. Maximum von f im Mittelwertsatz",
+   "Q": "elektrische Ladung",
+   "T": "Zeitdauer bzw. obere Grenze eines Integrals",
+   "W": "Arbeit",
+   "a": "untere Grenze des Intervalls",
+   "b": "obere Grenze des Intervalls",
+   "c": "fester Startpunkt des Intervalls",
+   "d": "rechte Grenze im Substitutionssatz",
+   "e": "Eulersche Zahl (als Basis der Exponentialfunktion)",
+   "f": "die Funktion, deren Fläche gesucht ist",
+   "f_n": "n-te Funktion einer Funktionenfolge",
+   "g": "zweite Funktion (Linearität, partielle Integration) bzw. innere Funktion der Substitution",
+   "h": "kleine Verschiebung der oberen Grenze im Hauptsatz",
+   "j": "Laufindex (Treppenstufen, Summanden der Taylorformel)",
+   "k": "Federkonstante",
+   "m": "Masse bzw. Minimum von f im Mittelwertsatz",
+   "n": "Anzahl der Stufen einer Treppe bzw. eine natürliche Zahl",
+   "r": "Abstand vom Zentrum",
+   "s": "Dehnung der Feder bzw. Weg; im Hauptsatz die Integrationsvariable; bei x^(−s) ein Exponent",
+   "t": "Zeit bzw. Integrationsvariable in der Substitution",
+   "t_0": "Anfangszeitpunkt",
+   "t_1": "Anfangszeitpunkt der Bewegung",
+   "t_2": "Endzeitpunkt der Bewegung",
+   "u": "Hilfsvariable der Substitution bzw. Integrationsvariable",
+   "v": "Geschwindigkeit",
+   "x": "Variable, zum Beispiel eine Strecke oder eine Zeit",
+   "x_0": "Entwicklungspunkt bzw. feste Stelle",
+   "α": "Faktor in der Linearität",
+   "β": "zweiter Faktor in der Linearität bzw. obere (Problem-)Grenze eines uneigentlichen Integrals",
+   "ε": "beliebig kleiner Abstand zwischen Treppe und Kurve",
+   "ξ": "eine Stelle im Intervall, deren Funktionswert den Mittelwert ergibt",
+   "π": "Kreiszahl",
+   "τ": "Zeitkonstante des Abklingens",
+   "φ": "Treppenfunktion, die f approximiert",
+   "φ_n": "Treppenfunktion der n-ten Approximation",
+   "ω": "Kreisfrequenz"
   }
  },
  "interferenz": {
@@ -2462,6 +3209,11 @@ var FORMELSAMMLUNG = {
  "kepler": {
   "kaesten": [
    {
+    "html": "$$ \\frac{T_1^2}{T_2^2} = \\frac{a_1^3}{a_2^3} \\qquad\\text{bzw.}\\qquad \\frac{T_i^2}{a_i^3} = \\frac{4\\pi^2}{G M_\\odot} $$\n<p>Misst du $T$ in Jahren und $a$ in AE, ist $T^2/a^3 = 1$ für alle Planeten.</p>",
+    "tab": "vertiefung",
+    "titel": "Drittes Keplersches Gesetz"
+   },
+   {
     "html": "$$ v^2 = G M \\left(\\frac{2}{r} - \\frac{1}{a}\\right) $$\n<p>Für den Kreis ($r = a$) ergibt sie $v^2 = G M/r$, für die Parabel\n($a \\to \\infty$) die Fluchtgeschwindigkeit $v^2 = 2 G M/r$.</p>",
     "tab": "vertiefung",
     "titel": "Vis-viva-Gleichung"
@@ -2513,6 +3265,81 @@ var FORMELSAMMLUNG = {
    "π": "Kreiszahl π ≈ 3,14159",
    "φ": "Polarwinkel",
    "ω": "Winkelgeschwindigkeit"
+  }
+ },
+ "kernaufbau": {
+  "kaesten": [
+   {
+    "html": "<p>$$ \\frac{\\mathrm{d}\\sigma}{\\mathrm{d}\\Omega} = \\left(\\frac{zZe^2}{4\\pi\\varepsilon_0\\cdot 4E}\\right)^2\\frac{1}{\\sin^4(\\theta/2)},\n\\qquad b = a_0\\cot\\frac\\theta2, \\qquad r_\\text{min} = a_0\\left(1 + \\frac{1}{\\sin(\\theta/2)}\\right) $$</p>\n<p>Gilt für zwei Punktladungen, solange sie sich nicht berühren. Bei $180^\\circ$ bleibt der Wirkungsquerschnitt endlich,\n$(a_0/2)^2$.</p>",
+    "tab": "vertiefung",
+    "titel": "Rutherford-Streuung"
+   },
+   {
+    "html": "<p>$$ R = r_0\\,A^{1/3}, \\qquad r_0 \\approx 1{,}2\\,\\mathrm{fm}, \\qquad \\rho_0 \\approx 0{,}16\\,\\mathrm{fm}^{-3} $$</p>\n<p>Das Kerninnere hat für alle Kerne ab etwa $A = 16$ dieselbe <strong>Sättigungsdichte</strong> von rund 0,16 Nukleonen pro\n$\\mathrm{fm}^3$, das sind etwa $2{,}7 \\cdot 10^{17}\\,\\mathrm{kg/m^3}$.</p>",
+    "tab": "vertiefung",
+    "titel": "Kernradius und Kerndichte"
+   }
+  ],
+  "symbole": {
+   "A": "Massenzahl (Zahl der Nukleonen)",
+   "D": "Berührabstand: Summe der Wechselwirkungsradien von Geschoss und Kern",
+   "E": "kinetische Energie des Geschosses; bei Elektronen Gesamtenergie",
+   "F": "Formfaktor",
+   "J": "Kernspin (Gesamtdrehimpuls-Quantenzahl)",
+   "L": "Luminosität; in der Herleitung: Drehimpuls",
+   "N": "Neutronenzahl",
+   "P": "Wahrscheinlichkeit für eine Reaktion",
+   "Q": "elektrisches Quadrupolmoment",
+   "R": "Kernradius",
+   "R_rms": "Wurzel aus dem mittleren Abstandsquadrat (rms-Radius)",
+   "S": "Gesamtspin der beiden Nukleonen",
+   "T": "Isospin",
+   "T_z": "dritte Komponente des Isospins",
+   "V": "potentielle Energie",
+   "Z": "Ordnungszahl (Zahl der Protonen) des Zielkerns",
+   "a": "Randparameter der Fermi-Verteilung",
+   "a_0": "halber Minimalabstand beim zentralen Stoß",
+   "b": "Stoßparameter",
+   "c": "Lichtgeschwindigkeit; in der Fermi-Verteilung: Halbdichteradius",
+   "d": "kleinster Abstand beim zentralen Stoß; bei Folien: Dicke",
+   "e": "Elementarladung; in Exponenten Eulersche Zahl",
+   "f": "auf 1 normierte Ladungsverteilung",
+   "g": "Kopplungsstärke des Yukawa-Potentials",
+   "k": "Wellenzahl q/ħ",
+   "m": "Masse",
+   "m_e": "Masse des Elektrons",
+   "m_p": "Masse des Protons",
+   "m_t": "Masse des Zielkerns",
+   "m_π": "Masse des Pions",
+   "n": "Teilchendichte (Zahl pro Volumen)",
+   "p": "Impuls",
+   "q": "Impulsübertrag",
+   "r": "Abstand vom Kernmittelpunkt",
+   "r_0": "Radiuskonstante (rund 1,2 fm)",
+   "r_min": "kleinster Abstand auf der Bahn",
+   "t": "Hautdicke (Abfall der Dichte von 90 % auf 10 %); sonst Zeit",
+   "v": "Geschwindigkeit",
+   "v_0": "Anfangsgeschwindigkeit des Geschosses",
+   "x": "dimensionslose Größe qR/ħ",
+   "z": "Ladungszahl des Geschosses",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "α": "Feinstrukturkonstante",
+   "β": "Geschwindigkeit in Einheiten von c",
+   "δ": "Differenz zwischen zwei Isotopen",
+   "ε_0": "elektrische Feldkonstante",
+   "θ": "Streuwinkel",
+   "θ_g": "Streifwinkel: Streuwinkel, bei dem sich die Kerne gerade berühren",
+   "κ": "Sommerfeld-Parameter",
+   "λ": "Reichweite des Yukawa-Potentials; mit Strich: reduzierte Wellenlänge λ/2π",
+   "μ": "vor Einheiten: Mikro",
+   "μ_N": "Kernmagneton",
+   "μ_n": "magnetisches Moment des Neutrons",
+   "μ_p": "magnetisches Moment des Protons",
+   "π": "Kreiszahl; als Index: Pion",
+   "ρ": "Dichte (Nukleonen oder Ladung pro Volumen)",
+   "ρ_0": "Dichte im Kerninneren",
+   "σ": "Wirkungsquerschnitt",
+   "ψ": "Winkel in der Herleitung"
   }
  },
  "kohaerenz": {
@@ -2636,6 +3463,54 @@ var FORMELSAMMLUNG = {
    "χ": "elektrische Suszeptibilität"
   }
  },
+ "koordinatensysteme": {
+  "kaesten": [
+   {
+    "html": "$$ \\text{Zylinder:} \\quad x = \\rho\\cos\\varphi, \\qquad y = \\rho\\sin\\varphi, \\qquad z = z $$\n$$ \\text{Kugel:} \\quad x = r\\sin\\vartheta\\cos\\varphi, \\qquad y = r\\sin\\vartheta\\sin\\varphi, \\qquad z = r\\cos\\vartheta $$\n$$ \\text{polar:} \\quad \\vec v = \\dot r\\,\\hat e_r + r\\dot\\varphi\\,\\hat e_\\varphi, \\qquad \\vec a = \\left(\\ddot r - r\\dot\\varphi^2\\right)\\hat e_r + \\left(r\\ddot\\varphi + 2\\dot r\\dot\\varphi\\right)\\hat e_\\varphi $$\n$$ h_i = \\left|\\frac{\\partial\\vec r}{\\partial u_i}\\right|, \\qquad (\\mathrm{d}s)^2 = h_1^2\\,(\\mathrm{d}u_1)^2 + h_2^2\\,(\\mathrm{d}u_2)^2 + h_3^2\\,(\\mathrm{d}u_3)^2 $$\n$$ \\mathrm{d}V_\\text{Zyl} = \\rho\\,\\mathrm{d}\\rho\\,\\mathrm{d}\\varphi\\,\\mathrm{d}z, \\qquad \\mathrm{d}V_\\text{Kugel} = r^2\\sin\\vartheta\\,\\mathrm{d}r\\,\\mathrm{d}\\vartheta\\,\\mathrm{d}\\varphi $$",
+    "tab": "verstehen",
+    "titel": "Krummlinige Koordinaten"
+   }
+  ],
+  "symbole": {
+   "A": "Fläche",
+   "J": "Jacobi-Matrix",
+   "P": "betrachteter Punkt",
+   "R": "Radius",
+   "V": "Volumen",
+   "a": "beliebiger Vektor bzw. Beschleunigung",
+   "a_r": "Komponente von a in Richtung e r",
+   "a_φ": "Komponente von a in Richtung e φ",
+   "e_r": "Einheitsvektor in Richtung wachsendem r",
+   "e_ui": "Einheitsvektor in Richtung wachsender Koordinate u i",
+   "e_x": "Einheitsvektor in x-Richtung",
+   "e_y": "Einheitsvektor in y-Richtung",
+   "e_z": "Einheitsvektor in z-Richtung",
+   "e_ρ": "Einheitsvektor in Richtung wachsendem ρ",
+   "e_φ": "Einheitsvektor in Richtung wachsendem φ",
+   "e_ϑ": "Einheitsvektor in Richtung wachsendem ϑ",
+   "h_1": "Skalenfaktor der Koordinate u 1",
+   "h_2": "Skalenfaktor der Koordinate u 2",
+   "h_3": "Skalenfaktor der Koordinate u 3",
+   "h_i": "Skalenfaktor der Koordinate u i",
+   "h_φ": "Skalenfaktor von φ",
+   "r": "Abstand vom Ursprung",
+   "s": "Weglänge",
+   "t": "Zeit",
+   "u_1": "erste allgemeine Koordinate",
+   "u_2": "zweite allgemeine Koordinate",
+   "u_3": "dritte allgemeine Koordinate",
+   "u_i": "allgemeine Koordinate Nummer i",
+   "v": "Geschwindigkeit",
+   "x": "kartesische x-Koordinate",
+   "y": "kartesische y-Koordinate",
+   "z": "kartesische z-Koordinate (Höhe)",
+   "π": "Kreiszahl 3,14159…",
+   "ρ": "Abstand von der z-Achse (Zylinderkoordinaten)",
+   "φ": "Azimutwinkel, gemessen von der x-Achse",
+   "ω": "Winkelgeschwindigkeit",
+   "ϑ": "Polarwinkel, gemessen von der z-Achse"
+  }
+ },
  "kovariante-elektrodynamik": {
   "kaesten": [
    {
@@ -2752,7 +3627,7 @@ var FORMELSAMMLUNG = {
    "v_0": "Anfangsgeschwindigkeit",
    "v_E": "Endgeschwindigkeit",
    "x": "Auslenkung der Feder aus der Ruhelage",
-   "z": "Höhe (z-Achse nach oben)",
+   "z": "Ortskoordinate (z-Achse nach unten)",
    "α": "Neigungswinkel der Ebene",
    "ε_0": "elektrische Feldkonstante",
    "η": "Viskosität (Zähigkeit) des Fluids",
@@ -2960,6 +3835,11 @@ var FORMELSAMMLUNG = {
  "kurvenintegrale": {
   "kaesten": [
    {
+    "html": "$$ \\int_C f\\,\\mathrm{d}s = \\int_{t_1}^{t_2} f\\big(\\vec r(t)\\big)\\,|\\dot{\\vec r}(t)|\\,\\mathrm{d}t $$\n$$ W = \\int_C \\vec F\\cdot\\mathrm{d}\\vec r = \\int_{t_1}^{t_2} \\vec F\\big(\\vec r(t)\\big)\\cdot\\dot{\\vec r}(t)\\,\\mathrm{d}t $$\n$$ \\vec F = -\\nabla V: \\qquad \\int_C \\vec F\\cdot\\mathrm{d}\\vec r = V(P_1) - V(P_2) $$\n$$ \\Phi = \\int_S \\vec F\\cdot\\mathrm{d}\\vec A = \\int_S \\vec F\\cdot\\hat n\\,\\mathrm{d}A, \\qquad M = \\int_K \\rho_m\\,\\mathrm{d}V $$",
+    "tab": "verstehen",
+    "titel": "Kurven-, Flächen- und Volumenintegrale"
+   },
+   {
     "html": "<p>Kurven-, Flächen- und Volumenintegrale zerlegen ein Gebiet in\nkleine Stücke und summieren die Beiträge. Einen Weg beschreibt\nman durch einen Parameter. Das Kurvenintegral eines Kraftfelds\nist die Arbeit, und dabei zählt nur der Anteil der Kraft entlang\ndes Weges. Ist das Feld der Gradient eines Potentials, hängt die\nArbeit nur von Start und Ziel ab. Der Fluss misst, wie viel eines\nFeldes senkrecht durch eine Fläche tritt; dafür bekommt jedes\nFlächenstück eine Normale. Volumenintegrale summieren Dichten zu\nMasse oder Ladung. In krummlinigen Koordinaten muss man die Größe\nder kleinen Stücke umrechnen, und genau dafür sind die Faktoren\n$\\rho$, $R^2\\sin\\vartheta$ und $r^2\\sin\\vartheta$ da.</p>",
     "tab": "verstehen",
     "titel": "Das Wichtigste in Kürze"
@@ -2987,6 +3867,7 @@ var FORMELSAMMLUNG = {
    "W": "Arbeit",
    "a": "untere Grenze des Intervalls",
    "b": "obere Grenze des Intervalls",
+   "e": "Eulersche Zahl",
    "e_r": "Einheitsvektor vom Ursprung weg",
    "e_x": "Einheitsvektor in x-Richtung",
    "e_y": "Einheitsvektor in y-Richtung",
@@ -3012,6 +3893,7 @@ var FORMELSAMMLUNG = {
    "x": "x-Koordinate",
    "y": "y-Koordinate",
    "z": "z-Koordinate (Höhe)",
+   "Φ": "Fluss des Feldes F durch die Fläche S",
    "α": "Winkel zwischen Feld und Flächennormale",
    "ε_0": "elektrische Feldkonstante",
    "π": "Kreiszahl 3,14159…",
@@ -3411,6 +4293,122 @@ var FORMELSAMMLUNG = {
    "ω_c": "Zyklotronfrequenz"
   }
  },
+ "magnetismus-festkoerper": {
+  "kaesten": [
+   {
+    "html": "$$ \\chi = \\frac{C}{T}, \\qquad C = \\frac{n\\mu_0\\,p^2\\mu_B^2}{3k_B}, \\qquad p = g_J\\sqrt{J(J+1)} $$\n<p>$p$ heißt effektive Magnetonenzahl. Bei den Seltenen Erden (4f-Schale tief im Ion, gut abgeschirmt) stimmt $p$ mit den Hundschen Regeln\nüberein. Bei den 3d-Ionen zwingt das elektrische Feld der Nachbarn den Bahndrehimpuls zu verschwinden („Quenching“); dort passt\n$p \\approx 2\\sqrt{S(S+1)}$.</p>",
+    "tab": "vertiefung",
+    "titel": "Curie-Gesetz"
+   },
+   {
+    "html": "$$ B_\\text{eff} = B + \\lambda\\mu_0 M, \\qquad T_C = C\\lambda, \\qquad \\chi = \\frac{C}{T - T_C}\\ \\ (T \\gt T_C) $$\n<p>Für Eisen liefert das $\\lambda \\approx 590$ und ein Molekularfeld $\\lambda\\mu_0 M_s \\approx 1300\\,\\mathrm{T}$ (Beispiel 1), weit über jedem\nLaborfeld.</p>",
+    "tab": "vertiefung",
+    "titel": "Molekularfeld-Modell"
+   },
+   {
+    "html": "$$ I\\,D_\\sigma(E_F) \\gt 1, \\qquad \\chi = \\frac{\\chi_P}{1 - I\\,D_\\sigma(E_F)} $$\n<p>Nötig ist eine hohe Zustandsdichte an der Fermi-Energie, wie sie die schmalen 3d-Bänder bieten. Unterhalb der Schwelle ist der Stoff\nparamagnetisch, aber seine Pauli-Suszeptibilität ist verstärkt.</p>",
+    "tab": "vertiefung",
+    "titel": "Stoner-Kriterium"
+   },
+   {
+    "html": "$$ \\tau = \\frac{1}{f_0}\\,\\exp(\\Delta), \\qquad \\Delta = \\frac{K_u V}{k_B T} $$\n<p>Für zehn Jahre Datenerhalt bei $f_0 = 1\\,\\mathrm{GHz}$ braucht man $\\Delta \\approx 40$. Bei $\\Delta = 30$ sind es nur noch Stunden.</p>",
+    "tab": "vertiefung",
+    "titel": "Néel-Arrhenius und Stabilitätsfaktor"
+   }
+  ],
+  "symbole": {
+   "A": "Austauschsteifigkeit (Energie pro Länge)",
+   "B": "magnetische Flussdichte (Magnetfeld)",
+   "B_7/2": "Brillouin-Funktion für J = 7/2",
+   "B_J": "Brillouin-Funktion",
+   "B_K": "Anisotropiefeld 2K_u/M_s",
+   "B_M": "Molekularfeld λμ₀M_s",
+   "B_c": "Koerzitivfeld",
+   "B_dem": "Entmagnetisierungsfeld",
+   "B_eff": "effektives Feld am Ort eines Moments (äußeres Feld plus Molekularfeld)",
+   "C": "Curie-Konstante",
+   "D": "Zustandsdichte (beide Spinrichtungen, pro Volumen und Energie); bei Magnonen Spinwellen-Steifigkeit",
+   "D_σ": "Zustandsdichte pro Atom und Spinrichtung",
+   "E": "Energie",
+   "E_B": "Energiebarriere zwischen den beiden Magnetisierungsrichtungen",
+   "E_F": "Fermi-Energie",
+   "H": "Hamilton-Operator; in B = μ₀(H + M) magnetische Feldstärke",
+   "I": "Stoner-Parameter (Austauschenergie der Bandelektronen)",
+   "J": "Gesamtdrehimpuls-Quantenzahl; im Heisenberg-Modell Austauschkonstante",
+   "J_ij": "Austauschkonstante zwischen den Spins i und j",
+   "K": "Anisotropiekonstante (Energie pro Volumen)",
+   "K_1": "Konstante der Kristallanisotropie",
+   "K_u": "uniaxiale Anisotropiekonstante (Energie pro Volumen)",
+   "L": "Bahndrehimpuls-Quantenzahl",
+   "M": "Magnetisierung (magnetisches Moment pro Volumen)",
+   "M_s": "Sättigungsmagnetisierung, im Ferromagneten spontane Magnetisierung",
+   "M_sat": "Sättigungsmagnetisierung",
+   "M_x": "x-Komponente der Magnetisierung",
+   "M_y": "y-Komponente der Magnetisierung",
+   "M_z": "z-Komponente der Magnetisierung",
+   "N": "Entmagnetisierungsfaktor",
+   "N_x": "Entmagnetisierungsfaktor in x-Richtung",
+   "N_y": "Entmagnetisierungsfaktor in y-Richtung",
+   "N_z": "Entmagnetisierungsfaktor in z-Richtung",
+   "S": "Spin-Quantenzahl",
+   "S_1": "Spin von Elektron 1",
+   "S_2": "Spin von Elektron 2",
+   "S_i": "Spin am Gitterplatz i",
+   "S_j": "Spin am Gitterplatz j",
+   "T": "Temperatur",
+   "T_1": "erste Temperatur",
+   "T_2": "zweite Temperatur",
+   "T_B": "Blocking-Temperatur",
+   "T_C": "Curie-Temperatur",
+   "T_N": "Néel-Temperatur",
+   "V": "Volumen des Teilchens",
+   "Z": "Zahl der Elektronen pro Atom",
+   "a": "Gitterkonstante bzw. Abstand benachbarter Atome",
+   "b": "Konstante im Blochschen T^3/2-Gesetz",
+   "d": "Durchmesser des Korns",
+   "d_min": "kleinster stabiler Korndurchmesser",
+   "e": "Elementarladung; in Exponenten Eulersche Zahl",
+   "f_0": "Versuchsfrequenz (Anlauffrequenz)",
+   "g": "g-Faktor",
+   "g_J": "Landé-Faktor",
+   "i": "Index eines Gitterplatzes",
+   "j": "Index eines Gitterplatzes",
+   "k_B": "Boltzmann-Konstante",
+   "k_F": "Fermi-Wellenzahl",
+   "m": "reduzierte Magnetisierung M/M_s(0); im Stoner-Modell Moment pro Atom in μ_B",
+   "m_J": "magnetische Quantenzahl",
+   "m_e": "Elektronenmasse",
+   "n": "Teilchendichte (Atome, Ionen oder Elektronen pro Volumen)",
+   "n_mag": "Zahl der Magnonen pro Volumen",
+   "n_↑": "Zahl der Elektronen mit Spin auf",
+   "n_↓": "Zahl der Elektronen mit Spin ab",
+   "p": "effektive Magnetonenzahl",
+   "q": "Wellenzahl der Spinwelle",
+   "r": "Abstand",
+   "r_c": "kritischer Radius für eindomänige Teilchen",
+   "t_m": "Messzeit",
+   "u": "Energiedichte im Stoner-Wohlfarth-Modell",
+   "x": "Verhältnis aus magnetischer Energie und Wärmeenergie",
+   "z": "Zahl der nächsten Nachbarn",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "β": "kritischer Exponent der Magnetisierung",
+   "δ": "Zahl der umverteilten Elektronen pro Atom",
+   "δ_W": "Breite der Domänenwand",
+   "θ": "Winkel der Magnetisierung zur leichten Achse",
+   "λ": "Molekularfeld-Konstante; bei Wellen Wellenlänge",
+   "μ": "magnetisches Moment",
+   "μ_0": "magnetische Feldkonstante",
+   "μ_B": "Bohrsches Magneton",
+   "π": "Kreiszahl",
+   "σ_W": "Energie der Domänenwand pro Fläche",
+   "τ": "mittlere Zeit bis zum Umklappen",
+   "χ": "magnetische Suszeptibilität",
+   "χ_P": "Pauli-Suszeptibilität",
+   "χ_dia": "diamagnetische Suszeptibilität",
+   "ψ": "Winkel des Feldes zur leichten Achse",
+   "ω": "Kreisfrequenz"
+  }
+ },
  "magnetismus-materie": {
   "kaesten": [
    {
@@ -3633,6 +4631,91 @@ var FORMELSAMMLUNG = {
    "ψ": "Wellenfunktion",
    "ω": "Kreisfrequenz",
    "ω_0": "Kreisfrequenz zur mittleren Wellenzahl"
+  }
+ },
+ "matrizen": {
+  "kaesten": [
+   {
+    "html": "$$ (AB)_{ij} = \\sum_{k=1}^{m} A_{ik}\\,B_{kj} $$\n$$ \\det M = \\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc, \\qquad \\det A = \\sum_{j=1}^{n} (-1)^{i+j}\\, a_{ij}\\,\\det A_{ij} $$\n$$ \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}, \\qquad (AB)^{-1} = B^{-1}A^{-1} $$\n$$ O^T O = \\mathbf 1, \\qquad D(\\varphi) = \\begin{pmatrix} \\cos\\varphi & -\\sin\\varphi \\\\ \\sin\\varphi & \\cos\\varphi \\end{pmatrix} $$",
+    "tab": "verstehen",
+    "titel": "Rechnen mit Matrizen"
+   }
+  ],
+  "symbole": {
+   "A": "Matrix A",
+   "A_ij": "Streichmatrix: A ohne Zeile i und Spalte j",
+   "A_ik": "Element von A in Zeile i und Spalte k",
+   "B": "Matrix B",
+   "B_kj": "Element von B in Zeile k und Spalte j",
+   "C": "Matrix C = AB",
+   "D": "Drehmatrix",
+   "D_z": "Drehmatrix für eine Drehung um die z-Achse",
+   "F": "Vektor der beiden Seilkräfte bzw. Kraftvektor",
+   "I": "Trägheitstensor (3×3-Matrix)",
+   "L": "Drehimpuls",
+   "M": "Matrix M (in den Beispielen: Abbildungsmatrix)",
+   "M_11": "Element von M in Zeile 1, Spalte 1",
+   "M_12": "Element von M in Zeile 1, Spalte 2",
+   "M_1m": "Element von M in Zeile 1, letzte Spalte",
+   "M_21": "Element von M in Zeile 2, Spalte 1",
+   "M_22": "Element von M in Zeile 2, Spalte 2",
+   "M_23": "Element von M in Zeile 2, Spalte 3",
+   "M_2m": "Element von M in Zeile 2, letzte Spalte",
+   "M_ij": "Element von M in Zeile i und Spalte j",
+   "M_ji": "Element von M in Zeile j und Spalte i",
+   "M_n1": "Element von M in der letzten Zeile, Spalte 1",
+   "M_n2": "Element von M in der letzten Zeile, Spalte 2",
+   "M_nm": "Element von M in der letzten Zeile und letzten Spalte",
+   "O": "orthogonale Matrix",
+   "S": "Spiegelmatrix",
+   "a": "Eintrag oben links (bzw. Vektor a)",
+   "a_11": "Element in Zeile 1, Spalte 1",
+   "a_12": "Element in Zeile 1, Spalte 2",
+   "a_13": "Element in Zeile 1, Spalte 3",
+   "a_21": "Element in Zeile 2, Spalte 1",
+   "a_22": "Element in Zeile 2, Spalte 2",
+   "a_23": "Element in Zeile 2, Spalte 3",
+   "a_31": "Element in Zeile 3, Spalte 1",
+   "a_32": "Element in Zeile 3, Spalte 2",
+   "a_33": "Element in Zeile 3, Spalte 3",
+   "a_ij": "Element von A in Zeile i und Spalte j",
+   "a_x": "x-Komponente von a",
+   "a_y": "y-Komponente von a",
+   "a_z": "z-Komponente von a",
+   "b": "Eintrag oben rechts (bzw. Vektor b)",
+   "b_x": "x-Komponente von b",
+   "b_y": "y-Komponente von b",
+   "b_z": "z-Komponente von b",
+   "c": "Eintrag unten links",
+   "c_α": "Abkürzung für cos α",
+   "c_β": "Abkürzung für cos β",
+   "d": "Eintrag unten rechts",
+   "e": "Eintrag der zweiten Matrix",
+   "e_j": "Einheitsvektor der Achse j",
+   "e_x": "Einheitsvektor in x-Richtung",
+   "e_y": "Einheitsvektor in y-Richtung",
+   "f": "Eintrag der zweiten Matrix",
+   "g": "Eintrag der zweiten Matrix",
+   "h": "Eintrag der zweiten Matrix",
+   "i": "Zeilenindex",
+   "j": "Spaltenindex",
+   "k": "Summationsindex",
+   "m": "Anzahl der Spalten",
+   "n": "Anzahl der Zeilen",
+   "r": "Anzahl der Zeilen von A",
+   "s_α": "Abkürzung für sin α",
+   "s_β": "Abkürzung für sin β",
+   "x": "Vektor x bzw. seine x-Komponente",
+   "x_1": "1. Komponente von x",
+   "x_2": "2. Komponente von x",
+   "y": "y-Komponente",
+   "z": "z-Achse bzw. z-Komponente",
+   "α": "Drehwinkel",
+   "β": "Drehwinkel",
+   "δ_ij": "Kronecker-Delta: 1 für i = j, sonst 0",
+   "λ": "reelle Zahl (Skalar)",
+   "φ": "Drehwinkel",
+   "ω": "Winkelgeschwindigkeit"
   }
  },
  "maxwell": {
@@ -4245,6 +5328,7 @@ var FORMELSAMMLUNG = {
    "x_2": "Ort des Pendelkörpers",
    "y": "y-Koordinate",
    "z": "z-Koordinate",
+   "ħ": "reduziertes Plancksches Wirkungsquantum h/2π",
    "α": "Parameter der Transformation",
    "δ_jk": "Kronecker-Delta (1 für j = k, sonst 0)",
    "θ": "Winkel der Perle auf dem Ring",
@@ -4260,6 +5344,74 @@ var FORMELSAMMLUNG = {
    "ψ_z": "Verschiebung in z-Richtung pro Parameter",
    "ψ_φ": "Drehung pro Parameter",
    "ω": "Winkelgeschwindigkeit"
+  }
+ },
+ "operatoren-krummlinig": {
+  "kaesten": [
+   {
+    "html": "$$ \\nabla f = \\sum_i \\frac{1}{h_i}\\,\\frac{\\partial f}{\\partial u_i}\\,\\hat e_{u_i} $$\n$$ \\nabla\\cdot\\vec F = \\frac{1}{h_1 h_2 h_3}\\left[\\frac{\\partial}{\\partial u_1}\\big(h_2 h_3 F_1\\big) + \\frac{\\partial}{\\partial u_2}\\big(h_1 h_3 F_2\\big) + \\frac{\\partial}{\\partial u_3}\\big(h_1 h_2 F_3\\big)\\right] $$\n$$ \\nabla\\times\\vec F = \\frac{1}{h_1 h_2 h_3}\\begin{vmatrix} h_1\\hat e_{u_1} & h_2\\hat e_{u_2} & h_3\\hat e_{u_3} \\\\[2pt] \\dfrac{\\partial}{\\partial u_1} & \\dfrac{\\partial}{\\partial u_2} & \\dfrac{\\partial}{\\partial u_3} \\\\[6pt] h_1 F_1 & h_2 F_2 & h_3 F_3 \\end{vmatrix} $$\n$$ \\text{Kugel:} \\quad \\Delta f = \\frac{1}{r^2}\\,\\frac{\\partial}{\\partial r}\\Big(r^2\\,\\frac{\\partial f}{\\partial r}\\Big) + \\frac{1}{r^2\\sin\\vartheta}\\,\\frac{\\partial}{\\partial\\vartheta}\\Big(\\sin\\vartheta\\,\\frac{\\partial f}{\\partial\\vartheta}\\Big) + \\frac{1}{r^2\\sin^2\\vartheta}\\,\\frac{\\partial^2 f}{\\partial\\varphi^2} $$",
+    "tab": "verstehen",
+    "titel": "Operatoren mit Skalenfaktoren"
+   }
+  ],
+  "symbole": {
+   "A": "Konstante",
+   "B": "Konstante",
+   "E": "elektrisches Feld",
+   "F": "Vektorfeld",
+   "F_1": "Komponente von F längs ê u₁",
+   "F_2": "Komponente von F längs ê u₂",
+   "F_3": "Komponente von F längs ê u₃",
+   "F_r": "Komponente von F längs ê r",
+   "F_z": "Komponente von F längs ê z",
+   "F_ρ": "Komponente von F längs ê ρ",
+   "F_φ": "Komponente von F längs ê φ",
+   "F_ϑ": "Komponente von F längs ê ϑ",
+   "G": "Gravitationskonstante",
+   "M": "Masse des anziehenden Körpers",
+   "R": "Radius der Kugel",
+   "c": "Anstieg der Rampe pro Winkel (Ganghöhe geteilt durch 2π)",
+   "e_r": "Einheitsvektor vom Ursprung weg",
+   "e_u1": "Einheitsvektor längs der Koordinatenlinie von u₁",
+   "e_u2": "Einheitsvektor längs der Koordinatenlinie von u₂",
+   "e_u3": "Einheitsvektor längs der Koordinatenlinie von u₃",
+   "e_ui": "Einheitsvektor längs der Koordinatenlinie von u_i",
+   "e_x": "Einheitsvektor in x-Richtung",
+   "e_z": "Einheitsvektor in z-Richtung",
+   "e_ρ": "Einheitsvektor von der z-Achse weg",
+   "e_φ": "Einheitsvektor in Umlaufrichtung um die z-Achse",
+   "e_ϑ": "Einheitsvektor in Richtung wachsender Polarwinkel (nach „Süden“)",
+   "f": "Skalarfeld",
+   "g": "Gravitationsfeldstärke (Fallbeschleunigung)",
+   "h_1": "Skalenfaktor der Koordinate u₁",
+   "h_2": "Skalenfaktor der Koordinate u₂",
+   "h_3": "Skalenfaktor der Koordinate u₃",
+   "h_i": "Skalenfaktor: Weg pro Koordinatenschritt",
+   "h_r": "Skalenfaktor der Koordinate r",
+   "h_z": "Skalenfaktor der Koordinate z",
+   "h_ρ": "Skalenfaktor der Koordinate ρ",
+   "h_φ": "Skalenfaktor des Winkels φ",
+   "h_ϑ": "Skalenfaktor des Polarwinkels ϑ",
+   "i": "Nummer der Koordinate (1, 2 oder 3)",
+   "k": "Stärke des Wirbels",
+   "n": "Exponent",
+   "r": "Abstand vom Ursprung (Kugelkoordinate)",
+   "s_i": "Weg entlang der Koordinatenlinie von u_i",
+   "u_1": "erste allgemeine Koordinate",
+   "u_2": "zweite allgemeine Koordinate",
+   "u_3": "dritte allgemeine Koordinate",
+   "u_i": "allgemeine Koordinate Nummer i",
+   "v": "Strömungsgeschwindigkeit",
+   "v_φ": "Strömungsgeschwindigkeit in Umlaufrichtung",
+   "x": "x-Koordinate",
+   "y": "y-Koordinate",
+   "z": "z-Koordinate (Höhe)",
+   "π": "Kreiszahl 3,14159…",
+   "ρ": "Abstand von der z-Achse (Zylinderkoordinate)",
+   "ρ_m": "Massendichte",
+   "φ": "Azimutwinkel um die z-Achse",
+   "ω": "Winkelgeschwindigkeit",
+   "ϑ": "Polarwinkel, gemessen von der z-Achse"
   }
  },
  "optische-instrumente": {
@@ -4867,6 +6019,100 @@ var FORMELSAMMLUNG = {
    "ω": "Kreisfrequenz"
   }
  },
+ "radioaktiver-zerfall": {
+  "kaesten": [
+   {
+    "html": "$$ N(t) = N_0\\,\\mathrm{e}^{-\\lambda t}, \\qquad A = \\lambda N, \\qquad \\tau = \\frac{1}{\\lambda}, \\qquad t_{1/2} = \\frac{\\ln 2}{\\lambda} $$",
+    "tab": "vertiefung",
+    "titel": "Zerfallsgesetz"
+   },
+   {
+    "html": "$$ Q_\\alpha = B(\\mathrm{Y}) - B(\\mathrm{X}) + 28{,}3\\,\\mathrm{MeV}, \\qquad \\lambda_\\alpha = P_\\alpha\\,f\\,\\mathrm{e}^{-G}, \\qquad\n\\log_{10} t_{1/2} = a\\,\\frac{Z}{\\sqrt{Q_\\alpha}} + b_Z $$\n$$ Q_{\\beta^-} = \\big[m_A(Z) - m_A(Z+1)\\big]c^2, \\qquad Q_{\\beta^+} = \\big[m_A(Z) - m_A(Z-1)\\big]c^2 - 2m_ec^2 $$\n$$ \\Gamma = \\frac{\\hbar}{\\tau}, \\qquad |J_i - J_f| \\le L \\le J_i + J_f, \\qquad \\lambda_\\gamma \\propto E_\\gamma^{2L+1} $$",
+    "tab": "vertiefung",
+    "titel": "die drei Zerfallsarten"
+   }
+  ],
+  "symbole": {
+   "A": "Aktivität (Zerfälle pro Sekunde); oben am Elementsymbol: Massenzahl",
+   "A_0": "Aktivität zur Zeit null",
+   "A_A": "Aktivität der Mutter A",
+   "A_B": "Aktivität der Tochter B",
+   "B": "Bindungsenergie; beim Gammazerfall: reduzierte Übergangsstärke",
+   "B_e": "Bindungsenergie des Hüllenelektrons",
+   "D": "Zahl der Tochterkerne",
+   "E": "Energie",
+   "E_0": "Endpunktenergie des Betaspektrums",
+   "E_R": "Rückstoßenergie",
+   "E_e": "Energie des Elektrons",
+   "E_α": "kinetische Energie des Alphateilchens",
+   "E_γ": "Energie des Gammaquants",
+   "F": "Fermi-Funktion (Coulomb-Korrektur)",
+   "G": "Gamow-Faktor (Exponent der Tunnelwahrscheinlichkeit)",
+   "J": "Kernspin (Gesamtdrehimpuls-Quantenzahl)",
+   "K": "Kurie-Größe",
+   "L": "Multipolordnung (vom Photon fortgetragener Drehimpuls)",
+   "M": "Masse; M_fi: Übergangsmatrixelement",
+   "N": "Zahl der vorhandenen Kerne",
+   "N_0": "Zahl der Kerne zur Zeit null",
+   "N_A": "Zahl der Mutterkerne",
+   "N_B": "Zahl der Tochterkerne",
+   "P": "Wahrscheinlichkeit; beim Alphazerfall: Bildungswahrscheinlichkeit; bei der Datierung: Zahl der Mutterkerne",
+   "P_α": "Wahrscheinlichkeit, dass sich im Kern ein Alphateilchen bildet",
+   "Q": "Q-Wert: beim Zerfall frei werdende Energie",
+   "Q_α": "Q-Wert des Alphazerfalls",
+   "R": "Kernradius (Berührabstand von Alphateilchen und Tochterkern)",
+   "T": "Transmissions- bzw. Tunnelwahrscheinlichkeit",
+   "V_C": "Coulomb-Energie",
+   "W": "W-Boson (Austauschteilchen der schwachen Wechselwirkung)",
+   "Z": "Ordnungszahl (Zahl der Protonen)",
+   "a": "spezifische Aktivität (pro Gramm Kohlenstoff); in der Geiger-Nuttall-Regel: Steigung",
+   "a_0": "spezifische Aktivität eines lebenden Organismus",
+   "b": "äußerer Umkehrpunkt (Ende des Coulomb-Walls); b_i: Verzweigungsverhältnis",
+   "b_i": "Verzweigungsverhältnis des Kanals i",
+   "c": "Lichtgeschwindigkeit",
+   "e": "Elementarladung; in Exponenten Eulersche Zahl",
+   "f": "Anlauffrequenz (Stöße pro Sekunde gegen die Barriere); beim Betazerfall: Fermi-Integral",
+   "g": "Spektralfunktion der Energie",
+   "i": "imaginäre Einheit; als Index: Kanal bzw. Anfangszustand",
+   "k": "Wellenzahl",
+   "m": "Masse",
+   "m_A": "Masse des neutralen Atoms",
+   "m_e": "Masse des Elektrons",
+   "m_n": "Masse des Neutrons",
+   "m_p": "Masse des Protons",
+   "m_α": "Masse des Alphateilchens",
+   "m_ν": "Masse des Neutrinos",
+   "n": "Zahl der gezählten Zerfälle",
+   "p": "Impuls; als Wahrscheinlichkeit: Zerfallswahrscheinlichkeit eines Kerns",
+   "p_e": "Impuls des Elektrons",
+   "q": "Überlebenswahrscheinlichkeit eines Kerns",
+   "r": "Abstand vom Kernmittelpunkt",
+   "r_0": "Radiuskonstante (1,2 fm)",
+   "t": "Zeit",
+   "t_1/2": "Halbwertszeit",
+   "u": "atomare Masseneinheit",
+   "v": "Geschwindigkeit",
+   "x": "Verhältnis R/b",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "α": "Alphateilchen; sonst Feinstrukturkonstante",
+   "α_IC": "Konversionskoeffizient",
+   "β": "Geschwindigkeit in Einheiten von c",
+   "γ": "Gammaquant (Photon aus dem Kern)",
+   "ε_0": "elektrische Feldkonstante",
+   "η": "Sommerfeld-Parameter",
+   "λ": "Zerfallskonstante",
+   "λ_A": "Zerfallskonstante der Mutter A",
+   "λ_B": "Zerfallskonstante der Tochter B",
+   "λ_i": "Zerfallskonstante des Kanals i",
+   "μ": "Erwartungswert der Zählrate (mittlere Zahl der Ereignisse)",
+   "ν_e": "Elektron-Neutrino (mit Strich: Antineutrino)",
+   "π": "Parität; sonst Kreiszahl",
+   "ρ": "Zustandsdichte des Endzustands",
+   "σ": "Standardabweichung",
+   "τ": "mittlere Lebensdauer",
+   "ψ": "Wellenfunktion"
+  }
+ },
  "randwertprobleme": {
   "kaesten": [
    {
@@ -5313,6 +6559,7 @@ var FORMELSAMMLUNG = {
    "R_E": "Erdradius",
    "V": "Volumen",
    "V_eingetaucht": "eingetauchtes Volumen",
+   "e": "Eulersche Zahl",
    "g": "Fallbeschleunigung",
    "h": "Tiefe bzw. Höhe der Flüssigkeitssäule",
    "h_1": "Tiefe der Oberseite",
@@ -5329,6 +6576,7 @@ var FORMELSAMMLUNG = {
    "r": "Radius",
    "w": "Massenanteil von Gold",
    "γ": "Oberflächenspannung",
+   "μ": "Vorsilbe Mikro, ein Millionstel",
    "π": "Kreiszahl π ≈ 3,14159",
    "ρ": "Dichte",
    "ρ_0": "Luftdichte am Erdboden",
@@ -5507,6 +6755,7 @@ var FORMELSAMMLUNG = {
    "e": "Elementarladung",
    "f": "zeitabhängiger Faktor beim Trennungsansatz",
    "h": "Plancksche Konstante, h = 6,626 · 10⁻³⁴ J s",
+   "i": "imaginäre Einheit, i² = −1",
    "j": "Wahrscheinlichkeitsstromdichte",
    "k": "Wellenzahl, k = 2π/λ",
    "m": "Masse des Teilchens",
@@ -5519,6 +6768,7 @@ var FORMELSAMMLUNG = {
    "u": "dimensionslose Koordinate u = x/a",
    "v": "Geschwindigkeit",
    "x": "Ort (Koordinate)",
+   "ħ": "reduzierte Plancksche Konstante, ħ = h/(2π)",
    "κ": "Abklingkonstante im verbotenen Bereich",
    "λ": "Wellenlänge",
    "μ": "Vorsilbe Mikro, ein Millionstel",
@@ -5533,6 +6783,370 @@ var FORMELSAMMLUNG = {
    "ψ_3": "Wellenfunktion des zweiten angeregten Zustands",
    "ψ_n": "n-te Eigenfunktion",
    "ω": "Kreisfrequenz"
+  }
+ },
+ "spaltung-fusion": {
+  "kaesten": [
+   {
+    "html": "$$ x = \\frac{a_C}{2a_S}\\,\\frac{Z^2}{A}, \\qquad \\left(\\frac{Z^2}{A}\\right)_\\text{krit} = \\frac{2a_S}{a_C} \\approx 50 $$\n<p>Für $x \\lt 1$ schützt eine Spaltbarriere den Kern; sie wird mit wachsendem $x$ niedriger und verschwindet bei $x = 1$.</p>",
+    "tab": "vertiefung",
+    "titel": "Spaltbarkeit im Tröpfchenmodell"
+   },
+   {
+    "html": "$$ \\sigma v \\;\\propto\\; \\exp\\!\\left(-\\frac{E}{kT} - \\sqrt{\\frac{E_G}{E}}\\right), \\qquad E_0 = \\left(\\frac{E_G\\,(kT)^2}{4}\\right)^{1/3} $$\n<p>Fusion geschieht fast nur in einem schmalen Energiebereich um $E_0$, weit über der mittleren thermischen Energie und weit unter\ndem Coulomb-Wall.</p>",
+    "tab": "vertiefung",
+    "titel": "Gamow-Fenster"
+   },
+   {
+    "html": "$$ n\\,T\\,\\tau_E \\gtrsim 3 \\cdot 10^{21}\\,\\mathrm{keV\\,s\\,m^{-3}} $$\n<p>Dichte mal Temperatur mal Einschlusszeit muss groß genug sein, damit die Fusion das Plasma selbst heiß hält.</p>",
+    "tab": "vertiefung",
+    "titel": "Lawson-Kriterium (Tripelprodukt)"
+   }
+  ],
+  "symbole": {
+   "A": "Massenzahl (Zahl der Nukleonen); in A(a,b)B: Zielkern",
+   "B": "Bindungsenergie des Kerns",
+   "E": "Energie",
+   "E_0": "Lage des Gamow-Maximums",
+   "E_C": "Coulomb-Energie des Kerns",
+   "E_G": "Gamow-Energie",
+   "E_S": "Oberflächenenergie des Kerns",
+   "E_f": "Höhe der Spaltbarriere",
+   "E_n": "kinetische Energie des Neutrons",
+   "E_α": "kinetische Energie des Alphateilchens",
+   "L": "Leuchtkraft der Sonne",
+   "N": "Neutronenzahl; in der Kettenreaktion: Zahl der Neutronen",
+   "N_0": "Neutronenzahl zu Beginn",
+   "P": "Leistung",
+   "P_0": "Leistung vor dem Abschalten",
+   "Q": "Q-Wert: bei der Reaktion frei werdende Energie",
+   "R": "Kernradius",
+   "S_n": "Neutronen-Separationsenergie (Bindung des letzten Neutrons)",
+   "T": "Temperatur bzw. thermische Energie kT des Plasmas",
+   "T_th": "Schwellenenergie (kinetische Energie des Geschosses)",
+   "V_C": "Coulomb-Energie zweier Kerne (Coulomb-Wall)",
+   "X": "unbekannter Kern",
+   "Z": "Ordnungszahl (Zahl der Protonen)",
+   "Z_1": "Ladungszahl des ersten Stoßpartners",
+   "Z_2": "Ladungszahl des zweiten Stoßpartners",
+   "a": "Geschoss einer Kernreaktion",
+   "a_A": "Asymmetrie-Koeffizient der Massenformel",
+   "a_C": "Coulomb-Koeffizient der Massenformel (0,71 MeV)",
+   "a_P": "Paarungs-Koeffizient der Massenformel",
+   "a_S": "Oberflächen-Koeffizient der Massenformel (17,7 MeV)",
+   "a_V": "Volumen-Koeffizient der Massenformel",
+   "b": "leichtes auslaufendes Teilchen einer Kernreaktion",
+   "c": "Lichtgeschwindigkeit",
+   "d": "Deuteron (Kern des Deuteriums)",
+   "e": "Elementarladung; in Exponenten Eulersche Zahl",
+   "f": "Faktor der schnellen Spaltung",
+   "k": "Multiplikationsfaktor (Neutronen der nächsten Generation pro Neutron); in kT: Boltzmann-Konstante",
+   "m": "Masse",
+   "m_1": "Masse des Geschosses",
+   "m_2": "Masse des ruhenden Zielkerns",
+   "m_r": "reduzierte Masse der Stoßpartner",
+   "n": "Neutron; im Plasma: Teilchendichte",
+   "p": "Proton; im Vierfaktor: Wahrscheinlichkeit, den Resonanzeinfang zu überstehen",
+   "r": "Abstand der Kernmittelpunkte",
+   "t": "Zeit",
+   "v": "Relativgeschwindigkeit",
+   "x": "Spaltbarkeitsparameter",
+   "α": "Alphateilchen (Heliumkern); sonst Feinstrukturkonstante",
+   "β": "Anteil der verzögerten Neutronen",
+   "γ": "Gammaquant",
+   "ε": "Verformung (Dehnung) des Kerns; in der Vierfaktorformel: Faktor der schnellen Spaltung",
+   "ε_0": "elektrische Feldkonstante",
+   "η": "Neutronen pro im Brennstoff absorbiertem Neutron",
+   "ν": "mittlere Zahl der Neutronen pro Spaltung; als ν_e: Elektron-Neutrino",
+   "ν_e": "Elektron-Neutrino",
+   "ξ": "mittlerer Energieverlust pro Stoß (logarithmisch)",
+   "π": "Kreiszahl",
+   "σ": "Wirkungsquerschnitt",
+   "σ_f": "Wirkungsquerschnitt für Spaltung",
+   "σ_γ": "Wirkungsquerschnitt für Neutroneneinfang",
+   "τ": "Generationszeit; beim Plasma: Energieeinschlusszeit",
+   "τ_E": "Energieeinschlusszeit des Plasmas"
+  }
+ },
+ "spintronik": {
+  "kaesten": [
+   {
+    "html": "$$ R_\\text{P} = \\frac{2rR}{r + R}, \\qquad R_\\text{AP} = \\frac{r + R}{2}, \\qquad \\mathrm{GMR} = \\frac{R_\\text{AP} - R_\\text{P}}{R_\\text{P}} = \\frac{(R - r)^2}{4rR} = \\frac{(\\alpha - 1)^2}{4\\alpha} $$\n<p>Für $\\alpha = 5$ sind das $80\\,\\%$. Gemessen wird weniger, weil Zuleitungen und Zwischenschicht spinunabhängige Widerstände in Reihe schalten,\nmanche Elektronen ihren Spin doch umdrehen und ein Teil der Streuung an den Grenzflächen stattfindet.</p>",
+    "tab": "vertiefung",
+    "titel": "Zwei-Strom-Modell (CPP)"
+   },
+   {
+    "html": "$$ \\mathrm{TMR} = \\frac{R_\\text{AP} - R_\\text{P}}{R_\\text{P}} = \\frac{G_\\text{P} - G_\\text{AP}}{G_\\text{AP}} = \\frac{2P_1P_2}{1 - P_1P_2} $$\n<p>Mit $P = 0{,}5$ auf beiden Seiten ergibt das $67\\,\\%$. Bei einem Halbmetall ($P = 1$, an der Fermi-Energie gibt es nur eine Spinrichtung)\nwürde der Widerstand im antiparallelen Zustand unendlich.</p>",
+    "tab": "vertiefung",
+    "titel": "Jullière-Formel"
+   },
+   {
+    "html": "$$ I_c = \\frac{2e}{\\hbar}\\,\\frac{\\alpha}{\\eta}\\,M_s B_K V = \\frac{4e\\,\\alpha}{\\hbar\\,\\eta}\\,\\Delta\\,k_B T, \\qquad \\Delta = \\frac{E_B}{k_BT} $$\n<p>Ein Bit, das länger hält (größeres $\\Delta$), braucht proportional mehr Schreibstrom. Den Ausweg bietet eine kleine Dämpfung $\\alpha$, sie ist\nder wichtigste Werkstoffparameter.</p>",
+    "tab": "vertiefung",
+    "titel": "Kritischer Schaltstrom (STT)"
+   }
+  ],
+  "symbole": {
+   "A": "Fläche des Tunnelkontakts bzw. Bitfläche",
+   "B": "magnetische Flussdichte (Magnetfeld)",
+   "B_DL": "dämpfungsartiges Spin-Drehmoment, ausgedrückt als Feld",
+   "B_K": "effektives Anisotropiefeld",
+   "B_eff": "effektives Feld (äußeres Feld, Entmagnetisierungs- und Anisotropiefeld)",
+   "C": "Vorfaktor im Flächenwiderstand der Barriere",
+   "D": "Durchmesser der Zelle",
+   "D_1↑": "Zustandsdichte für Spin auf in Elektrode 1",
+   "D_1↓": "Zustandsdichte für Spin ab in Elektrode 1",
+   "D_2↑": "Zustandsdichte für Spin auf in Elektrode 2",
+   "D_2↓": "Zustandsdichte für Spin ab in Elektrode 2",
+   "D_↑": "Zustandsdichte für Spin auf",
+   "D_↓": "Zustandsdichte für Spin ab",
+   "E": "Energie des Elektrons",
+   "E_B": "Energiebarriere zwischen den beiden Magnetisierungsrichtungen",
+   "E_F": "Fermi-Energie",
+   "E_schreib": "Schreibenergie",
+   "E_y": "elektrisches Feld quer zum Strom",
+   "G_AP": "Leitwert bei antiparalleler Magnetisierung",
+   "G_P": "Leitwert bei paralleler Magnetisierung",
+   "I": "Stromstärke",
+   "I_AP": "Lesestrom im antiparallelen Zustand",
+   "I_P": "Lesestrom im parallelen Zustand",
+   "I_c": "kritischer Schaltstrom",
+   "K_u": "uniaxiale Anisotropiekonstante (Energie pro Volumen)",
+   "L": "Länge des Streifens",
+   "M": "Magnetisierung",
+   "M_s": "Sättigungsmagnetisierung",
+   "P": "Spinpolarisation an der Fermi-Energie",
+   "P_1": "Spinpolarisation von Elektrode 1",
+   "P_2": "Spinpolarisation von Elektrode 2",
+   "P_eff": "effektive Spinpolarisation",
+   "R": "Widerstand einer Schicht für Minoritätselektronen; allgemein Widerstand",
+   "R_AP": "Widerstand bei antiparalleler Magnetisierung",
+   "R_P": "Widerstand bei paralleler Magnetisierung",
+   "R_s": "spinunabhängiger Serienwiderstand",
+   "R_↑": "Widerstand des Kanals für Spin auf",
+   "R_↓": "Widerstand des Kanals für Spin ab",
+   "T": "Temperatur; in der Tunnelformel Durchlasswahrscheinlichkeit",
+   "U": "Spannung",
+   "V": "Volumen der freien Schicht",
+   "V_0": "Höhe der Tunnelbarriere",
+   "a": "Kehrwert der Dicke, auf der RA um den Faktor e wächst",
+   "d": "Dicke der Barriere",
+   "e": "Elementarladung; in Exponenten Eulersche Zahl",
+   "f": "Präzessionsfrequenz",
+   "g": "g-Faktor",
+   "j": "Stromdichte",
+   "j_c": "kritische Stromdichte",
+   "j_s": "Spinstromdichte",
+   "j_x": "Stromdichte in x-Richtung",
+   "j_↑": "Stromdichte im Kanal für Spin auf",
+   "j_↓": "Stromdichte im Kanal für Spin ab",
+   "k_B": "Boltzmann-Konstante",
+   "m": "Einheitsvektor der Magnetisierung M/M_s",
+   "m_e": "Elektronenmasse",
+   "m_x": "x-Komponente von m",
+   "m_z": "z-Komponente von m",
+   "r": "Widerstand einer Schicht für Majoritätselektronen",
+   "t": "Dicke der Schicht; bei Bewegungen Zeit",
+   "w": "Breite des Streifens",
+   "x": "Richtung des Ladungsstroms",
+   "y": "Richtung quer zum Strom in der Schichtebene",
+   "z": "Richtung senkrecht zur Schicht",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "α": "Gilbert-Dämpfung; im Zwei-Strom-Modell Verhältnis R/r",
+   "γ": "gyromagnetisches Verhältnis",
+   "δ": "kleine Änderung (δt Pulsdauer, δd Dickenschwankung)",
+   "η": "Effizienz des Spin-Transfers",
+   "θ_SH": "Spin-Hall-Winkel",
+   "κ": "Abklingkonstante der Wellenfunktion in der Barriere",
+   "μ": "Vorsilbe Mikro, ein Millionstel",
+   "π": "Kreiszahl",
+   "ρ": "spezifischer Widerstand",
+   "ρ_∥": "spezifischer Widerstand bei Strom parallel zur Magnetisierung",
+   "ρ_⊥": "spezifischer Widerstand bei Strom senkrecht zur Magnetisierung",
+   "σ": "Spinrichtung der Referenzschicht",
+   "σ_SH": "Spin-Hall-Leitfähigkeit",
+   "τ": "Abklingzeit der Präzession",
+   "φ": "Winkel zwischen Strom und Magnetisierung",
+   "ω": "Kreisfrequenz der Präzession"
+  }
+ },
+ "standardmodell": {
+  "kaesten": [
+   {
+    "html": "$$ \\sigma(e^+e^- \\to \\mu^+\\mu^-) = \\frac{4\\pi\\alpha^2}{3s}\\,(\\hbar c)^2 \\approx \\frac{86{,}8\\,\\mathrm{nb}}{s/\\mathrm{GeV^2}} $$\n<p>Der Wirkungsquerschnitt fällt mit dem Quadrat der Schwerpunktsenergie. Messungen bestätigen ihn auf ein Prozent.</p>",
+    "tab": "vertiefung",
+    "titel": "Myonpaar-Erzeugung"
+   },
+   {
+    "html": "$$ \\Gamma_\\mu = \\frac{G_F^2\\,(m_\\mu c^2)^5}{192\\pi^3\\,(\\hbar c)^6} $$\n<p>Schwache Zerfallsraten wachsen mit der fünften Potenz der frei werdenden Energie (Sargent-Regel).</p>",
+    "tab": "vertiefung",
+    "titel": "Myonzerfall und Fermi-Konstante"
+   },
+   {
+    "html": "$$ P = \\sin^2(2\\theta)\\,\\sin^2\\!\\left(1{,}27\\,\\frac{\\Delta m^2\\,[\\mathrm{eV^2}]\\;L\\,[\\mathrm{km}]}{E\\,[\\mathrm{GeV}]}\\right) $$\n<p>Die Oszillation misst Differenzen der Massenquadrate, nicht die Massen selbst.</p>",
+    "tab": "vertiefung",
+    "titel": "Neutrino-Oszillation (zwei Sorten)"
+   }
+  ],
+  "symbole": {
+   "B": "Baryonenzahl; beim Beschleuniger: Magnetfeld",
+   "D": "D-Meson (enthält ein charm-Quark)",
+   "E": "Energie",
+   "G_F": "Fermi-Konstante (Stärke der schwachen Wechselwirkung bei kleinen Energien)",
+   "I_3": "dritte Komponente des Isospins",
+   "K": "Kaon (Meson mit einem strange-Quark)",
+   "L": "Laufstrecke (bei Neutrinos); Leptonenzahl",
+   "M_W": "Masse des W-Bosons",
+   "M_Z": "Masse des Z-Bosons",
+   "N": "Zahl der Ereignisse",
+   "N_c": "Zahl der Farben (3)",
+   "P": "Wahrscheinlichkeit",
+   "Q": "elektrische Ladung in Einheiten der Elementarladung; bei α_s: Energieskala",
+   "Q_q": "Ladung des Quarks q",
+   "R": "Verhältnis der Wirkungsquerschnitte für Hadronen und für Myonpaare",
+   "S": "Strangeness (Seltsamkeit)",
+   "V": "potentielle Energie",
+   "W": "W-Boson (geladenes Austauschteilchen der schwachen Wechselwirkung)",
+   "Z": "Z-Boson (neutrales Austauschteilchen der schwachen Wechselwirkung)",
+   "b": "bottom-Quark",
+   "c": "Lichtgeschwindigkeit; als Quark: charm",
+   "d": "down-Quark",
+   "e": "Elementarladung; als Teilchen: Elektron; in Exponenten Eulersche Zahl",
+   "g": "Kopplungsstärke",
+   "m": "Masse",
+   "m_f": "Masse des Fermions f",
+   "m_μ": "Masse des Myons",
+   "n": "Neutron",
+   "n_f": "Zahl der beteiligten Quarksorten",
+   "p": "Impuls; als Teilchen: Proton",
+   "q": "Quark; sonst übertragener Impuls",
+   "r": "Abstand",
+   "s": "Quadrat der Schwerpunktsenergie; als Quark: strange",
+   "t": "Zeit",
+   "u": "up-Quark",
+   "v": "Vakuumerwartungswert des Higgs-Feldes (246 GeV)",
+   "y_f": "Yukawa-Kopplung des Fermions f an das Higgs-Feld",
+   "y_t": "Yukawa-Kopplung des top-Quarks",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "α": "Feinstrukturkonstante (≈ 1/137)",
+   "α_s": "Kopplungskonstante der starken Wechselwirkung",
+   "γ": "Photon",
+   "ε_0": "elektrische Feldkonstante",
+   "θ": "Streuwinkel; bei Neutrinos: Mischungswinkel",
+   "θ_W": "Weinberg-Winkel (elektroschwacher Mischungswinkel)",
+   "κ": "Stringspannung (Energie pro Länge des Gluonschlauchs)",
+   "λ": "Reichweite (reduzierte Compton-Wellenlänge)",
+   "μ": "Myon",
+   "ν": "Neutrino",
+   "π": "Pion; sonst Kreiszahl",
+   "ρ": "Bahnradius im Magnetfeld",
+   "σ": "Wirkungsquerschnitt",
+   "τ": "Lebensdauer; als Teilchen: Tau-Lepton"
+  }
+ },
+ "stetigkeit": {
+  "kaesten": [
+   {
+    "html": "<p>Sei $x_0$ Häufungspunkt von $D$. Man schreibt\n$\\lim_{x\\to x_0} f(x) = a$, wenn für <em>jede</em> Folge\n$(x_n)$ in $D$ mit $x_n \\ne x_0$ und $x_n \\to x_0$ gilt\n$f(x_n) \\to a$. Lässt man nur Folgen mit $x_n \\gt x_0$ (bzw.\n$x_n \\lt x_0$) zu, erhält man den <strong>rechtsseitigen</strong>\nGrenzwert $\\lim_{x\\to x_0+} f(x)$ (bzw. den\n<strong>linksseitigen</strong> $\\lim_{x\\to x_0-} f(x)$).</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>$\\lim_{x\\to x_0} f(x) = a$ gilt genau dann, wenn es zu jedem\n$\\varepsilon \\gt 0$ ein $\\delta \\gt 0$ gibt mit\n$|f(x) - a| \\lt \\varepsilon$ für alle $x \\in D$ mit\n$0 \\lt |x - x_0| \\lt \\delta$.</p>",
+    "tab": "vertiefung",
+    "titel": "ε-δ-Kriterium"
+   },
+   {
+    "html": "<p>$f\\colon D \\to \\mathbb R$ heißt <strong>stetig in</strong>\n$x_0 \\in D$, wenn es zu jedem $\\varepsilon \\gt 0$ ein\n$\\delta \\gt 0$ gibt mit $|f(x) - f(x_0)| \\lt \\varepsilon$ für alle\n$x \\in D$ mit $|x - x_0| \\lt \\delta$. $f$ heißt\n<strong>stetig</strong>, wenn es in jedem Punkt von $D$ stetig\nist. <strong>Folgenkriterium:</strong> $f$ ist genau dann stetig\nin $x_0$, wenn $f(x_n) \\to f(x_0)$ für jede Folge\n$x_n \\to x_0$ in $D$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Sind $f$ und $g$ stetig in $x_0$, so auch $f \\pm g$, $fg$,\n$|f|$ und, falls $g(x_0) \\ne 0$, $f/g$. Ist $f$ stetig in $x_0$\nund $h$ stetig in $f(x_0)$, so ist die Verkettung $h \\circ f$\nstetig in $x_0$. Potenzreihen sind im Inneren ihres\nKonvergenzbereichs stetig.</p>",
+    "tab": "vertiefung",
+    "titel": "Rechenregeln"
+   },
+   {
+    "html": "<p>Ist $f\\colon [a,b] \\to \\mathbb R$ stetig und liegt $y_0$\nzwischen $f(a)$ und $f(b)$, so gibt es ein $x_0 \\in [a,b]$ mit\n$f(x_0) = y_0$. Insbesondere (<strong>Nullstellensatz von\nBolzano</strong>): Ist $f(a)\\,f(b) \\lt 0$, so hat $f$ eine\nNullstelle in $(a,b)$.</p>",
+    "tab": "vertiefung",
+    "titel": "Zwischenwertsatz"
+   },
+   {
+    "html": "<p>Ist $K \\ne \\emptyset$ kompakt und $f\\colon K \\to \\mathbb R$\nstetig, so nimmt $f$ auf $K$ ein Maximum und ein Minimum an: Es\ngibt $x_*, x^* \\in K$ mit $f(x_*) \\le f(x) \\le f(x^*)$ für alle\n$x \\in K$. Insbesondere ist $f$ beschränkt.</p>",
+    "tab": "vertiefung",
+    "titel": "Extremwertsatz"
+   },
+   {
+    "html": "<p>Ist $I$ ein Intervall und $f\\colon I \\to f(I)$ streng monoton\nwachsend (fallend), so ist $f^{-1}\\colon f(I) \\to I$ ebenfalls\nstreng monoton wachsend (fallend) und <strong>stetig</strong>.\nIst $f$ zusätzlich stetig, so ist $f(I)$ ein Intervall.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz über die Umkehrfunktion"
+   },
+   {
+    "html": "<p>$f\\colon D \\to \\mathbb R$ heißt <strong>gleichmäßig\nstetig</strong>, wenn es zu jedem $\\varepsilon \\gt 0$ ein\n$\\delta \\gt 0$ gibt mit $|f(x) - f(y)| \\lt \\varepsilon$ für\n<em>alle</em> $x, y \\in D$ mit $|x - y| \\lt \\delta$. $f$ heißt\n<strong>Lipschitz-stetig</strong>, wenn es ein $L \\gt 0$ gibt mit\n$|f(x) - f(y)| \\le L\\,|x - y|$ für alle $x, y \\in D$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Jede stetige Funktion auf einer kompakten Menge ist gleichmäßig\nstetig. Allgemein gilt die Kette\nLipschitz-stetig $\\Rightarrow$ gleichmäßig stetig $\\Rightarrow$\nstetig; beide Umkehrungen sind falsch.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Heine)"
+   },
+   {
+    "html": "<p>Grenzwerte von Funktionen werden über Folgen oder gleichwertig\nüber $\\varepsilon$ und $\\delta$ definiert; stetig heißt\n$\\lim_{x\\to x_0} f(x) = f(x_0)$. Summen, Produkte, Quotienten,\nVerkettungen und Potenzreihen stetiger Funktionen sind stetig.\nAuf Intervallen gelten Zwischenwertsatz (mit Bisektion) und\nUmkehrsatz, auf kompakten Mengen der Extremwertsatz und der Satz\nvon Heine. Lipschitz $\\Rightarrow$ gleichmäßig stetig\n$\\Rightarrow$ stetig.</p>",
+    "tab": "vertiefung",
+    "titel": "Zusammenfassung"
+   }
+  ],
+  "symbole": {
+   "C": "Kapazität bzw. Schranke",
+   "D": "Definitionsbereich",
+   "G": "Gravitationskonstante",
+   "I": "Intervall",
+   "K": "kompakte Menge",
+   "L": "Lipschitz-Konstante",
+   "M": "Hilfsmenge im Beweis",
+   "M_E": "Masse der Erde",
+   "M_M": "Masse des Mondes",
+   "Q": "Ladung",
+   "R": "Radius der Kugel bzw. elektrischer Widerstand",
+   "S": "Supremum der Funktionswerte",
+   "T": "Temperatur",
+   "U": "Spannung am Kondensator",
+   "U_0": "Ladespannung",
+   "W": "Zahl der Mikrozustände",
+   "a": "linker Intervallrand bzw. Grenzwert",
+   "b": "rechter Intervallrand bzw. Grenzwert",
+   "c": "Parameter",
+   "c_0": "Lichtgeschwindigkeit",
+   "d": "Abstand der Mittelpunkte von Erde und Mond",
+   "e": "Eulersche Zahl 2,718…",
+   "f": "Funktion",
+   "g": "zweite Funktion",
+   "g_0": "Fallbeschleunigung an der Oberfläche",
+   "h": "dritte Funktion",
+   "k": "Boltzmann-Konstante",
+   "n": "Index (natürliche Zahl)",
+   "p": "Exponent (natürliche Zahl)",
+   "r": "Abstand vom Mittelpunkt",
+   "s_1": "Wegstrecke vom Tal am Samstag",
+   "s_2": "Wegstrecke vom Tal am Sonntag",
+   "t": "Zeit",
+   "u": "Hilfsvariable (Substitution)",
+   "x": "Stelle im Definitionsbereich",
+   "x_0": "betrachtete Stelle",
+   "x_n": "n-tes Glied einer Folge von Stellen",
+   "y": "zweite Stelle im Definitionsbereich",
+   "y_0": "Zwischenwert",
+   "y_n": "n-tes Glied einer zweiten Folge von Stellen",
+   "z": "Höhe des Wasserspiegels",
+   "δ": "Toleranz für die Stelle",
+   "ε": "Toleranz für den Funktionswert (beliebig kleine positive Zahl)",
+   "λ_max": "Wellenlänge des Strahlungsmaximums",
+   "μ": "Vorsilbe Mikro (10⁻⁶)",
+   "ν": "Frequenz",
+   "π": "Kreiszahl 3,14…",
+   "τ": "Zeitkonstante",
+   "φ": "Auslenkwinkel des Pendels"
   }
  },
  "stoerungstheorie": {
@@ -5671,7 +7285,7 @@ var FORMELSAMMLUNG = {
  "stoesse": {
   "kaesten": [
    {
-    "html": "<p>$Q$ ist genau die kinetische Energie im Schwerpunktsystem vor dem\nStoß: Sie wird komplett in innere Energie (Verformung, Wärme)\numgewandelt. Die Energie der Schwerpunktbewegung bleibt erhalten,\nweil der Impuls erhalten bleibt – mehr kann kein Stoß\n„vernichten“.</p>",
+    "html": "<p>$Q$ ist genau die kinetische Energie im Schwerpunktsystem vor dem\nStoß: Sie wird komplett in innere Energie (Verformung, Wärme)\numgewandelt. Die Energie der Schwerpunktbewegung bleibt erhalten,\nweil der Impuls erhalten bleibt. Mehr kann kein Stoß „vernichten“.</p>",
     "tab": "vertiefung",
     "titel": "vollständig inelastischer Stoß"
    }
@@ -5724,6 +7338,79 @@ var FORMELSAMMLUNG = {
    "θ_1": "Ablenkwinkel von Teilchen 1",
    "θ_2": "Ablenkwinkel von Teilchen 2",
    "μ": "reduzierte Masse"
+  }
+ },
+ "strahlung-materie": {
+  "kaesten": [
+   {
+    "html": "$$ -\\left\\langle\\frac{\\mathrm{d}E}{\\rho\\,\\mathrm{d}x}\\right\\rangle = K z^2\\,\\frac{Z}{A}\\,\\frac{1}{\\beta^2}\\left[\\frac12\\ln\\frac{2m_ec^2\\beta^2\\gamma^2\\,T_\\text{max}}{I^2}\n- \\beta^2 - \\frac{\\delta}{2}\\right], \\qquad R(E_0) = \\int_0^{E_0} \\frac{\\mathrm{d}E}{|\\mathrm{d}E/\\mathrm{d}x|} $$\n$$ I(x) = I_0\\,\\mathrm{e}^{-\\mu x}, \\qquad \\mu = n\\sigma, \\qquad x_{1/2} = \\frac{\\ln 2}{\\mu}, \\qquad E(x) = E_0\\,\\mathrm{e}^{-x/X_0}, \\qquad \\cos\\theta = \\frac{1}{n\\beta} $$\n$$ \\sigma_N = \\sqrt{N}, \\qquad H = w_R\\,D, \\qquad E = \\sum_T w_T H_T $$",
+    "tab": "vertiefung",
+    "titel": "Strahlung in Materie"
+   }
+  ],
+  "symbole": {
+   "A": "Massenzahl des Absorbers (molare Masse in g/mol); bei Quellen: Aktivität",
+   "D": "Energiedosis",
+   "E": "Energie; in der Dosimetrie: effektive Dosis",
+   "E_0": "Anfangsenergie",
+   "E_c": "kritische Energie (Ionisation gleich Bremsstrahlung)",
+   "E_γ": "Energie des Photons",
+   "F": "Fano-Faktor",
+   "H": "Äquivalentdosis",
+   "H_T": "Organdosis des Gewebes T",
+   "I": "Intensität; in der Bethe-Bloch-Formel: mittlere Anregungsenergie",
+   "I_0": "Intensität vor dem Absorber",
+   "K": "Konstante der Bethe-Bloch-Formel, 0,307 MeV cm²/mol",
+   "M": "Masse des einfallenden Teilchens",
+   "M_1": "Masse des ersten Teilchens",
+   "M_2": "Masse des zweiten Teilchens",
+   "M_p": "Masse des Protons",
+   "M_α": "Masse des Alphateilchens",
+   "N": "Zahl der Ladungsträgerpaare bzw. der gezählten Ereignisse",
+   "N_A": "Avogadro-Konstante",
+   "N_Q": "Zahl der Ereignisse mit Quelle",
+   "N_U": "Zahl der Ereignisse ohne Quelle (Untergrund)",
+   "Q": "Q-Wert: bei der Reaktion frei werdende Energie",
+   "R": "Reichweite",
+   "T": "kinetische Energie",
+   "T_max": "größte Energie, die bei einem Stoß auf ein Elektron übergehen kann",
+   "X_0": "Strahlungslänge",
+   "Z": "Ordnungszahl des Absorbers",
+   "b": "Stoßparameter",
+   "c": "Lichtgeschwindigkeit",
+   "e": "Elementarladung; in Exponenten Eulersche Zahl",
+   "m": "Zählrate des Detektors (gemessen); sonst Masse",
+   "m_e": "Masse des Elektrons",
+   "n": "Teilchenzahldichte der Atome; bei Tscherenkow: Brechungsindex; sonst wahre Zählrate",
+   "n_e": "Elektronendichte des Absorbers",
+   "p": "Impuls",
+   "r": "Zählrate; sonst Abstand",
+   "r_Q": "Zählrate mit Quelle",
+   "r_U": "Zählrate des Untergrunds",
+   "r_e": "klassischer Elektronenradius (2,82 fm)",
+   "t": "Messzeit",
+   "t_Q": "Messzeit mit Quelle",
+   "t_U": "Messzeit des Untergrunds",
+   "v": "Geschwindigkeit",
+   "w": "mittlere Energie pro Ladungsträgerpaar",
+   "w_R": "Strahlungs-Wichtungsfaktor",
+   "w_T": "Gewebe-Wichtungsfaktor",
+   "x": "Dicke des Absorbers bzw. durchlaufene Strecke",
+   "x_1/2": "Halbwertsdicke",
+   "z": "Ladungszahl des einfallenden Teilchens",
+   "α": "Anteil der Energie, der dem Neutron nach einem zentralen Stoß bleibt",
+   "β": "Geschwindigkeit in Einheiten von c",
+   "γ": "Lorentz-Faktor; sonst Photon",
+   "δ": "Dichtekorrektur der Bethe-Bloch-Formel",
+   "ε": "Photonenenergie in Einheiten von m_e c²",
+   "ε_0": "elektrische Feldkonstante",
+   "θ": "Streuwinkel bzw. Öffnungswinkel des Tscherenkow-Kegels",
+   "μ": "linearer Schwächungskoeffizient; bei Poisson: Erwartungswert",
+   "ξ": "mittlerer logarithmischer Energieverlust pro Stoß",
+   "π": "Kreiszahl",
+   "ρ": "Dichte",
+   "σ": "Wirkungsquerschnitt; in der Statistik: Standardabweichung",
+   "τ": "Totzeit des Zählers"
   }
  },
  "streutheorie": {
@@ -5897,6 +7584,7 @@ var FORMELSAMMLUNG = {
    "z": "Ort senkrecht zur Strömung",
    "γ": "Scherwinkel (mit Punkt: Scherrate)",
    "η": "Viskosität (Zähigkeit)",
+   "μ": "Vorsilbe Mikro, ein Millionstel",
    "π": "Kreiszahl π ≈ 3,14159",
    "ρ": "Dichte",
    "ρ_Fl": "Dichte der Flüssigkeit",
@@ -6045,6 +7733,7 @@ var FORMELSAMMLUNG = {
    "c": "spezifische Wärmekapazität",
    "c_V": "spezifische Wärmekapazität bei konstantem Volumen",
    "d": "Teilchendurchmesser bzw. Plattenabstand",
+   "e": "Eulersche Zahl",
    "f": "Anzahl der Freiheitsgrade",
    "g": "Fallbeschleunigung",
    "j": "Teilchenstromdichte",
@@ -6165,6 +7854,57 @@ var FORMELSAMMLUNG = {
    "ω_1": "Kreisfrequenz der ersten Welle",
    "ω_2": "Kreisfrequenz der zweiten Welle",
    "ω_n": "Kreisfrequenz der n-ten Eigenschwingung"
+  }
+ },
+ "vektoren": {
+  "kaesten": [
+   {
+    "html": "$$ |\\vec a| = \\sqrt{a_x^2 + a_y^2 + a_z^2} $$\n$$ \\vec a \\cdot \\vec b = a_x b_x + a_y b_y + a_z b_z = |\\vec a|\\,|\\vec b|\\,\\cos\\alpha $$\n$$ \\vec a\\times\\vec b = \\begin{pmatrix} a_y b_z - a_z b_y \\\\ a_z b_x - a_x b_z \\\\ a_x b_y - a_y b_x \\end{pmatrix}, \\qquad |\\vec a\\times\\vec b| = |\\vec a|\\,|\\vec b|\\,\\sin\\alpha $$\n$$ V = (\\vec a\\times\\vec b)\\cdot\\vec c, \\qquad \\vec a\\times(\\vec b\\times\\vec c) = \\vec b\\,(\\vec a\\cdot\\vec c) - \\vec c\\,(\\vec a\\cdot\\vec b) $$",
+    "tab": "verstehen",
+    "titel": "Rechnen mit Vektoren"
+   }
+  ],
+  "symbole": {
+   "A": "Punkt A",
+   "B": "Punkt B",
+   "F": "Kraft",
+   "L": "Drehimpuls",
+   "M": "Drehmoment",
+   "P": "Punkt P",
+   "V": "Volumen des Spats",
+   "W": "Arbeit",
+   "a": "Vektor a (ohne Pfeil: sein Betrag)",
+   "a_i": "i-te Komponente von a",
+   "a_x": "x-Komponente von a",
+   "a_y": "y-Komponente von a",
+   "a_z": "z-Komponente von a",
+   "b": "Vektor b (ohne Pfeil: sein Betrag)",
+   "b_i": "i-te Komponente von b",
+   "b_x": "x-Komponente von b",
+   "b_y": "y-Komponente von b",
+   "b_z": "z-Komponente von b",
+   "c": "dritter Vektor c",
+   "e_i": "Einheitsvektor der Achse i",
+   "e_j": "Einheitsvektor der Achse j",
+   "e_x": "Einheitsvektor in x-Richtung (Länge 1)",
+   "e_y": "Einheitsvektor in y-Richtung (Länge 1)",
+   "e_z": "Einheitsvektor in z-Richtung (Länge 1)",
+   "h": "Höhe des Spats",
+   "i": "Laufindex für die Komponenten (x, y, z)",
+   "j": "Laufindex für die Komponenten (x, y, z)",
+   "m": "Masse",
+   "p": "Impuls",
+   "r": "Ortsvektor (vom Ursprung zum Punkt)",
+   "r_A": "Ortsvektor des Punktes A",
+   "r_B": "Ortsvektor des Punktes B",
+   "s": "Wegvektor (Verschiebung)",
+   "v": "Geschwindigkeit",
+   "x": "x-Achse bzw. x-Koordinate",
+   "y": "y-Achse bzw. y-Koordinate",
+   "z": "z-Achse bzw. z-Koordinate",
+   "α": "Winkel zwischen den beiden Vektoren",
+   "δ_ij": "Kronecker-Delta: 1 für i = j, sonst 0",
+   "λ": "reelle Zahl, mit der der Vektor multipliziert wird"
   }
  },
  "vielteilchen": {
@@ -6366,6 +8106,7 @@ var FORMELSAMMLUNG = {
    "c_1": "spezifische Wärmekapazität des ersten Körpers",
    "c_2": "spezifische Wärmekapazität des zweiten Körpers",
    "d": "Dicke der Schicht",
+   "e": "Eulersche Zahl",
    "f": "Anzahl der Freiheitsgrade",
    "g": "Hilfsfunktion x² eˣ/(eˣ−1)²",
    "h": "Wärmeübergangskoeffizient",
@@ -6650,6 +8391,132 @@ var FORMELSAMMLUNG = {
    "φ": "Phase",
    "ω": "Kreisfrequenz",
    "ω_0": "Eigenkreisfrequenz einer Masse an einer Feder"
+  }
+ },
+ "zahlen": {
+  "kaesten": [
+   {
+    "html": "<p>Jede Erweiterung der Zahlen löst eine Gleichung, die vorher\nunlösbar war. Die reellen Zahlen füllen die Löcher zwischen den\nBrüchen; ohne diese Vollständigkeit gäbe es keine Grenzwerte und\ndamit keine Geschwindigkeit. Die komplexen Zahlen sind Punkte\neiner Ebene. Malnehmen mit $\\mathrm{i}$ ist eine Vierteldrehung,\nund nach Euler ist eine Schwingung der Schatten eines rotierenden\nZeigers.</p>",
+    "tab": "verstehen",
+    "titel": "Das Wichtigste in Kürze"
+   },
+   {
+    "html": "<p>In jedem Körper gilt (a) das Nullelement ist eindeutig,\n(b) $a \\cdot 0 = 0$, (c) aus $ab = 0$ folgt $a = 0$ oder $b = 0$\n(<strong>Nullteilerfreiheit</strong>).</p>",
+    "tab": "vertiefung",
+    "titel": "Satz"
+   },
+   {
+    "html": "<p>Für alle $a, b \\in \\mathbb R$ gilt</p>\n$$ |a + b| \\le |a| + |b| \\qquad\\text{und}\\qquad |a - b| \\ge \\bigl|\\,|a| - |b|\\,\\bigr| . $$",
+    "tab": "vertiefung",
+    "titel": "Dreiecksungleichung"
+   },
+   {
+    "html": "<p>Jede nichtleere, nach oben beschränkte Teilmenge von\n$\\mathbb R$ besitzt ein Supremum in $\\mathbb R$.</p>",
+    "tab": "vertiefung",
+    "titel": "Vollständigkeitsaxiom (A15)"
+   },
+   {
+    "html": "<p>Eine obere Schranke $C$ von $M$ ist genau dann das Supremum,\nwenn es zu jedem $\\varepsilon \\gt 0$ ein $x \\in M$ gibt mit\n$x \\gt C - \\varepsilon$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (ε-Kennzeichnung)"
+   },
+   {
+    "html": "<p>$\\mathbb N$ ist nicht nach oben beschränkt. Insbesondere gibt\nes zu jedem $\\varepsilon \\gt 0$ ein $n \\in \\mathbb N$ mit\n$\\frac1n \\lt \\varepsilon$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Archimedes)"
+   },
+   {
+    "html": "$$ (1 + x)^n \\ge 1 + nx \\quad \\text{für } x \\ge -1, $$\n$$ (a + b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k, \\qquad \\binom nk = \\frac{n!}{k!\\,(n-k)!}, $$\n$$ \\sum_{k=0}^{n} q^k = \\frac{1 - q^{n+1}}{1 - q} \\quad \\text{für } q \\ne 1 . $$",
+    "tab": "vertiefung",
+    "titel": "Bernoulli, Binomialformel, geometrische Summe"
+   },
+   {
+    "html": "<p>$\\sqrt 2$ ist irrational. Zu jedem $a \\ge 0$ und\n$n \\in \\mathbb N$ gibt es aber genau ein reelles $x \\ge 0$ mit\n$x^n = a$, die $n$-te Wurzel $\\sqrt[n]{a}$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz"
+   },
+   {
+    "html": "<p>$\\mathbb C$ ist ein Körper. Das Inverse von\n$z = x + \\mathrm{i}y \\ne 0$ ist</p>\n$$ z^{-1} = \\frac{\\bar z}{|z|^2} = \\frac{x - \\mathrm{i}y}{x^2 + y^2} . $$",
+    "tab": "vertiefung",
+    "titel": "Satz"
+   },
+   {
+    "html": "<p>Auf $\\mathbb C$ gibt es keine Ordnung, die A10 bis A14\nerfüllt.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz"
+   },
+   {
+    "html": "$$ \\mathrm{e}^{\\mathrm{i}\\varphi} = \\cos\\varphi + \\mathrm{i}\\sin\\varphi , \\qquad\n\\bigl|\\mathrm{e}^{\\mathrm{i}\\varphi}\\bigr| = 1 . $$\n<p>Folglich hat jedes $z \\ne 0$ eine <strong>Polarform</strong>\n$z = r\\,\\mathrm{e}^{\\mathrm{i}\\varphi}$ mit $r = |z|$ und einem\nWinkel $\\varphi = \\arg z$, der bis auf Vielfache von $2\\pi$\nbestimmt ist.</p>",
+    "tab": "vertiefung",
+    "titel": "Eulersche Formel"
+   },
+   {
+    "html": "<p>$\\mathbb R$ ist ein vollständig angeordneter Körper; die\nVollständigkeit (A15) liefert Archimedes, die Dichtheit von\n$\\mathbb Q$ und die Existenz von Wurzeln. $\\mathbb C$ ist ein\nKörper ohne Ordnung, in dem jedes Polynom zerfällt. Rechnen in\nPolarform: $z_1 z_2 = r_1 r_2\\,\\mathrm{e}^{\\mathrm{i}(\\varphi_1 + \\varphi_2)}$,\n$\\mathrm{e}^{\\mathrm{i}\\varphi} = \\cos\\varphi + \\mathrm{i}\\sin\\varphi$.</p>",
+    "tab": "vertiefung",
+    "titel": "Merke"
+   }
+  ],
+  "symbole": {
+   "A": "Aussage, Menge bzw. Matrix",
+   "B": "Aussage, Menge bzw. Matrix",
+   "C": "Schranke (reelle Zahl)",
+   "D": "Definitionsmenge einer Abbildung",
+   "F_1": "erste Kraft",
+   "F_2": "zweite Kraft",
+   "I": "Stromstärke (Effektivwert)",
+   "L": "Induktivität der Spule",
+   "M": "Teilmenge der reellen Zahlen",
+   "N": "Teilmenge der reellen Zahlen",
+   "R": "ohmscher Widerstand",
+   "T": "Periodendauer",
+   "U": "Spannung (Effektivwert)",
+   "W": "Zielmenge einer Abbildung",
+   "Z": "komplexer Widerstand (Impedanz)",
+   "Z_C": "komplexer Widerstand des Kondensators",
+   "a": "reelle Zahl",
+   "b": "reelle Zahl",
+   "c": "reelle Zahl",
+   "d": "Element der Definitionsmenge",
+   "e": "Eulersche Zahl 2,718…",
+   "f": "Abbildung (Funktion)",
+   "f_netz": "Netzfrequenz",
+   "g": "Erdbeschleunigung",
+   "i": "imaginäre Einheit, i² = −1",
+   "k": "Laufindex (ganze Zahl)",
+   "m": "ganze bzw. natürliche Zahl",
+   "n": "natürliche Zahl",
+   "p": "ganze Zahl (Zähler eines Bruchs)",
+   "q": "reelle Zahl (Quotient der geometrischen Summe) bzw. natürliche Zahl",
+   "r": "Betrag |z| in der Polarform",
+   "r_1": "Betrag von z₁",
+   "r_2": "Betrag von z₂",
+   "s": "Supremum",
+   "t": "Zeit bzw. reelle Variable",
+   "u": "Zeigerlänge bzw. Wechselspannung",
+   "v_0": "Startgeschwindigkeit",
+   "w": "komplexe Zahl (Faktor bzw. rechte Seite einer Gleichung)",
+   "x": "reelle Zahl bzw. Realteil von z",
+   "x_1": "erste Teilschwingung",
+   "x_2": "zweite Teilschwingung",
+   "y": "reelle Zahl bzw. Imaginärteil von z",
+   "z": "komplexe Zahl z = x + iy",
+   "z_1": "erste komplexe Zahl",
+   "z_2": "zweite komplexe Zahl",
+   "z_k": "k-te Lösung von zⁿ = w",
+   "α": "konstante Phase",
+   "γ": "Abklingkonstante",
+   "ε": "beliebig kleine positive Zahl",
+   "λ": "Exponent im Exponentialansatz",
+   "μ": "Vorsilbe Mikro (10⁻⁶)",
+   "π": "Kreiszahl 3,14…",
+   "ρ": "Betrag der rechten Seite w",
+   "τ": "Länge eines Zeitabschnitts",
+   "φ": "Winkel (Argument) der komplexen Zahl",
+   "ψ": "Wellenfunktion",
+   "ω": "Kreisfrequenz",
+   "ω_0": "Eigenkreisfrequenz ohne Dämpfung",
+   "ω_d": "Kreisfrequenz der gedämpften Schwingung",
+   "ϑ": "Winkel der rechten Seite w"
   }
  },
  "zeeman": {

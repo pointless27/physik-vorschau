@@ -8,145 +8,521 @@
 .werkzeug-main > h1,
 .werkzeug-main > .seitenkopf-text { max-width: var(--breite-text); }
 
-/* ===================== Themen-Landkarte ===================== */
+/* ===================== Themen-Landkarte (Neugestaltung 2026-12-04) =====================
+   Liniennetzplan: .netz-tafel (Fachgebiete als Stationen), .verlauf (ein
+   Gebiet als senkrechte Linie), .route (Lernweg, klebt rechts).
+   Lage der Stationen und Bögen setzt js/landkarte.js. */
 .landkarte { margin-top: 0.5rem; }
 
-/* Infotafel: klebt beim Scrollen unter der Kopfzeile */
-.karte-info {
-  position: sticky;
-  top: 4.1rem;
-  z-index: 5;
-  margin-bottom: 1rem;
-  padding: 0.8rem 1rem 0.85rem;
-  max-height: 38vh;
-  overflow-y: auto;
-  background: var(--flaeche-glas);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--rand);
-  border-radius: var(--radius-l);
-  box-shadow: var(--schatten-m);
+/* ----- Suchleiste ----- */
+.karte-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.4rem;
+  margin-bottom: 1.25rem;
 }
-.karte-steuer { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.2rem; }
-.karte-wahl {
-  max-width: 100%;
-  padding: 0.4rem 0.6rem;
+.karte-suche { position: relative; flex: 1 1 22rem; max-width: 34rem; }
+.karte-suche-lupe {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  transform: translateY(-50%);
+  color: var(--text-schwach);
+  pointer-events: none;
+}
+.karte-suche-lupe svg { width: 100%; height: 100%; display: block; }
+.karte-suche-feld {
+  width: 100%;
+  padding: 0.7rem 0.9rem 0.7rem 2.5rem;
   border: 1px solid var(--rand-stark);
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-m);
   background: var(--flaeche);
   color: var(--text);
-  font: inherit;
-  font-size: 0.9rem;
+  font: 500 1rem/1.3 var(--schrift-text);
 }
-.karte-wahl:focus-visible { outline: 2px solid var(--akzent); outline-offset: 1px; }
-.karte-legende { margin: 0; font-size: 0.82rem; color: var(--text-schwach); }
+.karte-suche-feld::placeholder { color: var(--text-schwach); }
+.karte-suche-feld:focus-visible { outline: 2px solid var(--akzent); outline-offset: 1px; border-color: var(--akzent); }
+.karte-legende {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-schwach);
+}
 .karte-farbe {
   display: inline-block;
-  width: 1.4rem;
-  height: 0.3rem;
-  margin: 0 0.25rem 0.15rem 0.4rem;
-  border-radius: 2px;
-  vertical-align: middle;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-left: 0.6rem;
+  border-radius: 50%;
   background: var(--akzent);
 }
 .karte-farbe:first-child { margin-left: 0; }
 .karte-farbe.danach { background: var(--akzent-lila); }
-.karte-text { font-size: 0.9rem; line-height: 1.55; }
-.karte-text p { margin: 0.55rem 0 0; }
-.karte-tipp { color: var(--text-schwach); }
-.karte-titel { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; }
-.karte-titel-link { font-family: var(--schrift-titel); font-size: 1.15rem; font-weight: 600; }
-.karte-gebiet { font-size: 0.8rem; color: var(--text-schwach); }
-.karte-pfad-titel { font-weight: 600; color: var(--akzent); }
-.karte-pfad-titel.danach { color: var(--akzent-lila); }
-.karte-pfeil { color: var(--text-schwach); }
+.karte-farbe.kann { background: var(--erfolg); }
 
-/* Karte: waagerecht scrollbar, wenn das Fenster schmaler als die Karte ist */
-.karte-rahmen { overflow-x: auto; overflow-y: hidden; padding-bottom: 0.5rem; }
-.karte-flaeche { position: relative; }
-.karte-linien { position: absolute; left: 0; top: 0; overflow: visible; }
-.karte-kante {
-  fill: none;
-  stroke: var(--rand-stark);
-  stroke-width: 1.3;
-  transition: stroke 0.15s, opacity 0.15s;
-}
-.karte-kante.nah { stroke: var(--text-schwach); stroke-width: 1.8; }
-.mit-auswahl .karte-kante { opacity: 0.35; }
-.mit-auswahl .karte-kante.vorher,
-.mit-auswahl .karte-kante.danach { opacity: 1; stroke-width: 2.2; }
-.karte-kante.vorher { stroke: var(--akzent); }
-.karte-kante.danach { stroke: var(--akzent-lila); }
-
-.karte-spaltenkopf {
-  position: absolute;
-  top: 0;
-  display: flex;
-  align-items: flex-end;
-  gap: 0.45rem;
-  padding: 0 0.15rem 0.45rem;
-  border-bottom: 2px solid var(--karten-farbe, var(--akzent));
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--text);
-  text-decoration: none;
-  hyphens: auto;
-}
-.karte-spaltenkopf:hover span:last-child { color: var(--akzent); }
-.karte-spaltenkopf .karten-icon { width: 1.8rem; height: 1.8rem; margin: 0; flex: none; }
-.karte-spaltenkopf .karten-icon svg { width: 1rem; height: 1rem; }
-
-.karte-knoten {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  padding: 0.25rem 0.5rem 0.25rem 0.6rem;
+/* ----- 1. Liniennetz ----- */
+.netz-tafel {
+  padding: 1.1rem 1.25rem 0.6rem;
   border: 1px solid var(--rand);
-  border-left: 3px solid var(--karten-farbe, var(--akzent));
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-l);
   background: var(--flaeche);
-  box-shadow: var(--schatten-s);
+}
+.netz-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; }
+.netz-titel {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--akzent);
+}
+.netz-hinweis { margin: 0; font-size: 0.85rem; color: var(--text-schwach); }
+.netz { position: relative; margin-top: 0.4rem; }
+.netz-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.netz-linie-grund { fill: none; stroke: var(--flaeche); stroke-width: 13; stroke-linejoin: round; }
+.netz-linie { fill: none; stroke: var(--akzent); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.netz-trenn { fill: none; stroke: var(--rand-stark); stroke-width: 1; stroke-dasharray: 4 5; }
+.station-ring-grund { fill: none; stroke: var(--rand); stroke-width: 3; }
+.station-ring { fill: none; stroke: var(--erfolg); stroke-width: 3; stroke-linecap: round; }
+.netz-ab-titel {
+  position: absolute;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-schwach);
+}
+
+/* Station: Mitte des Punkts liegt auf (left, top) */
+.station {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 8.2rem;
+  margin-left: -4.1rem;
+  margin-top: -1.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--text);
-  font: 500 0.75rem/1.2 var(--schrift-text);
-  overflow-wrap: break-word;
-  text-align: left;
+  font: inherit;
+  text-align: center;
   cursor: pointer;
-  hyphens: auto;
-  transition: border-color 0.15s, background 0.15s, opacity 0.15s, box-shadow 0.15s;
 }
-.karte-knoten-text {
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.station-punkt {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 3px solid var(--text);
+  border-radius: 50%;
+  background: var(--flaeche);
+  color: var(--text);
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
 }
-.karte-knoten:hover { border-color: var(--text-schwach); box-shadow: var(--schatten-m); }
-.karte-knoten:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
-/* Ausgegraut über die Farbe, nicht über opacity (sonst scheinen die Linien durch) */
-.mit-auswahl .karte-knoten {
-  color: color-mix(in srgb, var(--text-schwach) 70%, var(--flaeche));
-  border-left-color: var(--rand);
-  box-shadow: none;
-}
-.mit-auswahl .karte-knoten:hover { color: var(--text); }
-.mit-auswahl .karte-knoten.vorher { color: var(--text); border-color: var(--akzent); background: var(--akzent-sanft); }
-.mit-auswahl .karte-knoten.danach { color: var(--text); border-color: var(--akzent-lila); background: color-mix(in srgb, var(--akzent-lila) 12%, var(--flaeche)); }
-.mit-auswahl .karte-knoten.gewaehlt {
-  border-color: var(--akzent);
+.station .karten-icon { width: auto; height: auto; margin: 0; background: none; border: 0; color: inherit; }
+.station .karten-icon svg { width: 1.25rem; height: 1.25rem; display: block; }
+.station-zahl {
+  position: absolute;
+  right: -0.55rem;
+  top: -0.55rem;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.3rem;
+  border-radius: 0.65rem;
   background: var(--akzent);
   color: var(--akzent-text);
-  box-shadow: 0 0 0 3px var(--akzent-sanft), var(--schatten-m);
+  font: 700 0.7rem/1.3rem var(--schrift-text);
+}
+.station-zahl:empty { display: none; }
+.station-text { display: flex; flex-direction: column; margin-top: 0.55rem; }
+.station-name { font: 600 0.8rem/1.25 var(--schrift-text); hyphens: auto; overflow-wrap: break-word; }
+.station-info, .station-ab { font-size: 0.72rem; color: var(--text-schwach); margin-top: 0.1rem; }
+.station:hover .station-punkt { transform: scale(1.08); border-color: var(--akzent); color: var(--akzent); }
+.station:hover .station-name { color: var(--akzent); }
+.station:focus-visible { outline: none; }
+.station:focus-visible .station-punkt { outline: 2px solid var(--akzent); outline-offset: 5px; }
+.station[aria-pressed="true"] .station-punkt { background: var(--text); border-color: var(--text); color: var(--flaeche); }
+.station[aria-pressed="true"] .station-name { text-decoration: underline 2px var(--akzent-lila); text-underline-offset: 3px; }
+/* mit Ziel: beteiligte Gebiete hervorheben, übrige zurücknehmen */
+.mit-ziel .station { color: var(--text-schwach); }
+.mit-ziel .station .station-punkt { border-color: var(--rand-stark); color: var(--text-schwach); }
+.mit-ziel .station.vorher { color: var(--text); }
+.mit-ziel .station.vorher .station-punkt { border-color: var(--akzent); color: var(--akzent); background: var(--akzent-sanft); }
+.mit-ziel .station.danach { color: var(--text); }
+.mit-ziel .station.danach .station-punkt { border-color: var(--akzent-lila); color: var(--akzent-lila); }
+.mit-ziel .station.ist-ziel .station-punkt { border-color: var(--akzent); background: var(--akzent); color: var(--akzent-text); }
+.mit-ziel .station[aria-pressed="true"] .station-name { color: var(--text); }
+
+/* schmale Tafel: Linie senkrecht, Text rechts neben dem Punkt */
+.netz.senkrecht .station {
+  flex-direction: row;
+  align-items: flex-start;
+  width: auto;
+  max-width: calc(100% - 0.5rem);
+  margin-left: -1.4rem;
+  text-align: left;
+}
+.netz.senkrecht .station-text { margin: 0.35rem 0 0 0.8rem; }
+.netz.senkrecht .station-name { font-size: 0.88rem; }
+
+/* ----- unterer Teil: Linienverlauf + Route ----- */
+.karte-unten {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1.5rem;
 }
 
-/* Spaltenfarbe = Farbe des Hauptzweigs (wie die Bereichs-Karten) */
-.karte-spaltenkopf[data-zweig="methoden"],      .karte-knoten[data-zweig="methoden"]      { --karten-farbe: var(--zweig-methoden); }
-.karte-spaltenkopf[data-zweig="physik"],        .karte-knoten[data-zweig="physik"]        { --karten-farbe: var(--zweig-physik); }
-.karte-spaltenkopf[data-zweig="mathematik"],    .karte-knoten[data-zweig="mathematik"]    { --karten-farbe: var(--zweig-mathematik); }
-.karte-spaltenkopf[data-zweig="kosmos"],        .karte-knoten[data-zweig="kosmos"]        { --karten-farbe: var(--zweig-kosmos); }
-.karte-spaltenkopf[data-zweig="alltagsphysik"], .karte-knoten[data-zweig="alltagsphysik"] { --karten-farbe: var(--zweig-alltag); }
+/* ----- 2. Linienverlauf ----- */
+.verlauf { min-width: 0; scroll-margin-top: 5rem; }
+.verlauf-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rand);
+}
+.verlauf-kopf > .karten-icon { width: 3rem; height: 3rem; margin: 0; flex: none; }
+.verlauf-kopf > .karten-icon svg { width: 1.5rem; height: 1.5rem; }
+.verlauf-kopftext { flex: 1 1 14rem; min-width: 0; }
+.verlauf-ober {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-schwach);
+}
+.verlauf-titel { margin: 0.1rem 0 0.15rem; font-size: 1.6rem; line-height: 1.2; }
+.verlauf-meta { margin: 0; font-size: 0.85rem; color: var(--text-schwach); }
+.verlauf-nachbarn { display: flex; gap: 0.4rem; }
+.verlauf-nachbar {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--rand-stark);
+  border-radius: var(--radius-s);
+  background: var(--flaeche);
+  color: var(--text);
+  font: 600 0.8rem/1.2 var(--schrift-text);
+  cursor: pointer;
+}
+.verlauf-nachbar:hover { border-color: var(--akzent); color: var(--akzent); }
+.verlauf-nachbar:focus-visible { outline: 2px solid var(--akzent); outline-offset: 1px; }
 
-.karte-fuss { max-width: var(--breite-text); margin-top: 1.2rem; font-size: 0.9rem; color: var(--text-schwach); }
+/* Strecke: links Platz für die Bögen, dann die Schiene mit den Halten */
+.strecke { position: relative; --schiene: 5.2rem; }
+.strecke-boegen { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.bogen { fill: none; stroke: var(--rand-stark); stroke-width: 1.4; transition: stroke 0.15s, opacity 0.15s; }
+.bogen.nah { stroke: var(--text-schwach); stroke-width: 2; }
+.mit-ziel .bogen { opacity: 0.35; }
+.mit-ziel .bogen.vorher, .mit-ziel .bogen.danach, .mit-ziel .bogen.nah { opacity: 1; stroke-width: 2.2; }
+.bogen.vorher { stroke: var(--akzent); }
+.bogen.danach { stroke: var(--akzent-lila); }
+
+.halte { position: relative; list-style: none; margin: 0; padding: 0.6rem 0 0.4rem; }
+.halte::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--schiene) - 3px);
+  top: 1.6rem;
+  bottom: 1.6rem;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--text);
+}
+.halte-kapitel {
+  margin: 1rem 0 0.2rem calc(var(--schiene) + 1.6rem);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--akzent-lila);
+}
+.halte-kapitel:first-child { margin-top: 0.2rem; }
+.halt {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: start;
+  gap: 0 0.5rem;
+  margin: 0;
+  padding: 0.45rem 0.4rem 0.45rem calc(var(--schiene) + 1.6rem);
+  border-radius: var(--radius-m);
+  transition: background 0.15s;
+}
+.halt:hover { background: color-mix(in srgb, var(--flaeche) 70%, transparent); }
+.halt-punkt {
+  position: absolute;
+  box-sizing: border-box;
+  left: calc(var(--schiene) - 0.6rem);
+  top: 0.78rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 3px solid var(--text);
+  border-radius: 50%;
+  background: var(--flaeche);
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.halt-inhalt { min-width: 0; }
+.halt-name {
+  padding: 0.1rem 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 600 1rem/1.35 var(--schrift-text);
+  text-align: left;
+  cursor: pointer;
+}
+.halt-name:hover { color: var(--akzent); }
+.halt-name:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; border-radius: 2px; }
+.halt-umstieg { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.35rem; margin-top: 0.3rem; }
+.umstieg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.5rem 0.15rem 0.3rem;
+  border: 1px dashed var(--rand-stark);
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--text-schwach);
+  font: 500 0.75rem/1.3 var(--schrift-text);
+  cursor: pointer;
+}
+.umstieg-chip .karten-icon { width: 1.1rem; height: 1.1rem; margin: 0; background: none; border: 0; }
+.umstieg-chip .karten-icon svg { width: 0.85rem; height: 0.85rem; }
+.umstieg-chip:hover { border-color: var(--akzent); border-style: solid; color: var(--akzent); }
+.umstieg-chip:focus-visible { outline: 2px solid var(--akzent); outline-offset: 1px; }
+.halt-weiter { font-size: 0.75rem; color: var(--text-schwach); }
+.halt-weiter-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--akzent-lila);
+  font: 600 0.75rem/1.3 var(--schrift-text);
+  cursor: pointer;
+}
+.halt-weiter-link:hover { text-decoration: underline; }
+.halt-oeffnen {
+  align-self: start;
+  margin-top: 0.2rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-s);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.halt:hover .halt-oeffnen, .halt-oeffnen:focus-visible, .halt.ziel .halt-oeffnen { opacity: 1; }
+.halt-oeffnen::after { content: " →"; }
+
+/* Häkchen „kann ich“ (auch in der Route) */
+.kann-knopf {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.7rem;
+  height: 1.7rem;
+  margin-top: 0.1rem;
+  padding: 0;
+  border: 1.5px solid var(--rand-stark);
+  border-radius: var(--radius-s);
+  background: var(--flaeche);
+  color: var(--rand-stark);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.kann-knopf svg { width: 1rem; height: 1rem; }
+.kann-knopf:hover { border-color: var(--erfolg); color: var(--erfolg); }
+.kann-knopf[aria-pressed="true"] { border-color: var(--erfolg); background: var(--erfolg); color: var(--flaeche); }
+.kann-knopf:focus-visible { outline: 2px solid var(--akzent); outline-offset: 1px; }
+.kann-knopf.klein { width: 1.35rem; height: 1.35rem; margin-top: 0; }
+.kann-knopf.klein svg { width: 0.8rem; height: 0.8rem; }
+
+/* Zustände der Halte */
+.halt.kann .halt-punkt { border-color: var(--erfolg); background: var(--erfolg); }
+.mit-ziel .halt { color: var(--text-schwach); }
+.mit-ziel .halt .halt-name { color: var(--text-schwach); font-weight: 500; }
+.mit-ziel .halt:hover .halt-name { color: var(--akzent); }
+.mit-ziel .halt.vorher .halt-name, .mit-ziel .halt.danach .halt-name { color: var(--text); font-weight: 600; }
+.mit-ziel .halt.vorher .halt-punkt { border-color: var(--akzent); }
+.mit-ziel .halt.danach .halt-punkt { border-color: var(--akzent-lila); }
+.mit-ziel .halt.vorher.kann .halt-punkt { background: var(--erfolg); }
+.halt.ziel { background: var(--akzent-sanft); }
+.mit-ziel .halt.ziel .halt-name { color: var(--akzent); font-weight: 700; }
+.halt.ziel .halt-punkt { border-color: var(--akzent); background: var(--akzent); transform: scale(1.25); }
+.halt.blitz { animation: halt-blitz 1.4s ease-out; }
+@keyframes halt-blitz {
+  0%, 30% { background: color-mix(in srgb, var(--akzent-lila) 22%, transparent); }
+  100% { background: transparent; }
+}
+
+/* ----- 3. Route ----- */
+.route {
+  position: sticky;
+  top: 5rem;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+  padding: 1.1rem 1.15rem 1.2rem;
+  border: 1px solid var(--rand);
+  border-top: 3px solid var(--akzent);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+  font-size: 0.9rem;
+}
+.route-ober {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--akzent);
+}
+.route-titel { margin: 0.2rem 0 0.2rem; font-size: 1.3rem; line-height: 1.25; }
+.route-titel a { color: var(--text); text-decoration: none; }
+.route-titel a:hover { color: var(--akzent); text-decoration: underline; }
+.route-gebiet { display: flex; align-items: center; gap: 0.4rem; margin: 0; font-size: 0.82rem; color: var(--text-schwach); }
+.route-gebiet .karten-icon { width: 1.4rem; height: 1.4rem; margin: 0; }
+.route-gebiet .karten-icon svg { width: 0.85rem; height: 0.85rem; }
+.route-knoepfe { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.85rem 0 0.2rem; }
+.route-los {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-s);
+  background: var(--akzent);
+  color: var(--akzent-text);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.route-los:hover { color: var(--akzent-text); filter: brightness(1.08); }
+.route-los::after { content: " →"; }
+.route-schliessen {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--rand-stark);
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--text-schwach);
+  font: 600 0.85rem/1.2 var(--schrift-text);
+  cursor: pointer;
+}
+.route-schliessen:hover { border-color: var(--text-schwach); color: var(--text); }
+.route-fortschritt { margin: 0.8rem 0 0.2rem; }
+.route-fortschritt-text { margin: 0 0 0.35rem; font-size: 0.82rem; color: var(--text-schwach); }
+.route-fortschritt-text:empty { display: none; }
+.route-balken { height: 0.4rem; border-radius: 0.2rem; background: var(--flaeche-2); overflow: hidden; }
+.route-balken span { display: block; height: 100%; background: var(--erfolg); transition: width 0.3s; }
+.route-abschnitt {
+  margin: 1.1rem 0 0.4rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--rand);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--akzent);
+}
+.route-abschnitt.danach { color: var(--akzent-lila); }
+.route-leer { margin: 0; color: var(--text-schwach); }
+.route-tipp { margin: 1rem 0 0; font-size: 0.82rem; color: var(--akzent-lila); }
+.route-leeren {
+  margin-top: 0.8rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-schwach);
+  font: 500 0.78rem/1.3 var(--schrift-text);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.route-weg { list-style: none; margin: 0; padding: 0; }
+.route-gruppe { position: relative; margin: 0 0 0.55rem; padding-left: 0.9rem; }
+/* Linie links: der Weg läuft durch alle Gruppen */
+.route-gruppe::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.3rem;
+  bottom: -0.55rem;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--akzent);
+}
+.route-gruppe:last-child::before { bottom: 0.3rem; }
+.route-gruppe-kopf {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  margin: 0 0 0.2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 600 0.82rem/1.3 var(--schrift-text);
+  text-align: left;
+  cursor: pointer;
+}
+.route-gruppe-kopf:hover { color: var(--akzent); }
+.route-gruppe-kopf .karten-icon { width: 1.4rem; height: 1.4rem; margin: 0; flex: none; }
+.route-gruppe-kopf .karten-icon svg { width: 0.85rem; height: 0.85rem; }
+.route-gruppe-zahl { margin-left: auto; font-weight: 500; font-size: 0.75rem; color: var(--text-schwach); }
+.route-liste { list-style: none; margin: 0; padding: 0; }
+.route-halt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.22rem 0;
+  line-height: 1.35;
+}
+.route-halt > a { flex: 1; min-width: 0; color: var(--text); text-decoration: none; }
+.route-halt > a:hover { color: var(--akzent); text-decoration: underline; }
+.route-halt.kann > a { color: var(--text-schwach); text-decoration: line-through; text-decoration-color: var(--erfolg); }
+.route-zeig {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--text-schwach);
+  cursor: pointer;
+  opacity: 0.6;
+}
+.route-zeig svg { width: 0.95rem; height: 0.95rem; }
+.route-zeig:hover, .route-zeig:focus-visible { opacity: 1; color: var(--akzent); }
+
+.karte-fuss { max-width: var(--breite-text); margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-schwach); }
+
+@media (max-width: 68rem) {
+  .karte-unten { grid-template-columns: minmax(0, 1fr) 18rem; }
+}
+@media (max-width: 52rem) {
+  .karte-unten { grid-template-columns: minmax(0, 1fr); }
+  .route { position: static; max-height: none; order: -1; scroll-margin-top: 5rem; }
+  .netz-tafel { padding: 0.9rem 0.9rem 0.4rem; }
+  .strecke { --schiene: 2.6rem; }
+  .halt { padding-left: calc(var(--schiene) + 1.2rem); grid-template-columns: minmax(0, 1fr) auto; }
+  .halte-kapitel { margin-left: calc(var(--schiene) + 1.2rem); }
+  .halt-oeffnen { display: none; }
+  .halt-name { font-size: 0.95rem; }
+}
 
 /* ===================== Formelsammlung ===================== */
 .fs-anzahl { margin: 0 0 1rem; font-family: var(--schrift-hand); font-size: 1.25rem; color: var(--akzent-lila); }

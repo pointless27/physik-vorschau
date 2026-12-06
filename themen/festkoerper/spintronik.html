@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spintronik: Elektronik mit dem Spin</title>
+  <meta name="description" content="Wie der Spin der Elektronen Strom steuert: Zwei-Strom-Modell, anisotroper und Riesenmagnetowiderstand, Spinventil, Tunnelmagnetowiderstand mit Jullière-Modell, Landau-Lifshitz-Gilbert-Gleichung, Spin-Transfer-Torque, Spin-Hall-Effekt, Leseköpfe und MRAM.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "A": "Fläche des Tunnelkontakts bzw. Bitfläche",
+    "B": "magnetische Flussdichte (Magnetfeld)",
+    "B_DL": "dämpfungsartiges Spin-Drehmoment, ausgedrückt als Feld",
+    "B_K": "effektives Anisotropiefeld",
+    "B_eff": "effektives Feld (äußeres Feld, Entmagnetisierungs- und Anisotropiefeld)",
+    "C": "Vorfaktor im Flächenwiderstand der Barriere",
+    "D": "Durchmesser der Zelle",
+    "D_1↑": "Zustandsdichte für Spin auf in Elektrode 1",
+    "D_1↓": "Zustandsdichte für Spin ab in Elektrode 1",
+    "D_2↑": "Zustandsdichte für Spin auf in Elektrode 2",
+    "D_2↓": "Zustandsdichte für Spin ab in Elektrode 2",
+    "D_↑": "Zustandsdichte für Spin auf",
+    "D_↓": "Zustandsdichte für Spin ab",
+    "E": "Energie des Elektrons",
+    "E_B": "Energiebarriere zwischen den beiden Magnetisierungsrichtungen",
+    "E_F": "Fermi-Energie",
+    "E_schreib": "Schreibenergie",
+    "E_y": "elektrisches Feld quer zum Strom",
+    "G_AP": "Leitwert bei antiparalleler Magnetisierung",
+    "G_P": "Leitwert bei paralleler Magnetisierung",
+    "I": "Stromstärke",
+    "I_AP": "Lesestrom im antiparallelen Zustand",
+    "I_P": "Lesestrom im parallelen Zustand",
+    "I_c": "kritischer Schaltstrom",
+    "K_u": "uniaxiale Anisotropiekonstante (Energie pro Volumen)",
+    "L": "Länge des Streifens",
+    "M": "Magnetisierung",
+    "M_s": "Sättigungsmagnetisierung",
+    "P": "Spinpolarisation an der Fermi-Energie",
+    "P_1": "Spinpolarisation von Elektrode 1",
+    "P_2": "Spinpolarisation von Elektrode 2",
+    "P_eff": "effektive Spinpolarisation",
+    "R": "Widerstand einer Schicht für Minoritätselektronen; allgemein Widerstand",
+    "R_AP": "Widerstand bei antiparalleler Magnetisierung",
+    "R_P": "Widerstand bei paralleler Magnetisierung",
+    "R_s": "spinunabhängiger Serienwiderstand",
+    "R_↑": "Widerstand des Kanals für Spin auf",
+    "R_↓": "Widerstand des Kanals für Spin ab",
+    "T": "Temperatur; in der Tunnelformel Durchlasswahrscheinlichkeit",
+    "U": "Spannung",
+    "V": "Volumen der freien Schicht",
+    "V_0": "Höhe der Tunnelbarriere",
+    "a": "Kehrwert der Dicke, auf der RA um den Faktor e wächst",
+    "d": "Dicke der Barriere",
+    "e": "Elementarladung; in Exponenten Eulersche Zahl",
+    "f": "Präzessionsfrequenz",
+    "g": "g-Faktor",
+    "j": "Stromdichte",
+    "j_c": "kritische Stromdichte",
+    "j_s": "Spinstromdichte",
+    "j_x": "Stromdichte in x-Richtung",
+    "j_↑": "Stromdichte im Kanal für Spin auf",
+    "j_↓": "Stromdichte im Kanal für Spin ab",
+    "k_B": "Boltzmann-Konstante",
+    "m": "Einheitsvektor der Magnetisierung M/M_s",
+    "m_e": "Elektronenmasse",
+    "m_x": "x-Komponente von m",
+    "m_z": "z-Komponente von m",
+    "r": "Widerstand einer Schicht für Majoritätselektronen",
+    "t": "Dicke der Schicht; bei Bewegungen Zeit",
+    "w": "Breite des Streifens",
+    "x": "Richtung des Ladungsstroms",
+    "y": "Richtung quer zum Strom in der Schichtebene",
+    "z": "Richtung senkrecht zur Schicht",
+    "ħ": "reduziertes Plancksches Wirkungsquantum",
+    "α": "Gilbert-Dämpfung; im Zwei-Strom-Modell Verhältnis R/r",
+    "γ": "gyromagnetisches Verhältnis",
+    "δ": "kleine Änderung (δt Pulsdauer, δd Dickenschwankung)",
+    "η": "Effizienz des Spin-Transfers",
+    "θ_SH": "Spin-Hall-Winkel",
+    "κ": "Abklingkonstante der Wellenfunktion in der Barriere",
+    "μ": "Vorsilbe Mikro, ein Millionstel",
+    "π": "Kreiszahl",
+    "ρ": "spezifischer Widerstand",
+    "ρ_∥": "spezifischer Widerstand bei Strom parallel zur Magnetisierung",
+    "ρ_⊥": "spezifischer Widerstand bei Strom senkrecht zur Magnetisierung",
+    "σ": "Spinrichtung der Referenzschicht",
+    "σ_SH": "Spin-Hall-Leitfähigkeit",
+    "τ": "Abklingzeit der Präzession",
+    "φ": "Winkel zwischen Strom und Magnetisierung",
+    "ω": "Kreisfrequenz der Präzession"
+  }
+  </script>
+</head>
+<body data-thema="spintronik">
+  <main>
+    <article class="thema">
+      <header>
+        <h1><span class="betont">Spintronik</span>: Elektronik mit dem Spin</h1>
+        <p class="untertitel">Elektronen tragen eine Ladung und einen Spin. Die gewöhnliche Elektronik nutzt nur die Ladung. Wer auch den Spin
+          einspannt, kann Festplatten auslesen, Magnetfelder messen und Daten ohne Strom speichern.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Auf einer Festplatte ist ein Bit ein Fleck von etwa 25 Nanometern Kantenlänge, magnetisiert nach oben oder unten. Das Magnetfeld, das
+            so ein Fleck nach außen abgibt, ist winzig. Trotzdem muss der Lesekopf, der in wenigen Nanometern Abstand darüber hinwegfliegt, jedes Bit
+            sicher erkennen, und zwar über eine Milliarde Mal pro Sekunde. Möglich ist das erst durch einen Effekt, der 1988 entdeckt und 2007 mit dem
+            Nobelpreis ausgezeichnet wurde.</p>
+
+          <p>Der Schlüssel ist der Spin. Jedes Elektron ist ein kleiner Kreisel mit magnetischem Moment, und in einem Ferromagneten wie Kobalt verhalten
+            sich die beiden Spinrichtungen verschieden. Elektronen, deren Spin zur Magnetisierung passt, kommen leicht durch das Metall. Die anderen
+            werden viel öfter gestreut, weil für sie an der Fermi-Energie mehr Zustände bereitstehen, in die sie hineinstolpern können (siehe
+            <a href="magnetismus-festkoerper.html#stoner">Bandmagnetismus</a>). Stell dir eine Autobahn mit zwei Spuren vor: Auf der einen rollt der
+            Verkehr, auf der anderen ist Baustelle. Weil ein Elektron seinen Spin auf dem Weg nur selten umdreht, bleiben die beiden Spuren über viele
+            Stöße hinweg getrennt.</p>
+
+          <p>Nun legt man zwei solche Magnetschichten übereinander und trennt sie durch wenige Atomlagen Kupfer: ein <strong>Spinventil</strong>
+            (Abb. 1). Zeigen beide Magnetisierungen in dieselbe Richtung, haben die Elektronen der einen Spinrichtung in beiden Schichten freie Fahrt. Sie
+            bilden eine Abkürzung, und der Widerstand ist klein. Zeigen die Magnetisierungen gegeneinander, trifft jede Spinrichtung in einer der beiden
+            Schichten auf die Baustelle, und der Widerstand steigt. Albert Fert und Peter Grünberg fanden diesen <strong>Riesenmagnetowiderstand</strong>
+            (GMR) 1988 unabhängig voneinander.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 525 222" role="img" aria-label="Zwei Spinventile nebeneinander, jeweils zwei graue Ferromagnetschichten mit einer Kupferschicht dazwischen. Links zeigen beide Magnetisierungen nach oben: Der blaue Weg für Spin auf läuft gerade hindurch, der rote für Spin ab zickzackt in beiden Schichten. Rechts zeigt die zweite Magnetisierung nach unten: Beide Wege zickzacken in je einer Schicht.">
+<rect class="flaeche" x="60" y="30" width="55" height="140"/>
+<rect class="kurve duenn" x="60" y="30" width="55" height="140" fill="none"/>
+<rect class="flaeche" x="135" y="30" width="55" height="140"/>
+<rect class="kurve duenn" x="135" y="30" width="55" height="140" fill="none"/>
+<rect class="kurve duenn" x="115" y="30" width="20" height="140" fill="none"/>
+<g class="pfeil text"><line x1="87.5" y1="116" x2="87.5" y2="90"/><polygon points="87.5,84 90.5,90 84.5,90"/></g>
+<g class="pfeil text"><line x1="162.5" y1="116" x2="162.5" y2="90"/><polygon points="162.5,84 165.5,90 159.5,90"/></g>
+<text x="125" y="186" class="klein" text-anchor="middle">Cu</text>
+<text x="87.5" y="22" class="klein" text-anchor="middle">FM 1</text>
+<text x="162.5" y="22" class="klein" text-anchor="middle">FM 2</text>
+<path class="kurve blau" d="M18 58 L115 58 L135 58 L190 58 L230 58"/>
+<path class="kurve kupfer" d="M18 142 L60 142 L64.6 151 L69.2 133 L73.8 151 L78.3 133 L82.9 151 L87.5 133 L92.1 151 L96.7 133 L101.2 151 L105.8 133 L110.4 151 L115 142 L135 142 L139.6 151 L144.2 133 L148.8 151 L153.3 133 L157.9 151 L162.5 133 L167.1 151 L171.7 133 L176.2 151 L180.8 133 L185.4 151 L190 142 L230 142"/>
+<g class="pfeil blau duenn"><line x1="10" y1="68" x2="10" y2="54"/><polygon points="10,48 13,54 7,54"/></g>
+<g class="pfeil kupfer duenn"><line x1="10" y1="132" x2="10" y2="146"/><polygon points="10,152 7,146 13,146"/></g>
+<g class="pfeil blau duenn"><line x1="226" y1="58" x2="236" y2="58"/><polygon points="242,58 236,61 236,55"/></g>
+<g class="pfeil kupfer duenn"><line x1="226" y1="142" x2="236" y2="142"/><polygon points="242,142 236,145 236,139"/></g>
+<text x="125" y="212" class="klein" text-anchor="middle">parallel: Widerstand klein</text>
+<rect class="flaeche" x="335" y="30" width="55" height="140"/>
+<rect class="kurve duenn" x="335" y="30" width="55" height="140" fill="none"/>
+<rect class="flaeche" x="410" y="30" width="55" height="140"/>
+<rect class="kurve duenn" x="410" y="30" width="55" height="140" fill="none"/>
+<rect class="kurve duenn" x="390" y="30" width="20" height="140" fill="none"/>
+<g class="pfeil text"><line x1="362.5" y1="116" x2="362.5" y2="90"/><polygon points="362.5,84 365.5,90 359.5,90"/></g>
+<g class="pfeil text"><line x1="437.5" y1="84" x2="437.5" y2="110"/><polygon points="437.5,116 434.5,110 440.5,110"/></g>
+<text x="400" y="186" class="klein" text-anchor="middle">Cu</text>
+<text x="362.5" y="22" class="klein" text-anchor="middle">FM 1</text>
+<text x="437.5" y="22" class="klein" text-anchor="middle">FM 2</text>
+<path class="kurve blau" d="M293 58L410 58L414.6 67L419.2 49L423.8 67L428.3 49L432.9 67L437.5 49L442.1 67L446.7 49L451.2 67L455.8 49L460.4 67L465 58L505 58"/>
+<path class="kurve kupfer" d="M293 142L335 142L339.6 151L344.2 133L348.8 151L353.3 133L357.9 151L362.5 133L367.1 151L371.7 133L376.2 151L380.8 133L385.4 151L390 142L505 142"/>
+<g class="pfeil blau duenn"><line x1="285" y1="68" x2="285" y2="54"/><polygon points="285,48 288,54 282,54"/></g>
+<g class="pfeil kupfer duenn"><line x1="285" y1="132" x2="285" y2="146"/><polygon points="285,152 282,146 288,146"/></g>
+<g class="pfeil blau duenn"><line x1="501" y1="58" x2="511" y2="58"/><polygon points="517,58 511,61 511,55"/></g>
+<g class="pfeil kupfer duenn"><line x1="501" y1="142" x2="511" y2="142"/><polygon points="517,142 511,145 511,139"/></g>
+<text x="400" y="212" class="klein" text-anchor="middle">antiparallel: Widerstand groß</text>
+</svg>
+<figcaption>Abb. 1: Spinventil aus zwei Magnetschichten (graue Pfeile: Magnetisierung) mit einer Kupferschicht dazwischen. Links parallel:
+              Elektronen mit Spin auf (blau) kommen ungestört durch, sie schließen den Widerstand kurz. Rechts antiparallel: Jede Spinrichtung wird in einer
+              der Schichten stark gestreut (Zickzack).</figcaption>
+          </figure>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \mathrm{GMR} = \frac{R_\text{AP} - R_\text{P}}{R_\text{P}} = \frac{(\alpha - 1)^2}{4\alpha} $$
+              <p><strong>Riesenmagnetowiderstand im Zwei-Strom-Modell.</strong> Der Widerstand steigt beim Übergang von parallel ($R_\text{P}$) zu
+                antiparallel ($R_\text{AP}$) umso stärker, je verschiedener die beiden Spinrichtungen gestreut werden ($\alpha$ ist das Verhältnis ihrer
+                Widerstände).</p>
+            </div>
+          </div>
+
+          <p>Ersetzt man das Kupfer durch eine Isolierschicht von nur einem Nanometer, fließt der Strom durch <a href="../quantenphysik/potentialtopf.html">Tunneln</a>.
+            Ein Elektron kann nur in einen freien Zustand mit gleichem Spin auf der anderen Seite tunneln. Passen die Magnetisierungen zusammen, finden
+            viele Elektronen einen Platz; stehen sie gegeneinander, nur wenige. Mit Magnesiumoxid als Barriere ändert sich der Widerstand so um ein
+            Mehrfaches. Dieser <strong>Tunnelmagnetowiderstand</strong> (TMR) steckt heute in jedem Festplatten-Lesekopf.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \mathrm{TMR} = \frac{2P_1P_2}{1 - P_1P_2} $$
+              <p><strong>Jullière-Modell.</strong> Der Effekt hängt nur davon ab, wie stark die Elektronen an der Fermi-Energie in beiden Schichten
+                spinpolarisiert sind ($P = 0$: gar nicht, $P = 1$: vollständig).</p>
+            </div>
+          </div>
+
+          <p>Der Spin funktioniert auch in der umgekehrten Richtung. Schickt man einen starken Strom durch die erste Schicht, kommen seine Elektronen
+            spinpolarisiert in der zweiten an und geben dort ihren Drehimpuls ab. Das dreht die Magnetisierung der zweiten Schicht, bei genügend Strom
+            klappt sie ganz um. Mit diesem <strong>Spin-Transfer-Drehmoment</strong> lässt sich ein Bit allein mit Strom schreiben. Darauf beruht der
+            magnetische Arbeitsspeicher MRAM: Jedes Bit ist ein winziger Tunnelkontakt, gelesen wird über den Widerstand, geschrieben mit einem kurzen
+            Strompuls. Anders als beim üblichen Arbeitsspeicher bleiben die Daten erhalten, wenn der Strom ausfällt.</p>
+
+          <div class="alltag">
+            <span class="titel">Aus dem Alltag</span>
+            <p>Spintronik steckt auch im Auto. Der Raddrehzahlsensor des ABS und viele Lenkwinkelsensoren sind magnetoresistive Sensoren: Ein kleiner
+              Magnet auf der Achse dreht sich, und ein Spinventil oder ein Streifen aus Permalloy misst den Winkel seines Feldes über den Widerstand.
+              Weil nichts berührt wird, nutzt sich nichts ab, und Schmutz stört kaum.</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>In Ferromagneten leiten die beiden Spinrichtungen der Elektronen verschieden gut. Zwei Magnetschichten mit einer dünnen Zwischenschicht
+              haben deshalb einen kleinen Widerstand, wenn ihre Magnetisierungen parallel stehen, und einen großen, wenn sie gegeneinander stehen. Mit
+              Metall dazwischen heißt das Riesenmagnetowiderstand, mit einer Tunnelbarriere Tunnelmagnetowiderstand. Umgekehrt kann ein
+              spinpolarisierter Strom eine Magnetisierung umklappen. So entstehen Leseköpfe, Sensoren und nichtflüchtige Speicher.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="spinpolarisation">Spinpolarisierte Ströme und das Zwei-Strom-Modell</h2>
+          <p>In einem Bandferromagneten sind die Zustandsdichten $D_\uparrow$ und $D_\downarrow$ an der Fermi-Energie verschieden
+            (<a href="magnetismus-festkoerper.html#stoner">Stoner-Modell</a>). Ihr Unterschied wird durch die Spinpolarisation beschrieben,</p>
+          $$ P = \frac{D_\uparrow(E_F) - D_\downarrow(E_F)}{D_\uparrow(E_F) + D_\downarrow(E_F)} . $$
+          <p>Den Strom tragen vor allem die leichten s-artigen Elektronen. Gestreut werden sie bevorzugt in die schweren d-Zustände, und zwar mit einer
+            Rate proportional zur d-Zustandsdichte ihrer eigenen Spinrichtung. Bei Co, Fe und Ni ist das Majoritäts-d-Band fast voll; Majoritätselektronen
+            werden daher schwach, Minoritätselektronen stark gestreut. Prozesse, die den Spin umdrehen, sind viel seltener als gewöhnliche Stöße: Die
+            Spindiffusionslänge ist mit einigen bis einigen hundert Nanometern deutlich länger als die freie Weglänge. Nach Mott kann man den Strom deshalb
+            als zwei parallele Kanäle mit den Widerständen $R_\uparrow$ und $R_\downarrow$ behandeln. Der Unterschied der Teilströme ist ein
+            <strong>Spinstrom</strong>,</p>
+          $$ j_s = \frac{\hbar}{2e}\,(j_\uparrow - j_\downarrow) , $$
+          <p>der Drehimpuls statt Ladung transportiert (Einheit $\mathrm{J/m^2}$).</p>
+
+          <h2 id="amr">Anisotroper Magnetowiderstand</h2>
+          <p>Schon William Thomson (Lord Kelvin) bemerkte 1857, dass der Widerstand von Eisen und Nickel davon abhängt, ob der Strom parallel oder
+            senkrecht zur Magnetisierung fließt. Mit dem Winkel $\varphi$ zwischen Stromdichte und Magnetisierung gilt</p>
+          $$ \rho(\varphi) = \rho_\perp + (\rho_\parallel - \rho_\perp)\cos^2\varphi . $$
+          <p>Der Effekt beträgt in Ni, Fe, Co und Permalloy (Ni<sub>80</sub>Fe<sub>20</sub>) 1 bis 5 % und hat seinen Ursprung in der Spin-Bahn-Kopplung,
+            die die s-d-Streuung von der Richtung der Magnetisierung abhängig macht. Quer zum Strom entsteht dabei das Feld
+            $E_y = \tfrac12 j_x(\rho_\parallel - \rho_\perp)\sin 2\varphi$, der planare Hall-Effekt. AMR-Sensoren aus Permalloy-Streifen
+            („Barberpole“-Sensoren mit schrägen Kurzschlussstreifen, die den Strom unter $45°$ führen) messen damit Felder bis hinab zu Nanotesla.</p>
+
+          <h2 id="gmr">Riesenmagnetowiderstand</h2>
+          <p>Ein GMR-Element besteht aus Ferromagnetschichten von wenigen Nanometern, getrennt durch nichtmagnetische Metallschichten (Cu, Cr, Ru). Damit
+            der Effekt groß wird, muss die Zwischenschicht dünner als die freie Weglänge sein, sonst vergessen die Elektronen, aus welcher Schicht sie
+            kommen. Es gibt drei Bauweisen:</p>
+          <ul>
+            <li><strong>Antiparallel gekoppelte Vielfachschichten.</strong> Die Leitungselektronen der Zwischenschicht vermitteln eine Kopplung, deren
+              Vorzeichen mit der Dicke oszilliert (RKKY-artige Zwischenschichtkopplung). Bei passender Dicke stehen benachbarte Schichten ohne Feld
+              antiparallel, ein äußeres Feld richtet sie parallel aus. So fand Fert 1988 an Fe/Cr-Vielfachschichten bei tiefer Temperatur, dass der Widerstand im Feld fast auf die Hälfte sank.</li>
+            <li><strong>Hart-weich-Systeme.</strong> Zwei Schichten mit verschiedener Koerzitivfeldstärke schalten bei verschiedenen Feldern.</li>
+            <li><strong>Spinventil.</strong> Die Referenzschicht wird durch einen angrenzenden Antiferromagneten festgehalten (Exchange Bias, die Schleife
+              ist verschoben), die freie Schicht folgt schon kleinen Feldern. Das ist die Bauform für Sensoren und Leseköpfe.</li>
+          </ul>
+          <p>Fließt der Strom in der Schichtebene (CIP), ist die Herstellung einfach. Fließt er senkrecht durch den Stapel (CPP), ist der Effekt größer,
+            weil jedes Elektron beide Schichten durchqueren muss, aber das Bauteil muss auf Nanometergröße strukturiert werden.</p>
+
+          <p>Im CPP-Fall lässt sich der Effekt mit dem Zwei-Strom-Modell abschätzen. Jede Ferromagnetschicht hat für Majoritätselektronen den Widerstand
+            $r$, für Minoritätselektronen $R = \alpha r$ mit $\alpha \gt 1$. Im parallelen Zustand sieht ein Kanal zweimal $r$, der andere zweimal $R$; im
+            antiparallelen Zustand sieht jeder Kanal $r + R$ (Abb. 2).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 505 190" role="img" aria-label="Zwei Ersatzschaltbilder. Links parallel: oberer Zweig zwei blaue kleine Widerstände r in Reihe, unterer Zweig zwei rote große Widerstände R. Rechts antiparallel: jeder Zweig hat einen kleinen und einen großen Widerstand.">
+<path class="kurve duenn" d="M8 90 L20 90"/>
+<path class="kurve duenn" d="M230 90 L242 90"/>
+<path class="kurve duenn" d="M20 55 L20 125"/>
+<path class="kurve duenn" d="M230 55 L230 125"/>
+<circle class="punkt" cx="20" cy="90.0" r="2.5"/>
+<circle class="punkt" cx="230" cy="90.0" r="2.5"/>
+<path class="kurve duenn" d="M20 55 L67 55"/>
+<path class="kurve duenn" d="M103 55 L147 55"/>
+<path class="kurve duenn" d="M183 55 L230 55"/>
+<rect class="kurve blau" x="67" y="47" width="36" height="16" fill="none"/>
+<text x="85" y="42" class="klein blau" text-anchor="middle">r</text>
+<rect class="kurve blau" x="147" y="47" width="36" height="16" fill="none"/>
+<text x="165" y="42" class="klein blau" text-anchor="middle">r</text>
+<path class="kurve duenn" d="M20 125 L67 125"/>
+<path class="kurve duenn" d="M103 125 L147 125"/>
+<path class="kurve duenn" d="M183 125 L230 125"/>
+<rect class="kurve kupfer" x="67" y="117" width="36" height="16" fill="none"/>
+<text x="85" y="112" class="klein kupfer" text-anchor="middle">R</text>
+<rect class="kurve kupfer" x="147" y="117" width="36" height="16" fill="none"/>
+<text x="165" y="112" class="klein kupfer" text-anchor="middle">R</text>
+<text x="125" y="29" class="klein" text-anchor="middle">Spin auf</text>
+<text x="125" y="155" class="klein" text-anchor="middle">Spin ab</text>
+<text x="85" y="173" class="klein" text-anchor="middle">FM 1</text>
+<text x="165" y="173" class="klein" text-anchor="middle">FM 2</text>
+<text x="125" y="14" class="klein" text-anchor="middle">parallel</text>
+<path class="kurve duenn" d="M273 90 L285 90"/>
+<path class="kurve duenn" d="M495 90 L507 90"/>
+<path class="kurve duenn" d="M285 55 L285 125"/>
+<path class="kurve duenn" d="M495 55 L495 125"/>
+<circle class="punkt" cx="285" cy="90.0" r="2.5"/>
+<circle class="punkt" cx="495" cy="90.0" r="2.5"/>
+<path class="kurve duenn" d="M285 55 L332 55"/>
+<path class="kurve duenn" d="M368 55 L412 55"/>
+<path class="kurve duenn" d="M448 55 L495 55"/>
+<rect class="kurve blau" x="332" y="47" width="36" height="16" fill="none"/>
+<text x="350" y="42" class="klein blau" text-anchor="middle">r</text>
+<rect class="kurve kupfer" x="412" y="47" width="36" height="16" fill="none"/>
+<text x="430" y="42" class="klein kupfer" text-anchor="middle">R</text>
+<path class="kurve duenn" d="M285 125 L332 125"/>
+<path class="kurve duenn" d="M368 125 L412 125"/>
+<path class="kurve duenn" d="M448 125 L495 125"/>
+<rect class="kurve kupfer" x="332" y="117" width="36" height="16" fill="none"/>
+<text x="350" y="112" class="klein kupfer" text-anchor="middle">R</text>
+<rect class="kurve blau" x="412" y="117" width="36" height="16" fill="none"/>
+<text x="430" y="112" class="klein blau" text-anchor="middle">r</text>
+<text x="390" y="29" class="klein" text-anchor="middle">Spin auf</text>
+<text x="390" y="155" class="klein" text-anchor="middle">Spin ab</text>
+<text x="350" y="173" class="klein" text-anchor="middle">FM 1</text>
+<text x="430" y="173" class="klein" text-anchor="middle">FM 2</text>
+<text x="390" y="14" class="klein" text-anchor="middle">antiparallel</text>
+</svg>
+<figcaption>Abb. 2: Ersatzschaltbild im Zwei-Strom-Modell. Oben der Kanal für Spin auf, unten für Spin ab, jeweils durch beide Schichten.
+              Kleine Widerstände ($r$) sind blau, große ($R$) rot. Parallel gibt es einen Kanal mit zweimal $r$, der den großen Widerstand umgeht.</figcaption>
+          </figure>
+
+          <div class="merkkasten">
+            <span class="titel">Zwei-Strom-Modell (CPP)</span>
+            $$ R_\text{P} = \frac{2rR}{r + R}, \qquad R_\text{AP} = \frac{r + R}{2}, \qquad \mathrm{GMR} = \frac{R_\text{AP} - R_\text{P}}{R_\text{P}} = \frac{(R - r)^2}{4rR} = \frac{(\alpha - 1)^2}{4\alpha} $$
+            <p>Für $\alpha = 5$ sind das $80\,\%$. Gemessen wird weniger, weil Zuleitungen und Zwischenschicht spinunabhängige Widerstände in Reihe schalten,
+              manche Elektronen ihren Spin doch umdrehen und ein Teil der Streuung an den Grenzflächen stattfindet.</p>
+          </div>
+
+          <p>GMR-Spinventile erreichen bei Raumtemperatur 5 bis 20 %, Vielfachschichten aus Fe/Cr bei tiefer Temperatur über 100 %. Der Effekt hängt
+            empfindlich von den Dicken ab: Eine zu dicke Zwischenschicht lässt ihn exponentiell abfallen, eine zu dicke Magnetschicht schließt ihn
+            kurz.</p>
+
+          <h2 id="tmr">Tunnelmagnetowiderstand</h2>
+          <p>In einem magnetischen Tunnelkontakt trennt eine Isolatorschicht von etwa einem Nanometer die beiden Ferromagnete. Für ein Elektron der
+            Energie $E$ vor einer Barriere der Höhe $V_0$ und Dicke $d$ ist die Durchlasswahrscheinlichkeit im Grenzfall dicker Barrieren</p>
+          $$ T \approx \frac{16E(V_0 - E)}{V_0^2}\,\mathrm{e}^{-2\kappa d}, \qquad \kappa = \frac{\sqrt{2m_e(V_0 - E)}}{\hbar} . $$
+          <p>Deshalb wächst das Produkt aus Widerstand und Fläche exponentiell mit der Dicke. Für typische MgO-Barrieren ist
+            $RA \approx 0{,}064\,\Omega\,\mu\mathrm{m^2} \cdot \exp(5{,}62\,\mathrm{nm^{-1}} \cdot d)$; schon eine Atomlage mehr verdreifacht den Widerstand.</p>
+
+          <p>Jullière nahm 1975 an, dass der Spin beim Tunneln erhalten bleibt und der Strom in jedem Spinkanal proportional zum Produkt der
+            Zustandsdichten auf beiden Seiten ist (Abb. 3):</p>
+          $$ G_\text{P} \propto D_{1\uparrow}D_{2\uparrow} + D_{1\downarrow}D_{2\downarrow}, \qquad G_\text{AP} \propto D_{1\uparrow}D_{2\downarrow} + D_{1\downarrow}D_{2\uparrow} . $$
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 515 182" role="img" aria-label="Zwei Tunnelkontakte. Links von der Barriere die Zustandsdichten von Elektrode 1 als Balken: langer blauer Balken für Spin auf, kurzer roter für Spin ab. Rechts Elektrode 2. Parallel: gleiche Verteilung, der Pfeil zwischen den langen Balken ist dick. Antiparallel: in Elektrode 2 ist der blaue Balken kurz und der rote lang, beide Pfeile sind dünn.">
+<rect class="flaeche" x="118" y="40" width="22" height="110"/>
+<rect class="kurve duenn" x="118" y="40" width="22" height="110" fill="none"/>
+<rect class="kurve blau" x="40" y="64" width="70" height="12" fill="none"/>
+<rect class="kurve kupfer" x="86" y="114" width="24" height="12" fill="none"/>
+<rect class="kurve blau" x="148" y="64" width="70" height="12" fill="none"/>
+<rect class="kurve kupfer" x="148" y="114" width="24" height="12" fill="none"/>
+<g class="pfeil blau"><line x1="112" y1="70" x2="140" y2="70"/><polygon points="146,70 140,73 140,67"/></g>
+<g class="pfeil kupfer duenn"><line x1="112" y1="120" x2="140" y2="120"/><polygon points="146,120 140,123 140,117"/></g>
+<text x="75" y="58" class="klein blau" text-anchor="middle">Spin auf</text>
+<text x="75" y="144" class="klein kupfer" text-anchor="middle">Spin ab</text>
+<text x="73" y="170" class="klein" text-anchor="middle">Elektrode 1</text>
+<text x="129" y="170" class="klein" text-anchor="middle">MgO</text>
+<text x="193" y="170" class="klein" text-anchor="middle">Elektrode 2</text>
+<text x="129" y="24" class="klein" text-anchor="middle">parallel</text>
+<rect class="flaeche" x="383" y="40" width="22" height="110"/>
+<rect class="kurve duenn" x="383" y="40" width="22" height="110" fill="none"/>
+<rect class="kurve blau" x="305" y="64" width="70" height="12" fill="none"/>
+<rect class="kurve kupfer" x="351" y="114" width="24" height="12" fill="none"/>
+<rect class="kurve blau" x="413" y="64" width="24" height="12" fill="none"/>
+<rect class="kurve kupfer" x="413" y="114" width="70" height="12" fill="none"/>
+<g class="pfeil blau duenn"><line x1="377" y1="70" x2="405" y2="70"/><polygon points="411,70 405,73 405,67"/></g>
+<g class="pfeil kupfer duenn"><line x1="377" y1="120" x2="405" y2="120"/><polygon points="411,120 405,123 405,117"/></g>
+<text x="340" y="58" class="klein blau" text-anchor="middle">Spin auf</text>
+<text x="340" y="144" class="klein kupfer" text-anchor="middle">Spin ab</text>
+<text x="338" y="170" class="klein" text-anchor="middle">Elektrode 1</text>
+<text x="394" y="170" class="klein" text-anchor="middle">MgO</text>
+<text x="458" y="170" class="klein" text-anchor="middle">Elektrode 2</text>
+<text x="394" y="24" class="klein" text-anchor="middle">antiparallel</text>
+</svg>
+<figcaption>Abb. 3: Jullière-Bild des Tunnelns, schematisch. Für jede Elektrode sind die Zustandsdichten an der Fermi-Energie für beide
+              Spinrichtungen als Balken gezeichnet (blau: Spin auf, rot: Spin ab). Parallel treffen viele Zustände auf viele (dicker Pfeil), antiparallel
+              treffen viele auf wenige.</figcaption>
+          </figure>
+
+          <p>Drückt man die Zustandsdichten durch die Spinpolarisationen $P_1$ und $P_2$ aus, folgt</p>
+
+          <div class="merkkasten">
+            <span class="titel">Jullière-Formel</span>
+            $$ \mathrm{TMR} = \frac{R_\text{AP} - R_\text{P}}{R_\text{P}} = \frac{G_\text{P} - G_\text{AP}}{G_\text{AP}} = \frac{2P_1P_2}{1 - P_1P_2} $$
+            <p>Mit $P = 0{,}5$ auf beiden Seiten ergibt das $67\,\%$. Bei einem Halbmetall ($P = 1$, an der Fermi-Energie gibt es nur eine Spinrichtung)
+              würde der Widerstand im antiparallelen Zustand unendlich.</p>
+          </div>
+
+          <p>Mit amorphen Al<sub>2</sub>O<sub>3</sub>-Barrieren erreichte man bei tiefen Temperaturen rund $70\,\%$, was zu $P \approx 0{,}5$ passt; bei
+            Raumtemperatur gelang der Effekt erst 1995. Mit kristallinem MgO zwischen Fe- oder CoFeB-Elektroden versagt das einfache Modell. Hier
+            tunneln nicht alle Zustände gleich gut: Wellenfunktionen mit einer bestimmten Symmetrie (Δ<sub>1</sub>, s-artig entlang der Tunnelrichtung)
+            klingen in der Barriere viel langsamer ab als alle anderen. In Fe gibt es solche Zustände an der Fermi-Energie nur in der Majoritätsrichtung.
+            Die Barriere wirkt als Symmetriefilter, die effektive Spinpolarisation liegt fast bei 1. Seit 2004 erreicht man so mehrere hundert Prozent,
+            2008 waren es $604\,\%$ bei Raumtemperatur. In der Praxis sinkt der TMR mit der angelegten Spannung, er halbiert sich typisch bei
+            $0{,}3$ bis $0{,}5\,\mathrm{V}$, und mit der Temperatur, weil Magnonen beim Tunneln den Spin umdrehen können.</p>
+
+          <h2 id="dynamik">Magnetisierungsdynamik</h2>
+          <p>Ein magnetisches Moment im Feld erfährt ein Drehmoment und präzediert wie ein Kreisel um die Feldrichtung. Für den Einheitsvektor
+            $\vec m = \vec M/M_s$ einer kleinen, gleichförmig magnetisierten Schicht gilt die Landau-Lifshitz-Gilbert-Gleichung</p>
+          $$ \frac{\mathrm{d}\vec m}{\mathrm{d}t} = -\gamma\,\vec m \times \vec B_\text{eff} + \alpha\,\vec m \times \frac{\mathrm{d}\vec m}{\mathrm{d}t} . $$
+          <p>Hier ist $\gamma = g e/(2m_e) = 1{,}76 \cdot 10^{11}\,\mathrm{s^{-1}T^{-1}}$ das gyromagnetische Verhältnis, $\vec B_\text{eff}$ das
+            effektive Feld aus äußerem Feld, Entmagnetisierungs- und Anisotropiefeld, und $\alpha$ die Gilbert-Dämpfung ($10^{-3}$ bis $10^{-1}$). Der
+            erste Term lässt $\vec m$ mit der Frequenz</p>
+          $$ f = \frac{\gamma}{2\pi}\,B_\text{eff} \approx 28\,\mathrm{GHz/T} \cdot B_\text{eff} $$
+          <p>präzedieren, der zweite zieht $\vec m$ langsam zur Feldrichtung. Beide Terme stehen senkrecht auf $\vec m$, die Länge bleibt also erhalten.
+            Für kleine $\alpha$ ist die Spirale nach etwa $1/(2\pi\alpha)$ Umläufen um den Faktor $\mathrm{e}$ enger geworden (Abb. 4).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 225" role="img" aria-label="Zwei Kurven über der Zeit von 0 bis 0,6 Nanosekunden. Die blaue Querkomponente m_x schwingt schnell zwischen positiven und negativen Werten, die Amplitude nimmt ab. Die rote Längskomponente m_z startet bei 0,5 und nähert sich mit kleinen Wellen dem Wert 1.">
+<defs><marker id="pfeil-abb4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="achse" d="M50 110L505 110" marker-end="url(#pfeil-abb4)"/>
+<path class="achse" d="M50 209L50 2" marker-end="url(#pfeil-abb4)"/>
+<path class="hilfslinie" d="M50 20L470 20"/>
+<path class="kurve blau" d="M50 32.1L50.7 32.5L51.4 33.6L52.5 36.3L53.9 41.8L56 53.9L59.5 81.6L65.7 139.1L69.2 164.6L70.6 171.9L72 177.2L73.8 180.9L74.9 181.5L76.3 180.3L77.7 177L79.1 171.6L81.2 160.2L84 140.2L90.6 85L94.1 61.6L95.5 54.8L96.9 49.8L98.3 46.7L99 45.8L99.7 45.5L100.8 46L101.5 46.9L102.9 50.1L105 58.3L106.4 65.7L109.2 84L115.8 133.4L119.3 154L120.7 159.9L122.1 164.1L123.5 166.7L124.9 167.5L126.3 166.5L128.1 162.8L130.9 152L134.4 132L141 88.3L143.8 73.5L145.5 66.6L146.9 62.6L148.3 60.2L149.7 59.3L150.8 59.7L151.5 60.4L152.9 63L155.7 72.2L158.5 85.7L166.5 131.7L169.3 144L170.7 148.5L172.1 151.8L173.5 153.8L174.9 154.4L176.7 153.2L178.1 150.8L180.9 142.4L183.7 130.4L191 93.5L193.8 82.2L196.6 74.6L198 72.4L199.8 71.4L201.2 71.9L202.6 73.6L205.4 80.1L208.9 92.9L214.8 119.2L217.6 130.1L219 134.6L221.1 139.7L223.2 142.7L224.6 143.4L226 143.1L227.1 142.2L229.9 137.2L233.4 126.7L240 101.5L243.5 90.2L246.3 84.1L248.1 81.9L249.5 81.2L250.9 81.4L252.3 82.4L255.1 86.9L257.2 92L259.7 99.4L264.2 114.5L267.7 124.9L269.8 129.6L271.9 133L273.3 134.3L274.7 134.8L276.1 134.6L277.2 133.9L278.6 132.4L280 130.2L283.5 122.5L290.8 101.9L293.6 95.4L295.7 91.8L297.1 90.1L299.6 88.7L301.7 89.1L304.5 91.8L308 98.1L314.6 114.1L318.1 121.6L321.6 126.6L323 127.7L324.8 128.3L326.2 128.1L327.6 127.4L330.4 124.5L333.9 118.6L340.5 104.8L343.3 99.8L345.4 97L346.8 95.7L347.9 94.9L350 94.3L351.4 94.5L352.8 95.2L355.6 97.8L359.1 102.9L367.8 118L371.3 121.9L373.1 123L374.5 123.4L377.3 123L380.1 121L382.9 117.8L392.3 103.8L395.8 100.2L397.6 99.1L399.7 98.5L401.4 98.6L402.8 99.1L406 101.3L409.5 105.2L416.1 113.9L418.2 116.2L421 118.5L423.8 119.7L427 119.6L430.1 118.1L434 114.7L441.3 106.5L444.1 104L446.9 102.3L449.4 101.6L452.9 102L456 103.6L458.5 105.5L467.2 113.7L470 115.6"/>
+<path class="kurve kupfer" d="M50 65L69.2 57.3L85 51.8L102.5 46.5L118.6 42.2L135.4 38.4L157.4 34.3L179.8 31L200.5 28.6L221.1 26.7L246.7 24.9L300.6 22.5L372 21L470 20.3"/>
+<path class="achse" d="M190 110L190 114"/>
+<text x="190" y="126" class="klein halo" text-anchor="middle">0,2</text>
+<path class="achse" d="M330 110L330 114"/>
+<text x="330" y="126" class="klein halo" text-anchor="middle">0,4</text>
+<path class="achse" d="M470 110L470 114"/>
+<text x="470" y="126" class="klein halo" text-anchor="middle">0,6</text>
+<path class="achse" d="M46 20L50 20"/>
+<text x="43" y="24" class="klein" text-anchor="end">1</text>
+<path class="achse" d="M46 200L50 200"/>
+<text x="43" y="204" class="klein" text-anchor="end">−1</text>
+<text x="505" y="102" class="klein" text-anchor="end">t in ns</text>
+<text x="379" y="34.4" class="klein kupfer halo" text-anchor="start">m<tspan dy="4" font-size="9">z</tspan></text>
+<text x="106" y="200" class="klein blau halo" text-anchor="start">m<tspan dy="4" font-size="9">x</tspan></text>
+</svg>
+<figcaption>Abb. 4: Lösung der LLG-Gleichung für $B = 0{,}5\,\mathrm{T}$ entlang $z$ und $\alpha = 0{,}05$, Start unter $60°$ zur Feldrichtung.
+              Die Querkomponente $m_x$ (blau) schwingt mit $14\,\mathrm{GHz}$ und klingt ab, die Längskomponente $m_z$ (rot) läuft gegen 1.</figcaption>
+          </figure>
+
+          <h2 id="stt">Spin-Transfer-Drehmoment</h2>
+          <p>Fließt ein Strom von einer festen Referenzschicht in eine dünne freie Schicht, bringen die Elektronen Spins mit, die nicht parallel zu
+            deren Magnetisierung stehen. Die Querkomponente dieser Spins wird innerhalb von etwa einem Nanometer an die Magnetisierung abgegeben.
+            Wegen der Drehimpulserhaltung wirkt dabei ein Drehmoment auf $\vec m$. Slonczewski und Berger sagten diesen Effekt 1996 voraus. In der
+            LLG-Gleichung erscheint ein zusätzlicher Term</p>
+          $$ \left.\frac{\mathrm{d}\vec m}{\mathrm{d}t}\right|_\text{STT} = -\gamma B_\text{DL}\,\vec m \times (\vec m \times \vec\sigma), \qquad
+             B_\text{DL} = \frac{\hbar}{2e}\,\frac{\eta\,j}{M_s t} , $$
+          <p>mit der Spinrichtung $\vec\sigma$ der Referenzschicht, der Stromdichte $j$, der Dicke $t$ der freien Schicht und der Effizienz
+            $\eta$ (etwa $0{,}5$ bis $0{,}8$). Je nach Stromrichtung wirkt dieser Term wie eine zusätzliche Dämpfung oder wie eine Antidämpfung. Übersteigt die
+            Antidämpfung die Gilbert-Dämpfung, wächst die Präzession auf. Je nach Geometrie schaltet die Schicht dann um oder präzediert dauerhaft mit
+            Gigahertz-Frequenz (Spin-Torque-Oszillator).</p>
+          <p>Für eine senkrecht magnetisierte freie Schicht mit dem effektiven Anisotropiefeld $B_K$ liegt die Schwelle bei $B_\text{DL} = \alpha B_K$. Mit
+            der Energiebarriere $E_B = \tfrac12 M_s B_K V$ und dem Volumen $V = tA$ folgt für den kritischen Strom</p>
+
+          <div class="merkkasten">
+            <span class="titel">Kritischer Schaltstrom (STT)</span>
+            $$ I_c = \frac{2e}{\hbar}\,\frac{\alpha}{\eta}\,M_s B_K V = \frac{4e\,\alpha}{\hbar\,\eta}\,\Delta\,k_B T, \qquad \Delta = \frac{E_B}{k_BT} $$
+            <p>Ein Bit, das länger hält (größeres $\Delta$), braucht proportional mehr Schreibstrom. Den Ausweg bietet eine kleine Dämpfung $\alpha$, sie ist
+              der wichtigste Werkstoffparameter.</p>
+          </div>
+
+          <p>Nahe an $I_c$ dauert das Schalten mehrere Nanosekunden, weil die Präzession erst aufschaukeln muss. Mit höherem Strom wird es schneller.
+            Ein Strom durch eine Domänenwand verschiebt diese übrigens auf dieselbe Weise in Richtung des Elektronenflusses.</p>
+
+          <h2 id="sot">Spin-Hall-Effekt und Spin-Bahn-Moment</h2>
+          <p>In Metallen mit starker Spin-Bahn-Kopplung (Pt, Ta, W) werden Elektronen je nach Spin bevorzugt zur einen oder zur anderen Seite abgelenkt.
+            Ein Ladungsstrom $j$ in $x$-Richtung erzeugt so einen Spinstrom in $z$-Richtung, dessen Spins in $y$-Richtung zeigen: den Spin-Hall-Effekt
+            (vorhergesagt von Dyakonov und Perel 1971, neu entdeckt von Hirsch 1999). Seine Stärke misst der Spin-Hall-Winkel</p>
+          $$ \theta_\text{SH} = \frac{2e}{\hbar}\,\frac{j_s}{j} = \sigma_\text{SH}\,\rho , $$
+          <p>mit der Spin-Hall-Leitfähigkeit $\sigma_\text{SH}$ und dem spezifischen Widerstand $\rho$. Platin erreicht etwa $0{,}13$, die
+            hochohmigen β-Phasen von Tantal und Wolfram $0{,}1$ bis $0{,}2$ bzw. $0{,}15$ bis $0{,}5$.</p>
+          <p>Liegt eine dünne Magnetschicht auf einem solchen Streifen, landet der Spinstrom in ihr und übt ein Drehmoment aus, das <strong>Spin-Bahn-Moment</strong>
+            (SOT). Es hat dieselbe Form wie beim Spin-Transfer, mit $\eta j$ ersetzt durch $\theta_\text{SH}j$. Für eine senkrecht magnetisierte Schicht steht
+            die eingespritzte Spinrichtung von vornherein senkrecht zu $\vec m$; das Drehmoment ist sofort maximal, und das Schalten gelingt in weniger als
+            $300\,\mathrm{ps}$. Damit die Richtung eindeutig ist, braucht man ein kleines Hilfsfeld entlang des Stroms. Für die Speichertechnik wichtig ist,
+            dass der Schreibstrom durch den Streifen fließt und nicht durch die empfindliche Tunnelbarriere.</p>
+
+          <h2 id="anwendungen">Anwendungen</h2>
+          <p><strong>Leseköpfe.</strong> 1997 brachte IBM den ersten GMR-Lesekopf auf den Markt, ab etwa 2005 wurden sie durch TMR-Köpfe abgelöst. Der Kopf ist
+            ein Spinventil mit gekreuzten Magnetisierungen: Die Referenzschicht ist fest, die freie Schicht liegt quer dazu und wird vom Streufeld eines Bits
+            nach oben oder unten gekippt. So ist das Signal linear im Feld. Bei einer Datendichte von $1\,\mathrm{Tbit/in^2}$ hat ein Bit $645\,\mathrm{nm^2}$
+            Fläche, also etwa $25\,\mathrm{nm} \times 25\,\mathrm{nm}$.</p>
+          <p><strong>MRAM.</strong> Eine Speicherzelle besteht aus einem Transistor und einem Tunnelkontakt mit senkrecht magnetisierten CoFeB-Schichten auf
+            MgO. Die Referenzschicht ist ein synthetischer Antiferromagnet (zwei über Ru antiparallel gekoppelte Schichten ohne Streufeld). Für zehn Jahre
+            Datenerhalt bei vielen Millionen Zellen braucht man $\Delta \ge 60$. Gelesen wird mit kleiner Spannung, geschrieben mit einem Strompuls von
+            einigen zehn Mikroampere (STT-MRAM) oder durch einen getrennten Schwermetallstreifen (SOT-MRAM). Die Schreibenergie liegt bei rund
+            $100\,\mathrm{fJ}$. MRAM ist nichtflüchtig, unbegrenzt oft beschreibbar und strahlungsfest; es wird als eingebetteter Speicher in
+            Mikrocontrollern und in der Raumfahrt eingesetzt.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Ein Spinventil im Zwei-Strom-Modell</h3>
+            <p>In einem CPP-Spinventil hat jede der beiden Kobaltschichten für Majoritätselektronen den Widerstand $r = 2{,}0\,\Omega$ und für
+              Minoritätselektronen $R = 8{,}0\,\Omega$. Die Kupferschicht hat einen vernachlässigbaren Widerstand. Berechne $R_\text{P}$, $R_\text{AP}$ und den GMR. Wie
+              ändert sich der gemessene Effekt, wenn Zuleitungen den Gesamtwiderstand um $3{,}0\,\Omega$ erhöhen?</p>
+            <p><strong>Gegeben:</strong> $r = 2{,}0\,\Omega$, $R = 8{,}0\,\Omega$, $R_s = 3{,}0\,\Omega$.<br>
+              <strong>Gesucht:</strong> $R_\text{P}$, $R_\text{AP}$, GMR mit und ohne $R_s$.</p>
+            <ol class="schritte">
+              <li>
+                <p><strong>Parallel:</strong> Der Majoritätskanal hat $2r = 4{,}0\,\Omega$, der Minoritätskanal $2R = 16\,\Omega$. Parallelschaltung:</p>
+                $$ R_\text{P} = \frac{4{,}0\,\Omega \cdot 16\,\Omega}{4{,}0\,\Omega + 16\,\Omega} = 3{,}2\,\Omega . $$
+              </li>
+              <li>
+                <p><strong>Antiparallel:</strong> Jeder Kanal hat $r + R = 10\,\Omega$, parallel also $R_\text{AP} = 5{,}0\,\Omega$.</p>
+              </li>
+              <li>
+                <p><strong>Effekt:</strong></p>
+                $$ \mathrm{GMR} = \frac{5{,}0\,\Omega - 3{,}2\,\Omega}{3{,}2\,\Omega} = 0{,}56 = 56\,\% . $$
+                <p>Kontrolle mit $\alpha = 4$: $(\alpha - 1)^2/(4\alpha) = 9/16 = 0{,}5625$. Stimmt.</p>
+              </li>
+              <li>
+                <p><strong>Mit Zuleitungen:</strong> $R_\text{P}' = 6{,}2\,\Omega$, $R_\text{AP}' = 8{,}0\,\Omega$, also $\mathrm{GMR}' = 1{,}8/6{,}2 = 29\,\%$.</p>
+              </li>
+              <li>
+                <p><strong>Einheitencheck:</strong> $\Omega \cdot \Omega/\Omega = \Omega$; der GMR ist ein Verhältnis zweier Widerstände und dimensionslos.</p>
+              </li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Widerstandsänderung $1{,}8\,\Omega$ bleibt dieselbe, nur die Bezugsgröße wächst. Ein
+              spinunabhängiger Widerstand in Reihe halbiert hier den Effekt. Deshalb sind echte Werte deutlich kleiner als die einfache Formel, und deshalb
+              lohnt es sich, Zuleitungen und Zwischenschicht möglichst niederohmig zu machen.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Eine MRAM-Zelle lesen</h3>
+            <p>Ein runder Tunnelkontakt mit $D = 40\,\mathrm{nm}$ Durchmesser hat eine MgO-Barriere von $d = 1{,}0\,\mathrm{nm}$
+              ($RA = 0{,}064\,\Omega\,\mu\mathrm{m^2} \cdot \mathrm{e}^{5{,}62\,\mathrm{nm^{-1}}\,d}$). Die Elektroden haben nach Jullière $P = 0{,}60$, gemessen
+              wird aber ein TMR von $150\,\%$. Berechne $R_\text{P}$, $R_\text{AP}$, die Ströme beim Lesen mit $0{,}10\,\mathrm{V}$ und die effektive Spinpolarisation.</p>
+            <p><strong>Gegeben:</strong> $D$, $d$, $P$, $\mathrm{TMR} = 1{,}5$, $U = 0{,}10\,\mathrm{V}$.<br>
+              <strong>Gesucht:</strong> $R_\text{P}$, $R_\text{AP}$, $I_\text{P}$, $I_\text{AP}$, Jullière-TMR, $P_\text{eff}$.</p>
+            <ol class="schritte">
+              <li>
+                <p><strong>Flächenwiderstand und Fläche:</strong></p>
+                $$ RA = 0{,}064\,\Omega\,\mu\mathrm{m^2} \cdot \mathrm{e}^{5{,}62} = 0{,}064 \cdot 276\,\Omega\,\mu\mathrm{m^2} = 17{,}7\,\Omega\,\mu\mathrm{m^2}, \qquad
+                   A = \pi\,(0{,}020\,\mu\mathrm{m})^2 = 1{,}26 \cdot 10^{-3}\,\mu\mathrm{m^2} . $$
+              </li>
+              <li>
+                <p><strong>Widerstände:</strong> $R_\text{P} = 17{,}7\,\Omega\,\mu\mathrm{m^2}/1{,}26 \cdot 10^{-3}\,\mu\mathrm{m^2} = 14{,}1\,\mathrm{k\Omega}$ und
+                  $R_\text{AP} = 2{,}5\,R_\text{P} = 35{,}1\,\mathrm{k\Omega}$.</p>
+              </li>
+              <li>
+                <p><strong>Leseströme:</strong> $I_\text{P} = 0{,}10\,\mathrm{V}/14{,}1\,\mathrm{k\Omega} = 7{,}1\,\mu\mathrm{A}$, $I_\text{AP} = 2{,}8\,\mu\mathrm{A}$.</p>
+              </li>
+              <li>
+                <p><strong>Jullière und effektive Polarisation:</strong> Mit $P = 0{,}60$ wäre $\mathrm{TMR} = 2 \cdot 0{,}36/(1 - 0{,}36) = 1{,}13$. Löst man
+                  $1{,}5 = 2P^2/(1 - P^2)$ nach $P$ auf, folgt $P^2 = 1{,}5/3{,}5 = 0{,}43$, also $P_\text{eff} = 0{,}65$.</p>
+              </li>
+              <li>
+                <p><strong>Einheitencheck:</strong> $\Omega\,\mu\mathrm{m^2}/\mu\mathrm{m^2} = \Omega$, $\mathrm{V}/\Omega = \mathrm{A}$.</p>
+              </li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die beiden Zustände unterscheiden sich im Lesestrom um mehr als den Faktor zwei, das erkennt eine
+              Leseschaltung leicht. Widerstände von einigen zehn Kiloohm passen gut zu Transistoren. Der gemessene TMR liegt über der Jullière-Vorhersage,
+              weil die MgO-Barriere die Majoritätselektronen bevorzugt durchlässt (Symmetriefilter).</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Eine MRAM-Zelle schreiben</h3>
+            <p>Die Zelle aus Beispiel 2 soll bei $300\,\mathrm{K}$ den Stabilitätsfaktor $\Delta = 60$ haben. Die freie Schicht hat die Dämpfung
+              $\alpha = 0{,}010$, die Spin-Transfer-Effizienz ist $\eta = 0{,}70$. Berechne Energiebarriere, kritischen Strom, nötige Spannung im
+              parallelen Zustand und die Schreibenergie bei einem Puls von $10\,\mathrm{ns}$.</p>
+            <p><strong>Gegeben:</strong> $\Delta$, $T$, $\alpha$, $\eta$, $R_\text{P} = 14{,}1\,\mathrm{k\Omega}$, $\delta t = 10\,\mathrm{ns}$,
+              $\hbar = 1{,}055 \cdot 10^{-34}\,\mathrm{J\,s}$.<br>
+              <strong>Gesucht:</strong> $E_B$, $I_c$, $U$, $E_\text{schreib}$.</p>
+            <ol class="schritte">
+              <li>
+                <p><strong>Energiebarriere:</strong> $E_B = \Delta k_BT = 60 \cdot 1{,}381 \cdot 10^{-23}\,\mathrm{J/K} \cdot 300\,\mathrm{K} = 2{,}49 \cdot 10^{-19}\,\mathrm{J} = 1{,}55\,\mathrm{eV}$.</p>
+              </li>
+              <li>
+                <p><strong>Kritischer Strom:</strong></p>
+                $$ I_c = \frac{4e\,\alpha}{\hbar\,\eta}\,E_B = \frac{4 \cdot 1{,}602 \cdot 10^{-19}\,\mathrm{C} \cdot 0{,}010}{1{,}055 \cdot 10^{-34}\,\mathrm{J\,s} \cdot 0{,}70} \cdot 2{,}49 \cdot 10^{-19}\,\mathrm{J} = 21{,}6\,\mu\mathrm{A} . $$
+              </li>
+              <li>
+                <p><strong>Spannung und Energie:</strong> $U = R_\text{P} I_c = 14{,}1\,\mathrm{k\Omega} \cdot 21{,}6\,\mu\mathrm{A} = 0{,}30\,\mathrm{V}$.</p>
+                $$ E_\text{schreib} = R_\text{P} I_c^2\,\delta t = 14{,}1 \cdot 10^3\,\Omega \cdot (21{,}6 \cdot 10^{-6}\,\mathrm{A})^2 \cdot 10 \cdot 10^{-9}\,\mathrm{s} = 6{,}5 \cdot 10^{-14}\,\mathrm{J} = 65\,\mathrm{fJ} . $$
+              </li>
+              <li>
+                <p><strong>Einheitencheck:</strong> $\mathrm{C} \cdot \mathrm{J}/(\mathrm{J\,s}) = \mathrm{C/s} = \mathrm{A}$; $\Omega\,\mathrm{A^2\,s} = \mathrm{V\,A\,s} = \mathrm{J}$.</p>
+              </li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Rund $20\,\mu\mathrm{A}$ und $0{,}3\,\mathrm{V}$ liefert ein kleiner Transistor ohne Weiteres.
+              Die Schreibenergie ist etwa $2{,}6 \cdot 10^5$-mal größer als die gespeicherte Barriere $E_B$: Fast alles wird im Tunnelkontakt als Wärme
+              umgesetzt. Der Ansatz $I_c \propto \alpha\Delta$ zeigt den Zielkonflikt: Bessere Datenhaltung kostet Strom, und eine Barriere von gut
+              $1\,\mathrm{nm}$ hält bei $0{,}3\,\mathrm{V}$ schon ein Feld von $3 \cdot 10^8\,\mathrm{V/m}$ aus.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Konstanten: $e = 1{,}602 \cdot 10^{-19}\,\mathrm{C}$, $\hbar = 1{,}055 \cdot 10^{-34}\,\mathrm{J\,s}$, $m_e = 9{,}109 \cdot 10^{-31}\,\mathrm{kg}$,
+            $k_B = 1{,}381 \cdot 10^{-23}\,\mathrm{J/K}$, $\gamma = 1{,}761 \cdot 10^{11}\,\mathrm{s^{-1}T^{-1}}$. Wo nichts anderes steht, ist $T = 300\,\mathrm{K}$.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1: Präzession einer freien Schicht
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Eine freie Schicht sitzt im effektiven Feld $B_\text{eff} = 0{,}50\,\mathrm{T}$ und hat die Dämpfung $\alpha = 0{,}010$.</p>
+            <ol type="a">
+              <li>Mit welcher Frequenz präzediert die Magnetisierung? Wie lange dauert ein Umlauf?</li>
+              <li>Nach welcher Zeit $\tau = 1/(\alpha\omega)$ ist die Auslenkung auf $1/\mathrm{e}$ abgeklungen, und wie viele Umläufe sind das?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $\omega = \gamma B = 1{,}761 \cdot 10^{11} \cdot 0{,}50\,\mathrm{s^{-1}} = 8{,}80 \cdot 10^{10}\,\mathrm{s^{-1}}$,
+                $f = \omega/(2\pi) = 14{,}0\,\mathrm{GHz}$, Periode $71\,\mathrm{ps}$.</p>
+              <p><strong>Teil b:</strong> $\tau = 1/(0{,}010 \cdot 8{,}80 \cdot 10^{10}\,\mathrm{s^{-1}}) = 1{,}14\,\mathrm{ns}$. Das sind
+                $\tau f = 1/(2\pi\alpha) = 16$ Umläufe. Eine Schicht mit kleiner Dämpfung „klingelt“ also lange nach, was beim Schreiben eines Bits ebenso
+                wichtig ist wie beim Spin-Torque-Oszillator.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2: Spinpolarisation aus dem Tunneleffekt
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <ol type="a">
+              <li>Wie groß ist der TMR nach Jullière, wenn beide Elektroden $P = 0{,}40$ haben?</li>
+              <li>Ein Tunnelkontakt mit zwei gleichen Elektroden zeigt bei $4\,\mathrm{K}$ einen TMR von $70\,\%$. Welche Spinpolarisation folgt?</li>
+              <li>Eine Elektrode wird durch ein Halbmetall ($P = 1$) ersetzt, die andere hat $P = 0{,}50$. Welcher TMR ergibt sich?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $\mathrm{TMR} = 2 \cdot 0{,}16/(1 - 0{,}16) = 0{,}38 = 38\,\%$.</p>
+              <p><strong>Teil b:</strong> $0{,}70\,(1 - P^2) = 2P^2$, also $P^2 = 0{,}70/2{,}70 = 0{,}259$ und $P = 0{,}51$.</p>
+              <p><strong>Teil c:</strong> $\mathrm{TMR} = 2 \cdot 0{,}50/(1 - 0{,}50) = 2{,}0 = 200\,\%$. Im antiparallelen Zustand bleibt nur der Kanal, in dem
+                die Elektrode mit $P = 0{,}5$ ihre Minoritätselektronen in die Majoritätszustände des Halbmetalls schickt.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3: Welches Schwermetall?
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Gegeben sind Spin-Hall-Leitfähigkeiten und spezifische Widerstände: Pt mit $3{,}2 \cdot 10^5\,\mathrm{S/m}$ und
+              $40 \cdot 10^{-8}\,\Omega\,\mathrm{m}$, β-Ta mit $0{,}9 \cdot 10^5\,\mathrm{S/m}$ und $200 \cdot 10^{-8}\,\Omega\,\mathrm{m}$, β-W mit
+              $1{,}6 \cdot 10^5\,\mathrm{S/m}$ und $200 \cdot 10^{-8}\,\Omega\,\mathrm{m}$.</p>
+            <ol type="a">
+              <li>Berechne die Spin-Hall-Winkel.</li>
+              <li>Durch einen Wolframstreifen ($3\,\mathrm{nm}$ dick, $50\,\mathrm{nm}$ breit) fließt $j = 1{,}0 \cdot 10^{11}\,\mathrm{A/m^2}$. Welcher Strom
+                ist das? Wie groß ist das Feld $B_\text{DL} = \frac{\hbar}{2e}\,\frac{\theta_\text{SH}\,j}{M_s t}$ auf eine aufliegende Schicht mit
+                $M_s = 1{,}0 \cdot 10^6\,\mathrm{A/m}$ und $t = 1{,}0\,\mathrm{nm}$?</li>
+              <li>Warum ist ein großer Spin-Hall-Winkel nicht automatisch ein Vorteil für den Energieverbrauch?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $\theta_\text{SH} = \sigma_\text{SH}\rho$: Pt $0{,}128$, β-Ta $0{,}18$, β-W $0{,}32$.</p>
+              <p><strong>Teil b:</strong> $I = jwt = 1{,}0 \cdot 10^{11}\,\mathrm{A/m^2} \cdot 50 \cdot 10^{-9}\,\mathrm{m} \cdot 3 \cdot 10^{-9}\,\mathrm{m} = 15\,\mu\mathrm{A}$.</p>
+              $$ B_\text{DL} = \frac{1{,}055 \cdot 10^{-34}\,\mathrm{J\,s}}{2 \cdot 1{,}602 \cdot 10^{-19}\,\mathrm{C}} \cdot \frac{0{,}32 \cdot 10^{11}\,\mathrm{A/m^2}}{10^6\,\mathrm{A/m} \cdot 10^{-9}\,\mathrm{m}} = 1{,}05 \cdot 10^{-2}\,\mathrm{T} . $$
+              <p>Einheiten: $\mathrm{J\,s/C} \cdot \mathrm{1/m^2} = \mathrm{V\,s/m^2} = \mathrm{T}$.</p>
+              <p><strong>Teil c:</strong> Der hohe Winkel von β-W kommt vor allem vom hohen Widerstand, $\sigma_\text{SH}$ ist kleiner als bei Pt. Die
+                Joulesche Wärme im Streifen wächst mit $\rho j^2$. Bei gleichem Drehmoment braucht W nur $0{,}128/0{,}32 = 0{,}40$-mal so viel Stromdichte wie
+                Pt, also $0{,}16$-mal so viel $j^2$, hat aber fünfmal so viel $\rho$. Die Wärmeleistung sinkt damit nur auf das $0{,}8$-Fache. Der
+                Vorteil liegt vor allem im kleineren Strom, den der Transistor liefern muss.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4: Körner auf der Festplatte
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Eine Festplatte speichert $1\,\mathrm{Tbit/in^2}$ ($1\,\mathrm{in} = 25{,}4\,\mathrm{mm}$). Das Medium besteht aus zylindrischen Körnern mit
+              $5\,\mathrm{nm}$ Durchmesser und $8\,\mathrm{nm}$ Höhe.</p>
+            <ol type="a">
+              <li>Wie groß ist ein Bit, und wie viele Körner passen höchstens hinein?</li>
+              <li>Welche Anisotropiekonstante braucht ein Korn mindestens für $\Delta = 40$?</li>
+              <li>FePt hat $K_u = 3 \cdot 10^6\,\mathrm{J/m^3}$ und $M_s = 1{,}1 \cdot 10^6\,\mathrm{A/m}$. Bestimme $\Delta$ und das Anisotropiefeld
+                $B_K = 2K_u/M_s$. Ein Schreibkopf erzeugt etwa $2\,\mathrm{T}$. Was folgt daraus?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $A = (25{,}4 \cdot 10^{-3}\,\mathrm{m})^2/10^{12} = 6{,}45 \cdot 10^{-16}\,\mathrm{m^2} = 645\,\mathrm{nm^2}$, ein Quadrat von
+                $25\,\mathrm{nm}$. Ein Korn bedeckt $\pi \cdot (2{,}5\,\mathrm{nm})^2 = 19{,}6\,\mathrm{nm^2}$; ohne Lücken wären es $33$ Körner, mit
+                Zwischenräumen etwa 20.</p>
+              <p><strong>Teil b:</strong> $V = 19{,}6\,\mathrm{nm^2} \cdot 8\,\mathrm{nm} = 1{,}57 \cdot 10^{-25}\,\mathrm{m^3}$.
+                $K_u \ge 40 \cdot 4{,}14 \cdot 10^{-21}\,\mathrm{J}/1{,}57 \cdot 10^{-25}\,\mathrm{m^3} = 1{,}1 \cdot 10^6\,\mathrm{J/m^3}$.</p>
+              <p><strong>Teil c:</strong> $\Delta = 3 \cdot 10^6 \cdot 1{,}57 \cdot 10^{-25}/4{,}14 \cdot 10^{-21} = 114$, sehr stabil. Aber
+                $B_K = 2 \cdot 3 \cdot 10^6/1{,}1 \cdot 10^6\,\mathrm{T} = 5{,}5\,\mathrm{T}$, weit über dem Feld des Schreibkopfs. Man heizt das Korn beim Schreiben
+                kurz mit einem Laser auf (HAMR), sodass $K_u$ und damit $B_K$ sinken, oder hilft mit einem Mikrowellenfeld eines Spin-Torque-Oszillators nach
+                (MAMR).</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5: Wie genau muss die Barriere sein?
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Für MgO-Barrieren gilt $RA = C\,\mathrm{e}^{ad}$ mit $a = 5{,}62\,\mathrm{nm^{-1}}$.</p>
+            <ol type="a">
+              <li>Nimm $RA \propto \mathrm{e}^{-2\kappa d}$ aus der Tunnelformel und bestimme die effektive Barrierenhöhe $V_0 - E$ mit der freien Elektronenmasse.</li>
+              <li>Um welchen Faktor ändert sich der Widerstand zwischen $1{,}0$ und $1{,}2\,\mathrm{nm}$?</li>
+              <li>Ein MRAM-Chip hat den TMR $150\,\%$. Wie stark darf die Barrierendicke von Zelle zu Zelle höchstens schwanken, damit der parallele Zustand der
+                dicksten Zelle immer noch weniger Widerstand hat als der antiparallele der dünnsten? Vergleiche mit dem Abstand der MgO-Atomlagen
+                ($0{,}21\,\mathrm{nm}$).</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> Der Widerstand ist umgekehrt proportional zur Durchlasswahrscheinlichkeit, also $a = 2\kappa$ und
+                $\kappa = 2{,}81 \cdot 10^9\,\mathrm{m^{-1}}$.</p>
+              $$ V_0 - E = \frac{\hbar^2\kappa^2}{2m_e} = \frac{(1{,}055 \cdot 10^{-34}\,\mathrm{J\,s} \cdot 2{,}81 \cdot 10^9\,\mathrm{m^{-1}})^2}{2 \cdot 9{,}109 \cdot 10^{-31}\,\mathrm{kg}} = 4{,}82 \cdot 10^{-20}\,\mathrm{J} = 0{,}30\,\mathrm{eV} . $$
+              <p>Das ist viel weniger als die Bandlücke von MgO ($7{,}8\,\mathrm{eV}$). Die Elektronen tunneln durch Zustände, die nahe an den Bandkanten liegen, und
+                haben dort eine andere effektive Masse; $0{,}3\,\mathrm{eV}$ ist nur eine Ersatzgröße.</p>
+              <p><strong>Teil b:</strong> $\mathrm{e}^{5{,}62 \cdot 0{,}2} = \mathrm{e}^{1{,}124} = 3{,}08$.</p>
+              <p><strong>Teil c:</strong> Es muss $\mathrm{e}^{a\,\delta d} \lt R_\text{AP}/R_\text{P} = 2{,}5$ sein, also
+                $\delta d \lt \ln 2{,}5/5{,}62\,\mathrm{nm^{-1}} = 0{,}16\,\mathrm{nm}$. Das ist weniger als eine Atomlage. Auf einer ganzen Siliziumscheibe
+                ist das kaum zu schaffen. Praktisch vergleicht man deshalb jede Zelle mit Referenzzellen in ihrer Nähe oder mit sich selbst
+                (Selbstreferenz).</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6: STT oder SOT?
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Eine freie CoFeB-Schicht ($D = 40\,\mathrm{nm}$, $t = 1{,}0\,\mathrm{nm}$, $M_s = 1{,}0 \cdot 10^6\,\mathrm{A/m}$,
+              $B_K = 0{,}40\,\mathrm{T}$, $\alpha = 0{,}005$) soll auf zwei Arten geschrieben werden.</p>
+            <ol type="a">
+              <li>Berechne $\Delta = M_s B_K V/(2k_BT)$.</li>
+              <li><strong>STT:</strong> Bestimme $I_c$ für $\eta = 0{,}60$ und die Energie eines $10\,\mathrm{ns}$-Pulses durch $R_\text{P} = 14{,}1\,\mathrm{k\Omega}$.</li>
+              <li><strong>SOT:</strong> Für senkrechte Schichten gilt $j_c \approx \frac{2e}{\hbar}\,\frac{M_s t}{\theta_\text{SH}}\,\frac{B_K}{2}$. Der Streifen aus β-W
+                ($\theta_\text{SH} = 0{,}30$, $\rho = 200 \cdot 10^{-8}\,\Omega\,\mathrm{m}$) ist $40\,\mathrm{nm}$ breit, $3\,\mathrm{nm}$ dick und
+                $120\,\mathrm{nm}$ lang; der Puls dauert $0{,}30\,\mathrm{ns}$. Bestimme Strom und Energie.</li>
+              <li>Vergleiche. Was ist der eigentliche Vorteil von SOT?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p><strong>Teil a:</strong> $V = \pi\,(20\,\mathrm{nm})^2 \cdot 1{,}0\,\mathrm{nm} = 1{,}26 \cdot 10^{-24}\,\mathrm{m^3}$,
+                $E_B = \tfrac12 \cdot 10^6 \cdot 0{,}40 \cdot 1{,}26 \cdot 10^{-24}\,\mathrm{J} = 2{,}51 \cdot 10^{-19}\,\mathrm{J}$, $\Delta = 2{,}51 \cdot 10^{-19}/4{,}14 \cdot 10^{-21} = 61$.</p>
+              <p><strong>Teil b:</strong></p>
+              $$ I_c = \frac{4e\,\alpha}{\hbar\,\eta}\,E_B = \frac{4 \cdot 1{,}602 \cdot 10^{-19} \cdot 0{,}005}{1{,}055 \cdot 10^{-34} \cdot 0{,}60} \cdot 2{,}51 \cdot 10^{-19}\,\mathrm{A} = 12{,}7\,\mu\mathrm{A} . $$
+              <p>$E = 14{,}1\,\mathrm{k\Omega} \cdot (12{,}7\,\mu\mathrm{A})^2 \cdot 10\,\mathrm{ns} = 23\,\mathrm{fJ}$.</p>
+              <p><strong>Teil c:</strong> $2e/\hbar = 3{,}04 \cdot 10^{15}\,\mathrm{A/J}$,
+                $j_c = 3{,}04 \cdot 10^{15} \cdot (10^6 \cdot 10^{-9}/0{,}30) \cdot 0{,}20\,\mathrm{A/m^2} = 2{,}0 \cdot 10^{12}\,\mathrm{A/m^2}$. Der Querschnitt ist
+                $40\,\mathrm{nm} \cdot 3\,\mathrm{nm} = 1{,}2 \cdot 10^{-16}\,\mathrm{m^2}$, also $I = 243\,\mu\mathrm{A}$. Der Streifen hat
+                $R = \rho L/(wt) = 2{,}0\,\mathrm{k\Omega}$, die Energie ist $2{,}0\,\mathrm{k\Omega} \cdot (243\,\mu\mathrm{A})^2 \cdot 0{,}30\,\mathrm{ns} = 35\,\mathrm{fJ}$.</p>
+              <p><strong>Teil d:</strong> Die Energien liegen in derselben Größenordnung, SOT braucht sogar zwanzigmal mehr Strom. Dafür schaltet es über
+                dreißigmal schneller, und der Strom fließt nicht durch die Tunnelbarriere, die dadurch nicht altert. Lesen und Schreiben lassen sich
+                getrennt optimieren. SOT-MRAM zielt deshalb auf schnelle Zwischenspeicher, STT-MRAM auf dichten Speicher.</p>
+              <p><strong>Zum Nachdenken:</strong> Bei STT taucht die Dämpfung im Schaltstrom auf, bei SOT nicht. Warum? Bei STT steht die eingespritzte
+                Spinrichtung anfangs fast parallel zu $\vec m$, und das Drehmoment muss die Präzession gegen die Dämpfung aufschaukeln. Bei SOT steht sie
+                senkrecht, das Drehmoment zieht $\vec m$ direkt aus der Ruhelage.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

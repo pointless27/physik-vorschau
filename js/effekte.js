@@ -610,7 +610,7 @@
   }
 
   /* Ebenen-Leiter der Startseite (Wunsch des Betreibers 2026-11-27):
-     Schalter „für alle | fürs Studium“ setzt localStorage "modus" (wie
+     Schalter „für Neugierige | für Fortgeschrittene“ setzt localStorage "modus" (wie
      die Reiter in js/seite.js). Ein Punkt wandert von Karte zu Karte
      (nur innerhalb der gewählten Gruppe), die aktive Karte spielt ihre
      Vorschau. Maus oder Tastatur auf einer Karte übernimmt. */
@@ -682,6 +682,13 @@
     if (gemerkt !== "laie" && gemerkt !== "studium") gemerkt = null;
     waehle(gemerkt, false);
     setze(gemerkt === "studium" ? 1 : 0);
+    /* Ohne gemerkte Wahl gilt auf den Themenseiten „Verstehen“: das im
+       Schalter auch zeigen (2026-12-03). Die Leiter läuft weiter über alle
+       vier Karten, gespeichert wird erst beim Klick. */
+    if (!gemerkt) {
+      schalter.dataset.wahl = "laie";
+      knoepfe[0].setAttribute("aria-checked", "true");
+    }
 
     knoepfe.forEach(function (b) {
       b.addEventListener("click", function () { waehle(b.dataset.modus, true); });

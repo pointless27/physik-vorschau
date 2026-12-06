@@ -216,7 +216,7 @@
         ? (z.b === 0 ? "Zentraler Stoß gleicher Massen: Kugel 1 bleibt liegen, Kugel 2 übernimmt die ganze Geschwindigkeit."
                      : "Gleiche Massen, elastischer Stoß: Die Kugeln laufen immer im rechten Winkel auseinander – egal, wie schräg sie sich treffen.")
         : z.verh > 1
-          ? "Die gestoßene Kugel ist schwerer: Kugel 1 prallt nach hinten-seitlich ab, der Winkel zwischen den Bahnen ist größer als 90°."
+          ? "Die gestoßene Kugel ist schwerer: Kugel 1 wird stärker abgelenkt, bei fast zentralem Stoß prallt sie sogar zurück. Der Winkel zwischen den Bahnen ist größer als 90°."
           : "Die gestoßene Kugel ist leichter: Kugel 1 läuft eher geradeaus weiter, der Winkel zwischen den Bahnen ist kleiner als 90°.";
     }
     zeichne();

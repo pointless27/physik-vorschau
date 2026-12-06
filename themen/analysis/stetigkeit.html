@@ -1,0 +1,1306 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funktionen und Stetigkeit</title>
+  <meta name="description" content="Grenzwerte von Funktionen und Stetigkeit: Folgen- und ε-δ-Definition, einseitige Grenzwerte, Rechenregeln, Zwischenwertsatz, Extremwertsatz, Umkehrfunktion und Logarithmus, gleichmäßige und Lipschitz-Stetigkeit, mit Anwendungen in der Physik.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/stetigkeit.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "f": "Funktion",
+    "g": "zweite Funktion",
+    "h": "dritte Funktion",
+    "x": "Stelle im Definitionsbereich",
+    "y": "zweite Stelle im Definitionsbereich",
+    "x_0": "betrachtete Stelle",
+    "x_n": "n-tes Glied einer Folge von Stellen",
+    "y_n": "n-tes Glied einer zweiten Folge von Stellen",
+    "y_0": "Zwischenwert",
+    "n": "Index (natürliche Zahl)",
+    "D": "Definitionsbereich",
+    "K": "kompakte Menge",
+    "M": "Hilfsmenge im Beweis",
+    "I": "Intervall",
+    "a": "linker Intervallrand bzw. Grenzwert",
+    "b": "rechter Intervallrand bzw. Grenzwert",
+    "c": "Parameter",
+    "ε": "Toleranz für den Funktionswert (beliebig kleine positive Zahl)",
+    "δ": "Toleranz für die Stelle",
+    "L": "Lipschitz-Konstante",
+    "S": "Supremum der Funktionswerte",
+    "p": "Exponent (natürliche Zahl)",
+    "e": "Eulersche Zahl 2,718…",
+    "π": "Kreiszahl 3,14…",
+    "φ": "Auslenkwinkel des Pendels",
+    "r": "Abstand vom Mittelpunkt",
+    "R": "Radius der Kugel bzw. elektrischer Widerstand",
+    "g_0": "Fallbeschleunigung an der Oberfläche",
+    "G": "Gravitationskonstante",
+    "M_E": "Masse der Erde",
+    "M_M": "Masse des Mondes",
+    "d": "Abstand der Mittelpunkte von Erde und Mond",
+    "t": "Zeit",
+    "τ": "Zeitkonstante",
+    "U": "Spannung am Kondensator",
+    "U_0": "Ladespannung",
+    "C": "Kapazität bzw. Schranke",
+    "Q": "Ladung",
+    "k": "Boltzmann-Konstante",
+    "W": "Zahl der Mikrozustände",
+    "T": "Temperatur",
+    "λ_max": "Wellenlänge des Strahlungsmaximums",
+    "ν": "Frequenz",
+    "c_0": "Lichtgeschwindigkeit",
+    "μ": "Vorsilbe Mikro (10⁻⁶)",
+    "u": "Hilfsvariable (Substitution)",
+    "s_1": "Wegstrecke vom Tal am Samstag",
+    "s_2": "Wegstrecke vom Tal am Sonntag",
+    "z": "Höhe des Wasserspiegels"
+  }
+  </script>
+</head>
+<body data-thema="stetigkeit">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Funktionen und Stetigkeit</h1>
+        <p class="untertitel">Warum es zwischen Erde und Mond einen Punkt ohne
+          Schwerkraft geben muss, und was eine Kurve ohne Sprung alles
+          garantiert.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Irgendwo zwischen Erde und Mond liegt eine Stelle, an der sich die
+            Anziehung der beiden Himmelskörper genau aufhebt. Dicht bei der Erde
+            gewinnt die Erde, dicht beim Mond gewinnt der Mond. Also muss die
+            Gesamtkraft unterwegs von „zur Erde hin“ auf „zum Mond hin“
+            umschlagen, und an der Umschlagstelle ist sie null (Abb. 1). Das
+            wirkt selbstverständlich. Es stimmt aber nur, weil sich die Kraft
+            beim Weiterrücken nirgends sprunghaft ändert. Diese Eigenschaft
+            heißt <strong>Stetigkeit</strong>, und mit ihr beweist man die
+            Existenz von Lösungen, die man gar nicht ausrechnen kann.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 250" role="img"
+     aria-label="Beschleunigung einer Sonde zwischen Erde und Mond über dem Ort: Die Kurve steigt von negativen Werten nahe der Erde stetig an und schneidet die Null bei 90 Prozent des Abstands, danach steigt sie steil zum Mond hin an">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M56 125L492 125" marker-end="url(#pfeil-abb1)"/>
+<path class="achse" d="M60 219L60 23" marker-end="url(#pfeil-abb1)"/>
+<text x="492" y="143" text-anchor="end" font-style="italic">x/d</text>
+<text x="67" y="31" text-anchor="start" font-style="italic">a in mm/s²</text>
+<path class="achse" d="M120 121L120 129"/>
+<text class="klein" x="120" y="142" text-anchor="middle">0,4</text>
+<path class="achse" d="M240 121L240 129"/>
+<text class="klein" x="240" y="142" text-anchor="middle">0,6</text>
+<path class="achse" d="M360 121L360 129"/>
+<text class="klein" x="360" y="142" text-anchor="middle">0,8</text>
+<path class="achse" d="M56 50L64 50"/>
+<text class="klein" x="53" y="54" text-anchor="end">10</text>
+<path class="achse" d="M56 87.5L64 87.5"/>
+<text class="klein" x="53" y="91.5" text-anchor="end">5</text>
+<path class="achse" d="M56 162.5L64 162.5"/>
+<text class="klein" x="53" y="166.5" text-anchor="end">−5</text>
+<path class="achse" d="M56 200L64 200"/>
+<text class="klein" x="53" y="204" text-anchor="end">−10</text>
+<polyline class="kurve blau" points="157.6,218.6 165.8,213.2 177.6,206.2 192,198.7 210,190.6 233.1,181.9 248.5,176.9 259.8,173.6 285,167 310.2,161.2 355.4,151.5 378,145.8 388.8,142.4 396,139.7 403.7,136.2 410.9,132.1 418.1,126.8 422.2,123 425.8,119 428.9,114.9 432,110.1 435.6,103.2 437.6,98.6 439.7,93.2 443.3,81.6 446.9,66.1 449.4,51.6 452,33"/>
+<path class="hilfslinie kupfer" d="M420.1 35L420.1 215"/>
+<circle class="punkt kupfer" cx="420.1" cy="125" r="3.6"/>
+<text class="kupfer klein halo" x="414.1" y="117" text-anchor="end">a = 0 bei 0,90 d</text>
+<text class="klein" x="324" y="196.2" text-anchor="middle">Erde zieht stärker</text>
+<text class="klein" x="429" y="57.5" text-anchor="end">Mond zieht stärker</text>
+</svg>
+            <figcaption>Abb. 1: Beschleunigung einer Sonde auf der Linie
+              Erde–Mond, positiv in Richtung Mond. Nahe der Erde zeigt sie zur
+              Erde (negativ), nahe beim Mond zum Mond (positiv). Weil die Kurve
+              keinen Sprung macht, schneidet sie die Null, hier bei etwa 90&nbsp;%
+              des Abstands. Nur die beiden Anziehungskräfte sind berücksichtigt,
+              nicht der Umlauf des Mondes.</figcaption>
+          </figure>
+
+          <h2 id="ohne-sprung">Eine Kurve ohne Sprung</h2>
+
+          <p>Eine <strong>Funktion</strong> ordnet jeder Zahl $x$ aus ihrem
+            Definitionsbereich genau einen Wert $f(x)$ zu: jedem Ort eine
+            Kraft, jedem Zeitpunkt eine Temperatur. Sie heißt
+            <strong>stetig</strong>, wenn kleine Änderungen von $x$ nur kleine
+            Änderungen von $f(x)$ bewirken. Auf einem Intervall heißt das
+            anschaulich: Du kannst den Graphen zeichnen, ohne den Stift
+            abzusetzen.</p>
+
+          <p>Abb. 2 zeigt, was dabei schiefgehen kann. Beim Einschalten einer
+            Lampe springt der Strom in einem idealen Schaltkreis von null auf
+            seinen vollen Wert. Ein Funktionsgraph, der so springt, ist an der
+            Sprungstelle unstetig. Anders scheitert die Kraft zwischen zwei
+            Ladungen: Sie wächst beim Abstand null über alle Grenzen, man spricht
+            von einer <strong>Polstelle</strong>.</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+<svg class="abb" viewBox="0 0 200 200" role="img"
+     aria-label="Stetige Wellenkurve ohne Sprung">
+<defs><marker id="pfeil-abb2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M21 95L187 95" marker-end="url(#pfeil-abb2a)"/>
+<path class="achse" d="M100 169L100 13" marker-end="url(#pfeil-abb2a)"/>
+<text x="187" y="113" text-anchor="end" font-style="italic">x</text>
+<text x="107" y="21" text-anchor="start" font-style="italic">f(x)</text>
+<polyline class="kurve blau" points="29.7,131.5 36,135.4 41.6,138.2 46.6,139.9 51.5,140.7 55,140.7 60.6,139.5 64.1,138 69.1,134.9 72.6,132 76.8,127.8 85.2,117.4 93.7,105 111.2,77.6 119,67.1 123.2,62.2 127.4,58 132.3,54.1 135.9,52 139.4,50.5 145,49.3 148.5,49.3 152,49.8 156.2,51 161.2,53.1 170.3,58.5"/>
+<text class="klein" x="100" y="190" text-anchor="middle">stetig</text>
+</svg>
+<svg class="abb" viewBox="0 0 200 200" role="img"
+     aria-label="Treppenfunktion mit Sprung bei null: links offener Kreis, rechts ausgefüllter Punkt">
+<defs><marker id="pfeil-abb2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M21 95L187 95" marker-end="url(#pfeil-abb2b)"/>
+<path class="achse" d="M100 169L100 13" marker-end="url(#pfeil-abb2b)"/>
+<text x="187" y="113" text-anchor="end" font-style="italic">x</text>
+<text x="107" y="21" text-anchor="start" font-style="italic">f(x)</text>
+<polyline class="kurve blau" points="29.7,121.2 64.8,121.2 100,121.2"/>
+<polyline class="kurve blau" points="100,60 135.2,60 170.3,60"/>
+<circle cx="100" cy="121.2" r="3.6" fill="var(--flaeche)" stroke="currentColor" stroke-width="1.6"/>
+<circle class="punkt blau" cx="100" cy="60" r="3.6"/>
+<text class="klein" x="100" y="190" text-anchor="middle">Sprung</text>
+</svg>
+<svg class="abb" viewBox="0 0 200 200" role="img"
+     aria-label="Hyperbel eins durch x mit Polstelle bei null">
+<defs><marker id="pfeil-abb2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M21 95L187 95" marker-end="url(#pfeil-abb2c)"/>
+<path class="achse" d="M100 169L100 13" marker-end="url(#pfeil-abb2c)"/>
+<text x="187" y="113" text-anchor="end" font-style="italic">x</text>
+<text x="107" y="21" text-anchor="start" font-style="italic">f(x)</text>
+<polyline class="kurve blau" points="29.7,102.3 45.1,104.3 56.7,106.8 63,108.8 67.4,110.7 71.5,113 75.9,116.2 78.7,119 82.5,124.2 85,129.1 87.2,134.9 90,146.2 91.6,155.7 92.5,163.4"/>
+<polyline class="kurve blau" points="107.5,26.6 108.4,34.3 110,43.8 112.8,55.1 115,60.9 117.5,65.8 121.3,71 124.1,73.8 128.5,77 132.6,79.3 137,81.2 143.3,83.2 154.9,85.7 170.3,87.7"/>
+<text class="klein" x="100" y="190" text-anchor="middle">Polstelle</text>
+</svg>
+</div>
+            <figcaption>Abb. 2: Links eine stetige Funktion. In der Mitte ein
+              Sprung: Der ausgefüllte Punkt markiert den Funktionswert an der
+              Sprungstelle, der offene Kreis den Wert, dem sich die Kurve von
+              links nur nähert. Rechts eine Polstelle, an der die Funktion gar
+              nicht definiert ist.</figcaption>
+          </figure>
+
+          <p>Um „kleine Änderung“ genau zu fassen, machen Mathematiker daraus
+            ein Spiel mit Toleranzen. Jemand verlangt: Der Funktionswert darf
+            höchstens um ε (Epsilon) vom Sollwert $f(x_0)$ abweichen. Du
+            antwortest mit einer Genauigkeit δ (Delta), mit der du $x$ um
+            $x_0$ herum einstellen musst. Gelingt dir das für jede noch so
+            kleine Forderung ε, ist $f$ an der Stelle $x_0$ stetig. An einer
+            Sprungstelle verlierst du: Gleich daneben liegt der Wert immer
+            eine ganze Stufe zu hoch oder zu tief, egal wie genau du
+            einstellst.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ |x - x_0| \lt \delta \;\Longrightarrow\; |f(x) - f(x_0)| \lt \varepsilon $$
+              <p><strong>Stetigkeit in $x_0$.</strong> Zu jeder Toleranz
+                $\varepsilon \gt 0$ gibt es eine Genauigkeit $\delta \gt 0$, so
+                dass jede Stelle, die näher als $\delta$ an $x_0$ liegt, einen
+                Funktionswert näher als $\varepsilon$ an $f(x_0)$ hat.</p>
+            </div>
+          </div>
+
+          <p>Probier das Spiel selbst.</p>
+
+          <figure class="interaktiv" data-modell="epsdelta">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>ε-δ-Spiel: Das blaue waagerechte Band ist die erlaubte
+              Abweichung ε um den Funktionswert $f(x_0)$. Das rote senkrechte
+              Band zeigt das größte δ, für das der Graph über dem ganzen Band
+              im blauen Streifen bleibt. Verschiebe $x_0$ und verkleinere ε.
+              Bei der Parabel wird δ nach rechts immer schmaler, bei der
+              Wurzel ist es an der Null am kleinsten, und an der Sprungstelle
+              gibt es keins.</figcaption>
+          </figure>
+
+          <h2 id="garantien">Was Stetigkeit garantiert</h2>
+
+          <p>Aus dieser unscheinbaren Eigenschaft folgen zwei starke Sätze. Der
+            <strong>Zwischenwertsatz</strong>: Läuft eine stetige Funktion auf
+            einem Intervall von einem Wert zu einem anderen, nimmt sie jeden
+            Wert dazwischen mindestens einmal an. Wenn sich Wasser von 5&nbsp;°C
+            auf 15&nbsp;°C erwärmt, war es irgendwann genau 10&nbsp;°C warm
+            (Abb. 3). Wechselt
+            eine stetige Funktion das Vorzeichen, hat sie eine Nullstelle. Das
+            ist der Punkt zwischen Erde und Mond. Halbiert man das Intervall
+            immer wieder und behält die Hälfte, an deren Enden die Vorzeichen
+            verschieden sind, kreist man die Nullstelle beliebig genau ein.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 235" role="img"
+     aria-label="Temperaturkurve, die schwankend von 5 auf 15 Grad steigt und die 10-Grad-Linie dreimal kreuzt">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M56 205L482 205" marker-end="url(#pfeil-abb3)"/>
+<path class="achse" d="M60 209L60 18" marker-end="url(#pfeil-abb3)"/>
+<text x="482" y="223" text-anchor="end" font-style="italic">t</text>
+<text x="67" y="26" text-anchor="start" font-style="italic">T in °C</text>
+<path class="achse" d="M56 156.4L64 156.4"/>
+<text class="klein" x="53" y="160.4" text-anchor="end">5</text>
+<path class="achse" d="M56 107.8L64 107.8"/>
+<text class="klein" x="53" y="111.8" text-anchor="end">10</text>
+<path class="achse" d="M56 59.2L64 59.2"/>
+<text class="klein" x="53" y="63.2" text-anchor="end">15</text>
+<path class="hilfslinie kupfer" d="M60 107.8L470 107.8"/>
+<polyline class="kurve blau" points="60,156.4 85.6,155 99,153.4 110.2,150.9 120.5,147.5 131.8,142.5 144.1,135.7 157.4,127.3 174.8,115.7 187.1,108.3 193.2,105.1 200.4,101.9 206.6,99.7 213.8,97.8 219.9,96.8 225,96.4 232.2,96.5 239.4,97.3 248.6,99.2 254.8,101 281.4,110.1 294.7,113.8 301.9,115.1 309.1,115.8 317.3,115.7 324.4,114.8 329.6,113.7 336.8,111.5 342.9,109.1 350.1,105.7 362.4,98.8 381.8,86.4 396.2,77.7 406.4,72.3 417.7,67.5 428,64.2 440.3,61.6 454.6,60 470,59.2"/>
+<circle class="punkt kupfer" cx="188.1" cy="107.8" r="3.6"/>
+<circle class="punkt kupfer" cx="274.7" cy="107.8" r="3.6"/>
+<circle class="punkt kupfer" cx="345.8" cy="107.8" r="3.6"/>
+<circle class="punkt blau" cx="60" cy="156.4" r="3.6"/>
+<circle class="punkt blau" cx="470" cy="59.2" r="3.6"/>
+<text class="klein" x="68" y="172.4">Start 5 °C</text>
+<text class="klein" x="462" y="51.2" text-anchor="end">Ende 15 °C</text>
+</svg>
+            <figcaption>Abb. 3: Temperatur einer Wasserprobe über der Zeit. Sie
+              steigt von 5&nbsp;°C auf 15&nbsp;°C und schwankt unterwegs. Die
+              10-Grad-Linie wird mindestens einmal getroffen, hier sogar
+              dreimal.</figcaption>
+          </figure>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ f(a) \lt y_0 \lt f(b) \;\Longrightarrow\; f(x_0) = y_0 \ \text{für ein}\ x_0 \in [a,b] $$
+              <p><strong>Zwischenwertsatz.</strong> Eine stetige Funktion auf
+                dem Intervall von $a$ bis $b$ trifft jeden Wert $y_0$ zwischen
+                ihren beiden Randwerten.</p>
+            </div>
+          </div>
+
+          <p>Der zweite ist der <strong>Extremwertsatz</strong>: Eine stetige
+            Funktion auf einem Intervall, das seine Randpunkte einschließt und
+            nicht ins Unendliche reicht, hat dort einen größten und einen
+            kleinsten Wert. Eine Wanderung von einer Hütte zur nächsten hat
+            einen höchsten Punkt; ein endloser Weg kann dagegen immer weiter
+            bergauf führen.</p>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Gleichgewichtslagen:</strong> Wo sich Kräfte
+                aufheben, hat eine stetige Kraftfunktion eine Nullstelle. Der
+                Zwischenwertsatz sagt, dass es sie gibt
+                (<a href="../mechanik/gravitation.html">Gravitation</a>).</li>
+              <li><strong>Sprünge an Grenzflächen:</strong> Die elektrische
+                Feldstärke springt beim Durchgang durch eine geladene Fläche
+                (<a href="../elektrodynamik/elektrisches-feld.html">elektrisches
+                Feld</a>), die Dichte beim Sieden
+                (<a href="../thermodynamik/phasenuebergaenge.html">Phasenübergänge</a>).
+                Solche Unstetigkeiten sind Idealisierungen sehr schneller
+                Übergänge.</li>
+              <li><strong>Gleichungen ohne Formel:</strong> Das Maximum der
+                Wärmestrahlung führt auf eine Gleichung, die man nicht nach $x$
+                auflösen kann. Der Zwischenwertsatz sichert die Lösung,
+                Intervallhalbierung liefert sie
+                (<a href="../quantenphysik/hohlraumstrahlung.html">Hohlraumstrahlung</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Eine Funktion ist stetig, wenn kleine Änderungen der Eingabe nur
+              kleine Änderungen des Werts bewirken: Zu jeder Toleranz für den
+              Wert gibt es eine passende Toleranz für die Eingabe. Auf einem
+              Intervall sieht man das am Graphen ohne Sprung. Stetige Funktionen
+              nehmen jeden Zwischenwert an, und auf einem abgeschlossenen,
+              beschränkten Intervall haben sie ein Maximum und ein Minimum.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>Diese Seite baut auf <a href="folgen-reihen.html">Folgen und
+            Reihen</a> auf: Grenzwerte von Funktionen werden auf Grenzwerte von
+            Folgen zurückgeführt, und die großen Sätze über stetige Funktionen
+            stützen sich auf Supremum und Bolzano-Weierstraß. Eine Funktion ist
+            hier eine Abbildung $f\colon D \to \mathbb R$ (oder $\mathbb C$)
+            mit $D \subset \mathbb R$ oder $D \subset \mathbb C$. Für reelles
+            $D$ heißt $f$ <strong>monoton wachsend</strong>, wenn aus
+            $x \le y$ stets $f(x) \le f(y)$ folgt, und <strong>streng
+            monoton wachsend</strong>, wenn aus $x \lt y$ stets
+            $f(x) \lt f(y)$ folgt; fallend entsprechend.</p>
+
+          <h2 id="grenzwerte">Grenzwerte von Funktionen</h2>
+
+          <p>Um vom Grenzwert von $f$ an einer Stelle $x_0$ zu sprechen, muss
+            man sich $x_0$ von $D$ aus nähern können. $x_0$ heißt
+            <strong>Häufungspunkt</strong> von $D$, wenn in jeder Umgebung
+            $(x_0 - \varepsilon, x_0 + \varepsilon)$ ein Punkt von $D$ liegt,
+            der von $x_0$ verschieden ist. Äquivalent: Es gibt eine Folge in
+            $D \setminus \{x_0\}$, die gegen $x_0$ konvergiert. $x_0$ selbst
+            muss nicht zu $D$ gehören: $0$ ist Häufungspunkt von $(0, 1]$, und
+            jede endliche Menge hat gar keinen.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>Sei $x_0$ Häufungspunkt von $D$. Man schreibt
+              $\lim_{x\to x_0} f(x) = a$, wenn für <em>jede</em> Folge
+              $(x_n)$ in $D$ mit $x_n \ne x_0$ und $x_n \to x_0$ gilt
+              $f(x_n) \to a$. Lässt man nur Folgen mit $x_n \gt x_0$ (bzw.
+              $x_n \lt x_0$) zu, erhält man den <strong>rechtsseitigen</strong>
+              Grenzwert $\lim_{x\to x_0+} f(x)$ (bzw. den
+              <strong>linksseitigen</strong> $\lim_{x\to x_0-} f(x)$).</p>
+          </div>
+
+          <p>Der Wert $f(x_0)$ spielt für den Grenzwert keine Rolle, er muss
+            nicht einmal existieren. Abb. 4 zeigt eine Funktion, deren
+            einseitige Grenzwerte in $x_0 = 1$ verschieden sind; der Grenzwert
+            $\lim_{x\to 1} f(x)$ existiert dann nicht, denn die Folgen
+            $1 - \frac1n$ und $1 + \frac1n$ liefern verschiedene Limites.
+            Allgemein existiert der Grenzwert in einem Punkt, dem man sich von
+            beiden Seiten nähern kann, genau dann, wenn beide einseitigen
+            Grenzwerte existieren und übereinstimmen.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 380 245" role="img"
+     aria-label="Abschnittsweise Funktion: links eine Parabel, die bei x gleich 1 auf ein Halb zuläuft, rechts eine fallende Gerade, die bei 2 beginnt, und dazwischen der einzelne Funktionswert 1">
+<defs><marker id="pfeil-abb4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M46 200.3L342 200.3" marker-end="url(#pfeil-abb4)"/>
+<path class="achse" d="M79 224L79 18" marker-end="url(#pfeil-abb4)"/>
+<text x="342" y="218.3" text-anchor="end" font-style="italic">x</text>
+<text x="86" y="26" text-anchor="start" font-style="italic">f(x)</text>
+<path class="achse" d="M175.5 196.3L175.5 204.3"/>
+<text class="klein" x="175.5" y="217.3" text-anchor="middle">1</text>
+<path class="achse" d="M272.1 196.3L272.1 204.3"/>
+<text class="klein" x="272.1" y="217.3" text-anchor="middle">2</text>
+<path class="achse" d="M75 167.6L83 167.6"/>
+<text class="klein" x="72" y="171.6" text-anchor="end">½</text>
+<path class="achse" d="M75 134.8L83 134.8"/>
+<text class="klein" x="72" y="138.8" text-anchor="end">1</text>
+<path class="achse" d="M75 69.3L83 69.3"/>
+<text class="klein" x="72" y="73.3" text-anchor="end">2</text>
+<path class="hilfslinie" d="M175.5 200.3L175.5 56.2"/>
+<polyline class="kurve blau" points="54.8,198.3 63.3,199.5 71.7,200.2 86.2,200.2 99.5,198.9 110.3,196.9 118.8,194.8 133.3,190 146.6,184.3 159.8,177.4 167.1,173.1 175.5,167.6"/>
+<polyline class="kurve blau" points="175.5,69.3 320.3,167.6"/>
+<circle cx="175.5" cy="167.6" r="3.6" fill="var(--flaeche)" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="175.5" cy="69.3" r="3.6" fill="var(--flaeche)" stroke="currentColor" stroke-width="1.6"/>
+<circle class="punkt kupfer" cx="175.5" cy="134.8" r="3.6"/>
+<text class="klein" x="167.5" y="171.6" text-anchor="end">von links: ½</text>
+<text class="klein" x="184.5" y="63.3">von rechts: 2</text>
+<text class="kupfer klein" x="184.5" y="138.8">f(1) = 1</text>
+</svg>
+            <figcaption>Abb. 4: Die Funktion $f(x) = \frac{x^2}{2}$ für
+              $x \lt 1$, $f(1) = 1$ und $f(x) = 3 - x$ für $x \gt 1$. Von links
+              nähert sie sich $\frac12$, von rechts $2$, der Funktionswert ist
+              $1$. Kein Grenzwert in $x_0 = 1$, und erst recht keine
+              Stetigkeit.</figcaption>
+          </figure>
+
+          <p>Für Beweise ist eine zweite, gleichwertige Formulierung oft
+            bequemer, die ohne Folgen auskommt.</p>
+
+          <div class="merkkasten">
+            <span class="titel">ε-δ-Kriterium</span>
+            <p>$\lim_{x\to x_0} f(x) = a$ gilt genau dann, wenn es zu jedem
+              $\varepsilon \gt 0$ ein $\delta \gt 0$ gibt mit
+              $|f(x) - a| \lt \varepsilon$ für alle $x \in D$ mit
+              $0 \lt |x - x_0| \lt \delta$.</p>
+          </div>
+
+          <p><em>Beweisidee.</em> Aus dem Kriterium folgt die
+            Folgendefinition: Ist $x_n \to x_0$, so liegt $x_n$ ab einem Index
+            in der $\delta$-Umgebung, also $f(x_n)$ in der
+            $\varepsilon$-Umgebung von $a$. Umgekehrt per Widerspruch: Gibt es
+            ein $\varepsilon$, für das kein $\delta$ taugt, so findet man mit
+            $\delta = \frac1n$ Stellen $x_n$ mit $0 \lt |x_n - x_0| \lt \frac1n$
+            und $|f(x_n) - a| \ge \varepsilon$. Diese Folge konvergiert gegen
+            $x_0$, die Bildfolge aber nicht gegen $a$.</p>
+
+          <p>Weil alles auf Folgen zurückgeht, übertragen sich die
+            Grenzwertsätze: Aus $f(x) \to a$ und $g(x) \to b$ folgt
+            $f \pm g \to a \pm b$, $fg \to ab$, $|f| \to |a|$ und für
+            $b \ne 0$ auch $f/g \to a/b$. Aus $f \le g$ nahe $x_0$ folgt
+            $a \le b$, und das Sandwich-Prinzip gilt wörtlich wie bei Folgen.
+            <strong>Uneigentliche Grenzwerte</strong> definiert man ebenso über
+            Folgen: $\lim_{x\to x_0} f(x) = \infty$, wenn $f(x_n)$ für jede
+            zulässige Folge bestimmt gegen $\infty$ divergiert, und
+            $\lim_{x\to\infty} f(x) = a$, wenn $f(x_n) \to a$ für jede Folge
+            $x_n \to \infty$. Beispiele: $\frac1x \to 0$ für $x \to \infty$,
+            $\frac1x \to +\infty$ für $x \to 0+$ und $\to -\infty$ für
+            $x \to 0-$.</p>
+
+          <p>Ein Grenzwert, den man ständig braucht: Aus der Exponentialreihe
+            folgt für $x \gt 0$ die Abschätzung
+            $\mathrm e^x \ge \frac{x^{p+1}}{(p+1)!}$, also</p>
+          $$ \frac{\mathrm e^x}{x^p} \ge \frac{x}{(p+1)!} \to \infty \quad (x \to \infty), \qquad \text{also}\quad x^p\,\mathrm e^{-x} \to 0 . $$
+          <p>Die Exponentialfunktion wächst schneller als jede Potenz.</p>
+
+          <div class="alltag" data-symbole='{"h": "Plancksches Wirkungsquantum", "x": "dimensionslose Frequenz hν/kT"}'>
+            <span class="titel">In der Physik</span>
+            <p>Im Planckschen Strahlungsgesetz steht die spektrale Energiedichte
+              proportional zu $\frac{x^3}{\mathrm e^x - 1}$ mit
+              $x = h\nu/kT$. Für hohe Frequenzen geht das gegen null, weil die
+              Exponentialfunktion die Potenz $x^3$ schlägt. Genau das verhindert
+              die „Ultraviolettkatastrophe“ der klassischen Rechnung
+              (<a href="../quantenphysik/hohlraumstrahlung.html">Hohlraumstrahlung</a>).</p>
+          </div>
+
+          <h2 id="stetigkeit">Stetigkeit</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>$f\colon D \to \mathbb R$ heißt <strong>stetig in</strong>
+              $x_0 \in D$, wenn es zu jedem $\varepsilon \gt 0$ ein
+              $\delta \gt 0$ gibt mit $|f(x) - f(x_0)| \lt \varepsilon$ für alle
+              $x \in D$ mit $|x - x_0| \lt \delta$. $f$ heißt
+              <strong>stetig</strong>, wenn es in jedem Punkt von $D$ stetig
+              ist. <strong>Folgenkriterium:</strong> $f$ ist genau dann stetig
+              in $x_0$, wenn $f(x_n) \to f(x_0)$ für jede Folge
+              $x_n \to x_0$ in $D$.</p>
+          </div>
+
+          <p>Das $\delta$ darf von $\varepsilon$ <em>und</em> von $x_0$
+            abhängen; das wird bei der gleichmäßigen Stetigkeit wichtig. Ist
+            $x_0$ Häufungspunkt von $D$, so ist Stetigkeit dasselbe wie
+            $\lim_{x\to x_0} f(x) = f(x_0)$: Grenzwert und Funktionswert
+            stimmen überein. Ein isolierter Punkt von $D$ (kein Häufungspunkt)
+            ist dagegen automatisch eine Stetigkeitsstelle, weil für kleines
+            $\delta$ nur $x = x_0$ selbst in Frage kommt.</p>
+
+          <p>Zum <em>Widerlegen</em> von Stetigkeit ist das Folgenkriterium
+            das Werkzeug der Wahl: Zwei Folgen gegen $x_0$, deren Bildfolgen
+            verschiedene Grenzwerte haben, genügen. Zwei Standardbeispiele
+            (beide nicht aus der Vorlesung, aber in jedem Lehrbuch):</p>
+          <ul>
+            <li>Die <strong>Dirichlet-Funktion</strong>, $f(x) = 1$ für
+              rationales und $f(x) = 0$ für irrationales $x$, ist nirgends
+              stetig. Um jede Stelle liegen rationale wie irrationale Zahlen
+              beliebig dicht, also gibt es zu jedem $x_0$ eine rationale und
+              eine irrationale Folge gegen $x_0$ mit den Bildgrenzwerten $1$
+              und $0$.</li>
+            <li>$f(x) = \sin\frac1x$ für $x \ne 0$ schwingt bei $x \to 0$
+              immer schneller zwischen $-1$ und $1$ (Abb. 5 links). Mit
+              $x_n = \frac{1}{n\pi}$ ist $f(x_n) = 0$, mit
+              $y_n = \frac{1}{2n\pi + \pi/2}$ ist $f(y_n) = 1$. Es gibt keinen
+              Grenzwert, und kein Wert $f(0)$ macht die Funktion stetig. Mit
+              dem Vorfaktor $x$ dagegen gilt $|x\sin\frac1x| \le |x| \to 0$
+              (Sandwich), und $f(0) := 0$ ergibt eine stetige Funktion
+              (Abb. 5 rechts).</li>
+          </ul>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+<svg class="abb" viewBox="0 0 250 210" role="img"
+     aria-label="Graph von sinus von eins durch x, der zur Null hin immer schneller zwischen minus eins und eins schwingt">
+<defs><marker id="pfeil-abb5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M11 100L247 100" marker-end="url(#pfeil-abb5a)"/>
+<path class="achse" d="M125 179L125 13" marker-end="url(#pfeil-abb5a)"/>
+<text x="247" y="118" text-anchor="end" font-style="italic">x</text>
+<text x="132" y="21" text-anchor="start" font-style="italic"></text>
+<path class="achse" d="M121 40L129 40"/>
+<text class="klein" x="118" y="44" text-anchor="end">1</text>
+<path class="achse" d="M121 160L129 160"/>
+<text class="klein" x="118" y="164" text-anchor="end">−1</text>
+<polyline class="kurve blau duenn" points="20.2,135.9 23.9,131.5 27.9,125.9 32.8,117.9 36.3,111.4 40.4,102.9 45.1,92 57.6,59.2 61.7,49.5 64.1,44.9 66.2,41.9 67.9,40.4 69.9,40 71,40.5 72.1,41.6 74.1,45.4 76.2,52.2 78.3,62.2 82,88.1 88.8,149.2 90.5,158.1 91.5,160 92.2,159.6 93.5,154.1 94.9,140.3 96.6,113 99.6,52.8 100.6,41.7 101,40.1 101.3,40 102,44 102.7,55 105.4,144.1 106,157 106.3,159.6 106.4,160 106.6,159.9 107.4,145.7 109.1,56.5 109.5,43.4 109.9,40 110.6,61.1 111.6,140.9 112.2,160 112.7,141.5 113.5,54 113.9,40 115.2,160 116.2,40 117.1,160 117.8,40.1 118.3,159.9 118.8,40.1 119.2,160 119.6,40 119.9,160 120.2,40.3 120.5,159.5 120.7,40.4 120.8,48.9 120.9,159.6 121.1,41 121.2,51.8 121.3,159.9 121.5,41 121.6,159.8 121.7,41.8 121.9,159.8 122,40.6 122.1,158.1 122.3,42.3 122.4,50.4 122.4,159.1 122.5,40.3 122.7,159.5 122.8,50.9 122.8,160 123,45.7 123.2,160 123.3,55.7 123.3,158.8 123.4,71.6 123.4,152.4"/>
+<polyline class="kurve blau duenn" points="126.6,47.6 126.6,128.4 126.7,41.2 126.7,144.3 126.8,40 127,154.3 127.2,40 127.2,149.1 127.3,40.5 127.5,159.7 127.6,40.9 127.6,149.6 127.7,157.7 127.9,41.9 128,159.4 128.1,40.2 128.3,158.2 128.4,40.2 128.5,159 128.7,40.1 128.8,148.2 128.9,159 129.1,40.4 129.2,151.1 129.3,159.6 129.5,40.5 129.8,159.7 130.1,40 130.4,160 130.8,40 131.2,159.9 131.7,40.1 132.2,159.9 132.9,40 133.8,160 134.8,40 136.1,160 136.5,146 137.3,58.5 137.8,40 138.4,59.1 139.4,138.9 140.1,160 140.5,156.6 140.9,143.5 142.6,54.3 143.4,40.1 143.6,40 143.7,40.4 144,43 144.6,55.9 147.3,145 148,156 148.7,160 149,159.9 149.4,158.3 150.4,147.2 153.4,87 155.1,59.7 156.5,45.9 157.8,40.4 158.5,40 159.5,41.9 161.2,50.8 168,111.9 171.7,137.8 173.7,147.4 175.9,154.6 177.9,158.4 179,159.5 180.1,160 182.1,159.6 183.8,158.1 185.9,155.1 188.3,150.5 192.4,140.8 204.9,108 209.6,97.1 213.7,88.6 217.2,82.1 222.1,74.1 226.1,68.5 229.8,64.1"/>
+<text class="klein" x="125" y="200" text-anchor="middle">sin(1/x)</text>
+</svg>
+<svg class="abb" viewBox="0 0 250 210" role="img"
+     aria-label="Graph von x mal sinus von eins durch x, eingeklemmt zwischen den Geraden plus x und minus x">
+<defs><marker id="pfeil-abb5b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M11 100L247 100" marker-end="url(#pfeil-abb5b)"/>
+<path class="achse" d="M125 179L125 13" marker-end="url(#pfeil-abb5b)"/>
+<text x="247" y="118" text-anchor="end" font-style="italic">x</text>
+<text x="132" y="21" text-anchor="start" font-style="italic"></text>
+<path class="achse" d="M121 40L129 40"/>
+<text class="klein" x="118" y="44" text-anchor="end">1</text>
+<path class="achse" d="M121 160L129 160"/>
+<text class="klein" x="118" y="164" text-anchor="end">−1</text>
+<polyline class="hilfslinie" points="20.2,76 125,100 229.8,76"/>
+<polyline class="hilfslinie" points="20.2,124 125,100 229.8,124"/>
+<polyline class="kurve blau duenn" points="20.2,85.6 30.8,92.3 53.3,108.1 59.5,111.4 63,112.6 65.2,113 69.8,112.7 73.1,111.3 75.1,109.9 80,104.7 87.2,94.7 88.9,93.1 90.6,92.3 92.2,92.5 93.9,93.9 95.4,96.2 99,103.7 99.6,104.6 100.8,105.5 101.6,105.3 102.5,104.2 105.1,97.3 106.3,95.7 106.9,96 107.4,96.9 108.9,102.1 109.7,103.5 110.4,102.8 112,97.1 112.4,97.2 112.7,98 113.7,102.5 114.2,102.1 115.1,97.8 115.4,98 116.2,102 117,98.2 117.7,101.7 118.3,98.5 118.8,101.4 119.2,98.7 119.6,101.2 119.9,98.8 120.2,101.1 120.5,99 120.7,101 120.9,99.1 121.1,100.9 121.3,99.2 121.4,100.8 121.6,99.2 121.7,100.7 121.9,99.3 122,100.7 122.1,99.3 122.2,100.6 122.3,99.4 122.3,100.6 122.4,99.4 122.5,100.6 122.6,99.5 122.6,100.5 122.7,99.5 122.8,100.4 122.8,99.5 122.9,100.4 122.9,99.7 123,100.4 123,99.6 123.1,100.4 123.1,99.7 123.2,100.4 123.2,99.6 123.3,100.3 123.4,99.7"/>
+<polyline class="kurve blau duenn" points="126.6,99.7 126.7,100.3 126.8,99.6 126.8,100.4 127.1,99.7 127.1,100.4 127.2,99.5 127.2,100.4 127.3,99.5 127.4,100.5 127.4,99.5 127.5,100.6 127.6,99.4 127.7,100.6 127.7,99.4 127.8,100.6 127.9,99.3 128,100.7 128.1,99.3 128.3,100.7 128.4,99.2 128.6,100.8 128.7,99.2 128.9,100.9 129.1,99.1 129.3,101 129.5,99 129.8,101.1 130.1,98.8 130.4,101.2 130.8,98.7 131.2,101.4 131.7,98.5 132.3,101.7 133,98.2 133.8,102 134.6,98 134.9,97.8 135.8,102.1 136.3,102.5 137.3,98 137.6,97.2 138,97.1 139.6,102.8 140.3,103.5 141.1,102.1 142.6,96.9 143.1,96 143.7,95.7 144.9,97.3 147.5,104.2 148.4,105.3 149.2,105.5 149.8,105.2 151,103.7 154.6,96.2 156.1,93.9 157.8,92.5 159.4,92.3 161.1,93.1 162.8,94.7 170,104.7 174.9,109.9 176.9,111.3 180.2,112.7 184.8,113 187,112.6 190.5,111.4 196.7,108.1 219.2,92.3 229.8,85.6"/>
+<circle class="punkt kupfer" cx="125" cy="100" r="3.6"/>
+<text class="klein" x="125" y="200" text-anchor="middle">x · sin(1/x)</text>
+</svg>
+</div>
+            <figcaption>Abb. 5: Links $\sin\frac1x$: Die Schwingungen drängen
+              sich zur Null hin, kein Grenzwert. Rechts $x\sin\frac1x$: Die
+              gestrichelten Geraden $\pm x$ klemmen die Kurve ein und zwingen
+              sie gegen null.</figcaption>
+          </figure>
+
+          <div class="merkkasten">
+            <span class="titel">Rechenregeln</span>
+            <p>Sind $f$ und $g$ stetig in $x_0$, so auch $f \pm g$, $fg$,
+              $|f|$ und, falls $g(x_0) \ne 0$, $f/g$. Ist $f$ stetig in $x_0$
+              und $h$ stetig in $f(x_0)$, so ist die Verkettung $h \circ f$
+              stetig in $x_0$. Potenzreihen sind im Inneren ihres
+              Konvergenzbereichs stetig.</p>
+          </div>
+
+          <p>Alle Regeln folgen aus dem Folgenkriterium und den
+            Grenzwertsätzen für Folgen. Damit sind Polynome, rationale
+            Funktionen (außerhalb der Nullstellen des Nenners),
+            $\mathrm e^x$, $\sin x$ und $\cos x$ stetig, und jede Funktion,
+            die man daraus durch Verketten zusammensetzt. Aus den Reihen liest
+            man zwei wichtige Grenzwerte ab: Für $x \ne 0$ ist</p>
+          $$ \frac{\sin x}{x} = 1 - \frac{x^2}{3!} + \frac{x^4}{5!} - \ldots, \qquad \frac{\mathrm e^x - 1}{x} = 1 + \frac{x}{2!} + \frac{x^2}{3!} + \ldots $$
+          <p>Die rechten Seiten sind Potenzreihen, also stetig in $0$ mit dem
+            Wert $1$. Deshalb gilt
+            $\lim_{x\to 0}\frac{\sin x}{x} = 1$ und
+            $\lim_{x\to 0}\frac{\mathrm e^x - 1}{x} = 1$, und
+            $\frac{\sin x}{x}$ lässt sich durch den Wert $1$ in $x = 0$
+            <strong>stetig fortsetzen</strong>.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik</span>
+            <p>$\frac{\sin\varphi}{\varphi} \to 1$ ist die Kleinwinkelnäherung
+              $\sin\varphi \approx \varphi$ des Pendels: Der relative Fehler
+              geht für $\varphi \to 0$ gegen null
+              (<a href="../schwingungen-wellen/harmonische-schwingung.html">harmonische
+              Schwingung</a>). Unstetige Funktionen tauchen als
+              Idealisierungen auf, etwa die Sprungfunktion für einen
+              Schalter, der zur Zeit $t = 0$ eine Spannung anlegt. Die
+              Spannung am Kondensator bleibt dabei stetig, der Strom springt
+              (<a href="../elektrodynamik/kondensator.html">Kondensator</a>).</p>
+          </div>
+
+          <h2 id="zwischenwertsatz">Zwischenwertsatz</h2>
+
+          <p>Ab hier geht es um reellwertige Funktionen auf Intervallen; die
+            Sätze brauchen die Anordnung von $\mathbb R$ und gelten für
+            komplexe Werte nicht.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Zwischenwertsatz</span>
+            <p>Ist $f\colon [a,b] \to \mathbb R$ stetig und liegt $y_0$
+              zwischen $f(a)$ und $f(b)$, so gibt es ein $x_0 \in [a,b]$ mit
+              $f(x_0) = y_0$. Insbesondere (<strong>Nullstellensatz von
+              Bolzano</strong>): Ist $f(a)\,f(b) \lt 0$, so hat $f$ eine
+              Nullstelle in $(a,b)$.</p>
+          </div>
+
+          <p><em>Beweisidee.</em> Sei $f(a) \lt y_0 \lt f(b)$. Die Menge
+            $M = \{x \in [a,b] : f(x) \le y_0\}$ enthält $a$ und ist durch $b$
+            beschränkt, hat also ein Supremum $x_0$. Es gibt eine Folge in $M$
+            gegen $x_0$; wegen der Stetigkeit ist $f(x_0) \le y_0$, also
+            $x_0 \lt b$. Wäre $f(x_0) \lt y_0$, so wäre $f$ wegen der
+            Stetigkeit auch auf einem kleinen Stück rechts von $x_0$ noch
+            kleiner als $y_0$. Diese Stellen lägen in $M$, im Widerspruch zu
+            $x_0 = \sup M$. Also $f(x_0) = y_0$. Die Vollständigkeit von
+            $\mathbb R$ steckt im Supremum: Über $\mathbb Q$ ist der Satz
+            falsch, denn $x^2 - 2$ wechselt auf $[1, 2]$ das Vorzeichen, hat
+            aber keine rationale Nullstelle.</p>
+
+          <p>Der Beweis ist nicht konstruktiv. Ein Verfahren liefert die
+            <strong>Intervallhalbierung</strong> (Bisektion): Halbiere
+            $[a,b]$, behalte die Hälfte, an deren Enden $f$ verschiedene
+            Vorzeichen hat, und wiederhole. Nach $n$ Schritten ist die
+            Nullstelle auf $(b - a)/2^n$ genau eingeschlossen; die Randfolgen
+            sind monoton und beschränkt und konvergieren gegen eine
+            Nullstelle.</p>
+
+          <p>Zwei Folgerungen. Das Bild eines Intervalls unter einer stetigen
+            Funktion ist wieder ein Intervall. Zum Beispiel ist
+            $\mathrm e^x \gt 0$ mit $\mathrm e^x \to 0$ für $x \to -\infty$
+            und $\mathrm e^x \to \infty$ für $x \to \infty$, also nimmt
+            $\exp$ auf $\mathbb R$ jeden Wert in $(0, \infty)$ an. Und jedes
+            Polynom ungeraden Grades hat eine reelle Nullstelle, weil es für
+            $x \to \pm\infty$ gegen verschiedene unendliche Grenzwerte
+            geht.</p>
+
+          <div class="alltag" data-symbole='{"a": "Beschleunigung der Sonde (positiv zum Mond hin)", "x": "Abstand vom Erdmittelpunkt"}'>
+            <span class="titel">In der Physik</span>
+            <p>Zwischen Erde und Mond ist die Gesamtbeschleunigung einer Sonde
+              $a(x) = -\frac{GM_E}{x^2} + \frac{GM_M}{(d - x)^2}$ (positiv zum
+              Mond hin). Sie ist auf $(0, d)$ stetig, nahe der Erde negativ und
+              nahe beim Mond positiv; der Nullstellensatz garantiert den Punkt,
+              an dem sich die Anziehungen aufheben
+              (<a href="../mechanik/gravitation.html">Gravitation</a>,
+              Beispiel 1). Genauso sichert der Satz die Lösung der Gleichung
+              $x = 5(1 - \mathrm e^{-x})$ für das Maximum der Wärmestrahlung
+              (Aufgabe 4).</p>
+          </div>
+
+          <h2 id="extremwertsatz">Extremwertsatz</h2>
+
+          <p>Eine Menge $D \subset \mathbb R$ heißt
+            <strong>abgeschlossen</strong>, wenn der Grenzwert jeder
+            konvergenten Folge aus $D$ wieder in $D$ liegt, und
+            <strong>kompakt</strong>, wenn sie abgeschlossen und beschränkt
+            ist. Typisch: das Intervall $[a, b]$. In allgemeineren Räumen
+            definiert man Kompaktheit anders; für $\mathbb R$ und $\mathbb C$
+            ist das hier gleichwertig.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Extremwertsatz</span>
+            <p>Ist $K \ne \emptyset$ kompakt und $f\colon K \to \mathbb R$
+              stetig, so nimmt $f$ auf $K$ ein Maximum und ein Minimum an: Es
+              gibt $x_*, x^* \in K$ mit $f(x_*) \le f(x) \le f(x^*)$ für alle
+              $x \in K$. Insbesondere ist $f$ beschränkt.</p>
+          </div>
+
+          <p><em>Beweisidee.</em> Wäre $f$ unbeschränkt, gäbe es $x_n \in K$
+            mit $|f(x_n)| \gt n$. Nach Bolzano-Weierstraß hat $(x_n)$ eine
+            konvergente Teilfolge, ihr Grenzwert $x_0$ liegt in $K$
+            (abgeschlossen), und wegen der Stetigkeit konvergiert $f$ entlang
+            der Teilfolge gegen $f(x_0)$, ein Widerspruch. Also existiert
+            $S = \sup f(K)$. Wähle $x_n$ mit $f(x_n) \gt S - \frac1n$, gehe
+            wieder zu einer konvergenten Teilfolge mit Grenzwert $x^*$ über;
+            dann ist $f(x^*) = S$. Für das Minimum betrachte $-f$.</p>
+
+          <p>Jede der drei Voraussetzungen ist nötig, wie Abb. 6 zeigt.</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+<svg class="abb" viewBox="0 0 200 200" role="img"
+     aria-label="Gerade von 0 bis knapp unter 1 mit offenem Kreis bei 1 und einzelnem Punkt bei x gleich 1 auf Höhe null">
+<defs><marker id="pfeil-abb6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M16 142L192 142" marker-end="url(#pfeil-abb6a)"/>
+<path class="achse" d="M41.3 164L41.3 13" marker-end="url(#pfeil-abb6a)"/>
+<text x="192" y="160" text-anchor="end" font-style="italic">x</text>
+<text x="48.3" y="21" text-anchor="start" font-style="italic"></text>
+<path class="achse" d="M148 138L148 146"/>
+<text class="klein" x="148" y="159" text-anchor="middle">1</text>
+<path class="achse" d="M37.3 52L45.3 52"/>
+<text class="klein" x="34.3" y="56" text-anchor="end">1</text>
+<path class="hilfslinie" d="M41.3 52L148 52"/>
+<polyline class="kurve blau" points="41.3,142 94.7,97 148,52"/>
+<circle cx="148" cy="52" r="3.6" fill="var(--flaeche)" stroke="currentColor" stroke-width="1.6"/>
+<circle class="punkt blau" cx="148" cy="142" r="3.6"/>
+<circle class="punkt blau" cx="41.3" cy="142" r="3.6"/>
+<text class="klein" x="100" y="190" text-anchor="middle">nicht stetig</text>
+</svg>
+<svg class="abb" viewBox="0 0 200 200" role="img"
+     aria-label="Hyperbel eins durch x auf dem Intervall von 0 bis 1, die links über jede Grenze wächst">
+<defs><marker id="pfeil-abb6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M16 153L192 153" marker-end="url(#pfeil-abb6b)"/>
+<path class="achse" d="M41.3 164L41.3 13" marker-end="url(#pfeil-abb6b)"/>
+<text x="192" y="171" text-anchor="end" font-style="italic">x</text>
+<text x="48.3" y="21" text-anchor="start" font-style="italic"></text>
+<path class="achse" d="M148 149L148 157"/>
+<text class="klein" x="148" y="170" text-anchor="middle">1</text>
+<polyline class="kurve blau" points="61.5,29.7 63.6,41.6 66.2,53.3 69.2,64.1 71.4,70.5 74.4,78 78.3,85.9 81.8,91.7 86.1,97.6 91.7,103.8 96.9,108.4 104.7,113.9 110.8,117.3 119,121.1 126.8,124 138.5,127.5 148,129.7"/>
+<circle class="punkt blau" cx="148" cy="129.7" r="3.6"/>
+<text class="klein" x="100" y="190" text-anchor="middle">nicht abgeschlossen</text>
+</svg>
+<svg class="abb" viewBox="0 0 200 200" role="img"
+     aria-label="Exponentialfunktion über der ganzen reellen Achse">
+<defs><marker id="pfeil-abb6c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M16 150.8L192 150.8" marker-end="url(#pfeil-abb6c)"/>
+<path class="achse" d="M108.9 164L108.9 13" marker-end="url(#pfeil-abb6c)"/>
+<text x="192" y="168.8" text-anchor="end" font-style="italic">x</text>
+<text x="115.9" y="21" text-anchor="start" font-style="italic"></text>
+<polyline class="kurve blau" points="23.6,148.8 43,147.3 58.1,145.4 69.6,143.3 81.2,140.4 89.8,137.5 101.3,132.4 110,127.3 117.2,122 124.4,115.5 131.6,107.6 139.5,96.8 146,85.9 150.3,77.6 156.8,62.9 161.1,51.6 167.6,31.7"/>
+<text class="klein" x="100" y="190" text-anchor="middle">nicht beschränkt</text>
+</svg>
+</div>
+            <figcaption>Abb. 6: Ohne eine Voraussetzung geht der Satz schief.
+              Links nicht stetig: $f(x) = x$ auf $[0, 1)$ und $f(1) = 0$; das
+              Supremum $1$ wird nie erreicht. Mitte nicht abgeschlossen:
+              $\frac1x$ auf $(0, 1]$ ist unbeschränkt. Rechts nicht beschränkt:
+              $\mathrm e^x$ auf $\mathbb R$ wächst über jede Grenze, und das
+              Infimum $0$ wird nicht angenommen.</figcaption>
+          </figure>
+
+          <div class="alltag">
+            <span class="titel">In der Physik</span>
+            <p>Hängt die potentielle Energie stetig vom Ort ab und kann sich ein
+              Teilchen nur in einem beschränkten, abgeschlossenen Bereich
+              aufhalten, so gibt es dort eine Lage minimaler Energie. Der Satz
+              sagt nicht, wo sie liegt (das liefert erst die <a href="ableitung.html#extrema">Ableitung</a>), aber
+              dass die Suche nicht ins Leere geht
+              (<a href="../mechanik/energieerhaltung.html">Energieerhaltung</a>).</p>
+          </div>
+
+          <h2 id="umkehrfunktion">Umkehrfunktion, Logarithmus und Potenzen</h2>
+
+          <p>Eine streng monotone Funktion ist injektiv und hat deshalb auf
+            ihrem Bild eine Umkehrfunktion.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz über die Umkehrfunktion</span>
+            <p>Ist $I$ ein Intervall und $f\colon I \to f(I)$ streng monoton
+              wachsend (fallend), so ist $f^{-1}\colon f(I) \to I$ ebenfalls
+              streng monoton wachsend (fallend) und <strong>stetig</strong>.
+              Ist $f$ zusätzlich stetig, so ist $f(I)$ ein Intervall.</p>
+          </div>
+
+          <p>Die Stetigkeit von $f^{-1}$ braucht die
+            Stetigkeit von $f$ gar nicht, wohl aber, dass $I$ ein Intervall
+            ist. Auf einem Definitionsbereich mit Lücke kann eine stetige,
+            streng monotone Funktion eine unstetige Umkehrfunktion haben.</p>
+
+          <p>Wichtigste Anwendung: $\exp\colon \mathbb R \to (0,\infty)$ ist
+            stetig, streng wachsend und surjektiv. Ihre Umkehrfunktion ist der
+            <strong>natürliche Logarithmus</strong>
+            $\ln\colon (0, \infty) \to \mathbb R$ (Abb. 7). Er ist stetig und
+            streng wachsend, $\ln 1 = 0$, $\ln\mathrm e = 1$,
+            $\ln x \to \infty$ für $x \to \infty$ und $\ln x \to -\infty$ für
+            $x \to 0+$. Aus $\mathrm e^{\ln x + \ln y} = xy$ folgt die
+            Funktionalgleichung</p>
+          $$ \ln(xy) = \ln x + \ln y, \qquad \ln\frac{x}{y} = \ln x - \ln y . $$
+          <p>Damit definiert man die <strong>allgemeine Potenz</strong> für
+            $a \gt 0$ und beliebiges reelles $x$ als
+            $a^x := \mathrm e^{x\ln a}$. Für rationale $x$ stimmt das mit den
+            Wurzeln überein, die Funktion $x \mapsto a^x$ ist als Verkettung
+            stetig, und es gilt $a^{x+y} = a^x a^y$ und
+            $(a^x)^y = a^{xy}$.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 380 350" role="img"
+     aria-label="Exponentialkurve in blau und Logarithmuskurve in rot, gespiegelt an der gestrichelten Winkelhalbierenden">
+<defs><marker id="pfeil-abb7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M36 200L352 200" marker-end="url(#pfeil-abb7)"/>
+<path class="achse" d="M170 334L170 18" marker-end="url(#pfeil-abb7)"/>
+<text x="352" y="218" text-anchor="end" font-style="italic">x</text>
+<text x="177" y="26" text-anchor="start" font-style="italic">y</text>
+<path class="achse" d="M220 196L220 204"/>
+<text class="klein" x="220" y="217" text-anchor="middle">1</text>
+<path class="achse" d="M166 150L174 150"/>
+<text class="klein" x="163" y="154" text-anchor="end">1</text>
+<path class="achse" d="M270 196L270 204"/>
+<text class="klein" x="270" y="217" text-anchor="middle">2</text>
+<path class="achse" d="M166 100L174 100"/>
+<text class="klein" x="163" y="104" text-anchor="end">2</text>
+<path class="achse" d="M320 196L320 204"/>
+<text class="klein" x="320" y="217" text-anchor="middle">3</text>
+<path class="achse" d="M166 50L174 50"/>
+<text class="klein" x="163" y="54" text-anchor="end">3</text>
+<path class="achse" d="M70 196L70 204"/>
+<text class="klein" x="70" y="217" text-anchor="middle">−2</text>
+<path class="achse" d="M166 300L174 300"/>
+<text class="klein" x="163" y="304" text-anchor="end">−2</text>
+<polyline class="hilfslinie" points="45,325 190,180 335,35"/>
+<polyline class="kurve blau" points="45,195.9 63.5,194.1 83.9,191.1 98.8,188 115.5,183.2 128.5,178.2 134,175.7 141.4,171.8 153.5,164.1 162.8,156.7 173,147 183.2,134.9 193.4,120.2 200.8,107.5 208.2,92.7 217.5,70.8 224,52.9 230.4,32.5"/>
+<polyline class="kurve kupfer" points="174.1,325 175.7,308.2 179,285.7 181.7,272.5 186.6,255 191.5,242.1 197.5,229.8 205.1,217.6 214.4,205.9 222,198 234,187.6 246.5,178.7 252.5,174.9 263.4,168.7 277,161.9 296.1,153.7 316.8,146.1 337.5,139.6"/>
+<circle class="punkt blau" cx="170" cy="150" r="3.6"/>
+<circle class="punkt kupfer" cx="220" cy="200" r="3.6"/>
+<path class="hilfslinie blau" d="M170 150L220 200"/>
+<text class="blau" x="240.5" y="25.5">eˣ</text>
+<text class="kupfer" x="320" y="165.1">ln x</text>
+<text class="klein" x="303.5" y="86.5">y = x</text>
+</svg>
+            <figcaption>Abb. 7: $\mathrm e^x$ (blau) und $\ln x$ (rot) sind
+              Spiegelbilder an der Winkelhalbierenden $y = x$ (gestrichelt).
+              Aus dem Punkt $(0, 1)$ auf der Exponentialkurve wird der Punkt
+              $(1, 0)$ auf der Logarithmuskurve.</figcaption>
+          </figure>
+
+          <div class="alltag">
+            <span class="titel">In der Physik</span>
+            <p>Der Logarithmus macht aus Produkten Summen. Deshalb ist die
+              Entropie $S = k\ln W$ additiv, obwohl sich die Zahlen der
+              Mikrozustände zweier Systeme multiplizieren
+              (<a href="../thermodynamik/ensembles.html">Ensembles</a>). Aus
+              dem Zerfallsgesetz liest man mit dem Logarithmus die Zeit ab:
+              Die Halbwertszeit ist $\tau\ln 2$
+              (<a href="../kernphysik/radioaktiver-zerfall.html">radioaktiver
+              Zerfall</a>).</p>
+          </div>
+
+          <h2 id="gleichmaessig">Gleichmäßige Stetigkeit und Lipschitz-Stetigkeit</h2>
+
+          <p>Bei der Stetigkeit darf $\delta$ vom Punkt $x_0$ abhängen. Für
+            $f(x) = x^2$ auf $[0, \infty)$ ist das unvermeidlich: Je weiter
+            rechts, desto steiler die Parabel, desto kleiner muss $\delta$ bei
+            gleichem $\varepsilon$ sein (Abb. 8). Mit $x = x_0 + \frac\delta2$
+            ist $|x^2 - x_0^2| = \delta x_0 + \frac{\delta^2}{4}$, und das
+            bleibt nur dann unter $\varepsilon$, wenn
+            $\delta \lt \varepsilon/x_0$. Für $x_0 \to \infty$ gibt es kein
+            gemeinsames $\delta$.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 265" role="img"
+     aria-label="Parabel mit zwei gleich hohen blauen Toleranzstreifen bei x gleich 0,5 und x gleich 2; der rote Streifen für delta ist bei 2 deutlich schmaler">
+<defs><marker id="pfeil-abb8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M46 226.6L482 226.6" marker-end="url(#pfeil-abb8)"/>
+<path class="achse" d="M93.4 244L93.4 13" marker-end="url(#pfeil-abb8)"/>
+<text x="482" y="244.6" text-anchor="end" font-style="italic">x</text>
+<text x="100.4" y="21" text-anchor="start" font-style="italic">f(x)</text>
+<rect class="flaeche" x="50" y="201.4" width="420" height="33.6"/>
+<rect class="flaeche kupfer" x="112.9" y="25" width="106" height="215"/>
+<path class="achse" d="M165.9 222.6L165.9 230.6"/>
+<text class="klein" x="165.9" y="243.6" text-anchor="middle">0,5</text>
+<circle class="punkt kupfer" cx="165.9" cy="218.2" r="3.6"/>
+<rect class="flaeche" x="50" y="75.4" width="420" height="33.6"/>
+<rect class="flaeche kupfer" x="365.5" y="25" width="35.1" height="215"/>
+<path class="achse" d="M383.1 222.6L383.1 230.6"/>
+<text class="klein" x="383.1" y="243.6" text-anchor="middle">2</text>
+<circle class="punkt kupfer" cx="383.1" cy="92.2" r="3.6"/>
+<path class="achse" d="M89.4 218.2L97.4 218.2"/>
+<text class="klein" x="86.4" y="222.2" text-anchor="end">0,25</text>
+<path class="achse" d="M89.4 92.2L97.4 92.2"/>
+<text class="klein" x="86.4" y="96.2" text-anchor="end">4</text>
+<polyline class="kurve blau" points="57.2,224.5 70.9,225.8 82.7,226.4 104.2,226.4 115.9,225.8 129.6,224.5 143.3,222.6 153,220.9 166.7,218 178.5,215 200,208.4 211.7,204.2 225.4,198.7 239.1,192.6 252.8,185.9 264.5,179.7 282.1,169.6 293.8,162.3 307.5,153.2 327.1,139.2 338.8,130.2 352.5,119.1 364.2,109.2 377.9,97 401.4,74.7 422.9,52.8 448.3,24.9"/>
+<text class="kupfer klein" x="165.9" y="41.8" text-anchor="middle">δ = 0,37</text>
+<text class="kupfer klein" x="369.1" y="41.8" text-anchor="end">δ = 0,12</text>
+</svg>
+            <figcaption>Abb. 8: $f(x) = x^2$ mit derselben Toleranz
+              $\varepsilon = 0{,}5$ (blaue Streifen) an den Stellen
+              $x_0 = 0{,}5$ und $x_0 = 2$. Das größte passende $\delta$ (rote
+              Streifen) schrumpft von $0{,}37$ auf $0{,}12$, weil die Kurve
+              steiler wird.</figcaption>
+          </figure>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>$f\colon D \to \mathbb R$ heißt <strong>gleichmäßig
+              stetig</strong>, wenn es zu jedem $\varepsilon \gt 0$ ein
+              $\delta \gt 0$ gibt mit $|f(x) - f(y)| \lt \varepsilon$ für
+              <em>alle</em> $x, y \in D$ mit $|x - y| \lt \delta$. $f$ heißt
+              <strong>Lipschitz-stetig</strong>, wenn es ein $L \gt 0$ gibt mit
+              $|f(x) - f(y)| \le L\,|x - y|$ für alle $x, y \in D$.</p>
+          </div>
+
+          <p>Der Unterschied steckt in der Reihenfolge der Quantoren: Bei der
+            Stetigkeit wird erst der Punkt gewählt, dann $\delta$; bei der
+            gleichmäßigen Stetigkeit gibt es ein $\delta$ für alle Punkte. Die
+            Eigenschaft hängt deshalb am ganzen Definitionsbereich, „gleichmäßig
+            stetig in einem Punkt“ ergibt keinen Sinn. $x^2$ ist auf $[0, 5]$
+            gleichmäßig stetig, auf $[0, \infty)$ nicht.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Heine)</span>
+            <p>Jede stetige Funktion auf einer kompakten Menge ist gleichmäßig
+              stetig. Allgemein gilt die Kette
+              Lipschitz-stetig $\Rightarrow$ gleichmäßig stetig $\Rightarrow$
+              stetig; beide Umkehrungen sind falsch.</p>
+          </div>
+
+          <p><em>Beweisidee.</em> Wäre $f$ nicht gleichmäßig stetig, gäbe es
+            ein $\varepsilon_0 \gt 0$ und Paare $x_n, y_n$ mit
+            $|x_n - y_n| \lt \frac1n$, aber
+            $|f(x_n) - f(y_n)| \ge \varepsilon_0$. Eine Teilfolge der $x_n$
+            konvergiert gegen ein $x_0 \in K$, die zugehörigen $y_n$ dann auch.
+            Wegen der Stetigkeit in $x_0$ gehen beide Bildfolgen gegen
+            $f(x_0)$, ihr Abstand also gegen null. Widerspruch. Lipschitz
+            impliziert gleichmäßig stetig mit $\delta = \varepsilon / L$. Ein
+            Gegenbeispiel zur Umkehrung ist $\sqrt x$ auf $[0, 1]$: stetig auf
+            einem Kompaktum, also gleichmäßig stetig, aber
+            $\sqrt x \le L x$ würde $L \ge 1/\sqrt x$ für alle $x \in (0, 1]$
+            verlangen. Die Wurzel ist an der Null unendlich steil.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik</span>
+            <p>Die Lipschitz-Bedingung entscheidet, ob eine Bewegungsgleichung
+              $\dot z = f(z)$ eindeutige Bahnen hat. Ein Wassertank mit Loch im
+              Boden gehorcht nach Torricelli $\dot z = -c\sqrt z$ für die Höhe
+              $z$ des Wasserspiegels. Weil die Wurzel an der Null nicht
+              Lipschitz-stetig ist, verrät ein leerer Tank nicht, wann er leer
+              wurde: Rückwärts in der Zeit ist die Lösung nicht eindeutig. Mehr
+              dazu im Satz von Picard-Lindelöf (Gewöhnliche
+              Differentialgleichungen).</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Zusammenfassung</span>
+            <p>Grenzwerte von Funktionen werden über Folgen oder gleichwertig
+              über $\varepsilon$ und $\delta$ definiert; stetig heißt
+              $\lim_{x\to x_0} f(x) = f(x_0)$. Summen, Produkte, Quotienten,
+              Verkettungen und Potenzreihen stetiger Funktionen sind stetig.
+              Auf Intervallen gelten Zwischenwertsatz (mit Bisektion) und
+              Umkehrsatz, auf kompakten Mengen der Extremwertsatz und der Satz
+              von Heine. Lipschitz $\Rightarrow$ gleichmäßig stetig
+              $\Rightarrow$ stetig.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"a": "Beschleunigung der Sonde (positiv zum Mond hin)", "x": "Abstand vom Erdmittelpunkt"}'>
+            <h3>Beispiel 1: Wo heben sich Erd- und Mondanziehung auf?</h3>
+            <p>Eine Sonde liegt auf der Verbindungslinie der Mittelpunkte von
+              Erde und Mond, im Abstand $x$ vom Erdmittelpunkt. Gezählt wird
+              die Beschleunigung positiv in Richtung Mond; die Bahnbewegung
+              des Mondes wird nicht berücksichtigt.</p>
+            <p><strong>Gegeben:</strong>
+              $GM_E = 3{,}986\cdot 10^{14}\,\mathrm{m^3/s^2}$,
+              $GM_M = 4{,}905\cdot 10^{12}\,\mathrm{m^3/s^2}$,
+              $d = 384\,400\,\mathrm{km}$.
+              <strong>Gesucht:</strong> Nachweis, dass ein Punkt mit
+              $a(x) = 0$ existiert, seine Lage per Bisektion und
+              exakt.</p>
+            <ol>
+              <li>Beschleunigung:
+                $a(x) = -\dfrac{GM_E}{x^2} + \dfrac{GM_M}{(d - x)^2}$. Sie ist
+                auf $(0, d)$ stetig (Summe und Quotienten stetiger Funktionen,
+                Nenner ungleich null).</li>
+              <li>Vorzeichen an zwei Stellen, $x = 300\,000\,\mathrm{km}$ und
+                $x = 380\,000\,\mathrm{km}$:
+                $a = -\dfrac{3{,}986\cdot 10^{14}\,\mathrm{m^3/s^2}}{(3{,}0\cdot 10^{8}\,\mathrm m)^2} + \dfrac{4{,}905\cdot 10^{12}\,\mathrm{m^3/s^2}}{(8{,}44\cdot 10^{7}\,\mathrm m)^2} = -3{,}74\cdot 10^{-3}\,\mathrm{m/s^2}$
+                und $a(380\,000\,\mathrm{km}) = +0{,}251\,\mathrm{m/s^2}$.
+                Einheitencheck: $\mathrm{m^3/s^2}$ durch $\mathrm{m^2}$ ergibt
+                $\mathrm{m/s^2}$.</li>
+              <li>Nullstellensatz: $a$ wechselt auf
+                $[300\,000; 380\,000]\,\mathrm{km}$ das Vorzeichen, also gibt es
+                dort eine Nullstelle.</li>
+              <li>Bisektion (Werte in $\mathrm{mm/s^2}$): Mitte
+                $340\,000\,\mathrm{km}$: $-0{,}96$, weiter rechts. Mitte
+                $360\,000$: $+5{,}16$, weiter links. $350\,000$: $+0{,}89$.
+                $345\,000$: $-0{,}19$. $347\,500$: $+0{,}30$. $346\,250$:
+                $+0{,}045$. Die Nullstelle liegt in
+                $[345\,000; 346\,250]\,\mathrm{km}$.</li>
+              <li>Exakt: $a = 0$ heißt $\dfrac{d - x}{x} = \sqrt{\dfrac{GM_M}{GM_E}} = 0{,}1109$,
+                also $x = \dfrac{d}{1 + 0{,}1109} = 346\,000\,\mathrm{km}$.</li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Anziehungen
+              heben sich bei $346\,000\,\mathrm{km}$ auf, also bei $90\,\%$ des
+              Abstands. Weil der Mond nur etwa $1/81$ der Erdmasse hat, liegt
+              der Punkt nahe beim Mond: Der Abstand zum Mond ist
+              $\sqrt{1/81} = 1/9$ des Abstands zur Erde. Sechs
+              Bisektionsschritte grenzen auf $1250\,\mathrm{km}$ ein, jeder
+              weitere halbiert. Berücksichtigt man zusätzlich den Umlauf
+              (mitrotierendes System), verschiebt sich der Gleichgewichtspunkt
+              zur Erde hin; das ist dann der Lagrange-Punkt L1.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Stetigkeit von x² nach Definition</h3>
+            <p><strong>Gegeben:</strong> $f(x) = x^2$, $x_0 = 3$.
+              <strong>Gesucht:</strong> Nachweis der Stetigkeit in $x_0$ mit
+              $\varepsilon$ und $\delta$ sowie ein passendes $\delta$ für
+              $\varepsilon = 0{,}01$.</p>
+            <ol>
+              <li>Abstand umformen:
+                $|x^2 - 9| = |x - 3|\,|x + 3|$. Der erste Faktor wird klein,
+                der zweite muss beschränkt werden.</li>
+              <li>Vorab $\delta \le 1$ verlangen. Dann folgt aus
+                $|x - 3| \lt \delta$, dass $2 \lt x \lt 4$, also
+                $|x + 3| \lt 7$.</li>
+              <li>Damit $|x^2 - 9| \lt 7\,|x - 3| \lt 7\delta$. Das ist
+                $\le \varepsilon$, wenn $\delta \le \varepsilon/7$.</li>
+              <li>Wahl: $\delta = \min\{1, \varepsilon/7\}$. Für
+                $|x - 3| \lt \delta$ gilt dann
+                $|f(x) - f(3)| \lt 7\delta \le \varepsilon$.</li>
+              <li>Für $\varepsilon = 0{,}01$:
+                $\delta = 0{,}01/7 = 1{,}43\cdot 10^{-3}$.</li>
+            </ol>
+            <p>Einheitencheck: entfällt, $f$ ist eine reine Zahlenfunktion.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> $x^2$ ist in
+              $x_0 = 3$ stetig. Die Steigung der Parabel ist dort $6$; das
+              bestmögliche $\delta$ ist also für kleine $\varepsilon$ etwa $\varepsilon/6$, unser
+              $\varepsilon/7$ ist etwas vorsichtiger. Das Vorab-$\delta \le 1$
+              ist der übliche Trick, um den „störenden“ Faktor $|x + 3|$ zu
+              zähmen. Bei größerem $x_0$ wäre der Faktor größer und $\delta$
+              kleiner, wie bei der gleichmäßigen Stetigkeit gesehen.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Ist das Schwerefeld an der Erdoberfläche stetig?</h3>
+            <p>Modell 1: Die Erde ist eine homogene Vollkugel. Modell 2: Die
+              gesamte Masse sitzt in einer dünnen Kugelschale. In beiden Fällen
+              ist der Betrag der Fallbeschleunigung im Abstand $r$ vom
+              Mittelpunkt bekannt (Schalensatz):</p>
+            $$ g_\text{voll}(r) = \begin{cases} g_0\,\dfrac{r}{R}, & r \lt R \\[2mm] g_0\,\dfrac{R^2}{r^2}, & r \ge R \end{cases} \qquad g_\text{schale}(r) = \begin{cases} 0, & r \lt R \\[2mm] g_0\,\dfrac{R^2}{r^2}, & r \ge R \end{cases} $$
+            <p><strong>Gegeben:</strong> $g_0 = 9{,}81\,\mathrm{m/s^2}$,
+              $R = 6371\,\mathrm{km}$.
+              <strong>Gesucht:</strong> Stetigkeit beider Funktionen bei
+              $r = R$; Werte bei $r = R/2$ und $r = 2R$.</p>
+            <ol>
+              <li>Außerhalb und innerhalb ($r \ne R$) sind beide Funktionen als
+                Polynome bzw. Quotienten mit Nenner ungleich null stetig. Zu
+                prüfen bleibt $r = R$. Auf der Schale selbst setzen wir per
+                Konvention den Außenwert $g_0$ ein; an der Unstetigkeit ändert
+                die Wahl nichts.</li>
+              <li>Vollkugel, linksseitig:
+                $\lim_{r\to R-} g_0\,\frac rR = g_0 = 9{,}81\,\mathrm{m/s^2}$.
+                Rechtsseitig:
+                $\lim_{r\to R+} g_0\,\frac{R^2}{r^2} = g_0$. Beide stimmen mit
+                $g_\text{voll}(R) = g_0$ überein: stetig.</li>
+              <li>Schale, linksseitig: $\lim_{r\to R-} 0 = 0$; rechtsseitig
+                $g_0$. Die einseitigen Grenzwerte sind verschieden: Sprung um
+                $9{,}81\,\mathrm{m/s^2}$, unstetig.</li>
+              <li>Werte der Vollkugel: $g(R/2) = g_0/2 = 4{,}91\,\mathrm{m/s^2}$,
+                $g(2R) = g_0/4 = 2{,}45\,\mathrm{m/s^2}$. Bei der Schale ist
+                $g(R/2) = 0$ und ebenfalls $g(2R) = 2{,}45\,\mathrm{m/s^2}$.
+                Einheitencheck: $\frac rR$ und $\frac{R^2}{r^2}$ sind
+                einheitenlos, das Ergebnis hat die Einheit von $g_0$.</li>
+            </ol>
+            <figure class="abbildung">
+              <svg class="abb" viewBox="0 0 520 230" role="img"
+     aria-label="Fallbeschleunigung über dem Abstand: blaue Kurve steigt linear bis R und fällt dann mit eins durch r Quadrat; rote Kurve ist innen null und springt bei R auf g null">
+<defs><marker id="pfeil-abb9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M56 200L492 200" marker-end="url(#pfeil-abb9)"/>
+<path class="achse" d="M60 204L60 18" marker-end="url(#pfeil-abb9)"/>
+<text x="492" y="218" text-anchor="end" font-style="italic">r</text>
+<text x="67" y="26" text-anchor="start" font-style="italic">g</text>
+<path class="achse" d="M191.2 196L191.2 204"/>
+<text class="klein" x="191.2" y="217" text-anchor="middle">R</text>
+<path class="achse" d="M322.5 196L322.5 204"/>
+<text class="klein" x="322.5" y="217" text-anchor="middle">2R</text>
+<path class="achse" d="M453.8 196L453.8 204"/>
+<text class="klein" x="453.8" y="217" text-anchor="middle">3R</text>
+<path class="achse" d="M56 64L64 64"/>
+<text class="klein" x="53" y="68" text-anchor="end">g₀</text>
+<path class="achse" d="M56 132L64 132"/>
+<text class="klein" x="53" y="136" text-anchor="end">g₀/2</text>
+<path class="hilfslinie" d="M191.2 200L191.2 43.6"/>
+<polyline class="kurve kupfer" points="60,200 125.6,200 191.2,200"/>
+<polyline class="kurve blau" points="60,200 125.6,132 191.2,64"/>
+<polyline class="kurve blau" points="191.2,64 200.9,82 205,88.6 210.5,96.6 217.4,105.5 222.9,111.8 229.8,118.8 242.2,129.5 254.6,138.2 268.4,146.1 279.4,151.4 289.1,155.4 298.7,158.9 311.1,162.9 330.4,168 351.1,172.4 369,175.5 388.3,178.3 406.2,180.5 435.2,183.4 466.9,185.8"/>
+<circle cx="191.2" cy="200" r="3.6" fill="var(--flaeche)" stroke="currentColor" stroke-width="1.6"/>
+<circle class="punkt kupfer" cx="191.2" cy="64" r="3.6"/>
+<text class="blau klein" x="137.4" y="109.7" text-anchor="end">Vollkugel</text>
+<text class="kupfer klein" x="79.7" y="192">Schale: 0 innen</text>
+<text class="kupfer klein" x="199.2" y="132">Sprung</text>
+</svg>
+              <figcaption>Abb. 9: Fallbeschleunigung über dem Abstand vom
+                Mittelpunkt. Vollkugel (blau): stetig, mit Knick bei $R$.
+                Kugelschale (rot): Sprung von $0$ auf $g_0$ bei $R$. Außerhalb
+                sind beide gleich.</figcaption>
+            </figure>
+            <p><strong>Ergebnis und Plausibilität:</strong> Eine räumlich
+              verteilte Masse erzeugt ein stetiges Feld, eine auf eine Fläche
+              zusammengedrückte Masse einen Sprung, genau wie bei der
+              elektrischen Feldstärke an einer geladenen Fläche
+              (<a href="../elektrodynamik/elektrisches-feld.html">elektrisches
+              Feld</a>). Die echte Erde ist nicht homogen: Ihr dichter Kern
+              lässt $g$ nach innen zunächst sogar leicht ansteigen. Stetig ist
+              das Feld trotzdem, weil keine Masse auf einer Fläche
+              konzentriert ist.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Funktionen sind reellwertig, wo nichts anderes steht. „Stetig“
+            heißt stetig auf dem ganzen angegebenen Definitionsbereich.
+            Schaltungen sind ideal (Schalter ohne Prellen, Leitungen ohne
+            Widerstand).</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Bestimme die Grenzwerte, falls sie existieren:</p>
+            <ol type="a">
+              <li>$\lim_{x\to 3}\dfrac{x^2 - 9}{x - 3}$,</li>
+              <li>$\lim_{x\to 0}\dfrac{\sin(5x)}{x}$,</li>
+              <li>$\lim_{x\to 2}\dfrac{|x - 2|}{x - 2}$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Für $x \ne 3$ ist
+                  $\dfrac{x^2 - 9}{x - 3} = \dfrac{(x-3)(x+3)}{x-3} = x + 3$.
+                  Der Wert in $x = 3$ spielt keine Rolle, also ist der
+                  Grenzwert $3 + 3 = 6$.</li>
+                <li>Mit $u = 5x$:
+                  $\dfrac{\sin(5x)}{x} = 5\cdot\dfrac{\sin u}{u}$. Für
+                  $x \to 0$ geht $u \to 0$ und $\frac{\sin u}{u} \to 1$, also
+                  ist der Grenzwert $5$.</li>
+                <li>Für $x \gt 2$ ist der Bruch $1$, für $x \lt 2$ ist er
+                  $-1$. Rechtsseitiger Grenzwert $1$, linksseitiger $-1$: Sie
+                  sind verschieden, der Grenzwert existiert nicht.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Ein ungeladener Kondensator ($C = 100\,\mu\mathrm F$) wird zur
+              Zeit $t = 0$ über einen Widerstand $R = 1{,}0\,\mathrm{k\Omega}$
+              an eine Spannung $U_0 = 12\,\mathrm V$ gelegt. Mit
+              $\tau = RC$ gilt für die Kondensatorspannung und den Strom</p>
+            $$ U(t) = \begin{cases} 0, & t \lt 0 \\ U_0\bigl(1 - \mathrm e^{-t/\tau}\bigr), & t \ge 0 \end{cases} \qquad I(t) = \begin{cases} 0, & t \lt 0 \\ \dfrac{U_0}{R}\,\mathrm e^{-t/\tau}, & t \ge 0 \end{cases} $$
+            <ol type="a">
+              <li>Berechne $\tau$. Ist $U$ bei $t = 0$ stetig?</li>
+              <li>Ist $I$ bei $t = 0$ stetig? Wie groß ist gegebenenfalls der
+                Sprung?</li>
+              <li>Begründe physikalisch, warum $U$ nicht springen kann.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\tau = RC = 1{,}0\cdot 10^{3}\,\Omega \cdot 100\cdot 10^{-6}\,\mathrm F = 0{,}10\,\mathrm s$
+                  (Einheit: $\Omega\cdot\mathrm F = \frac{\mathrm V}{\mathrm A}\cdot\frac{\mathrm{A\,s}}{\mathrm V} = \mathrm s$).
+                  Linksseitig ist $U \to 0$; rechtsseitig
+                  $U_0(1 - \mathrm e^{0}) = 0$, und $U(0) = 0$. Alle drei stimmen
+                  überein: $U$ ist stetig.</li>
+                <li>Linksseitig $I \to 0$, rechtsseitig und in $t = 0$ selbst
+                  $I = U_0/R = 12\,\mathrm V / 1{,}0\,\mathrm{k\Omega} = 12\,\mathrm{mA}$.
+                  $I$ ist unstetig mit einem Sprung von $12\,\mathrm{mA}$.</li>
+                <li>Die Spannung ist $U = Q/C$. Ein Sprung von $U$ bräuchte
+                  einen Sprung der Ladung $Q$, also unendlich viel Ladung in
+                  null Zeit und damit einen unendlich großen Strom. Der Strom
+                  ist durch den Widerstand auf $U_0/R$ begrenzt; $Q$ und damit
+                  $U$ ändern sich stetig.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <ol type="a">
+              <li>Für welches $c \in \mathbb R$ ist
+                $f(x) = cx + 1$ für $x \le 2$ und $f(x) = x^2 - c$ für
+                $x \gt 2$ auf ganz $\mathbb R$ stetig?</li>
+              <li>Lässt sich $g(x) = \dfrac{\mathrm e^{2x} - 1}{x}$ in $x = 0$
+                stetig fortsetzen? Mit welchem Wert?</li>
+              <li>Zeige, dass $h(x) = x\sin\frac1x$ mit $h(0) = 0$ in $0$
+                stetig ist, $\sin\frac1x$ aber mit keinem Wert in $0$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Für $x \ne 2$ ist $f$ als Polynom stetig. In $x = 2$:
+                  linksseitig und Funktionswert $2c + 1$, rechtsseitig
+                  $4 - c$. Gleichsetzen: $2c + 1 = 4 - c$, also $c = 1$. Probe:
+                  $f(2) = 3$ und $2^2 - 1 = 3$.</li>
+                <li>Mit $u = 2x$:
+                  $g(x) = 2\cdot\dfrac{\mathrm e^{u} - 1}{u} \to 2\cdot 1 = 2$.
+                  Mit $g(0) := 2$ ist $g$ stetig.</li>
+                <li>Für $x \ne 0$ ist $|h(x)| = |x|\,|\sin\frac1x| \le |x|$.
+                  Aus $-|x| \le h(x) \le |x|$ und $|x| \to 0$ folgt mit dem
+                  Sandwich-Prinzip $h(x) \to 0 = h(0)$. Für $\sin\frac1x$
+                  liefern $x_n = \frac{1}{n\pi} \to 0$ die Werte $0$ und
+                  $y_n = \frac{1}{2n\pi + \pi/2} \to 0$ die Werte $1$. Ein
+                  Grenzwert existiert nicht, also hilft kein Wert in $0$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"h": "Plancksches Wirkungsquantum", "x": "dimensionslose Hilfsgröße hc₀/(λ_max kT)"}'>
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Die Wellenlänge $\lambda_\text{max}$, bei der ein schwarzer
+              Körper der Temperatur $T$ am stärksten strahlt, folgt aus
+              $\lambda_\text{max} = \dfrac{hc_0}{x\,kT}$, wobei $x \gt 0$ die
+              Gleichung $x = 5\bigl(1 - \mathrm e^{-x}\bigr)$ löst. Nach $x$
+              auflösen lässt sie sich nicht.</p>
+            <ol type="a">
+              <li>Zeige mit $f(x) = x - 5 + 5\mathrm e^{-x}$, dass es eine
+                Lösung im Intervall $[4, 5]$ gibt.</li>
+              <li>Grenze sie mit vier Bisektionsschritten ein.</li>
+              <li>Mit dem genauen Wert $x = 4{,}965$ und
+                $hc_0/k = 1{,}4388\cdot 10^{-2}\,\mathrm{m\,K}$: Bei welcher
+                Wellenlänge strahlt die Sonnenoberfläche
+                ($T = 5800\,\mathrm K$) am stärksten?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$f$ ist stetig. $f(4) = -1 + 5\mathrm e^{-4} = -0{,}908 \lt 0$
+                  und $f(5) = 5\mathrm e^{-5} = 0{,}0337 \gt 0$. Nach dem
+                  Nullstellensatz hat $f$ eine Nullstelle in $(4, 5)$; dort
+                  gilt $x = 5(1 - \mathrm e^{-x})$.</li>
+                <li>$f(4{,}5) = -0{,}444$ → $[4{,}5;\,5]$.
+                  $f(4{,}75) = -0{,}207$ → $[4{,}75;\,5]$.
+                  $f(4{,}875) = -0{,}087$ → $[4{,}875;\,5]$.
+                  $f(4{,}9375) = -0{,}027$ → $[4{,}9375;\,5]$. Die Lösung
+                  liegt zwischen $4{,}94$ und $5$.</li>
+                <li>$\lambda_\text{max} = \dfrac{1{,}4388\cdot 10^{-2}\,\mathrm{m\,K}}{4{,}965\cdot 5800\,\mathrm K} = 5{,}00\cdot 10^{-7}\,\mathrm m = 500\,\mathrm{nm}$,
+                  also im Blaugrünen, mitten im sichtbaren Bereich.</li>
+              </ol>
+              <p>Die Bisektion ist langsam (ein Bit pro Schritt), dafür
+                funktioniert sie immer, sobald ein Vorzeichenwechsel gefunden
+                ist. Schnellere Verfahren wie das Newton-Verfahren brauchen die
+                Ableitung.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <ol type="a">
+              <li>Zeige, dass $f(x) = x^3$ auf $[0, 2]$ Lipschitz-stetig ist,
+                und gib ein $\delta$ an, das für $\varepsilon = 10^{-3}$
+                überall auf $[0, 2]$ funktioniert.</li>
+              <li>Zeige, dass $x^3$ auf $\mathbb R$ nicht gleichmäßig stetig
+                ist.</li>
+              <li>Zeige, dass $\sqrt x$ auf $[0, \infty)$ gleichmäßig stetig
+                ist, obwohl es dort nicht Lipschitz-stetig ist. Hinweis:
+                $|\sqrt x - \sqrt y| \le \sqrt{|x - y|}$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$|x^3 - y^3| = |x - y|\,|x^2 + xy + y^2| \le 12\,|x - y|$,
+                  weil für $x, y \in [0, 2]$ jeder der drei Summanden höchstens
+                  $4$ ist. Also $L = 12$ und
+                  $\delta = \varepsilon/L = 10^{-3}/12 = 8{,}3\cdot 10^{-5}$.</li>
+                <li>Angenommen, zu $\varepsilon = 1$ gäbe es ein passendes
+                  $\delta$. Wähle $n \gt 1/\delta$, $x = n$ und
+                  $y = n + \frac1n$, also $|x - y| \lt \delta$. Dann ist
+                  $y^3 - x^3 = 3n + \frac3n + \frac1{n^3} \gt 3 \gt \varepsilon$.
+                  Widerspruch.</li>
+                <li>Hinweis zeigen: Sei $x \ge y \ge 0$. Dann ist
+                  $\sqrt x - \sqrt y \le \sqrt{x - y}$, denn quadriert lautet das
+                  $x - 2\sqrt{xy} + y \le x - y$, also $y \le \sqrt{xy}$, was
+                  wegen $y \le x$ stimmt. Damit reicht
+                  $\delta = \varepsilon^2$ für alle Punkte. Nicht Lipschitz:
+                  Mit $y = 0$ müsste $\sqrt x \le Lx$, also
+                  $L \ge 1/\sqrt x$ für alle $x \gt 0$ sein, unmöglich.</li>
+              </ol>
+              <p><em>Zum Nachdenken:</em> Die Wurzel ist nur an einer einzigen
+                Stelle unendlich steil, und das reicht, um Lipschitz zu
+                verderben, aber nicht die gleichmäßige Stetigkeit. Warum ist
+                $x^3$ auf $\mathbb R$ dagegen an keiner Stelle unendlich steil
+                und trotzdem nicht gleichmäßig stetig?</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"L": "Länge des Wegs", "h": "Differenz der beiden Wegstrecken", "t_0": "gesuchte Uhrzeit"}'>
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Eine Wanderin steigt am Samstag von 8 bis 16 Uhr vom Tal zu einer
+              Hütte auf, mit Pausen und wechselndem Tempo. Am Sonntag geht sie
+              von 8 bis 16 Uhr denselben Weg wieder hinunter, wieder in
+              beliebigem Tempo.</p>
+            <ol type="a">
+              <li>Zeige: Es gibt eine Uhrzeit, zu der sie an beiden Tagen an
+                derselben Stelle des Wegs war.</li>
+              <li>Zeige allgemein: Jede stetige Funktion
+                $f\colon [0, 1] \to [0, 1]$ hat einen <strong>Fixpunkt</strong>,
+                also ein $x_0$ mit $f(x_0) = x_0$.</li>
+              <li>Muss die Uhrzeit aus (a) eindeutig sein?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Sei $s_1(t)$ bzw. $s_2(t)$ die Wegstrecke vom Tal aus am
+                  Samstag bzw. Sonntag, $t \in [8, 16]$ in Stunden, $L$ die
+                  Weglänge. Beide sind stetig, weil sich niemand sprunghaft
+                  fortbewegt. $h(t) = s_1(t) - s_2(t)$ ist stetig mit
+                  $h(8) = 0 - L \lt 0$ und $h(16) = L - 0 \gt 0$. Nach dem
+                  Nullstellensatz gibt es ein $t_0$ mit $h(t_0) = 0$, also
+                  $s_1(t_0) = s_2(t_0)$.</li>
+                <li>Setze $g(x) = f(x) - x$, stetig auf $[0, 1]$. Wegen
+                  $f(0) \ge 0$ ist $g(0) \ge 0$, wegen $f(1) \le 1$ ist
+                  $g(1) \le 0$. Ist einer der Werte null, ist der Randpunkt der
+                  Fixpunkt. Sonst ist $g(0) \gt 0 \gt g(1)$ und der
+                  Nullstellensatz liefert $x_0$ mit $g(x_0) = 0$.</li>
+                <li>Nein. Der Satz sichert nur <em>mindestens</em> eine
+                  Uhrzeit. Ruht sie an beiden Tagen zur selben Zeit am selben
+                  Rastplatz, sind es unendlich viele; geht sie am Sonntag ein
+                  Stück zurück und wieder vor, kann $h$ mehrmals das Vorzeichen
+                  wechseln. Eindeutig wäre die Uhrzeit, wenn $s_1$ streng
+                  wachsend und $s_2$ fallend wäre, denn dann ist $h$ streng
+                  wachsend.</li>
+              </ol>
+              <p><em>Zum Nachdenken:</em> In zwei Dimensionen gilt der
+                Fixpunktsatz von Brouwer: Rührst du den Kaffee in der Tasse um
+                (ohne zu verspritzen), ist danach mindestens ein Punkt der
+                Oberfläche wieder genau an seinem alten Ort. Der Beweis braucht
+                mehr als den Zwischenwertsatz.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

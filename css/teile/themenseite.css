@@ -97,8 +97,8 @@
   gap: 0.25rem;
   margin: 1.75rem 0 2rem;
   padding: 0.3rem;
-  background: var(--flaeche-2);
-  border: 1px solid var(--rand);
+  background: var(--flaeche);   /* 2026-11-29: vorher --flaeche-2, zu wenig Kontrast für die grauen Reiter */
+  border: 1px solid var(--rand-stark);
   border-radius: var(--radius-m);
   overflow-x: auto;
   scrollbar-width: none;
@@ -144,10 +144,56 @@
   opacity: 0.55;
 }
 .tab-knopf.aktiv::before { opacity: 1; }
+/* Aktiver Reiter: Schrift in --text (die Ebenen-Farben als Schrift hatten
+   zu wenig Kontrast), Farbe als zarte Fläche, Punkt und Linie unten */
 .tab-knopf.aktiv {
-  background: var(--flaeche);
-  color: var(--ebene, var(--akzent));
+  background: color-mix(in srgb, var(--ebene, var(--akzent)) 13%, var(--flaeche));
+  color: var(--text);
   box-shadow: inset 0 -2px 0 var(--ebene, var(--akzent));   /* flache Linie, kein Schatten */
+}
+.tab-knopf:focus-visible { outline: 2px solid var(--akzent); outline-offset: -2px; }
+
+/* Ebenen-Paar (2026-11-29, baueTabs() in seite.js): Verstehen | Vertiefung
+   als eigener Umschalter, ein Gleiter wandert zum aktiven Reiter (ohne
+   Zusatz-Notizen, Wunsch des Betreibers). Danach
+   eine feine Linie, dann Beispiele und Aufgaben. Ohne Vertiefung (Mathe-
+   Grundlagen) gibt es kein Paar. Bewegung: Schutz am Ende von effekte.css */
+.ebenen-paar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 2 0 auto;
+  padding-right: 0.3rem;
+  margin-right: 0.05rem;
+  border-right: 1px solid var(--rand-stark);
+}
+.ebenen-gleiter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc((100% - 0.3rem) / 2);
+  border-radius: var(--radius-s);
+  --ebene: var(--ebene-verstehen);
+  background: color-mix(in srgb, var(--ebene) 13%, var(--flaeche));
+  box-shadow: inset 0 -2px 0 var(--ebene);
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+}
+.ebenen-paar[data-aktiv="vertiefung"] .ebenen-gleiter {
+  --ebene: var(--ebene-vertiefung);
+  transform: translateX(100%);
+}
+.ebenen-paar[data-aktiv=""] .ebenen-gleiter { opacity: 0; }
+.ebenen-paar .tab-knopf { position: relative; }   /* über dem Gleiter */
+.ebenen-paar .tab-knopf.aktiv { background: none; box-shadow: none; }
+
+/* Hinweis, wenn die Seite wegen der gemerkten Ebene auf „Vertiefung“ startet */
+.ebenen-landung {
+  margin: -1.25rem 0 1.75rem;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--akzent-lila);
+  font-size: 0.88rem;
+  color: var(--text-schwach);
 }
 
 /* Merkkasten für zentrale Aussagen und Formeln */
@@ -184,6 +230,40 @@
   margin: 1.75rem 0;
 }
 .alltag .titel { color: var(--alltag-text); }
+
+/* „Als Formel“ im Reiter Verstehen (2026-11-29, Wunsch des Betreibers):
+   die wichtigsten Formeln des Themens nur zum Ansehen, je Formel ein Satz,
+   was sie beschreibt. Bewusst neutral (grau), damit er sich vom
+   Merkkasten (blau) und vom Alltags-Kasten (lila) abhebt. Links die
+   Formel, rechts der Satz; schmal untereinander. */
+.formel-blick {
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-left: 4px solid var(--rand-stark);
+  border-radius: var(--radius-m);
+  padding: 1.1rem 1.3rem;
+  margin: 1.75rem 0;
+}
+.formel-blick .titel {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-schwach);
+  margin-bottom: 0.3rem;
+}
+.formel-zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0.4rem 1.4rem;
+  align-items: center;
+  padding: 0.7rem 0;
+}
+.formel-zeile + .formel-zeile { border-top: 1px dashed var(--rand); }
+.formel-zeile .katex-display { margin: 0; overflow-x: auto; overflow-y: hidden; }
+.formel-zeile p { margin: 0; font-size: 0.95rem; line-height: 1.55; }
+.formel-blick > :last-child { padding-bottom: 0; }
 
 /* Durchgerechnete Beispiele und Aufgaben */
 .beispiel,
@@ -334,15 +414,33 @@ details.rechnung .rechnung-notiz {
   margin-top: 3rem;
   align-self: start;
 }
+/* Kopfzeile mit Trennlinie (2026-12-05): setzt das Themen-Blättern klar
+   von den Reiter-Knöpfen darüber ab. Dazu gestrichelte, flache Karten. */
+.blaettern-kopf {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 -0.2rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-schwach);
+}
+.blaettern-kopf::before, .blaettern-kopf::after {
+  content: "";
+  flex: 1 1 auto;
+  border-top: 1px solid var(--rand-stark);
+}
 .blaettern a {
   display: flex;
   align-items: center;
   gap: 0.8rem;
   padding: 0.9rem 1.1rem;
-  background: var(--flaeche);
-  border: 1px solid var(--rand);
+  background: transparent;
+  border: 1px dashed var(--rand-stark);
   border-radius: var(--radius-m);
-  box-shadow: var(--schatten-s);
   text-decoration: none;
   color: var(--text);
   transition: border-color 0.15s, color 0.15s;
@@ -374,6 +472,278 @@ details.rechnung .rechnung-notiz {
 .tab li { margin: 0.3rem 0; }
 .merkkasten ul { margin: 0.2rem 0 0; }
 
+/* Weiter-Kasten am Ende jedes Reiters (js/seite.js, baueTabs; 2026-12-03) */
+.reiter-nav {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin: 3rem 0 0;
+}
+/* Zurück zum vorigen Reiter: gleiche Karte, aber schmal und ohne Satz */
+.reiter-zurueck {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex: 0 1 auto;
+  padding: 1rem 1.25rem;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius-m);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.reiter-zurueck:hover, .reiter-zurueck:focus-visible { border-color: var(--akzent); }
+.reiter-zurueck:hover .reiter-weiter-titel { color: var(--akzent); }
+.reiter-zurueck:hover .reiter-weiter-pfeil { transform: translateX(-3px); }
+.reiter-weiter {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 1rem 1.25rem;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-left: 3px solid var(--akzent);
+  border-radius: var(--radius-m);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.reiter-weiter:hover, .reiter-weiter:focus-visible { border-color: var(--akzent); }
+.reiter-weiter-text { display: flex; flex-direction: column; gap: 0.2rem; flex: 1 1 auto; min-width: 0; }
+.reiter-weiter-notiz {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-schwach);
+}
+.reiter-weiter-titel { font-family: var(--schrift-titel); font-size: 1.15rem; font-weight: 600; }
+.reiter-weiter:hover .reiter-weiter-titel { color: var(--akzent); }
+.reiter-weiter-satz { font-size: 0.9rem; color: var(--text-schwach); line-height: 1.45; }
+.reiter-weiter-pfeil { font-size: 1.4rem; line-height: 1; color: var(--akzent); transition: transform 0.15s; }
+.reiter-weiter:hover .reiter-weiter-pfeil { transform: translateX(3px); }
+
+/* -------------------------------------------------------------------------
+   Lernhilfen (2026-12-04, baueLernhilfen() und baueFormelKopieren() in
+   js/seite.js): Infozeile, Aufgaben abhaken, TeX kopieren, Abschnitt-Link.
+   Flach: Farbe nur als Linie oder Haken, keine Flächen, kein Leuchten.
+   ------------------------------------------------------------------------- */
+
+/* Infozeile unter dem Untertitel */
+.thema-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.1rem;
+  font-size: 0.86rem;
+  color: var(--text-schwach);
+}
+.thema-meta-text { font-variant-numeric: tabular-nums; }
+.thema-meta + .tab-leiste { margin-top: 0.6rem; }
+.erklaerung > .thema-meta { margin: 0 0 1.25rem; }
+.thema-drucken {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: none;
+  background: none;
+  padding: 0.25rem 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-schwach);
+  cursor: pointer;
+}
+.thema-drucken:hover { color: var(--akzent); }
+.thema-drucken:focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; border-radius: var(--radius-s); }
+
+/* Zähler „2/6“ am Reiter Aufgaben */
+.reiter-zaehler {
+  margin-left: 0.45rem;
+  font-size: 0.78em;
+  font-weight: 600;
+  color: var(--erfolg);
+  font-variant-numeric: tabular-nums;
+}
+.reiter-zaehler[hidden] { display: none; }
+
+/* Aufgabe abhaken: Knopf unten, gelöste Aufgabe mit grüner Linie links */
+.geloest-knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding: 0.3rem 0;
+  border: none;
+  background: none;
+  font-family: var(--schrift-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-schwach);
+  cursor: pointer;
+}
+.geloest-knopf:hover { color: var(--text); }
+.geloest-knopf:focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; border-radius: var(--radius-s); }
+.geloest-haken {
+  position: relative;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 1.5px solid var(--rand-stark);
+  border-radius: 0.25rem;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.geloest-haken::after {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 0.08rem;
+  width: 0.28rem;
+  height: 0.55rem;
+  border: solid var(--flaeche);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.15s ease;
+}
+.geloest-knopf[aria-pressed="true"] { color: var(--erfolg); }
+.geloest-knopf[aria-pressed="true"] .geloest-haken { background: var(--erfolg); border-color: var(--erfolg); }
+.geloest-knopf[aria-pressed="true"] .geloest-haken::after { transform: rotate(45deg) scale(1); }
+.aufgabe { transition: border-color 0.2s ease; }
+.aufgabe.ist-geloest {
+  border-left: 3px solid var(--erfolg);
+  padding-left: calc(1.5rem - 2px);
+}
+
+/* „TeX“-Knopf an abgesetzten Formeln (nur beim Überfahren/Fokus) */
+.katex-display.mit-kopieren { position: relative; }
+.formel-kopieren {
+  position: absolute;
+  top: 0.2rem;
+  right: 0;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--rand-stark);
+  border-radius: var(--radius-s);
+  background: var(--flaeche);
+  font-family: var(--schrift-mono);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--text-schwach);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.katex-display:hover > .formel-kopieren,
+.formel-kopieren:focus-visible { opacity: 1; }
+.formel-kopieren:hover { color: var(--akzent); border-color: var(--akzent); }
+.formel-kopieren:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+@media (hover: none) { .formel-kopieren { display: none; } }
+
+/* „#“ neben Überschriften: kopiert den Link auf den Abschnitt */
+.abschnitt-link {
+  margin-left: 0.4em;
+  font-family: var(--schrift-text);
+  font-size: 0.8em;
+  font-weight: 500;
+  color: var(--text-schwach);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+h2:hover > .abschnitt-link,
+h3:hover > .abschnitt-link,
+.abschnitt-link:focus-visible { opacity: 1; }
+.abschnitt-link:hover { color: var(--akzent); }
+@media (hover: none) { .abschnitt-link { display: none; } }
+
+/* Kurze Meldung unten („Link kopiert“) */
+.kopiert-meldung {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 60;
+  translate: -50% 0.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--rand-stark);
+  border-radius: var(--radius-m);
+  background: var(--flaeche);
+  color: var(--text);
+  font-size: 0.88rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, translate 0.2s ease;
+}
+.kopiert-meldung.an { opacity: 1; translate: -50% 0; }
+
+/* Inhaltsmenü für schmale Fenster (js/seite.js, baueSeitenleiste;
+   2026-12-03). Breit: unsichtbar, die Seitenleiste übernimmt. */
+.ivz-handy { display: none; }
+.ivz-handy-knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.95rem;
+  background: var(--flaeche);
+  border: 1px solid var(--rand-stark);
+  border-radius: 999px;
+  box-shadow: var(--schatten-s);
+  color: var(--text);
+  font-family: var(--schrift-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ivz-handy-zeichen { font-size: 1.15rem; line-height: 1; color: var(--akzent); }
+.ivz-handy-knopf[aria-expanded="true"] { border-color: var(--akzent); }
+.ivz-handy-feld {
+  width: min(20rem, calc(100vw - 2rem));
+  max-height: 65vh;
+  overflow-y: auto;
+  margin-bottom: 0.6rem;
+  padding: 0.9rem 0.6rem 0.7rem;
+  background: var(--flaeche);
+  border: 1px solid var(--rand-stark);
+  border-radius: var(--radius-m);
+  box-shadow: var(--schatten-s);
+}
+.ivz-handy-feld[hidden] { display: none; }
+.ivz-handy-feld h2 {
+  margin: 0 0 0.5rem 0.6rem;
+  font-family: var(--schrift-text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-schwach);
+}
+.ivz-handy-feld ul { list-style: none; margin: 0; padding: 0; }
+.ivz-handy-feld li a {
+  display: block;
+  padding: 0.5rem 0.6rem;
+  border-left: 2px solid transparent;
+  color: var(--text-schwach);
+  text-decoration: none;
+  line-height: 1.35;
+}
+.ivz-handy-feld li.ebene-3 a { padding-left: 1.4rem; font-size: 0.9rem; }
+.ivz-handy-feld li a.aktiv { color: var(--akzent); border-left-color: var(--akzent); }
+.ivz-handy-oben {
+  display: block;
+  margin-top: 0.4rem;
+  padding: 0.55rem 0.6rem 0.2rem;
+  border-top: 1px solid var(--rand);
+  color: var(--akzent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 /* Unter 68rem einspaltig, Seitenleiste wandert ans Ende */
 @media (max-width: 68rem) {
   .thema {
@@ -383,7 +753,17 @@ details.rechnung .rechnung-notiz {
   }
   .seitenleiste { position: static; padding-top: 0; }
   .blaettern { margin-bottom: 2.5rem; }
-  .seitenleiste .inhaltsverzeichnis { display: none; }   /* Inhalt-Liste nur neben dem Text sinnvoll */
+  .seitenleiste .inhaltsverzeichnis { display: none; }   /* stattdessen .ivz-handy */
+  .ivz-handy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 30;
+  }
+  .ivz-handy[hidden] { display: none; }
 }
 
 /* Schmale Fenster: alle Tabs passen nebeneinander (gleich breit, Kurzform) */
@@ -393,11 +773,67 @@ details.rechnung .rechnung-notiz {
   .tab-knopf .lang { display: none; }
   .tab-knopf .kurz { display: inline; }
   .tab-knopf::before { display: none; }   /* zu eng: nur Unterstrich + Farbe */
+  .ebenen-paar { flex: 2 1 0; min-width: 0; padding-right: 0.15rem; }
+  .ebenen-gleiter { width: calc((100% - 0.15rem) / 2); }
 }
 
 @media (max-width: 30rem) {
   .blaettern { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
   .blaettern-weiter { grid-column: 1; }
+  .reiter-nav { flex-direction: column-reverse; }
   .tab-knopf { font-size: 0.82rem; }
   .beispiel, .aufgabe { padding: 1.15rem; }
+  .aufgabe.ist-geloest { padding-left: calc(1.15rem - 2px); }
+  .thema-drucken span { display: none; }   /* nur das Drucker-Zeichen */
+}
+
+/* „Als Formel“: unter 52rem Formel über dem Satz */
+@media (max-width: 52rem) {
+  .formel-zeile { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* -------------------------------------------------------------------------
+   Druckansicht der Themenseiten (2026-12-04, Knopf „Drucken / PDF“ in der
+   Infozeile). js/seite.js schaltet vor dem Drucken auf das helle Schema und
+   klappt alle <details> auf (Lösungen, Rechenkästen). Hier: alle Reiter
+   untereinander mit ihrem Namen als Überschrift, ohne Menü, Leiste, Deko.
+   Interaktive Grafiken lassen sich nicht drucken: kurzer Hinweis statt Bild.
+   ------------------------------------------------------------------------- */
+@media print {
+  @page { margin: 1.6cm 1.5cm; }
+  html, body { background: none !important; }
+  body::before, body::after { display: none !important; }
+  .seitenkopf, .seitenfuss, .seitenleiste, .tab-leiste, .reiter-weiter, .reiter-nav,
+  .blaettern, .lese-fortschritt, .rand-deko, .ivz-handy, .ebenen-landung,
+  .thema-meta, .geloest-knopf, .formel-kopieren, .abschnitt-link,
+  .kopiert-meldung, .formel-tipp, .deko-info { display: none !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  .brotkrume { margin-bottom: 0.4rem; }
+  .brotkrume a { color: inherit; }
+  .thema { display: block; }
+  .thema > header { max-width: none; }
+  .tabs > section.tab[hidden] { display: block !important; }
+  .tabs > section.tab::before {
+    content: attr(data-titel);
+    display: block;
+    margin: 0 0 1rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--text);
+    font-family: var(--schrift-titel);
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+  .tabs > section.tab + section.tab { break-before: page; }
+  h2, h3 { break-after: avoid; }
+  .beispiel, .aufgabe, figure, .merkkasten, .formel-blick { break-inside: avoid; box-shadow: none; }
+  .aufgabe.ist-geloest { border-left-width: 1px; padding-left: 1.5rem; }
+  .katex-display { overflow: visible; }
+  figure.interaktiv { border: 1px dashed var(--rand-stark); padding: 0.6rem 0.9rem; }
+  figure.interaktiv > * { display: none !important; }
+  figure.interaktiv::after {
+    content: "Interaktive Grafik: zum Ausprobieren auf der Website öffnen.";
+    font-size: 0.85rem;
+    color: var(--text-schwach);
+  }
+  a { color: inherit; }
 }

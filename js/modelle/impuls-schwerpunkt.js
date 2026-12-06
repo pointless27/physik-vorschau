@@ -163,7 +163,7 @@
       zeitDiagramm(dV, geschw, "Geschwindigkeit v in km/s", TB, z.t, { linie: [7.9, "Kreisbahn um die Erde: 7,9 km/s"] });
       werte.v.textContent = zahl(geschw(z.t), 2) + " km/s";
       werte.dv.textContent = zahl(geschw(TB), 2) + " km/s";
-      teil.status.textContent = "Die Rakete wird immer schneller schneller, weil sie leichter wird. Aber: Doppelt so viel Treibstoff bringt nicht " +
+      teil.status.textContent = "Die Rakete wird immer schneller, weil sie leichter wird. Aber: Doppelt so viel Treibstoff bringt nicht " +
         "doppelt so viel Tempo – die Endgeschwindigkeit wächst nur mit dem Logarithmus des Massenverhältnisses. " +
         (geschw(TB) < 7.9 ? "Für eine Erdumlaufbahn reicht das noch nicht." : "Das reicht (ohne Luft und Schwerkraft gerechnet) für eine Erdumlaufbahn.");
     }

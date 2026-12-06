@@ -45,18 +45,12 @@
   /* Themenzahl "103 Themen" (Wunsch des Betreibers 2026-11-13: nur die
      Gesamtzahl zeigen, kein "n von m online", kein Fortschrittsbalken) */
   function themenText(n) { return n + (n === 1 ? " Thema" : " Themen"); }
-  function fortschrittElement(z) {
-    var fortschritt = el("div", "fortschritt");
-    fortschritt.append(el("span", "fortschritt-text", themenText(z.gesamt)));
-    return fortschritt;
-  }
 
   /* ---------------------------------------------------------------------
      Bereiche (Hauptzweige)
      ---------------------------------------------------------------------
-     Startseite und Themenübersicht (#bereiche): eine breite Karte je
-     Bereich mit Beschreibung, Fachgebieten, Reitern der Themenseiten und
-     Fortschritt; die ganze Karte führt zur Bereichsseite.
+     Startseite (#bereiche): eine schlanke Karte je Bereich (Name,
+     Untertitel, Themenzahl); die ganze Karte führt zur Bereichsseite.
      Bereichsseite (#bereich, <body data-zweig="...">): alle Fachgebiete
      des Bereichs mit Kapiteln und Themen.
      --------------------------------------------------------------------- */
@@ -102,50 +96,29 @@
     return box;
   }
 
-  /* Fachgebiete eines Bereichs als Links; hat der Bereich nur ein
-     Fachgebiet, stehen dort dessen Kapitel. */
-  function gliederungElement(zweig) {
-    var p = el("p", "karte-gebiete");
-    var gebiete = gebieteVon(zweig);
-    var eintraege = gebiete.length === 1
-      ? gebiete[0].kapitel.map(function (k) { return [k.name, kapitelId(gebiete[0], k)]; })
-      : gebiete.map(function (g) { return [g.name, g.id]; });
-    eintraege.forEach(function (e, i) {
-      if (i > 0) p.append(" · ");
-      var a = el("a", null, e[0]);
-      a.href = zweigLink(zweig, e[1]);
-      p.append(a);
-    });
-    return p;
-  }
-
+  /* Bereichs-Karte der Startseite, schlank (2026-11-29, Wunsch des
+     Betreibers, vorher mit Fachgebiets-Liste, Reiter-Icons und
+     Einstiegs-Hinweis): Icon, Name, kurzer Text (kartentext), Themenzahl und Link.
+     Die Fachgebiete stehen auf der Bereichsseite und im Menü. */
   function bereichKarte(zweig) {
     var karte = el("section", "gebiet-karte bereich-karte einblenden" + (zweig.breit ? " bereich-karte-breit" : " bereich-karte-schmal"));
     karte.id = "bereich-" + zweig.id;
     karte.setAttribute("data-zweig", zweig.id);   /* Hover-Farbe, siehe CSS */
 
-    var haupt = el("div", "bereich-haupt");
     var titel = el("div", "bereich-titel");
     var h3 = el("h3");   /* unter den Abschnitts-Überschriften (h2) */
     var link = el("a", "bereich-link", zweig.name);   /* deckt per ::after die ganze Karte ab */
     link.href = zweigLink(zweig);
     h3.append(link);
     titel.append(iconElement(zweig.id), h3);
-    haupt.append(titel, el("p", "bereich-text", zweig.kartentext || zweig.beschreibung), gliederungElement(zweig));
 
-    var seite = el("div", "bereich-seite");
-    seite.append(seitenartElement(zweig, true), fortschrittElement(zaehleZweig(zweig)));
-    /* Einstiegs-Empfehlung (zweig.einstieg in js/daten.js, 2026-11-29) */
-    if (zweig.einstieg) {
-      var einstieg = el("a", "bereich-einstieg", zweig.einstieg.text);
-      einstieg.href = zweigLink(zweig, zweig.einstieg.ziel);
-      seite.append(einstieg);
-    }
+    var fuss = el("div", "bereich-fuss");
+    fuss.append(el("span", "bereich-zahl", themenText(zaehleZweig(zweig).gesamt)));
     var weiter = el("span", "bereich-weiter", zweig.weiter || "Alle Themen des Bereichs →");
     weiter.setAttribute("aria-hidden", "true");
-    seite.append(weiter);
+    fuss.append(weiter);
 
-    karte.append(haupt, seite);
+    karte.append(titel, el("p", "bereich-text", zweig.kartentext || zweig.untertitel || zweig.beschreibung), fuss);
     return karte;
   }
 
@@ -207,6 +180,7 @@
       var z = Seite.baumZeile(name, zweigLink(zweig, ziel), zahl);
       if (zweig.einstieg && zweig.einstieg.ziel === ziel) {
         z.querySelector(".baum-name").after(el("span", "baum-marke", "hier anfangen"));
+        z.classList.add("baum-einstieg");   /* Ast-Linie bleibt dauerhaft farbig (baumZeichnen in seite.js) */
       }
       return z;
     }
@@ -334,6 +308,7 @@
       });
       knoepfe.append(umschalter);
       leiste.append(ueberschrift, knoepfe);
+      /* darunter optional ein Satz zur Reihenfolge (zweig.reihenfolge, 2026-11-29) */
       var raster = el("div", "zweig-gebiete");
       gebiete.forEach(function (gebiet) {
         raster.append(baueGebietKasten(gebiet, gemerkt, alleKaesten));
@@ -341,7 +316,9 @@
       /* auch einzelnes Auf-/Zuklappen (oder ein Sprung per #id) ändert die Beschriftung */
       alleKaesten.forEach(function (d) { d.addEventListener("toggle", beschrifte); });
       beschrifte();
-      ziel.append(leiste, raster, hinweis);
+      ziel.append(leiste);
+      if (zweig.reihenfolge) ziel.append(el("p", "bereich-reihenfolge", zweig.reihenfolge));
+      ziel.append(raster, hinweis);
     } else if (gebiete.length === 1) {
       /* Nur ein Fachgebiet: Kapitel direkt zeigen, ohne Aufklappen */
       var flach = el("div", "gebiet-abschnitt gebiet-flach einblenden");
@@ -432,6 +409,12 @@
     var titel = el("span", "gebiet-titel");
     titel.append(el("h3", null, gebiet.name),
       el("span", "gebiet-zaehler", themenText(z.gesamt)));
+    /* Einstiegs-Empfehlung des Bereichs (zweig.einstieg) auch hier markieren */
+    var zw = findeZweig(gebiet.zweig);
+    if (zw && zw.einstieg && zw.einstieg.ziel === gebiet.id) {
+      titel.append(el("span", "einstieg-marke", "hier anfangen"));
+      kasten.classList.add("gebiet-einstieg");
+    }
     var pfeil = el("span", "aufklapp-pfeil");
     pfeil.setAttribute("aria-hidden", "true");
     kopf.append(iconElement(gebiet.id), titel, pfeil);

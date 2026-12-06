@@ -114,25 +114,69 @@ function starteFormeln() {
   /* ---------------------------------------------------------------------
      Farbschema: data-theme am <html>-Element ist IMMER gesetzt ("light"
      oder "dark"); das CSS kennt nur :root[data-theme="dark"]
-     (css/teile/variablen.css). Der Knopf legt eine feste Wahl in
-     localStorage ab; ohne Wahl gilt die Systemeinstellung – auch wenn sie
-     sich ändert, während die Seite offen ist.
+     (css/teile/variablen.css). Standard ohne Wahl: dunkel (Wunsch des
+     Betreibers 2026-12-01). Die Wahl wird als "dark.<Zeitstempel>" an
+     drei Stellen gemerkt, die neueste gewinnt:
+       1. localStorage "farbschema" (reicht online für alle Seiten/Tabs),
+       2. window.name (bleibt im selben Browser-Tab beim Seitenwechsel),
+       3. nur unter file://: Anhang ?farbe=… an internen Links, weil
+          Firefox dort jeder Datei einen eigenen localStorage gibt.
      --------------------------------------------------------------------- */
-  var systemDunkel = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  var SCHEMA_STANDARD = "dark";
+  var schemaGemerkt = "";               // neueste Wahl mit Zeitstempel
+  function zerlegSchema(s) {
+    var m = /^(dark|light)(?:\.(\d+))?$/.exec(s || "");
+    return m ? { wert: m[1], zeit: +(m[2] || 0), text: s } : null;
+  }
   function lesSchema() {
-    try { return localStorage.getItem("farbschema"); } catch (e) { return null; }
+    var kand = [], m;
+    try { kand.push(zerlegSchema(localStorage.getItem("farbschema"))); } catch (e) {}
+    m = /(?:^|;)farbschema=([a-z]+(?:\.\d+)?)/.exec(window.name || "");
+    if (m) kand.push(zerlegSchema(m[1]));
+    m = /[?&]farbe=([a-z]+(?:\.\d+)?)/.exec(location.search);
+    if (m) kand.push(zerlegSchema(m[1]));
+    var best = null;
+    kand.forEach(function (k) { if (k && (!best || k.zeit > best.zeit)) best = k; });
+    return best;
+  }
+  function merkSchema(text) {
+    schemaGemerkt = text;
+    try { if (localStorage.getItem("farbschema") !== text) localStorage.setItem("farbschema", text); } catch (e) {}
+    try { window.name = "farbschema=" + text; } catch (e) {}
   }
   function setzSchema(wert) {
-    if (wert !== "dark" && wert !== "light") wert = systemDunkel && systemDunkel.matches ? "dark" : "light";
+    if (wert !== "dark" && wert !== "light") wert = SCHEMA_STANDARD;
     document.documentElement.setAttribute("data-theme", wert);
+    var knopf = document.querySelector(".schema-knopf");
+    if (knopf) knopf.textContent = wert === "dark" ? "☀" : "☾";
   }
-  setzSchema(lesSchema()); // sofort anwenden, bevor die Seite gezeichnet wird
-  if (systemDunkel && systemDunkel.addEventListener) {
-    systemDunkel.addEventListener("change", function () {
-      if (lesSchema()) return;              // feste Wahl im Knopf hat Vorrang
-      setzSchema(null);
-      var knopf = document.querySelector(".schema-knopf");
-      if (knopf) knopf.textContent = aktuellDunkel() ? "☀" : "☾";
+  function wendSchemaAn() {
+    var s = lesSchema();
+    if (s) merkSchema(s.text);
+    setzSchema(s ? s.wert : null);
+  }
+  wendSchemaAn(); // sofort anwenden, bevor die Seite gezeichnet wird
+  // Zurück-Knopf (Seite aus dem Zwischenspeicher) und andere offene Tabs
+  window.addEventListener("pageshow", function (e) { if (e.persisted) wendSchemaAn(); });
+  window.addEventListener("storage", function (e) { if (e.key === "farbschema") wendSchemaAn(); });
+
+  // Unter file:// die Wahl an interne Links hängen, kurz bevor sie benutzt
+  // werden (auch Mittelklick/neuer Tab, Tippen, Tastatur).
+  if (location.protocol === "file:") {
+    var haengSchemaAn = function (e) {
+      if (!schemaGemerkt) return;
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      var h = a.getAttribute("href");
+      if (!h || /^(#|[a-z][a-z0-9+.-]*:|\/\/)/i.test(h)) return;   // Anker, extern, mailto
+      var stelle = h.indexOf("#");
+      var pfad = stelle < 0 ? h : h.slice(0, stelle), anker = stelle < 0 ? "" : h.slice(stelle);
+      if (!/\.html(\?|$)/.test(pfad)) return;
+      pfad = pfad.replace(/([?&])farbe=[^&]*(&|$)/, "$1").replace(/[?&]$/, "");
+      a.setAttribute("href", pfad + (pfad.indexOf("?") < 0 ? "?" : "&") + "farbe=" + schemaGemerkt + anker);
+    };
+    ["mousedown", "touchstart", "focusin", "click", "auxclick", "contextmenu"].forEach(function (ev) {
+      document.addEventListener(ev, haengSchemaAn, true);
     });
   }
 
@@ -252,7 +296,7 @@ function starteFormeln() {
     beschrifte();
     knopf.addEventListener("click", function () {
       var neu = aktuellDunkel() ? "light" : "dark";
-      try { localStorage.setItem("farbschema", neu); } catch (e) {}
+      merkSchema(neu + "." + Date.now());
       setzSchema(neu);
       beschrifte();
     });
@@ -260,6 +304,22 @@ function starteFormeln() {
     innen.append(marke, nav, knopf);
     header.append(innen);
     document.body.prepend(header);
+
+    /* Sprunglink für Tastatur und Vorleseprogramme (2026-12-04, WCAG 2.4.1):
+       erstes Element der Seite, nur sichtbar, wenn er den Fokus hat. */
+    var main = document.querySelector("main");
+    if (main) {
+      if (!main.id) main.id = "inhalt";
+      main.tabIndex = -1;
+      var sprung = el("a", "sprung-link", "Zum Inhalt springen");
+      sprung.href = "#" + main.id;
+      sprung.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        main.focus({ preventScroll: true });
+        main.scrollIntoView();
+      });
+      document.body.prepend(sprung);
+    }
   }
 
   /* ---------------------------------------------------------------------
@@ -305,7 +365,7 @@ function starteFormeln() {
       var p = pfad("baum-spur", "M " + STAMM + " 0 V " + (y - BOGEN) + bogen(y));
       p.style.strokeDasharray = laenge;
       p.style.strokeDashoffset = laenge;
-      if (zeilen[i].querySelector("[aria-current]")) p.setAttribute("data-fest", "");
+      if (zeilen[i].querySelector("[aria-current]") || zeilen[i].classList.contains("baum-einstieg")) p.setAttribute("data-fest", "");
       zeilen[i].baumSpur = p;
     });
   }
@@ -747,7 +807,7 @@ function starteFormeln() {
     var footer = el("footer", "seitenfuss");
     footer.append(el("p", null,
       "Eine wachsende Physik-Seite aus dem Studium heraus. " +
-      "Erklärungen für alle, Tiefe fürs Studium."));
+      "Erklärungen für Neugierige, Tiefe für Fortgeschrittene."));
     /* Rechtliches/Credits; Impressum und Datenschutz sind noch Entwürfe
        mit Platzhaltern (vor dem Veröffentlichen ausfüllen, siehe
        _doku/lizenzen.md) */
@@ -793,6 +853,25 @@ function starteFormeln() {
 
     var leiste = el("div", "tab-leiste");
     leiste.setAttribute("role", "tablist");
+    leiste.setAttribute("aria-label", "Ebene und Teil der Seite");
+
+    /* Ebenen-Paar (2026-11-29): Verstehen und Vertiefung stehen als
+       eigener Umschalter mit Gleiter vor Beispielen und Aufgaben. Nur
+       Darstellung: Klicks und gemerkte Ebene laufen wie bisher.
+       (Notizen „für alle“ / „fürs Studium“ am 2026-11-29 wieder entfernt;
+       die Gruppen heißen seit 2026-12-03 „für Neugierige“ / „für Fortgeschrittene“.)
+       CSS: .ebenen-paar, .ebenen-gleiter in themenseite.css */
+    var hat = function (id) { return gefuellt.some(function (s) { return s.id === id; }); };
+    var EBENE = { verstehen: true, vertiefung: true };
+    var paar = null;
+    if (hat("verstehen") && hat("vertiefung")) {
+      paar = el("div", "ebenen-paar");
+      paar.setAttribute("role", "presentation");
+      var gleiter = el("span", "ebenen-gleiter");
+      gleiter.setAttribute("aria-hidden", "true");
+      paar.append(gleiter);
+      leiste.append(paar);
+    }
 
     function zeige(id, hashSetzen) {
       var sichtbar = null;
@@ -804,8 +883,10 @@ function starteFormeln() {
         if (knopf) {
           knopf.classList.toggle("aktiv", an);
           knopf.setAttribute("aria-selected", an ? "true" : "false");
+          knopf.tabIndex = an ? 0 : -1;   /* nur der aktive Reiter ist Tab-Stopp */
         }
       });
+      if (paar) paar.setAttribute("data-aktiv", EBENE[id] ? id : "");
       if (hashSetzen && history.replaceState) {
         history.replaceState(null, "", "#" + id);
       }
@@ -822,9 +903,15 @@ function starteFormeln() {
       knopf.append(el("span", "lang", titel),
         el("span", "kurz", s.getAttribute("data-kurz") || KURZ[titel] || titel));
       knopf.type = "button";
+      knopf.id = "reiter-" + s.id;
       knopf.setAttribute("role", "tab");
+      knopf.setAttribute("aria-controls", s.id);
       knopf.setAttribute("data-ziel", s.id);
+      s.setAttribute("role", "tabpanel");
+      s.setAttribute("aria-labelledby", knopf.id);
       knopf.addEventListener("click", function () {
+        var landung = container.querySelector(".ebenen-landung");
+        if (landung) landung.remove();
         zeige(s.id, true);
         /* Ebene merken: Wer selbst "Verstehen" oder "Vertiefung" wählt,
            bekommt das nächste Thema auf derselben Ebene geöffnet.
@@ -835,9 +922,73 @@ function starteFormeln() {
         var zweiEbenen = gefuellt.some(function (t) { return t.id === "vertiefung"; });
         if (ebene && zweiEbenen) { try { localStorage.setItem("modus", ebene); } catch (e) {} }
       });
-      leiste.append(knopf);
+      (paar && EBENE[s.id] ? paar : leiste).append(knopf);
     });
     container.prepend(leiste);
+
+    /* Weiter-Kasten am Ende jedes Reiters (2026-12-03, Design-Kritik): führt
+       zum nächsten gefüllten Reiter, damit „tiefer einsteigen“ nicht am
+       Seitenende endet. Klick wirkt wie ein Klick auf den Reiter (merkt also
+       auch die Ebene) und springt zurück an den Anfang des Inhalts.
+       CSS: .reiter-weiter in themenseite.css */
+    var WEITER = {
+      vertiefung: ["Tiefer einsteigen", "Dieselbe Idee mit Definitionen, Herleitungen und Grenzfällen, so wie in der Vorlesung."],
+      beispiele:  ["Jetzt rechnen", "Durchgerechnete Beispiele mit allen Zwischenschritten und Einheiten."],
+      aufgaben:   ["Selbst üben", "Aufgaben von leicht bis schwer, die Lösungen stehen zum Aufklappen darunter."]
+    };
+    /* Zurück-Knopf daneben (2026-12-05, Wunsch des Betreibers): führt zum
+       vorigen gefüllten Reiter, z. B. von Beispielrechnungen zurück zur
+       Vertiefung. Kleiner als der Weiter-Kasten, damit „weiter“ der
+       Hauptweg bleibt. */
+    function springeZu(ziel) {
+      var reiter = leiste.querySelector('[data-ziel="' + ziel.id + '"]');
+      if (reiter) reiter.click();
+      var oben = container.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo(0, Math.max(0, oben));
+      if (reiter) reiter.focus({ preventScroll: true });
+    }
+    gefuellt.forEach(function (s, i) {
+      var vorige = gefuellt[i - 1], naechste = gefuellt[i + 1];
+      if (!vorige && !naechste) return;
+      var nav = el("nav", "reiter-nav");
+      nav.setAttribute("aria-label", "Zwischen den Reitern wechseln");
+      if (vorige) {
+        var zurueck = el("button", "reiter-zurueck");
+        zurueck.type = "button";
+        var zt = el("span", "reiter-weiter-text");
+        zt.append(el("span", "reiter-weiter-notiz", "Zurück zu"),
+          el("span", "reiter-weiter-titel", vorige.getAttribute("data-titel") || vorige.id));
+        zurueck.append(el("span", "reiter-weiter-pfeil", "←"), zt);
+        zurueck.addEventListener("click", function () { springeZu(vorige); });
+        nav.append(zurueck);
+      }
+      if (naechste) {
+        var text = WEITER[naechste.id] || ["Weiter", ""];
+        var knopf = el("button", "reiter-weiter");
+        knopf.type = "button";
+        var inhalt = el("span", "reiter-weiter-text");
+        inhalt.append(el("span", "reiter-weiter-notiz", text[0]),
+          el("span", "reiter-weiter-titel", naechste.getAttribute("data-titel") || naechste.id));
+        if (text[1]) inhalt.append(el("span", "reiter-weiter-satz", text[1]));
+        knopf.append(inhalt, el("span", "reiter-weiter-pfeil", "→"));
+        knopf.addEventListener("click", function () { springeZu(naechste); });
+        nav.append(knopf);
+      }
+      s.append(nav);
+    });
+
+    /* Tastatur (ARIA-Muster „Tabs“ mit Aktivierung per Enter/Leertaste):
+       Pfeile, Pos1 und Ende bewegen nur den Fokus, damit beim Durchlaufen
+       die gemerkte Ebene nicht nebenbei umspringt. */
+    leiste.addEventListener("keydown", function (ev) {
+      var knoepfe = Array.prototype.slice.call(leiste.querySelectorAll(".tab-knopf"));
+      var nr = knoepfe.indexOf(document.activeElement);
+      if (nr === -1) return;
+      var ziel = { ArrowRight: nr + 1, ArrowLeft: nr - 1, Home: 0, End: knoepfe.length - 1 }[ev.key];
+      if (ziel === undefined) return;
+      ev.preventDefault();
+      knoepfe[(ziel + knoepfe.length) % knoepfe.length].focus();
+    });
 
     /* Start-Tab bestimmen */
     var start = null;
@@ -853,6 +1004,12 @@ function starteFormeln() {
       try { modus = localStorage.getItem("modus"); } catch (e) {}
       if (modus === "studium" && gefuellt.some(function (s) { return s.id === "vertiefung"; })) {
         start = "vertiefung";
+        /* Einmaliger Hinweis, warum die Seite nicht bei „Verstehen“
+           beginnt; verschwindet beim ersten Klick auf einen Reiter. */
+        var landung = el("p", "ebenen-landung",
+          "Du landest auf „Vertiefung“, weil du das zuletzt gewählt hast.");
+        landung.setAttribute("role", "status");
+        leiste.after(landung);
       }
     }
     zeige(start || gefuellt[0].id, false);
@@ -892,9 +1049,48 @@ function starteFormeln() {
     leiste.append(ivz);
     artikel.append(leiste);
 
+    /* Inhaltsmenü für schmale Fenster (2026-12-03, Design-Kritik): Dort ist
+       die Seitenleiste ausgeblendet, lange Vertiefungen wären nur per
+       Scrollen erreichbar. Runder Knopf unten rechts öffnet dieselbe Liste
+       plus „Zum Seitenanfang“. Nur per CSS unter 68rem sichtbar.
+       CSS: .ivz-handy in themenseite.css */
+    var handy = el("div", "ivz-handy");
+    var handyKnopf = el("button", "ivz-handy-knopf");
+    handyKnopf.type = "button";
+    handyKnopf.setAttribute("aria-expanded", "false");
+    handyKnopf.setAttribute("aria-controls", "ivz-handy-feld");
+    handyKnopf.append(el("span", "ivz-handy-zeichen", "≡"), el("span", null, "Inhalt"));
+    var handyFeld = el("nav", "ivz-handy-feld");
+    handyFeld.id = "ivz-handy-feld";
+    handyFeld.setAttribute("aria-label", "Auf dieser Seite");
+    handyFeld.hidden = true;
+    var nachOben = el("a", "ivz-handy-oben", "↑ Zum Seitenanfang");
+    nachOben.href = "#";
+    var handyUl = el("ul");
+    handyFeld.append(el("h2", null, "Auf dieser Seite"), handyUl, nachOben);
+    handy.append(handyFeld, handyKnopf);
+    document.body.append(handy);
+
+    function handySetze(offen) {
+      handyFeld.hidden = !offen;
+      handyKnopf.setAttribute("aria-expanded", offen ? "true" : "false");
+    }
+    handyKnopf.addEventListener("click", function () { handySetze(handyFeld.hidden); });
+    handyFeld.addEventListener("click", function (ev) { if (ev.target.closest("a")) handySetze(false); });
+    nachOben.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      window.scrollTo(0, 0);
+    });
+    document.addEventListener("click", function (ev) {
+      if (!handyFeld.hidden && !handy.contains(ev.target)) handySetze(false);
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !handyFeld.hidden) { handySetze(false); handyKnopf.focus(); }
+    });
+
     function ueberschriftText(h) {
       var kopie = h.cloneNode(true);
-      kopie.querySelectorAll(".schwierigkeit").forEach(function (b) { b.remove(); });
+      kopie.querySelectorAll(".schwierigkeit, .abschnitt-link").forEach(function (b) { b.remove(); });
       return kopie.textContent.trim();
     }
 
@@ -906,10 +1102,13 @@ function starteFormeln() {
 
     function fuelle(sektion) {
       ul.innerHTML = "";
+      handyUl.innerHTML = "";
       eintraege = [];
       gewaehlt = null;
       var koepfe = sektion ? sektion.querySelectorAll("h2, h3") : [];
       ivz.hidden = (koepfe.length === 0);
+      handy.hidden = (koepfe.length < 2);   /* lohnt erst ab zwei Abschnitten */
+      if (handy.hidden) handySetze(false);
       Array.prototype.forEach.call(koepfe, function (h, i) {
         if (!h.id) h.id = (sektion.id || "abschnitt") + "-" + (i + 1);
         var li = el("li", h.tagName === "H3" ? "ebene-3" : null);
@@ -917,10 +1116,16 @@ function starteFormeln() {
         a.href = "#" + h.id;
         li.append(a);
         ul.append(li);
+        var li2 = el("li", h.tagName === "H3" ? "ebene-3" : null);
+        var a2 = el("a", null, ueberschriftText(h));
+        a2.href = "#" + h.id;
+        li2.append(a2);
+        handyUl.append(li2);
         /* scroll-margin-top = Stelle, an der ein Sprung die Überschrift
            absetzt (5,5rem bzw. 9rem unter der Tab-Leiste) */
-        var eintrag = { h: h, a: a, rand: parseFloat(getComputedStyle(h).scrollMarginTop) || 0 };
+        var eintrag = { h: h, a: a, a2: a2, rand: parseFloat(getComputedStyle(h).scrollMarginTop) || 0 };
         a.addEventListener("click", function () { gewaehlt = eintrag; });
+        a2.addEventListener("click", function () { gewaehlt = eintrag; });
         eintraege.push(eintrag);
       });
       markiere();
@@ -943,9 +1148,11 @@ function starteFormeln() {
       }
       eintraege.forEach(function (e) {
         var an = (e === aktiv);
-        e.a.classList.toggle("aktiv", an);
-        if (an) e.a.setAttribute("aria-current", "location");
-        else e.a.removeAttribute("aria-current");
+        [e.a, e.a2].forEach(function (x) {
+          x.classList.toggle("aktiv", an);
+          if (an) x.setAttribute("aria-current", "location");
+          else x.removeAttribute("aria-current");
+        });
       });
     }
 
@@ -1046,6 +1253,9 @@ function starteFormeln() {
 
     var nav = el("nav", "blaettern");
     nav.setAttribute("aria-label", "Vorheriges und nächstes Thema");
+    /* Trennlinie mit Beschriftung, damit das Blättern zwischen Themen nicht
+       mit den Reiter-Knöpfen darüber verwechselt wird (2026-12-05). */
+    nav.append(el("p", "blaettern-kopf", "Anderes Thema in " + fund.gebiet.name));
     function pfeil(thema, richtung) {
       var a = el("a", "blaettern-" + richtung);
       a.href = ROOT + thema.datei;
@@ -1198,7 +1408,7 @@ function starteFormeln() {
             if (hs[j].compareDocumentPosition(sp) & Node.DOCUMENT_POSITION_FOLLOWING) ort = hs[j];
           }
         }
-        f.push({ tex: tex ? tex.textContent : "", ort: ort ? ort.textContent.replace(/\s+/g, " ").trim().slice(0, 40) : "" });
+        f.push({ tex: tex ? tex.textContent : "", ort: ort ? ort.textContent.replace(/\s+/g, " ").replace(/\s*#$/, "").trim().slice(0, 40) : "" });
       }
     });
 
@@ -1229,10 +1439,17 @@ function starteFormeln() {
     }
     function verstecke() { aktuell = null; tipp.hidden = true; }
 
+    /* Maus darf vom Zeichen auf den Tooltip wandern, ohne dass er
+       verschwindet (WCAG 1.4.13): Ausblenden erst nach kurzer Pause. */
+    var weg = null;
     document.addEventListener("mouseover", function (ev) {
-      var z = ev.target.closest && ev.target.closest(".symbol");
+      var t = ev.target.closest ? ev.target : null;
+      var aufTipp = t && t.closest(".formel-tipp");
+      var z = t && t.closest(".symbol");
+      if (aufTipp || z) { clearTimeout(weg); weg = null; }
+      if (aufTipp) return;
       if (z && z !== aktuell) zeige(z);
-      else if (!z && aktuell) verstecke();
+      else if (!z && aktuell && !weg) weg = setTimeout(function () { weg = null; verstecke(); }, 300);
     });
     document.addEventListener("click", function (ev) {   // Touch: Antippen
       var z = ev.target.closest && ev.target.closest(".symbol");
@@ -1241,6 +1458,246 @@ function starteFormeln() {
     });
     window.addEventListener("scroll", function () { if (aktuell) verstecke(); }, { passive: true });
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") verstecke(); });
+  }
+
+  /* ---------------------------------------------------------------------
+     Lernhilfen auf Themenseiten (2026-12-04, Design-Runde „Senior-Blick“)
+     Keine Effekte, sondern Werkzeuge zum Lernen:
+       1. Infozeile unter dem Untertitel: Lesezeit des aktiven Reiters bzw.
+          Zahl der Beispiele/Aufgaben, rechts „Drucken / PDF“
+       2. Aufgaben abhaken (localStorage „geloest“, Schlüssel = Thema-id,
+          Wert = Liste der Aufgaben-Titel), Zähler am Reiter „Aufgaben“
+       3. Druckansicht: alle Reiter untereinander, alle <details> offen,
+          helles Schema (CSS @media print am Ende von themenseite.css)
+       4. „TeX“-Knopf an abgesetzten Formeln: kopiert den LaTeX-Quelltext
+          (KaTeX legt ihn als <annotation> in die MathML-Ausgabe)
+       5. „#“ neben Überschriften: kopiert den Link auf den Abschnitt
+     CSS: Abschnitt „Lernhilfen“ in themenseite.css
+     --------------------------------------------------------------------- */
+  var meldungEl = null, meldungUhr = null;
+  function meldung(text) {
+    if (!meldungEl) {
+      meldungEl = el("div", "kopiert-meldung");
+      meldungEl.setAttribute("role", "status");
+      meldungEl.setAttribute("aria-live", "polite");
+      document.body.append(meldungEl);
+    }
+    meldungEl.textContent = text;
+    meldungEl.classList.add("an");
+    clearTimeout(meldungUhr);
+    meldungUhr = setTimeout(function () { meldungEl.classList.remove("an"); }, 1800);
+  }
+
+  function kopiere(text, erfolg) {
+    function notweg() {
+      var feld = el("textarea");
+      feld.value = text;
+      feld.setAttribute("readonly", "");
+      feld.style.position = "fixed";
+      feld.style.opacity = "0";
+      document.body.append(feld);
+      feld.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      feld.remove();
+      meldung(ok ? erfolg : "Kopieren ging nicht. Bitte von Hand markieren.");
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { meldung(erfolg); }, notweg);
+    } else {
+      notweg();
+    }
+  }
+
+  var DRUCKER_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/>' +
+    '<path d="M6 14h12v7H6z"/></svg>';
+
+  function baueLernhilfen() {
+    var artikel = document.querySelector("article.thema");
+    if (!artikel) return;
+    var themaId = document.body.getAttribute("data-thema") || location.pathname;
+    var tabs = artikel.querySelector(".tabs");
+    var teile = tabs
+      ? Array.prototype.slice.call(tabs.querySelectorAll(":scope > section.tab"))
+      : Array.prototype.slice.call(artikel.querySelectorAll(".erklaerung"));
+
+    /* --- 2. Aufgaben abhaken ------------------------------------------ */
+    function lies() {
+      try { return JSON.parse(localStorage.getItem("geloest") || "{}") || {}; }
+      catch (e) { return {}; }
+    }
+    function schreib(liste) {
+      var alle = lies();
+      if (liste.length) alle[themaId] = liste; else delete alle[themaId];
+      try { localStorage.setItem("geloest", JSON.stringify(alle)); } catch (e) {}
+    }
+    function aufgabenTitel(a, nr) {
+      var h = a.querySelector("h3");
+      if (!h) return "Aufgabe " + nr;
+      var kopie = h.cloneNode(true);
+      kopie.querySelectorAll(".schwierigkeit, .abschnitt-link").forEach(function (b) { b.remove(); });
+      return kopie.textContent.replace(/\s+/g, " ").trim();
+    }
+    var aufgaben = Array.prototype.slice.call(artikel.querySelectorAll(".aufgabe"));
+    var geloest = (lies()[themaId] || []).slice();
+    var reiterAufgaben = document.querySelector('.tab-knopf[data-ziel="aufgaben"]');
+    var zaehler = null;
+    if (reiterAufgaben && aufgaben.length) {
+      zaehler = el("span", "reiter-zaehler");
+      zaehler.setAttribute("aria-hidden", "true");
+      reiterAufgaben.append(zaehler);
+    }
+    function zaehlGeloest() {
+      return aufgaben.filter(function (a) { return a.classList.contains("ist-geloest"); }).length;
+    }
+    function zeigZaehler() {
+      if (!zaehler) return;
+      var n = zaehlGeloest();
+      zaehler.textContent = n ? n + "/" + aufgaben.length : "";
+      zaehler.hidden = !n;
+      reiterAufgaben.setAttribute("aria-label", "Aufgaben" + (n ? ", " + n + " von " + aufgaben.length + " gelöst" : ""));
+    }
+    aufgaben.forEach(function (a, i) {
+      var titel = aufgabenTitel(a, i + 1);
+      var knopf = el("button", "geloest-knopf");
+      knopf.type = "button";
+      var haken = el("span", "geloest-haken");
+      haken.setAttribute("aria-hidden", "true");
+      var text = el("span", "geloest-text");
+      knopf.append(haken, text);
+      function setze(an) {
+        a.classList.toggle("ist-geloest", an);
+        knopf.setAttribute("aria-pressed", an ? "true" : "false");
+        text.textContent = an ? "Gelöst" : "Als gelöst markieren";
+      }
+      setze(geloest.indexOf(titel) !== -1);
+      knopf.addEventListener("click", function () {
+        var an = !a.classList.contains("ist-geloest");
+        setze(an);
+        geloest = geloest.filter(function (t) { return t !== titel; });
+        if (an) geloest.push(titel);
+        schreib(geloest);
+        zeigZaehler();
+        zeigMeta();
+        if (an && zaehlGeloest() === aufgaben.length) meldung("Alle Aufgaben dieser Seite gelöst.");
+      });
+      a.append(knopf);
+    });
+    zeigZaehler();
+
+    /* --- 1. Infozeile ------------------------------------------------- */
+    var meta = el("div", "thema-meta");
+    var metaText = el("span", "thema-meta-text");
+    metaText.setAttribute("aria-live", "polite");
+    var drucken = el("button", "thema-drucken");
+    drucken.type = "button";
+    drucken.innerHTML = DRUCKER_SVG;
+    drucken.append(el("span", null, "Drucken / PDF"));
+    drucken.title = "Alle Teile der Seite untereinander drucken oder als PDF speichern";
+    drucken.setAttribute("aria-label", "Drucken / PDF");   /* am Handy ist nur das Zeichen sichtbar */
+    drucken.addEventListener("click", function () { window.print(); });
+    meta.append(metaText, drucken);
+    /* in der Lesespalte direkt über der Reiter-Leiste (bzw. über dem Text
+       der Erklärseite), damit sie so breit ist wie der Inhalt */
+    var spalte = tabs || artikel.querySelector(".erklaerung");
+    if (spalte) spalte.prepend(meta);
+
+    function lesezeit(s) {
+      var kopie = s.cloneNode(true);
+      kopie.querySelectorAll(".katex, figure.interaktiv, svg, .reiter-weiter, .geloest-knopf, script")
+        .forEach(function (x) { x.remove(); });
+      var text = kopie.textContent.replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, " ");
+      var worte = (text.match(/[A-Za-zÄÖÜäöüß0-9]+/g) || []).length;
+      var formeln = s.querySelectorAll(".katex-display").length ||
+        Math.floor((s.innerHTML.split("$$").length - 1) / 2);
+      var modelle = s.querySelectorAll("figure.interaktiv").length;
+      var tempo = s.id === "verstehen" || !tabs ? 170 : 120;   /* Wörter pro Minute */
+      return Math.max(1, Math.round(worte / tempo + formeln * 0.2 + modelle));
+    }
+    function aktiverTeil() {
+      return teile.filter(function (s) { return !s.hidden; })[0] || teile[0];
+    }
+    function zeigMeta() {
+      var s = aktiverTeil();
+      if (!s) { metaText.textContent = ""; return; }
+      var t;
+      if (s.id === "aufgaben") {
+        var n = s.querySelectorAll(".aufgabe").length, g = zaehlGeloest();
+        t = n + (n === 1 ? " Aufgabe" : " Aufgaben");
+        if (g === n && n) t = "Alle " + n + " Aufgaben gelöst";
+        else if (g) t += ", davon " + g + " gelöst";
+      } else if (s.id === "beispiele") {
+        var b = s.querySelectorAll(".beispiel").length;
+        t = (b ? b + (b === 1 ? " durchgerechnetes Beispiel · " : " durchgerechnete Beispiele · ") : "") +
+          "ca. " + lesezeit(s) + " Min.";
+      } else {
+        t = "ca. " + lesezeit(s) + " Min. Lesezeit";
+      }
+      metaText.textContent = t;
+    }
+    zeigMeta();
+    document.addEventListener("tabgewechselt", zeigMeta);
+    window.addEventListener("load", zeigMeta);   /* nach KaTeX genauer */
+
+    /* --- 5. Link auf Abschnitt ---------------------------------------- */
+    teile.forEach(function (s) {
+      Array.prototype.forEach.call(s.querySelectorAll("h2, h3"), function (h, i) {
+        if (h.closest("figure, details, .reiter-weiter")) return;
+        /* gleiche ids wie die Seitenleiste (fuelle) sie vergibt */
+        if (!h.id) h.id = (s.id || "abschnitt") + "-" + (i + 1);
+        var a = el("a", "abschnitt-link", "#");
+        a.href = "#" + h.id;
+        a.setAttribute("aria-label", "Link auf diesen Abschnitt kopieren");
+        a.title = "Link auf diesen Abschnitt kopieren";
+        a.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          if (history.replaceState) history.replaceState(null, "", "#" + h.id);
+          kopiere(location.href.split("#")[0] + "#" + h.id, "Link auf den Abschnitt kopiert");
+        });
+        h.append(a);
+      });
+    });
+
+    /* --- 3. Druckansicht ---------------------------------------------- */
+    var vorDruck = null;
+    window.addEventListener("beforeprint", function () {
+      var html = document.documentElement;
+      vorDruck = { schema: html.getAttribute("data-theme"), zu: [] };
+      html.setAttribute("data-theme", "light");
+      Array.prototype.forEach.call(artikel.querySelectorAll("details:not([open])"), function (d) {
+        d.open = true;
+        vorDruck.zu.push(d);
+      });
+    });
+    window.addEventListener("afterprint", function () {
+      if (!vorDruck) return;
+      if (vorDruck.schema) document.documentElement.setAttribute("data-theme", vorDruck.schema);
+      vorDruck.zu.forEach(function (d) { d.open = false; });
+      vorDruck = null;
+    });
+  }
+
+  /* --- 4. Formeln als LaTeX kopieren (erst nach KaTeX) ---------------- */
+  function baueFormelKopieren() {
+    var artikel = document.querySelector("article.thema");
+    if (!artikel) return;
+    Array.prototype.forEach.call(artikel.querySelectorAll(".katex-display"), function (d) {
+      var quelle = d.querySelector('annotation[encoding="application/x-tex"]');
+      if (!quelle || d.querySelector(".formel-kopieren")) return;
+      var tex = quelle.textContent.trim();
+      var knopf = el("button", "formel-kopieren", "TeX");
+      knopf.type = "button";
+      knopf.setAttribute("aria-label", "Formel als LaTeX kopieren");
+      knopf.title = "Formel als LaTeX kopieren";
+      knopf.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        kopiere(tex, "LaTeX der Formel kopiert");
+      });
+      d.classList.add("mit-kopieren");
+      d.append(knopf);
+    });
   }
 
   /* ---------------------------------------------------------------------
@@ -1264,11 +1721,13 @@ function starteFormeln() {
     baueTabs();
     var leiste = baueSeitenleiste();
     baueThemenRahmen(leiste);
+    baueLernhilfen();
     if (Seite.baueUebersichten) Seite.baueUebersichten();
     baueFuss();
     if (Seite.baueEffekte) Seite.baueEffekte();
-    /* Formeln setzt KaTeX beim Laden – Tooltips erst danach anbringen */
-    if (document.readyState === "complete") baueFormelTipps();
-    else window.addEventListener("load", baueFormelTipps);
+    /* Formeln setzt KaTeX beim Laden – Tooltips und TeX-Knöpfe erst danach */
+    function nachFormeln() { baueFormelTipps(); baueFormelKopieren(); }
+    if (document.readyState === "complete") nachFormeln();
+    else window.addEventListener("load", nachFormeln);
   });
 })();

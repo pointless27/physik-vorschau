@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integration: Fläche und Stammfunktion</title>
+  <meta name="description" content="Wie man die Fläche unter einem Graphen berechnet, warum Integrieren das Gegenteil von Ableiten ist und wo Integrale in der Physik vorkommen.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "f": "die Funktion, deren Fläche gesucht ist",
+    "F": "eine Stammfunktion von f",
+    "a": "untere Grenze des Intervalls",
+    "b": "obere Grenze des Intervalls",
+    "x": "Variable, zum Beispiel eine Strecke oder eine Zeit",
+    "s": "Dehnung der Feder bzw. Weg; im Hauptsatz die Integrationsvariable; bei x^(−s) ein Exponent",
+    "c": "fester Startpunkt des Intervalls",
+    "n": "Anzahl der Stufen einer Treppe bzw. eine natürliche Zahl",
+    "v": "Geschwindigkeit",
+    "k": "Federkonstante",
+    "ξ": "eine Stelle im Intervall, deren Funktionswert den Mittelwert ergibt",
+    "t": "Zeit bzw. Integrationsvariable in der Substitution",
+    "I": "Intervall, über das integriert wird (bzw. Strom im Beispiel)",
+    "I_0": "Anfangsstromstärke",
+    "j": "Laufindex (Treppenstufen, Summanden der Taylorformel)",
+    "d": "rechte Grenze im Substitutionssatz",
+    "g": "zweite Funktion (Linearität, partielle Integration) bzw. innere Funktion der Substitution",
+    "u": "Hilfsvariable der Substitution bzw. Integrationsvariable",
+    "m": "Masse bzw. Minimum von f im Mittelwertsatz",
+    "M": "Masse eines Zentralkörpers bzw. Maximum von f im Mittelwertsatz",
+    "r": "Abstand vom Zentrum",
+    "T": "Zeitdauer bzw. obere Grenze eines Integrals",
+    "W": "Arbeit",
+    "Q": "elektrische Ladung",
+    "τ": "Zeitkonstante des Abklingens",
+    "φ": "Treppenfunktion, die f approximiert",
+    "φ_n": "Treppenfunktion der n-ten Approximation",
+    "α": "Faktor in der Linearität",
+    "ω": "Kreisfrequenz",
+    "π": "Kreiszahl",
+    "G": "Gravitationskonstante",
+    "e": "Eulersche Zahl (als Basis der Exponentialfunktion)",
+    "C": "beliebige Integrationskonstante",
+    "t_0": "Anfangszeitpunkt",
+    "t_1": "Anfangszeitpunkt der Bewegung",
+    "t_2": "Endzeitpunkt der Bewegung",
+    "f_n": "n-te Funktion einer Funktionenfolge",
+    "x_0": "Entwicklungspunkt bzw. feste Stelle",
+    "E_pot": "potentielle Energie",
+    "h": "kleine Verschiebung der oberen Grenze im Hauptsatz",
+    "ε": "beliebig kleiner Abstand zwischen Treppe und Kurve",
+    "β": "zweiter Faktor in der Linearität bzw. obere (Problem-)Grenze eines uneigentlichen Integrals"
+  }
+  </script>
+</head>
+<body data-thema="integration">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Integration: Fläche und Stammfunktion</h1>
+        <p class="untertitel">Wie man Wege, Arbeiten und Ladungen aus einer
+          veränderlichen Größe berechnet, und warum Integrieren das Gegenteil
+          des Ableitens ist.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Eine Feder ist gespannt. Je weiter man sie dehnt, desto stärker
+            zieht sie zurück. Die Federkraft wächst mit der Dehnung $s$, und
+            zwar genau so, dass sie für eine bestimmte Federkonstante $k$ den
+            Wert $F_{\text{Feder}}(s) = k\,s$ hat. Wie viel Arbeit steckt in
+            dieser Dehnung? Arbeit ist Kraft mal Weg, aber die Kraft ändert
+            sich ja die ganze Zeit. Eine einzige Multiplikation reicht also
+            nicht.</p>
+
+          <p>Man zeichnet die Kraft über der Dehnung. Die Kurve ist eine
+            schräge Gerade, und die gesuchte Arbeit ist die Fläche unter dieser
+            Geraden: ein rechtwinkliges Dreieck mit Grundseite $s$ und Höhe
+            $ks$. Für $k = 20\,\mathrm{N/m}$ und eine Dehnung von $0{,}10\,\mathrm{m}$
+            ergibt das $\tfrac12 \cdot 0{,}10\,\mathrm{m} \cdot 2\,\mathrm{N} = 0{,}10\,\mathrm{J}$.
+            Die Fläche unter einem Graphen ist also eine Arbeit, und das ist
+            die Grundidee der Integration.</p>
+
+          <p>Was, wenn die Kurve nicht aus geraden Stücken besteht? Dann
+            zerlegt man die Fläche in schmale Streifen. Abbildung 1 zeigt
+            eine Parabel. Darunter stehen Rechtecke, deren Höhe am linken
+            Rand des Streifens abgelesen wird. Die Treppe liegt unter der Kurve
+            und ist zu niedrig, weil die Kurve nach rechts steigt. Mit fünf
+            Stufen kommt man auf $0{,}24$ Flächeneinheiten, mit zwanzig auf
+            $0{,}309$ und mit hundert auf etwa $0{,}328$. Der richtige Wert
+            $\tfrac13$ ist der Grenzwert, dem sich immer feinere Treppen
+            annähern.</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+<svg class="abb" viewBox="0 0 250 200" role="img" aria-label="Parabel y gleich x Quadrat von 0 bis 1 mit einer Treppe aus 5 Rechtecken darunter, deren Höhe am linken Rand abgelesen wird. Summe der Rechtecke etwa 0,240.">
+<defs><marker id="pfeil-abb1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line class="achse" x1="24.4" y1="176.0" x2="249.0" y2="176.0" marker-end="url(#pfeil-abb1a)"/>
+<line class="achse" x1="34.0" y1="183.3" x2="34.0" y2="12.5" marker-end="url(#pfeil-abb1a)"/>
+<rect class="flaeche" x="72.4" y="170.2" width="38.4" height="5.8"/>
+<rect class="flaeche" x="110.8" y="152.6" width="38.4" height="23.4"/>
+<rect class="flaeche" x="149.2" y="123.4" width="38.4" height="52.6"/>
+<rect class="flaeche" x="187.6" y="82.6" width="38.4" height="93.4"/>
+<polyline class="kurve blau" points="34.0,176.0 40.0,175.9 48.4,175.2 59.2,173.5 72.4,170.2 85.6,165.5 98.8,159.4 109.6,153.4 119.2,147.3 132.4,137.7 143.2,128.8 156.4,116.7 168.4,104.5 178.0,93.9 187.6,82.6 198.4,69.0 210.4,52.8 226.0,30.0"/>
+<line class="hilfslinie" x1="226.0" y1="176.0" x2="226.0" y2="30.0"/>
+<text class="klein" x="30.0" y="192.0" text-anchor="middle">0</text>
+<text class="klein" x="226.0" y="192.0" text-anchor="middle">1</text>
+<text class="klein" x="26.0" y="34.0" text-anchor="end">1</text>
+<text class="klein" x="45.5" y="32.9">n = 5</text>
+<text class="klein blau" x="45.5" y="50.4">Summe 0,24</text>
+</svg>
+<svg class="abb" viewBox="0 0 250 200" role="img" aria-label="Parabel y gleich x Quadrat von 0 bis 1 mit einer Treppe aus 20 Rechtecken darunter, deren Höhe am linken Rand abgelesen wird. Summe der Rechtecke etwa 0,309.">
+<defs><marker id="pfeil-abb1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line class="achse" x1="24.4" y1="176.0" x2="249.0" y2="176.0" marker-end="url(#pfeil-abb1b)"/>
+<line class="achse" x1="34.0" y1="183.3" x2="34.0" y2="12.5" marker-end="url(#pfeil-abb1b)"/>
+<rect class="flaeche" x="43.6" y="175.6" width="9.6" height="0.4"/>
+<rect class="flaeche" x="53.2" y="174.5" width="9.6" height="1.5"/>
+<rect class="flaeche" x="62.8" y="172.7" width="9.6" height="3.3"/>
+<rect class="flaeche" x="72.4" y="170.2" width="9.6" height="5.8"/>
+<rect class="flaeche" x="82.0" y="166.9" width="9.6" height="9.1"/>
+<rect class="flaeche" x="91.6" y="162.9" width="9.6" height="13.1"/>
+<rect class="flaeche" x="101.2" y="158.1" width="9.6" height="17.9"/>
+<rect class="flaeche" x="110.8" y="152.6" width="9.6" height="23.4"/>
+<rect class="flaeche" x="120.4" y="146.4" width="9.6" height="29.6"/>
+<rect class="flaeche" x="130.0" y="139.5" width="9.6" height="36.5"/>
+<rect class="flaeche" x="139.6" y="131.8" width="9.6" height="44.2"/>
+<rect class="flaeche" x="149.2" y="123.4" width="9.6" height="52.6"/>
+<rect class="flaeche" x="158.8" y="114.3" width="9.6" height="61.7"/>
+<rect class="flaeche" x="168.4" y="104.5" width="9.6" height="71.5"/>
+<rect class="flaeche" x="178.0" y="93.9" width="9.6" height="82.1"/>
+<rect class="flaeche" x="187.6" y="82.6" width="9.6" height="93.4"/>
+<rect class="flaeche" x="197.2" y="70.5" width="9.6" height="105.5"/>
+<rect class="flaeche" x="206.8" y="57.7" width="9.6" height="118.3"/>
+<rect class="flaeche" x="216.4" y="44.2" width="9.6" height="131.8"/>
+<polyline class="kurve blau" points="34.0,176.0 40.0,175.9 48.4,175.2 59.2,173.5 72.4,170.2 85.6,165.5 98.8,159.4 109.6,153.4 119.2,147.3 132.4,137.7 143.2,128.8 156.4,116.7 168.4,104.5 178.0,93.9 187.6,82.6 198.4,69.0 210.4,52.8 226.0,30.0"/>
+<line class="hilfslinie" x1="226.0" y1="176.0" x2="226.0" y2="30.0"/>
+<text class="klein" x="30.0" y="192.0" text-anchor="middle">0</text>
+<text class="klein" x="226.0" y="192.0" text-anchor="middle">1</text>
+<text class="klein" x="26.0" y="34.0" text-anchor="end">1</text>
+<text class="klein" x="45.5" y="32.9">n = 20</text>
+<text class="klein blau" x="45.5" y="50.4">Summe 0,309</text>
+</svg>
+</div>
+<figcaption>Abb. 1: Die Parabel $f(x) = x^2$ auf $[0,1]$ mit einer
+              Treppe aus fünf (links) und zwanzig Rechtecken (rechts). Die
+              Treppe liegt unter der Kurve, ihre Fläche ist also zu klein. Je
+              schmaler die Stufen, desto kleiner die Lücken zwischen
+              Treppe und Kurve, und die Summe wächst von unten gegen
+              $\tfrac13$.</figcaption>
+          </figure>
+
+          <p>Das Ergebnis lässt sich in einer Formel festhalten. Das Symbol
+            $\int$ ist ein langgezogenes S wie Summe, $\mathrm{d}x$ steht für
+            die unendlich schmalen Streifen.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \int_a^b f(x)\,\mathrm{d}x $$
+              <p><strong>Bestimmtes Integral.</strong> Die Fläche zwischen dem
+                Graphen von $f$ und der $x$-Achse von $a$ bis $b$. Oberhalb der
+                Achse zählt sie positiv, unterhalb negativ.</p>
+            </div>
+          </div>
+
+          <p>Der zweite Schritt ist die Verbindung zum Ableiten, und sie
+            überrascht. Man kann die Fläche bis zu einer Stelle $x$ wachsen
+            lassen und fragt, wie schnell sie wächst. Die Antwort ist die
+            Höhe der Kurve an dieser Stelle: Wenn der Graph bei $x$ den Wert
+            $f(x)$ hat, wächst die Fläche dort mit der Rate $f(x)$. Die
+            Flächenfunktion ist also eine Funktion, deren Ableitung $f$ ist.
+            Integrieren und Ableiten heben sich gegenseitig auf.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \frac{\mathrm{d}}{\mathrm{d}x}\int_c^x f(s)\,\mathrm{d}s = f(x) $$
+              <p><strong>Hauptsatz.</strong> Eine Fläche bis $x$ hat als Ableitung
+                genau die Höhe des Graphen an der Stelle $x$.</p>
+            </div>
+            <div class="formel-zeile">
+              $$ \int_a^b f(x)\,\mathrm{d}x = F(b) - F(a) $$
+              <p><strong>Rechnen mit der Stammfunktion.</strong> Gibt es eine
+                Funktion $F$, die nach $x$ abgeleitet $f$ ergibt, so ist die
+                Fläche die Differenz ihrer Werte an den Grenzen.</p>
+            </div>
+          </div>
+
+          <p>Damit ist die Integralrechnung im Kern ein Rückwärtsrechnen der
+            Ableitung. Auf dem Papier sieht das ganz anders aus als das
+            Ableiten, und das ist der Grund, weshalb Integrieren eine eigene
+            Kunst ist.</p>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li>Die Arbeit einer veränderlichen Kraft ist das Integral
+                $W = \int F\,\mathrm{d}s$ (<a href="../mechanik/arbeit-leistung.html">Arbeit und Leistung</a>).
+                Bei einer Feder ist das genau die Dreiecksfläche von oben.</li>
+              <li>Aus der Geschwindigkeit wird der Weg, indem man $s = \int v\,\mathrm{d}t$
+                bildet (<a href="../mechanik/bewegung-1d.html">Bewegung in einer Dimension</a>).</li>
+              <li>Der Effektivwert einer Wechselspannung ist der Mittelwert
+                eines Quadrats, also ein Integral geteilt durch die Periode
+                (<a href="../elektrodynamik/wechselstrom.html">Wechselstrom</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Ein Integral misst eine Fläche, die man aus unendlich vielen
+              schmalen Streifen zusammensetzt. Es ist das Gegenteil des
+              Ableitens: Eine Stammfunktion ist eine Funktion, die sich beim
+              Ableiten auf die gegebene Kurve zurückverwandelt.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="treppen">Vom Rechteck zur Fläche</h2>
+          <p>Ein Intervall $I = [a,b]$ mit $a \lt b$ wird durch Zerlegungspunkte
+            $a = x_0 \lt x_1 \lt \dots \lt x_n = b$ in Teilintervalle geteilt. Eine
+            <strong>Treppenfunktion</strong> $\varphi$ ist auf jedem offenen
+            Teilintervall $(x_{j-1}, x_j)$ konstant gleich $c_j$. Ihre Werte an
+            den Zerlegungspunkten selbst spielen keine Rolle. Ihr Integral ist
+            die Summe der Rechtecke mit Vorzeichen:</p>
+          $$ \int_I \varphi = \sum_{j=1}^{n} c_j\,(x_j - x_{j-1}). $$
+          <p>Diese Zahl hängt nicht davon ab, welche passende Zerlegung man
+            nimmt. Fügt man einen Teilungspunkt hinzu, zerfällt ein Rechteck in
+            zwei mit derselben Gesamtfläche, und zwei verschiedene Zerlegungen
+            vergleicht man über ihre gemeinsame Verfeinerung. Linearität,
+            Monotonie und die <strong>Standardabschätzung</strong>
+            $\left|\int_I \varphi\right| \le (b-a)\,\sup_I|\varphi|$ liest man
+            direkt an der Summe ab.</p>
+
+          <h2 id="regelintegral">Das Regelintegral</h2>
+          <p>Eine Funktion $f : I \to \mathbb{R}$ (oder $\mathbb{C}$) heißt
+            <strong>sprungstetig</strong> oder Regelfunktion, wenn sie in jedem
+            Punkt von $[a,b)$ einen rechtsseitigen und in jedem Punkt von
+            $(a,b]$ einen linksseitigen Grenzwert hat. Die beiden müssen nicht
+            übereinstimmen, Sprünge sind also erlaubt. Stetige Funktionen,
+            monotone Funktionen und Treppenfunktionen sind sprungstetig, und
+            jede sprungstetige Funktion ist beschränkt.</p>
+
+          <p>Der zentrale Schritt ist der <strong>Approximationssatz</strong>:
+            $f$ ist genau dann sprungstetig, wenn es Treppenfunktionen
+            $\varphi_n$ gibt, die gleichmäßig gegen $f$ konvergieren, also
+            $\sup_I |\varphi_n - f| \to 0$. Anschaulich liegt die Treppe dann
+            überall höchstens $\varepsilon$ neben der Kurve. Die Integrale einer
+            solchen Treppenfolge bilden eine Cauchy-Folge, denn nach der
+            Standardabschätzung gilt</p>
+          $$ \left|\int_I \varphi_n - \int_I \varphi_m\right| \le (b-a)\,\sup_I |\varphi_n - \varphi_m|. $$
+          <p>Der Grenzwert hängt nicht von der gewählten Treppenfolge ab: Zwei
+            solche Folgen kann man abwechselnd zu einer einzigen verschränken,
+            die ebenfalls gleichmäßig konvergiert. Das rechtfertigt die
+            Definition.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Regelintegral</span>
+            $$ \int_a^b f(x)\,\mathrm{d}x := \lim_{n\to\infty} \int_a^b \varphi_n(x)\,\mathrm{d}x
+               \quad\text{für Treppenfunktionen } \varphi_n \to f \text{ gleichmäßig.} $$
+            <p>Stetige, monotone und stückweise stetige Funktionen auf $[a,b]$
+              sind integrierbar.</p>
+          </div>
+
+          <p>Jede Treppenfunktion hat nur endlich viele Sprünge, und der
+            gleichmäßige Grenzwert stetiger Funktionen ist stetig. Deshalb hat
+            eine sprungstetige Funktion höchstens abzählbar viele
+            Unstetigkeitsstellen. Die Dirichlet-Funktion (1 auf den rationalen,
+            0 auf den irrationalen Zahlen) ist nirgends stetig und daher nicht
+            regelintegrierbar. Das Riemann- und das Lebesgue-Integral umfassen
+            größere Klassen von Funktionen. Für alle Funktionen, die in der
+            Physik praktisch vorkommen, liefern die drei Begriffe denselben
+            Wert.</p>
+
+          <h2 id="rechenregeln">Rechenregeln und Mittelwertsatz</h2>
+          <p>Aus den Treppenfunktionen übertragen sich über den gleichmäßigen
+            Grenzwert die Regeln, die man ständig braucht:</p>
+          <ul>
+            <li><strong>Linearität:</strong> $\int_I (\alpha f + \beta g) = \alpha \int_I f + \beta \int_I g$.</li>
+            <li><strong>Monotonie:</strong> aus $f \le g$ folgt $\int_I f \le \int_I g$.</li>
+            <li><strong>Dreiecksungleichung und Standardabschätzung:</strong> $\left|\int_a^b f\right| \le \int_a^b |f| \le (b-a)\,\sup_{I}|f|$.</li>
+            <li><strong>Intervalladditivität:</strong> $\int_a^b f = \int_a^c f + \int_c^b f$ für alle $c \in I$.
+              Außerdem setzt man $\int_c^c f := 0$ und $\int_d^c f := -\int_c^d f$ für $c \lt d$.</li>
+          </ul>
+
+          <p>Der <strong>Mittelwertsatz der Integralrechnung</strong> sagt: Ist $f$
+            stetig auf $[a,b]$, so gibt es eine Stelle $\xi \in [a,b]$ mit</p>
+          $$ \int_a^b f(x)\,\mathrm{d}x = f(\xi)\,(b-a). $$
+          <p>Beweis: $f$ nimmt auf $[a,b]$ ein Minimum $m$ und ein Maximum $M$
+            an. Aus der Monotonie folgt $m\,(b-a) \le \int_a^b f \le M\,(b-a)$,
+            der Mittelwert $\frac{1}{b-a}\int_a^b f$ liegt also zwischen $m$ und
+            $M$. Nach dem Zwischenwertsatz nimmt $f$ diesen Wert an einer Stelle
+            $\xi$ an. Diese Stelle lässt sich meist nicht explizit angeben, und
+            sie muss nicht eindeutig sein (Abb. 2).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 460 215" role="img" aria-label="Eine Kurve f über dem Intervall von a bis b mit getönter Fläche darunter. Ein gestricheltes Rechteck gleicher Fläche hat die Höhe f von xi; die Kurve erreicht diese Höhe an zwei Stellen xi eins und xi zwei.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line class="achse" x1="37.8" y1="190.0" x2="405.7" y2="190.0" marker-end="url(#pfeil-abb2)"/>
+<line class="achse" x1="50.0" y1="197.8" x2="50.0" y2="20.1" marker-end="url(#pfeil-abb2)"/>
+<polygon class="flaeche" points="50.0,190.0 50.0,131.8 70.0,114.7 86.0,101.5 98.0,92.1 110.0,83.2 122.0,75.0 138.0,65.3 150.0,59.1 158.0,55.5 166.0,52.4 174.0,49.8 186.0,46.8 194.0,45.5 202.0,44.7 210.0,44.4 218.0,44.7 226.0,45.5 234.0,46.8 246.0,49.8 254.0,52.4 262.0,55.5 270.0,59.1 282.0,65.3 298.0,75.0 310.0,83.2 322.0,92.1 334.0,101.5 350.0,114.7 370.0,131.8 370.0,190.0"/>
+<rect class="hilfslinie kupfer" x="50.0" y="76.2" width="320.0" height="113.8"/>
+<polyline class="kurve blau" points="50.0,131.8 72.0,113.0 96.0,93.6 110.0,83.2 120.0,76.3 138.0,65.3 150.0,59.1 158.0,55.5 166.0,52.4 176.0,49.2 188.0,46.4 198.0,45.0 208.0,44.4 224.0,45.2 232.0,46.4 244.0,49.2 252.0,51.7 262.0,55.5 270.0,59.1 280.0,64.2 292.0,71.2 300.0,76.3 310.0,83.2 324.0,93.6 348.0,113.0 370.0,131.8"/>
+<line class="hilfslinie" x1="120.3" y1="190.0" x2="120.3" y2="76.2"/>
+<circle class="punkt kupfer" cx="120.3" cy="76.2" r="3.6"/>
+<line class="hilfslinie" x1="299.7" y1="190.0" x2="299.7" y2="76.2"/>
+<circle class="punkt kupfer" cx="299.7" cy="76.2" r="3.6"/>
+<text class="klein" x="120.3" y="206.0" text-anchor="middle">ξ₁</text>
+<text class="klein" x="299.7" y="206.0" text-anchor="middle">ξ₂</text>
+<text class="klein" x="50.0" y="206.0" text-anchor="middle">a</text>
+<text class="klein" x="370.0" y="206.0" text-anchor="middle">b</text>
+<text class="klein kupfer" x="378.0" y="80.2">Höhe f(ξ)</text>
+<text class="klein blau" x="210.0" y="38.4" text-anchor="middle">f</text>
+</svg>
+<figcaption>Abb. 2: Mittelwertsatz für $f(x) = 0{,}6 + 0{,}9\sin x$
+              auf $[0,\pi]$. Das gestrichelte rote Rechteck hat dieselbe Fläche
+              wie die getönte Fläche unter der Kurve. Seine Höhe
+              $f(\xi) \approx 1{,}17$ erreicht die Kurve an zwei
+              Stellen.</figcaption>
+          </figure>
+
+          <div class="alltag">
+            <span class="titel">Aus der Physik</span>
+            <p>Der zeitliche Mittelwert einer Größe über die Dauer $T$ ist
+              $\bar f = \frac1T \int_0^T f(t)\,\mathrm{d}t$. Eine Temperatur, die
+              über den Tag schwankt, hat so einen eindeutigen Tagesmittelwert, und
+              der Mittelwertsatz garantiert einen Zeitpunkt $\xi$, an dem die
+              Temperatur genau diesen Wert hatte. Bei Wechselstrom mittelt man
+              auf dieselbe Weise das Quadrat der Stromstärke und erhält den
+              Effektivwert (<a href="../elektrodynamik/wechselstrom.html">Wechselstrom</a>).</p>
+          </div>
+
+          <h2 id="hauptsatz">Der Hauptsatz</h2>
+          <p>Sei $f$ stetig auf $I$ und $c \in I$ fest. Man betrachtet die
+            Flächenfunktion $F_c(x) := \int_c^x f(s)\,\mathrm{d}s$, also die
+            Fläche unter dem Graphen von $c$ bis zur variablen Grenze $x$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Hauptsatz der Differential- und Integralrechnung</span>
+            <p>Sei $f$ stetig auf $I$ und $c \in I$.</p>
+            <p>(a) $F_c(x) = \int_c^x f(s)\,\mathrm{d}s$ ist differenzierbar mit $F_c' = f$.</p>
+            <p>(b) Ist $\varphi$ differenzierbar mit $\varphi' = f$, so gilt
+              $\varphi(x) = \varphi(c) + \int_c^x f(s)\,\mathrm{d}s$.</p>
+          </div>
+
+          <p>Beweis von (a): Nach der Intervalladditivität ist
+            $F_c(x+h) - F_c(x) = \int_x^{x+h} f(s)\,\mathrm{d}s$, das ist der
+            schmale Streifen in Abb. 3. Zieht man
+            $h\,f(x) = \int_x^{x+h} f(x)\,\mathrm{d}s$ ab, liefert die
+            Standardabschätzung</p>
+          $$ \left|\frac{F_c(x+h) - F_c(x)}{h} - f(x)\right|
+             = \frac{1}{|h|}\left|\int_x^{x+h} \bigl(f(s) - f(x)\bigr)\,\mathrm{d}s\right|
+             \le \sup_{|s-x|\le|h|} |f(s) - f(x)|. $$
+          <p>Weil $f$ in $x$ stetig ist, geht die rechte Seite für $h \to 0$
+            gegen null. Für (b) hat die Differenz $\varphi - F_c$ die Ableitung
+            null. Nach dem Mittelwertsatz der Differentialrechnung ist sie
+            konstant, und bei $x = c$ hat sie den Wert $\varphi(c)$.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 420 215" role="img" aria-label="Kurve f mit blau getönter Fläche von c bis x, bezeichnet als F von x. Daneben ein schmaler roter Streifen von x bis x plus h, dessen Fläche ungefähr h mal f von x ist.">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line class="achse" x1="31.5" y1="190.0" x2="401.2" y2="190.0" marker-end="url(#pfeil-abb3)"/>
+<line class="achse" x1="40.0" y1="198.2" x2="40.0" y2="14.7" marker-end="url(#pfeil-abb3)"/>
+<polygon class="flaeche" points="82.5,190.0 82.5,95.4 108.2,77.6 122.2,68.4 140.9,57.3 157.3,48.9 173.7,42.2 180.7,39.9 190.0,37.4 197.0,36.0 206.4,34.6 218.1,33.9 229.8,34.2 241.5,35.6 255.5,38.4 269.5,42.6 269.5,190.0"/>
+<polygon class="flaeche kupfer" points="269.5,190.0 269.5,42.6 285.8,48.6 307.8,58.5 307.8,190.0"/>
+<polyline class="kurve blau" points="40.0,123.4 59.1,111.4 118.6,70.7 133.5,61.5 146.2,54.4 161.1,47.2 169.6,43.7 178.1,40.7 184.5,38.8 195.1,36.3 205.8,34.7 212.1,34.1 222.8,33.9 231.2,34.3 241.9,35.6 250.4,37.2 258.9,39.3 273.8,44.0 286.5,48.9 301.4,55.5 350.2,79.6 365.1,86.5 380.0,92.6"/>
+<line class="hilfslinie" x1="82.5" y1="190.0" x2="82.5" y2="95.4"/>
+<text class="klein" x="82.5" y="206.0" text-anchor="middle">c</text>
+<line class="hilfslinie" x1="269.5" y1="190.0" x2="269.5" y2="42.6"/>
+<text class="klein" x="269.5" y="206.0" text-anchor="middle">x</text>
+<line class="hilfslinie" x1="307.8" y1="190.0" x2="307.8" y2="58.5"/>
+<text class="klein" x="307.8" y="206.0" text-anchor="middle">x + h</text>
+<text class="blau" x="176.0" y="143.6" text-anchor="middle">F(x)</text>
+<text class="klein kupfer" x="313.8" y="46.5">Streifen ≈ h · f(x)</text>
+<text class="klein blau" x="52.8" y="40.5">f</text>
+</svg>
+<figcaption>Abb. 3: Die Idee des Hauptsatzes. Die blaue Fläche ist
+              $F(x) = \int_c^x f(s)\,\mathrm{d}s$. Wächst $x$ um $h$, kommt der
+              rote Streifen hinzu, und der ist ungefähr ein Rechteck der Breite
+              $h$ und der Höhe $f(x)$. Deshalb wächst die Fläche mit der Rate
+              $f(x)$.</figcaption>
+          </figure>
+
+          <p>Eine differenzierbare Funktion $F$ mit $F' = f$ heißt
+            <strong>Stammfunktion</strong> von $f$. Jede stetige Funktion hat eine,
+            nämlich $F_c$. Zwei Stammfunktionen unterscheiden sich nur um eine
+            Konstante, und daher gilt für jede Stammfunktion</p>
+          $$ \int_a^b f(x)\,\mathrm{d}x = F(b) - F(a) =: \bigl[F(x)\bigr]_a^b. $$
+          <p>Die Menge aller Stammfunktionen heißt <strong>unbestimmtes
+            Integral</strong> und wird $\int f(x)\,\mathrm{d}x = F(x) + C$
+            geschrieben, mit einer beliebigen Konstanten $C$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Warnung</span>
+            <p>Integrierbarkeit und Stammfunktion sind verschiedene Dinge. Die
+              Vorzeichenfunktion ($-1$ für $x \lt 0$, $1$ für $x \ge 0$) ist eine
+              Treppenfunktion und damit integrierbar, hat aber keine
+              Stammfunktion: Ableitungen nehmen jeden Zwischenwert an (Satz von
+              Darboux), diese Funktion lässt aber $0$ aus. Umgekehrt ist
+              $F(x) = x^{3/2}\sin(1/x)$ mit $F(0) = 0$ auf $[0,1]$
+              differenzierbar, aber $F'$ ist bei $0$ unbeschränkt und damit
+              nicht sprungstetig. Für stetiges $f$ gibt es immer beides.</p>
+          </div>
+
+          <div class="alltag">
+            <span class="titel">Aus der Physik</span>
+            <p>Teil (b) ist genau das, was man in der Kinematik tut: Kennt man
+              die Geschwindigkeit $v = \dot s$, so ist
+              $s(t) = s(t_0) + \int_{t_0}^{t} v(u)\,\mathrm{d}u$. Der Anfangsort
+              $s(t_0)$ spielt die Rolle der Integrationskonstanten. Ohne ihn liegt
+              nur fest, wie weit sich der Körper bewegt hat, nicht wo er ist
+              (<a href="../mechanik/bewegung-1d.html">Bewegung in einer Dimension</a>).</p>
+          </div>
+
+          <h2 id="grenzwert">Integral und Grenzwert vertauschen</h2>
+          <p>Konvergieren sprungstetige Funktionen $f_n$ auf $[a,b]$ gleichmäßig
+            gegen $f$, so ist $f$ wieder sprungstetig und</p>
+          $$ \lim_{n\to\infty}\int_a^b f_n(x)\,\mathrm{d}x = \int_a^b \lim_{n\to\infty} f_n(x)\,\mathrm{d}x. $$
+          <p>Der Beweis ist wieder die Standardabschätzung:
+            $\left|\int_a^b f_n - \int_a^b f\right| \le (b-a)\,\sup_I|f_n - f| \to 0$.
+            Bei nur punktweiser Konvergenz ist die Aussage falsch. Die Funktionen
+            $f_n(x) = 2n^2 x\,\mathrm{e}^{-n^2x^2}$ gehen auf $[0,1]$ an jeder
+            festen Stelle gegen $0$, ihre Integrale sind aber
+            $1 - \mathrm{e}^{-n^2} \to 1$. Die Fläche sammelt sich in einem
+            immer höheren und schmaleren Buckel nahe $x = 0$. Kombiniert man den
+            Satz mit dem Hauptsatz, folgt außerdem: Konvergieren die Ableitungen
+            $f_n'$ gleichmäßig und die Werte $f_n(x_0)$ an einer Stelle $x_0$,
+            so darf man Grenzwert und Ableitung vertauschen (mehr dazu auf der
+            Seite <a href="funktionenfolgen.html#vertauschen">Funktionenfolgen und Potenzreihen</a>).</p>
+
+          <h2 id="regeln">Integrationsregeln</h2>
+          <p>Beim Ableiten gibt es für jede Verknüpfung eine Regel, beim
+            Integrieren nicht. Schon $\mathrm{e}^{-x^2}$ hat keine Stammfunktion,
+            die sich aus den elementaren Funktionen zusammensetzen lässt. Die
+            beiden wichtigsten Werkzeuge sind die Produkt- und die Kettenregel,
+            rückwärts gelesen.</p>
+          <p><strong>Partielle Integration.</strong> Für stetig differenzierbare
+            $f, g$ gilt</p>
+          $$ \int_a^b f'(x)\,g(x)\,\mathrm{d}x = \bigl[f(x)\,g(x)\bigr]_a^b - \int_a^b f(x)\,g'(x)\,\mathrm{d}x. $$
+          <p>Sie folgt, wenn man den Hauptsatz auf $(fg)' = f'g + fg'$ anwendet.
+            Ein Trick, den man kennen sollte: Bei $\int_1^{\mathrm{e}} \ln x\,\mathrm{d}x$
+            wählt man $f' = 1$ und $g = \ln x$. Dann ist
+            $\int_1^{\mathrm{e}} \ln x\,\mathrm{d}x = \bigl[x\ln x\bigr]_1^{\mathrm{e}} - \int_1^{\mathrm{e}} 1\,\mathrm{d}x = \mathrm{e} - (\mathrm{e} - 1) = 1$.</p>
+
+          <p><strong>Substitution.</strong> Ist $f$ stetig und $g$ stetig
+            differenzierbar mit $g([c,d]) \subseteq [a,b]$, so gilt</p>
+          $$ \int_c^d f(g(t))\,g'(t)\,\mathrm{d}t = \int_{g(c)}^{g(d)} f(x)\,\mathrm{d}x. $$
+          <p>Beweis: Ist $F$ eine Stammfunktion von $f$, so ist nach der
+            Kettenregel $F \circ g$ eine Stammfunktion des linken Integranden, und
+            beide Seiten sind gleich $F(g(d)) - F(g(c))$. Die Merkregel
+            $\mathrm{d}x = g'(t)\,\mathrm{d}t$ ist nicht streng, führt aber zum
+            richtigen Ergebnis. Bei bestimmten Integralen müssen die Grenzen
+            mit umgerechnet werden. Beispiel mit $u = x^2$, also
+            $\mathrm{d}u = 2x\,\mathrm{d}x$:
+            $\int_0^2 x\,\mathrm{e}^{-x^2}\,\mathrm{d}x = \tfrac12\int_0^4 \mathrm{e}^{-u}\,\mathrm{d}u = \tfrac12\bigl(1 - \mathrm{e}^{-4}\bigr) \approx 0{,}491$.</p>
+
+          <div class="alltag">
+            <span class="titel">Aus der Physik</span>
+            <p>Der Arbeitssatz ist eine Substitution. Bewegt sich ein Körper der
+              Masse $m$ auf der Bahn $s(t)$ unter der Kraft $F = m\dot v$, so ist
+              mit $g = s$ und $\mathrm{d}s = v\,\mathrm{d}t$</p>
+            $$ W = \int_{s(t_1)}^{s(t_2)} F\,\mathrm{d}s = \int_{t_1}^{t_2} m\,\dot v(t)\,v(t)\,\mathrm{d}t
+                 = \tfrac12 m\,v(t_2)^2 - \tfrac12 m\,v(t_1)^2, $$
+            <p>denn $m\,\dot v\,v$ ist die Ableitung von $\tfrac12 m v^2$. Die
+              Arbeit ist also die Änderung der kinetischen Energie
+              (<a href="../mechanik/arbeit-leistung.html">Arbeit und Leistung</a>).</p>
+          </div>
+
+          <p>Wendet man partielle Integration wiederholt auf
+            $f(x) = f(x_0) + \int_{x_0}^x f'(t)\,\mathrm{d}t$ an, entsteht die
+            <strong>Taylorformel mit Integralrestglied</strong> für
+            $(n+1)$-mal stetig differenzierbares $f$:</p>
+          $$ f(x) = \sum_{j=0}^{n} \frac{f^{(j)}(x_0)}{j!}\,(x - x_0)^j
+             + \int_{x_0}^{x} \frac{(x-t)^n}{n!}\,f^{(n+1)}(t)\,\mathrm{d}t. $$
+          <p>Der Fall $n = 0$ ist genau der Hauptsatz. Das Restglied lässt sich
+            mit der Standardabschätzung begrenzen, und so erfährt man, wie gut
+            ein Taylorpolynom eine Funktion annähert.</p>
+
+          <h2 id="uneigentlich">Uneigentliche Integrale</h2>
+          <p>Ist der Integrationsbereich unbeschränkt oder der Integrand an einer
+            Grenze unbeschränkt, ist $f$ nur auf jedem kleineren Intervall
+            $[a,t]$ mit $t \lt \beta$ sprungstetig. Für $\beta \in \mathbb{R}$
+            oder $\beta = \infty$ setzt man dann</p>
+          $$ \int_a^\beta f(x)\,\mathrm{d}x := \lim_{t \nearrow \beta} \int_a^t f(x)\,\mathrm{d}x $$
+          <p>und nennt das Integral konvergent, wenn der Grenzwert existiert
+            (für eine Problemstelle am linken Rand entsprechend). Mit
+            $\int_1^t x^{-s}\,\mathrm{d}x = \frac{t^{1-s} - 1}{1-s}$ für
+            $s \ne 1$ und $\int_1^t x^{-1}\,\mathrm{d}x = \ln t$ erhält man die
+            beiden Vergleichsintegrale, an denen man sich immer orientiert.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke</span>
+            $$ \int_1^\infty \frac{\mathrm{d}x}{x^s} = \frac{1}{s-1} \ \ (s \gt 1), \qquad
+               \int_0^1 \frac{\mathrm{d}x}{x^s} = \frac{1}{1-s} \ \ (s \lt 1). $$
+            <p>Für alle anderen $s$ divergieren die beiden Integrale. Die Grenze
+              liegt jeweils bei $s = 1$.</p>
+          </div>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+<svg class="abb" viewBox="0 0 250 205" role="img" aria-label="Die Kurve 1/x² ab x gleich 1 mit getönter Fläche darunter. Fläche bis ∞: genau 1.">
+<defs><marker id="pfeil-abb4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line class="achse" x1="22.1" y1="168.0" x2="250.9" y2="168.0" marker-end="url(#pfeil-abb4a)"/>
+<line class="achse" x1="28.0" y1="174.7" x2="28.0" y2="16.8" marker-end="url(#pfeil-abb4a)"/>
+<polygon class="flaeche" points="57.7,168.0 57.7,56.0 59.9,71.1 64.4,93.4 66.6,101.7 71.1,114.7 75.5,124.2 77.8,128.1 82.2,134.4 88.9,141.3 95.6,146.4 102.3,150.1 106.7,152.1 111.2,153.7 122.3,156.9 135.7,159.5 149.1,161.3 175.8,163.5 202.6,164.8 236.0,165.7 236.0,168.0"/>
+<polyline class="kurve blau" points="54.9,31.6 57.2,52.4 60.7,75.7 64.2,92.6 66.5,101.4 68.9,108.8 72.3,117.7 75.8,124.8 78.1,128.7 81.6,133.6 85.1,137.7 88.6,141.1 93.2,144.8 99.0,148.4 104.8,151.3 114.1,154.7 126.9,157.9 139.7,160.1 155.9,162.0 175.6,163.5 208.1,165.0 236.0,165.7"/>
+<line class="hilfslinie" x1="57.7" y1="168.0" x2="57.7" y2="56.0"/>
+<text class="klein" x="57.7" y="184.0" text-anchor="middle">1</text>
+<text class="klein" x="22.0" y="60.0" text-anchor="end">1</text>
+<text class="klein blau" x="87.4" y="47.0">f(x) = 1/x²</text>
+<text class="klein" x="236.0" y="198.0" text-anchor="end">Fläche bis ∞: genau 1</text>
+</svg>
+<svg class="abb" viewBox="0 0 250 205" role="img" aria-label="Die Kurve 1/x ab x gleich 1 mit getönter Fläche darunter. Fläche bis t: ln t, wächst ohne Grenze.">
+<defs><marker id="pfeil-abb4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line class="achse" x1="22.1" y1="168.0" x2="250.9" y2="168.0" marker-end="url(#pfeil-abb4b)"/>
+<line class="achse" x1="28.0" y1="174.7" x2="28.0" y2="16.8" marker-end="url(#pfeil-abb4b)"/>
+<polygon class="flaeche kupfer" points="57.7,168.0 57.7,56.0 62.2,70.6 66.6,81.8 71.1,90.8 75.5,98.0 82.2,106.6 88.9,113.4 95.6,118.8 102.3,123.2 113.4,129.0 120.1,131.9 129.0,135.1 144.6,139.5 155.8,142.0 171.4,144.8 189.2,147.4 211.5,149.9 236.0,152.0 236.0,168.0"/>
+<polyline class="kurve kupfer" points="51.4,26.1 54.9,44.4 58.4,58.6 60.7,66.3 64.2,76.1 70.0,88.8 75.8,98.4 82.8,107.3 90.9,115.1 99.0,121.2 109.5,127.2 122.2,132.7 137.3,137.6 152.4,141.3 175.6,145.5 188.4,147.3 210.5,149.8 236.0,152.0"/>
+<line class="hilfslinie" x1="57.7" y1="168.0" x2="57.7" y2="56.0"/>
+<text class="klein" x="57.7" y="184.0" text-anchor="middle">1</text>
+<text class="klein" x="22.0" y="60.0" text-anchor="end">1</text>
+<text class="klein kupfer" x="87.4" y="47.0">f(x) = 1/x</text>
+<text class="klein" x="236.0" y="198.0" text-anchor="end">Fläche bis t: ln t, wächst ohne Grenze</text>
+</svg>
+</div>
+<figcaption>Abb. 4: Unter $1/x^2$ (links) hat der unendlich lange
+              Bereich ab $x = 1$ die endliche Fläche $1$. Unter $1/x$ (rechts)
+              wächst die Fläche bis $t$ wie $\ln t$ über jede Grenze, obwohl
+              auch diese Kurve gegen null geht. Gezeichnet ist jeweils nur das
+              Stück bis $x = 7$.</figcaption>
+          </figure>
+
+          <p>Ist ein Integral an beiden Enden uneigentlich, zerlegt man es an
+            einer Stelle $c$ und verlangt, dass beide Teile einzeln konvergieren.
+            Vorsicht: $\int_{-\infty}^{\infty} f$ ist nicht dasselbe wie
+            $\lim_{t\to\infty}\int_{-t}^{t} f$ (der Cauchy-Hauptwert). Für
+            $f(x) = x$ ist $\int_{-t}^{t} x\,\mathrm{d}x = 0$ für jedes $t$, aber
+            $\int_{-t}^{t+1} x\,\mathrm{d}x = t + \tfrac12$ wächst über alle
+            Grenzen. Das Integral über ganz $\mathbb{R}$ existiert also nicht.</p>
+
+          <p>Wie bei Reihen gibt es ein <strong>Cauchy-Kriterium</strong>:
+            $\int_a^\beta f$ konvergiert genau dann, wenn $\left|\int_u^v f\right|$
+            beliebig klein wird, sobald $u$ und $v$ nahe genug an $\beta$ liegen.
+            Daraus folgt, dass absolut konvergente Integrale (solche mit
+            konvergentem $\int |f|$) konvergieren. In der Praxis prüft man mit dem
+            <strong>Majorantenkriterium</strong>: Gilt $|f| \le g$ und
+            konvergiert $\int g$, so konvergiert $\int f$ absolut. Umgekehrt
+            divergiert $\int f$, wenn $f \ge g \ge 0$ gilt und $\int g$
+            divergiert (Minorantenkriterium). So konvergiert
+            $\int_1^\infty \frac{\mathrm{d}x}{x^2 + 3}$, weil der Integrand
+            kleiner als $1/x^2$ ist.</p>
+
+          <p>Konvergenz ohne absolute Konvergenz gibt es auch hier, genau wie
+            bei der <a href="folgen-reihen.html">alternierenden harmonischen
+            Reihe</a>: $\int_0^\infty \frac{\sin x}{x}\,\mathrm{d}x$ konvergiert
+            (der Wert ist $\tfrac{\pi}{2}$), $\int_0^\infty \frac{|\sin x|}{x}\,\mathrm{d}x$
+            dagegen nicht. Außerdem folgt aus der Konvergenz von $\int f$ nicht
+            die von $\int f^2$: $\int_0^1 x^{-1/2}\,\mathrm{d}x = 2$ konvergiert,
+            $\int_0^1 x^{-1}\,\mathrm{d}x$ nicht.</p>
+
+          <div class="alltag">
+            <span class="titel">Aus der Physik</span>
+            <p>Um eine Masse $m$ aus dem Abstand $r$ von einem Zentralkörper der
+              Masse $M$ ganz aus dessen Schwerefeld zu bringen, muss man gegen die
+              Anziehung $GMm/x^2$ die Arbeit</p>
+            $$ W = \int_r^\infty \frac{GMm}{x^2}\,\mathrm{d}x = \frac{GMm}{r} $$
+            <p>aufwenden. Das ist der Fall $s = 2 \gt 1$ von oben: Obwohl der Weg
+              unendlich lang ist, bleibt die Arbeit endlich, und deshalb gibt es
+              eine Fluchtgeschwindigkeit. Mit dem Nullpunkt im Unendlichen ist die
+              potentielle Energie im Abstand $r$ daher $E_\text{pot} = -GMm/r$
+              (<a href="../mechanik/gravitation.html">Newtonsches Gravitationsgesetz</a>).</p>
+          </div>
+
+          <h2 id="gamma">Die Gamma-Funktion</h2>
+          <p>Für $x \gt 0$ konvergiert das an beiden Enden uneigentliche Integral</p>
+          $$ \Gamma(x) := \int_0^\infty \mathrm{e}^{-t}\,t^{x-1}\,\mathrm{d}t. $$
+          <p>Bei $t \to 0$ verhält sich der Integrand wie $t^{x-1} = 1/t^{1-x}$,
+            und das ist nach dem Merkkasten oben integrierbar, weil
+            $1 - x \lt 1$. Bei $t \to \infty$ geht $\mathrm{e}^{-t}\,t^{x+1}$ gegen
+            null, der Integrand ist also schließlich kleiner als $1/t^2$.
+            Partielle Integration, bei der $t^x$ abgeleitet und $\mathrm{e}^{-t}$
+            integriert wird, ergibt $\Gamma(x+1) = x\,\Gamma(x)$, denn die
+            Randterme $\bigl[-t^x\,\mathrm{e}^{-t}\bigr]_0^\infty$ verschwinden.
+            Mit $\Gamma(1) = \int_0^\infty \mathrm{e}^{-t}\,\mathrm{d}t = 1$ folgt
+            durch Induktion:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Gamma-Funktion</span>
+            $$ \Gamma(x+1) = x\,\Gamma(x), \qquad \Gamma(n+1) = n! \quad (n \in \mathbb{N}_0). $$
+            <p>Die Gamma-Funktion setzt die Fakultät auf alle positiven reellen
+              Zahlen fort.</p>
+          </div>
+
+          <p>Ein bekannter nicht ganzzahliger Wert ist
+            $\Gamma(\tfrac12) = \sqrt{\pi}$. Er folgt mit der Substitution
+            $t = u^2$ aus dem Gauß-Integral
+            $\int_{-\infty}^{\infty} \mathrm{e}^{-u^2}\,\mathrm{d}u = \sqrt{\pi}$.</p>
+
+          <div class="alltag">
+            <span class="titel">Aus der Physik</span>
+            <p>Integrale der Form $\int_0^\infty t^n\,\mathrm{e}^{-t/\tau}\,\mathrm{d}t$
+              tauchen überall auf, wo etwas exponentiell abklingt. Mit der
+              Substitution $t = \tau u$ werden sie zu
+              $\tau^{n+1}\,\Gamma(n+1) = n!\,\tau^{n+1}$. Beim radioaktiven Zerfall
+              hat die Lebensdauer eines Kerns die Wahrscheinlichkeitsdichte
+              $\frac1\tau\,\mathrm{e}^{-t/\tau}$. Die mittlere Lebensdauer ist
+              daher $\frac1\tau \cdot 1!\,\tau^2 = \tau$
+              (<a href="../kernphysik/radioaktiver-zerfall.html">Radioaktiver Zerfall</a>).</p>
+          </div>
+
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Weg aus der Geschwindigkeit</h3>
+            <p>Ein Wagen fährt auf einer Geraden mit der Geschwindigkeit
+              $v(t) = (4t - t^2)\,\mathrm{m/s}$, wobei $t$ in Sekunden gezählt
+              wird. Das gilt für $0 \le t \le 4\,\mathrm{s}$.
+              <strong>Gegeben:</strong> $v(t)$ für $0 \le t \le 4\,\mathrm{s}$.
+              <strong>Gesucht:</strong> der zurückgelegte Weg $s$.</p>
+            <p><strong>Schritt 1:</strong> Der Weg ist das Integral der Geschwindigkeit,</p>
+            $$ s = \int_0^{4\,\mathrm{s}} (4t - t^2)\,\mathrm{m/s}\;\mathrm{d}t. $$
+            <p><strong>Schritt 2:</strong> Stammfunktion bilden. Für
+              $\int 4t\,\mathrm{d}t$ ist die Stammfunktion $2t^2$, für
+              $\int t^2\,\mathrm{d}t$ ist sie $\tfrac13 t^3$. Also</p>
+            $$ F(t) = 2t^2 - \tfrac13 t^3 \quad \text{(in m)}. $$
+            <p><strong>Schritt 3:</strong> Grenzen einsetzen.
+              $F(4\,\mathrm{s}) = 2 \cdot 16 - \tfrac{64}{3} = 32 - 21{,}33 = 10{,}67\,\mathrm{m}$
+              und $F(0) = 0$. Also $s = 10{,}67\,\mathrm{m}$.</p>
+            <p><strong>Einheitencheck:</strong> $\mathrm{m/s} \cdot \mathrm{s} = \mathrm{m}$. Die Einheit stimmt.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die mittlere Geschwindigkeit ist
+              $10{,}67\,\mathrm{m} / 4\,\mathrm{s} = 2{,}67\,\mathrm{m/s}$. Die
+              Geschwindigkeit steigt bis zu $v(2\,\mathrm{s}) = 4\,\mathrm{m/s}$
+              und fällt bei $4\,\mathrm{s}$ wieder auf $0$. Ein Mittelwert von
+              $2{,}67\,\mathrm{m/s}$ liegt zwischen null und dem Maximum, also
+              passt das Ergebnis.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Ladung aus einem abklingenden Strom</h3>
+            <p><strong>Gegeben:</strong> Ein Entladestrom nimmt ab, mit
+              $I(t) = I_0\,\mathrm{e}^{-t/\tau}$, $I_0 = 2\,\mathrm{A}$ und
+              $\tau = 0{,}5\,\mathrm{s}$. <strong>Gesucht:</strong> die gesamte
+              Ladung $Q = \int_0^\infty I(t)\,\mathrm{d}t$.</p>
+            <p><strong>Schritt 1:</strong> Die Integrationsgrenze $\infty$ macht
+              das Integral uneigentlich. Man rechnet mit einer oberen Grenze $T$
+              und lässt $T$ gegen unendlich gehen:</p>
+            $$ Q = \lim_{T\to\infty} \int_0^T I_0\,\mathrm{e}^{-t/\tau}\,\mathrm{d}t. $$
+            <p><strong>Schritt 2:</strong> Stammfunktion von $\mathrm{e}^{-t/\tau}$
+              ist $-\tau\,\mathrm{e}^{-t/\tau}$. Damit</p>
+            $$ \int_0^T I_0\,\mathrm{e}^{-t/\tau}\,\mathrm{d}t = I_0\tau\bigl(1 - \mathrm{e}^{-T/\tau}\bigr). $$
+            <p><strong>Schritt 3:</strong> Für $T \to \infty$ geht
+              $\mathrm{e}^{-T/\tau} \to 0$, also $Q = I_0\,\tau = 2\,\mathrm{A} \cdot 0{,}5\,\mathrm{s} = 1\,\mathrm{C}$.</p>
+            <p><strong>Einheitencheck:</strong> $\mathrm{A} \cdot \mathrm{s} = \mathrm{C}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Das Ergebnis $I_0\tau$ ist die Fläche
+              eines Rechtecks mit Höhe $I_0$ und Breite $\tau$. Der Strom fließt
+              anfangs mit $2\,\mathrm{A}$ und ist nach $\tau$ auf knapp 37 % gefallen.
+              Eine Ladung von etwa $1\,\mathrm{C}$ ist daher sinnvoll.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Partielle Integration</h3>
+            <p><strong>Gegeben:</strong> $\int_0^1 x\,\mathrm{e}^x\,\mathrm{d}x$.
+              <strong>Gesucht:</strong> der Wert des Integrals.</p>
+            <p><strong>Schritt 1:</strong> Wähle $g(x) = x$ und $f'(x) = \mathrm{e}^x$,
+              also $g' = 1$ und $f = \mathrm{e}^x$. Partielle Integration gibt</p>
+            $$ \int_0^1 x\,\mathrm{e}^x\,\mathrm{d}x = \bigl[x\,\mathrm{e}^x\bigr]_0^1 - \int_0^1 \mathrm{e}^x\,\mathrm{d}x. $$
+            <p><strong>Schritt 2:</strong> Randterm: $1\cdot\mathrm{e} - 0 = \mathrm{e}$.
+              Das verbleibende Integral ist $\bigl[\mathrm{e}^x\bigr]_0^1 = \mathrm{e} - 1$.</p>
+            <p><strong>Schritt 3:</strong> $\mathrm{e} - (\mathrm{e} - 1) = 1$.</p>
+            <p><strong>Einheitencheck:</strong> Alle Größen sind reine Zahlen, das Ergebnis ist also dimensionslos.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Funktion $x\,\mathrm{e}^x$ ist auf
+              $[0,1]$ zwischen $0$ und $\mathrm{e} \approx 2{,}72$ und wächst.
+              Die Fläche ist deutlich kleiner als das Rechteck $1 \cdot \mathrm{e}$,
+              und ein Wert von $1$ passt dazu.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Die Aufgaben setzen die Ableitungsregeln und die Grundlagen aus
+            <a href="ableitung.html">Die Ableitung</a> voraus. Lösungen sind
+            zugeklappt und sollten erst nach dem eigenen Versuch angesehen
+            werden.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Berechne die bestimmten Integrale:</p>
+            <ol type="a">
+              <li>$\displaystyle\int_0^2 (3x^2 - x)\,\mathrm{d}x$,</li>
+              <li>$\displaystyle\int_0^{\pi} \sin x\,\mathrm{d}x$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Stammfunktion $x^3 - \tfrac12 x^2$. Einsetzen: $(8 - 2) - 0 = 6$.</li>
+                <li>Stammfunktion $-\cos x$. Dann $-\cos\pi + \cos 0 = 1 + 1 = 2$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Eine Feder mit $k = 50\,\mathrm{N/m}$ wird von $s = 0$ bis
+              $s = 0{,}20\,\mathrm{m}$ gedehnt. Die Kraft ist $F(s) = k\,s$.
+              Berechne die Arbeit $W = \int_0^{0{,}20\,\mathrm{m}} F(s)\,\mathrm{d}s$
+              und vergleiche mit der Dreiecksfläche aus dem Verstehen-Tab.</p>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>Stammfunktion $\tfrac12 k s^2$. Also
+                $W = \tfrac12 \cdot 50\,\mathrm{N/m} \cdot (0{,}20\,\mathrm{m})^2 = 1{,}0\,\mathrm{J}$.
+                Die Dreiecksfläche hat Grundseite $0{,}20\,\mathrm{m}$ und Höhe
+                $10\,\mathrm{N}$, Fläche $\tfrac12 \cdot 0{,}20 \cdot 10 = 1{,}0\,\mathrm{J}$.
+                Beides stimmt überein.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Berechne mit den Integrationsregeln:</p>
+            <ol type="a">
+              <li>den Mittelwert von $\sin^2 x$ über eine volle Periode,
+                $\displaystyle\frac{1}{2\pi}\int_0^{2\pi} \sin^2 x\,\mathrm{d}x$.
+                Was folgt daraus für den Effektivwert eines Wechselstroms
+                $I(t) = I_0\sin(\omega t)$?</li>
+              <li>$\displaystyle\int_0^{\pi/2} \cos x\,\sin^2 x\,\mathrm{d}x$ mit einer geeigneten Substitution,</li>
+              <li>$\displaystyle\int_1^2 x\,\ln x\,\mathrm{d}x$ mit partieller Integration.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Mit $\sin^2 x = \tfrac12(1 - \cos 2x)$ ist
+                  $\int_0^{2\pi} \sin^2 x\,\mathrm{d}x = \bigl[\tfrac{x}{2} - \tfrac{\sin 2x}{4}\bigr]_0^{2\pi} = \pi$,
+                  der Mittelwert also $\tfrac12$. Die Leistung an einem Widerstand
+                  ist proportional zu $I^2$, ihr Mittelwert also zu
+                  $\tfrac12 I_0^2$. Ein Gleichstrom mit derselben Leistung hat
+                  die Stärke $I_\text{eff} = I_0/\sqrt2$.</li>
+                <li>Substituiere $u = \sin x$, $\mathrm{d}u = \cos x\,\mathrm{d}x$. Grenzen: $x = 0$ gibt $u = 0$, $x = \pi/2$ gibt $u = 1$. Also
+                  $\int_0^1 u^2\,\mathrm{d}u = \tfrac13$.</li>
+                <li>Wähle $g(x) = \ln x$ und $f'(x) = x$, also $g'(x) = 1/x$ und $f(x) = \tfrac12 x^2$:
+                  $\bigl[\tfrac12 x^2 \ln x\bigr]_1^2 - \int_1^2 \tfrac12 x\,\mathrm{d}x
+                  = 2\ln 2 - \bigl[\tfrac14 x^2\bigr]_1^2 = 2\ln 2 - \tfrac34 \approx 0{,}636$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Ein Körper startet bei $t = 0$ mit der Geschwindigkeit $v(t) = 3\,\mathrm{m/s} \cdot \mathrm{e}^{-t/(2\,\mathrm{s})}$.
+              Berechne den Weg, den er bis zur Zeit $T = 2\,\mathrm{s}$ zurückgelegt hat, und
+              den Grenzwert des Weges für $T \to \infty$.</p>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>Stammfunktion von $\mathrm{e}^{-t/\tau}$ ist $-\tau\,\mathrm{e}^{-t/\tau}$ mit
+                $\tau = 2\,\mathrm{s}$. Also $s(T) = 3\,\mathrm{m/s}\cdot 2\,\mathrm{s}\,(1 - \mathrm{e}^{-T/\tau})$
+                $= 6\,\mathrm{m}\,(1 - \mathrm{e}^{-1}) = 6\,\mathrm{m} \cdot 0{,}632 = 3{,}79\,\mathrm{m}$.
+                Für $T \to \infty$ ergibt sich $6\,\mathrm{m}$.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Bestimme für welche $s \in \mathbb{R}$ das uneigentliche Integral
+              $\displaystyle\int_1^\infty \frac{\mathrm{d}x}{x\,(x+1)^{s}}$ konvergiert, und berechne
+              den Wert für $s = 1$.</p>
+            <p><em>Zum Nachdenken:</em> Für große $x$ verhält sich der Integrand
+              wie $x^{-(1+s)}$.</p>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>Für $s \le 0$ ist $(x+1)^{-s} \ge 1$, der Integrand also
+                mindestens $1/x$. Da $\int_1^\infty \mathrm{d}x/x$ divergiert,
+                divergiert das Integral nach dem Minorantenkriterium. Für
+                $s \gt 0$ ist $(x+1)^s \ge x^s$, der Integrand also höchstens
+                $x^{-(1+s)}$. Wegen $1 + s \gt 1$ konvergiert
+                $\int_1^\infty x^{-(1+s)}\,\mathrm{d}x$, und nach dem
+                Majorantenkriterium auch das gesuchte Integral. Es konvergiert
+                also genau für $s \gt 0$. Für $s = 1$ gilt
+                $\frac{1}{x(x+1)} = \frac1x - \frac1{x+1}$, also
+                $\int_1^T = \bigl[\ln\tfrac{x}{x+1}\bigr]_1^T \to 0 - \ln\tfrac12 = \ln 2 \approx 0{,}693$.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Zeige für $n \in \mathbb{N}$ mit der Standardabschätzung, dass
+              $\displaystyle\int_0^1 \frac{x^n}{1+x}\,\mathrm{d}x$ gegen $0$ strebt
+              für $n \to \infty$.</p>
+            <p><em>Zum Nachdenken:</em> Nutze, dass der Nenner mindestens $1$ ist.</p>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>Auf $[0,1]$ gilt $0 \le \frac{x^n}{1+x} \le x^n$, da $1 + x \ge 1$.
+                Monotonie liefert $0 \le \int_0^1 \frac{x^n}{1+x}\,\mathrm{d}x \le \int_0^1 x^n\,\mathrm{d}x = \frac{1}{n+1}$.
+                Da $\frac{1}{n+1} \to 0$, folgt der Grenzwert $0$ nach dem Einschnürungssatz.</p>
+            </details>
+          </div>
+        </section>
+
+      </div>
+    </article>
+  </main>
+</body>
+</html>
