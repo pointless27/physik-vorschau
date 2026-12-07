@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taylorentwicklung</title>
+  <meta name="description" content="Taylorpolynom, Taylorreihe und Satz von Taylor mit Restglied: wie man Funktionen durch Polynome nähert, wie groß der Fehler ist, wann die Reihe die Funktion darstellt, und warum Pendel, Moleküle und die Relativitätstheorie davon leben.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/taylor.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "f": "Funktion",
+    "g": "Hilfsfunktion im Beweis bzw. Fallbeschleunigung",
+    "x": "Stelle, an der genähert wird",
+    "x_0": "Entwicklungsstelle",
+    "t": "Variable der Hilfsfunktion bzw. Zeit",
+    "n": "Grad des Taylorpolynoms",
+    "k": "Summationsindex",
+    "j": "Summationsindex",
+    "p": "Polynom",
+    "T_n": "Taylorpolynom vom Grad n",
+    "R_n": "Restglied (Fehler) der Näherung durch Tₙ",
+    "R_2": "Restglied der Näherung durch T₂",
+    "R_n−1": "Restglied der Näherung durch Tₙ₋₁",
+    "T_1": "Taylorpolynom vom Grad 1 (Tangente)",
+    "T_2": "Taylorpolynom vom Grad 2",
+    "T_3": "Taylorpolynom vom Grad 3",
+    "T_4": "Taylorpolynom vom Grad 4",
+    "T_5": "Taylorpolynom vom Grad 5",
+    "T_7": "Taylorpolynom vom Grad 7",
+    "b_j": "Koeffizient eines Polynoms",
+    "b_k": "Koeffizient eines Polynoms",
+    "O": "Landau-Symbol: höchstens von der Größenordnung",
+    "o": "Landau-Symbol: verschwindet schneller als",
+    "ħ": "reduziertes Plancksches Wirkungsquantum",
+    "μ": "reduzierte Masse",
+    "ξ": "unbekannte Zwischenstelle zwischen x₀ und x",
+    "ρ": "Hilfszahl im Beweis",
+    "C": "Schranke im Konvergenzkriterium bzw. Klasse stetig differenzierbarer Funktionen",
+    "I": "Intervall",
+    "r": "Konvergenzradius bzw. Kernabstand",
+    "r_0": "Gleichgewichtsabstand",
+    "e": "Eulersche Zahl 2,718…",
+    "π": "Kreiszahl 3,14…",
+    "i": "imaginäre Einheit",
+    "α": "reeller Exponent",
+    "θ": "Auslenkwinkel des Pendels",
+    "l": "Pendellänge",
+    "V": "potentielle Energie",
+    "D": "Tiefe der Potentialmulde (Dissoziationsenergie)",
+    "a": "Breitenparameter des Morse-Potentials",
+    "m": "Masse bzw. ganze Zahl im Beweis",
+    "q": "Ladung bzw. ganze Zahl im Beweis",
+    "ω": "Kreisfrequenz",
+    "E": "Gesamtenergie",
+    "E_kin": "kinetische Energie",
+    "v": "Geschwindigkeit",
+    "c": "Lichtgeschwindigkeit",
+    "γ": "Lorentzfaktor",
+    "β": "Geschwindigkeit in Einheiten von c",
+    "u": "kleine Hilfsgröße",
+    "y": "Hilfsvariable 1/x",
+    "s": "Abstand bzw. Hilfsgröße"
+  }
+  </script>
+</head>
+<body data-thema="taylor">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Taylorentwicklung</h1>
+        <p class="untertitel">Wie man eine Funktion aus dem nachbaut, was sie an
+          einer einzigen Stelle verrät, und warum fast jede Schwingung der
+          Physik eine Parabel ist.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Ein Fadenpendel schwingt hin und her. Die Kraft, die es zurück zur
+            Mitte zieht, hängt vom Sinus des Auslenkwinkels ab, und genau das
+            macht die Bewegungsgleichung unangenehm: Ihre Lösung lässt sich mit
+            keiner der vertrauten Funktionen hinschreiben. Im Physikbuch steht
+            trotzdem eine einfache Antwort. Für kleine Winkel ersetzt man den
+            Sinus des Winkels durch den Winkel selbst, und schon schwingt das
+            Pendel wie ein Gewicht an einer Feder. Aber wie klein ist „klein“,
+            und woher weiß man, dass der Tausch erlaubt ist? Das beantwortet die
+            <strong>Taylorentwicklung</strong>.</p>
+
+          <h2 id="idee">Eine Kurve aus Bausteinen nachbauen</h2>
+
+          <p>Stell dir vor, du kennst von einer Funktion nur, was an einer
+            einzigen Stelle passiert: ihren Wert, ihre Steigung, ihre Krümmung
+            und wie sich die Krümmung ändert. Daraus kannst du die Funktion in
+            der Nähe Stück für Stück nachbauen. Eine waagerechte Gerade auf der
+            Höhe des Werts ist ein grober erster Versuch. Die Tangente trifft
+            zusätzlich die Steigung, sie ist die beste Gerade
+            (<a href="ableitung.html#linearisierung">Ableitung</a>). Eine Parabel
+            kann außerdem die Krümmung treffen, ein Polynom dritten Grades auch
+            noch deren Änderung. Jede Stufe fügt einen Baustein hinzu, eine
+            weitere Potenz des Abstands von der Entwicklungsstelle, und jede
+            Stufe schmiegt sich länger an die Kurve an (Abb. 1).</p>
+
+          <p>Das Polynom, das an der Stelle im Wert und in den ersten $n$
+            Ableitungen mit der Funktion übereinstimmt, heißt
+            <strong>Taylorpolynom</strong> vom Grad $n$, nach Brook Taylor, der
+            es 1715 veröffentlichte. Beim Sinus um die Null fallen dabei alle
+            geraden Potenzen weg, weil der Sinus punktsymmetrisch ist. Es
+            bleiben der Winkel selbst, dann eine Korrektur mit der dritten
+            Potenz, dann eine mit der fünften, und so weiter mit wechselnden
+            Vorzeichen.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 560 260" role="img"
+     aria-label="Sinuskurve in Blau mit ihren Taylorpolynomen vom Grad eins, drei und fünf in Grau und sieben in Rot; je höher der Grad, desto länger folgt das Polynom der Kurve">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M12 129L550 129" marker-end="url(#pfeil-abb1)"/>
+<path class="achse" d="M280 248L280 8" marker-end="url(#pfeil-abb1)"/>
+<text x="548" y="120" text-anchor="end" font-style="italic">x</text>
+<text x="288" y="20" text-anchor="start" font-style="italic">y</text>
+<path class="achse" d="M276 179L284 179"/>
+<text class="klein" x="273" y="183" text-anchor="end">−1</text>
+<path class="achse" d="M276 79L284 79"/>
+<text class="klein" x="273" y="83" text-anchor="end">1</text>
+<path class="achse" d="M28.7 125L28.7 133"/>
+<text class="klein" x="33.7" y="145" text-anchor="start">−2π</text>
+<path class="achse" d="M154.3 125L154.3 133"/>
+<text class="klein" x="149.3" y="145" text-anchor="end">−π</text>
+<path class="achse" d="M405.7 125L405.7 133"/>
+<text class="klein" x="400.7" y="145" text-anchor="end">π</text>
+<path class="achse" d="M531.3 125L531.3 133"/>
+<text class="klein" x="536.3" y="145" text-anchor="start">2π</text>
+<polyline class="kurve schwach" points="188,244 372,14"/>
+<polyline class="kurve schwach" points="151.6,14 159.2,50.6 167.1,82.9 173.7,105.6 177,115.6 182.3,129.7 186.9,140.4 190.2,147 193.5,152.9 198.8,160.8 203.4,166.3 206.7,169.4 212,173.1 216,174.9 219.3,175.8 221.9,176.1 225.2,176.1 231.2,174.9 237.8,172 242.4,169.1 247,165.6 254.3,159 264.2,148.3 292.5,113.6 301.1,103.8 305.7,99 311,94.1 318.9,88 324.2,85 328.8,83.1 334.8,81.9 338.1,81.9 342,82.5 346.7,84.2 350,86.1 353.3,88.6 356.6,91.7 359.9,95.5 363.2,99.9 367.8,107.3 373.1,117.6 376.4,125.1 383,142.4 389.6,163.3 396.2,187.9 402.8,216.4 408.4,244"/>
+<polyline class="kurve schwach" points="115.7,244 119.6,224.1 122.9,209.8 127.5,193.3 130.8,183.8 134.1,175.9 138.1,168.4 142.7,162.1 147.3,158 150.6,156.2 155.9,155 160.5,155.3 165.2,156.6 171.8,159.6 193.5,172.6 198.8,175.2 206.7,178 212.7,179.1 218.6,179.2 225.2,178.1 229.8,176.6 235.1,174.1 241.1,170.4 247.7,165.2 255.6,157.7 265.5,146.8 295.8,109.7 304.4,100.3 312.3,92.8 318.9,87.6 326.2,83.2 331.5,80.9 337.4,79.3 341.4,78.8 347.3,78.9 353.3,80 358.5,81.7 363.2,83.7 367.8,86.1 388.2,98.4 393.5,100.9 398.1,102.4 400.8,102.9 404.1,103 406.7,102.6 410.7,101.2 412.7,100 416,97.3 419.3,93.5 423.9,86.1 429.2,74.2 432.5,64.7 437.1,48.2 440.4,33.9 444.3,14"/>
+<polyline class="kurve kupfer" points="105.2,14 107.7,23.4 113,40.6 117.6,53.7 120.9,62.1 126.2,74.5 130.8,84.3 140.7,103 147.3,114.2 157.2,129.6 163.8,138.9 170.4,147.5 175.7,153.8 183.6,162.1 190.2,167.9 194.2,170.9 200.1,174.5 206.1,177.1 211.4,178.5 216,179 219.9,178.9 225.2,178 231.2,176 235.8,173.7 244.4,167.9 251,162.2 255.6,157.7 265.5,146.8 295.8,109.7 306.4,98.3 315.6,90.1 320.9,86.3 325.5,83.6 330.8,81.2 334.8,80 340.1,79.1 344,79 346.7,79.2 351.3,80.1 355.2,81.4 359.9,83.5 365.8,87.1 373.1,92.9 379.7,99.2 386.3,106.5 392.9,114.7 402.8,128.4 409.4,138.5 415.3,148.1 422.6,160.9 429.2,173.7 435.8,188 442.4,204.3 445.7,213.5 452.3,234.6 454.8,244"/>
+<polyline class="kurve blau" points="16,144.6 43.7,110.6 51.6,101.8 60.2,93.5 66.8,88.2 74.7,83.3 80,81 83.3,80 89.9,79 93.2,79 97.2,79.5 103.8,81.3 107.1,82.7 112.4,85.6 119,90.3 126.9,97.3 134.8,105.5 148.7,121.9 169.1,147.1 177,155.9 182.3,161.2 190.2,168.1 198.2,173.5 205.4,176.9 209.4,178.1 213.3,178.8 219.9,178.9 223.9,178.3 229.2,176.8 235.8,173.7 244.4,167.9 251,162.2 260.2,152.8 274.1,136.4 294.5,111.2 306.4,98.3 312.3,92.8 320.9,86.3 328.8,82 336.1,79.7 340.1,79.1 344,79 348.6,79.5 353.3,80.7 356.6,81.9 361.8,84.5 369.8,89.9 379.7,98.7 386.3,105.7 396.2,117.2 421.2,148 433.1,160.7 441,167.7 447.6,172.4 454.2,175.9 458.2,177.4 462.8,178.5 466.8,179 471.4,178.9 475.4,178.3 480,177 486.6,174 491.2,171.2 496.5,167.3 504.4,160.2 515,148.9 544,113.4"/>
+<text class="klein" x="376.8" y="24" text-anchor="start">T₁</text>
+<text class="klein" x="403.2" y="234" text-anchor="end">T₃</text>
+<text class="klein" x="449.2" y="24" text-anchor="start">T₅</text>
+<text class="kupfer klein" x="460" y="234" text-anchor="start">T₇</text>
+<text class="blau klein" x="496" y="191.5" text-anchor="middle">sin x</text>
+</svg>
+            <figcaption>Abb. 1: Der Sinus (blau) und seine Taylorpolynome um die
+              Null. Die Tangente $T_1$ trifft nur ganz in der Mitte, $T_3$ und
+              $T_5$ (grau) halten sich schon länger an die Kurve, $T_7$ (rot)
+              folgt ihr fast bis zum ersten Tal. Weiter außen laufen alle
+              Polynome davon, denn ein Polynom kann nicht ewig schwingen.</figcaption>
+          </figure>
+
+          <p>Unter jedem Baustein steht eine Fakultät,
+            $k! = 1\cdot 2\cdots k$: Leitet man die $k$-te Potenz $k$-mal ab,
+            entsteht genau dieser Faktor, und man muss ihn wieder herausteilen.
+            Weil die Fakultät so schnell wächst, werden die hohen Bausteine
+            meist rasch klein.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ T_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!}\,(x - x_0)^k $$
+              <p><strong>Taylorpolynom.</strong> Der $k$-te Baustein enthält die
+                $k$-te Ableitung an der Entwicklungsstelle $x_0$, geteilt durch
+                $k!$, mal der $k$-ten Potenz des Abstands.</p>
+            </div>
+          </div>
+
+          <p>Im folgenden Bild kannst du die Bausteine einzeln dazuschalten und
+            zusehen, wie weit die Näherung jeweils trägt.</p>
+
+          <figure class="interaktiv" data-modell="taylorpolynom">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Taylor-Labor: Blau die Funktion, rot ihr Taylorpolynom
+              um die Stelle $x_0$ (Punkt). Getönt ist der Bereich, in dem beide
+              um weniger als $0{,}01$ voneinander abweichen. Erhöhe die
+              Ordnung $n$ und beobachte, wie der Bereich beim Sinus und bei der
+              Exponentialfunktion immer weiter wächst, beim Logarithmus und bei
+              der Glockenkurve $1/(1 + x^2)$ aber an einer festen Grenze
+              stehen bleibt. Verschiebe auch $x_0$.</figcaption>
+          </figure>
+
+          <h2 id="fehler">Wie gut ist die Näherung?</h2>
+
+          <p>Eine Näherung ohne Fehlerangabe ist in der Physik wenig wert. Der
+            <strong>Satz von Taylor</strong> liefert sie gleich mit: Der Fehler
+            sieht aus wie der erste Baustein, den man weggelassen hat, nur wird
+            die Ableitung darin an einer unbekannten Zwischenstelle genommen.
+            Praktisch heißt das: Ist der erste weggelassene Term klein, ist es
+            auch der Fehler.</p>
+
+          <p>Beim Pendel ist der weggelassene Term ein Sechstel der dritten
+            Potenz des Winkels (im Bogenmaß). Der relative Fehler wächst deshalb
+            mit dem Quadrat des Winkels: Bei 10&nbsp;Grad liegt er bei
+            0,5&nbsp;Prozent, bei 20&nbsp;Grad bei 2&nbsp;Prozent, bei
+            45&nbsp;Grad schon bei 11&nbsp;Prozent. Halbierst du den Ausschlag,
+            wird der Fehler viermal kleiner. Darum schwingen Pendeluhren nur
+            wenige Grad weit.</p>
+
+          <p>Ein zweiter Klassiker: „Eins plus etwas Kleines, hoch
+            irgendetwas“ ist ungefähr eins plus Exponent mal das Kleine. So
+            zerfällt Einsteins Energie eines langsamen Körpers in Ruheenergie
+            und vertraute Bewegungsenergie.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \sin\theta = \theta - \frac{\theta^3}{6} + \frac{\theta^5}{120} - \dots $$
+              <p><strong>Sinusreihe.</strong> Der erste Term ist die
+                Kleinwinkelnäherung, der zweite zeigt, wie groß ihr Fehler
+                ist.</p>
+            </div>
+            <div class="formel-zeile">
+              $$ (1 + x)^\alpha \approx 1 + \alpha x \quad\text{für}\ |x| \ll 1 $$
+              <p><strong>Binomische Näherung.</strong> Die wohl meistbenutzte
+                Näherung der Physik, das Taylorpolynom vom Grad&nbsp;1 der
+                Potenzfunktion um die Eins.</p>
+            </div>
+          </div>
+
+          <h2 id="grenzen">Wo die Reihe nicht mehr hilft</h2>
+
+          <p>Nimmt man unendlich viele Bausteine, entsteht die
+            <strong>Taylorreihe</strong>. Für Sinus, Kosinus und
+            Exponentialfunktion trifft sie die Funktion überall, man braucht nur
+            genug Terme. Bei anderen Funktionen ist ab einem bestimmten Abstand
+            Schluss, dem <strong>Konvergenzradius</strong>. Die Reihe des
+            Logarithmus von $1 + x$ um die Null taugt nur bis $x = 1$. Das
+            leuchtet ein: Bei $x = -1$ stürzt der Logarithmus ins Unendliche,
+            und weiter als bis dorthin reicht die Reihe auch auf der anderen
+            Seite nicht.</p>
+
+          <p>Rätselhafter ist die Glockenkurve $1/(1 + x^2)$. Sie ist überall
+            glatt, ohne Knick und ohne Unendlichkeitsstelle, und trotzdem
+            versagt ihre Reihe um die Null jenseits des Abstands&nbsp;1. Den
+            Grund zeigen erst die komplexen Zahlen: Dort wird der Nenner bei
+            $\pm\mathrm i$ null, genau im Abstand 1 von der Null.</p>
+
+          <p>Noch merkwürdiger ist die Funktion in Abb. 2. Sie verlässt die Null
+            so flach, dass an dieser Stelle alle Ableitungen verschwinden. Ihre
+            Taylorreihe um die Null ist deshalb die Nullfunktion, obwohl die
+            Funktion selbst überall sonst positiv ist. Die Reihe kennt nur, was
+            an einer Stelle passiert, und manche Funktionen verraten dort nichts
+            über ihren weiteren Verlauf.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 560 220" role="img"
+     aria-label="Glockenförmig ansteigende Kurve, die bei null völlig flach anliegt und für große Beträge gegen eins geht; ihre Taylorreihe um null ist die Nullfunktion entlang der waagerechten Achse">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M12 176.8L550 176.8" marker-end="url(#pfeil-abb2)"/>
+<path class="achse" d="M280 198L280 10" marker-end="url(#pfeil-abb2)"/>
+<text x="548" y="194.8" text-anchor="end" font-style="italic">x</text>
+<text x="288" y="22" text-anchor="start" font-style="italic">y</text>
+<path class="achse" d="M40 172.8L40 180.8"/>
+<text class="klein" x="40" y="193.8" text-anchor="middle">−3</text>
+<path class="achse" d="M120 172.8L120 180.8"/>
+<text class="klein" x="120" y="193.8" text-anchor="middle">−2</text>
+<path class="achse" d="M200 172.8L200 180.8"/>
+<text class="klein" x="200" y="193.8" text-anchor="middle">−1</text>
+<path class="achse" d="M360 172.8L360 180.8"/>
+<text class="klein" x="360" y="193.8" text-anchor="middle">1</text>
+<path class="achse" d="M440 172.8L440 180.8"/>
+<text class="klein" x="440" y="193.8" text-anchor="middle">2</text>
+<path class="achse" d="M520 172.8L520 180.8"/>
+<text class="klein" x="520" y="193.8" text-anchor="middle">3</text>
+<path class="achse" d="M276 105L284 105"/>
+<text class="klein" x="273" y="109" text-anchor="end">0,5</text>
+<path class="achse" d="M276 33.2L284 33.2"/>
+<text class="klein" x="273" y="37.2" text-anchor="end">1</text>
+<path class="hilfslinie" d="M24 33.2L536 33.2"/>
+<path class="kurve kupfer" d="M20 176.8L540 176.8"/>
+<polyline class="kurve blau" points="20,46.2 44.3,48.8 65.9,51.9 82,54.8 97.6,58.3 111,62 124.9,66.7 140.5,73.4 149.6,78.2 158.7,83.8 169.1,91.4 178.2,99.3 186.4,107.6 192.5,114.5 200.3,124.3 206.8,133.2 223.2,157.1 229.7,165.4 233.6,169.5 238.8,173.5 242.3,175.2 247.1,176.4 253.1,176.8 306.9,176.8 314.2,176.2 318.6,174.8 321.2,173.5 324.2,171.4 330.3,165.4 338.1,155.3 353.2,133.2 359.7,124.3 367.5,114.5 374.9,106.2 381.8,99.3 390.9,91.4 397.4,86.5 407.8,79.7 419.5,73.4 432.5,67.7 444.2,63.5 462,58.4 478,54.8 494.1,51.9 515.7,48.8 540,46.2"/>
+<text class="blau" x="448" y="116.5" text-anchor="start">e<tspan class="klein" dy="-7">−1/x²</tspan></text>
+<text class="kupfer klein halo" x="124" y="166.7" text-anchor="middle">Taylorreihe um 0: überall 0</text>
+</svg>
+            <figcaption>Abb. 2: Die Funktion $\mathrm e^{-1/x^2}$ (blau, in der
+              Null durch $0$ ergänzt) und ihre Taylorreihe um die Null (rot):
+              Alle Koeffizienten sind null, die Reihe ist die Nullfunktion. Bei
+              $x = 0{,}2$ ist die Funktion erst $1{,}4\cdot 10^{-11}$ groß, bei
+              $x = 1$ schon $0{,}37$.</figcaption>
+          </figure>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Schwingungen:</strong> Jedes Potential sieht nahe
+                seinem Minimum wie eine Parabel aus. Darum schwingen Pendel,
+                Moleküle und Kristallgitter bei kleinen Ausschlägen harmonisch
+                (<a href="../schwingungen-wellen/harmonische-schwingung.html">harmonischer
+                Oszillator</a>,
+                <a href="../atomphysik/molekuelspektren.html#morse">Molekülschwingungen</a>,
+                <a href="../festkoerper/phononen.html">Phononen</a>).</li>
+              <li><strong>Relativität:</strong> Die Entwicklung der Energie
+                $E = \gamma m c^2$ für kleine Geschwindigkeiten liefert
+                $m c^2 + \frac12 m v^2$ und zeigt, wo Newton aufhört
+                (<a href="../relativitaet/relativistische-dynamik.html">relativistische
+                Energie</a>).</li>
+              <li><strong>Felder aus der Ferne:</strong> Das Potential einer
+                Ladungswolke, entwickelt nach dem Verhältnis von Ausdehnung zu
+                Abstand, ergibt Monopol, Dipol und Quadrupol
+                (<a href="../elektrodynamik/multipole.html">Multipolentwicklung</a>).</li>
+              <li><strong>Quantenmechanik:</strong> Die Störungstheorie
+                entwickelt Energien nach der Stärke einer kleinen Störung
+                (<a href="../quantenphysik/stoerungstheorie.html">Störungstheorie</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Das Taylorpolynom baut eine Funktion nahe einer Stelle aus Potenzen
+              des Abstands nach, so dass Wert und die ersten Ableitungen
+              übereinstimmen. Der Fehler hat die Form des ersten weggelassenen
+              Terms und wird kleiner, je näher man an der Entwicklungsstelle
+              bleibt. Die unendliche Taylorreihe stellt viele Funktionen dar,
+              manche aber nur bis zu einem Konvergenzradius, und manche gar nicht.
+              In der Physik steckt die Taylorentwicklung hinter fast jeder
+              Näherung für kleine Größen.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>Diese Seite setzt <a href="ableitung.html">die Ableitung</a>
+            voraus, insbesondere den Satz von Rolle und den Mittelwertsatz,
+            und für die Taylorreihe die Potenzreihen aus
+            <a href="funktionenfolgen.html#potenzreihen">Funktionenfolgen und
+            Potenzreihen</a>. $I \subseteq \mathbb R$ ist ein Intervall,
+            $f^{(k)}$ die $k$-te Ableitung mit $f^{(0)} = f$, und
+            $C^n(I)$ die Menge der $n$-mal stetig differenzierbaren Funktionen
+            auf $I$; $C^\infty(I)$ enthält die beliebig oft differenzierbaren.</p>
+
+          <h2 id="taylorpolynom">Das Taylorpolynom</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>Ist $f\colon I \to \mathbb R$ in $x_0 \in I$ $n$-mal
+              differenzierbar, so heißt
+              $$ T_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!}\,(x - x_0)^k $$
+              das <strong>$n$-te Taylorpolynom</strong> von $f$ um $x_0$ und
+              $R_n(x) = f(x) - T_n(x)$ das <strong>Restglied</strong>.</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Eindeutigkeit)</span>
+            <p>$T_n$ ist das einzige Polynom $p$ vom Grad höchstens $n$ mit
+              $p^{(k)}(x_0) = f^{(k)}(x_0)$ für $k = 0, 1, \dots, n$.</p>
+          </div>
+
+          <p><em>Beweis.</em> Jedes Polynom vom Grad $\le n$ lässt sich als
+            $p(x) = \sum_{j=0}^n b_j (x - x_0)^j$ schreiben. Die $k$-te Ableitung
+            von $(x - x_0)^j$ an der Stelle $x_0$ ist $k!$ für $j = k$ und
+            sonst null (für $j \lt k$ verschwindet der Term beim Ableiten, für
+            $j \gt k$ bleibt ein Faktor $(x - x_0)$ stehen). Also ist
+            $p^{(k)}(x_0) = k!\,b_k$, und die Bedingung legt
+            $b_k = f^{(k)}(x_0)/k!$ eindeutig fest. Das erklärt die Fakultäten.</p>
+
+          <p>Für $n = 1$ ist $T_1$ die Tangente. Die Taylorpolynome einiger
+            Funktionen um $x_0 = 0$ ergeben sich direkt aus den Ableitungen:
+            $(\mathrm e^x)^{(k)} = \mathrm e^x$ gibt die Koeffizienten $1/k!$;
+            beim Sinus wiederholen sich die Ableitungen $\sin, \cos, -\sin,
+            -\cos$ im Viererrhythmus, an der Null also $0, 1, 0, -1$; für
+            $\ln(1 + x)$ ist $f^{(k)}(x) = (-1)^{k-1}(k-1)!/(1 + x)^k$, also
+            $f^{(k)}(0)/k! = (-1)^{k-1}/k$.</p>
+
+          <h2 id="satz-von-taylor">Der Satz von Taylor</h2>
+
+          <p>Ohne Aussage über das Restglied ist das Taylorpolynom nur ein
+            Vorschlag. Der folgende Satz beziffert den Fehler.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz von Taylor (Lagrange-Restglied)</span>
+            <p>Ist $f\colon I \to \mathbb R$ auf $I$ $(n+1)$-mal differenzierbar
+              und sind $x, x_0 \in I$, so gibt es ein $\xi$ zwischen $x_0$ und
+              $x$ mit
+              $$ f(x) = \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!}\,(x - x_0)^k + \frac{f^{(n+1)}(\xi)}{(n+1)!}\,(x - x_0)^{n+1} . $$</p>
+          </div>
+
+          <p>Der Beweis verallgemeinert den des Mittelwertsatzes: Man baut eine
+            Hilfsfunktion mit zwei Nullstellen und wendet den Satz von Rolle an.
+            Für $x = x_0$ ist nichts zu zeigen; sei also $x_0 \lt x$ (der andere
+            Fall geht genauso).</p>
+
+          <ol class="herleitung">
+            <li>
+              <p>Wir definieren die Zahl $\rho$ so, dass die gesuchte Gleichung
+                mit $\rho$ anstelle von $f^{(n+1)}(\xi)$ gilt:</p>
+              $$ f(x) = T_n(x) + \frac{\rho}{(n+1)!}\,(x - x_0)^{n+1} . $$
+            </li>
+            <li>
+              <p>Wir halten $x$ fest und lassen stattdessen die
+                Entwicklungsstelle $t$ von $x_0$ bis $x$ laufen:</p>
+              $$ g(t) = f(x) - \sum_{k=0}^{n} \frac{f^{(k)}(t)}{k!}\,(x - t)^k - \frac{\rho}{(n+1)!}\,(x - t)^{n+1} . $$
+              <p>Dann ist $g(x) = f(x) - f(x) = 0$, und $g(x_0) = 0$ nach Wahl
+                von $\rho$.</p>
+            </li>
+            <li>
+              <p>$g$ ist auf $[x_0, x]$ stetig und auf $(x_0, x)$
+                differenzierbar. Nach dem Satz von Rolle gibt es
+                $\xi \in (x_0, x)$ mit $g'(\xi) = 0$.</p>
+            </li>
+            <li>
+              <p>Beim Ableiten der Summe nach $t$ liefert jeder Summand nach der
+                Produktregel zwei Terme, die sich mit dem Nachbarsummanden
+                wegheben (Teleskopsumme). Übrig bleibt</p>
+              $$ g'(t) = -\frac{f^{(n+1)}(t)}{n!}\,(x - t)^n + \frac{\rho}{n!}\,(x - t)^n . $$
+            </li>
+            <li>
+              <p>Wegen $(x - \xi)^n \ne 0$ folgt aus $g'(\xi) = 0$ sofort
+                $\rho = f^{(n+1)}(\xi)$.</p>
+            </li>
+          </ol>
+
+          <p>Für $n = 0$ ist der Satz genau der Mittelwertsatz,
+            $f(x) = f(x_0) + f'(\xi)(x - x_0)$. Die Zwischenstelle $\xi$ hängt
+            von $x$, $x_0$ und $n$ ab und ist im Allgemeinen nicht bekannt; in
+            ihr steckt gewissermaßen die ganze Komplexität von $f$. Brauchbar
+            wird der Satz, sobald man $|f^{(n+1)}|$ zwischen $x_0$ und $x$ nach
+            oben abschätzen kann:
+            $$ |R_n(x)| \le \max_{\xi} \bigl|f^{(n+1)}(\xi)\bigr|\,\frac{|x - x_0|^{n+1}}{(n+1)!} . $$
+            Da der Beweis den Satz von Rolle benutzt, gilt er so nur für
+            reellwertige $f$. Für komplexwertige wendet man ihn auf Real- und
+            Imaginärteil getrennt an (mit verschiedenen Zwischenstellen) oder
+            nimmt das Integralrestglied unten.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: die Kleinwinkelnäherung</span>
+            <p>Für den Sinus um $0$ ist $T_1(\theta) = T_2(\theta) = \theta$,
+              weil die zweite Ableitung an der Null verschwindet. Das
+              Restglied $R_2$ enthält $\sin''' = -\cos$, also gilt
+              $\sin\theta = \theta - \cos(\xi)\,\theta^3/6$ und für
+              $0 \le \theta \le \pi/2$
+              $$ 0 \le \theta - \sin\theta \le \frac{\theta^3}{6} . $$
+              Der relative Fehler der Kleinwinkelnäherung ist damit etwa
+              $\theta^2/6$ (Abb. 3). Ersetzt man in der Pendelgleichung
+              $\ddot\theta = -\frac{g}{l}\sin\theta$ den Sinus durch $\theta$,
+              entsteht die Schwingungsgleichung mit $\omega = \sqrt{g/l}$
+              (<a href="../schwingungen-wellen/harmonische-schwingung.html">harmonischer
+              Oszillator</a>).</p>
+          </div>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 240" role="img"
+     aria-label="Relativer Fehler der Kleinwinkelnäherung über dem Winkel von null bis 45 Grad, exakt in Blau und die Näherung theta Quadrat durch sechs in Rot gestrichelt; beide steigen parabelförmig auf etwa zehn Prozent, die Ein-Prozent-Marke liegt bei 14 Grad">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M40 204L502 204" marker-end="url(#pfeil-abb3)"/>
+<path class="achse" d="M44 208L44 12" marker-end="url(#pfeil-abb3)"/>
+<text x="500" y="195" text-anchor="end" font-style="italic">θ in Grad</text>
+<text x="52" y="24" text-anchor="start" font-style="italic">Fehler in %</text>
+<path class="achse" d="M142.3 200L142.3 208"/>
+<text class="klein" x="142.3" y="221" text-anchor="middle">10</text>
+<path class="achse" d="M240.5 200L240.5 208"/>
+<text class="klein" x="240.5" y="221" text-anchor="middle">20</text>
+<path class="achse" d="M338.8 200L338.8 208"/>
+<text class="klein" x="338.8" y="221" text-anchor="middle">30</text>
+<path class="achse" d="M437 200L437 208"/>
+<text class="klein" x="437" y="221" text-anchor="middle">40</text>
+<path class="achse" d="M40 168.6L48 168.6"/>
+<text class="klein" x="37" y="172.6" text-anchor="end">2</text>
+<path class="achse" d="M40 133.1L48 133.1"/>
+<text class="klein" x="37" y="137.1" text-anchor="end">4</text>
+<path class="achse" d="M40 97.7L48 97.7"/>
+<text class="klein" x="37" y="101.7" text-anchor="end">6</text>
+<path class="achse" d="M40 62.3L48 62.3"/>
+<text class="klein" x="37" y="66.3" text-anchor="end">8</text>
+<path class="achse" d="M40 26.9L48 26.9"/>
+<text class="klein" x="37" y="30.9" text-anchor="end">10</text>
+<path class="hilfslinie" d="M44 186.3L181.4 186.3L181.4 204"/>
+<text class="klein" x="181.4" y="234" text-anchor="middle">14°</text>
+<polyline class="hilfslinie kupfer" points="44,204 56.2,203.9 72.2,203.3 99.3,201.2 113.1,199.6 129.1,197.3 156.8,192.2 185.5,185.4 209.3,178.6 229.2,172.1 248,165.3 269,156.9 290,147.7 320.4,132.9 349.7,117 379.5,99.2 403.3,83.8 431.5,64.2 461.9,41.4 486.2,21.9"/>
+<polyline class="kurve blau" points="44,204 56.2,203.9 72.2,203.3 99.3,201.2 125.8,197.8 139.1,195.6 155.1,192.5 180,186.7 191.6,183.6 210.4,178 237.5,168.7 253.5,162.5 269,156 282.8,149.8 299.4,141.8 325.9,127.8 353,111.9 374,98.4 390.6,87 405.5,76.2 424.3,61.8 447.5,42.8 461.9,30.3 475.4,18"/>
+<text class="blau klein" x="407.6" y="57" text-anchor="end">exakt</text>
+<text class="kupfer klein" x="451.8" y="97.7" text-anchor="start">θ²/6</text>
+</svg>
+            <figcaption>Abb. 3: Relativer Fehler der Kleinwinkelnäherung,
+              $(\theta - \sin\theta)/\sin\theta$ (blau), und die Näherung
+              $\theta^2/6$ aus dem ersten weggelassenen Term (rot gestrichelt).
+              Bis etwa 20&nbsp;Grad liegen beide praktisch aufeinander. Grau die
+              1-Prozent-Marke bei 14&nbsp;Grad.</figcaption>
+          </figure>
+
+          <h3 id="restglied-formen">Andere Formen des Restglieds</h3>
+
+          <p>Die Lagrange-Form ist nicht die einzige. Für $f \in C^{n+1}(I)$
+            liefert wiederholte partielle Integration die
+            <strong>Integralform</strong>
+            $$ R_n(x) = \int_{x_0}^{x} \frac{(x - t)^n}{n!}\,f^{(n+1)}(t)\,\mathrm d t , $$
+            die ohne unbekannte Zwischenstelle auskommt und auch für
+            komplexwertige $f$ gilt (<a href="integration.html#regeln">Integration</a>).
+            Will man nur wissen, <em>wie schnell</em> der Fehler verschwindet,
+            genügt die <strong>Peano-Form</strong>: Ist $f$ in $x_0$ $n$-mal
+            differenzierbar, so gilt
+            $$ f(x) = T_n(x) + o\bigl((x - x_0)^n\bigr) \quad (x \to x_0) , $$
+            wobei $o(s^n)$ für eine Größe steht, die nach Division durch $s^n$
+            gegen null geht (Landau-Symbol). Ist $f$ sogar $(n+1)$-mal stetig
+            differenzierbar, folgt aus der Lagrange-Form die schärfere Aussage
+            $R_n(x) = O\bigl((x - x_0)^{n+1}\bigr)$, das heißt
+            $|R_n(x)| \le C\,|x - x_0|^{n+1}$ nahe $x_0$. Physiker schreiben
+            Entwicklungen meist in dieser Form, etwa
+            $\cos x = 1 - \frac{x^2}{2} + O(x^4)$.</p>
+
+          <p>Damit lassen sich viele Grenzwerte ohne die Regel von de l'Hospital
+            ausrechnen: Man setzt die Taylorpolynome von Zähler und Nenner ein
+            und liest den führenden Term ab. So ist
+            $\frac{\mathrm e^x - 1 - x}{x^2} = \frac{x^2/2 + O(x^3)}{x^2} \to \frac12$,
+            ohne zweimal ableiten zu müssen
+            (<a href="ableitung.html#hospital">vergleiche die Ableitungs-Seite</a>).</p>
+
+          <h2 id="taylorreihe">Die Taylorreihe</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>Für $f \in C^\infty(I)$ und $x_0 \in I$ heißt
+              $$ \sum_{k=0}^{\infty} \frac{f^{(k)}(x_0)}{k!}\,(x - x_0)^k $$
+              die <strong>Taylorreihe</strong> von $f$ um $x_0$. Wird $f$ in
+              einer Umgebung jedes Punktes durch seine Taylorreihe dargestellt,
+              heißt $f$ <strong>(reell) analytisch</strong>.</p>
+          </div>
+
+          <p>Ob die Reihe konvergiert und ob sie dann gegen $f$ konvergiert, sind
+            zwei verschiedene Fragen. Die erste beantwortet der Konvergenzradius
+            der Potenzreihe; umgekehrt ist jede Potenzreihe mit positivem
+            Radius im Inneren ihres Konvergenzbereichs ihre eigene Taylorreihe,
+            denn gliedweises Ableiten gibt $a_k = f^{(k)}(x_0)/k!$
+            (<a href="funktionenfolgen.html#ableiten">Funktionenfolgen</a>).
+            Die zweite Frage ist gleichbedeutend mit $R_n(x) \to 0$ für
+            $n \to \infty$, und dafür ist der Satz von Taylor das Werkzeug.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Konvergenzkriterium)</span>
+            <p>Sei $f \in C^\infty(I)$, und es gebe ein $C \gt 0$ mit
+              $\bigl|f^{(n)}(x)\bigr|/n! \le C^n$ für alle $n$ und alle
+              $x \in I$. Dann gilt für jedes $x_0 \in I$
+              $$ f(x) = \sum_{k=0}^{\infty} \frac{f^{(k)}(x_0)}{k!}\,(x - x_0)^k \quad\text{für alle}\ x \in I\ \text{mit}\ |x - x_0| \lt \tfrac1C . $$</p>
+          </div>
+
+          <p><em>Beweis.</em> Nach Lagrange ist
+            $|R_n(x)| \le C^{n+1}|x - x_0|^{n+1} = \bigl(C|x - x_0|\bigr)^{n+1}$,
+            und das geht für $C|x - x_0| \lt 1$ gegen null.</p>
+
+          <p>Für Exponentialfunktion, Sinus und Kosinus schätzt man direkt ab.
+            Das Kriterium allein reicht dafür nicht, denn bei
+            $\mathrm e^x$ gilt die Schranke $C^n$ nur auf beschränkten
+            Intervallen. Beim Sinus und Kosinus sind alle Ableitungen betragsmäßig $\le 1$,
+            also $|R_n(x)| \le |x - x_0|^{n+1}/(n+1)!$. Bei der
+            Exponentialfunktion ist $|f^{(n+1)}(\xi)| \le \mathrm e^{|x| + |x_0|}$.
+            Weil $s^{n}/n! \to 0$ für jedes feste $s$ (die Fakultät schlägt jede
+            Potenz), stellen alle drei Reihen ihre Funktion auf ganz
+            $\mathbb R$ dar.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke: die wichtigsten Taylorreihen um 0</span>
+            $$ \mathrm e^x = \sum_{k=0}^\infty \frac{x^k}{k!}, \qquad
+               \sin x = \sum_{k=0}^\infty \frac{(-1)^k x^{2k+1}}{(2k+1)!}, \qquad
+               \cos x = \sum_{k=0}^\infty \frac{(-1)^k x^{2k}}{(2k)!} \qquad (x \in \mathbb R), $$
+            $$ \ln(1 + x) = \sum_{k=1}^\infty \frac{(-1)^{k-1}}{k}\,x^k \quad (-1 \lt x \le 1), \qquad
+               (1 + x)^\alpha = \sum_{k=0}^\infty \binom{\alpha}{k} x^k \quad (|x| \lt 1) , $$
+            <p>mit dem verallgemeinerten Binomialkoeffizienten
+              $\binom{\alpha}{k} = \frac{\alpha(\alpha - 1)\cdots(\alpha - k + 1)}{k!}$
+              für reelles $\alpha$.</p>
+          </div>
+
+          <p>Die Logarithmusreihe zeigt, wie man am Rand des
+            Konvergenzbereichs arbeitet. Für $x = 1$ ist das Restglied
+            $R_n(1) = \frac{(-1)^n}{(n+1)(1 + \xi)^{n+1}}$ mit $\xi \in (0, 1)$,
+            also $|R_n(1)| \le \frac{1}{n+1} \to 0$. Daraus folgt
+            $$ \ln 2 = 1 - \frac12 + \frac13 - \frac14 \pm \dots , $$
+            der Wert der alternierenden harmonischen Reihe
+            (<a href="folgen-reihen.html#kriterien">Folgen und Reihen</a>).
+            Für $-1 \lt x \lt 0$ hilft Lagrange nur bis $x = -\frac12$: Dort
+            ist $1 + \xi \gt 1 + x$, und die Schranke
+            $\bigl(|x|/(1 + x)\bigr)^{n+1}$ geht nur für $|x| \le 1 + x$ gegen
+            null. Den Rest erledigt die Darstellung von $\ln(1 + x)$ als
+            gliedweise integrierte geometrische Reihe.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Newton als erster Term</span>
+            <p>Mit der Binomialreihe für $\alpha = -\frac12$ und
+              $\beta = v/c$ ist
+              $$ E = \frac{m c^2}{\sqrt{1 - \beta^2}} = m c^2\Bigl(1 + \frac12\beta^2 + \frac38\beta^4 + \frac{5}{16}\beta^6 + \dots\Bigr) = m c^2 + \frac12 m v^2 + \frac38\,\frac{m v^4}{c^2} + \dots $$
+              Der erste Term ist die Ruheenergie, der zweite die klassische
+              kinetische Energie, alle weiteren sind relativistische
+              Korrekturen. Die Reihe konvergiert für $v \lt c$; ihr Radius
+              spiegelt die Lichtgeschwindigkeit als Grenze wider
+              (<a href="../relativitaet/relativistische-dynamik.html">relativistische
+              Energie</a>, Beispiel&nbsp;2).</p>
+          </div>
+
+          <h3 id="glatt-nicht-analytisch">Glatt, aber nicht analytisch</h3>
+
+          <p>Dass eine Taylorreihe konvergiert, heißt nicht, dass sie die
+            Funktion darstellt. Das Standardbeispiel ist
+            $$ f(x) = \begin{cases} \mathrm e^{-1/x^2}, & x \ne 0, \\ 0, & x = 0. \end{cases} $$</p>
+
+          <ol class="herleitung">
+            <li>
+              <p>Für $x \ne 0$ ist $f^{(n)}(x) = p_n(1/x)\,\mathrm e^{-1/x^2}$
+                mit einem Polynom $p_n$. Induktion: $p_0 = 1$, und die
+                Ableitung von $p(1/x)\,\mathrm e^{-1/x^2}$ ist</p>
+              $$ \Bigl(-\frac{1}{x^2}\,p'(1/x) + \frac{2}{x^3}\,p(1/x)\Bigr)\mathrm e^{-1/x^2} , $$
+              <p>also wieder von dieser Form.</p>
+            </li>
+            <li>
+              <p>Mit $y = 1/x$ gilt für jede Potenz $y^m\,\mathrm e^{-y^2} \to 0$
+                für $|y| \to \infty$, denn die Exponentialfunktion wächst
+                schneller als jedes Polynom. Also geht
+                $f^{(n)}(x)/x = y\,p_n(y)\,\mathrm e^{-y^2}$ für $x \to 0$
+                gegen null.</p>
+            </li>
+            <li>
+              <p>Induktiv folgt: Ist $f^{(n)}(0) = 0$, so ist
+                $f^{(n+1)}(0) = \lim_{x\to 0} \frac{f^{(n)}(x) - 0}{x} = 0$.</p>
+            </li>
+          </ol>
+
+          <p>Also ist $f \in C^\infty(\mathbb R)$ mit $f^{(n)}(0) = 0$ für alle
+            $n$. Die Taylorreihe um $0$ ist identisch null und stellt $f$ in
+            keiner Umgebung der Null dar (Abb. 2 im Reiter Verstehen). Die
+            Restglieder sind hier $R_n = f$ und gehen nicht gegen null. Glatt
+            und analytisch sind für reelle Funktionen also verschiedene Dinge.</p>
+
+          <p>Auch wo eine Funktion analytisch ist, kann der Konvergenzradius
+            überraschen. Die Reihe
+            $\frac{1}{1 + x^2} = \sum_{k=0}^\infty (-1)^k x^{2k}$ ist eine
+            geometrische Reihe und konvergiert nur für $|x| \lt 1$, obwohl die
+            Funktion auf ganz $\mathbb R$ analytisch ist. Der Grund sind die
+            Nullstellen $\pm\mathrm i$ des Nenners: Ins Komplexe fortgesetzt,
+            hat die Funktion dort Pole, und der Konvergenzkreis um $x_0$ kann
+            nicht über den nächsten Pol hinausreichen. Um $x_0$ ist der
+            Radius deshalb $\sqrt{1 + x_0^2}$, der Abstand von $x_0$ zu
+            $\pm\mathrm i$ (im Taylor-Labor oben zu sehen). Komplex
+            differenzierbare Funktionen sind dagegen immer analytisch, ein
+            Ergebnis der Funktionentheorie.</p>
+
+          <h2 id="e-irrational">Eine Anwendung: e ist irrational</h2>
+
+          <p>Mit dem Restglied kann man auch Sätze beweisen, hier einen
+            klassischen.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz</span>
+            <p>Die Eulersche Zahl $\mathrm e$ ist irrational.</p>
+          </div>
+
+          <p><em>Beweis.</em> Angenommen, $\mathrm e = m/q$ mit natürlichen
+            Zahlen $m, q$. Wegen $2 \lt \mathrm e \lt 3$ ist $\mathrm e$ keine
+            ganze Zahl, also $q \ge 2$. Der Satz von Taylor für $\exp$ mit
+            $x_0 = 0$, $x = 1$ und $n = q$ gibt
+            $$ \frac{m}{q} = \sum_{k=0}^{q} \frac{1}{k!} + \frac{\mathrm e^\xi}{(q+1)!}, \qquad 0 \lt \xi \lt 1 . $$
+            Multiplikation mit $q!$ ergibt links die ganze Zahl $m\,(q-1)!$ und
+            rechts die ganze Zahl $\sum_{k=0}^{q} q!/k!$ plus
+            $\frac{\mathrm e^\xi}{q + 1}$. Dieser letzte Summand müsste also
+            ganz sein, liegt aber zwischen $0$ und
+            $\frac{\mathrm e}{q+1} \le \frac{\mathrm e}{3} \lt 1$. Widerspruch.</p>
+
+          <h2 id="extrema">Extremwerte und höhere Ableitungen</h2>
+
+          <p>Ist $f'(x_0) = 0$ und $f''(x_0) \gt 0$, hat $f$ in $x_0$ ein
+            lokales Minimum. Was aber, wenn auch $f''(x_0) = 0$ ist, wie bei
+            $x^3$ oder $x^4$ an der Null? Dann entscheidet die erste nicht
+            verschwindende Ableitung.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (hinreichendes Kriterium)</span>
+            <p>Sei $I$ offen, $f \in C^n(I)$ mit $n \ge 2$, und
+              $f'(x_0) = \dots = f^{(n-1)}(x_0) = 0$, aber
+              $f^{(n)}(x_0) \ne 0$. Dann gilt:</p>
+            <ul>
+              <li>$n$ gerade und $f^{(n)}(x_0) \gt 0$: lokales Minimum,</li>
+              <li>$n$ gerade und $f^{(n)}(x_0) \lt 0$: lokales Maximum,</li>
+              <li>$n$ ungerade: kein Extremum (Sattelpunkt).</li>
+            </ul>
+          </div>
+
+          <p><em>Beweis.</em> Weil $f^{(n)}$ stetig ist, hat es in einer kleinen
+            Umgebung von $x_0$ dasselbe Vorzeichen wie $f^{(n)}(x_0)$. Der Satz
+            von Taylor mit $n - 1$ statt $n$ (Restglied $R_{n-1}$) gibt dort
+            $f(x) - f(x_0) = \frac{f^{(n)}(\xi)}{n!}(x - x_0)^n$, denn alle
+            Terme davor verschwinden. Für gerades $n$ ist $(x - x_0)^n \ge 0$
+            auf beiden Seiten, das Vorzeichen von $f(x) - f(x_0)$ ist also das
+            von $f^{(n)}(x_0)$. Für ungerades $n$ wechselt $(x - x_0)^n$ beim
+            Durchgang durch $x_0$ das Vorzeichen, $f$ liegt auf einer Seite
+            über, auf der anderen unter $f(x_0)$.</p>
+
+          <p>So hat $x^4$ in $0$ ein Minimum ($f^{(4)}(0) = 24$), $-x^6$ ein
+            Maximum und $x^3$ keines. Das Kriterium ist nur hinreichend: Die
+            Funktion $\mathrm e^{-1/x^2}$ von oben hat in $0$ ein Minimum, aber
+            keine einzige nicht verschwindende Ableitung. Bei Funktionen
+            mehrerer Variablen übernimmt die Hesse-Matrix die Rolle von $f''$
+            (<a href="extrema.html#hesse">Extremwerte im Rⁿ</a>).</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: die harmonische Näherung</span>
+            <p>Hat ein Potential $V$ in $r_0$ ein Minimum, so ist
+              $V'(r_0) = 0$, und die Taylorentwicklung beginnt mit
+              $$ V(r) = V(r_0) + \frac12\,V''(r_0)\,(r - r_0)^2 + \frac16\,V'''(r_0)\,(r - r_0)^3 + \dots $$
+              Bis zur zweiten Ordnung ist das das Potential einer Feder mit
+              der Federkonstanten $V''(r_0)$, und ein Teilchen der Masse $m$
+              schwingt mit $\omega = \sqrt{V''(r_0)/m}$. Für das Morse-Potential
+              eines zweiatomigen Moleküls,
+              $V(r) = D\bigl(1 - \mathrm e^{-a(r - r_0)}\bigr)^2$, ist
+              $V''(r_0) = 2 D a^2$ und $V'''(r_0) = -6 D a^3$ (Abb. 4,
+              Beispiel&nbsp;3). Der kubische Term macht das Potential
+              unsymmetrisch und ist für die Wärmeausdehnung von Festkörpern
+              verantwortlich
+              (<a href="../festkoerper/anharmonisch.html#ausdehnung">Wärmeausdehnung</a>).
+              Verschwindet auch $V''(r_0)$, gibt es keine harmonische
+              Schwingung mehr, wie an kritischen Punkten von
+              Phasenübergängen (Aufgabe&nbsp;4).</p>
+          </div>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 540 260" role="img"
+     aria-label="Morse-Potential in Blau mit steiler Innenwand und flachem Anstieg nach außen bis zur Dissoziationsgrenze; die rote Parabel der harmonischen Näherung und die graue Näherung dritter Ordnung schmiegen sich nur nahe dem Minimum an">
+<defs><marker id="pfeil-abb4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M20 197.7L526 197.7" marker-end="url(#pfeil-abb4)"/>
+<path class="achse" d="M145.8 238L145.8 10" marker-end="url(#pfeil-abb4)"/>
+<text x="524" y="188.7" text-anchor="end" font-style="italic">a (r − r₀)</text>
+<text x="153.8" y="22" text-anchor="start" font-style="italic">V / D</text>
+<path class="achse" d="M58.8 193.7L58.8 201.7"/>
+<text class="klein" x="58.8" y="214.7" text-anchor="middle">−1</text>
+<path class="achse" d="M232.8 193.7L232.8 201.7"/>
+<text class="klein" x="232.8" y="214.7" text-anchor="middle">1</text>
+<path class="achse" d="M319.9 193.7L319.9 201.7"/>
+<text class="klein" x="319.9" y="214.7" text-anchor="middle">2</text>
+<path class="achse" d="M406.9 193.7L406.9 201.7"/>
+<text class="klein" x="406.9" y="214.7" text-anchor="middle">3</text>
+<path class="achse" d="M493.9 193.7L493.9 201.7"/>
+<text class="klein" x="493.9" y="214.7" text-anchor="middle">4</text>
+<path class="achse" d="M141.8 145.8L149.8 145.8"/>
+<text class="klein" x="138.8" y="149.8" text-anchor="end">0,5</text>
+<path class="achse" d="M141.8 93.9L149.8 93.9"/>
+<text class="klein" x="138.8" y="97.9" text-anchor="end">1</text>
+<path class="achse" d="M141.8 42L149.8 42"/>
+<text class="klein" x="138.8" y="46" text-anchor="end">1,5</text>
+<path class="hilfslinie" d="M28.4 93.9L511.3 93.9"/>
+<text class="klein" x="506.9" y="87.9" text-anchor="end">Dissoziationsgrenze D</text>
+<polyline class="hilfslinie" points="63.3,16 71.7,58.4 77.3,82.7 84.1,108.5 90.3,128.6 96.5,145.5 102.7,159.6 105.8,165.7 110.8,174.1 115.1,180.2 118.2,183.9 124.4,189.9 130.6,194 135,195.9 138.1,196.8 144.9,197.7 149.9,197.5 153,197 161,195.1 168.5,192.5 184.6,186.2 195.1,183.2 199.5,182.5 205.7,182.3 210,182.8 215.6,184.4 221.2,187.2 227.4,191.9 231.1,195.6 236.7,202.6 242.9,212.5 246,218.4 249.1,224.9 252.9,234"/>
+<polyline class="kurve kupfer" points="30.7,16 43.8,55.1 50,71.9 59.3,95.1 68.6,116 74.8,128.6 81,140.1 87.2,150.6 96.5,164.4 102.1,171.5 108.3,178.4 115.1,184.8 122.6,190.3 129.4,194 136.8,196.6 141.2,197.4 144.9,197.7 148.6,197.6 153,197 160.4,194.8 169.1,190.3 174.7,186.3 180.9,180.8 187.1,174.4 196.4,162.7 203.2,152.6 208.8,143.4 215.6,131 221.2,119.9 230.5,99.5 239.8,76.7 246,60.2 255.3,33.5 260.9,16"/>
+<polyline class="kurve blau" points="72.5,16 77.9,52.7 84.1,87.2 90.3,115.1 93.4,126.9 99.6,146.8 105.2,161 108.9,168.7 112,174.3 117.6,182.5 120.7,186.1 123.8,189.1 127.5,192 133.7,195.4 139.9,197.2 146.8,197.7 154.8,196.7 162.3,194.6 169.1,192 178.4,187.6 187.1,182.9 214.3,166.8 239.1,152.7 260.8,141.8 272,136.8 288.7,130.1 310.4,122.8 322.8,119.2 342.7,114.3 363.1,110.2 384.8,106.7 405.9,104 435.7,101.1 459.2,99.4 493.3,97.6 520,96.7"/>
+<text class="kupfer klein" x="265.9" y="29.5" text-anchor="start">harmonisch</text>
+<text class="blau klein" x="406.9" y="116.7" text-anchor="middle">Morse</text>
+<text class="klein" x="254.6" y="229.8" text-anchor="start">3. Ordnung</text>
+</svg>
+            <figcaption>Abb. 4: Morse-Potential (blau) in Einheiten der
+              Muldentiefe $D$ über dem Abstand vom Minimum in Einheiten von
+              $1/a$. Rot die harmonische Näherung $D a^2 (r - r_0)^2$, grau
+              gestrichelt die Näherung dritter Ordnung, die schon die
+              Unsymmetrie der Mulde einfängt: innen steil, außen flach.</figcaption>
+          </figure>
+
+          <p>Die Taylorentwicklung trägt in mehrere Variablen weiter
+            (<a href="mehrdim-ableitung.html#taylor-rn">Taylorformel im
+            Rⁿ</a>): Dort treten an die Stelle der Ableitungen der Gradient und
+            die Matrix der zweiten Ableitungen, und die Entwicklung des Coulomb-Potentials
+            $1/|\vec r - \vec r'|$ nach $\vec r'$ ist die
+            <a href="../elektrodynamik/multipole.html#kartesisch">Multipolentwicklung</a>.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Wie klein ist ein kleiner Winkel?</h3>
+            <p>Ein Fadenpendel wird um $\theta = 20^\circ$ ausgelenkt. In der
+              Bewegungsgleichung soll $\sin\theta$ durch $\theta$ ersetzt
+              werden.</p>
+            <p><strong>Gegeben:</strong> $\theta = 20^\circ$.
+              <strong>Gesucht:</strong> der Fehler $\theta - \sin\theta$, seine
+              Abschätzung durch das Restglied, der relative Fehler und der
+              Winkel, bis zu dem der relative Fehler unter 1&nbsp;% bleibt.</p>
+            <ol>
+              <li>Ins Bogenmaß umrechnen (nur dort gilt $\sin'= \cos$ ohne
+                Zusatzfaktor):
+                $\theta = 20^\circ\cdot\frac{\pi}{180^\circ} = 0{,}349066$.</li>
+              <li>Restglied: Wegen $\sin''(0) = 0$ ist $T_2(\theta) = \theta$,
+                und $R_2(\theta) = \frac{\sin'''(\xi)}{3!}\theta^3 = -\frac{\cos\xi}{6}\theta^3$
+                mit $0 \lt \xi \lt \theta$. Also
+                $0 \le \theta - \sin\theta \le \frac{\theta^3}{6} = \frac{0{,}349066^3}{6} = 0{,}007089$.</li>
+              <li>Exakter Vergleich: $\sin 20^\circ = 0{,}342020$, also
+                $\theta - \sin\theta = 0{,}007046$. Die Schranke liegt nur
+                0,6&nbsp;% darüber, weil $\cos\xi$ nahe 1 ist.</li>
+              <li>Relativer Fehler:
+                $\frac{\theta - \sin\theta}{\sin\theta} = \frac{0{,}007046}{0{,}342020} = 2{,}06\,\%$.</li>
+              <li>1-Prozent-Grenze: Der relative Fehler ist ungefähr
+                $\frac{\theta^3/6}{\theta} = \frac{\theta^2}{6}$. Aus
+                $\theta^2/6 \lt 0{,}01$ folgt
+                $\theta \lt \sqrt{0{,}06} = 0{,}245$, also
+                $\theta \lt 14{,}0^\circ$.</li>
+            </ol>
+            <p>Einheitencheck: Winkel im Bogenmaß sind reine Zahlen, alle
+              Größen hier sind dimensionslos.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Bei 20° ist der
+              Sinus um 2&nbsp;% kleiner als der Winkel, unter etwa 14° bleibt
+              der Fehler unter 1&nbsp;% (genau gerechnet 13,99°). Das Restglied
+              überschätzt den Fehler kaum, denn der nächste Term
+              $\theta^5/120 = 4\cdot 10^{-5}$ ist winzig. Für ein Pendel heißt
+              das: Bei 20° Ausschlag weicht die Rückstellkraft schon spürbar
+              vom linearen Gesetz ab, und die Schwingungsdauer wird etwas
+              länger als $2\pi\sqrt{l/g}$.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"m": "Masse des Elektrons"}'>
+            <h3>Beispiel 2: Ein schnelles Elektron</h3>
+            <p>Ein Elektron fliegt mit 30&nbsp;% der Lichtgeschwindigkeit.</p>
+            <p><strong>Gegeben:</strong> $\beta = v/c = 0{,}30$,
+              Ruheenergie $m c^2 = 511{,}0\,\mathrm{keV}$.
+              <strong>Gesucht:</strong> die kinetische Energie exakt, klassisch
+              und mit der ersten relativistischen Korrektur.</p>
+            <ol>
+              <li>Exakt: $\gamma = (1 - \beta^2)^{-1/2} = (1 - 0{,}09)^{-1/2} = 1{,}048285$,
+                also $E_\text{kin} = (\gamma - 1)\,m c^2 = 0{,}048285\cdot 511{,}0\,\mathrm{keV} = 24{,}67\,\mathrm{keV}$.</li>
+              <li>Binomialreihe mit $\alpha = -\frac12$ und $x = -\beta^2$:
+                $(1 - \beta^2)^{-1/2} = 1 + \frac12\beta^2 + \frac38\beta^4 + \frac{5}{16}\beta^6 + \dots$
+                Die Koeffizienten sind $\binom{-1/2}{1}(-1) = \frac12$ und
+                $\binom{-1/2}{2} = \frac{(-\frac12)(-\frac32)}{2} = \frac38$.</li>
+              <li>Klassisch (erster Term):
+                $\frac12\beta^2\,m c^2 = 0{,}045\cdot 511{,}0\,\mathrm{keV} = 23{,}00\,\mathrm{keV}$,
+                das sind 6,8&nbsp;% zu wenig.</li>
+              <li>Mit Korrektur:
+                $\frac38\beta^4\,m c^2 = \frac38\cdot 0{,}0081\cdot 511{,}0\,\mathrm{keV} = 1{,}55\,\mathrm{keV}$,
+                zusammen $24{,}55\,\mathrm{keV}$, nur noch 0,5&nbsp;% zu wenig.
+                Der nächste Term, $\frac{5}{16}\beta^6\,m c^2 = 0{,}12\,\mathrm{keV}$,
+                erklärt fast den ganzen Rest.</li>
+            </ol>
+            <p>Einheitencheck: $\gamma$ und $\beta$ sind dimensionslos, alle
+              Energien in keV.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong>
+              $E_\text{kin} = 24{,}7\,\mathrm{keV}$. Die klassische Formel liegt
+              bei $\beta = 0{,}3$ schon um 7&nbsp;% daneben, die erste Korrektur
+              holt fast alles auf. Jeder Term ist etwa $\beta^2 \approx 0{,}1$
+              mal kleiner als der vorige, so schnell konvergiert die Reihe hier.
+              Elektronen dieser Energie entstehen in einer Röntgenröhre mit
+              rund 25&nbsp;kV Spannung.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Die Schwingung des Wasserstoffmoleküls</h3>
+            <p>Das Potential zwischen den beiden Kernen im H₂-Molekül wird gut
+              durch das Morse-Potential
+              $V(r) = D\bigl(1 - \mathrm e^{-a(r - r_0)}\bigr)^2$ beschrieben.</p>
+            <p><strong>Gegeben:</strong> $D = 4{,}746\,\mathrm{eV}$,
+              $a = 1{,}943\,\text{Å}^{-1}$, Masse eines Wasserstoffatoms
+              $m_\text{H} = 1{,}6736\cdot 10^{-27}\,\mathrm{kg}$.
+              <strong>Gesucht:</strong> Federkonstante der harmonischen
+              Näherung, Kreisfrequenz und Schwingungsquant $\hbar\omega$.</p>
+            <ol>
+              <li>Ableitungen mit $u = \mathrm e^{-a(r - r_0)}$, $u' = -a u$:
+                $V' = 2 D a\,(u - u^2)$ und
+                $V'' = 2 D a^2\,(2u^2 - u)$. An der Stelle $r_0$ ist $u = 1$,
+                also $V'(r_0) = 0$ (Minimum) und $V''(r_0) = 2 D a^2$.</li>
+              <li>Federkonstante:
+                $k = 2 D a^2 = 2\cdot 4{,}746\cdot 1{,}602\cdot 10^{-19}\,\mathrm J\cdot (1{,}943\cdot 10^{10}\,\mathrm m^{-1})^2 = 574\,\mathrm{N/m}$.</li>
+              <li>Es schwingen zwei Kerne gegeneinander, die Masse ist die
+                reduzierte Masse $\mu = m_\text{H}/2 = 8{,}37\cdot 10^{-28}\,\mathrm{kg}$.
+                Kreisfrequenz:
+                $\omega = \sqrt{k/\mu} = \sqrt{\frac{574\,\mathrm{N/m}}{8{,}37\cdot 10^{-28}\,\mathrm{kg}}} = 8{,}28\cdot 10^{14}\,\mathrm s^{-1}$.</li>
+              <li>Schwingungsquant:
+                $\hbar\omega = 1{,}0546\cdot 10^{-34}\,\mathrm{J\,s}\cdot 8{,}28\cdot 10^{14}\,\mathrm s^{-1} = 8{,}74\cdot 10^{-20}\,\mathrm J = 0{,}545\,\mathrm{eV}$,
+                als Wellenzahl $\omega/(2\pi c) = 4397\,\mathrm{cm}^{-1}$.</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm{J}\cdot\mathrm m^{-2} = \mathrm{N/m}$;
+              $\sqrt{\mathrm{N/(m\,kg)}} = \sqrt{\mathrm s^{-2}} = \mathrm s^{-1}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> $k \approx 570\,\mathrm{N/m}$
+              und $\hbar\omega = 0{,}55\,\mathrm{eV}$, gemessen sind
+              $4401\,\mathrm{cm}^{-1}$. Die harmonische Näherung trifft die
+              Schwingungsfrequenz also fast genau. Wie weit sie trägt, zeigt das
+              Verhältnis von kubischem zu quadratischem Term,
+              $|V'''|\,|r - r_0|/(3V'') = a\,|r - r_0|$. Die Nullpunktsschwingung
+              hat eine Amplitude von etwa $\sqrt{\hbar/(\mu\omega)} = 0{,}12\,\text{Å}$,
+              dort ist $a|r - r_0| \approx 0{,}24$: Wasserstoff ist schon
+              merklich anharmonisch
+              (<a href="../atomphysik/molekuelspektren.html#morse">Molekülschwingungen</a>).</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Winkel im Bogenmaß. Wo nach Näherungen gefragt ist, sind die
+            Taylorpolynome um die angegebene Stelle gemeint; Zahlenwerte mit
+            dem Taschenrechner kontrollieren ist ausdrücklich erlaubt.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <ol type="a">
+              <li>Berechne das Taylorpolynom $T_3$ von $f(x) = \tan x$ um
+                $x_0 = 0$. Nutze $\tan' = 1 + \tan^2$.</li>
+              <li>Vergleiche $T_3(0{,}1)$ mit $\tan 0{,}1 = 0{,}10033467$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Mit $f = \tan$: $f' = 1 + f^2$,
+                  $f'' = 2 f f' = 2f(1 + f^2)$,
+                  $f''' = 2f'(1 + f^2) + 2f\cdot 2ff' = 2(1 + f^2)^2 + 4f^2(1 + f^2)$.
+                  An der Null ($f(0) = 0$): $f'(0) = 1$, $f''(0) = 0$,
+                  $f'''(0) = 2$. Also
+                  $T_3(x) = x + \frac{2}{3!}x^3 = x + \frac{x^3}{3}$.</li>
+                <li>$T_3(0{,}1) = 0{,}1 + 0{,}000333 = 0{,}1003333$. Der Fehler
+                  ist $1{,}34\cdot 10^{-6}$. Da $\tan$ ungerade ist, ist auch
+                  $T_4 = T_3$, und der Fehler hat die Größe des nächsten Terms
+                  der Reihe, $\frac{2}{15}x^5 = 1{,}33\cdot 10^{-6}$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"g": "Fallbeschleunigung in der Höhe h", "g_0": "Fallbeschleunigung an der Erdoberfläche", "h": "Höhe über dem Boden", "R": "Erdradius"}'>
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>In der Höhe $h$ über dem Boden ist die Fallbeschleunigung
+              $g(h) = g_0\,\frac{R^2}{(R + h)^2}$ mit dem Erdradius
+              $R = 6371\,\mathrm{km}$
+              (<a href="../mechanik/gravitation.html">Gravitation</a>).</p>
+            <ol type="a">
+              <li>Zeige mit der binomischen Näherung
+                $g(h) \approx g_0\bigl(1 - 2h/R\bigr)$ für $h \ll R$.</li>
+              <li>Um wie viel Prozent ist $g$ in einem Flugzeug in
+                $10\,\mathrm{km}$ Höhe kleiner? Und auf der Raumstation in
+                $400\,\mathrm{km}$ Höhe? Vergleiche jeweils mit dem exakten
+                Wert.</li>
+              <li>Nimm für die Raumstation den Term zweiter Ordnung dazu.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\frac{R^2}{(R + h)^2} = (1 + u)^{-2}$ mit $u = h/R$, und
+                  $(1 + u)^{-2} \approx 1 - 2u$ (binomisch mit $\alpha = -2$).</li>
+                <li>Flugzeug: $2h/R = 20/6371 = 0{,}314\,\%$, exakt
+                  $1 - (6371/6381)^2 = 0{,}313\,\%$. Raumstation:
+                  $2h/R = 800/6371 = 12{,}6\,\%$, exakt
+                  $1 - (6371/6771)^2 = 11{,}5\,\%$. In 400&nbsp;km Höhe ist
+                  $u = 0{,}063$ nicht mehr wirklich klein.</li>
+                <li>$\binom{-2}{2} = \frac{(-2)(-3)}{2} = 3$, also
+                  $(1 + u)^{-2} \approx 1 - 2u + 3u^2$. Mit $u = 0{,}0628$:
+                  $1 - 0{,}1256 + 0{,}0118 = 0{,}8863$, exakt $0{,}8853$.
+                  Die Abnahme ist damit $11{,}4\,\%$ statt $11{,}5\,\%$. Die
+                  Raumstation spürt also immer noch fast 90&nbsp;% der
+                  Erdschwere; schwerelos ist sie, weil sie frei fällt.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Berechne mit Taylorpolynomen (ohne de l'Hospital):</p>
+            <ol type="a">
+              <li>$\displaystyle\lim_{x\to 0} \frac{x - \sin x}{x^3}$,</li>
+              <li>$\displaystyle\lim_{x\to 0} \frac{1 - \cos x}{x\sin x}$,</li>
+              <li>$\displaystyle\lim_{x\to 0} \frac{\mathrm e^x - 1 - x}{1 - \cos x}$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$x - \sin x = \frac{x^3}{6} + O(x^5)$, also
+                  $\frac{x - \sin x}{x^3} = \frac16 + O(x^2) \to \frac16$.</li>
+                <li>Zähler $\frac{x^2}{2} + O(x^4)$, Nenner
+                  $x\bigl(x + O(x^3)\bigr) = x^2 + O(x^4)$. Nach Kürzen
+                  durch $x^2$: $\frac{1/2 + O(x^2)}{1 + O(x^2)} \to \frac12$.</li>
+                <li>Zähler $\frac{x^2}{2} + O(x^3)$, Nenner
+                  $\frac{x^2}{2} + O(x^4)$, der Grenzwert ist $1$.</li>
+              </ol>
+              <p>Probe für a) mit $x = 0{,}01$: $0{,}16666583\ldots$, das passt.
+                Der Trick funktioniert immer gleich: Zähler und Nenner bis zum
+                ersten nicht verschwindenden Term entwickeln und die führenden
+                Potenzen vergleichen.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"x": "Ordnungsparameter (z. B. Magnetisierung)", "A": "positive Konstante", "B": "positive Konstante", "T": "Temperatur", "T_c": "kritische Temperatur"}'>
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>In einer einfachen Theorie von Phasenübergängen (nach Landau)
+              hängt die Energie eines Systems von einem Ordnungsparameter $x$
+              ab, etwa der Magnetisierung eines Magneten:
+              $V(x) = A\,(T - T_c)\,x^2 + B\,x^4$ mit $A, B \gt 0$
+              (<a href="../thermodynamik/phasenuebergaenge.html">Phasenübergänge</a>).</p>
+            <ol type="a">
+              <li>Untersuche mit dem Kriterium über höhere Ableitungen, ob
+                $x = 0$ für $T \gt T_c$, $T \lt T_c$ und $T = T_c$ ein Minimum,
+                ein Maximum oder keines von beiden ist.</li>
+              <li>Bestimme für $T \lt T_c$ die Minima und dort $V''$.</li>
+              <li>Was bedeutet $V''(0) = 0$ bei $T = T_c$ für kleine
+                Schwingungen um $x = 0$?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$V'(x) = 2A(T - T_c)x + 4Bx^3$, $V''(x) = 2A(T - T_c) + 12Bx^2$,
+                  $V'''(x) = 24Bx$, $V^{(4)} = 24B$. An der Null ist $V'(0) = 0$
+                  und $V''(0) = 2A(T - T_c)$. Für $T \gt T_c$ ist $V''(0) \gt 0$:
+                  Minimum. Für $T \lt T_c$ ist $V''(0) \lt 0$: Maximum. Für
+                  $T = T_c$ ist $V''(0) = V'''(0) = 0$ und $V^{(4)}(0) = 24B \gt 0$,
+                  die erste nicht verschwindende Ableitung hat gerade Ordnung:
+                  Minimum.</li>
+                <li>$V'(x) = 0$ mit $x \ne 0$ gibt
+                  $x^2 = \frac{A(T_c - T)}{2B}$, also
+                  $x = \pm\sqrt{A(T_c - T)/(2B)}$. Dort ist
+                  $V'' = 2A(T - T_c) + 6A(T_c - T) = 4A(T_c - T) \gt 0$, also
+                  Minima. Das System wählt spontan eine der beiden Richtungen.</li>
+                <li>Die harmonische Federkonstante $V''(0)$ ist null, die
+                  Frequenz $\sqrt{V''(0)/m}$ also auch. Das System kehrt nur
+                  noch über den Term $Bx^4$ zurück, und zwar immer langsamer,
+                  je kleiner die Auslenkung ist. Dieses „kritische Verlangsamen“
+                  beobachtet man tatsächlich an Phasenübergängen.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <ol type="a">
+              <li>Zeige mit dem Lagrange-Restglied für alle $x \gt 0$:
+                $$ x - \frac{x^2}{2} \lt \ln(1 + x) \lt x - \frac{x^2}{2} + \frac{x^3}{3} . $$</li>
+              <li>Schließe ln 1,1 damit in ein Intervall ein. Wie breit ist
+                es?</li>
+              <li>Wie viele Glieder der Reihe
+                $1 - \frac12 + \frac13 \mp \dots$ garantiert die
+                Restgliedabschätzung, um $\ln 2$ auf $10^{-3}$ genau zu
+                erhalten?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Für $f(x) = \ln(1 + x)$ ist $f''' = \frac{2}{(1 + x)^3}$
+                  und $f^{(4)} = -\frac{6}{(1 + x)^4}$. Mit $n = 2$:
+                  $\ln(1 + x) = x - \frac{x^2}{2} + \frac{2}{3!\,(1 + \xi)^3}x^3$,
+                  und der letzte Term ist für $x \gt 0$ positiv. Mit $n = 3$:
+                  $\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{6}{4!\,(1 + \xi)^4}x^4$,
+                  und der letzte Term ist negativ. Beide Ungleichungen sind
+                  strikt, weil die Restglieder für $x \gt 0$ nicht null
+                  sind.</li>
+                <li>$0{,}1 - 0{,}005 = 0{,}095 \lt \ln 1{,}1 \lt 0{,}095 + 0{,}000333 = 0{,}095333$.
+                  Das Intervall ist $3{,}3\cdot 10^{-4}$ breit; der wahre Wert
+                  $0{,}0953102$ liegt darin.</li>
+                <li>Die Schranke $|R_n(1)| \le \frac{1}{n+1}$ verlangt
+                  $n + 1 \ge 1000$, also rund 1000 Glieder. Die Reihe
+                  konvergiert am Rand ihres Konvergenzbereichs extrem langsam.</li>
+              </ol>
+              <p><em>Zum Nachdenken:</em> Viel schneller geht es mit
+                $\ln 2 = -\ln\bigl(1 - \frac12\bigr) = \sum_{k\ge 1}\frac{1}{k\,2^k}$:
+                Hier ist man tief im Inneren des Konvergenzbereichs, und schon
+                sieben Glieder genügen für $10^{-3}$ (der Rest ist kleiner als
+                $\frac{1}{8\cdot 2^7} \lt 10^{-3}$). Rechner berechnen
+                Logarithmen deshalb nie am Rand einer Reihe.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"z": "Abstand vom Mittelpunkt auf der Achse", "d": "Abstand der beiden Ladungen", "q": "Ladung", "ε_0": "elektrische Feldkonstante", "φ": "elektrisches Potential", "w": "kleine Hilfsgröße d²/(4z²)"}'>
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Zwei Ladungen $+q$ und $-q$ sitzen bei $z = +d/2$ und
+              $z = -d/2$. Auf der $z$-Achse in großem Abstand $z \gt d/2$ ist
+              das Potential
+              $$ \varphi(z) = \frac{q}{4\pi\varepsilon_0}\Bigl(\frac{1}{z - d/2} - \frac{1}{z + d/2}\Bigr) . $$</p>
+            <ol type="a">
+              <li>Entwickle $\varphi$ nach Potenzen von $d/z$ bis einschließlich
+                der Korrektur relativ zum führenden Term.</li>
+              <li>Der führende Term ist das Dipolpotential. Wie groß ist sein
+                relativer Fehler bei $z = 2d$?</li>
+              <li>Ab welchem Abstand ist der Fehler kleiner als 1&nbsp;%?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Mit $u = \frac{d}{2z}$ ist
+                  $\frac{1}{z \mp d/2} = \frac{1}{z}\,(1 \mp u)^{-1} = \frac1z\bigl(1 \pm u + u^2 \pm u^3 + \dots\bigr)$.
+                  In der Differenz heben sich die geraden Potenzen weg:
+                  $\varphi = \frac{q}{4\pi\varepsilon_0 z}\,2\bigl(u + u^3 + \dots\bigr) = \frac{q\,d}{4\pi\varepsilon_0 z^2}\Bigl(1 + \frac{d^2}{4z^2} + \dots\Bigr)$.</li>
+                <li>Exakt ist $\frac{1}{z - d/2} - \frac{1}{z + d/2} = \frac{d}{z^2 - d^2/4}$,
+                  also $\varphi = \frac{q\,d}{4\pi\varepsilon_0 z^2}\cdot\frac{1}{1 - w}$ mit
+                  $w = \frac{d^2}{4z^2}$. Das Dipolpotential ist damit genau um
+                  den Bruchteil $w$ zu klein. Bei $z = 2d$ ist
+                  $w = \frac{1}{16} = 6{,}25\,\%$. Probe:
+                  $\frac{1}{1{,}5} - \frac{1}{2{,}5} = 0{,}2667$ (in Einheiten
+                  $1/d$) gegen $\frac{1}{4} = 0{,}25$.</li>
+                <li>$\frac{d^2}{4z^2} \lt 0{,}01$ ergibt $z \gt 5d$.</li>
+              </ol>
+              <p><em>Zum Nachdenken:</em> Die Reihe in a) ist eine geometrische
+                Reihe in $w$ und konvergiert für $z \gt d/2$, also genau
+                außerhalb der Ladungen. Bei einer allgemeinen Ladungsverteilung
+                übernimmt die <a href="../elektrodynamik/multipole.html">Multipolentwicklung</a>
+                diese Rolle; die Korrektur $d^2/(4z^2)$ ist hier ein
+                Oktupolbeitrag (Quadrupol gibt es aus Symmetriegründen nicht).</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

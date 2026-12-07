@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metrische und normierte Räume</title>
+  <meta name="description" content="Abstände mit wenigen Regeln: Normen, Skalarprodukte und Metriken, offene und abgeschlossene Mengen, Konvergenz und Vollständigkeit, Banachscher Fixpunktsatz, Kompaktheit, Stetigkeit und Zusammenhang, mit Anwendungen von der Fourier-Reihe bis zum Hilbertraum der Quantenmechanik.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/metrische-raeume.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "d": "Metrik (Abstandsfunktion) bzw. Dimension",
+    "M": "Menge, auf der ein Abstand erklärt ist",
+    "N": "zweiter metrischer Raum (Zielraum)",
+    "V": "Vektorraum",
+    "W": "zweiter Vektorraum (Zielraum)",
+    "K": "Zahlkörper ℝ oder ℂ bzw. kompakte Menge",
+    "x": "Punkt bzw. Vektor",
+    "y": "Punkt bzw. Vektor",
+    "z": "Punkt bzw. Vektor",
+    "x_j": "j-te Koordinate von x",
+    "y_j": "j-te Koordinate von y",
+    "x_n": "Folgenglied",
+    "x_0": "Startwert bzw. betrachteter Punkt",
+    "x_1": "erstes Iterationsglied",
+    "x_m": "Folgenglied",
+    "n": "Folgenindex bzw. Exponent",
+    "m": "Folgenindex",
+    "j": "Koordinatenindex",
+    "k": "Index",
+    "p": "Exponent der p-Norm",
+    "λ": "Zahl (Skalar)",
+    "f": "Funktion bzw. Abbildung",
+    "g": "Funktion",
+    "f_n": "Folge von Funktionen",
+    "t": "Variable der Funktionen bzw. Zeit",
+    "a": "linker Intervallrand",
+    "b": "rechter Intervallrand",
+    "c": "untere Konstante der Normäquivalenz",
+    "C": "obere Konstante bzw. Raum der stetigen Funktionen",
+    "q": "Kontraktionskonstante",
+    "r": "Radius einer Kugel",
+    "ε": "beliebig kleine positive Zahl",
+    "δ": "kleiner Radius bzw. Rauschamplitude",
+    "U_r": "offene Kugel vom Radius r",
+    "U_ε": "offene Kugel vom Radius ε",
+    "K_r": "abgeschlossene Kugel vom Radius r",
+    "X": "Teilmenge",
+    "A": "Teilmenge bzw. Matrix",
+    "O": "offene Menge",
+    "O_i": "offene Menge einer Überdeckung",
+    "T": "lineare Abbildung bzw. Temperatur",
+    "e_j": "Einheitsvektor bzw. Basisvektor",
+    "ψ": "Wellenfunktion (quantenmechanischer Zustand)",
+    "φ": "Polarwinkel bzw. zweiter Zustand",
+    "π": "Kreiszahl 3,14…",
+    "e": "Eulersche Zahl bzw. Exzentrizität",
+    "B": "Teilmenge",
+    "D": "Definitionsbereich (Teilmenge von M)",
+    "S": "Einheitssphäre der Summennorm",
+    "U_1/2": "offene Kugel vom Radius 1/2",
+    "E": "exzentrische Anomalie (Winkel auf der Keplerellipse)",
+    "ξ": "Zwischenstelle aus dem Mittelwertsatz",
+    "ω": "Kreisfrequenz",
+    "μ": "Vorsilbe Mikro, ein Millionstel"
+  }
+  </script>
+</head>
+<body data-thema="metrische-raeume">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Metrische und normierte Räume</h1>
+        <p class="untertitel">Was „nah beieinander“ eigentlich heißt, warum es
+          dafür mehr als eine Antwort gibt, und weshalb ein Taschenrechner
+          beim wiederholten Drücken der Kosinus-Taste immer bei derselben
+          Zahl landet.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Ein Funktionsgenerator soll eine Rechteckspannung erzeugen, kann
+            aber nur Sinusschwingungen addieren. Mit jeder weiteren
+            Oberschwingung sieht die Summe dem Rechteck ähnlicher
+            (<a href="../schwingungen-wellen/ueberlagerung.html#fourier">Fourier-Zerlegung</a>).
+            Konvergiert die Summe also gegen das Rechteck? Die ehrliche Antwort
+            lautet: Das hängt davon ab, wie du den Abstand zweier Kurven misst.
+            Im Mittel wird die Abweichung beliebig klein. Direkt an den
+            Sprüngen bleibt sie aber groß, und eine Zacke schießt immer über.
+            Um solche Aussagen sauber zu machen, braucht man einen allgemeinen
+            Begriff von <strong>Abstand</strong>.</p>
+
+          <h2 id="abstand">Was ein Abstand können muss</h2>
+
+          <p>Erstaunlich wenige Regeln genügen. Ein Abstand ist nie negativ und
+            nur dann null, wenn die beiden Punkte gleich sind. Er ist
+            symmetrisch: Von A nach B ist es so weit wie von B nach A. Und ein
+            Umweg ist nie kürzer als der direkte Weg, das ist die
+            <strong>Dreiecksungleichung</strong>. Alles, was diese Regeln
+            erfüllt, heißt <strong>Metrik</strong>, und eine Menge mit einer
+            Metrik heißt metrischer Raum.</p>
+
+          <p>Selbst in der Ebene gibt es viele davon. Die Luftlinie ist die
+            vertraute. Ein Taxi in Manhattan muss den Straßen folgen, für es
+            zählt die Summe aus West-Ost- und Nord-Süd-Strecke. Ein König auf
+            dem Schachbrett braucht so viele Züge, wie die größere der beiden
+            Koordinatendifferenzen angibt. Zeichnet man alle Punkte im Abstand
+            höchstens 1 vom Ursprung, entsteht je nach Regel ein Kreis, eine
+            Raute oder ein Quadrat (Abb. 1). In Vektorräumen gehören solche
+            Abstände zu einer <strong>Norm</strong>, einer Länge von Vektoren:
+            Der Abstand zweier Punkte ist die Länge ihres Differenzvektors.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 300 300" role="img"
+     aria-label="Drei Einheitskugeln in der Ebene: ein blauer Kreis für die euklidische Norm, eine rote Raute für die Summennorm und ein graues Quadrat für die Maximumsnorm; die Raute liegt im Kreis, der Kreis im Quadrat">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M12 150L290 150" marker-end="url(#pfeil-abb1)"/>
+<path class="achse" d="M150 288L150 10" marker-end="url(#pfeil-abb1)"/>
+<text x="288" y="141" text-anchor="end" font-style="italic">x₁</text>
+<text x="158" y="22" text-anchor="start" font-style="italic">x₂</text>
+<text class="klein halo" x="248" y="162" text-anchor="start">1</text>
+<text class="klein halo" x="52" y="162" text-anchor="end">−1</text>
+<text class="klein halo" x="155.5" y="52" text-anchor="start">1</text>
+<text class="klein halo" x="155.5" y="257.2" text-anchor="start">−1</text>
+<polygon class="kurve schwach" fill="none" points="242.4,57.6 57.6,57.6 57.6,242.4 242.4,242.4"/>
+<polygon class="kurve kupfer" fill="none" points="242.4,150 150,57.6 57.6,150 150,242.4"/>
+<circle class="kurve blau" fill="none" cx="150" cy="150" r="92.4"/>
+<text class="blau klein halo" x="218.4" y="77.6" text-anchor="start">‖x‖₂ = 1</text>
+<text class="kupfer klein halo" x="116.7" y="181.4" text-anchor="middle">‖x‖₁ = 1</text>
+<text class="klein" x="57.6" y="51.6" text-anchor="start">‖x‖∞ = 1</text>
+</svg>
+            <figcaption>Abb. 1: Alle Punkte der Ebene im Abstand höchstens 1
+              vom Ursprung, für drei Normen. Luftlinie (2-Norm): Kreis (blau).
+              Taxi-Abstand (1-Norm): Raute (rot). Schachkönig
+              (Maximumsnorm): Quadrat (grau). Die Formen sind verschieden,
+              passen aber ineinander.</figcaption>
+          </figure>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ d(x, y) \le d(x, z) + d(z, y) $$
+              <p><strong>Dreiecksungleichung.</strong> Der Weg von $x$ nach
+                $y$ über einen dritten Punkt $z$ ist nie kürzer als der
+                direkte.</p>
+            </div>
+            <div class="formel-zeile">
+              $$ \|x\|_p = \Bigl(\sum_{j=1}^d |x_j|^p\Bigr)^{1/p}, \qquad \|x\|_\infty = \max_j |x_j| $$
+              <p><strong>$p$-Normen.</strong> Für $p = 2$ die Luftlinie, für
+                $p = 1$ der Taxi-Abstand, die Maximumsnorm ist der Grenzfall
+                großer $p$.</p>
+            </div>
+          </div>
+
+          <p>Nicht jede „Metrik“ der Physik erfüllt die Regeln. Der Abstand
+            zweier Ereignisse in der speziellen Relativitätstheorie kann null
+            sein, obwohl die Ereignisse verschieden sind (zwei Punkte auf
+            demselben Lichtstrahl), und sein Quadrat kann negativ werden. Die
+            Minkowski-Metrik ist deshalb im Sinne der Mathematik gar keine
+            (<a href="../relativitaet/vierervektoren.html">Vierervektoren</a>).</p>
+
+          <h2 id="funktionen">Abstand zwischen Funktionen</h2>
+
+          <p>Bei Funktionen liegen zwei Abstände nahe. Man kann die
+            <strong>größte Abweichung</strong> nehmen, wie ein Prüfer, der den
+            schlimmsten Ausreißer sucht. Oder die <strong>mittlere quadratische
+            Abweichung</strong>, wie ein Messgerät, das die Energie eines
+            Fehlersignals anzeigt. In der Ebene ist es fast egal, welche Norm du
+            wählst: Wer im einen Sinn nah ist, ist es im anderen auch. Bei
+            Funktionen ist das nicht mehr so, wie das Rechteck zeigt.</p>
+
+          <figure class="interaktiv" data-modell="abstandsmass">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Rechteckspannung (blau) und Summe aus Sinusgliedern
+              (rot), rot getönt der Unterschied. Erhöhe die Zahl der Glieder:
+              Die mittlere quadratische Abweichung schrumpft gegen null, die
+              größte Abweichung bleibt 1. Hältst du aber einen festen Abstand
+              von 0,3 zu den Sprüngen, wird auch sie klein.</figcaption>
+          </figure>
+
+          <h2 id="vollstaendig">Räume ohne Löcher</h2>
+
+          <p>Eine Folge, deren Glieder einander immer näher rücken, sollte
+            gegen etwas konvergieren. In den rationalen Zahlen tut sie das
+            nicht immer: Die Dezimalnäherungen 1,4, 1,41, 1,414 … von
+            $\sqrt 2$ rücken zusammen, ihr Ziel ist aber kein Bruch. Ein Raum,
+            in dem jede solche Folge ein Ziel hat, heißt
+            <strong>vollständig</strong>. Die reellen Zahlen sind es, und auch
+            die Räume, in denen die Quantenmechanik ihre Wellenfunktionen
+            unterbringt.</p>
+
+          <p>In vollständigen Räumen gilt der <strong>Banachsche
+            Fixpunktsatz</strong>. Probier es auf dem Taschenrechner (im
+            Bogenmaß): Tippe irgendeine Zahl und drücke immer wieder die
+            Kosinus-Taste. Nach einigen Dutzend Mal steht dort 0,739085, egal
+            womit du angefangen hast. Der Grund: Die Kosinusfunktion zieht
+            Zahlen zwischen 0 und 1 zusammen, sie verkürzt jeden Abstand
+            mindestens um einen festen Faktor. Eine solche
+            <strong>Kontraktion</strong> hat genau einen Punkt, der auf sich
+            selbst abgebildet wird, und das Wiederholen führt von überall dorthin
+            (Abb. 2). Ein Stadtplan, der auf dem Boden der Stadt liegt, die er
+            zeigt, hat genau einen Punkt, der über seinem eigenen Ort liegt.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 340 320" role="img"
+     aria-label="Spinnwebdiagramm: Kosinuskurve in Blau, Winkelhalbierende in Grau, rote Treppe ab 0,2, die sich spiralförmig in den Schnittpunkt bei 0,739 windet">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M30 286L328 286" marker-end="url(#pfeil-abb2)"/>
+<path class="achse" d="M34 290L34 10" marker-end="url(#pfeil-abb2)"/>
+<text x="326" y="304" text-anchor="end" font-style="italic">x</text>
+<text x="42" y="22" text-anchor="start" font-style="italic">y</text>
+<path class="achse" d="M85.4 282L85.4 290"/>
+<text class="klein" x="85.4" y="303" text-anchor="middle">0,2</text>
+<path class="achse" d="M162.6 282L162.6 290"/>
+<text class="klein" x="162.6" y="303" text-anchor="middle">0,5</text>
+<path class="achse" d="M291.1 282L291.1 290"/>
+<text class="klein" x="291.1" y="303" text-anchor="middle">1</text>
+<path class="achse" d="M30 161L38 161"/>
+<text class="klein" x="27" y="165" text-anchor="end">0,5</text>
+<path class="achse" d="M30 36L38 36"/>
+<text class="klein" x="27" y="40" text-anchor="end">1</text>
+<polyline class="hilfslinie" points="34,286 306.6,21"/>
+<polyline class="kurve blau" points="34,36 51,36.5 66.9,38 84.6,40.8 102.6,44.8 120.3,49.9 136.9,55.7 151,61.4 169.8,70 185.7,78.2 204.8,89.1 223.2,100.6 237.3,110.1 258.2,125.1 278,140.3 301.7,159.6 316.9,172.6"/>
+<polyline class="kurve kupfer" fill="none" points="85.4,286 85.4,41 286,41 286,146.8 177.2,146.8 177.2,73.8 252.3,73.8 252.3,120.8 203.9,120.8 203.9,88.6 237,88.6 237,109.9 215.1,109.9 215.1,95.5 230,95.5 230,105.2 220,105.2 220,98.6 226.7,98.6 226.7,103 222.2,103 222.2,100 225.3,100 225.3,102 223.2,102 223.2,100.7 224.6,100.7 224.6,101.6 223.7,101.6"/>
+<circle class="punkt" cx="224.1" cy="101.2" r="3.6"/>
+<path class="hilfslinie" d="M154.9 99.8L217.9 101"/>
+<text class="klein halo" x="149.7" y="105" text-anchor="end">x* = 0,739</text>
+<text class="blau klein" x="316.9" y="193.5" text-anchor="end">cos x</text>
+<text class="klein" x="316.9" y="51" text-anchor="end">y = x</text>
+</svg>
+            <figcaption>Abb. 2: Wiederholtes Anwenden des Kosinus, gestartet
+              bei $0{,}2$. Von der Kurve $y = \cos x$ (blau) geht es waagerecht
+              zur Geraden $y = x$ (grau) und senkrecht zurück zur Kurve. Die
+              Treppe (rot) windet sich spiralförmig in den Schnittpunkt
+              $x^* = 0{,}739$, den Fixpunkt.</figcaption>
+          </figure>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ d\bigl(f(x), f(y)\bigr) \le q\,d(x, y), \quad q \lt 1 \quad\Longrightarrow\quad x_{n+1} = f(x_n) \to x^* = f(x^*) $$
+              <p><strong>Banachscher Fixpunktsatz.</strong> Verkürzt $f$ alle
+                Abstände um den Faktor $q$, so führt das wiederholte Anwenden
+                von jedem Start zum einzigen Fixpunkt $x^*$.</p>
+            </div>
+          </div>
+
+          <p>Zum Schluss zwei Begriffe, die aus der Analysis einer Variablen
+            bekannt vorkommen. Eine Menge im gewöhnlichen Raum, die beschränkt
+            ist und ihren Rand enthält, heißt <strong>kompakt</strong>. Auf ihr
+            nimmt jede stetige Funktion einen größten und einen kleinsten Wert
+            an. In unendlich vielen Dimensionen geht das verloren, und eine
+            Energie muss dort nicht ihr Minimum erreichen. Eine Menge, die nicht
+            in zwei getrennte Stücke zerfällt, heißt
+            <strong>zusammenhängend</strong>. Auf ihr gilt der
+            Zwischenwertsatz: Wer von einem Wert stetig zu einem anderen geht,
+            durchläuft alles dazwischen.</p>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Quantenmechanik:</strong> Zustände sind Vektoren
+                eines vollständigen Raums mit Skalarprodukt, eines Hilbertraums.
+                Die Normierung $\|\psi\| = 1$ und die Unschärferelation stammen
+                aus seiner Geometrie
+                (<a href="../quantenphysik/formalismus.html#hilbertraum">Zustände
+                und Operatoren</a>).</li>
+              <li><strong>Selbstkonsistenz:</strong> Die Bahnposition eines
+                Planeten zu gegebener Zeit, das Molekularfeld eines Magneten
+                und viele Näherungen der Atomphysik werden durch Iteration bis
+                zum Fixpunkt bestimmt
+                (<a href="../mechanik/kepler.html">Kepler</a>,
+                <a href="../festkoerper/magnetismus-festkoerper.html#molekularfeld">Molekularfeld</a>).</li>
+              <li><strong>Signale:</strong> Ob eine Fourier-Reihe „gut“
+                konvergiert, ist eine Frage der Norm, sichtbar am Überschwingen
+                an Sprüngen
+                (<a href="../schwingungen-wellen/ueberlagerung.html#fourier">Fourier-Zerlegung</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Ein Abstand braucht nur drei Regeln: null genau für gleiche
+              Punkte, symmetrisch, und Umwege sind nie kürzer. Längen von
+              Vektoren heißen Normen; im gewöhnlichen Raum sind alle Normen
+              gleichwertig, bei Funktionen nicht. Vollständige Räume haben keine
+              Löcher, und in ihnen führt das Wiederholen einer verkürzenden
+              Abbildung immer zum einzigen Fixpunkt. Kompakte Mengen garantieren
+              größte und kleinste Werte, zusammenhängende den
+              Zwischenwertsatz.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>Diese Seite überträgt Konvergenz und Stetigkeit aus
+            <a href="folgen-reihen.html">Folgen und Reihen</a> und
+            <a href="stetigkeit.html">Funktionen und Stetigkeit</a> auf
+            allgemeine Räume. Leitidee: Überall, wo in der Analysis einer
+            Variablen der Betrag $|x - y|$ stand, steht jetzt ein Abstand
+            $d(x, y)$ oder eine Norm $\|x - y\|$. $\mathbb K$ ist $\mathbb R$
+            oder $\mathbb C$.</p>
+
+          <h2 id="normen">Normen und Skalarprodukte</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Norm)</span>
+            <p>Eine <strong>Norm</strong> auf einem $\mathbb K$-Vektorraum $V$
+              ist eine Abbildung $\|\cdot\|\colon V \to \mathbb R$ mit</p>
+            <ol>
+              <li>$\|x\| = 0 \iff x = 0$ (Definitheit),</li>
+              <li>$\|\lambda x\| = |\lambda|\,\|x\|$ für $\lambda \in \mathbb K$ (Homogenität),</li>
+              <li>$\|x + y\| \le \|x\| + \|y\|$ (Dreiecksungleichung).</li>
+            </ol>
+            <p>$(V, \|\cdot\|)$ heißt <strong>normierter Raum</strong>.</p>
+          </div>
+
+          <p>Aus den Axiomen folgen $\|x\| \ge 0$ (wegen
+            $0 = \|x - x\| \le 2\|x\|$) und die umgekehrte Dreiecksungleichung
+            $\bigl|\|x\| - \|y\|\bigr| \le \|x - y\|$. Auf $\mathbb K^d$ sind
+            die $p$-Normen $\|x\|_p = \bigl(\sum_j |x_j|^p\bigr)^{1/p}$ für
+            $1 \le p \lt \infty$ und die Maximumsnorm
+            $\|x\|_\infty = \max_j |x_j|$ Normen; für $\|\cdot\|_1$ und
+            $\|\cdot\|_\infty$ ist das direkt nachzurechnen, für allgemeines
+            $p$ braucht die Dreiecksungleichung die Minkowski-Ungleichung.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Vergleich der p-Normen)</span>
+            <p>Für $x \in \mathbb K^d$ und $1 \le p \lt \infty$ gilt
+              $$ \|x\|_\infty \le \|x\|_p \le d^{1/p}\,\|x\|_\infty , \qquad \lim_{p\to\infty}\|x\|_p = \|x\|_\infty . $$</p>
+          </div>
+
+          <p><em>Beweis.</em> Mit $m = \max_j |x_j|$ ist
+            $m^p \le \sum_j |x_j|^p \le d\,m^p$; die $p$-te Wurzel gibt die
+            Ungleichungen. Wegen $d^{1/p} \to 1$ folgt der Grenzwert aus dem
+            Einschnürungssatz.</p>
+
+          <p>Zwei Normen $\|\cdot\|$ und $|||\cdot|||$ heißen
+            <strong>äquivalent</strong>, wenn es Konstanten $c, C \gt 0$ gibt
+            mit $c\,\|x\| \le |||x||| \le C\,\|x\|$ für alle $x$. Äquivalente
+            Normen haben dieselben konvergenten Folgen, Cauchy-Folgen, offenen
+            und beschränkten Mengen; man darf also stets die bequemste nehmen.
+            Auf $\mathbb K^d$ sind nach dem Satz alle $p$-Normen äquivalent.
+            Auf dem Raum $C([a,b])$ der stetigen Funktionen gibt es dagegen
+            die Normen
+            $$ \|f\|_\infty = \max_{t\in[a,b]} |f(t)|, \qquad \|f\|_p = \Bigl(\int_a^b |f(t)|^p\,\mathrm d t\Bigr)^{1/p}, $$
+            und $\|\cdot\|_\infty$ und $\|\cdot\|_2$ sind <em>nicht</em>
+            äquivalent: Für $f_n(t) = t^n$ auf $[0,1]$ ist
+            $\|f_n\|_\infty = 1$, aber $\|f_n\|_2 = (2n+1)^{-1/2} \to 0$
+            (Abb. 3). Keine Konstante $C$ erfüllt
+            $\|f\|_\infty \le C\,\|f\|_2$.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 440 250" role="img"
+     aria-label="Die Kurven t hoch n für n gleich 1, 3, 10 und 40 auf dem Intervall von 0 bis 1; alle enden bei 1, aber mit wachsendem n liegen sie fast überall nahe null">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M30 218L428 218" marker-end="url(#pfeil-abb3)"/>
+<path class="achse" d="M34 222L34 10" marker-end="url(#pfeil-abb3)"/>
+<text x="426" y="236" text-anchor="end" font-style="italic">t</text>
+<text x="42" y="22" text-anchor="start" font-style="italic">tⁿ</text>
+<path class="achse" d="M213.6 214L213.6 222"/>
+<text class="klein" x="213.6" y="235" text-anchor="middle">0,5</text>
+<path class="achse" d="M393.3 214L393.3 222"/>
+<text class="klein" x="393.3" y="235" text-anchor="middle">1</text>
+<path class="achse" d="M30 127.8L38 127.8"/>
+<text class="klein" x="27" y="131.8" text-anchor="end">0,5</text>
+<path class="achse" d="M30 37.6L38 37.6"/>
+<text class="klein" x="27" y="41.6" text-anchor="end">1</text>
+<path class="hilfslinie" d="M393.3 218L393.3 37.6"/>
+<polyline class="kurve schwach" points="34,218 393.3,37.6"/>
+<polyline class="kurve schwach" points="34,218 74,217.8 100.5,216.9 118.4,215.7 131,214.5 153.5,211.4 166.5,209 177.3,206.6 190.3,203.2 200.2,200.2 212.3,196 221.3,192.5 233.4,187.2 243.3,182.4 257.2,174.8 267.1,168.8 283.7,157.5 300.8,144.2 312,134.5 322.8,124.4 340.3,106.3 348.4,97.2 359.6,83.8 369.5,71.2 378,59.7 393.3,37.6"/>
+<polyline class="kurve schwach" points="34,218 192.1,218 226.2,217.7 248.7,217 265.7,215.8 275.2,214.7 283.7,213.3 291.8,211.5 298.5,209.6 305.7,207 312.9,203.7 318.3,200.7 323.7,197.1 327.7,194 333.1,189.2 339.4,182.5 343,178.1 348.4,170.6 354.2,161 359.6,150.6 365,138.6 370.4,124.7 378,101.2 385.2,74.4 388.8,59 393.3,37.6"/>
+<polyline class="kurve blau" points="34,218 334.9,217.9 344.8,217.5 350.6,216.9 356.9,215.5 360.9,213.9 365,211.2 368.6,207.6 370.4,205.1 373.1,200.2 376.2,192.3 378,186.3 381.6,169.9 385.2,145.4 387.9,119.5 390.6,84.5 393.3,37.6"/>
+<text class="klein" x="231.6" y="109.8" text-anchor="end">n = 1</text>
+<text class="klein" x="292.7" y="142.2" text-anchor="start">3</text>
+<text class="klein" x="343" y="181.9" text-anchor="start">10</text>
+<text class="blau klein" x="368.1" y="207.2" text-anchor="end">40</text>
+</svg>
+            <figcaption>Abb. 3: Die Funktionen $t^n$ für $n = 1, 3, 10, 40$.
+              Ihr Maximum ist immer $1$ (bei $t = 1$), die Fläche unter
+              $t^{2n}$ und damit die 2-Norm schrumpft aber gegen null. Im Sinne
+              der 2-Norm konvergiert die Folge gegen die Nullfunktion, im Sinne
+              der Maximumsnorm nicht.</figcaption>
+          </figure>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Skalarprodukt)</span>
+            <p>Ein <strong>Skalarprodukt</strong> auf $V$ ist eine Abbildung
+              $\langle\cdot,\cdot\rangle\colon V\times V \to \mathbb K$, die
+              linear im ersten Argument ist, mit
+              $\langle x, y\rangle = \overline{\langle y, x\rangle}$ und
+              $\langle x, x\rangle \gt 0$ für $x \ne 0$. Dann ist
+              $\|x\| = \sqrt{\langle x, x\rangle}$ eine Norm, und es gilt die
+              <strong>Cauchy-Schwarz-Ungleichung</strong>
+              $$ |\langle x, y\rangle| \le \|x\|\,\|y\| $$
+              mit Gleichheit genau dann, wenn $x$ und $y$ linear abhängig
+              sind.</p>
+          </div>
+
+          <p>Die Dreiecksungleichung folgt aus Cauchy-Schwarz:
+            $\|x + y\|^2 = \|x\|^2 + 2\,\mathrm{Re}\langle x, y\rangle + \|y\|^2 \le (\|x\| + \|y\|)^2$.
+            Beispiele sind das Standardskalarprodukt
+            $\langle x, y\rangle = \sum_j x_j\overline{y_j}$ auf
+            $\mathbb K^d$ und
+            $\langle f, g\rangle = \int_a^b f(t)\,\overline{g(t)}\,\mathrm d t$
+            auf $C([a,b])$, das die 2-Norm erzeugt. Die meisten Normen kommen
+            von keinem Skalarprodukt. Ein Kennzeichen ist die
+            Parallelogrammgleichung
+            $\|x + y\|^2 + \|x - y\|^2 = 2\|x\|^2 + 2\|y\|^2$: Sie gilt
+            genau für Normen aus einem Skalarprodukt, und $\|\cdot\|_1$ verletzt
+            sie schon für $x = (1, 0)$, $y = (0, 1)$ ($8 \ne 4$).</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Unschärfe aus Cauchy-Schwarz</span>
+            <p>In der Quantenmechanik ist
+              $\langle\varphi, \psi\rangle = \int \overline{\varphi(x)}\,\psi(x)\,\mathrm d x$
+              (Physiker nehmen das Skalarprodukt linear im <em>zweiten</em>
+              Argument). Die Wahrscheinlichkeit, einen Zustand $\psi$ im
+              Zustand $\varphi$ zu finden, ist
+              $|\langle\varphi, \psi\rangle|^2$, und Cauchy-Schwarz garantiert,
+              dass sie für normierte Zustände höchstens 1 ist. Auf
+              Cauchy-Schwarz beruht auch der Beweis der allgemeinen
+              Unschärferelation
+              (<a href="../quantenphysik/formalismus.html#unschaerfe">Unschärferelation</a>).</p>
+          </div>
+
+          <h2 id="metrik">Metrische Räume</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Metrik)</span>
+            <p>Eine <strong>Metrik</strong> auf einer nichtleeren Menge $M$ ist
+              eine Abbildung $d\colon M \times M \to \mathbb R$ mit
+              $d(x, y) = 0 \iff x = y$, $d(x, y) = d(y, x)$ und
+              $d(x, y) \le d(x, z) + d(z, y)$. $(M, d)$ heißt
+              <strong>metrischer Raum</strong>.</p>
+          </div>
+
+          <p>Es folgt $d \ge 0$, und jede Teilmenge von $M$ ist mit der
+            eingeschränkten Metrik wieder ein metrischer Raum. Jede Norm erzeugt
+            eine Metrik, $d(x, y) = \|x - y\|$. Metriken brauchen aber keinen
+            Vektorraum: Auf der Erdoberfläche ist die Länge des kürzesten
+            Großkreisbogens eine Metrik. Zwei Beispiele zeigen die Spannweite.
+            Die <strong>diskrete Metrik</strong> $d(x, y) = 1$ für $x \ne y$
+            kennt nur „gleich“ oder „verschieden“. Die <strong>französische
+            Eisenbahnmetrik</strong> auf einem normierten Raum misst
+            $\|x - y\|$, wenn $x$ und $y$ auf einer gemeinsamen Geraden durch
+            den Ursprung liegen, und sonst $\|x\| + \|y\|$: Jede Reise führt
+            über „Paris“. Sie kommt von keiner Norm, denn Normmetriken sind
+            verschiebungsinvariant, $d(x + z, y + z) = d(x, y)$, und die
+            Eisenbahnmetrik ist es nicht.</p>
+
+          <h2 id="topologie">Offene und abgeschlossene Mengen</h2>
+
+          <p>Die <strong>offene Kugel</strong> um $x_0$ ist
+            $U_r(x_0) = \{x \in M : d(x, x_0) \lt r\}$, die abgeschlossene
+            $K_r(x_0) = \{x : d(x, x_0) \le r\}$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>$X \subseteq M$ heißt <strong>offen</strong>, wenn zu jedem
+              $x \in X$ ein $\varepsilon \gt 0$ mit $U_\varepsilon(x) \subseteq X$
+              existiert, und <strong>abgeschlossen</strong>, wenn
+              $M \setminus X$ offen ist. $X$ heißt beschränkt, wenn es in einer
+              Kugel liegt.</p>
+          </div>
+
+          <p>Offene Kugeln sind offen (zu $x \in U_r(x_0)$ passt
+            $\varepsilon = r - d(x, x_0)$, Dreiecksungleichung), abgeschlossene
+            Kugeln abgeschlossen. Zwei Warnungen. Mengen sind keine Türen: Die
+            meisten sind weder offen noch abgeschlossen, etwa $[0, 1)$ in
+            $\mathbb R$. Und die Eigenschaft hängt vom umgebenden Raum ab: Als
+            Teilmenge von $[0, \infty)$ ist $[0, 1)$ offen, als Raum für sich
+            ist es offen und abgeschlossen zugleich.</p>
+
+          <p>Beliebige Vereinigungen und endliche Durchschnitte offener Mengen
+            sind offen; entsprechend sind beliebige Durchschnitte und endliche
+            Vereinigungen abgeschlossener Mengen abgeschlossen. „Endlich“ ist
+            nötig: $\bigcap_n (-\frac1n, 1) = [0, 1)$. Das
+            <strong>Innere</strong> $X^\circ$ ist die größte offene Teilmenge
+            von $X$, der <strong>Abschluss</strong> $\overline X$ die kleinste
+            abgeschlossene Obermenge, der <strong>Rand</strong>
+            $\partial X = \overline X \setminus X^\circ$. Ein Punkt $x_0$ ist
+            <strong>Häufungspunkt</strong> von $X$, wenn jede Kugel um $x_0$
+            unendlich viele Punkte von $X$ enthält, und es gilt: $\overline X$
+            besteht aus $X$ und seinen Häufungspunkten. $X$ heißt
+            <strong>dicht</strong>, wenn $\overline X = M$, wie $\mathbb Q$ in
+            $\mathbb R$. Verschiedene Punkte haben disjunkte Umgebungen (Kugeln
+            vom Radius $d(x, y)/2$); deshalb sind Grenzwerte eindeutig. In der
+            diskreten Metrik ist $U_{1/2}(x) = \{x\}$, und jede Menge ist offen
+            und abgeschlossen.</p>
+
+          <h2 id="vollstaendigkeit">Konvergenz und Vollständigkeit</h2>
+
+          <p>Eine Folge $(x_n)$ in $M$ <strong>konvergiert</strong> gegen $x_0$,
+            wenn $d(x_n, x_0) \to 0$, und ist eine
+            <strong>Cauchy-Folge</strong>, wenn zu jedem $\varepsilon \gt 0$
+            ein $n_0$ mit $d(x_n, x_m) \lt \varepsilon$ für alle
+            $n, m \ge n_0$ existiert. Konvergente Folgen sind Cauchy-Folgen,
+            Cauchy-Folgen sind beschränkt. In $(C([a,b]), \|\cdot\|_\infty)$
+            ist Konvergenz genau die
+            <a href="funktionenfolgen.html#gleichmaessig">gleichmäßige
+            Konvergenz</a>. Abgeschlossenheit lässt sich mit Folgen prüfen:
+            $A$ ist genau dann abgeschlossen, wenn der Grenzwert jeder in $M$
+            konvergenten Folge aus $A$ wieder in $A$ liegt.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Vollständigkeit)</span>
+            <p>$(M, d)$ heißt <strong>vollständig</strong>, wenn jede
+              Cauchy-Folge konvergiert. Ein vollständiger normierter Raum heißt
+              <strong>Banachraum</strong>, ein Banachraum, dessen Norm von einem
+              Skalarprodukt kommt, <strong>Hilbertraum</strong>.</p>
+          </div>
+
+          <p>$\mathbb Q$ ist nicht vollständig. $(\mathbb K^d, \|\cdot\|_p)$
+            ist ein Banachraum: Eine Cauchy-Folge ist (Normäquivalenz)
+            Cauchy in der Maximumsnorm, also in jeder Koordinate, und
+            konvergiert koordinatenweise. Mit $\|\cdot\|_2$ ist
+            $\mathbb K^d$ ein Hilbertraum. Auch
+            $(C([a,b]), \|\cdot\|_\infty)$ ist ein Banachraum. Das Beweismuster
+            lohnt sich zu merken: Man besorgt einen Kandidaten (hier den
+            punktweisen Grenzwert $f(t) = \lim f_n(t)$), zeigt die Konvergenz
+            gegen ihn (gleichmäßig, mit einem $\varepsilon/2$-Argument) und
+            erhält die Eigenschaften (Stetigkeit) als Folge. Die Norm macht
+            dabei den Unterschied: Der Raum der stetig differenzierbaren
+            Funktionen ist mit $\|\cdot\|_\infty$ nicht vollständig
+            ($\sqrt{t^2 + 1/n} \to |t|$ gleichmäßig auf $[-1,1]$), wohl aber mit
+            $\|f\|_\infty + \|f'\|_\infty$.</p>
+
+          <p>Das wichtigste unendlichdimensionale Beispiel ist der
+            <strong>Folgenraum</strong>
+            $$ \ell^2 = \Bigl\{ x = (x_n)_{n\ge 1} : \sum_n |x_n|^2 \lt \infty \Bigr\}, \qquad \langle x, y\rangle = \sum_n x_n\overline{y_n} , $$
+            ein Hilbertraum. Über die Fourier-Koeffizienten entspricht er dem
+            Raum der quadratintegrablen periodischen Funktionen, die
+            Parseval-Gleichung ist genau die Gleichheit der Normen.</p>
+
+          <h3 id="fixpunktsatz">Der Banachsche Fixpunktsatz</h3>
+          <div class="merkkasten">
+            <span class="titel">Satz (Banachscher Fixpunktsatz)</span>
+            <p>Sei $(M, d)$ vollständig und $f\colon M \to M$ eine
+              <strong>Kontraktion</strong>, das heißt
+              $d\bigl(f(x), f(y)\bigr) \le q\,d(x, y)$ mit einem $q \lt 1$.
+              Dann hat $f$ genau einen Fixpunkt $x^*$, und für jeden Startwert
+              $x_0$ konvergiert $x_{n+1} = f(x_n)$ gegen $x^*$ mit
+              $$ d(x_n, x^*) \le \frac{q^n}{1 - q}\,d(x_1, x_0) \quad\text{(a priori)}, \qquad d(x_n, x^*) \le \frac{1}{1 - q}\,d(x_n, x_{n+1}) \quad\text{(a posteriori)}. $$</p>
+          </div>
+
+          <ol class="herleitung">
+            <li>
+              <p>Die Schritte schrumpfen geometrisch: Induktiv ist</p>
+              $$ d(x_{n+1}, x_n) \le q^n\,d(x_1, x_0) . $$
+            </li>
+            <li>
+              <p>Für $m \gt n$ gibt die Dreiecksungleichung mit der
+                geometrischen Reihe</p>
+              $$ d(x_m, x_n) \le \sum_{k=n}^{m-1} q^k\,d(x_1, x_0) \le \frac{q^n}{1 - q}\,d(x_1, x_0) . $$
+              <p>Also ist $(x_n)$ eine Cauchy-Folge und konvergiert gegen ein
+                $x^* \in M$, weil $M$ vollständig ist. Mit $m \to \infty$ folgt
+                die A-priori-Schranke.</p>
+            </li>
+            <li>
+              <p>$x^*$ ist Fixpunkt:</p>
+              $$ d\bigl(x^*, f(x^*)\bigr) \le d(x^*, x_{n+1}) + d\bigl(f(x_n), f(x^*)\bigr) \le d(x^*, x_{n+1}) + q\,d(x_n, x^*) \to 0 . $$
+            </li>
+            <li>
+              <p>Eindeutigkeit: Sind $x^*, y^*$ Fixpunkte, so ist
+                $d(x^*, y^*) = d\bigl(f(x^*), f(y^*)\bigr) \le q\,d(x^*, y^*)$,
+                wegen $q \lt 1$ also $d(x^*, y^*) = 0$.</p>
+            </li>
+          </ol>
+
+          <p>Die A-posteriori-Schranke ist nie schlechter und braucht nur den
+            letzten Schritt. Praktisch prüft man zwei Voraussetzungen: dass $f$
+            die Menge $M$ in sich abbildet, und die Kontraktion, meist über den
+            Mittelwertsatz mit $q = \sup|f'|$. Für $\cos$ auf $M = [0, 1]$ ist
+            $\cos([0,1]) = [\cos 1, 1] \subseteq [0, 1]$ und
+            $q = \sin 1 = 0{,}84$. Derselbe Satz liefert später die Existenz
+            von Lösungen gewöhnlicher Differentialgleichungen (Picard-Iteration)
+            und den Satz über implizite Funktionen. Eine verwandte Aussage ist
+            der Cantorsche Durchschnittssatz: In einem vollständigen Raum
+            schneiden sich geschachtelte, nichtleere, abgeschlossene Mengen
+            $A_1 \supseteq A_2 \supseteq \dots$ mit Durchmesser gegen null in
+            genau einem Punkt.</p>
+
+          <div class="alltag" data-symbole='{"M": "mittlere Anomalie (wächst gleichmäßig mit der Zeit)", "m": "reduzierte Magnetisierung", "T": "Temperatur", "T_c": "Curie-Temperatur"}'>
+            <span class="titel">In der Physik: selbstkonsistente Gleichungen</span>
+            <p>Viele Gleichungen der Physik haben die Form $x = f(x)$, weil die
+              gesuchte Größe auf sich selbst zurückwirkt. Die Kepler-Gleichung
+              $E = M + e\sin E$ für die Position eines Planeten auf seiner
+              Ellipse ist eine Kontraktion mit $q = e$, der Exzentrizität
+              (Beispiel&nbsp;1). In der Molekularfeld-Theorie des Magnetismus
+              bestimmt $m = \tanh(m\,T_c/T)$ die Magnetisierung (Aufgabe&nbsp;4).
+              Hartree-Rechnungen für Atome iterieren die Elektronendichte, bis
+              sie sich nicht mehr ändert
+              (<a href="../quantenphysik/vielteilchen.html#hartree">selbstkonsistentes
+              Feld</a>).</p>
+          </div>
+
+          <h2 id="kompaktheit">Kompaktheit</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>$K \subseteq M$ heißt <strong>kompakt</strong>, wenn jede
+              Überdeckung von $K$ durch offene Mengen $O_i$ eine endliche
+              Teilüberdeckung besitzt.</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Folgenkompaktheit)</span>
+            <p>$K$ ist genau dann kompakt, wenn jede Folge in $K$ eine
+              Teilfolge mit Grenzwert in $K$ besitzt.</p>
+          </div>
+
+          <p><em>Beweisidee.</em> Hätte eine Folge in einem kompakten $K$ keinen
+            Häufungswert in $K$, besäße jeder Punkt eine Kugel mit nur endlich
+            vielen Folgengliedern; endlich viele dieser Kugeln überdecken $K$,
+            enthalten aber zusammen nur endlich viele Glieder. Für die
+            Rückrichtung zeigt man, dass sich $K$ für jedes $\delta \gt 0$ mit
+            endlich vielen $\delta$-Kugeln überdecken lässt und dass es zu jeder
+            offenen Überdeckung ein $\delta$ gibt, so dass jede $\delta$-Kugel
+            in einem $O_i$ liegt (Lebesgue-Zahl).</p>
+
+          <p>Kompakte Mengen sind vollständig, abgeschlossen und beschränkt. Die
+            Umkehrung gilt nur in endlicher Dimension. Im Hilbertraum $\ell^2$
+            liegen die Einheitsvektoren $e^{(k)} = (0, \dots, 0, 1, 0, \dots)$
+            alle in der abgeschlossenen Einheitskugel, aber
+            $\|e^{(k)} - e^{(m)}\|_2 = \sqrt 2$ für $k \ne m$: Keine Teilfolge ist
+            eine Cauchy-Folge. Unendlichdimensionale Räume sind „zu weit“.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Heine-Borel und Normäquivalenz)</span>
+            <p>In einem endlichdimensionalen normierten Raum sind alle Normen
+              äquivalent, und eine Menge ist genau dann kompakt, wenn sie
+              abgeschlossen und beschränkt ist.</p>
+          </div>
+
+          <p><em>Beweis der Normäquivalenz.</em> Sei $e_1, \dots, e_d$ eine
+            Basis und $\|x\|_1 = \sum_j |x_j|$ für $x = \sum_j x_j e_j$. Für
+            diese Norm folgt Heine-Borel aus Bolzano-Weierstraß, angewandt
+            nacheinander auf jede Koordinate. Für eine beliebige Norm gibt die
+            Dreiecksungleichung $\|x\| \le C\,\|x\|_1$ mit
+            $C = \max_j \|e_j\|$. Die Einheitssphäre
+            $S = \{x : \|x\|_1 = 1\}$ ist kompakt, also nimmt die (wegen der
+            oberen Schranke stetige) Funktion $x \mapsto \|x\|$ auf $S$ ihr
+            Minimum $c$ an. Es ist $c \gt 0$, denn das Minimum wird in einem
+            $x \ne 0$ angenommen. Mit der Homogenität folgt
+            $c\,\|x\|_1 \le \|x\|$ für alle $x$.</p>
+
+          <p>Folgen in $\mathbb K^d$ konvergieren deshalb genau dann, wenn jede
+            Koordinate konvergiert. Dass die abgeschlossene Einheitskugel eines
+            normierten Raums nur in endlicher Dimension kompakt ist, ist der
+            Satz von Riesz der Funktionalanalysis.</p>
+
+          <h2 id="stetigkeit">Stetigkeit</h2>
+
+          <p>$f\colon M \to N$ zwischen metrischen Räumen heißt
+            <strong>stetig in</strong> $x_0$, wenn es zu jedem
+            $\varepsilon \gt 0$ ein $\delta \gt 0$ gibt mit
+            $d_N\bigl(f(x), f(x_0)\bigr) \lt \varepsilon$ für alle $x$ mit
+            $d_M(x, x_0) \lt \delta$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Charakterisierungen der Stetigkeit)</span>
+            <p>$f$ ist genau dann in $x_0$ stetig, wenn für jede Folge
+              $x_n \to x_0$ auch $f(x_n) \to f(x_0)$ gilt. $f$ ist genau dann auf
+              ganz $M$ stetig, wenn die Urbilder offener Mengen offen sind
+              (äquivalent: die Urbilder abgeschlossener Mengen
+              abgeschlossen).</p>
+          </div>
+
+          <p>Die Urbild-Form kommt ohne $\varepsilon$ und $\delta$ aus und
+            liefert schnell Aussagen wie „$\{x \in \mathbb R^3 : x_1 x_2 \gt 0\}$
+            ist offen“. Funktionen nach $\mathbb K^d$ sind genau dann stetig,
+            wenn alle Koordinatenfunktionen stetig sind. In mehreren Variablen
+            reicht es aber nicht, sich dem Punkt längs der Achsen zu nähern. Die
+            Funktion
+            $$ f(x, y) = \frac{x y}{x^2 + y^2}, \quad f(0, 0) = 0 $$
+            ist auf beiden Achsen null, längs der Geraden $y = m x$ aber gleich
+            $m/(1 + m^2)$. In Polarkoordinaten ist
+            $f = \tfrac12\sin 2\varphi$, unabhängig vom Radius (Abb. 4): In jeder
+            Kugel um den Ursprung kommen alle Werte zwischen $-\frac12$ und
+            $\frac12$ vor, $f$ ist dort unstetig. Dagegen ist
+            $g(x, y) = x^2 y/(x^2 + y^2)$ mit $g(0,0) = 0$ stetig, denn
+            $|g| \le |y|$.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 320 320" role="img"
+     aria-label="Strahlen durch den Ursprung, auf denen die Funktion xy durch x Quadrat plus y Quadrat jeweils konstant ist, mit den Werten von minus 0,5 bis 0,5; eine kleine getönte Kreisscheibe um den Ursprung wird von allen Strahlen geschnitten">
+<defs><marker id="pfeil-abb4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M12 160L310 160" marker-end="url(#pfeil-abb4)"/>
+<path class="achse" d="M160 308L160 10" marker-end="url(#pfeil-abb4)"/>
+<text x="308" y="151" text-anchor="end" font-style="italic">x</text>
+<text x="168" y="22" text-anchor="start" font-style="italic">y</text>
+<circle class="flaeche" cx="160" cy="160" r="29.8"/>
+<circle class="hilfslinie" fill="none" cx="160" cy="160" r="29.8"/>
+<path class="kurve schwach" d="M52.7 160L267.3 160"/>
+<text class="klein halo" x="284.1" y="152" text-anchor="middle">0</text>
+<text class="klein halo" x="35.9" y="152" text-anchor="middle">0</text>
+<path class="kurve blau" d="M60.9 201L259.1 119"/>
+<text class="blau klein halo" x="274.7" y="116.5" text-anchor="middle">0,35</text>
+<text class="blau klein halo" x="45.3" y="211.5" text-anchor="middle">0,35</text>
+<path class="kurve blau" d="M84.2 235.8L235.8 84.2"/>
+<text class="blau klein halo" x="247.8" y="76.2" text-anchor="middle">0,5</text>
+<text class="blau klein halo" x="72.2" y="251.8" text-anchor="middle">0,5</text>
+<path class="kurve blau" d="M119 259.1L201 60.9"/>
+<text class="blau klein halo" x="207.5" y="49.3" text-anchor="middle">0,35</text>
+<text class="blau klein halo" x="112.5" y="278.7" text-anchor="middle">0,35</text>
+<path class="kurve schwach" d="M160 267.3L160 52.7"/>
+<text class="klein halo" x="170" y="39.9" text-anchor="start">0</text>
+<text class="klein halo" x="170" y="288.1" text-anchor="start">0</text>
+<path class="kurve kupfer" d="M201 259.1L119 60.9"/>
+<text class="kupfer klein halo" x="112.5" y="49.3" text-anchor="middle">−0,35</text>
+<text class="kupfer klein halo" x="207.5" y="278.7" text-anchor="middle">−0,35</text>
+<path class="kurve kupfer" d="M235.8 235.8L84.2 84.2"/>
+<text class="kupfer klein halo" x="72.2" y="76.2" text-anchor="middle">−0,5</text>
+<text class="kupfer klein halo" x="247.8" y="251.8" text-anchor="middle">−0,5</text>
+<path class="kurve kupfer" d="M259.1 201L60.9 119"/>
+<text class="kupfer klein halo" x="45.3" y="116.5" text-anchor="middle">−0,35</text>
+<text class="kupfer klein halo" x="274.7" y="211.5" text-anchor="middle">−0,35</text>
+</svg>
+            <figcaption>Abb. 4: Die Funktion $xy/(x^2 + y^2)$ ist auf jedem
+              Strahl aus dem Ursprung konstant, ihre Höhenlinien sind die
+              Strahlen selbst (Werte angeschrieben). Wie klein die getönte Kugel um
+              den Ursprung auch ist, sie enthält alle Werte von $-0{,}5$ bis
+              $0{,}5$. Ein Grenzwert im Ursprung existiert nicht.</figcaption>
+          </figure>
+
+          <h3 id="lineare-abbildungen">Stetige lineare Abbildungen</h3>
+
+          <div class="merkkasten">
+            <span class="titel">Satz</span>
+            <p>Für eine lineare Abbildung $T\colon V \to W$ zwischen normierten
+              Räumen sind äquivalent: $T$ ist stetig; $T$ ist in einem Punkt
+              stetig; es gibt $C \ge 0$ mit $\|Tx\|_W \le C\,\|x\|_V$ für alle
+              $x$ („$T$ ist beschränkt“). Die kleinste solche Konstante ist die
+              <strong>Operatornorm</strong>
+              $$ \|T\| = \sup_{\|x\|_V = 1} \|Tx\|_W , \qquad \|Tx\|_W \le \|T\|\,\|x\|_V, \qquad \|TS\| \le \|T\|\,\|S\| . $$</p>
+          </div>
+
+          <p><em>Beweisidee.</em> Aus der Stetigkeit in $0$ mit
+            $\varepsilon = 1$ erhält man ein $\delta$ mit $\|Tx\| \lt 1$ für
+            $\|x\| \lt \delta$; Skalieren gibt $\|Tx\| \le \frac2\delta\|x\|$.
+            Umgekehrt ist $\|Tx - Ty\| \le C\|x - y\|$.</p>
+
+          <p>Ist $V$ endlichdimensional, ist jede lineare Abbildung stetig. Bei
+            Matrizen heißt die Operatornorm Matrixnorm; zur Maximumsnorm gehört
+            die größte Zeilenbetragssumme, zur 1-Norm die größte
+            Spaltenbetragssumme (Beispiel&nbsp;3). In unendlicher Dimension gibt
+            es unstetige lineare Abbildungen. Die Ableitung
+            $f \mapsto f'$ von $(C^1([0,1]), \|\cdot\|_\infty)$ nach
+            $(C([0,1]), \|\cdot\|_\infty)$ ist eine: Kleine, schnelle
+            Wackler $\delta\sin(\omega t)$ haben die Norm $\delta$, ihre
+            Ableitungen aber $\delta\omega$ (Aufgabe&nbsp;6). Orts- und
+            Impulsoperator der Quantenmechanik sind aus demselben Grund
+            unbeschränkt und nur auf Teilräumen erklärt
+            (<a href="../quantenphysik/formalismus.html#operatoren">Operatoren</a>).</p>
+
+          <h3 id="kompakt-stetig">Stetige Funktionen auf kompakten Mengen</h3>
+
+          <p>Das stetige Bild einer kompakten Menge ist kompakt: Die Urbilder
+            einer offenen Überdeckung von $f(K)$ überdecken $K$, endlich viele
+            genügen. Für reellwertiges $f$ folgt der Extremwertsatz: Auf einer
+            kompakten Menge nimmt $f$ Maximum und Minimum an. Außerdem ist eine
+            stetige Funktion auf einer kompakten Menge gleichmäßig stetig, und
+            eine gleichmäßig stetige Funktion auf $D \subseteq M$ mit Werten in
+            einem vollständigen Raum lässt sich eindeutig stetig auf
+            $\overline D$ fortsetzen.</p>
+
+          <h2 id="zusammenhang">Zusammenhang</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>$M$ heißt <strong>zusammenhängend</strong>, wenn aus
+              $M = O_1 \cup O_2$ mit offenen, disjunkten $O_1, O_2$ folgt, dass
+              $O_1$ oder $O_2$ leer ist.</p>
+          </div>
+
+          <p>„Offen“ ist wesentlich, denn
+            $\mathbb R = (-\infty, 0) \cup [0, \infty)$ zerlegt $\mathbb R$
+            in zwei disjunkte Teile, von denen nur einer offen ist. Gleichwertig: Jede stetige Funktion von $M$ in
+            die diskrete Menge $\{0, 1\}$ ist konstant. Die zusammenhängenden
+            Teilmengen von $\mathbb R$ sind genau die Intervalle; $\mathbb Q$
+            zerfällt bei $\sqrt 2$, und $[1, 2] \cup [3, 4]$ ist nicht
+            zusammenhängend.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Zwischenwertsatz, allgemein)</span>
+            <p>Das stetige Bild eines zusammenhängenden Raums ist
+              zusammenhängend. Ist $M$ zusammenhängend und $f\colon M \to \mathbb R$
+              stetig, so nimmt $f$ jeden Wert zwischen $f(a)$ und $f(b)$ an,
+              $a, b \in M$.</p>
+          </div>
+
+          <p>Denn $f(M)$ ist eine zusammenhängende Teilmenge von $\mathbb R$,
+            also ein Intervall. Eine überraschende Folgerung: Für $d \ge 2$ gibt
+            es keine stetige Bijektion $\mathbb R^d \to \mathbb R$. Entfernt man
+            einen Punkt, bleibt $\mathbb R^d$ zusammenhängend, $\mathbb R$
+            zerfällt aber. Stetige surjektive Kurven auf ein Quadrat gibt es
+            durchaus (Peano-Kurven), nur sind sie nicht injektiv. Keiner der
+            Beweise in diesem Abschnitt benutzt die Metrik selbst, nur offene
+            Mengen: Das ist der Einstieg in die Topologie.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"E": "exzentrische Anomalie (Winkel auf der Ellipse)", "M": "mittlere Anomalie (wächst gleichmäßig mit der Zeit)", "e": "Exzentrizität der Bahn"}'>
+            <h3>Beispiel 1: Wo steht Merkur? Die Kepler-Gleichung</h3>
+            <p>Um die Position eines Planeten zu einer gegebenen Zeit zu finden,
+              muss man die Kepler-Gleichung $E = M + e\sin E$ nach $E$ auflösen
+              (<a href="../mechanik/kepler.html">Planetenbewegung</a>). Das geht
+              nicht geschlossen, wohl aber durch Iteration.</p>
+            <p><strong>Gegeben:</strong> Merkur, Exzentrizität $e = 0{,}2056$;
+              ein Sechstel der Umlaufzeit nach dem sonnennächsten Punkt, also
+              $M = \pi/3 = 1{,}047198$.
+              <strong>Gesucht:</strong> Nachweis der Kontraktion, $E$ auf
+              $10^{-6}$ genau und die nötige Zahl von Schritten.</p>
+            <ol>
+              <li>Abbildung: $f(E) = M + e\sin E$ bildet $\mathbb R$ in sich ab,
+                und $\mathbb R$ ist vollständig.</li>
+              <li>Kontraktion nach dem Mittelwertsatz:
+                $|f(E) - f(E')| = e\,|\cos\xi|\,|E - E'| \le e\,|E - E'|$, also
+                $q = e = 0{,}2056 \lt 1$.</li>
+              <li>Start $E_0 = M = 1{,}047198$:
+                $E_1 = 1{,}225252$, $E_2 = 1{,}240645$, $E_3 = 1{,}241694$,
+                $E_4 = 1{,}241764$, $E_5 = 1{,}241768$,
+                $E_6 = 1{,}2417685$.</li>
+              <li>A priori: $d(E_1, E_0) = 0{,}178055$. Aus
+                $\frac{0{,}2056^n}{0{,}7944}\cdot 0{,}178055 \lt 10^{-6}$ folgt
+                $n \ge 8$.</li>
+              <li>A posteriori nach $n = 6$:
+                $\frac{|E_7 - E_6|}{1 - q} = 2{,}6\cdot 10^{-8}$; schon sechs
+                Schritte reichen.</li>
+            </ol>
+            <p>Einheitencheck: $E$, $M$ sind Winkel im Bogenmaß, $e$ ist
+              dimensionslos.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong>
+              $E = 1{,}241768\,\mathrm{rad} = 71{,}15^\circ$. Es ist $E \gt M$:
+              Nahe der Sonne läuft Merkur schneller (zweites Keplersches
+              Gesetz), und der Winkel von der Sonne aus gesehen ist mit
+              $83^\circ$ nach einem Sechstel der Umlaufzeit sogar deutlich größer
+              als $60^\circ$. Die A-priori-Schranke ist
+              vorsichtig; die A-posteriori-Schranke zeigt, dass jeder Schritt den
+              Fehler etwa um den Faktor $e \approx 0{,}2$ verkleinert. Für die
+              Erde ($e = 0{,}017$) ginge es noch viel schneller.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"U_0": "Amplitude der Rechteckspannung", "u": "Rechteckspannung", "s": "Näherung durch die Grundschwingung"}'>
+            <h3>Beispiel 2: Wie nah ist der Grundton am Rechteck?</h3>
+            <p>Eine Rechteckspannung $u(t)$ springt zwischen $+U_0$ und $-U_0$.
+              Ihre Fourier-Reihe beginnt mit der Grundschwingung
+              $s(t) = \frac{4}{\pi}U_0\sin(\omega t)$.</p>
+            <p><strong>Gegeben:</strong> $U_0 = 5{,}0\,\mathrm V$.
+              <strong>Gesucht:</strong> der Abstand von $u$ und $s$ in der
+              Maximumsnorm, in der mittleren quadratischen Norm
+              $\|g\| = \bigl(\frac1T\int_0^T g^2\,\mathrm d t\bigr)^{1/2}$ und
+              die Abweichung in der Mitte einer Halbperiode.</p>
+            <ol>
+              <li>Maximumsnorm: Unmittelbar nach dem Sprung bei $t = 0$ ist
+                $u = U_0$ und $s \approx 0$. Die Abweichung kommt $U_0$ also
+                beliebig nahe, und das Supremum ist
+                $\|u - s\|_\infty = U_0 = 5{,}0\,\mathrm V$, für jede noch so
+                gute Fourier-Näherung.</li>
+              <li>Mittlere Norm: Ausmultiplizieren gibt
+                $\|u - s\|^2 = \|u\|^2 - 2\langle u, s\rangle + \|s\|^2$ mit
+                $\|u\|^2 = U_0^2$,
+                $\langle u, s\rangle = \frac{4}{\pi}U_0^2\cdot\frac{2}{\pi} = \frac{8}{\pi^2}U_0^2$
+                (Mittelwert von $|\sin|$ ist $2/\pi$) und
+                $\|s\|^2 = \frac{16}{\pi^2}U_0^2\cdot\frac12 = \frac{8}{\pi^2}U_0^2$.
+                Zusammen $\|u - s\|^2 = \bigl(1 - \frac{8}{\pi^2}\bigr)U_0^2$.</li>
+              <li>Zahlenwert: $\|u - s\| = \sqrt{1 - 0{,}8106}\cdot 5{,}0\,\mathrm V = 0{,}435\cdot 5{,}0\,\mathrm V = 2{,}18\,\mathrm V$.</li>
+              <li>In der Mitte der Halbperiode ($\omega t = \pi/2$) liegt
+                der Grundton über dem Rechteck:
+                $\bigl(\frac4\pi - 1\bigr)U_0 = 0{,}273\cdot 5{,}0\,\mathrm V = 1{,}37\,\mathrm V$.
+                Zum Sprung hin wächst der Unterschied wieder, bei
+                $\omega t = 0{,}3$ sind es schon $3{,}1\,\mathrm V$.</li>
+            </ol>
+            <p>Einheitencheck: Alle drei Abstände sind Spannungen in V.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Derselbe Unterschied
+              hat drei verschiedene Größen: $5{,}0\,\mathrm V$, $2{,}18\,\mathrm V$
+              und $1{,}37\,\mathrm V$. Mit der dritten Harmonischen
+              ($\frac{4}{3\pi}U_0\sin 3\omega t$, in der Grafik oben zwei
+              Sinusglieder) sinkt die mittlere Abweichung
+              auf $1{,}58\,\mathrm V$, die größte bleibt $5\,\mathrm V$. Die
+              Energie des Fehlersignals ist proportional zum Quadrat der
+              mittleren Norm; schon der Grundton trägt 81&nbsp;% der Leistung
+              des Rechtecks.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"A": "Scherungsmatrix", "x": "Vektor in der Ebene"}'>
+            <h3>Beispiel 3: Wie stark streckt eine Scherung?</h3>
+            <p>Eine Scherung eines Bauteils
+              (<a href="../mechanik/elastizitaet.html">Elastizität</a>, hier
+              übertrieben stark) bildet $x$ auf $A x$ ab mit
+              $A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$.</p>
+            <p><strong>Gegeben:</strong> $A$.
+              <strong>Gesucht:</strong> die Operatornorm von $A$ bezüglich
+              $\|\cdot\|_\infty$, $\|\cdot\|_1$ und $\|\cdot\|_2$ und jeweils ein
+              Vektor, der so stark gestreckt wird.</p>
+            <ol>
+              <li>Maximumsnorm: $\|Ax\|_\infty = \max(|x_1 + 2x_2|, |x_2|) \le 3\|x\|_\infty$.
+                Gleichheit für $x = (1, 1)$: $Ax = (3, 1)$. Also $\|A\|_\infty = 3$,
+                die größte Zeilenbetragssumme.</li>
+              <li>1-Norm: $\|Ax\|_1 = |x_1 + 2x_2| + |x_2| \le |x_1| + 3|x_2| \le 3\|x\|_1$.
+                Gleichheit für $x = (0, 1)$: $Ax = (2, 1)$. Also $\|A\|_1 = 3$,
+                die größte Spaltenbetragssumme.</li>
+              <li>2-Norm: $\|Ax\|_2^2 = x^\mathsf{T} A^\mathsf{T} A\,x$ mit
+                $A^\mathsf{T}A = \begin{pmatrix} 1 & 2 \\ 2 & 5 \end{pmatrix}$.
+                Das Maximum über $\|x\|_2 = 1$ ist der größte Eigenwert
+                $\lambda = 3 + 2\sqrt 2 = 5{,}828$, also
+                $\|A\|_2 = \sqrt{5{,}828} = 1 + \sqrt 2 = 2{,}414$, angenommen
+                in Richtung des Eigenvektors $(1,\ 1 + \sqrt 2)$.</li>
+            </ol>
+            <p>Einheitencheck: entfällt, die Streckfaktoren sind
+              dimensionslos.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die drei Normen
+              geben 3, 3 und 2,41. Verschieden, aber in endlicher Dimension
+              nur um feste Faktoren: Hier gilt
+              $\frac{1}{\sqrt 2}\|A\|_\infty \le \|A\|_2 \le \sqrt 2\,\|A\|_\infty$.
+              Ein Vektor wird um höchstens 141&nbsp;% länger (2-Norm); dass
+              $\|A\|_2 \gt 1$ ist, obwohl $\det A = 1$ ist, zeigt: Flächentreu
+              heißt nicht längentreu.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Normen ohne Index auf $\mathbb R^d$ sind die euklidische Norm.
+            Winkel im Bogenmaß.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Ein Roboterarm soll einen Punkt anfahren und verfehlt ihn um den
+              Fehlervektor $x = (2, -3, 6)\,\mathrm{mm}$.</p>
+            <ol type="a">
+              <li>Berechne $\|x\|_1$, $\|x\|_2$ und $\|x\|_\infty$.</li>
+              <li>Prüfe die Ungleichung
+                $\|x\|_\infty \le \|x\|_2 \le \sqrt 3\,\|x\|_\infty$.</li>
+              <li>Die Toleranz lautet: „in jeder Achse höchstens
+                $1\,\mathrm{mm}$“. Welche Form hat der erlaubte Bereich, und wie
+                weit (Luftlinie) darf der Arm dann höchstens danebenliegen?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\|x\|_1 = 2 + 3 + 6 = 11\,\mathrm{mm}$,
+                  $\|x\|_2 = \sqrt{4 + 9 + 36} = 7\,\mathrm{mm}$,
+                  $\|x\|_\infty = 6\,\mathrm{mm}$.</li>
+                <li>$6 \le 7 \le \sqrt 3\cdot 6 = 10{,}4$. Stimmt.</li>
+                <li>Die Toleranz ist $\|x\|_\infty \le 1\,\mathrm{mm}$, also ein
+                  Würfel der Kantenlänge $2\,\mathrm{mm}$. Am weitesten liegt
+                  eine Ecke weg: $\|x\|_2 \le \sqrt 3\,\|x\|_\infty = 1{,}73\,\mathrm{mm}$.
+                  Die Konstante $\sqrt 3$ der Normäquivalenz ist also scharf.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Welche der folgenden Vorschriften sind Metriken auf
+              $\mathbb R$? Begründe oder gib ein Gegenbeispiel.</p>
+            <ol type="a">
+              <li>$d_1(x, y) = |x^3 - y^3|$,</li>
+              <li>$d_2(x, y) = (x - y)^2$,</li>
+              <li>$d_3(x, y) = |\arctan x - \arctan y|$. Was ist der Durchmesser
+                $\sup d_3$ von $\mathbb R$?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Ja. Allgemein gilt: Ist $\varphi\colon\mathbb R\to\mathbb R$
+                  injektiv, so ist $|\varphi(x) - \varphi(y)|$ eine Metrik
+                  (Definitheit braucht die Injektivität, Symmetrie und
+                  Dreiecksungleichung erbt sie vom Betrag). $x \mapsto x^3$ ist
+                  injektiv.</li>
+                <li>Nein. Für $x = 0$, $z = 1$, $y = 2$ ist
+                  $d_2(0, 2) = 4 \gt d_2(0, 1) + d_2(1, 2) = 2$. Die
+                  Dreiecksungleichung ist verletzt.</li>
+                <li>Ja, nach a), denn $\arctan$ ist injektiv. Der Durchmesser ist
+                  $\pi$, wird aber nicht angenommen. In dieser Metrik ist ganz
+                  $\mathbb R$ beschränkt; die Folge $x_n = n$ ist eine
+                  Cauchy-Folge ohne Grenzwert, der Raum also nicht
+                  vollständig.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"q": "Ort des Oszillators", "p": "Impuls des Oszillators", "H": "Hamilton-Funktion (Energie)", "E": "Energie", "m": "Masse", "ω": "Kreisfrequenz"}'>
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Untersuche die folgenden Teilmengen des $\mathbb R^2$ darauf, ob
+              sie offen, abgeschlossen, beschränkt und kompakt sind.
+              Benutze, wo es geht, dass Urbilder offener (abgeschlossener)
+              Mengen unter stetigen Funktionen offen (abgeschlossen) sind.</p>
+            <ol type="a">
+              <li>$A = \{(x, y) : x^2 + y^2 \lt 1\}$,</li>
+              <li>$B = \{(x, y) : x y = 1\}$,</li>
+              <li>$C = \{(x, y) : 0 \lt x \le 1\}$,</li>
+              <li>die Energiefläche eines harmonischen Oszillators im
+                Phasenraum,
+                $D = \{(q, p) : \frac{p^2}{2m} + \frac12 m\omega^2 q^2 = E\}$ mit
+                $E \gt 0$
+                (<a href="../mechanik/hamilton.html">Hamilton-Formalismus</a>).</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Urbild von $(-\infty, 1)$ unter der stetigen Funktion
+                  $x^2 + y^2$: offen. Beschränkt. Nicht abgeschlossen ($(1 - \frac1n, 0) \to (1, 0) \notin A$), also nicht kompakt.</li>
+                <li>Urbild von $\{1\}$ unter $xy$: abgeschlossen. Nicht
+                  beschränkt ($(n, 1/n) \in B$), also nicht kompakt. Nicht offen,
+                  denn jede Kugel um $(1, 1)$ enthält Punkte mit $xy \gt 1$.</li>
+                <li>Weder offen (jede Kugel um $(1, 0)$ enthält Punkte mit
+                  $x \gt 1$) noch abgeschlossen ($(\frac1n, 0) \to (0, 0) \notin C$).
+                  Nicht beschränkt, nicht kompakt.</li>
+                <li>Urbild von $\{E\}$ unter der stetigen Energiefunktion:
+                  abgeschlossen. Beschränkt, denn
+                  $|p| \le \sqrt{2mE}$ und $|q| \le \sqrt{2E/(m\omega^2)}$ (eine
+                  Ellipse). Nach Heine-Borel kompakt, nicht offen. Physikalisch:
+                  Eine Bahn mit fester Energie bleibt in einem beschränkten
+                  Bereich des Phasenraums, und jede stetige Größe (etwa die
+                  kinetische Energie) nimmt darauf Maximum und Minimum an.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"m": "reduzierte Magnetisierung", "m_n": "n-te Näherung der Magnetisierung", "T": "Temperatur", "T_c": "Curie-Temperatur", "g": "Iterationsabbildung"}'>
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>In der Molekularfeld-Theorie eines Ferromagneten erfüllt die
+              reduzierte Magnetisierung $m \in [-1, 1]$ die Gleichung
+              $m = \tanh\bigl(\frac{T_c}{T}\,m\bigr)$
+              (<a href="../festkoerper/magnetismus-festkoerper.html#molekularfeld">Molekularfeld</a>).</p>
+            <ol type="a">
+              <li>Zeige: Für $T \gt T_c$ ist
+                $g(m) = \tanh(T_c m/T)$ eine Kontraktion auf $[-1, 1]$. Was
+                folgt für die Lösungen?</li>
+              <li>Sei $T = 2T_c$ und $m_0 = 1$. Wie viele Iterationen garantiert
+                die A-priori-Schranke für einen Fehler unter $10^{-3}$?</li>
+              <li>Warum versagt das Argument für $T \lt T_c$?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$g$ bildet $[-1, 1]$ in sich ab, und
+                  $g'(m) = \frac{T_c}{T}\bigl(1 - \tanh^2\bigr) \le \frac{T_c}{T}$.
+                  Nach dem Mittelwertsatz ist $|g(m) - g(m')| \le q|m - m'|$ mit
+                  $q = T_c/T \lt 1$. $[-1,1]$ ist abgeschlossen in $\mathbb R$,
+                  also vollständig. Der einzige Fixpunkt ist $m = 0$: oberhalb
+                  der Curie-Temperatur gibt es keine spontane Magnetisierung.</li>
+                <li>$q = \frac12$, $m_1 = \tanh 0{,}5 = 0{,}4621$,
+                  $d(m_1, m_0) = 0{,}5379$. Bedingung
+                  $\frac{(1/2)^n}{1/2}\cdot 0{,}5379 = 1{,}076\cdot 2^{-n} \lt 10^{-3}$,
+                  also $2^n \gt 1076$, $n = 11$ ($2^{11} = 2048$). Tatsächlich ist
+                  $m_{11} = 4{,}4\cdot 10^{-4}$.</li>
+                <li>Für $T \lt T_c$ ist $g'(0) = T_c/T \gt 1$: Nahe null
+                  werden Abstände vergrößert, $g$ ist keine Kontraktion. Es gibt
+                  dann drei Fixpunkte, $0$ und $\pm m_s$ mit $m_s \gt 0$. Die
+                  Iteration von $m_0 = 1$ läuft gegen $m_s$, die spontane
+                  Magnetisierung, und $m = 0$ wird instabil.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Betrachte $f_n(t) = t^n$ in $C([0, 1])$.</p>
+            <ol type="a">
+              <li>Berechne $\|f_n\|_\infty$, $\|f_n\|_1$ und $\|f_n\|_2$.</li>
+              <li>Folgere, dass es kein $C$ mit $\|f\|_\infty \le C\,\|f\|_1$
+                für alle $f \in C([0,1])$ gibt. Gilt die umgekehrte
+                Abschätzung $\|f\|_1 \le C\,\|f\|_\infty$?</li>
+              <li>Ist $(f_n)$ in der 1-Norm eine Cauchy-Folge? In der
+                Maximumsnorm?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\|f_n\|_\infty = 1$, $\|f_n\|_1 = \int_0^1 t^n\,\mathrm d t = \frac{1}{n+1}$,
+                  $\|f_n\|_2 = \bigl(\int_0^1 t^{2n}\,\mathrm d t\bigr)^{1/2} = \frac{1}{\sqrt{2n+1}}$.
+                  Für $n = 10$: $1$, $0{,}091$, $0{,}218$.</li>
+                <li>$\|f_n\|_\infty/\|f_n\|_1 = n + 1$ ist unbeschränkt. Die
+                  umgekehrte Abschätzung gilt mit $C = 1$:
+                  $\int_0^1|f| \le \max|f|$. Die Normen sind also nicht
+                  äquivalent, aber die Maximumsnorm ist die „stärkere“.</li>
+                <li>1-Norm: $\|f_n - f_m\|_1 \le \|f_n\|_1 + \|f_m\|_1 \to 0$,
+                  also ja; sie konvergiert sogar gegen $0$. Maximumsnorm: Für
+                  $m = 2n$ ist $\max_t (t^n - t^{2n}) = \frac14$ (bei
+                  $t^n = \frac12$), also keine Cauchy-Folge. Der punktweise
+                  Grenzwert (0 für $t \lt 1$, 1 bei $t = 1$) ist unstetig.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"x": "gemessene Ortskurve", "v": "Geschwindigkeit", "δ": "Amplitude des Rauschens", "ω": "Kreisfrequenz des Rauschens", "D": "Ableitungsabbildung", "t": "Zeit", "n": "Index"}'>
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Aus einer gemessenen Ortskurve $x(t)$ soll die Geschwindigkeit
+              $v = \dot x$ bestimmt werden. Der Messung ist ein kleines
+              Rauschen $\delta\sin(\omega t)$ überlagert.</p>
+            <ol type="a">
+              <li>Wie groß ist der Fehler von $x$ und von $v$ in der
+                Maximumsnorm? Zahlen: $\delta = 1\,\mu\mathrm m$,
+                $\omega = 2\pi\cdot 1\,\mathrm{kHz}$.</li>
+              <li>Zeige, dass die lineare Abbildung $D\colon f \mapsto f'$ von
+                $(C^1([0,1]), \|\cdot\|_\infty)$ nach
+                $(C([0,1]), \|\cdot\|_\infty)$ nicht beschränkt und damit nicht
+                stetig ist.</li>
+              <li>Welche Norm auf $C^1$ macht $D$ stetig?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Fehler im Ort: $\delta = 1\,\mu\mathrm m$. Fehler in der
+                  Geschwindigkeit: $\delta\omega = 10^{-6}\,\mathrm m\cdot 6283\,\mathrm s^{-1} = 6{,}3\,\mathrm{mm/s}$.
+                  Das Rauschen ist im Ort unsichtbar, in der Geschwindigkeit
+                  aber so groß wie das Tempo einer kriechenden
+                  Schnecke, selbst wenn das Messobjekt ganz stillsteht.</li>
+                <li>$f_n(t) = \frac1n\sin(n^2 t)$ hat $\|f_n\|_\infty \le \frac1n \to 0$,
+                  aber $\|Df_n\|_\infty = \|n\cos(n^2 t)\|_\infty = n$ (angenommen bei
+                  $t = 0$).
+                  Also gibt es kein $C$ mit $\|Df\| \le C\|f\|$, und $D$ ist
+                  unstetig: $f_n \to 0$, aber $Df_n \not\to 0$.</li>
+                <li>Mit $\|f\|_{C^1} = \|f\|_\infty + \|f'\|_\infty$ gilt
+                  $\|Df\|_\infty = \|f'\|_\infty \le \|f\|_{C^1}$, also ist $D$
+                  stetig mit Operatornorm höchstens 1. Physikalisch: Man muss
+                  schon wissen, dass die Ableitung der Messung klein ist, um
+                  sie aus der Messung zu gewinnen. Deshalb glättet man Daten
+                  vor dem numerischen Ableiten.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

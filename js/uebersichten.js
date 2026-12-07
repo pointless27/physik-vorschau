@@ -139,12 +139,16 @@
   }
 
   /* ---------------------------------------------------------------------
-     Themenbaum (themen/index.html, #themen-baum; 2026-11-27)
+     Themenübersicht als Skript-Inhaltsverzeichnis (themen/index.html,
+     #themen-baum; 2026-12-06, Variante „Heft“ aus der Demo)
      ---------------------------------------------------------------------
-     Je Bereich ein aufklappbarer Ast, darunter die Fachgebiete (bei nur
-     einem Fachgebiet dessen Kapitel) wie ein Inhaltsverzeichnis mit Zahl.
-     Bausteine (baumAst, baumZeile, baumBeobachten) in js/seite.js, das
-     Menü „Themen ▾“ nutzt sie auch. Zugeklappte Äste: localStorage "baum-zu".
+     Je Bereich ein aufklappbarer Abschnitt, darin die Fachgebiete (bei nur
+     einem Fachgebiet gleich die Kapitel), nummeriert wie in einem Skript:
+     1 Fachgebiet, 1.1 Kapitel, 1.1.1 Thema. Die Nummern zählen je Bereich
+     und ergeben sich aus der Reihenfolge in js/daten.js (sie stehen nicht
+     dort). Zugeklappte Bereiche: localStorage "baum-zu"; geöffnete
+     Fachgebiete: "themen-offen" (gleicher Schlüssel wie auf den
+     Bereichsseiten, dort gilt dasselbe Fachgebiet).
      --------------------------------------------------------------------- */
   function lesBaumZu() {
     try { return JSON.parse(localStorage.getItem("baum-zu") || "[]"); } catch (e) { return []; }
@@ -159,30 +163,95 @@
     var ziel = document.getElementById("themen-baum");
     if (!ziel) return;
     var zu = lesBaumZu();
-    function ast(schluessel, kopf, rechts, zeilen, zweig) {
-      return Seite.baumAst({
-        kopf: kopf, rechts: rechts, zeilen: zeilen, zweig: zweig,
-        offen: zu.indexOf(schluessel) < 0,
-        umschalten: function (a, offen) { merkeBaum(schluessel, offen); }
+    var gemerkt = lesOffen();
+
+    function nr(text) { return el("span", "skript-nr", text); }
+    function pfeil() {
+      var p = el("span", "skript-pfeil");
+      p.setAttribute("aria-hidden", "true");
+      return p;
+    }
+
+    /* Themen eines Kapitels als nummerierte Liste; vor = Nummer des Kapitels */
+    function themenListe(kap, vor) {
+      var ol = el("ol", "skript-themen");
+      kap.themen.forEach(function (t, ti) {
+        var li = el("li", "skript-thema");
+        li.append(nr(vor + "." + (ti + 1)));
+        if (t.status === "online") {
+          var a = themaLink(t);
+          a.classList.add("skript-link");
+          li.append(a);
+        } else {
+          li.classList.add("skript-geplant");
+          li.append(el("span", "skript-titel", t.titel), el("span", "geplant-marke", "geplant"));
+        }
+        ol.append(li);
       });
+      return ol;
     }
-    /* Titel mit Untertitel aus daten.js darunter (2026-11-29) */
-    function titel(icon, name, untertitel) {
-      var t = el("span", "baum-titel");
-      var text = el("span", "baum-titel-text");
-      text.append(el("span", null, name));
-      if (untertitel) text.append(el("span", "baum-untertitel", untertitel));
-      t.append(iconElement(icon), text);
-      return t;
-    }
-    /* Einstiegs-Empfehlung (zweig.einstieg) als Marke in der Zeile */
-    function zeile(zweig, name, ziel, zahl) {
-      var z = Seite.baumZeile(name, zweigLink(zweig, ziel), zahl);
-      if (zweig.einstieg && zweig.einstieg.ziel === ziel) {
-        z.querySelector(".baum-name").after(el("span", "baum-marke", "hier anfangen"));
-        z.classList.add("baum-einstieg");   /* Ast-Linie bleibt dauerhaft farbig (baumZeichnen in seite.js) */
+
+    /* Kapitel: Nummer, Name, Punktlinie, Themenzahl, darunter die Themen */
+    function kapitelBlock(kap, nummer) {
+      var block = el("div", "skript-kapitel");
+      var kopf = el("div", "skript-kapitel-kopf");
+      kopf.append(nr(nummer), el("span", "skript-kapitel-name", kap.name));
+      if (kap.art === "theorie") {
+        var notiz = el("span", "skript-art", "Theorie");
+        notiz.title = "Stoff aus der Theorie-Vorlesung";
+        kopf.append(notiz);
       }
-      return z;
+      kopf.append(el("span", "skript-punkte"), el("span", "skript-zahl", String(kap.themen.length)));
+      block.append(kopf, themenListe(kap, nummer));
+      return block;
+    }
+
+    /* Fachgebiet als <details>: Nummer, Name, Themenzahl; innen die Kapitel */
+    function gebietBlock(zweig, g, gi) {
+      var d = el("details", "skript-gebiet");
+      var einstieg = zweig.einstieg && zweig.einstieg.ziel === g.id;
+      d.open = gemerkt.hasOwnProperty(g.id) ? !!gemerkt[g.id] : !!einstieg;
+      var sum = el("summary");
+      sum.append(pfeil(), nr(String(gi + 1)), el("h3", null, g.name));
+      if (einstieg) sum.append(el("span", "einstieg-marke", "hier anfangen"));
+      sum.append(el("span", "skript-zahl", themenText(zaehle(g).gesamt)));
+      d.append(sum);
+      var innen = el("div", "skript-gebiet-innen");
+      g.kapitel.forEach(function (k, ki) {
+        innen.append(kapitelBlock(k, (gi + 1) + "." + (ki + 1)));
+      });
+      d.append(innen);
+      d.addEventListener("toggle", function () {
+        var z = lesOffen();
+        z[g.id] = d.open;
+        schreibOffen(z);
+      });
+      return d;
+    }
+
+    /* Bereich als <details>: Icon, Name, Untertitel, Themenzahl; rechts ein
+       Link zur Bereichsseite */
+    function bereichBlock(schluessel, name, untertitel, zahlText, inhalt, link) {
+      var d = el("details", "skript-bereich");
+      d.setAttribute("data-zweig", schluessel);
+      d.open = zu.indexOf(schluessel) < 0;
+      var sum = el("summary");
+      var titel = el("span", "skript-bereich-titel");
+      titel.append(el("h2", null, name));
+      if (untertitel) titel.append(el("span", "skript-untertitel", untertitel));
+      sum.append(pfeil(), iconElement(schluessel), titel);
+      if (zahlText) sum.append(el("span", "skript-zahl", zahlText));
+      d.append(sum);
+      var innen = el("div", "skript-bereich-innen");
+      inhalt.forEach(function (k) { innen.append(k); });
+      if (link) {
+        var zum = el("a", "skript-zum", "Zur Bereichsseite ›");
+        zum.href = link;
+        innen.append(zum);
+      }
+      d.append(innen);
+      d.addEventListener("toggle", function () { merkeBaum(schluessel, d.open); });
+      return d;
     }
 
     /* Zwei Gruppen wie Startseite und Menü (2026-11-29): Zweige mit
@@ -197,31 +266,36 @@
         zweiteGruppe = true;
         ziel.append(el("h2", "baum-gruppe baum-gruppe-trenn", "Zum Staunen und Ausprobieren"));
       }
-      var zeilen = gebiete.length === 1
-        ? gebiete[0].kapitel.map(function (k) {
-            return zeile(zweig, k.name, kapitelId(gebiete[0], k), k.themen.length);
-          })
-        : gebiete.map(function (g) {
-            return zeile(zweig, g.name, g.id, zaehle(g).gesamt);
-          });
-      var zum = el("a", "baum-bereich", "Zum Bereich ›");
-      zum.href = zweigLink(zweig);
-      zum.setAttribute("aria-label", "Bereichsseite " + zweig.name);
-      ziel.append(ast(zweig.id,
-        [titel(zweig.id, zweig.name, zweig.untertitel), el("span", "baum-zahl", themenText(zaehleZweig(zweig).gesamt))],
-        [zum], zeilen, zweig.id));
+      var inhalt = gebiete.length === 1
+        ? gebiete[0].kapitel.map(function (k, ki) { return kapitelBlock(k, String(ki + 1)); })
+        : gebiete.map(function (g, gi) { return gebietBlock(zweig, g, gi); });
+      ziel.append(bereichBlock(zweig.id, zweig.name, zweig.untertitel,
+        themenText(zaehleZweig(zweig).gesamt), inhalt, zweigLink(zweig)));
     });
 
     /* Zusatz wie im Menü: Interaktives Universum und Nachschlagen */
-    ziel.append(ast("universum", [titel("universum", "Interaktives Universum", "Modelle zum Ausprobieren")], [],
-      [Seite.baumZeile("Alle 3D-Modelle", ROOT + "themen/interaktives-universum.html", null)], "universum"));
+    function linkZeilen(liste) {
+      var ul = el("ul", "skript-links");
+      liste.forEach(function (x) {
+        var li = el("li");
+        var a = el("a", null, x.name);
+        a.href = x.href;
+        li.append(a);
+        if (x.zusatz) li.append(el("span", "skript-zusatz", x.zusatz));
+        ul.append(li);
+      });
+      return ul;
+    }
+    ziel.append(bereichBlock("universum", "Interaktives Universum", "Modelle zum Ausprobieren", "",
+      [linkZeilen([{ name: "Alle 3D-Modelle", href: ROOT + "themen/interaktives-universum.html" }])], null));
     if (SITE.extras && SITE.extras.length) {
-      var nach = ast("nachschlagen", [titel("landkarte", "Nachschlagen")], [],
-        SITE.extras.map(function (x) { return Seite.baumZeile(x.name, ROOT + x.datei, x.zeile); }), null);
-      nach.classList.add("baum-ast-trenn");   /* eigene Linie wie die Spalte im Menü */
+      var nach = bereichBlock("landkarte", "Nachschlagen", "", "",
+        [linkZeilen(SITE.extras.map(function (x) {
+          return { name: x.name, href: ROOT + x.datei, zusatz: x.zeile };
+        }))], null);
+      nach.classList.add("skript-trenn");
       ziel.append(nach);
     }
-    Seite.baumBeobachten(ziel);
   }
 
   /* Alte Adressen der Themenübersicht (themen/index.html#physik,

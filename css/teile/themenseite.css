@@ -196,17 +196,36 @@
   color: var(--text-schwach);
 }
 
-/* Merkkasten für zentrale Aussagen und Formeln */
-.merkkasten {
+/* Kästen als „gerissenes Papier“ (2026-12-06, Wahl des Betreibers nach
+   demo-elemente.html, Variante B): Merkkasten, Alltags-Kasten und „Als
+   Formel“ haben oben und unten eine raue Risskante, als wäre der Streifen
+   aus einem Block gerissen. Technik: CSS-Maske aus drei Schichten (Riss
+   oben, volle Fläche, Riss unten); die beiden Risse sind verschieden lang,
+   damit sich das Muster nicht sichtbar wiederholt. Ganz flach, ohne Rand
+   und Schatten; die Kastenart erkennt man am Hauch Farbe und am Titel.
+   Achtung: Die Maske schneidet alles ab, was über den Kasten hinausragt
+   (Formel-Tooltips hängen am body, sind also nicht betroffen). */
+.merkkasten,
+.alltag,
+.formel-blick {
+  --riss-oben: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 10' preserveAspectRatio='none'%3E%3Cpath d='M0 6 3 4 7 7 11 3 14 5 19 2 23 6 26 4 31 7 34 3 39 5 42 2 47 6 50 5 54 8 58 3 62 5 66 2 70 6 73 4 78 7 81 4 85 6 90 2 93 5 98 3 101 7 106 4 109 6 113 2 117 5 121 3 125 7 129 4 133 6 137 3 141 5 144 6 144 10 0 10Z' fill='%23000'/%3E%3C/svg%3E");
+  --riss-unten: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0 176 0 176 4 172 7 168 3 163 6 159 2 155 5 150 3 146 8 142 4 137 6 133 2 129 5 124 7 120 3 116 5 111 2 107 6 103 4 98 8 94 3 90 6 85 4 81 7 77 2 72 5 68 3 64 7 59 4 55 6 51 2 46 5 42 3 38 7 33 4 29 6 25 2 20 5 16 3 12 7 7 4 3 6 0 4Z' fill='%23000'/%3E%3C/svg%3E");
+  --riss-maske:
+    var(--riss-oben) top left / 16rem 0.9rem repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 1.75rem) no-repeat,
+    var(--riss-unten) bottom left / 19rem 0.9rem repeat-x;
   position: relative;
-  background: var(--flaeche);
-  border: 1px solid var(--rand);
-  border-left: 4px solid var(--akzent);
-  border-radius: var(--radius-m);
-  padding: 1.1rem 1.3rem;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1.6rem 1.3rem;
   margin: 1.75rem 0;
-  box-shadow: var(--schatten-s);
+  -webkit-mask: var(--riss-maske);
+          mask: var(--riss-maske);
 }
+
+/* Merkkasten für zentrale Aussagen und Formeln: Hauch Blau */
+.merkkasten { background: color-mix(in srgb, var(--akzent) 5%, var(--flaeche)); }
 .merkkasten .titel,
 .alltag .titel {
   display: block;
@@ -221,14 +240,8 @@
 .alltag > :last-child,
 .beispiel > :last-child { margin-bottom: 0; }
 
-/* Alltagsbeispiel / Analogie */
-.alltag {
-  background: var(--alltag-bg);
-  border: 1px solid var(--alltag-rand);
-  border-radius: var(--radius-m);
-  padding: 1.1rem 1.3rem;
-  margin: 1.75rem 0;
-}
+/* Alltagsbeispiel / Analogie: Hauch Lila (Form siehe Risskante oben) */
+.alltag { background: color-mix(in srgb, var(--akzent-lila) 7%, var(--flaeche)); }
 .alltag .titel { color: var(--alltag-text); }
 
 /* „Als Formel“ im Reiter Verstehen (2026-11-29, Wunsch des Betreibers):
@@ -236,14 +249,51 @@
    was sie beschreibt. Bewusst neutral (grau), damit er sich vom
    Merkkasten (blau) und vom Alltags-Kasten (lila) abhebt. Links die
    Formel, rechts der Satz; schmal untereinander. */
-.formel-blick {
-  background: var(--flaeche);
-  border: 1px solid var(--rand);
-  border-left: 4px solid var(--rand-stark);
-  border-radius: var(--radius-m);
-  padding: 1.1rem 1.3rem;
-  margin: 1.75rem 0;
+.formel-blick { background: var(--flaeche); }   /* Form siehe Risskante oben */
+
+/* Herleitung in nummerierten Schritten (2026-12-06, Wahl des Betreibers
+   nach demo-elemente.html, Variante A, aber alles sofort sichtbar, ohne
+   Aufdeck-Knöpfe): <ol class="herleitung">, je Schritt ein <li> mit Satz
+   und Formel. Nummer im Kreis in der Farbe des Reiters Vertiefung, ein
+   gestrichelter Faden verbindet die Schritte. */
+.herleitung {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+  counter-reset: schritt;
 }
+.herleitung > li {
+  position: relative;
+  padding-left: 2.6rem;
+  margin: 0 0 1.4rem;
+  counter-increment: schritt;
+}
+.herleitung > li::before {
+  content: counter(schritt);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  font-family: var(--schrift-titel);
+  font-size: 0.95rem;
+  color: var(--ebene-vertiefung);
+  border: 1.5px solid var(--ebene-vertiefung);
+  border-radius: 50% 45% 50% 42%;   /* leicht unrund, wie von Hand */
+}
+.herleitung > li:not(:last-child)::after {   /* Faden vom Kreis bis zum nächsten */
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  top: 2rem;
+  bottom: -1.3rem;
+  border-left: 1.5px dashed color-mix(in srgb, var(--ebene-vertiefung) 45%, transparent);
+}
+.herleitung > li > p { margin: 0 0 0.4rem; }
+.herleitung .katex-display { margin: 0.5rem 0; }
+.herleitung > li > :last-child { margin-bottom: 0; }
 .formel-blick .titel {
   display: block;
   font-size: 0.74rem;
@@ -783,6 +833,10 @@ h3:hover > .abschnitt-link,
   .reiter-nav { flex-direction: column-reverse; }
   .tab-knopf { font-size: 0.82rem; }
   .beispiel, .aufgabe { padding: 1.15rem; }
+  .merkkasten, .alltag, .formel-blick { padding-left: 1.05rem; padding-right: 1.05rem; }
+  .herleitung > li { padding-left: 2.2rem; }
+  .herleitung > li::before { width: 1.55rem; height: 1.55rem; font-size: 0.85rem; }
+  .herleitung > li:not(:last-child)::after { left: 0.75rem; top: 1.8rem; }
   .aufgabe.ist-geloest { padding-left: calc(1.15rem - 2px); }
   .thema-drucken span { display: none; }   /* nur das Drucker-Zeichen */
 }

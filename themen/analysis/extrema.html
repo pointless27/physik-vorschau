@@ -1,0 +1,2605 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extremwerte mit und ohne Nebenbedingungen</title>
+  <meta name="description" content="Extrema von Funktionen mehrerer Variablen: kritische Punkte, Sattelpunkte, Hesse-Matrix und Definitheit, globale Extrema, Lagrange-Multiplikatoren und Eigenwerte als Extrema, mit Anwendungen von der Stabilität eines Gleichgewichts bis zur Boltzmann-Verteilung.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/extrema.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "f": "Funktion, deren Extrema gesucht sind",
+    "g": "Funktion der Nebenbedingung",
+    "g_j": "j-te Nebenbedingungsfunktion",
+    "x": "erste Koordinate bzw. Punkt im Rⁿ",
+    "y": "zweite Koordinate",
+    "z": "dritte Koordinate",
+    "x_0": "betrachteter (kritischer) Punkt",
+    "h": "kleine Verschiebung vom Punkt x₀",
+    "v": "Richtungsvektor",
+    "w": "zweiter Richtungsvektor",
+    "d": "Zahl der Variablen",
+    "m": "Zahl der Nebenbedingungen bzw. Masse",
+    "j": "Index",
+    "k": "Index bzw. Federkonstante",
+    "c": "vorgegebener Wert der Nebenbedingung",
+    "λ": "Lagrange-Multiplikator bzw. Eigenwert",
+    "λ_j": "j-ter Lagrange-Multiplikator bzw. Eigenwert",
+    "λ_1": "größter Eigenwert",
+    "λ_d": "kleinster Eigenwert",
+    "A": "symmetrische Matrix",
+    "H": "Hesse-Matrix",
+    "U": "Umgebung des Punktes",
+    "G": "offene Definitionsmenge",
+    "K": "kompakte Menge",
+    "M": "Menge, auf der gesucht wird (Nebenbedingung)",
+    "T": "Tangentialraum",
+    "N": "Normalenraum",
+    "γ": "Kurve in der Nebenbedingungsmenge",
+    "t": "Kurvenparameter",
+    "ξ": "Zwischenstelle auf der Strecke",
+    "α": "untere Schranke der quadratischen Form",
+    "F": "Kraft bzw. Optimalwert als Funktion von c",
+    "ω": "Kreisfrequenz",
+    "ω_j": "Eigenkreisfrequenz",
+    "e": "Eulersche Zahl",
+    "π": "Kreiszahl 3,14…",
+    "a": "Steigung der Ausgleichsgeraden bzw. Länge",
+    "S": "Summe der Fehlerquadrate bzw. Entropie",
+    "n": "Zahl der Messpunkte",
+    "q": "quadratische Form",
+    "B": "Matrix nahe bei A",
+    "C": "C²: zweimal stetig differenzierbare Funktionen",
+    "I": "Trägheitstensor",
+    "J": "J g: Jacobi-Matrix von g",
+    "ψ": "Wellenfunktion (Zustand)"
+  }
+  </script>
+</head>
+<body data-thema="extrema">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Extremwerte mit und ohne Nebenbedingungen</h1>
+        <p class="untertitel">Gipfel, Mulden und Pässe in mehreren
+          Dimensionen, wie die zweiten Ableitungen sie unterscheiden und wie
+          man das Beste findet, wenn man nicht frei wählen darf.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Eine Murmel rollt in einer unebenen Schale herum und kommt
+            irgendwann zur Ruhe. Wo? Dort, wo keine Kraft mehr auf sie wirkt,
+            wo die Schale also waagerecht ist. Ob sie dort liegen bleibt, wenn
+            du sie leicht anstößt, ist eine zweite Frage: In einer Mulde rollt
+            sie zurück, auf einer Kuppe rollt sie davon. Gleichgewichtslagen
+            und ihre Stabilität sind Extremwertprobleme der potentiellen
+            Energie, und weil die Lage der Murmel zwei Koordinaten hat, braucht
+            man dafür die Analysis mehrerer Variablen.</p>
+
+          <h2 id="kritisch">Waagerecht reicht nicht</h2>
+
+          <p>Wo eine glatte Funktion $f(x, y)$ einen höchsten oder tiefsten
+            Punkt hat, ist ihre Fläche waagerecht: In keiner Richtung geht es
+            bergauf oder bergab, der
+            <a href="mehrdim-ableitung.html#gradient">Gradient</a> ist null.
+            Solche Punkte heißen <strong>kritische Punkte</strong>. Die
+            Begründung ist dieselbe wie in einer Variablen. Gäbe es eine
+            Richtung, in der es bergauf geht, käme man von dort aus höher, und
+            der Punkt wäre kein Gipfel.</p>
+
+          <p>Umgekehrt ist nicht jeder kritische Punkt ein Gipfel oder eine
+            Mulde. Auf einem Pferdesattel geht es nach vorn und hinten bergauf,
+            zu den Seiten bergab, und in der Mitte ist es trotzdem waagerecht
+            (Abb. 1). Wanderer kennen dasselbe als Pass: der tiefste Punkt des
+            Übergangs und zugleich der höchste Punkt quer dazu. Ein solcher
+            <strong>Sattelpunkt</strong> ist für die Murmel ein Gleichgewicht,
+            aber ein wackliges, denn zu den Seiten rollt sie weg.</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+<svg class="abb" viewBox="0 0 220 170" role="img" aria-label="Nach oben geöffnete Schüssel, der tiefste Punkt in der Mitte ist rot markiert">
+<text class="klein" x="110" y="14" text-anchor="middle">Mulde: Minimum</text>
+<polygon class="netz" points="117.9,52.1 102.1,52.1 101.1,32.4 118.9,32.4"/>
+<polygon class="netz" points="102.1,52.1 86.4,53.4 83.5,34 101.1,32.4"/>
+<polygon class="netz" points="133.6,53.4 117.9,52.1 118.9,32.4 136.5,34"/>
+<polygon class="netz" points="116.9,70 103.1,70 102.1,52.1 117.9,52.1"/>
+<polygon class="netz" points="103.1,70 89.4,71.3 86.4,53.4 102.1,52.1"/>
+<polygon class="netz" points="130.6,71.3 116.9,70 117.9,52.1 133.6,53.4"/>
+<polygon class="netz" points="86.4,53.4 71.5,56.2 66.7,37 83.5,34"/>
+<polygon class="netz" points="148.5,56.2 133.6,53.4 136.5,34 153.3,37"/>
+<polygon class="netz" points="115.9,86.4 104.1,86.4 103.1,70 116.9,70"/>
+<polygon class="netz" points="104.1,86.4 92.3,87.4 89.4,71.3 103.1,70"/>
+<polygon class="netz" points="127.7,87.4 115.9,86.4 116.9,70 130.6,71.3"/>
+<polygon class="netz" points="89.4,71.3 76.3,73.6 71.5,56.2 86.4,53.4"/>
+<polygon class="netz" points="143.7,73.6 130.6,71.3 133.6,53.4 148.5,56.2"/>
+<polygon class="netz" points="92.3,87.4 81.2,89.5 76.3,73.6 89.4,71.3"/>
+<polygon class="netz" points="138.8,89.5 127.7,87.4 130.6,71.3 143.7,73.6"/>
+<polygon class="netz" points="115,101.1 105,101.1 104.1,86.4 115.9,86.4"/>
+<polygon class="netz" points="124.7,101.9 115,101.1 115.9,86.4 127.7,87.4"/>
+<polygon class="netz" points="105,101.1 95.3,101.9 92.3,87.4 104.1,86.4"/>
+<polygon class="netz" points="71.5,56.2 57.8,60.1 51.3,41.5 66.7,37"/>
+<polygon class="netz" points="162.2,60.1 148.5,56.2 153.3,37 168.7,41.5"/>
+<polygon class="netz" points="76.3,73.6 64.3,77.1 57.8,60.1 71.5,56.2"/>
+<polygon class="netz" points="155.7,77.1 143.7,73.6 148.5,56.2 162.2,60.1"/>
+<polygon class="netz" points="95.3,101.9 86,103.6 81.2,89.5 92.3,87.4"/>
+<polygon class="netz" points="134,103.6 124.7,101.9 127.7,87.4 138.8,89.5"/>
+<polygon class="netz" points="81.2,89.5 70.8,92.4 64.3,77.1 76.3,73.6"/>
+<polygon class="netz" points="149.2,92.4 138.8,89.5 143.7,73.6 155.7,77.1"/>
+<polygon class="netz" points="114,114.1 106,114.1 105,101.1 115,101.1"/>
+<polygon class="netz" points="121.8,114.8 114,114.1 115,101.1 124.7,101.9"/>
+<polygon class="netz" points="106,114.1 98.2,114.8 95.3,101.9 105,101.1"/>
+<polygon class="netz" points="86,103.6 77.4,106.1 70.8,92.4 81.2,89.5"/>
+<polygon class="netz" points="142.6,106.1 134,103.6 138.8,89.5 149.2,92.4"/>
+<polygon class="netz" points="98.2,114.8 90.8,116.2 86,103.6 95.3,101.9"/>
+<polygon class="netz" points="129.2,116.2 121.8,114.8 124.7,101.9 134,103.6"/>
+<polygon class="netz" points="166.3,81.6 155.7,77.1 162.2,60.1 174.4,65.2"/>
+<polygon class="netz" points="64.3,77.1 53.7,81.6 45.6,65.2 57.8,60.1"/>
+<polygon class="netz" points="174.4,65.2 162.2,60.1 168.7,41.5 182.4,47.2"/>
+<polygon class="netz" points="57.8,60.1 45.6,65.2 37.6,47.2 51.3,41.5"/>
+<polygon class="netz" points="70.8,92.4 61.7,96.3 53.7,81.6 64.3,77.1"/>
+<polygon class="netz" points="158.3,96.3 149.2,92.4 155.7,77.1 166.3,81.6"/>
+<polygon class="netz" points="90.8,116.2 83.9,118.2 77.4,106.1 86,103.6"/>
+<polygon class="netz" points="136.1,118.2 129.2,116.2 134,103.6 142.6,106.1"/>
+<polygon class="netz" points="113,125.6 107,125.6 106,114.1 114,114.1"/>
+<polygon class="netz" points="118.8,126.1 113,125.6 114,114.1 121.8,114.8"/>
+<polygon class="netz" points="107,125.6 101.2,126.1 98.2,114.8 106,114.1"/>
+<polygon class="netz" points="77.4,106.1 69.8,109.3 61.7,96.3 70.8,92.4"/>
+<polygon class="netz" points="150.2,109.3 142.6,106.1 149.2,92.4 158.3,96.3"/>
+<polygon class="netz" points="101.2,126.1 95.6,127.1 90.8,116.2 98.2,114.8"/>
+<polygon class="netz" points="124.4,127.1 118.8,126.1 121.8,114.8 129.2,116.2"/>
+<polygon class="netz" points="142.2,120.7 136.1,118.2 142.6,106.1 150.2,109.3"/>
+<polygon class="netz" points="83.9,118.2 77.8,120.7 69.8,109.3 77.4,106.1"/>
+<polygon class="netz" points="95.6,127.1 90.4,128.6 83.9,118.2 90.8,116.2"/>
+<polygon class="netz" points="129.6,128.6 124.4,127.1 129.2,116.2 136.1,118.2"/>
+<polygon class="netz" points="112,135.3 108,135.3 107,125.6 113,125.6"/>
+<polygon class="netz" points="108,135.3 104.1,135.7 101.2,126.1 107,125.6"/>
+<polygon class="netz" points="115.9,135.7 112,135.3 113,125.6 118.8,126.1"/>
+<polygon class="netz" points="61.7,96.3 54.1,100.8 44.8,86.9 53.7,81.6"/>
+<polygon class="netz" points="165.9,100.8 158.3,96.3 166.3,81.6 175.2,86.9"/>
+<polygon class="netz" points="53.7,81.6 44.8,86.9 35.4,71.3 45.6,65.2"/>
+<polygon class="netz" points="175.2,86.9 166.3,81.6 174.4,65.2 184.6,71.3"/>
+<polygon class="netz" points="134.1,130.5 129.6,128.6 136.1,118.2 142.2,120.7"/>
+<polygon class="netz" points="90.4,128.6 85.9,130.5 77.8,120.7 83.9,118.2"/>
+<polygon class="netz" points="69.8,109.3 63.4,113.1 54.1,100.8 61.7,96.3"/>
+<polygon class="netz" points="156.6,113.1 150.2,109.3 158.3,96.3 165.9,100.8"/>
+<polygon class="netz" points="104.1,135.7 100.4,136.4 95.6,127.1 101.2,126.1"/>
+<polygon class="netz" points="119.6,136.4 115.9,135.7 118.8,126.1 124.4,127.1"/>
+<polygon class="netz" points="184.6,71.3 174.4,65.2 182.4,47.2 193.9,54.1"/>
+<polygon class="netz" points="45.6,65.2 35.4,71.3 26.1,54.1 37.6,47.2"/>
+<polygon class="netz" points="147.3,123.8 142.2,120.7 150.2,109.3 156.6,113.1"/>
+<polygon class="netz" points="77.8,120.7 72.7,123.8 63.4,113.1 69.8,109.3"/>
+<polygon class="netz" points="100.4,136.4 96.9,137.3 90.4,128.6 95.6,127.1"/>
+<polygon class="netz" points="123.1,137.3 119.6,136.4 124.4,127.1 129.6,128.6"/>
+<polygon class="netz" points="138,132.8 134.1,130.5 142.2,120.7 147.3,123.8"/>
+<polygon class="netz" points="85.9,130.5 82,132.8 72.7,123.8 77.8,120.7"/>
+<polygon class="netz" points="126.1,138.6 123.1,137.3 129.6,128.6 134.1,130.5"/>
+<polygon class="netz" points="96.9,137.3 93.9,138.6 85.9,130.5 90.4,128.6"/>
+<polygon class="netz" points="111,143.5 109,143.5 108,135.3 112,135.3"/>
+<polygon class="netz" points="109,143.5 107.1,143.6 104.1,135.7 108,135.3"/>
+<polygon class="netz" points="112.9,143.6 111,143.5 112,135.3 115.9,135.7"/>
+<polygon class="netz" points="93.9,138.6 91.4,140.1 82,132.8 85.9,130.5"/>
+<polygon class="netz" points="128.6,140.1 126.1,138.6 134.1,130.5 138,132.8"/>
+<polygon class="netz" points="107.1,143.6 105.2,144 100.4,136.4 104.1,135.7"/>
+<polygon class="netz" points="114.8,144 112.9,143.6 115.9,135.7 119.6,136.4"/>
+<polygon class="netz" points="63.4,113.1 58.4,117.4 48.1,106 54.1,100.8"/>
+<polygon class="netz" points="161.6,117.4 156.6,113.1 165.9,100.8 171.9,106"/>
+<polygon class="netz" points="72.7,123.8 68.8,127.2 58.4,117.4 63.4,113.1"/>
+<polygon class="netz" points="151.2,127.2 147.3,123.8 156.6,113.1 161.6,117.4"/>
+<polygon class="netz" points="54.1,100.8 48.1,106 37.8,92.9 44.8,86.9"/>
+<polygon class="netz" points="171.9,106 165.9,100.8 175.2,86.9 182.2,92.9"/>
+<polygon class="netz" points="105.2,144 103.5,144.5 96.9,137.3 100.4,136.4"/>
+<polygon class="netz" points="116.5,144.5 114.8,144 119.6,136.4 123.1,137.3"/>
+<polygon class="netz" points="82,132.8 79.1,135.3 68.8,127.2 72.7,123.8"/>
+<polygon class="netz" points="140.9,135.3 138,132.8 147.3,123.8 151.2,127.2"/>
+<polygon class="netz" points="118,145.1 116.5,144.5 123.1,137.3 126.1,138.6"/>
+<polygon class="netz" points="103.5,144.5 102,145.1 93.9,138.6 96.9,137.3"/>
+<polygon class="netz" points="44.8,86.9 37.8,92.9 27.5,78.2 35.4,71.3"/>
+<polygon class="netz" points="182.2,92.9 175.2,86.9 184.6,71.3 192.5,78.2"/>
+<polygon class="netz" points="91.4,140.1 89.4,141.9 79.1,135.3 82,132.8"/>
+<polygon class="netz" points="130.6,141.9 128.6,140.1 138,132.8 140.9,135.3"/>
+<polygon class="netz" points="119.3,145.9 118,145.1 126.1,138.6 128.6,140.1"/>
+<polygon class="netz" points="102,145.1 100.7,145.9 91.4,140.1 93.9,138.6"/>
+<polygon class="netz" points="35.4,71.3 27.5,78.2 17.2,61.8 26.1,54.1"/>
+<polygon class="netz" points="192.5,78.2 184.6,71.3 193.9,54.1 202.8,61.8"/>
+<polygon class="netz" points="100.7,145.9 99.7,146.7 89.4,141.9 91.4,140.1"/>
+<polygon class="netz" points="120.3,146.7 119.3,145.9 128.6,140.1 130.6,141.9"/>
+<polygon class="netz" points="79.1,135.3 77,138.1 66,130.9 68.8,127.2"/>
+<polygon class="netz" points="143,138.1 140.9,135.3 151.2,127.2 154,130.9"/>
+<polygon class="netz" points="68.8,127.2 66,130.9 55.1,122.1 58.4,117.4"/>
+<polygon class="netz" points="154,130.9 151.2,127.2 161.6,117.4 164.9,122.1"/>
+<polygon class="netz" points="89.4,141.9 88,143.7 77,138.1 79.1,135.3"/>
+<polygon class="netz" points="132,143.7 130.6,141.9 140.9,135.3 143,138.1"/>
+<polygon class="netz" points="110,149.9 110,149.9 109,143.5 111,143.5"/>
+<polygon class="netz" points="110,149.9 110,149.9 107.1,143.6 109,143.5"/>
+<polygon class="netz" points="110,149.9 110,149.9 111,143.5 112.9,143.6"/>
+<polygon class="netz" points="110,149.9 110,149.9 105.2,144 107.1,143.6"/>
+<polygon class="netz" points="110,149.9 110,149.9 112.9,143.6 114.8,144"/>
+<polygon class="netz" points="110,149.9 110,149.9 103.5,144.5 105.2,144"/>
+<polygon class="netz" points="110,149.9 110,149.9 114.8,144 116.5,144.5"/>
+<polygon class="netz" points="58.4,117.4 55.1,122.1 44.1,111.6 48.1,106"/>
+<polygon class="netz" points="164.9,122.1 161.6,117.4 171.9,106 175.9,111.6"/>
+<polygon class="netz" points="99.7,146.7 99,147.7 88,143.7 89.4,141.9"/>
+<polygon class="netz" points="121,147.7 120.3,146.7 130.6,141.9 132,143.7"/>
+<polygon class="netz" points="110,149.9 110,149.9 116.5,144.5 118,145.1"/>
+<polygon class="netz" points="110,149.9 110,149.9 102,145.1 103.5,144.5"/>
+<polygon class="netz" points="110,149.9 110,149.9 118,145.1 119.3,145.9"/>
+<polygon class="netz" points="110,149.9 110,149.9 100.7,145.9 102,145.1"/>
+<polygon class="netz" points="110,149.9 110,149.9 99.7,146.7 100.7,145.9"/>
+<polygon class="netz" points="110,149.9 110,149.9 119.3,145.9 120.3,146.7"/>
+<polygon class="netz" points="48.1,106 44.1,111.6 33.1,99.4 37.8,92.9"/>
+<polygon class="netz" points="175.9,111.6 171.9,106 182.2,92.9 186.9,99.4"/>
+<polygon class="netz" points="110,149.9 110,149.9 99,147.7 99.7,146.7"/>
+<polygon class="netz" points="110,149.9 110,149.9 120.3,146.7 121,147.7"/>
+<polygon class="netz" points="121.3,148.6 121,147.7 132,143.7 132.7,145.7"/>
+<polygon class="netz" points="99,147.7 98.7,148.6 87.3,145.7 88,143.7"/>
+<polygon class="netz" points="132.7,145.7 132,143.7 143,138.1 144,141.1"/>
+<polygon class="netz" points="88,143.7 87.3,145.7 76,141.1 77,138.1"/>
+<polygon class="netz" points="110,149.9 110,149.9 121,147.7 121.3,148.6"/>
+<polygon class="netz" points="110,149.9 110,149.9 98.7,148.6 99,147.7"/>
+<polygon class="netz" points="144,141.1 143,138.1 154,130.9 155.3,134.8"/>
+<polygon class="netz" points="77,138.1 76,141.1 64.7,134.8 66,130.9"/>
+<polygon class="netz" points="110,149.9 110,149.9 98.7,149.6 98.7,148.6"/>
+<polygon class="netz" points="110,149.9 110,149.9 121.3,148.6 121.3,149.6"/>
+<polygon class="netz" points="110,149.9 110,149.9 99,150.6 98.7,149.6"/>
+<polygon class="netz" points="110,149.9 110,149.9 121.3,149.6 121,150.6"/>
+<polygon class="netz" points="98.7,148.6 98.7,149.6 87.3,147.7 87.3,145.7"/>
+<polygon class="netz" points="121.3,149.6 121.3,148.6 132.7,145.7 132.7,147.7"/>
+<polygon class="netz" points="37.8,92.9 33.1,99.4 22.1,85.6 27.5,78.2"/>
+<polygon class="netz" points="186.9,99.4 182.2,92.9 192.5,78.2 197.9,85.6"/>
+<polygon class="netz" points="110,149.9 110,149.9 99.7,151.5 99,150.6"/>
+<polygon class="netz" points="110,149.9 110,149.9 121,150.6 120.3,151.5"/>
+<polygon class="netz" points="155.3,134.8 154,130.9 164.9,122.1 166.7,126.9"/>
+<polygon class="netz" points="66,130.9 64.7,134.8 53.3,126.9 55.1,122.1"/>
+<polygon class="netz" points="110,149.9 110,149.9 100.7,152.4 99.7,151.5"/>
+<polygon class="netz" points="110,149.9 110,149.9 120.3,151.5 119.3,152.4"/>
+<polygon class="netz" points="87.3,145.7 87.3,147.7 76,144 76,141.1"/>
+<polygon class="netz" points="132.7,147.7 132.7,145.7 144,141.1 144,144"/>
+<polygon class="netz" points="110,149.9 110,149.9 102,153.1 100.7,152.4"/>
+<polygon class="netz" points="110,149.9 110,149.9 119.3,152.4 118,153.1"/>
+<polygon class="netz" points="98.7,149.6 99,150.6 88,149.6 87.3,147.7"/>
+<polygon class="netz" points="121,150.6 121.3,149.6 132.7,147.7 132,149.6"/>
+<polygon class="netz" points="110,149.9 110,149.9 118,153.1 116.5,153.8"/>
+<polygon class="netz" points="110,149.9 110,149.9 103.5,153.8 102,153.1"/>
+<polygon class="netz" points="110,149.9 110,149.9 105.2,154.3 103.5,153.8"/>
+<polygon class="netz" points="110,149.9 110,149.9 116.5,153.8 114.8,154.3"/>
+<polygon class="netz" points="110,149.9 110,149.9 107.1,154.6 105.2,154.3"/>
+<polygon class="netz" points="110,149.9 110,149.9 114.8,154.3 112.9,154.6"/>
+<polygon class="netz" points="110,149.9 110,149.9 109,154.8 107.1,154.6"/>
+<polygon class="netz" points="110,149.9 110,149.9 112.9,154.6 111,154.8"/>
+<polygon class="netz" points="166.7,126.9 164.9,122.1 175.9,111.6 178,117.4"/>
+<polygon class="netz" points="55.1,122.1 53.3,126.9 42,117.4 44.1,111.6"/>
+<polygon class="netz" points="110,149.9 110,149.9 111,154.8 109,154.8"/>
+<polygon class="netz" points="27.5,78.2 22.1,85.6 11.1,70.2 17.2,61.8"/>
+<polygon class="netz" points="197.9,85.6 192.5,78.2 202.8,61.8 208.9,70.2"/>
+<polygon class="netz" points="76,141.1 76,144 64.7,138.8 64.7,134.8"/>
+<polygon class="netz" points="144,144 144,141.1 155.3,134.8 155.3,138.8"/>
+<polygon class="netz" points="99,150.6 99.7,151.5 89.4,151.5 88,149.6"/>
+<polygon class="netz" points="120.3,151.5 121,150.6 132,149.6 130.6,151.5"/>
+<polygon class="netz" points="87.3,147.7 88,149.6 77,147 76,144"/>
+<polygon class="netz" points="132,149.6 132.7,147.7 144,144 143,147"/>
+<polygon class="netz" points="99.7,151.5 100.7,152.4 91.4,153.2 89.4,151.5"/>
+<polygon class="netz" points="119.3,152.4 120.3,151.5 130.6,151.5 128.6,153.2"/>
+<polygon class="netz" points="178,117.4 175.9,111.6 186.9,99.4 189.3,106.2"/>
+<polygon class="netz" points="44.1,111.6 42,117.4 30.7,106.2 33.1,99.4"/>
+<polygon class="netz" points="64.7,134.8 64.7,138.8 53.3,131.9 53.3,126.9"/>
+<polygon class="netz" points="155.3,138.8 155.3,134.8 166.7,126.9 166.7,131.9"/>
+<polygon class="netz" points="100.7,152.4 102,153.1 93.9,154.7 91.4,153.2"/>
+<polygon class="netz" points="118,153.1 119.3,152.4 128.6,153.2 126.1,154.7"/>
+<polygon class="netz" points="88,149.6 89.4,151.5 79.1,149.8 77,147"/>
+<polygon class="netz" points="130.6,151.5 132,149.6 143,147 140.9,149.8"/>
+<polygon class="netz" points="76,144 77,147 66,142.7 64.7,138.8"/>
+<polygon class="netz" points="143,147 144,144 155.3,138.8 154,142.7"/>
+<polygon class="netz" points="116.5,153.8 118,153.1 126.1,154.7 123.1,156"/>
+<polygon class="netz" points="102,153.1 103.5,153.8 96.9,156 93.9,154.7"/>
+<polygon class="netz" points="103.5,153.8 105.2,154.3 100.4,157 96.9,156"/>
+<polygon class="netz" points="114.8,154.3 116.5,153.8 123.1,156 119.6,157"/>
+<polygon class="netz" points="189.3,106.2 186.9,99.4 197.9,85.6 200.7,93.4"/>
+<polygon class="netz" points="33.1,99.4 30.7,106.2 19.3,93.4 22.1,85.6"/>
+<polygon class="netz" points="53.3,126.9 53.3,131.9 42,123.4 42,117.4"/>
+<polygon class="netz" points="166.7,131.9 166.7,126.9 178,117.4 178,123.4"/>
+<polygon class="netz" points="105.2,154.3 107.1,154.6 104.1,157.7 100.4,157"/>
+<polygon class="netz" points="112.9,154.6 114.8,154.3 119.6,157 115.9,157.7"/>
+<polygon class="netz" points="89.4,151.5 91.4,153.2 82,152.3 79.1,149.8"/>
+<polygon class="netz" points="128.6,153.2 130.6,151.5 140.9,149.8 138,152.3"/>
+<polygon class="netz" points="107.1,154.6 109,154.8 108,158 104.1,157.7"/>
+<polygon class="netz" points="111,154.8 112.9,154.6 115.9,157.7 112,158"/>
+<polygon class="netz" points="109,154.8 111,154.8 112,158 108,158"/>
+<polygon class="netz" points="64.7,138.8 66,142.7 55.1,136.8 53.3,131.9"/>
+<polygon class="netz" points="154,142.7 155.3,138.8 166.7,131.9 164.9,136.8"/>
+<polygon class="netz" points="77,147 79.1,149.8 68.8,146.4 66,142.7"/>
+<polygon class="netz" points="140.9,149.8 143,147 154,142.7 151.2,146.4"/>
+<polygon class="netz" points="91.4,153.2 93.9,154.7 85.9,154.6 82,152.3"/>
+<polygon class="netz" points="126.1,154.7 128.6,153.2 138,152.3 134.1,154.6"/>
+<polygon class="netz" points="200.7,93.4 197.9,85.6 208.9,70.2 212,79"/>
+<polygon class="netz" points="22.1,85.6 19.3,93.4 8,79 11.1,70.2"/>
+<polygon class="netz" points="42,117.4 42,123.4 30.7,113.2 30.7,106.2"/>
+<polygon class="netz" points="178,123.4 178,117.4 189.3,106.2 189.3,113.2"/>
+<polygon class="netz" points="123.1,156 126.1,154.7 134.1,154.6 129.6,156.5"/>
+<polygon class="netz" points="93.9,154.7 96.9,156 90.4,156.5 85.9,154.6"/>
+<polygon class="netz" points="79.1,149.8 82,152.3 72.7,149.9 68.8,146.4"/>
+<polygon class="netz" points="138,152.3 140.9,149.8 151.2,146.4 147.3,149.9"/>
+<polygon class="netz" points="53.3,131.9 55.1,136.8 44.1,129.2 42,123.4"/>
+<polygon class="netz" points="164.9,136.8 166.7,131.9 178,123.4 175.9,129.2"/>
+<polygon class="netz" points="119.6,157 123.1,156 129.6,156.5 124.4,158"/>
+<polygon class="netz" points="96.9,156 100.4,157 95.6,158 90.4,156.5"/>
+<polygon class="netz" points="66,142.7 68.8,146.4 58.4,141.4 55.1,136.8"/>
+<polygon class="netz" points="151.2,146.4 154,142.7 164.9,136.8 161.6,141.4"/>
+<polygon class="netz" points="100.4,157 104.1,157.7 101.2,159 95.6,158"/>
+<polygon class="netz" points="115.9,157.7 119.6,157 124.4,158 118.8,159"/>
+<polygon class="netz" points="30.7,106.2 30.7,113.2 19.3,101.4 19.3,93.4"/>
+<polygon class="netz" points="189.3,113.2 189.3,106.2 200.7,93.4 200.7,101.4"/>
+<polygon class="netz" points="104.1,157.7 108,158 107,159.6 101.2,159"/>
+<polygon class="netz" points="112,158 115.9,157.7 118.8,159 113,159.6"/>
+<polygon class="netz" points="108,158 112,158 113,159.6 107,159.6"/>
+<polygon class="netz" points="82,152.3 85.9,154.6 77.8,152.9 72.7,149.9"/>
+<polygon class="netz" points="134.1,154.6 138,152.3 147.3,149.9 142.2,152.9"/>
+<polygon class="netz" points="42,123.4 44.1,129.2 33.1,120 30.7,113.2"/>
+<polygon class="netz" points="175.9,129.2 178,123.4 189.3,113.2 186.9,120"/>
+<polygon class="netz" points="147.3,149.9 151.2,146.4 161.6,141.4 156.6,145.7"/>
+<polygon class="netz" points="68.8,146.4 72.7,149.9 63.4,145.7 58.4,141.4"/>
+<polygon class="netz" points="129.6,156.5 134.1,154.6 142.2,152.9 136.1,155.4"/>
+<polygon class="netz" points="85.9,154.6 90.4,156.5 83.9,155.4 77.8,152.9"/>
+<polygon class="netz" points="55.1,136.8 58.4,141.4 48.1,134.8 44.1,129.2"/>
+<polygon class="netz" points="161.6,141.4 164.9,136.8 175.9,129.2 171.9,134.8"/>
+<polygon class="netz" points="19.3,93.4 19.3,101.4 8,87.9 8,79"/>
+<polygon class="netz" points="200.7,101.4 200.7,93.4 212,79 212,87.9"/>
+<polygon class="netz" points="124.4,158 129.6,156.5 136.1,155.4 129.2,157.4"/>
+<polygon class="netz" points="90.4,156.5 95.6,158 90.8,157.4 83.9,155.4"/>
+<polygon class="netz" points="72.7,149.9 77.8,152.9 69.8,149.5 63.4,145.7"/>
+<polygon class="netz" points="142.2,152.9 147.3,149.9 156.6,145.7 150.2,149.5"/>
+<polygon class="netz" points="118.8,159 124.4,158 129.2,157.4 121.8,158.8"/>
+<polygon class="netz" points="95.6,158 101.2,159 98.2,158.8 90.8,157.4"/>
+<polygon class="netz" points="30.7,113.2 33.1,120 22.1,109.2 19.3,101.4"/>
+<polygon class="netz" points="186.9,120 189.3,113.2 200.7,101.4 197.9,109.2"/>
+<polygon class="netz" points="113,159.6 118.8,159 121.8,158.8 114,159.5"/>
+<polygon class="netz" points="101.2,159 107,159.6 106,159.5 98.2,158.8"/>
+<polygon class="netz" points="107,159.6 113,159.6 114,159.5 106,159.5"/>
+<polygon class="netz" points="156.6,145.7 161.6,141.4 171.9,134.8 165.9,140"/>
+<polygon class="netz" points="58.4,141.4 63.4,145.7 54.1,140 48.1,134.8"/>
+<polygon class="netz" points="44.1,129.2 48.1,134.8 37.8,126.5 33.1,120"/>
+<polygon class="netz" points="171.9,134.8 175.9,129.2 186.9,120 182.2,126.5"/>
+<polygon class="netz" points="77.8,152.9 83.9,155.4 77.4,152.7 69.8,149.5"/>
+<polygon class="netz" points="136.1,155.4 142.2,152.9 150.2,149.5 142.6,152.7"/>
+<polygon class="netz" points="83.9,155.4 90.8,157.4 86,155.2 77.4,152.7"/>
+<polygon class="netz" points="129.2,157.4 136.1,155.4 142.6,152.7 134,155.2"/>
+<polygon class="netz" points="19.3,101.4 22.1,109.2 11.1,96.7 8,87.9"/>
+<polygon class="netz" points="197.9,109.2 200.7,101.4 212,87.9 208.9,96.7"/>
+<polygon class="netz" points="63.4,145.7 69.8,149.5 61.7,144.5 54.1,140"/>
+<polygon class="netz" points="150.2,149.5 156.6,145.7 165.9,140 158.3,144.5"/>
+<polygon class="netz" points="90.8,157.4 98.2,158.8 95.3,156.9 86,155.2"/>
+<polygon class="netz" points="121.8,158.8 129.2,157.4 134,155.2 124.7,156.9"/>
+<polygon class="netz" points="33.1,120 37.8,126.5 27.5,116.6 22.1,109.2"/>
+<polygon class="netz" points="182.2,126.5 186.9,120 197.9,109.2 192.5,116.6"/>
+<polygon class="netz" points="48.1,134.8 54.1,140 44.8,132.6 37.8,126.5"/>
+<polygon class="netz" points="165.9,140 171.9,134.8 182.2,126.5 175.2,132.6"/>
+<polygon class="netz" points="98.2,158.8 106,159.5 105,157.8 95.3,156.9"/>
+<polygon class="netz" points="114,159.5 121.8,158.8 124.7,156.9 115,157.8"/>
+<polygon class="netz" points="106,159.5 114,159.5 115,157.8 105,157.8"/>
+<polygon class="netz" points="69.8,149.5 77.4,152.7 70.8,148.3 61.7,144.5"/>
+<polygon class="netz" points="142.6,152.7 150.2,149.5 158.3,144.5 149.2,148.3"/>
+<polygon class="netz" points="54.1,140 61.7,144.5 53.7,137.9 44.8,132.6"/>
+<polygon class="netz" points="158.3,144.5 165.9,140 175.2,132.6 166.3,137.9"/>
+<polygon class="netz" points="77.4,152.7 86,155.2 81.2,151.3 70.8,148.3"/>
+<polygon class="netz" points="134,155.2 142.6,152.7 149.2,148.3 138.8,151.3"/>
+<polygon class="netz" points="22.1,109.2 27.5,116.6 17.2,105.1 11.1,96.7"/>
+<polygon class="netz" points="192.5,116.6 197.9,109.2 208.9,96.7 202.8,105.1"/>
+<polygon class="netz" points="37.8,126.5 44.8,132.6 35.4,123.5 27.5,116.6"/>
+<polygon class="netz" points="175.2,132.6 182.2,126.5 192.5,116.6 184.6,123.5"/>
+<polygon class="netz" points="86,155.2 95.3,156.9 92.3,153.4 81.2,151.3"/>
+<polygon class="netz" points="124.7,156.9 134,155.2 138.8,151.3 127.7,153.4"/>
+<polygon class="netz" points="115,157.8 124.7,156.9 127.7,153.4 115.9,154.4"/>
+<polygon class="netz" points="95.3,156.9 105,157.8 104.1,154.4 92.3,153.4"/>
+<polygon class="netz" points="105,157.8 115,157.8 115.9,154.4 104.1,154.4"/>
+<polygon class="netz" points="61.7,144.5 70.8,148.3 64.3,142.3 53.7,137.9"/>
+<polygon class="netz" points="149.2,148.3 158.3,144.5 166.3,137.9 155.7,142.3"/>
+<polygon class="netz" points="44.8,132.6 53.7,137.9 45.6,129.6 35.4,123.5"/>
+<polygon class="netz" points="166.3,137.9 175.2,132.6 184.6,123.5 174.4,129.6"/>
+<polygon class="netz" points="138.8,151.3 149.2,148.3 155.7,142.3 143.7,145.8"/>
+<polygon class="netz" points="70.8,148.3 81.2,151.3 76.3,145.8 64.3,142.3"/>
+<polygon class="netz" points="27.5,116.6 35.4,123.5 26.1,112.8 17.2,105.1"/>
+<polygon class="netz" points="184.6,123.5 192.5,116.6 202.8,105.1 193.9,112.8"/>
+<polygon class="netz" points="81.2,151.3 92.3,153.4 89.4,148.2 76.3,145.8"/>
+<polygon class="netz" points="127.7,153.4 138.8,151.3 143.7,145.8 130.6,148.2"/>
+<polygon class="netz" points="92.3,153.4 104.1,154.4 103.1,149.4 89.4,148.2"/>
+<polygon class="netz" points="115.9,154.4 127.7,153.4 130.6,148.2 116.9,149.4"/>
+<polygon class="netz" points="155.7,142.3 166.3,137.9 174.4,129.6 162.2,134.7"/>
+<polygon class="netz" points="53.7,137.9 64.3,142.3 57.8,134.7 45.6,129.6"/>
+<polygon class="netz" points="104.1,154.4 115.9,154.4 116.9,149.4 103.1,149.4"/>
+<polygon class="netz" points="35.4,123.5 45.6,129.6 37.6,119.6 26.1,112.8"/>
+<polygon class="netz" points="174.4,129.6 184.6,123.5 193.9,112.8 182.4,119.6"/>
+<polygon class="netz" points="143.7,145.8 155.7,142.3 162.2,134.7 148.5,138.6"/>
+<polygon class="netz" points="64.3,142.3 76.3,145.8 71.5,138.6 57.8,134.7"/>
+<polygon class="netz" points="76.3,145.8 89.4,148.2 86.4,141.4 71.5,138.6"/>
+<polygon class="netz" points="130.6,148.2 143.7,145.8 148.5,138.6 133.6,141.4"/>
+<polygon class="netz" points="162.2,134.7 174.4,129.6 182.4,119.6 168.7,125.4"/>
+<polygon class="netz" points="45.6,129.6 57.8,134.7 51.3,125.4 37.6,119.6"/>
+<polygon class="netz" points="89.4,148.2 103.1,149.4 102.1,142.7 86.4,141.4"/>
+<polygon class="netz" points="116.9,149.4 130.6,148.2 133.6,141.4 117.9,142.7"/>
+<polygon class="netz" points="103.1,149.4 116.9,149.4 117.9,142.7 102.1,142.7"/>
+<polygon class="netz" points="57.8,134.7 71.5,138.6 66.7,129.8 51.3,125.4"/>
+<polygon class="netz" points="148.5,138.6 162.2,134.7 168.7,125.4 153.3,129.8"/>
+<polygon class="netz" points="71.5,138.6 86.4,141.4 83.5,132.9 66.7,129.8"/>
+<polygon class="netz" points="133.6,141.4 148.5,138.6 153.3,129.8 136.5,132.9"/>
+<polygon class="netz" points="86.4,141.4 102.1,142.7 101.1,134.4 83.5,132.9"/>
+<polygon class="netz" points="117.9,142.7 133.6,141.4 136.5,132.9 118.9,134.4"/>
+<polygon class="netz" points="102.1,142.7 117.9,142.7 118.9,134.4 101.1,134.4"/>
+<circle class="punkt kupfer" cx="110" cy="149.9" r="4"/>
+</svg>
+<svg class="abb" viewBox="0 0 220 170" role="img" aria-label="Nach unten geöffnete Kuppe, der höchste Punkt in der Mitte ist rot markiert">
+<text class="klein" x="110" y="14" text-anchor="middle">Gipfel: Maximum</text>
+<polygon class="netz" points="117.9,49.3 102.1,49.3 101.1,57.6 118.9,57.6"/>
+<polygon class="netz" points="102.1,49.3 86.4,50.6 83.5,59.1 101.1,57.6"/>
+<polygon class="netz" points="133.6,50.6 117.9,49.3 118.9,57.6 136.5,59.1"/>
+<polygon class="netz" points="148.5,53.4 133.6,50.6 136.5,59.1 153.3,62.2"/>
+<polygon class="netz" points="86.4,50.6 71.5,53.4 66.7,62.2 83.5,59.1"/>
+<polygon class="netz" points="162.2,57.3 148.5,53.4 153.3,62.2 168.7,66.6"/>
+<polygon class="netz" points="71.5,53.4 57.8,57.3 51.3,66.6 66.7,62.2"/>
+<polygon class="netz" points="116.9,42.6 103.1,42.6 102.1,49.3 117.9,49.3"/>
+<polygon class="netz" points="103.1,42.6 89.4,43.8 86.4,50.6 102.1,49.3"/>
+<polygon class="netz" points="130.6,43.8 116.9,42.6 117.9,49.3 133.6,50.6"/>
+<polygon class="netz" points="174.4,62.4 162.2,57.3 168.7,66.6 182.4,72.4"/>
+<polygon class="netz" points="57.8,57.3 45.6,62.4 37.6,72.4 51.3,66.6"/>
+<polygon class="netz" points="89.4,43.8 76.3,46.2 71.5,53.4 86.4,50.6"/>
+<polygon class="netz" points="143.7,46.2 130.6,43.8 133.6,50.6 148.5,53.4"/>
+<polygon class="netz" points="76.3,46.2 64.3,49.7 57.8,57.3 71.5,53.4"/>
+<polygon class="netz" points="155.7,49.7 143.7,46.2 148.5,53.4 162.2,57.3"/>
+<polygon class="netz" points="184.6,68.5 174.4,62.4 182.4,72.4 193.9,79.2"/>
+<polygon class="netz" points="45.6,62.4 35.4,68.5 26.1,79.2 37.6,72.4"/>
+<polygon class="netz" points="115.9,37.6 104.1,37.6 103.1,42.6 116.9,42.6"/>
+<polygon class="netz" points="166.3,54.1 155.7,49.7 162.2,57.3 174.4,62.4"/>
+<polygon class="netz" points="64.3,49.7 53.7,54.1 45.6,62.4 57.8,57.3"/>
+<polygon class="netz" points="104.1,37.6 92.3,38.6 89.4,43.8 103.1,42.6"/>
+<polygon class="netz" points="127.7,38.6 115.9,37.6 116.9,42.6 130.6,43.8"/>
+<polygon class="netz" points="92.3,38.6 81.2,40.7 76.3,46.2 89.4,43.8"/>
+<polygon class="netz" points="138.8,40.7 127.7,38.6 130.6,43.8 143.7,46.2"/>
+<polygon class="netz" points="35.4,68.5 27.5,75.4 17.2,86.9 26.1,79.2"/>
+<polygon class="netz" points="192.5,75.4 184.6,68.5 193.9,79.2 202.8,86.9"/>
+<polygon class="netz" points="81.2,40.7 70.8,43.7 64.3,49.7 76.3,46.2"/>
+<polygon class="netz" points="149.2,43.7 138.8,40.7 143.7,46.2 155.7,49.7"/>
+<polygon class="netz" points="175.2,59.4 166.3,54.1 174.4,62.4 184.6,68.5"/>
+<polygon class="netz" points="53.7,54.1 44.8,59.4 35.4,68.5 45.6,62.4"/>
+<polygon class="netz" points="158.3,47.5 149.2,43.7 155.7,49.7 166.3,54.1"/>
+<polygon class="netz" points="70.8,43.7 61.7,47.5 53.7,54.1 64.3,49.7"/>
+<polygon class="netz" points="115,34.2 105,34.2 104.1,37.6 115.9,37.6"/>
+<polygon class="netz" points="124.7,35.1 115,34.2 115.9,37.6 127.7,38.6"/>
+<polygon class="netz" points="105,34.2 95.3,35.1 92.3,38.6 104.1,37.6"/>
+<polygon class="netz" points="134,36.8 124.7,35.1 127.7,38.6 138.8,40.7"/>
+<polygon class="netz" points="95.3,35.1 86,36.8 81.2,40.7 92.3,38.6"/>
+<polygon class="netz" points="44.8,59.4 37.8,65.5 27.5,75.4 35.4,68.5"/>
+<polygon class="netz" points="182.2,65.5 175.2,59.4 184.6,68.5 192.5,75.4"/>
+<polygon class="netz" points="27.5,75.4 22.1,82.8 11.1,95.3 17.2,86.9"/>
+<polygon class="netz" points="197.9,82.8 192.5,75.4 202.8,86.9 208.9,95.3"/>
+<polygon class="netz" points="86,36.8 77.4,39.3 70.8,43.7 81.2,40.7"/>
+<polygon class="netz" points="142.6,39.3 134,36.8 138.8,40.7 149.2,43.7"/>
+<polygon class="netz" points="165.9,52 158.3,47.5 166.3,54.1 175.2,59.4"/>
+<polygon class="netz" points="61.7,47.5 54.1,52 44.8,59.4 53.7,54.1"/>
+<polygon class="netz" points="150.2,42.5 142.6,39.3 149.2,43.7 158.3,47.5"/>
+<polygon class="netz" points="77.4,39.3 69.8,42.5 61.7,47.5 70.8,43.7"/>
+<polygon class="netz" points="114,32.5 106,32.5 105,34.2 115,34.2"/>
+<polygon class="netz" points="106,32.5 98.2,33.2 95.3,35.1 105,34.2"/>
+<polygon class="netz" points="121.8,33.2 114,32.5 115,34.2 124.7,35.1"/>
+<polygon class="netz" points="54.1,52 48.1,57.2 37.8,65.5 44.8,59.4"/>
+<polygon class="netz" points="171.9,57.2 165.9,52 175.2,59.4 182.2,65.5"/>
+<polygon class="netz" points="37.8,65.5 33.1,72 22.1,82.8 27.5,75.4"/>
+<polygon class="netz" points="186.9,72 182.2,65.5 192.5,75.4 197.9,82.8"/>
+<polygon class="netz" points="98.2,33.2 90.8,34.6 86,36.8 95.3,35.1"/>
+<polygon class="netz" points="129.2,34.6 121.8,33.2 124.7,35.1 134,36.8"/>
+<polygon class="netz" points="69.8,42.5 63.4,46.3 54.1,52 61.7,47.5"/>
+<polygon class="netz" points="156.6,46.3 150.2,42.5 158.3,47.5 165.9,52"/>
+<polygon class="netz" points="200.7,90.6 197.9,82.8 208.9,95.3 212,104.1"/>
+<polygon class="netz" points="22.1,82.8 19.3,90.6 8,104.1 11.1,95.3"/>
+<polygon class="netz" points="90.8,34.6 83.9,36.6 77.4,39.3 86,36.8"/>
+<polygon class="netz" points="136.1,36.6 129.2,34.6 134,36.8 142.6,39.3"/>
+<polygon class="netz" points="142.2,39.1 136.1,36.6 142.6,39.3 150.2,42.5"/>
+<polygon class="netz" points="83.9,36.6 77.8,39.1 69.8,42.5 77.4,39.3"/>
+<polygon class="netz" points="48.1,57.2 44.1,62.8 33.1,72 37.8,65.5"/>
+<polygon class="netz" points="175.9,62.8 171.9,57.2 182.2,65.5 186.9,72"/>
+<polygon class="netz" points="63.4,46.3 58.4,50.6 48.1,57.2 54.1,52"/>
+<polygon class="netz" points="161.6,50.6 156.6,46.3 165.9,52 171.9,57.2"/>
+<polygon class="netz" points="113,32.4 107,32.4 106,32.5 114,32.5"/>
+<polygon class="netz" points="107,32.4 101.2,33 98.2,33.2 106,32.5"/>
+<polygon class="netz" points="118.8,33 113,32.4 114,32.5 121.8,33.2"/>
+<polygon class="netz" points="189.3,78.8 186.9,72 197.9,82.8 200.7,90.6"/>
+<polygon class="netz" points="33.1,72 30.7,78.8 19.3,90.6 22.1,82.8"/>
+<polygon class="netz" points="101.2,33 95.6,34 90.8,34.6 98.2,33.2"/>
+<polygon class="netz" points="124.4,34 118.8,33 121.8,33.2 129.2,34.6"/>
+<polygon class="netz" points="147.3,42.1 142.2,39.1 150.2,42.5 156.6,46.3"/>
+<polygon class="netz" points="77.8,39.1 72.7,42.1 63.4,46.3 69.8,42.5"/>
+<polygon class="netz" points="95.6,34 90.4,35.5 83.9,36.6 90.8,34.6"/>
+<polygon class="netz" points="129.6,35.5 124.4,34 129.2,34.6 136.1,36.6"/>
+<polygon class="netz" points="19.3,90.6 19.3,98.6 8,113 8,104.1"/>
+<polygon class="netz" points="200.7,98.6 200.7,90.6 212,104.1 212,113"/>
+<polygon class="netz" points="58.4,50.6 55.1,55.2 44.1,62.8 48.1,57.2"/>
+<polygon class="netz" points="164.9,55.2 161.6,50.6 171.9,57.2 175.9,62.8"/>
+<polygon class="netz" points="134.1,37.4 129.6,35.5 136.1,36.6 142.2,39.1"/>
+<polygon class="netz" points="90.4,35.5 85.9,37.4 77.8,39.1 83.9,36.6"/>
+<polygon class="netz" points="72.7,42.1 68.8,45.6 58.4,50.6 63.4,46.3"/>
+<polygon class="netz" points="151.2,45.6 147.3,42.1 156.6,46.3 161.6,50.6"/>
+<polygon class="netz" points="178,68.6 175.9,62.8 186.9,72 189.3,78.8"/>
+<polygon class="netz" points="44.1,62.8 42,68.6 30.7,78.8 33.1,72"/>
+<polygon class="netz" points="138,39.7 134.1,37.4 142.2,39.1 147.3,42.1"/>
+<polygon class="netz" points="85.9,37.4 82,39.7 72.7,42.1 77.8,39.1"/>
+<polygon class="netz" points="112,34 108,34 107,32.4 113,32.4"/>
+<polygon class="netz" points="108,34 104.1,34.3 101.2,33 107,32.4"/>
+<polygon class="netz" points="115.9,34.3 112,34 113,32.4 118.8,33"/>
+<polygon class="netz" points="30.7,78.8 30.7,85.8 19.3,98.6 19.3,90.6"/>
+<polygon class="netz" points="189.3,85.8 189.3,78.8 200.7,90.6 200.7,98.6"/>
+<polygon class="netz" points="119.6,35 115.9,34.3 118.8,33 124.4,34"/>
+<polygon class="netz" points="104.1,34.3 100.4,35 95.6,34 101.2,33"/>
+<polygon class="netz" points="68.8,45.6 66,49.3 55.1,55.2 58.4,50.6"/>
+<polygon class="netz" points="154,49.3 151.2,45.6 161.6,50.6 164.9,55.2"/>
+<polygon class="netz" points="123.1,36 119.6,35 124.4,34 129.6,35.5"/>
+<polygon class="netz" points="100.4,35 96.9,36 90.4,35.5 95.6,34"/>
+<polygon class="netz" points="166.7,60.1 164.9,55.2 175.9,62.8 178,68.6"/>
+<polygon class="netz" points="55.1,55.2 53.3,60.1 42,68.6 44.1,62.8"/>
+<polygon class="netz" points="82,39.7 79.1,42.2 68.8,45.6 72.7,42.1"/>
+<polygon class="netz" points="140.9,42.2 138,39.7 147.3,42.1 151.2,45.6"/>
+<polygon class="netz" points="126.1,37.3 123.1,36 129.6,35.5 134.1,37.4"/>
+<polygon class="netz" points="96.9,36 93.9,37.3 85.9,37.4 90.4,35.5"/>
+<polygon class="netz" points="42,68.6 42,74.6 30.7,85.8 30.7,78.8"/>
+<polygon class="netz" points="178,74.6 178,68.6 189.3,78.8 189.3,85.8"/>
+<polygon class="netz" points="19.3,98.6 22.1,106.4 11.1,121.8 8,113"/>
+<polygon class="netz" points="197.9,106.4 200.7,98.6 212,113 208.9,121.8"/>
+<polygon class="netz" points="93.9,37.3 91.4,38.8 82,39.7 85.9,37.4"/>
+<polygon class="netz" points="128.6,38.8 126.1,37.3 134.1,37.4 138,39.7"/>
+<polygon class="netz" points="79.1,42.2 77,45 66,49.3 68.8,45.6"/>
+<polygon class="netz" points="143,45 140.9,42.2 151.2,45.6 154,49.3"/>
+<polygon class="netz" points="155.3,53.2 154,49.3 164.9,55.2 166.7,60.1"/>
+<polygon class="netz" points="66,49.3 64.7,53.2 53.3,60.1 55.1,55.2"/>
+<polygon class="netz" points="111,37.2 109,37.2 108,34 112,34"/>
+<polygon class="netz" points="109,37.2 107.1,37.4 104.1,34.3 108,34"/>
+<polygon class="netz" points="112.9,37.4 111,37.2 112,34 115.9,34.3"/>
+<polygon class="netz" points="91.4,38.8 89.4,40.5 79.1,42.2 82,39.7"/>
+<polygon class="netz" points="130.6,40.5 128.6,38.8 138,39.7 140.9,42.2"/>
+<polygon class="netz" points="107.1,37.4 105.2,37.7 100.4,35 104.1,34.3"/>
+<polygon class="netz" points="114.8,37.7 112.9,37.4 115.9,34.3 119.6,35"/>
+<polygon class="netz" points="53.3,60.1 53.3,65.1 42,74.6 42,68.6"/>
+<polygon class="netz" points="166.7,65.1 166.7,60.1 178,68.6 178,74.6"/>
+<polygon class="netz" points="30.7,85.8 33.1,92.6 22.1,106.4 19.3,98.6"/>
+<polygon class="netz" points="186.9,92.6 189.3,85.8 200.7,98.6 197.9,106.4"/>
+<polygon class="netz" points="105.2,37.7 103.5,38.2 96.9,36 100.4,35"/>
+<polygon class="netz" points="116.5,38.2 114.8,37.7 119.6,35 123.1,36"/>
+<polygon class="netz" points="118,38.9 116.5,38.2 123.1,36 126.1,37.3"/>
+<polygon class="netz" points="103.5,38.2 102,38.9 93.9,37.3 96.9,36"/>
+<polygon class="netz" points="144,48 143,45 154,49.3 155.3,53.2"/>
+<polygon class="netz" points="77,45 76,48 64.7,53.2 66,49.3"/>
+<polygon class="netz" points="89.4,40.5 88,42.4 77,45 79.1,42.2"/>
+<polygon class="netz" points="132,42.4 130.6,40.5 140.9,42.2 143,45"/>
+<polygon class="netz" points="119.3,39.6 118,38.9 126.1,37.3 128.6,38.8"/>
+<polygon class="netz" points="102,38.9 100.7,39.6 91.4,38.8 93.9,37.3"/>
+<polygon class="netz" points="64.7,53.2 64.7,57.2 53.3,65.1 53.3,60.1"/>
+<polygon class="netz" points="155.3,57.2 155.3,53.2 166.7,60.1 166.7,65.1"/>
+<polygon class="netz" points="42,74.6 44.1,80.4 33.1,92.6 30.7,85.8"/>
+<polygon class="netz" points="175.9,80.4 178,74.6 189.3,85.8 186.9,92.6"/>
+<polygon class="netz" points="100.7,39.6 99.7,40.5 89.4,40.5 91.4,38.8"/>
+<polygon class="netz" points="120.3,40.5 119.3,39.6 128.6,38.8 130.6,40.5"/>
+<polygon class="netz" points="132.7,44.3 132,42.4 143,45 144,48"/>
+<polygon class="netz" points="88,42.4 87.3,44.3 76,48 77,45"/>
+<polygon class="netz" points="99.7,40.5 99,41.4 88,42.4 89.4,40.5"/>
+<polygon class="netz" points="121,41.4 120.3,40.5 130.6,40.5 132,42.4"/>
+<polygon class="netz" points="76,48 76,50.9 64.7,57.2 64.7,53.2"/>
+<polygon class="netz" points="144,50.9 144,48 155.3,53.2 155.3,57.2"/>
+<polygon class="netz" points="22.1,106.4 27.5,113.8 17.2,130.2 11.1,121.8"/>
+<polygon class="netz" points="192.5,113.8 197.9,106.4 208.9,121.8 202.8,130.2"/>
+<polygon class="netz" points="110,42.1 110,42.1 109,37.2 111,37.2"/>
+<polygon class="netz" points="53.3,65.1 55.1,69.9 44.1,80.4 42,74.6"/>
+<polygon class="netz" points="164.9,69.9 166.7,65.1 178,74.6 175.9,80.4"/>
+<polygon class="netz" points="110,42.1 110,42.1 107.1,37.4 109,37.2"/>
+<polygon class="netz" points="110,42.1 110,42.1 111,37.2 112.9,37.4"/>
+<polygon class="netz" points="110,42.1 110,42.1 105.2,37.7 107.1,37.4"/>
+<polygon class="netz" points="110,42.1 110,42.1 112.9,37.4 114.8,37.7"/>
+<polygon class="netz" points="110,42.1 110,42.1 103.5,38.2 105.2,37.7"/>
+<polygon class="netz" points="110,42.1 110,42.1 114.8,37.7 116.5,38.2"/>
+<polygon class="netz" points="110,42.1 110,42.1 116.5,38.2 118,38.9"/>
+<polygon class="netz" points="110,42.1 110,42.1 102,38.9 103.5,38.2"/>
+<polygon class="netz" points="121.3,42.4 121,41.4 132,42.4 132.7,44.3"/>
+<polygon class="netz" points="99,41.4 98.7,42.4 87.3,44.3 88,42.4"/>
+<polygon class="netz" points="110,42.1 110,42.1 118,38.9 119.3,39.6"/>
+<polygon class="netz" points="110,42.1 110,42.1 100.7,39.6 102,38.9"/>
+<polygon class="netz" points="87.3,44.3 87.3,46.3 76,50.9 76,48"/>
+<polygon class="netz" points="132.7,46.3 132.7,44.3 144,48 144,50.9"/>
+<polygon class="netz" points="110,42.1 110,42.1 99.7,40.5 100.7,39.6"/>
+<polygon class="netz" points="110,42.1 110,42.1 119.3,39.6 120.3,40.5"/>
+<polygon class="netz" points="64.7,57.2 66,61.1 55.1,69.9 53.3,65.1"/>
+<polygon class="netz" points="154,61.1 155.3,57.2 166.7,65.1 164.9,69.9"/>
+<polygon class="netz" points="110,42.1 110,42.1 99,41.4 99.7,40.5"/>
+<polygon class="netz" points="110,42.1 110,42.1 120.3,40.5 121,41.4"/>
+<polygon class="netz" points="33.1,92.6 37.8,99.1 27.5,113.8 22.1,106.4"/>
+<polygon class="netz" points="182.2,99.1 186.9,92.6 197.9,106.4 192.5,113.8"/>
+<polygon class="netz" points="98.7,42.4 98.7,43.4 87.3,46.3 87.3,44.3"/>
+<polygon class="netz" points="121.3,43.4 121.3,42.4 132.7,44.3 132.7,46.3"/>
+<polygon class="netz" points="110,42.1 110,42.1 121,41.4 121.3,42.4"/>
+<polygon class="netz" points="110,42.1 110,42.1 98.7,42.4 99,41.4"/>
+<polygon class="netz" points="110,42.1 110,42.1 98.7,43.4 98.7,42.4"/>
+<polygon class="netz" points="110,42.1 110,42.1 121.3,42.4 121.3,43.4"/>
+<polygon class="netz" points="76,50.9 77,53.9 66,61.1 64.7,57.2"/>
+<polygon class="netz" points="143,53.9 144,50.9 155.3,57.2 154,61.1"/>
+<polygon class="netz" points="110,42.1 110,42.1 99,44.3 98.7,43.4"/>
+<polygon class="netz" points="110,42.1 110,42.1 121.3,43.4 121,44.3"/>
+<polygon class="netz" points="87.3,46.3 88,48.3 77,53.9 76,50.9"/>
+<polygon class="netz" points="132,48.3 132.7,46.3 144,50.9 143,53.9"/>
+<polygon class="netz" points="98.7,43.4 99,44.3 88,48.3 87.3,46.3"/>
+<polygon class="netz" points="121,44.3 121.3,43.4 132.7,46.3 132,48.3"/>
+<polygon class="netz" points="110,42.1 110,42.1 99.7,45.3 99,44.3"/>
+<polygon class="netz" points="110,42.1 110,42.1 121,44.3 120.3,45.3"/>
+<polygon class="netz" points="44.1,80.4 48.1,86 37.8,99.1 33.1,92.6"/>
+<polygon class="netz" points="171.9,86 175.9,80.4 186.9,92.6 182.2,99.1"/>
+<polygon class="netz" points="110,42.1 110,42.1 100.7,46.1 99.7,45.3"/>
+<polygon class="netz" points="110,42.1 110,42.1 120.3,45.3 119.3,46.1"/>
+<polygon class="netz" points="110,42.1 110,42.1 102,46.9 100.7,46.1"/>
+<polygon class="netz" points="110,42.1 110,42.1 119.3,46.1 118,46.9"/>
+<polygon class="netz" points="110,42.1 110,42.1 118,46.9 116.5,47.5"/>
+<polygon class="netz" points="110,42.1 110,42.1 103.5,47.5 102,46.9"/>
+<polygon class="netz" points="99,44.3 99.7,45.3 89.4,50.1 88,48.3"/>
+<polygon class="netz" points="120.3,45.3 121,44.3 132,48.3 130.6,50.1"/>
+<polygon class="netz" points="55.1,69.9 58.4,74.6 48.1,86 44.1,80.4"/>
+<polygon class="netz" points="161.6,74.6 164.9,69.9 175.9,80.4 171.9,86"/>
+<polygon class="netz" points="110,42.1 110,42.1 105.2,48 103.5,47.5"/>
+<polygon class="netz" points="110,42.1 110,42.1 116.5,47.5 114.8,48"/>
+<polygon class="netz" points="110,42.1 110,42.1 107.1,48.4 105.2,48"/>
+<polygon class="netz" points="110,42.1 110,42.1 114.8,48 112.9,48.4"/>
+<polygon class="netz" points="110,42.1 110,42.1 109,48.5 107.1,48.4"/>
+<polygon class="netz" points="110,42.1 110,42.1 112.9,48.4 111,48.5"/>
+<polygon class="netz" points="110,42.1 110,42.1 111,48.5 109,48.5"/>
+<polygon class="netz" points="88,48.3 89.4,50.1 79.1,56.7 77,53.9"/>
+<polygon class="netz" points="130.6,50.1 132,48.3 143,53.9 140.9,56.7"/>
+<polygon class="netz" points="66,61.1 68.8,64.8 58.4,74.6 55.1,69.9"/>
+<polygon class="netz" points="151.2,64.8 154,61.1 164.9,69.9 161.6,74.6"/>
+<polygon class="netz" points="77,53.9 79.1,56.7 68.8,64.8 66,61.1"/>
+<polygon class="netz" points="140.9,56.7 143,53.9 154,61.1 151.2,64.8"/>
+<polygon class="netz" points="99.7,45.3 100.7,46.1 91.4,51.9 89.4,50.1"/>
+<polygon class="netz" points="119.3,46.1 120.3,45.3 130.6,50.1 128.6,51.9"/>
+<polygon class="netz" points="27.5,113.8 35.4,120.7 26.1,137.9 17.2,130.2"/>
+<polygon class="netz" points="184.6,120.7 192.5,113.8 202.8,130.2 193.9,137.9"/>
+<polygon class="netz" points="100.7,46.1 102,46.9 93.9,53.4 91.4,51.9"/>
+<polygon class="netz" points="118,46.9 119.3,46.1 128.6,51.9 126.1,53.4"/>
+<polygon class="netz" points="89.4,50.1 91.4,51.9 82,59.2 79.1,56.7"/>
+<polygon class="netz" points="128.6,51.9 130.6,50.1 140.9,56.7 138,59.2"/>
+<polygon class="netz" points="37.8,99.1 44.8,105.1 35.4,120.7 27.5,113.8"/>
+<polygon class="netz" points="175.2,105.1 182.2,99.1 192.5,113.8 184.6,120.7"/>
+<polygon class="netz" points="116.5,47.5 118,46.9 126.1,53.4 123.1,54.7"/>
+<polygon class="netz" points="102,46.9 103.5,47.5 96.9,54.7 93.9,53.4"/>
+<polygon class="netz" points="79.1,56.7 82,59.2 72.7,68.2 68.8,64.8"/>
+<polygon class="netz" points="138,59.2 140.9,56.7 151.2,64.8 147.3,68.2"/>
+<polygon class="netz" points="103.5,47.5 105.2,48 100.4,55.6 96.9,54.7"/>
+<polygon class="netz" points="114.8,48 116.5,47.5 123.1,54.7 119.6,55.6"/>
+<polygon class="netz" points="48.1,86 54.1,91.2 44.8,105.1 37.8,99.1"/>
+<polygon class="netz" points="165.9,91.2 171.9,86 182.2,99.1 175.2,105.1"/>
+<polygon class="netz" points="68.8,64.8 72.7,68.2 63.4,78.9 58.4,74.6"/>
+<polygon class="netz" points="147.3,68.2 151.2,64.8 161.6,74.6 156.6,78.9"/>
+<polygon class="netz" points="58.4,74.6 63.4,78.9 54.1,91.2 48.1,86"/>
+<polygon class="netz" points="156.6,78.9 161.6,74.6 171.9,86 165.9,91.2"/>
+<polygon class="netz" points="105.2,48 107.1,48.4 104.1,56.3 100.4,55.6"/>
+<polygon class="netz" points="112.9,48.4 114.8,48 119.6,55.6 115.9,56.3"/>
+<polygon class="netz" points="91.4,51.9 93.9,53.4 85.9,61.5 82,59.2"/>
+<polygon class="netz" points="126.1,53.4 128.6,51.9 138,59.2 134.1,61.5"/>
+<polygon class="netz" points="107.1,48.4 109,48.5 108,56.7 104.1,56.3"/>
+<polygon class="netz" points="111,48.5 112.9,48.4 115.9,56.3 112,56.7"/>
+<polygon class="netz" points="109,48.5 111,48.5 112,56.7 108,56.7"/>
+<polygon class="netz" points="123.1,54.7 126.1,53.4 134.1,61.5 129.6,63.4"/>
+<polygon class="netz" points="93.9,53.4 96.9,54.7 90.4,63.4 85.9,61.5"/>
+<polygon class="netz" points="82,59.2 85.9,61.5 77.8,71.3 72.7,68.2"/>
+<polygon class="netz" points="134.1,61.5 138,59.2 147.3,68.2 142.2,71.3"/>
+<polygon class="netz" points="96.9,54.7 100.4,55.6 95.6,64.9 90.4,63.4"/>
+<polygon class="netz" points="119.6,55.6 123.1,54.7 129.6,63.4 124.4,64.9"/>
+<polygon class="netz" points="72.7,68.2 77.8,71.3 69.8,82.7 63.4,78.9"/>
+<polygon class="netz" points="142.2,71.3 147.3,68.2 156.6,78.9 150.2,82.7"/>
+<polygon class="netz" points="174.4,126.8 184.6,120.7 193.9,137.9 182.4,144.8"/>
+<polygon class="netz" points="35.4,120.7 45.6,126.8 37.6,144.8 26.1,137.9"/>
+<polygon class="netz" points="100.4,55.6 104.1,56.3 101.2,65.9 95.6,64.9"/>
+<polygon class="netz" points="115.9,56.3 119.6,55.6 124.4,64.9 118.8,65.9"/>
+<polygon class="netz" points="150.2,82.7 156.6,78.9 165.9,91.2 158.3,95.7"/>
+<polygon class="netz" points="63.4,78.9 69.8,82.7 61.7,95.7 54.1,91.2"/>
+<polygon class="netz" points="129.6,63.4 134.1,61.5 142.2,71.3 136.1,73.8"/>
+<polygon class="netz" points="85.9,61.5 90.4,63.4 83.9,73.8 77.8,71.3"/>
+<polygon class="netz" points="44.8,105.1 53.7,110.4 45.6,126.8 35.4,120.7"/>
+<polygon class="netz" points="166.3,110.4 175.2,105.1 184.6,120.7 174.4,126.8"/>
+<polygon class="netz" points="158.3,95.7 165.9,91.2 175.2,105.1 166.3,110.4"/>
+<polygon class="netz" points="54.1,91.2 61.7,95.7 53.7,110.4 44.8,105.1"/>
+<polygon class="netz" points="104.1,56.3 108,56.7 107,66.4 101.2,65.9"/>
+<polygon class="netz" points="112,56.7 115.9,56.3 118.8,65.9 113,66.4"/>
+<polygon class="netz" points="108,56.7 112,56.7 113,66.4 107,66.4"/>
+<polygon class="netz" points="124.4,64.9 129.6,63.4 136.1,73.8 129.2,75.8"/>
+<polygon class="netz" points="90.4,63.4 95.6,64.9 90.8,75.8 83.9,73.8"/>
+<polygon class="netz" points="136.1,73.8 142.2,71.3 150.2,82.7 142.6,85.9"/>
+<polygon class="netz" points="77.8,71.3 83.9,73.8 77.4,85.9 69.8,82.7"/>
+<polygon class="netz" points="95.6,64.9 101.2,65.9 98.2,77.2 90.8,75.8"/>
+<polygon class="netz" points="118.8,65.9 124.4,64.9 129.2,75.8 121.8,77.2"/>
+<polygon class="netz" points="142.6,85.9 150.2,82.7 158.3,95.7 149.2,99.6"/>
+<polygon class="netz" points="69.8,82.7 77.4,85.9 70.8,99.6 61.7,95.7"/>
+<polygon class="netz" points="101.2,65.9 107,66.4 106,77.9 98.2,77.2"/>
+<polygon class="netz" points="113,66.4 118.8,65.9 121.8,77.2 114,77.9"/>
+<polygon class="netz" points="107,66.4 113,66.4 114,77.9 106,77.9"/>
+<polygon class="netz" points="83.9,73.8 90.8,75.8 86,88.4 77.4,85.9"/>
+<polygon class="netz" points="129.2,75.8 136.1,73.8 142.6,85.9 134,88.4"/>
+<polygon class="netz" points="61.7,95.7 70.8,99.6 64.3,114.9 53.7,110.4"/>
+<polygon class="netz" points="149.2,99.6 158.3,95.7 166.3,110.4 155.7,114.9"/>
+<polygon class="netz" points="162.2,131.9 174.4,126.8 182.4,144.8 168.7,150.5"/>
+<polygon class="netz" points="45.6,126.8 57.8,131.9 51.3,150.5 37.6,144.8"/>
+<polygon class="netz" points="53.7,110.4 64.3,114.9 57.8,131.9 45.6,126.8"/>
+<polygon class="netz" points="155.7,114.9 166.3,110.4 174.4,126.8 162.2,131.9"/>
+<polygon class="netz" points="90.8,75.8 98.2,77.2 95.3,90.1 86,88.4"/>
+<polygon class="netz" points="121.8,77.2 129.2,75.8 134,88.4 124.7,90.1"/>
+<polygon class="netz" points="77.4,85.9 86,88.4 81.2,102.5 70.8,99.6"/>
+<polygon class="netz" points="134,88.4 142.6,85.9 149.2,99.6 138.8,102.5"/>
+<polygon class="netz" points="98.2,77.2 106,77.9 105,90.9 95.3,90.1"/>
+<polygon class="netz" points="114,77.9 121.8,77.2 124.7,90.1 115,90.9"/>
+<polygon class="netz" points="106,77.9 114,77.9 115,90.9 105,90.9"/>
+<polygon class="netz" points="70.8,99.6 81.2,102.5 76.3,118.4 64.3,114.9"/>
+<polygon class="netz" points="138.8,102.5 149.2,99.6 155.7,114.9 143.7,118.4"/>
+<polygon class="netz" points="86,88.4 95.3,90.1 92.3,104.6 81.2,102.5"/>
+<polygon class="netz" points="124.7,90.1 134,88.4 138.8,102.5 127.7,104.6"/>
+<polygon class="netz" points="64.3,114.9 76.3,118.4 71.5,135.8 57.8,131.9"/>
+<polygon class="netz" points="143.7,118.4 155.7,114.9 162.2,131.9 148.5,135.8"/>
+<polygon class="netz" points="57.8,131.9 71.5,135.8 66.7,155 51.3,150.5"/>
+<polygon class="netz" points="148.5,135.8 162.2,131.9 168.7,150.5 153.3,155"/>
+<polygon class="netz" points="115,90.9 124.7,90.1 127.7,104.6 115.9,105.6"/>
+<polygon class="netz" points="95.3,90.1 105,90.9 104.1,105.6 92.3,104.6"/>
+<polygon class="netz" points="105,90.9 115,90.9 115.9,105.6 104.1,105.6"/>
+<polygon class="netz" points="81.2,102.5 92.3,104.6 89.4,120.7 76.3,118.4"/>
+<polygon class="netz" points="127.7,104.6 138.8,102.5 143.7,118.4 130.6,120.7"/>
+<polygon class="netz" points="76.3,118.4 89.4,120.7 86.4,138.6 71.5,135.8"/>
+<polygon class="netz" points="130.6,120.7 143.7,118.4 148.5,135.8 133.6,138.6"/>
+<polygon class="netz" points="92.3,104.6 104.1,105.6 103.1,122 89.4,120.7"/>
+<polygon class="netz" points="115.9,105.6 127.7,104.6 130.6,120.7 116.9,122"/>
+<polygon class="netz" points="104.1,105.6 115.9,105.6 116.9,122 103.1,122"/>
+<polygon class="netz" points="71.5,135.8 86.4,138.6 83.5,158 66.7,155"/>
+<polygon class="netz" points="133.6,138.6 148.5,135.8 153.3,155 136.5,158"/>
+<polygon class="netz" points="89.4,120.7 103.1,122 102.1,139.9 86.4,138.6"/>
+<polygon class="netz" points="116.9,122 130.6,120.7 133.6,138.6 117.9,139.9"/>
+<polygon class="netz" points="103.1,122 116.9,122 117.9,139.9 102.1,139.9"/>
+<polygon class="netz" points="86.4,138.6 102.1,139.9 101.1,159.6 83.5,158"/>
+<polygon class="netz" points="117.9,139.9 133.6,138.6 136.5,158 118.9,159.6"/>
+<polygon class="netz" points="102.1,139.9 117.9,139.9 118.9,159.6 101.1,159.6"/>
+<circle class="punkt kupfer" cx="110" cy="42.1" r="4"/>
+</svg>
+<svg class="abb" viewBox="0 0 220 170" role="img" aria-label="Sattelfläche, in einer Richtung nach oben, in der anderen nach unten gekrümmt; die waagerechte Mitte ist rot markiert">
+<text class="klein" x="110" y="14" text-anchor="middle">Sattel</text>
+<polygon class="netz" points="135.9,98 125.9,90.1 127.9,93.6 139.2,103.4"/>
+<polygon class="netz" points="145.2,102.9 135.9,98 139.2,103.4 149.6,109.1"/>
+<polygon class="netz" points="125.9,90.1 115.3,79.7 116,80.6 127.9,93.6"/>
+<polygon class="netz" points="153.4,104.2 145.2,102.9 149.6,109.1 158.8,110.3"/>
+<polygon class="netz" points="115.3,79.7 104.7,68.1 104,66 116,80.6"/>
+<polygon class="netz" points="132.7,93.7 123.9,87.4 125.9,90.1 135.9,98"/>
+<polygon class="netz" points="140.8,97.7 132.7,93.7 135.9,98 145.2,102.9"/>
+<polygon class="netz" points="123.9,87.4 114.7,79.4 115.3,79.7 125.9,90.1"/>
+<polygon class="netz" points="160.3,102.1 153.4,104.2 158.8,110.3 166.6,107.1"/>
+<polygon class="netz" points="114.7,79.4 105.3,70.5 104.7,68.1 115.3,79.7"/>
+<polygon class="netz" points="148,99.1 140.8,97.7 145.2,102.9 153.4,104.2"/>
+<polygon class="netz" points="104.7,68.1 94.1,56.8 92.1,51.4 104,66"/>
+<polygon class="netz" points="129.5,90.4 121.9,85.6 123.9,87.4 132.7,93.7"/>
+<polygon class="netz" points="121.9,85.6 114,79.6 114.7,79.4 123.9,87.4"/>
+<polygon class="netz" points="136.4,93.6 129.5,90.4 132.7,93.7 140.8,97.7"/>
+<polygon class="netz" points="105.3,70.5 96.1,61.9 94.1,56.8 104.7,68.1"/>
+<polygon class="netz" points="114,79.6 106,73.1 105.3,70.5 114.7,79.4"/>
+<polygon class="netz" points="154,97.9 148,99.1 153.4,104.2 160.3,102.1"/>
+<polygon class="netz" points="142.6,95 136.4,93.6 140.8,97.7 148,99.1"/>
+<polygon class="netz" points="94.1,56.8 84.1,47 80.8,38.8 92.1,51.4"/>
+<polygon class="netz" points="165.6,97.3 160.3,102.1 166.6,107.1 172.6,100.4"/>
+<polygon class="netz" points="126.2,88.2 119.9,84.6 121.9,85.6 129.5,90.4"/>
+<polygon class="netz" points="106,73.1 98.1,66.9 96.1,61.9 105.3,70.5"/>
+<polygon class="netz" points="119.9,84.6 113.3,80.4 114,79.6 121.9,85.6"/>
+<polygon class="netz" points="132,90.7 126.2,88.2 129.5,90.4 136.4,93.6"/>
+<polygon class="netz" points="96.1,61.9 87.3,54.7 84.1,47 94.1,56.8"/>
+<polygon class="netz" points="113.3,80.4 106.7,75.9 106,73.1 114,79.6"/>
+<polygon class="netz" points="147.7,94.6 142.6,95 148,99.1 154,97.9"/>
+<polygon class="netz" points="137.1,92 132,90.7 136.4,93.6 142.6,95"/>
+<polygon class="netz" points="158.7,94.8 154,97.9 160.3,102.1 165.6,97.3"/>
+<polygon class="netz" points="98.1,66.9 90.5,61.7 87.3,54.7 96.1,61.9"/>
+<polygon class="netz" points="106.7,75.9 100.1,71.6 98.1,66.9 106,73.1"/>
+<polygon class="netz" points="84.1,47 74.8,40.3 70.4,29.9 80.8,38.8"/>
+<polygon class="netz" points="123,87 117.9,84.5 119.9,84.6 126.2,88.2"/>
+<polygon class="netz" points="117.9,84.5 112.7,81.7 113.3,80.4 119.9,84.6"/>
+<polygon class="netz" points="127.6,88.9 123,87 126.2,88.2 132,90.7"/>
+<polygon class="netz" points="112.7,81.7 107.3,78.8 106.7,75.9 113.3,80.4"/>
+<polygon class="netz" points="141.4,92.2 137.1,92 142.6,95 147.7,94.6"/>
+<polygon class="netz" points="87.3,54.7 79.2,49.8 74.8,40.3 84.1,47"/>
+<polygon class="netz" points="100.1,71.6 93.8,68.3 90.5,61.7 98.1,66.9"/>
+<polygon class="netz" points="151.7,92.8 147.7,94.6 154,97.9 158.7,94.8"/>
+<polygon class="netz" points="107.3,78.8 102.1,76.2 100.1,71.6 106.7,75.9"/>
+<polygon class="netz" points="131.7,90 127.6,88.9 132,90.7 137.1,92"/>
+<polygon class="netz" points="90.5,61.7 83.6,58.4 79.2,49.8 87.3,54.7"/>
+<polygon class="netz" points="169.3,90.8 165.6,97.3 172.6,100.4 176.7,91.4"/>
+<polygon class="netz" points="102.1,76.2 97,74.2 93.8,68.3 100.1,71.6"/>
+<polygon class="netz" points="93.8,68.3 88,66.2 83.6,58.4 90.5,61.7"/>
+<polygon class="netz" points="116,85.3 112,83.6 112.7,81.7 117.9,84.5"/>
+<polygon class="netz" points="119.7,86.8 116,85.3 117.9,84.5 123,87"/>
+<polygon class="netz" points="135.1,90.5 131.7,90 137.1,92 141.4,92.2"/>
+<polygon class="netz" points="112,83.6 108,82 107.3,78.8 112.7,81.7"/>
+<polygon class="netz" points="144.8,91.4 141.4,92.2 147.7,94.6 151.7,92.8"/>
+<polygon class="netz" points="123.2,88.1 119.7,86.8 123,87 127.6,88.9"/>
+<polygon class="netz" points="74.8,40.3 66.6,37.6 61.2,26 70.4,29.9"/>
+<polygon class="netz" points="161.9,90.3 158.7,94.8 165.6,97.3 169.3,90.8"/>
+<polygon class="netz" points="108,82 104,80.6 102.1,76.2 107.3,78.8"/>
+<polygon class="netz" points="79.2,49.8 72,48.1 66.6,37.6 74.8,40.3"/>
+<polygon class="netz" points="97,74.2 92.4,73.2 88,66.2 93.8,68.3"/>
+<polygon class="netz" points="126.3,89.1 123.2,88.1 127.6,88.9 131.7,90"/>
+<polygon class="netz" points="83.6,58.4 77.4,57.6 72,48.1 79.2,49.8"/>
+<polygon class="netz" points="104,80.6 100.3,79.6 97,74.2 102.1,76.2"/>
+<polygon class="netz" points="88,66.2 82.9,66 77.4,57.6 83.6,58.4"/>
+<polygon class="netz" points="154.5,90.1 151.7,92.8 158.7,94.8 161.9,90.3"/>
+<polygon class="netz" points="137.8,90.5 135.1,90.5 141.4,92.2 144.8,91.4"/>
+<polygon class="netz" points="128.9,89.8 126.3,89.1 131.7,90 135.1,90.5"/>
+<polygon class="netz" points="114,86.8 111.3,86 112,83.6 116,85.3"/>
+<polygon class="netz" points="100.3,79.6 96.8,79.3 92.4,73.2 97,74.2"/>
+<polygon class="netz" points="116.5,87.7 114,86.8 116,85.3 119.7,86.8"/>
+<polygon class="netz" points="111.3,86 108.7,85.3 108,82 112,83.6"/>
+<polygon class="netz" points="92.4,73.2 88.3,73.4 82.9,66 88,66.2"/>
+<polygon class="netz" points="118.8,88.5 116.5,87.7 119.7,86.8 123.2,88.1"/>
+<polygon class="netz" points="108.7,85.3 106,84.8 104,80.6 108,82"/>
+<polygon class="netz" points="147.1,90 144.8,91.4 151.7,92.8 154.5,90.1"/>
+<polygon class="netz" points="106,84.8 103.5,84.5 100.3,79.6 104,80.6"/>
+<polygon class="netz" points="120.9,89.2 118.8,88.5 123.2,88.1 126.3,89.1"/>
+<polygon class="netz" points="77.4,57.6 72.3,59.4 66,50 72,48.1"/>
+<polygon class="netz" points="72,48.1 66,50 59.7,39.5 66.6,37.6"/>
+<polygon class="netz" points="96.8,79.3 93.7,79.7 88.3,73.4 92.4,73.2"/>
+<polygon class="netz" points="130.9,90.2 128.9,89.8 135.1,90.5 137.8,90.5"/>
+<polygon class="netz" points="82.9,66 78.6,67.7 72.3,59.4 77.4,57.6"/>
+<polygon class="netz" points="66.6,37.6 59.7,39.5 53.4,27.9 61.2,26"/>
+<polygon class="netz" points="103.5,84.5 101.2,84.6 96.8,79.3 100.3,79.6"/>
+<polygon class="netz" points="88.3,73.4 84.9,74.9 78.6,67.7 82.9,66"/>
+<polygon class="netz" points="122.6,89.9 120.9,89.2 126.3,89.1 128.9,89.8"/>
+<polygon class="netz" points="139.6,90.1 137.8,90.5 144.8,91.4 147.1,90"/>
+<polygon class="netz" points="93.7,79.7 91.1,81 84.9,74.9 88.3,73.4"/>
+<polygon class="netz" points="101.2,84.6 99.1,85.1 93.7,79.7 96.8,79.3"/>
+<polygon class="netz" points="112,89.3 110.7,89 111.3,86 114,86.8"/>
+<polygon class="netz" points="110.7,89 109.3,88.8 108.7,85.3 111.3,86"/>
+<polygon class="netz" points="113.2,89.6 112,89.3 114,86.8 116.5,87.7"/>
+<polygon class="netz" points="109.3,88.8 108,88.8 106,84.8 108.7,85.3"/>
+<polygon class="netz" points="171.1,83.7 169.3,90.8 176.7,91.4 178.8,81.8"/>
+<polygon class="netz" points="123.9,90.4 122.6,89.9 128.9,89.8 130.9,90.2"/>
+<polygon class="netz" points="114.4,90 113.2,89.6 116.5,87.7 118.8,88.5"/>
+<polygon class="netz" points="132.2,90.4 130.9,90.2 137.8,90.5 139.6,90.1"/>
+<polygon class="netz" points="108,88.8 106.8,88.8 103.5,84.5 106,84.8"/>
+<polygon class="netz" points="78.6,67.7 75.2,71.4 68.3,64.1 72.3,59.4"/>
+<polygon class="netz" points="99.1,85.1 97.4,85.9 91.1,81 93.7,79.7"/>
+<polygon class="netz" points="163.5,85.5 161.9,90.3 169.3,90.8 171.1,83.7"/>
+<polygon class="netz" points="84.9,74.9 82.2,77.8 75.2,71.4 78.6,67.7"/>
+<polygon class="netz" points="115.4,90.4 114.4,90 118.8,88.5 120.9,89.2"/>
+<polygon class="netz" points="72.3,59.4 68.3,64.1 61.3,55.7 66,50"/>
+<polygon class="netz" points="106.8,88.8 105.6,89 101.2,84.6 103.5,84.5"/>
+<polygon class="netz" points="91.1,81 89.1,83 82.2,77.8 84.9,74.9"/>
+<polygon class="netz" points="155.9,87.1 154.5,90.1 161.9,90.3 163.5,85.5"/>
+<polygon class="netz" points="66,50 61.3,55.7 54.4,46.3 59.7,39.5"/>
+<polygon class="netz" points="116.3,90.8 115.4,90.4 120.9,89.2 122.6,89.9"/>
+<polygon class="netz" points="105.6,89 104.6,89.3 99.1,85.1 101.2,84.6"/>
+<polygon class="netz" points="124.8,91 123.9,90.4 130.9,90.2 132.2,90.4"/>
+<polygon class="netz" points="148.2,88.5 147.1,90 154.5,90.1 155.9,87.1"/>
+<polygon class="netz" points="97.4,85.9 96.1,87.2 89.1,83 91.1,81"/>
+<polygon class="netz" points="59.7,39.5 54.4,46.3 47.4,35.8 53.4,27.9"/>
+<polygon class="netz" points="104.6,89.3 103.7,89.8 97.4,85.9 99.1,85.1"/>
+<polygon class="netz" points="117,91.2 116.3,90.8 122.6,89.9 123.9,90.4"/>
+<polygon class="netz" points="140.6,89.7 139.6,90.1 147.1,90 148.2,88.5"/>
+<polygon class="netz" points="82.2,77.8 80.4,81.8 72.9,77 75.2,71.4"/>
+<polygon class="netz" points="89.1,83 87.8,85.8 80.4,81.8 82.2,77.8"/>
+<polygon class="netz" points="103.7,89.8 103,90.4 96.1,87.2 97.4,85.9"/>
+<polygon class="netz" points="75.2,71.4 72.9,77 65.5,71.3 68.3,64.1"/>
+<polygon class="netz" points="132.9,90.7 132.2,90.4 139.6,90.1 140.6,89.7"/>
+<polygon class="netz" points="96.1,87.2 95.2,88.9 87.8,85.8 89.1,83"/>
+<polygon class="netz" points="117.4,91.7 117,91.2 123.9,90.4 124.8,91"/>
+<polygon class="netz" points="110,92.6 110,92.6 109.3,88.8 110.7,89"/>
+<polygon class="netz" points="110,92.6 110,92.6 110.7,89 112,89.3"/>
+<polygon class="netz" points="110,92.6 110,92.6 108,88.8 109.3,88.8"/>
+<polygon class="netz" points="110,92.6 110,92.6 112,89.3 113.2,89.6"/>
+<polygon class="netz" points="68.3,64.1 65.5,71.3 58.1,64.8 61.3,55.7"/>
+<polygon class="netz" points="110,92.6 110,92.6 106.8,88.8 108,88.8"/>
+<polygon class="netz" points="110,92.6 110,92.6 113.2,89.6 114.4,90"/>
+<polygon class="netz" points="125.3,91.5 124.8,91 132.2,90.4 132.9,90.7"/>
+<polygon class="netz" points="110,92.6 110,92.6 105.6,89 106.8,88.8"/>
+<polygon class="netz" points="103,90.4 102.6,91.1 95.2,88.9 96.1,87.2"/>
+<polygon class="netz" points="110,92.6 110,92.6 114.4,90 115.4,90.4"/>
+<polygon class="netz" points="110,92.6 110,92.6 104.6,89.3 105.6,89"/>
+<polygon class="netz" points="110,92.6 110,92.6 115.4,90.4 116.3,90.8"/>
+<polygon class="netz" points="110,92.6 110,92.6 103.7,89.8 104.6,89.3"/>
+<polygon class="netz" points="110,92.6 110,92.6 116.3,90.8 117,91.2"/>
+<polygon class="netz" points="117.6,92.1 117.4,91.7 124.8,91 125.3,91.5"/>
+<polygon class="netz" points="61.3,55.7 58.1,64.8 50.7,57.5 54.4,46.3"/>
+<polygon class="netz" points="95.2,88.9 94.7,90.8 87.1,89.1 87.8,85.8"/>
+<polygon class="netz" points="110,92.6 110,92.6 103,90.4 103.7,89.8"/>
+<polygon class="netz" points="87.8,85.8 87.1,89.1 79.4,86.8 80.4,81.8"/>
+<polygon class="netz" points="102.6,91.1 102.4,91.9 94.7,90.8 95.2,88.9"/>
+<polygon class="netz" points="110,92.6 110,92.6 117,91.2 117.4,91.7"/>
+<polygon class="netz" points="80.4,81.8 79.4,86.8 71.8,84 72.9,77"/>
+<polygon class="netz" points="110,92.6 110,92.6 102.6,91.1 103,90.4"/>
+<polygon class="netz" points="110,92.6 110,92.6 117.4,91.7 117.6,92.1"/>
+<polygon class="netz" points="110,92.6 110,92.6 102.4,91.9 102.6,91.1"/>
+<polygon class="netz" points="72.9,77 71.8,84 64.1,80.6 65.5,71.3"/>
+<polygon class="netz" points="110,92.6 110,92.6 102.4,92.8 102.4,91.9"/>
+<polygon class="netz" points="110,92.6 110,92.6 117.6,92.1 117.6,92.6"/>
+<polygon class="netz" points="102.4,91.9 102.4,92.8 94.7,92.8 94.7,90.8"/>
+<polygon class="netz" points="117.6,92.6 117.6,92.1 125.3,91.5 125.3,92.1"/>
+<polygon class="netz" points="54.4,46.3 50.7,57.5 43.3,49.3 47.4,35.8"/>
+<polygon class="netz" points="110,92.6 110,92.6 102.6,93.7 102.4,92.8"/>
+<polygon class="netz" points="110,92.6 110,92.6 117.6,92.6 117.4,93.1"/>
+<polygon class="netz" points="94.7,90.8 94.7,92.8 87.1,92.7 87.1,89.1"/>
+<polygon class="netz" points="125.3,92.1 125.3,91.5 132.9,90.7 132.9,91.1"/>
+<polygon class="netz" points="110,92.6 110,92.6 103,94.5 102.6,93.7"/>
+<polygon class="netz" points="65.5,71.3 64.1,80.6 56.5,76.7 58.1,64.8"/>
+<polygon class="netz" points="110,92.6 110,92.6 117.4,93.1 117,93.7"/>
+<polygon class="netz" points="87.1,89.1 87.1,92.7 79.4,92.4 79.4,86.8"/>
+<polygon class="netz" points="132.9,91.1 132.9,90.7 140.6,89.7 140.6,89.5"/>
+<polygon class="netz" points="110,92.6 110,92.6 103.7,95.2 103,94.5"/>
+<polygon class="netz" points="102.4,92.8 102.6,93.7 95.2,94.9 94.7,92.8"/>
+<polygon class="netz" points="110,92.6 110,92.6 117,93.7 116.3,94.2"/>
+<polygon class="netz" points="110,92.6 110,92.6 104.6,95.8 103.7,95.2"/>
+<polygon class="netz" points="79.4,86.8 79.4,92.4 71.8,91.8 71.8,84"/>
+<polygon class="netz" points="140.6,89.5 140.6,89.7 148.2,88.5 148.2,87.3"/>
+<polygon class="netz" points="117.4,93.1 117.6,92.6 125.3,92.1 124.8,92.9"/>
+<polygon class="netz" points="110,92.6 110,92.6 116.3,94.2 115.4,94.8"/>
+<polygon class="netz" points="110,92.6 110,92.6 105.6,96.3 104.6,95.8"/>
+<polygon class="netz" points="110,92.6 110,92.6 115.4,94.8 114.4,95.3"/>
+<polygon class="netz" points="110,92.6 110,92.6 106.8,96.6 105.6,96.3"/>
+<polygon class="netz" points="58.1,64.8 56.5,76.7 48.9,72.2 50.7,57.5"/>
+<polygon class="netz" points="94.7,92.8 95.2,94.9 87.8,96.4 87.1,92.7"/>
+<polygon class="netz" points="110,92.6 110,92.6 114.4,95.3 113.2,95.8"/>
+<polygon class="netz" points="110,92.6 110,92.6 108,96.7 106.8,96.6"/>
+<polygon class="netz" points="102.6,93.7 103,94.5 96.1,96.9 95.2,94.9"/>
+<polygon class="netz" points="110,92.6 110,92.6 109.3,96.7 108,96.7"/>
+<polygon class="netz" points="110,92.6 110,92.6 113.2,95.8 112,96.2"/>
+<polygon class="netz" points="110,92.6 110,92.6 110.7,96.5 109.3,96.7"/>
+<polygon class="netz" points="110,92.6 110,92.6 112,96.2 110.7,96.5"/>
+<polygon class="netz" points="71.8,84 71.8,91.8 64.1,91.1 64.1,80.6"/>
+<polygon class="netz" points="148.2,87.3 148.2,88.5 155.9,87.1 155.9,84.6"/>
+<polygon class="netz" points="87.1,92.7 87.8,96.4 80.4,98.1 79.4,92.4"/>
+<polygon class="netz" points="117,93.7 117.4,93.1 124.8,92.9 123.9,93.7"/>
+<polygon class="netz" points="124.8,92.9 125.3,92.1 132.9,91.1 132.2,91.7"/>
+<polygon class="netz" points="103,94.5 103.7,95.2 97.4,98.7 96.1,96.9"/>
+<polygon class="netz" points="64.1,80.6 64.1,91.1 56.5,90.2 56.5,76.7"/>
+<polygon class="netz" points="155.9,84.6 155.9,87.1 163.5,85.5 163.5,81.3"/>
+<polygon class="netz" points="50.7,57.5 48.9,72.2 41.2,67.1 43.3,49.3"/>
+<polygon class="netz" points="95.2,94.9 96.1,96.9 89.1,99.9 87.8,96.4"/>
+<polygon class="netz" points="79.4,92.4 80.4,98.1 72.9,99.9 71.8,91.8"/>
+<polygon class="netz" points="103.7,95.2 104.6,95.8 99.1,100.1 97.4,98.7"/>
+<polygon class="netz" points="116.3,94.2 117,93.7 123.9,93.7 122.6,94.7"/>
+<polygon class="netz" points="56.5,76.7 56.5,90.2 48.9,89.1 48.9,72.2"/>
+<polygon class="netz" points="163.5,81.3 163.5,85.5 171.1,83.7 171.1,77.5"/>
+<polygon class="netz" points="71.8,91.8 72.9,99.9 65.5,102 64.1,91.1"/>
+<polygon class="netz" points="132.2,91.7 132.9,91.1 140.6,89.5 139.6,89.7"/>
+<polygon class="netz" points="87.8,96.4 89.1,99.9 82.2,103.5 80.4,98.1"/>
+<polygon class="netz" points="104.6,95.8 105.6,96.3 101.2,101.1 99.1,100.1"/>
+<polygon class="netz" points="96.1,96.9 97.4,98.7 91.1,103 89.1,99.9"/>
+<polygon class="netz" points="115.4,94.8 116.3,94.2 122.6,94.7 120.9,95.9"/>
+<polygon class="netz" points="123.9,93.7 124.8,92.9 132.2,91.7 130.9,92.7"/>
+<polygon class="netz" points="64.1,91.1 65.5,102 58.1,104.2 56.5,90.2"/>
+<polygon class="netz" points="48.9,72.2 48.9,89.1 41.2,87.8 41.2,67.1"/>
+<polygon class="netz" points="171.1,77.5 171.1,83.7 178.8,81.8 178.8,73.1"/>
+<polygon class="netz" points="105.6,96.3 106.8,96.6 103.5,101.6 101.2,101.1"/>
+<polygon class="netz" points="80.4,98.1 82.2,103.5 75.2,107.6 72.9,99.9"/>
+<polygon class="netz" points="114.4,95.3 115.4,94.8 120.9,95.9 118.8,97.1"/>
+<polygon class="netz" points="56.5,90.2 58.1,104.2 50.7,106.7 48.9,89.1"/>
+<polygon class="netz" points="106.8,96.6 108,96.7 106,101.7 103.5,101.6"/>
+<polygon class="netz" points="97.4,98.7 99.1,100.1 93.7,105.4 91.1,103"/>
+<polygon class="netz" points="89.1,99.9 91.1,103 84.9,108.1 82.2,103.5"/>
+<polygon class="netz" points="113.2,95.8 114.4,95.3 118.8,97.1 116.5,98.4"/>
+<polygon class="netz" points="72.9,99.9 75.2,107.6 68.3,112.3 65.5,102"/>
+<polygon class="netz" points="108,96.7 109.3,96.7 108.7,101.3 106,101.7"/>
+<polygon class="netz" points="139.6,89.7 140.6,89.5 148.2,87.3 147.1,86.9"/>
+<polygon class="netz" points="112,96.2 113.2,95.8 116.5,98.4 114,99.6"/>
+<polygon class="netz" points="109.3,96.7 110.7,96.5 111.3,100.6 108.7,101.3"/>
+<polygon class="netz" points="48.9,89.1 50.7,106.7 43.3,109.3 41.2,87.8"/>
+<polygon class="netz" points="110.7,96.5 112,96.2 114,99.6 111.3,100.6"/>
+<polygon class="netz" points="65.5,102 68.3,112.3 61.3,117.5 58.1,104.2"/>
+<polygon class="netz" points="122.6,94.7 123.9,93.7 130.9,92.7 128.9,94.2"/>
+<polygon class="netz" points="99.1,100.1 101.2,101.1 96.8,107 93.7,105.4"/>
+<polygon class="netz" points="82.2,103.5 84.9,108.1 78.6,114.2 75.2,107.6"/>
+<polygon class="netz" points="58.1,104.2 61.3,117.5 54.4,123.3 50.7,106.7"/>
+<polygon class="netz" points="130.9,92.7 132.2,91.7 139.6,89.7 137.8,90.7"/>
+<polygon class="netz" points="50.7,106.7 54.4,123.3 47.4,129.6 43.3,109.3"/>
+<polygon class="netz" points="91.1,103 93.7,105.4 88.3,111.7 84.9,108.1"/>
+<polygon class="netz" points="75.2,107.6 78.6,114.2 72.3,121 68.3,112.3"/>
+<polygon class="netz" points="101.2,101.1 103.5,101.6 100.3,107.7 96.8,107"/>
+<polygon class="netz" points="147.1,86.9 148.2,87.3 155.9,84.6 154.5,83.2"/>
+<polygon class="netz" points="120.9,95.9 122.6,94.7 128.9,94.2 126.3,96"/>
+<polygon class="netz" points="68.3,112.3 72.3,121 66,128.7 61.3,117.5"/>
+<polygon class="netz" points="61.3,117.5 66,128.7 59.7,137.3 54.4,123.3"/>
+<polygon class="netz" points="54.4,123.3 59.7,137.3 53.4,146.7 47.4,129.6"/>
+<polygon class="netz" points="84.9,108.1 88.3,111.7 82.9,119.1 78.6,114.2"/>
+<polygon class="netz" points="103.5,101.6 106,101.7 104,107.5 100.3,107.7"/>
+<polygon class="netz" points="93.7,105.4 96.8,107 92.4,114 88.3,111.7"/>
+<polygon class="netz" points="118.8,97.1 120.9,95.9 126.3,96 123.2,98.2"/>
+<polygon class="netz" points="106,101.7 108.7,101.3 108,106.5 104,107.5"/>
+<polygon class="netz" points="78.6,114.2 82.9,119.1 77.4,127.6 72.3,121"/>
+<polygon class="netz" points="128.9,94.2 130.9,92.7 137.8,90.7 135.1,92.5"/>
+<polygon class="netz" points="116.5,98.4 118.8,97.1 123.2,98.2 119.7,100.5"/>
+<polygon class="netz" points="137.8,90.7 139.6,89.7 147.1,86.9 144.8,87.7"/>
+<polygon class="netz" points="108.7,101.3 111.3,100.6 112,104.9 108,106.5"/>
+<polygon class="netz" points="72.3,121 77.4,127.6 72,137 66,128.7"/>
+<polygon class="netz" points="154.5,83.2 155.9,84.6 163.5,81.3 161.9,78.7"/>
+<polygon class="netz" points="96.8,107 100.3,107.7 97,114.8 92.4,114"/>
+<polygon class="netz" points="114,99.6 116.5,98.4 119.7,100.5 116,102.8"/>
+<polygon class="netz" points="111.3,100.6 114,99.6 116,102.8 112,104.9"/>
+<polygon class="netz" points="59.7,137.3 66.6,147.6 61.2,159.1 53.4,146.7"/>
+<polygon class="netz" points="88.3,111.7 92.4,114 88,122.1 82.9,119.1"/>
+<polygon class="netz" points="66,128.7 72,137 66.6,147.6 59.7,137.3"/>
+<polygon class="netz" points="100.3,107.7 104,107.5 102.1,114.2 97,114.8"/>
+<polygon class="netz" points="82.9,119.1 88,122.1 83.6,131.4 77.4,127.6"/>
+<polygon class="netz" points="126.3,96 128.9,94.2 135.1,92.5 131.7,95.1"/>
+<polygon class="netz" points="92.4,114 97,114.8 93.8,123 88,122.1"/>
+<polygon class="netz" points="77.4,127.6 83.6,131.4 79.2,141.7 72,137"/>
+<polygon class="netz" points="161.9,78.7 163.5,81.3 171.1,77.5 169.3,73.4"/>
+<polygon class="netz" points="104,107.5 108,106.5 107.3,112.3 102.1,114.2"/>
+<polygon class="netz" points="72,137 79.2,141.7 74.8,153.1 66.6,147.6"/>
+<polygon class="netz" points="66.6,147.6 74.8,153.1 70.4,165.7 61.2,159.1"/>
+<polygon class="netz" points="144.8,87.7 147.1,86.9 154.5,83.2 151.7,83.6"/>
+<polygon class="netz" points="123.2,98.2 126.3,96 131.7,95.1 127.6,98.3"/>
+<polygon class="netz" points="135.1,92.5 137.8,90.7 144.8,87.7 141.4,89.7"/>
+<polygon class="netz" points="108,106.5 112,104.9 112.7,109.4 107.3,112.3"/>
+<polygon class="netz" points="88,122.1 93.8,123 90.5,132.2 83.6,131.4"/>
+<polygon class="netz" points="97,114.8 102.1,114.2 100.1,121.7 93.8,123"/>
+<polygon class="netz" points="119.7,100.5 123.2,98.2 127.6,98.3 123,102"/>
+<polygon class="netz" points="112,104.9 116,102.8 117.9,105.8 112.7,109.4"/>
+<polygon class="netz" points="116,102.8 119.7,100.5 123,102 117.9,105.8"/>
+<polygon class="netz" points="83.6,131.4 90.5,132.2 87.3,142.4 79.2,141.7"/>
+<polygon class="netz" points="169.3,73.4 171.1,77.5 178.8,73.1 176.7,67.1"/>
+<polygon class="netz" points="102.1,114.2 107.3,112.3 106.7,118.6 100.1,121.7"/>
+<polygon class="netz" points="79.2,141.7 87.3,142.4 84.1,153.7 74.8,153.1"/>
+<polygon class="netz" points="131.7,95.1 135.1,92.5 141.4,89.7 137.1,93.1"/>
+<polygon class="netz" points="93.8,123 100.1,121.7 98.1,130.1 90.5,132.2"/>
+<polygon class="netz" points="74.8,153.1 84.1,153.7 80.8,166 70.4,165.7"/>
+<polygon class="netz" points="151.7,83.6 154.5,83.2 161.9,78.7 158.7,78.4"/>
+<polygon class="netz" points="107.3,112.3 112.7,109.4 113.3,114.1 106.7,118.6"/>
+<polygon class="netz" points="141.4,89.7 144.8,87.7 151.7,83.6 147.7,85.8"/>
+<polygon class="netz" points="127.6,98.3 131.7,95.1 137.1,93.1 132,97.7"/>
+<polygon class="netz" points="90.5,132.2 98.1,130.1 96.1,139.3 87.3,142.4"/>
+<polygon class="netz" points="112.7,109.4 117.9,105.8 119.9,108.7 113.3,114.1"/>
+<polygon class="netz" points="100.1,121.7 106.7,118.6 106,125.5 98.1,130.1"/>
+<polygon class="netz" points="123,102 127.6,98.3 132,97.7 126.2,103"/>
+<polygon class="netz" points="117.9,105.8 123,102 126.2,103 119.9,108.7"/>
+<polygon class="netz" points="87.3,142.4 96.1,139.3 94.1,149.4 84.1,153.7"/>
+<polygon class="netz" points="158.7,78.4 161.9,78.7 169.3,73.4 165.6,72.2"/>
+<polygon class="netz" points="137.1,93.1 141.4,89.7 147.7,85.8 142.6,90.1"/>
+<polygon class="netz" points="84.1,153.7 94.1,149.4 92.1,160.3 80.8,166"/>
+<polygon class="netz" points="106.7,118.6 113.3,114.1 114,119 106,125.5"/>
+<polygon class="netz" points="98.1,130.1 106,125.5 105.3,132.9 96.1,139.3"/>
+<polygon class="netz" points="147.7,85.8 151.7,83.6 158.7,78.4 154,80.8"/>
+<polygon class="netz" points="113.3,114.1 119.9,108.7 121.9,111.3 114,119"/>
+<polygon class="netz" points="132,97.7 137.1,93.1 142.6,90.1 136.4,96.1"/>
+<polygon class="netz" points="96.1,139.3 105.3,132.9 104.7,140.9 94.1,149.4"/>
+<polygon class="netz" points="119.9,108.7 126.2,103 129.5,103.5 121.9,111.3"/>
+<polygon class="netz" points="126.2,103 132,97.7 136.4,96.1 129.5,103.5"/>
+<polygon class="netz" points="106,125.5 114,119 114.7,124 105.3,132.9"/>
+<polygon class="netz" points="165.6,72.2 169.3,73.4 176.7,67.1 172.6,65"/>
+<polygon class="netz" points="94.1,149.4 104.7,140.9 104,149.4 92.1,160.3"/>
+<polygon class="netz" points="142.6,90.1 147.7,85.8 154,80.8 148,86.1"/>
+<polygon class="netz" points="154,80.8 158.7,78.4 165.6,72.2 160.3,74.7"/>
+<polygon class="netz" points="114,119 121.9,111.3 123.9,113.8 114.7,124"/>
+<polygon class="netz" points="105.3,132.9 114.7,124 115.3,129.3 104.7,140.9"/>
+<polygon class="netz" points="136.4,96.1 142.6,90.1 148,86.1 140.8,93.8"/>
+<polygon class="netz" points="121.9,111.3 129.5,103.5 132.7,103.3 123.9,113.8"/>
+<polygon class="netz" points="129.5,103.5 136.4,96.1 140.8,93.8 132.7,103.3"/>
+<polygon class="netz" points="104.7,140.9 115.3,129.3 116,134.7 104,149.4"/>
+<polygon class="netz" points="114.7,124 123.9,113.8 125.9,116.1 115.3,129.3"/>
+<polygon class="netz" points="148,86.1 154,80.8 160.3,74.7 153.4,81"/>
+<polygon class="netz" points="160.3,74.7 165.6,72.2 172.6,65 166.6,67.5"/>
+<polygon class="netz" points="123.9,113.8 132.7,103.3 135.9,102.7 125.9,116.1"/>
+<polygon class="netz" points="140.8,93.8 148,86.1 153.4,81 145.2,90.6"/>
+<polygon class="netz" points="132.7,103.3 140.8,93.8 145.2,90.6 135.9,102.7"/>
+<polygon class="netz" points="115.3,129.3 125.9,116.1 127.9,118.1 116,134.7"/>
+<polygon class="netz" points="153.4,81 160.3,74.7 166.6,67.5 158.8,74.8"/>
+<polygon class="netz" points="125.9,116.1 135.9,102.7 139.2,101.4 127.9,118.1"/>
+<polygon class="netz" points="145.2,90.6 153.4,81 158.8,74.8 149.6,86.5"/>
+<polygon class="netz" points="135.9,102.7 145.2,90.6 149.6,86.5 139.2,101.4"/>
+<circle class="punkt kupfer" cx="110" cy="92.6" r="4"/>
+</svg>
+</div>
+            <figcaption>Abb. 1: Drei kritische Punkte (rot), an denen die
+              Fläche waagerecht ist. Links eine Mulde (Minimum), in der Mitte
+              ein Gipfel (Maximum), rechts ein Sattel: in einer Richtung nach
+              oben, in der anderen nach unten gekrümmt.</figcaption>
+          </figure>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \nabla f(x_0) = 0 $$
+              <p><strong>Notwendige Bedingung.</strong> An jedem Extremum
+                einer differenzierbaren Funktion verschwindet der Gradient. Die
+                Bedingung findet Kandidaten, entscheidet aber nichts.</p>
+            </div>
+          </div>
+
+          <h2 id="kruemmung">Die Krümmung entscheidet</h2>
+
+          <p>In einer Variablen hilft die zweite Ableitung: Ist sie positiv,
+            ist die Kurve nach oben gekrümmt, und ein waagerechter Punkt ist ein
+            Minimum. In zwei Variablen hängt die Krümmung von der Richtung ab.
+            Alle zweiten Ableitungen zusammen bilden eine Tabelle mit zwei
+            Zeilen und zwei Spalten, die <strong>Hesse-Matrix</strong>. Aus ihr
+            liest man ab, wie stark die Fläche in jeder Richtung gekrümmt
+            ist.</p>
+
+          <p>Nahe einem kritischen Punkt sieht jede glatte Fläche aus wie eine
+            Schüssel, eine umgedrehte Schüssel oder ein Sattel. Ist die Krümmung
+            in allen Richtungen positiv, liegt ein Minimum vor, und die Murmel
+            ist stabil. Ist sie überall negativ, ein Maximum. Gibt es beides,
+            einen Sattel. Es gibt immer zwei besondere, zueinander senkrechte
+            Richtungen, in denen die Krümmung am stärksten und am schwächsten
+            ist; mathematisch sind es die Eigenvektoren der Hesse-Matrix. Für
+            die Murmel haben sie eine handfeste Bedeutung: Entlang dieser
+            Richtungen schwingt sie, und zwar umso schneller, je steiler die
+            Schale dort gekrümmt ist.</p>
+
+          <p>Der Test hat eine Grenze. Ist die Krümmung in einer Richtung genau
+            null, sagen die zweiten Ableitungen nichts, und man muss genauer
+            hinsehen, wie bei $x^4$ und $x^3$ in einer Variablen. Und noch etwas
+            ist anders als auf der Zahlengeraden: Zwischen zwei Gipfeln muss
+            kein Tal liegen. In einer Landschaft verbindet sie ein Pass, und
+            dort ist der Gradient null, ohne dass es ein Minimum gibt.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ f(x_0 + h) \approx f(x_0) + \tfrac12\,h^{\mathsf T} H\,h $$
+              <p><strong>Nähe eines kritischen Punkts.</strong> Der lineare
+                Term fehlt, weil der Gradient null ist. Ob $h^{\mathsf T} H h$
+                für alle Richtungen positiv, negativ oder gemischt ist,
+                entscheidet über Minimum, Maximum oder Sattel.</p>
+            </div>
+          </div>
+
+          <h2 id="nebenbedingung">Das Beste auf vorgegebenem Weg</h2>
+
+          <p>Oft darf man nicht frei wählen. Eine Dose soll ein bestimmtes
+            Volumen fassen, ein Gas hat eine feste Gesamtenergie, eine Perle
+            gleitet auf einem Draht. Gesucht ist dann das Extremum einer
+            Funktion unter einer <strong>Nebenbedingung</strong>. Stell dir einen
+            Wanderweg vor, der quer durch ein Gelände führt. Wo ist er am
+            höchsten? Nicht dort, wo das Gelände einen Gipfel hat, denn der
+            liegt meist abseits. Sondern dort, wo der Weg eine Höhenlinie
+            gerade berührt, ohne sie zu kreuzen. Würde er sie kreuzen, käme man
+            auf dem Weg noch höher.</p>
+
+          <p>An dieser Stelle steht der Gradient des Geländes senkrecht auf
+            dem Weg. Beschreibt man den Weg durch eine Gleichung $g(x, y) = c$,
+            steht auch deren Gradient senkrecht auf dem Weg. Also sind die
+            beiden Gradienten parallel, einer ist ein Vielfaches des anderen.
+            Der Faktor heißt <strong>Lagrange-Multiplikator</strong>. Er ist
+            mehr als eine Hilfsgröße: Er gibt an, um wie viel der beste Wert
+            wächst, wenn man die Nebenbedingung ein wenig lockert. In der
+            Physik taucht er als Zwangskraft auf und, bei der Verteilung von
+            Energie auf viele Teilchen, als Kehrwert der Temperatur.</p>
+
+          <figure class="interaktiv" data-modell="nebenbedingung">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Höhenlinien einer Funktion, die selbst weder Maximum
+              noch Minimum hat, nur einen Sattel. Der Punkt läuft auf dem Kreis
+              (der Nebenbedingung); verschiebe ihn mit dem Regler. Blau der
+              Gradient von $f$, grau der des Kreises. Wo beide parallel sind,
+              liegt ein Extremum auf dem Kreis; das Diagramm zeigt den Wert von
+              $f$ entlang des Kreises.</figcaption>
+          </figure>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \nabla f(x_0) = \lambda\,\nabla g(x_0), \qquad g(x_0) = c $$
+              <p><strong>Methode der Lagrange-Multiplikatoren.</strong> Am
+                Extremum unter der Nebenbedingung $g = c$ sind die Gradienten
+                parallel. Zusammen mit der Nebenbedingung sind das genug
+                Gleichungen für den Punkt und für $\lambda$.</p>
+            </div>
+          </div>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Gleichgewicht und Schwingungen:</strong> Stabile
+                Lagen sind Minima der potentiellen Energie, und die Hesse-Matrix
+                dort liefert die Frequenzen kleiner Schwingungen, etwa von
+                Molekülen
+                (<a href="../schwingungen-wellen/gekoppelte-schwingungen.html">gekoppelte
+                Schwingungen</a>,
+                <a href="../atomphysik/molekuelspektren.html">Molekülschwingungen</a>).</li>
+              <li><strong>Statistische Physik:</strong> Die Boltzmann-Verteilung
+                ist das Maximum der Entropie bei fester Energie; der
+                Multiplikator wird zu $1/(k_\mathrm B T)$
+                (<a href="../thermodynamik/ensembles.html">Ensembles</a>,
+                Beispiel&nbsp;2).</li>
+              <li><strong>Mechanik mit Zwang:</strong> In den Lagrange-Gleichungen
+                erster Art ist die Zwangskraft ein Multiplikator mal Gradient der
+                Bedingung
+                (<a href="../mechanik/lagrange.html#lagrange-erste-art">Lagrange-Formalismus</a>).</li>
+              <li><strong>Quantenmechanik:</strong> Die Grundzustandsenergie ist
+                das Minimum der Energie über alle normierten Zustände; darauf
+                beruht das
+                <a href="../quantenphysik/stoerungstheorie.html#variation">Variationsverfahren</a>.</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>An einem Extremum ist der Gradient null; solche kritischen Punkte
+              können aber auch Sattelpunkte sein. Die zweiten Ableitungen
+              entscheiden: Krümmt sich die Fläche in allen Richtungen nach oben,
+              liegt ein Minimum vor, in allen nach unten ein Maximum, gemischt
+              ein Sattel. Unter einer Nebenbedingung berührt die Höhenlinie die
+              erlaubte Menge am Extremum, und die Gradienten von Funktion und
+              Nebenbedingung sind parallel. Der Proportionalitätsfaktor ist der
+              Lagrange-Multiplikator.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>Diese Seite baut auf
+            <a href="mehrdim-ableitung.html">Differentialrechnung im Rⁿ</a> auf,
+            vor allem auf der Taylorformel zweiter Ordnung. Durchgehend ist
+            $G \subseteq \mathbb R^d$ offen und $f\colon G \to \mathbb R$.</p>
+
+          <h2 id="lokal">Lokale Extrema und kritische Punkte</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition und notwendige Bedingung</span>
+            <p>$f$ hat in $x_0$ ein <strong>lokales Maximum</strong>, wenn es eine
+              Umgebung $U$ von $x_0$ gibt mit $f(x) \le f(x_0)$ für alle
+              $x \in U$; ein <strong>lokales Minimum</strong> mit $\ge$; ein
+              <strong>striktes</strong>, wenn für $x \ne x_0$ sogar $\lt$ bzw.
+              $\gt$ gilt. Ist $f$ in $x_0$ partiell differenzierbar und hat dort
+              ein lokales Extremum, so ist
+              $$ \nabla f(x_0) = 0 . $$
+              Ein Punkt mit $\nabla f(x_0) = 0$ heißt <strong>kritisch</strong>;
+              ein kritischer Punkt ohne Extremum heißt
+              <strong>Sattelpunkt</strong>.</p>
+          </div>
+
+          <p>Beweis: Die Funktion einer Variablen $t \mapsto f(x_0 + t e_j)$ hat
+            in $t = 0$ ein lokales Extremum, ihre Ableitung $\partial_j f(x_0)$
+            ist also null, und das für jedes $j$. Die beiden Grundbeispiele:
+            $x^2 + y^2$ hat in $0$ ein striktes Minimum. $x^2 - y^2$ hat dort
+            ebenfalls $\nabla f = 0$, ist aber auf der $x$-Achse positiv und
+            auf der $y$-Achse negativ; $0$ ist ein Sattelpunkt.</p>
+
+          <h2 id="hesse">Hinreichende Bedingung: die Hesse-Matrix</h2>
+
+          <p>Für $f \in C^2(G)$ und einen kritischen Punkt $x_0$ fehlt in der
+            <a href="mehrdim-ableitung.html#taylor-rn">Taylorformel</a> der
+            lineare Term:</p>
+
+          $$ f(x_0 + h) - f(x_0) = \tfrac12\,h^{\mathsf T}\,Hf(\xi)\,h, \qquad \xi \text{ auf der Strecke von } x_0 \text{ nach } x_0 + h . $$
+
+          <p>Das Vorzeichen der quadratischen Form entscheidet. Eine symmetrische
+            Matrix $A$ heißt <strong>positiv definit</strong>, wenn
+            $h^{\mathsf T}Ah \gt 0$ für alle $h \ne 0$; <strong>negativ
+            definit</strong>, wenn $h^{\mathsf T}Ah \lt 0$ für alle $h \ne 0$;
+            <strong>indefinit</strong>, wenn beide Vorzeichen vorkommen.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (hinreichende Bedingung)</span>
+            <p>Sei $f \in C^2(G)$ und $\nabla f(x_0) = 0$.</p>
+            <ol>
+              <li>$Hf(x_0)$ positiv definit $\Rightarrow$ striktes lokales
+                Minimum.</li>
+              <li>$Hf(x_0)$ negativ definit $\Rightarrow$ striktes lokales
+                Maximum.</li>
+              <li>$Hf(x_0)$ indefinit $\Rightarrow$ Sattelpunkt.</li>
+            </ol>
+          </div>
+
+          <ol class="herleitung">
+            <li>
+              <p>Definitheit übersteht kleine Störungen. Ist $A$ positiv
+                definit, nimmt $h \mapsto h^{\mathsf T}Ah$ auf der kompakten
+                Einheitssphäre ein Minimum $\alpha \gt 0$ an. Für
+                $\|B - A\| \lt \alpha/2$ und $\|h\| = 1$ gilt dann</p>
+              $$ h^{\mathsf T}Bh \ge h^{\mathsf T}Ah - |h^{\mathsf T}(B - A)h| \ge \alpha - \tfrac{\alpha}{2} \gt 0 , $$
+              <p>also ist auch $B$ positiv definit.</p>
+            </li>
+            <li>
+              <p>Weil $x \mapsto Hf(x)$ stetig ist, ist $Hf(\xi)$ für alle
+                $\xi$ in einer Kugel um $x_0$ positiv definit.</p>
+            </li>
+            <li>
+              <p>Für jedes $h \ne 0$ mit $x_0 + h$ in dieser Kugel liefert die
+                Taylorformel
+                $f(x_0 + h) - f(x_0) = \tfrac12 h^{\mathsf T}Hf(\xi)h \gt 0$:
+                ein striktes Minimum. (b) folgt durch Anwenden auf $-f$.</p>
+            </li>
+            <li>
+              <p>Für (c) gibt es $v, w$ mit $v^{\mathsf T}Hf(x_0)v \gt 0$ und
+                $w^{\mathsf T}Hf(x_0)w \lt 0$. Die Funktion $t \mapsto f(x_0 + tv)$
+                hat in $0$ die Ableitung null und die zweite Ableitung
+                $v^{\mathsf T}Hf(x_0)v \gt 0$, also ein Minimum; längs $w$
+                entsprechend ein Maximum. Jede Umgebung von $x_0$ enthält daher
+                größere und kleinere Werte.</p>
+            </li>
+          </ol>
+
+          <div class="merkkasten">
+            <span class="titel">Definitheit prüfen</span>
+            <p>Eine symmetrische Matrix $A = (a_{jk})$ ist</p>
+            <ul>
+              <li>positiv definit $\iff$ alle Eigenwerte $\gt 0$ $\iff$ alle
+                führenden Hauptminoren
+                $\det(a_{jk})_{j,k \le m} \gt 0$ (Sylvester-Kriterium),</li>
+              <li>negativ definit $\iff$ alle Eigenwerte $\lt 0$ $\iff$
+                $(-1)^m\det(a_{jk})_{j,k \le m} \gt 0$ für alle $m$,</li>
+              <li>indefinit $\iff$ es gibt einen positiven und einen negativen
+                Eigenwert.</li>
+            </ul>
+            <p>Für $d = 2$ mit $H = \begin{pmatrix} f_{xx} &amp; f_{xy} \\ f_{xy} &amp; f_{yy}\end{pmatrix}$:
+              $\det H \gt 0$ und $f_{xx} \gt 0$ ergibt Minimum, $\det H \gt 0$
+              und $f_{xx} \lt 0$ Maximum, $\det H \lt 0$ Sattel.</p>
+          </div>
+
+          <p>Ein durchgerechnetes Beispiel ist $f(x, y) = x^3 + y^3 - 3xy$.
+            $\nabla f = (3x^2 - 3y,\ 3y^2 - 3x) = 0$ verlangt $y = x^2$ und
+            $x^4 = x$, also die kritischen Punkte $(0, 0)$ und $(1, 1)$. Mit
+            $Hf = \begin{pmatrix} 6x &amp; -3 \\ -3 &amp; 6y \end{pmatrix}$ ist
+            $\det Hf(0, 0) = -9 \lt 0$: Sattel. In $(1, 1)$ ist
+            $\det Hf = 27 \gt 0$ und $f_{xx} = 6 \gt 0$: Minimum mit
+            $f(1, 1) = -1$ (Abb. 2). Global ist es keines, denn
+            $f(x, 0) = x^3 \to -\infty$ für $x \to -\infty$.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 360" role="img"
+     aria-label="Höhenlinien der Funktion x hoch 3 plus y hoch 3 minus 3xy. Die Nulllinie bildet eine Schleife und kreuzt sich selbst im Ursprung, dem Sattelpunkt; im Inneren der Schleife liegen blaue geschlossene Ringe um das Minimum bei (1, 1)">
+<rect class="kurve schwach" fill="none" x="12" y="12" width="336" height="336"/>
+<line class="hilfslinie" x1="12" y1="211.8" x2="348" y2="211.8"/>
+<line class="hilfslinie" x1="148.2" y1="348" x2="148.2" y2="12"/>
+<polyline class="kurve blau duenn" points="155.8,348 126.5,327.6 106.7,312.9 91.8,300.7 76.1,286.2 63.7,273.2 54.5,262.5 47.1,253.3 32.4,233.5 12,204.2"/>
+<polyline class="kurve blau duenn" points="184.7,348 120.4,291.2 109.7,281.4 92.9,265.1 78.6,250.3 63.3,233.5 28.5,193.7 12,175.3"/>
+<polyline class="kurve blau duenn" points="197,348 170.8,320.4 125.4,271.6 105.2,250.9 88.4,234.6 39.6,189.2 12,163"/>
+<polyline class="kurve blau duenn" points="216.7,149.5 213.6,147.6 212.1,146 210.5,143.4 209.6,140.3 209.4,135.7 210.5,129.9 213.1,123.5 216.7,117.4 221.2,111.7 227.3,105.8 231.9,102.4 238,98.9 244.1,96.6 250.3,95.6 254.8,96 257.9,97.1 260.6,99.1 262.9,102.1 264,105.2 264.4,108.2 264.1,112.8 262.5,118.7 261.1,122 257.6,128.1 254.2,132.7 250.3,136.9 245.7,141 240.2,144.9 233.5,148.3 228.9,149.8 224.3,150.6 219.7,150.4 216.7,149.5"/>
+<polyline class="kurve blau duenn" points="202,348 187.6,331.7 170.8,311.9 132.7,264.5 124.3,254.8 115.9,245.9 105.2,235.7 95.5,227.3 48.1,189.2 28.3,172.4 12,158"/>
+<polyline class="kurve blau duenn" points="202.9,171.2 197.6,169.3 195.2,167.8 192.2,164.8 190.3,161.7 188.8,157.1 188.3,149.5 188.6,146.4 189.9,140.3 193.3,131.1 198.3,121.8 204.4,113.2 207.3,109.7 213.6,103.2 221.2,96.6 227.3,92.3 231.9,89.5 241.1,85.2 247.2,83.3 251.8,82.4 257.9,82.1 262.5,82.6 265.5,83.5 268.6,84.9 271.3,86.8 273.2,88.7 275.1,91.4 277,96 277.9,102.1 277.6,108.2 275.8,115.9 274.8,118.9 272.1,125 267.7,132.7 262.2,140.3 256.8,146.4 250.3,152.7 241.1,159.8 233.5,164.4 224.3,168.6 218.2,170.5 210.5,171.7 202.9,171.2"/>
+<polyline class="kurve blau duenn" points="206.9,348 200.5,340.4 187.2,323.6 170.8,301.1 160.1,284.8 138.8,249.2 132.7,240.6 128.1,235.2 122,229.4 110.8,221.2 75.2,199.9 53.2,185.2 31.9,169.3 12,153.1"/>
+<polyline class="kurve blau duenn" points="184.6,190.9 181.5,190.1 176.9,187.9 174.7,186.1 172.1,183.1 169.9,178.5 168.8,173.9 168.5,169.3 168.7,164.7 169.3,160.1 171.1,152.5 174.4,143.3 176.9,137.7 183.2,126.5 187.6,119.9 193.7,112 202.9,102 210.5,95.1 217.1,89.9 223.8,85.3 231.8,80.7 242.4,76.1 247.4,74.6 254.8,73.1 257.9,72.8 264,72.9 268.6,73.6 271.8,74.6 275.1,76.1 279.3,79.1 282.3,82.4 283.9,84.9 285.4,88.2 286.4,91.4 287.1,96 287.2,102.1 286.1,109.7 283.9,117.6 279.3,128.2 272,140.3 264.9,149.5 256.4,158.7 251.8,163 244.1,169.4 233.5,176.8 222.3,183.1 212.1,187.4 202.9,190.1 199.9,190.7 192.2,191.5 184.6,190.9"/>
+<polyline class="kurve" points="210,348 193.7,326.8 182,309.8 171.8,293 166.9,283.9 163.2,276.1 159.3,267.1 157,260.9 154,251.7 152.4,245.7 149.9,233.5 148.9,225.8 148.2,212.1 149.5,211.8 163.2,211 176.9,208.8 188,206 196.8,203.1 204.9,199.9 213.6,195.9 219.7,192.7 225.8,189.2 232.9,184.6 245.7,175.1 255.6,166.3 267.1,154 275.2,143.3 279.2,137.2 283.9,128.8 286.9,122.1 289.2,115.9 290.9,109.7 292,103.6 292.3,100.6 292.3,94.5 291.4,88.4 290,84 288.4,80.7 285,76.1 282.3,73.7 279.3,71.6 274.7,69.5 270.1,68.3 265.5,67.7 259.4,67.7 253.3,68.5 246.7,70 242.6,71.3 234.4,74.6 225.8,79 221.2,81.8 210.5,89.3 202.9,95.6 196.8,101.3 187.6,111.1 181.5,118.6 176.8,125 169.3,136.8 161.9,151 156.9,163.2 154,172 151.9,180 150.6,186.1 149,196.8 148.2,210.5 147.9,211.8 134.2,211.1 126.5,210.1 114.3,207.6 108.3,206 99.1,203 92.9,200.7 83.9,196.8 76.1,193.1 67,188.2 50.2,178 33.2,166.3 12,150"/>
+<polyline class="kurve schwach" points="218.9,348 210.5,335.5 201.6,320.5 194.8,306.8 192.2,300.7 190,294.5 187.6,286 185.8,274.7 185.7,268.6 186,264 187.6,255.9 189.7,250.3 192.2,245.3 194.9,241.1 199.7,235 203.9,230.4 210.5,224.1 241.1,197.8 251.8,187.9 257.9,181.8 267.1,171.9 275.5,161.7 283.9,150 289.9,140.3 294,132.7 299.3,120.4 302.6,109.7 303.9,103.6 304.5,99.1 304.8,89.9 303.7,81.8 302,76.1 300.7,73.2 298.9,70 296.1,66.4 293.6,63.9 290,61.1 283.9,58 276.2,55.9 270.1,55.2 265.5,55.2 256.4,56.1 248.7,57.8 243.6,59.3 231.8,63.9 219.7,70.1 210,76.1 198.3,84.5 188.1,92.9 178.2,102.1 172.1,108.2 162.2,118.9 135.9,149.5 129.6,156.1 125,160.3 118.9,165.1 114.7,167.8 109.7,170.3 104.1,172.4 96,174 91.4,174.3 85.3,174.2 74,172.4 65.5,170 59.3,167.8 53.2,165.2 39.5,158.4 24.5,149.5 12,141.1"/>
+<polyline class="kurve schwach" points="231.2,348 223.9,334.3 219.8,325.1 216.9,317.5 213.8,306.8 212.3,299.1 211.5,290 211.6,282.3 213.3,271.6 216.8,260.9 221.2,251.9 226,244.1 230.3,238 236.5,230.1 267.1,194.5 283.9,173.1 290,164.4 299.3,149.5 305,138.8 309.9,128.1 314.3,115.9 316.8,106.7 318.6,96 319.1,85.3 318.8,80.7 317.9,74.6 316.2,68.5 312.9,61.2 310.7,57.8 306.8,53.2 302.2,49.3 298.8,47.1 291.5,43.8 285.4,42.1 279.3,41.2 274.7,40.9 264,41.4 253.3,43.2 244.1,45.7 231.9,50.1 221.2,55 210.5,60.7 195.6,70 186.9,76.1 165.5,92.9 129.9,123.5 122,129.7 115.9,134 108.1,138.8 99.1,143.2 88.4,146.7 77.7,148.4 70,148.5 60.9,147.7 53.2,146.2 42.5,143.1 34.9,140.2 25.7,136.1 12,128.8"/>
+<polyline class="kurve schwach" points="249.2,348 246.7,341.9 243.2,331.2 240.7,320.5 239.4,311.3 239,300.7 239.5,293 241.3,282.3 244.1,272.6 249.5,259.4 254.8,249.2 260.9,238.9 269.5,225.8 286.4,201.4 298.6,183.1 308,167.8 312.9,159.1 319,147.3 324.9,134.2 329.7,121.5 333.2,109.7 335.5,99.1 336.7,89.9 337.1,77.7 336.2,68.5 334.3,59.8 331.9,53.2 328.7,47.1 323.6,40.2 317.5,34.5 311.2,30.3 303.7,26.9 300.2,25.7 294.5,24.3 286.9,23.2 276.2,22.9 265.5,23.8 254.9,25.7 244.1,28.5 231.9,32.7 218.2,38.4 204.4,45.2 192.2,52 176.9,61.4 158.6,73.6 134.2,90.5 121.1,99.1 110.8,105.2 100.6,110.5 87.4,115.9 77.7,118.7 67,120.5 59.3,121 48.7,120.6 39.5,119.3 28.8,116.8 18.1,113.3 12,110.8"/>
+<polyline class="kurve schwach" points="269.3,348 267.4,340.4 265.7,331.2 264.9,323.6 264.5,312.9 264.9,305.2 266.3,294.5 268.6,284.5 271.6,274.6 277,260.9 285.2,244.1 295.3,225.8 317.5,187.6 331.1,161.7 336.8,149.5 340.7,140.3 345.3,128.1 348,119.7"/>
+<polyline class="kurve schwach" points="240.3,12 231.9,14.7 219.7,19.3 210.5,23.2 198.3,28.9 172.4,42.5 134.2,64.7 115.9,74.8 99.1,83 85.4,88.4 75.5,91.4 65.5,93.7 54.8,95.1 47.1,95.5 36.4,95.1 28.8,94.3 19.6,92.6 12,90.7"/>
+<polyline class="kurve schwach" points="348,38.6 346.1,34.9 343.4,30.7 340.4,26.7 338.1,24.2 331.4,18.1 326.6,14.8 321.4,12"/>
+<circle class="punkt kupfer" cx="148.2" cy="211.8" r="4"/>
+<text class="kupfer klein halo" x="140.2" y="227.8" text-anchor="end">Sattel</text>
+<circle class="punkt kupfer" cx="239" cy="121" r="4"/>
+<text class="kupfer klein halo" x="247" y="113" text-anchor="start">Minimum</text>
+<text class="klein halo" x="344" y="206.8" text-anchor="end">x</text>
+<text class="klein halo" x="154.2" y="24" text-anchor="start">y</text>
+</svg>
+            <figcaption>Abb. 2: Höhenlinien von $f(x, y) = x^3 + y^3 - 3xy$,
+              blau die Linien unter null, grau die darüber, schwarz die
+              Nulllinie. Sie kreuzt sich im Sattelpunkt $(0, 0)$; um das lokale Minimum
+              $(1, 1)$ liegen geschlossene Ringe.</figcaption>
+          </figure>
+
+          <p>Ist $Hf(x_0)$ nur semidefinit (ein Eigenwert null, die übrigen
+            gleichen Vorzeichens), sagt der Satz nichts. $x^2 + y^4$ und
+            $x^2 - y^4$ haben in $0$ dieselbe Hesse-Matrix
+            $\mathrm{diag}(2, 0)$, das erste aber ein Minimum, das zweite einen
+            Sattel (Abb. 3). Dann entscheiden höhere Terme oder ein direkter
+            Blick auf $f$.</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+<svg class="abb" viewBox="0 0 260 190" role="img" aria-label="Fläche x hoch 2 plus y hoch 4: eine Rinne, die in y-Richtung sehr flach ist, aber zu beiden Seiten ansteigt; Minimum in der Mitte">
+<text class="klein" x="130" y="14" text-anchor="middle">x² + y⁴: Minimum</text>
+<polygon class="netz" points="139.5,62.4 120.5,63 119.3,39.1 140.7,34.7"/>
+<polygon class="netz" points="120.5,63 101.8,62.4 98.3,40.9 119.3,39.1"/>
+<polygon class="netz" points="138.3,84.5 121.7,83 120.5,63 139.5,62.4"/>
+<polygon class="netz" points="158.2,61.7 139.5,62.4 140.7,34.7 161.7,29.8"/>
+<polygon class="netz" points="154.7,86 138.3,84.5 139.5,62.4 158.2,61.7"/>
+<polygon class="netz" points="121.7,83 105.3,81.1 101.8,62.4 120.5,63"/>
+<polygon class="netz" points="137.1,102 122.9,99.6 121.7,83 138.3,84.5"/>
+<polygon class="netz" points="151.1,104.5 137.1,102 138.3,84.5 154.7,86"/>
+<polygon class="netz" points="101.8,62.4 84,60.7 78.2,40.2 98.3,40.9"/>
+<polygon class="netz" points="170.3,88.3 154.7,86 158.2,61.7 176,62.4"/>
+<polygon class="netz" points="122.9,99.6 108.9,97.5 105.3,81.1 121.7,83"/>
+<polygon class="netz" points="164.5,107.5 151.1,104.5 154.7,86 170.3,88.3"/>
+<polygon class="netz" points="105.3,81.1 89.7,79.2 84,60.7 101.8,62.4"/>
+<polygon class="netz" points="176,62.4 158.2,61.7 161.7,29.8 181.8,27.6"/>
+<polygon class="netz" points="147.6,118.7 135.9,116 137.1,102 151.1,104.5"/>
+<polygon class="netz" points="135.9,116 124.1,113.7 122.9,99.6 137.1,102"/>
+<polygon class="netz" points="108.9,97.5 95.5,95.8 89.7,79.2 105.3,81.1"/>
+<polygon class="netz" points="184.6,92.2 170.3,88.3 176,62.4 192.4,66.1"/>
+<polygon class="netz" points="158.8,121.6 147.6,118.7 151.1,104.5 164.5,107.5"/>
+<polygon class="netz" points="124.1,113.7 112.4,111.8 108.9,97.5 122.9,99.6"/>
+<polygon class="netz" points="176.8,111.2 164.5,107.5 170.3,88.3 184.6,92.2"/>
+<polygon class="netz" points="84,60.7 67.6,59.6 59.8,38.8 78.2,40.2"/>
+<polygon class="netz" points="192.4,66.1 176,62.4 181.8,27.6 200.2,30.6"/>
+<polygon class="netz" points="89.7,79.2 75.4,78.4 67.6,59.6 84,60.7"/>
+<polygon class="netz" points="169,124.9 158.8,121.6 164.5,107.5 176.8,111.2"/>
+<polygon class="netz" points="112.4,111.8 101.2,110.6 95.5,95.8 108.9,97.5"/>
+<polygon class="netz" points="144.1,129.8 134.7,127.5 135.9,116 147.6,118.7"/>
+<polygon class="netz" points="134.7,127.5 125.3,125.6 124.1,113.7 135.9,116"/>
+<polygon class="netz" points="153,132.3 144.1,129.8 147.6,118.7 158.8,121.6"/>
+<polygon class="netz" points="95.5,95.8 83.2,95.4 75.4,78.4 89.7,79.2"/>
+<polygon class="netz" points="187.7,115.6 176.8,111.2 184.6,92.2 197.4,97.8"/>
+<polygon class="netz" points="125.3,125.6 115.9,124.3 112.4,111.8 124.1,113.7"/>
+<polygon class="netz" points="197.4,97.8 184.6,92.2 192.4,66.1 207,73.2"/>
+<polygon class="netz" points="178.1,128.4 169,124.9 176.8,111.2 187.7,115.6"/>
+<polygon class="netz" points="161.2,134.9 153,132.3 158.8,121.6 169,124.9"/>
+<polygon class="netz" points="101.2,110.6 91,110.7 83.2,95.4 95.5,95.8"/>
+<polygon class="netz" points="115.9,124.3 107,123.7 101.2,110.6 112.4,111.8"/>
+<polygon class="netz" points="207,73.2 192.4,66.1 200.2,30.6 216.6,39.8"/>
+<polygon class="netz" points="140.6,138.8 133.6,137.2 134.7,127.5 144.1,129.8"/>
+<polygon class="netz" points="133.6,137.2 126.4,136 125.3,125.6 134.7,127.5"/>
+<polygon class="netz" points="67.6,59.6 53,60.8 43.4,39.8 59.8,38.8"/>
+<polygon class="netz" points="75.4,78.4 62.6,79.9 53,60.8 67.6,59.6"/>
+<polygon class="netz" points="168.5,137.7 161.2,134.9 169,124.9 178.1,128.4"/>
+<polygon class="netz" points="147.3,140.6 140.6,138.8 144.1,129.8 153,132.3"/>
+<polygon class="netz" points="126.4,136 119.4,135.2 115.9,124.3 125.3,125.6"/>
+<polygon class="netz" points="196.9,120.5 187.7,115.6 197.4,97.8 208,104.7"/>
+<polygon class="netz" points="107,123.7 98.8,124.1 91,110.7 101.2,110.6"/>
+<polygon class="netz" points="83.2,95.4 72.3,97.2 62.6,79.9 75.4,78.4"/>
+<polygon class="netz" points="208,104.7 197.4,97.8 207,73.2 219.2,83"/>
+<polygon class="netz" points="185.7,132 178.1,128.4 187.7,115.6 196.9,120.5"/>
+<polygon class="netz" points="153.4,142.6 147.3,140.6 153,132.3 161.2,134.9"/>
+<polygon class="netz" points="119.4,135.2 112.7,135.1 107,123.7 115.9,124.3"/>
+<polygon class="netz" points="91,110.7 81.9,112.4 72.3,97.2 83.2,95.4"/>
+<polygon class="netz" points="174.6,140.4 168.5,137.7 178.1,128.4 185.7,132"/>
+<polygon class="netz" points="158.9,144.7 153.4,142.6 161.2,134.9 168.5,137.7"/>
+<polygon class="netz" points="112.7,135.1 106.6,135.8 98.8,124.1 107,123.7"/>
+<polygon class="netz" points="98.8,124.1 91.5,125.8 81.9,112.4 91,110.7"/>
+<polygon class="netz" points="219.2,83 207,73.2 216.6,39.8 230.3,53.9"/>
+<polygon class="netz" points="137,146.6 132.4,145.7 133.6,137.2 140.6,138.8"/>
+<polygon class="netz" points="132.4,145.7 127.6,145.1 126.4,136 133.6,137.2"/>
+<polygon class="netz" points="141.5,147.7 137,146.6 140.6,138.8 147.3,140.6"/>
+<polygon class="netz" points="127.6,145.1 123,144.8 119.4,135.2 126.4,136"/>
+<polygon class="netz" points="72.3,97.2 63.1,101.5 52,84.9 62.6,79.9"/>
+<polygon class="netz" points="123,144.8 118.5,145 112.7,135.1 119.4,135.2"/>
+<polygon class="netz" points="204,125.4 196.9,120.5 208,104.7 216.3,111.8"/>
+<polygon class="netz" points="62.6,79.9 52,84.9 40.8,66.2 53,60.8"/>
+<polygon class="netz" points="145.6,149 141.5,147.7 147.3,140.6 153.4,142.6"/>
+<polygon class="netz" points="106.6,135.8 101.1,137.3 91.5,125.8 98.8,124.1"/>
+<polygon class="netz" points="163.4,146.8 158.9,144.7 168.5,137.7 174.6,140.4"/>
+<polygon class="netz" points="191.7,135.5 185.7,132 196.9,120.5 204,125.4"/>
+<polygon class="netz" points="81.9,112.4 74.3,116.3 63.1,101.5 72.3,97.2"/>
+<polygon class="netz" points="53,60.8 40.8,66.2 29.7,45.7 43.4,39.8"/>
+<polygon class="netz" points="216.3,111.8 208,104.7 219.2,83 228.7,93.7"/>
+<polygon class="netz" points="91.5,125.8 85.4,129 74.3,116.3 81.9,112.4"/>
+<polygon class="netz" points="118.5,145 114.4,145.7 106.6,135.8 112.7,135.1"/>
+<polygon class="netz" points="179.3,143.1 174.6,140.4 185.7,132 191.7,135.5"/>
+<polygon class="netz" points="149.2,150.4 145.6,149 153.4,142.6 158.9,144.7"/>
+<polygon class="netz" points="101.1,137.3 96.6,139.8 85.4,129 91.5,125.8"/>
+<polygon class="netz" points="114.4,145.7 110.8,146.9 101.1,137.3 106.6,135.8"/>
+<polygon class="netz" points="167,148.9 163.4,146.8 174.6,140.4 179.3,143.1"/>
+<polygon class="netz" points="152.3,151.9 149.2,150.4 158.9,144.7 163.4,146.8"/>
+<polygon class="netz" points="228.7,93.7 219.2,83 230.3,53.9 241,69.8"/>
+<polygon class="netz" points="131.2,153.3 128.8,153.1 127.6,145.1 132.4,145.7"/>
+<polygon class="netz" points="133.5,153.6 131.2,153.3 132.4,145.7 137,146.6"/>
+<polygon class="netz" points="128.8,153.1 126.5,153.2 123,144.8 127.6,145.1"/>
+<polygon class="netz" points="135.8,154.1 133.5,153.6 137,146.6 141.5,147.7"/>
+<polygon class="netz" points="126.5,153.2 124.2,153.4 118.5,145 123,144.8"/>
+<polygon class="netz" points="74.3,116.3 68.3,122.1 56,108.8 63.1,101.5"/>
+<polygon class="netz" points="110.8,146.9 107.7,148.6 96.6,139.8 101.1,137.3"/>
+<polygon class="netz" points="137.8,154.7 135.8,154.1 141.5,147.7 145.6,149"/>
+<polygon class="netz" points="85.4,129 80.7,133.6 68.3,122.1 74.3,116.3"/>
+<polygon class="netz" points="63.1,101.5 56,108.8 43.7,93.5 52,84.9"/>
+<polygon class="netz" points="124.2,153.4 122.2,153.9 114.4,145.7 118.5,145"/>
+<polygon class="netz" points="154.7,153.5 152.3,151.9 163.4,146.8 167,148.9"/>
+<polygon class="netz" points="96.6,139.8 93,143.1 80.7,133.6 85.4,129"/>
+<polygon class="netz" points="139.6,155.5 137.8,154.7 145.6,149 149.2,150.4"/>
+<polygon class="netz" points="195.7,138.8 191.7,135.5 204,125.4 208.9,129.7"/>
+<polygon class="netz" points="182.6,145.7 179.3,143.1 191.7,135.5 195.7,138.8"/>
+<polygon class="netz" points="52,84.9 43.7,93.5 31.3,76.3 40.8,66.2"/>
+<polygon class="netz" points="208.9,129.7 204,125.4 216.3,111.8 222,118.1"/>
+<polygon class="netz" points="122.2,153.9 120.4,154.6 110.8,146.9 114.4,145.7"/>
+<polygon class="netz" points="169.4,151 167,148.9 179.3,143.1 182.6,145.7"/>
+<polygon class="netz" points="141.1,156.3 139.6,155.5 149.2,150.4 152.3,151.9"/>
+<polygon class="netz" points="107.7,148.6 105.3,150.8 93,143.1 96.6,139.8"/>
+<polygon class="netz" points="120.4,154.6 118.9,155.4 107.7,148.6 110.8,146.9"/>
+<polygon class="netz" points="40.8,66.2 31.3,76.3 19,57.2 29.7,45.7"/>
+<polygon class="netz" points="222,118.1 216.3,111.8 228.7,93.7 235.1,103.2"/>
+<polygon class="netz" points="156.3,155.1 154.7,153.5 167,148.9 169.4,151"/>
+<polygon class="netz" points="142.3,157.2 141.1,156.3 152.3,151.9 154.7,153.5"/>
+<polygon class="netz" points="93,143.1 90.6,147.2 77.4,139.4 80.7,133.6"/>
+<polygon class="netz" points="118.9,155.4 117.7,156.5 105.3,150.8 107.7,148.6"/>
+<polygon class="netz" points="80.7,133.6 77.4,139.4 64.3,129.7 68.3,122.1"/>
+<polygon class="netz" points="105.3,150.8 103.7,153.3 90.6,147.2 93,143.1"/>
+<polygon class="netz" points="68.3,122.1 64.3,129.7 51.1,118.3 56,108.8"/>
+<polygon class="netz" points="130,160.3 130,160.3 128.8,153.1 131.2,153.3"/>
+<polygon class="netz" points="130,160.3 130,160.3 131.2,153.3 133.5,153.6"/>
+<polygon class="netz" points="130,160.3 130,160.3 126.5,153.2 128.8,153.1"/>
+<polygon class="netz" points="143.1,158.1 142.3,157.2 154.7,153.5 156.3,155.1"/>
+<polygon class="netz" points="130,160.3 130,160.3 133.5,153.6 135.8,154.1"/>
+<polygon class="netz" points="130,160.3 130,160.3 124.2,153.4 126.5,153.2"/>
+<polygon class="netz" points="130,160.3 130,160.3 135.8,154.1 137.8,154.7"/>
+<polygon class="netz" points="130,160.3 130,160.3 122.2,153.9 124.2,153.4"/>
+<polygon class="netz" points="117.7,156.5 116.9,157.7 103.7,153.3 105.3,150.8"/>
+<polygon class="netz" points="130,160.3 130,160.3 137.8,154.7 139.6,155.5"/>
+<polygon class="netz" points="130,160.3 130,160.3 120.4,154.6 122.2,153.9"/>
+<polygon class="netz" points="130,160.3 130,160.3 139.6,155.5 141.1,156.3"/>
+<polygon class="netz" points="56,108.8 51.1,118.3 38,105.1 43.7,93.5"/>
+<polygon class="netz" points="235.1,103.2 228.7,93.7 241,69.8 248.3,84.2"/>
+<polygon class="netz" points="130,160.3 130,160.3 118.9,155.4 120.4,154.6"/>
+<polygon class="netz" points="170.7,153.2 169.4,151 182.6,145.7 184.2,148.2"/>
+<polygon class="netz" points="157.1,156.8 156.3,155.1 169.4,151 170.7,153.2"/>
+<polygon class="netz" points="130,160.3 130,160.3 141.1,156.3 142.3,157.2"/>
+<polygon class="netz" points="130,160.3 130,160.3 117.7,156.5 118.9,155.4"/>
+<polygon class="netz" points="184.2,148.2 182.6,145.7 195.7,138.8 197.8,141.7"/>
+<polygon class="netz" points="143.6,159.1 143.1,158.1 156.3,155.1 157.1,156.8"/>
+<polygon class="netz" points="103.7,153.3 102.9,156.2 89.3,151.8 90.6,147.2"/>
+<polygon class="netz" points="130,160.3 130,160.3 142.3,157.2 143.1,158.1"/>
+<polygon class="netz" points="116.9,157.7 116.4,159 102.9,156.2 103.7,153.3"/>
+<polygon class="netz" points="130,160.3 130,160.3 116.9,157.7 117.7,156.5"/>
+<polygon class="netz" points="90.6,147.2 89.3,151.8 75.8,146 77.4,139.4"/>
+<polygon class="netz" points="130,160.3 130,160.3 143.1,158.1 143.6,159.1"/>
+<polygon class="netz" points="197.8,141.7 195.7,138.8 208.9,129.7 211.3,133.3"/>
+<polygon class="netz" points="130,160.3 130,160.3 116.4,159 116.9,157.7"/>
+<polygon class="netz" points="43.7,93.5 38,105.1 24.9,90.1 31.3,76.3"/>
+<polygon class="netz" points="130,160.3 130,160.3 116.4,160.3 116.4,159"/>
+<polygon class="netz" points="130,160.3 130,160.3 143.6,159.1 143.6,160.2"/>
+<polygon class="netz" points="77.4,139.4 75.8,146 62.2,138.5 64.3,129.7"/>
+<polygon class="netz" points="116.4,159 116.4,160.3 102.9,159.2 102.9,156.2"/>
+<polygon class="netz" points="143.6,160.2 143.6,159.1 157.1,156.8 157.1,158.5"/>
+<polygon class="netz" points="130,160.3 130,160.3 116.9,161.7 116.4,160.3"/>
+<polygon class="netz" points="130,160.3 130,160.3 143.6,160.2 143.1,161.2"/>
+<polygon class="netz" points="130,160.3 130,160.3 117.7,162.9 116.9,161.7"/>
+<polygon class="netz" points="211.3,133.3 208.9,129.7 222,118.1 224.9,123"/>
+<polygon class="netz" points="130,160.3 130,160.3 143.1,161.2 142.3,162.2"/>
+<polygon class="netz" points="102.9,156.2 102.9,159.2 89.3,156.7 89.3,151.8"/>
+<polygon class="netz" points="157.1,158.5 157.1,156.8 170.7,153.2 170.7,155.4"/>
+<polygon class="netz" points="130,160.3 130,160.3 118.9,164.1 117.7,162.9"/>
+<polygon class="netz" points="64.3,129.7 62.2,138.5 48.7,129.3 51.1,118.3"/>
+<polygon class="netz" points="130,160.3 130,160.3 142.3,162.2 141.1,163.2"/>
+<polygon class="netz" points="116.4,160.3 116.9,161.7 103.7,162.1 102.9,159.2"/>
+<polygon class="netz" points="130,160.3 130,160.3 120.4,165.1 118.9,164.1"/>
+<polygon class="netz" points="130,160.3 130,160.3 141.1,163.2 139.6,164.2"/>
+<polygon class="netz" points="143.1,161.2 143.6,160.2 157.1,158.5 156.3,160.4"/>
+<polygon class="netz" points="31.3,76.3 24.9,90.1 11.7,73.1 19,57.2"/>
+<polygon class="netz" points="130,160.3 130,160.3 122.2,165.9 120.4,165.1"/>
+<polygon class="netz" points="130,160.3 130,160.3 139.6,164.2 137.8,165"/>
+<polygon class="netz" points="89.3,151.8 89.3,156.7 75.8,152.9 75.8,146"/>
+<polygon class="netz" points="170.7,155.4 170.7,153.2 184.2,148.2 184.2,150.7"/>
+<polygon class="netz" points="130,160.3 130,160.3 124.2,166.4 122.2,165.9"/>
+<polygon class="netz" points="130,160.3 130,160.3 137.8,165 135.8,165.7"/>
+<polygon class="netz" points="130,160.3 130,160.3 126.5,166.8 124.2,166.4"/>
+<polygon class="netz" points="130,160.3 130,160.3 135.8,165.7 133.5,166.3"/>
+<polygon class="netz" points="130,160.3 130,160.3 128.8,166.8 126.5,166.8"/>
+<polygon class="netz" points="130,160.3 130,160.3 133.5,166.3 131.2,166.7"/>
+<polygon class="netz" points="130,160.3 130,160.3 131.2,166.7 128.8,166.8"/>
+<polygon class="netz" points="116.9,161.7 117.7,162.9 105.3,165 103.7,162.1"/>
+<polygon class="netz" points="224.9,123 222,118.1 235.1,103.2 238.4,110.2"/>
+<polygon class="netz" points="51.1,118.3 48.7,129.3 35.1,118.3 38,105.1"/>
+<polygon class="netz" points="102.9,159.2 103.7,162.1 90.6,161.6 89.3,156.7"/>
+<polygon class="netz" points="142.3,162.2 143.1,161.2 156.3,160.4 154.7,162.3"/>
+<polygon class="netz" points="156.3,160.4 157.1,158.5 170.7,155.4 169.4,157.8"/>
+<polygon class="netz" points="75.8,146 75.8,152.9 62.2,147.6 62.2,138.5"/>
+<polygon class="netz" points="184.2,150.7 184.2,148.2 197.8,141.7 197.8,144.4"/>
+<polygon class="netz" points="117.7,162.9 118.9,164.1 107.7,167.5 105.3,165"/>
+<polygon class="netz" points="141.1,163.2 142.3,162.2 154.7,162.3 152.3,164.2"/>
+<polygon class="netz" points="89.3,156.7 90.6,161.6 77.4,159.8 75.8,152.9"/>
+<polygon class="netz" points="103.7,162.1 105.3,165 93,166.2 90.6,161.6"/>
+<polygon class="netz" points="118.9,164.1 120.4,165.1 110.8,169.6 107.7,167.5"/>
+<polygon class="netz" points="38,105.1 35.1,118.3 21.6,105.3 24.9,90.1"/>
+<polygon class="netz" points="62.2,138.5 62.2,147.6 48.7,140.4 48.7,129.3"/>
+<polygon class="netz" points="197.8,144.4 197.8,141.7 211.3,133.3 211.3,136.4"/>
+<polygon class="netz" points="139.6,164.2 141.1,163.2 152.3,164.2 149.2,166.1"/>
+<polygon class="netz" points="238.4,110.2 235.1,103.2 248.3,84.2 252,94.7"/>
+<polygon class="netz" points="169.4,157.8 170.7,155.4 184.2,150.7 182.6,153.4"/>
+<polygon class="netz" points="154.7,162.3 156.3,160.4 169.4,157.8 167,160.4"/>
+<polygon class="netz" points="120.4,165.1 122.2,165.9 114.4,171.3 110.8,169.6"/>
+<polygon class="netz" points="137.8,165 139.6,164.2 149.2,166.1 145.6,168"/>
+<polygon class="netz" points="122.2,165.9 124.2,166.4 118.5,172.3 114.4,171.3"/>
+<polygon class="netz" points="105.3,165 107.7,167.5 96.6,170.2 93,166.2"/>
+<polygon class="netz" points="75.8,152.9 77.4,159.8 64.3,156.4 62.2,147.6"/>
+<polygon class="netz" points="135.8,165.7 137.8,165 145.6,168 141.5,169.7"/>
+<polygon class="netz" points="124.2,166.4 126.5,166.8 123,172.9 118.5,172.3"/>
+<polygon class="netz" points="90.6,161.6 93,166.2 80.7,166.1 77.4,159.8"/>
+<polygon class="netz" points="133.5,166.3 135.8,165.7 141.5,169.7 137,171.1"/>
+<polygon class="netz" points="48.7,129.3 48.7,140.4 35.1,131.3 35.1,118.3"/>
+<polygon class="netz" points="211.3,136.4 211.3,133.3 224.9,123 224.9,126.6"/>
+<polygon class="netz" points="126.5,166.8 128.8,166.8 127.6,172.8 123,172.9"/>
+<polygon class="netz" points="24.9,90.1 21.6,105.3 8,90.4 11.7,73.1"/>
+<polygon class="netz" points="131.2,166.7 133.5,166.3 137,171.1 132.4,172.2"/>
+<polygon class="netz" points="128.8,166.8 131.2,166.7 132.4,172.2 127.6,172.8"/>
+<polygon class="netz" points="152.3,164.2 154.7,162.3 167,160.4 163.4,163.2"/>
+<polygon class="netz" points="182.6,153.4 184.2,150.7 197.8,144.4 195.7,147.3"/>
+<polygon class="netz" points="107.7,167.5 110.8,169.6 101.1,173.6 96.6,170.2"/>
+<polygon class="netz" points="167,160.4 169.4,157.8 182.6,153.4 179.3,156.6"/>
+<polygon class="netz" points="62.2,147.6 64.3,156.4 51.1,150.9 48.7,140.4"/>
+<polygon class="netz" points="149.2,166.1 152.3,164.2 163.4,163.2 158.9,166.2"/>
+<polygon class="netz" points="93,166.2 96.6,170.2 85.4,171.7 80.7,166.1"/>
+<polygon class="netz" points="110.8,169.6 114.4,171.3 106.6,176.1 101.1,173.6"/>
+<polygon class="netz" points="77.4,159.8 80.7,166.1 68.3,164.3 64.3,156.4"/>
+<polygon class="netz" points="35.1,118.3 35.1,131.3 21.6,119.7 21.6,105.3"/>
+<polygon class="netz" points="224.9,126.6 224.9,123 238.4,110.2 238.4,114.8"/>
+<polygon class="netz" points="195.7,147.3 197.8,144.4 211.3,136.4 208.9,139.5"/>
+<polygon class="netz" points="114.4,171.3 118.5,172.3 112.7,177.6 106.6,176.1"/>
+<polygon class="netz" points="145.6,168 149.2,166.1 158.9,166.2 153.4,169.2"/>
+<polygon class="netz" points="163.4,163.2 167,160.4 179.3,156.6 174.6,160.2"/>
+<polygon class="netz" points="96.6,170.2 101.1,173.6 91.5,176.2 85.4,171.7"/>
+<polygon class="netz" points="118.5,172.3 123,172.9 119.4,178.2 112.7,177.6"/>
+<polygon class="netz" points="141.5,169.7 145.6,168 153.4,169.2 147.3,172.1"/>
+<polygon class="netz" points="48.7,140.4 51.1,150.9 38,142.7 35.1,131.3"/>
+<polygon class="netz" points="179.3,156.6 182.6,153.4 195.7,147.3 191.7,150.9"/>
+<polygon class="netz" points="123,172.9 127.6,172.8 126.4,177.9 119.4,178.2"/>
+<polygon class="netz" points="137,171.1 141.5,169.7 147.3,172.1 140.6,174.7"/>
+<polygon class="netz" points="80.7,166.1 85.4,171.7 74.3,171 68.3,164.3"/>
+<polygon class="netz" points="127.6,172.8 132.4,172.2 133.6,176.7 126.4,177.9"/>
+<polygon class="netz" points="132.4,172.2 137,171.1 140.6,174.7 133.6,176.7"/>
+<polygon class="netz" points="64.3,156.4 68.3,164.3 56,159.9 51.1,150.9"/>
+<polygon class="netz" points="21.6,105.3 21.6,119.7 8,105.4 8,90.4"/>
+<polygon class="netz" points="238.4,114.8 238.4,110.2 252,94.7 252,101"/>
+<polygon class="netz" points="101.1,173.6 106.6,176.1 98.8,179.5 91.5,176.2"/>
+<polygon class="netz" points="158.9,166.2 163.4,163.2 174.6,160.2 168.5,164.3"/>
+<polygon class="netz" points="208.9,139.5 211.3,136.4 224.9,126.6 222,129.8"/>
+<polygon class="netz" points="106.6,176.1 112.7,177.6 107,181.6 98.8,179.5"/>
+<polygon class="netz" points="35.1,131.3 38,142.7 24.9,131.3 21.6,119.7"/>
+<polygon class="netz" points="85.4,171.7 91.5,176.2 81.9,176.5 74.3,171"/>
+<polygon class="netz" points="174.6,160.2 179.3,156.6 191.7,150.9 185.7,155.3"/>
+<polygon class="netz" points="153.4,169.2 158.9,166.2 168.5,164.3 161.2,168.7"/>
+<polygon class="netz" points="191.7,150.9 195.7,147.3 208.9,139.5 204,143.3"/>
+<polygon class="netz" points="51.1,150.9 56,159.9 43.7,152 38,142.7"/>
+<polygon class="netz" points="68.3,164.3 74.3,171 63.1,167.3 56,159.9"/>
+<polygon class="netz" points="112.7,177.6 119.4,178.2 115.9,182.3 107,181.6"/>
+<polygon class="netz" points="147.3,172.1 153.4,169.2 161.2,168.7 153,173"/>
+<polygon class="netz" points="222,129.8 224.9,126.6 238.4,114.8 235.1,118.2"/>
+<polygon class="netz" points="119.4,178.2 126.4,177.9 125.3,181.8 115.9,182.3"/>
+<polygon class="netz" points="140.6,174.7 147.3,172.1 153,173 144.1,176.9"/>
+<polygon class="netz" points="91.5,176.2 98.8,179.5 91,180.6 81.9,176.5"/>
+<polygon class="netz" points="126.4,177.9 133.6,176.7 134.7,179.9 125.3,181.8"/>
+<polygon class="netz" points="133.6,176.7 140.6,174.7 144.1,176.9 134.7,179.9"/>
+<polygon class="netz" points="168.5,164.3 174.6,160.2 185.7,155.3 178.1,160.6"/>
+<polygon class="netz" points="21.6,119.7 24.9,131.3 11.7,115.9 8,105.4"/>
+<polygon class="netz" points="204,143.3 208.9,139.5 222,129.8 216.3,133.8"/>
+<polygon class="netz" points="74.3,171 81.9,176.5 72.3,173.3 63.1,167.3"/>
+<polygon class="netz" points="98.8,179.5 107,181.6 101.2,183.3 91,180.6"/>
+<polygon class="netz" points="185.7,155.3 191.7,150.9 204,143.3 196.9,148.4"/>
+<polygon class="netz" points="38,142.7 43.7,152 31.3,139.7 24.9,131.3"/>
+<polygon class="netz" points="56,159.9 63.1,167.3 52,159.3 43.7,152"/>
+<polygon class="netz" points="161.2,168.7 168.5,164.3 178.1,160.6 169,166.4"/>
+<polygon class="netz" points="235.1,118.2 238.4,114.8 252,101 248.3,104.8"/>
+<polygon class="netz" points="107,181.6 115.9,182.3 112.4,184.4 101.2,183.3"/>
+<polygon class="netz" points="153,173 161.2,168.7 169,166.4 158.8,172.3"/>
+<polygon class="netz" points="115.9,182.3 125.3,181.8 124.1,183.8 112.4,184.4"/>
+<polygon class="netz" points="81.9,176.5 91,180.6 83.2,178 72.3,173.3"/>
+<polygon class="netz" points="144.1,176.9 153,173 158.8,172.3 147.6,177.5"/>
+<polygon class="netz" points="125.3,181.8 134.7,179.9 135.9,181.5 124.1,183.8"/>
+<polygon class="netz" points="178.1,160.6 185.7,155.3 196.9,148.4 187.7,154.9"/>
+<polygon class="netz" points="134.7,179.9 144.1,176.9 147.6,177.5 135.9,181.5"/>
+<polygon class="netz" points="216.3,133.8 222,129.8 235.1,118.2 228.7,122.3"/>
+<polygon class="netz" points="196.9,148.4 204,143.3 216.3,133.8 208,139.5"/>
+<polygon class="netz" points="63.1,167.3 72.3,173.3 62.6,165.2 52,159.3"/>
+<polygon class="netz" points="91,180.6 101.2,183.3 95.5,181.5 83.2,178"/>
+<polygon class="netz" points="24.9,131.3 31.3,139.7 19,121.6 11.7,115.9"/>
+<polygon class="netz" points="43.7,152 52,159.3 40.8,145.5 31.3,139.7"/>
+<polygon class="netz" points="169,166.4 178.1,160.6 187.7,154.9 176.8,162.3"/>
+<polygon class="netz" points="101.2,183.3 112.4,184.4 108.9,183.4 95.5,181.5"/>
+<polygon class="netz" points="158.8,172.3 169,166.4 176.8,162.3 164.5,169.8"/>
+<polygon class="netz" points="112.4,184.4 124.1,183.8 122.9,183.3 108.9,183.4"/>
+<polygon class="netz" points="72.3,173.3 83.2,178 75.4,170.2 62.6,165.2"/>
+<polygon class="netz" points="228.7,122.3 235.1,118.2 248.3,104.8 241,109"/>
+<polygon class="netz" points="187.7,154.9 196.9,148.4 208,139.5 197.4,147.3"/>
+<polygon class="netz" points="147.6,177.5 158.8,172.3 164.5,169.8 151.1,176.3"/>
+<polygon class="netz" points="124.1,183.8 135.9,181.5 137.1,181 122.9,183.3"/>
+<polygon class="netz" points="135.9,181.5 147.6,177.5 151.1,176.3 137.1,181"/>
+<polygon class="netz" points="208,139.5 216.3,133.8 228.7,122.3 219.2,128.7"/>
+<polygon class="netz" points="52,159.3 62.6,165.2 53,150.2 40.8,145.5"/>
+<polygon class="netz" points="83.2,178 95.5,181.5 89.7,174.6 75.4,170.2"/>
+<polygon class="netz" points="176.8,162.3 187.7,154.9 197.4,147.3 184.6,156.4"/>
+<polygon class="netz" points="31.3,139.7 40.8,145.5 29.7,124.1 19,121.6"/>
+<polygon class="netz" points="95.5,181.5 108.9,183.4 105.3,178 89.7,174.6"/>
+<polygon class="netz" points="164.5,169.8 176.8,162.3 184.6,156.4 170.3,165.6"/>
+<polygon class="netz" points="197.4,147.3 208,139.5 219.2,128.7 207,137.8"/>
+<polygon class="netz" points="108.9,183.4 122.9,183.3 121.7,179.4 105.3,178"/>
+<polygon class="netz" points="151.1,176.3 164.5,169.8 170.3,165.6 154.7,173.1"/>
+<polygon class="netz" points="62.6,165.2 75.4,170.2 67.6,155.2 53,150.2"/>
+<polygon class="netz" points="122.9,183.3 137.1,181 138.3,177.9 121.7,179.4"/>
+<polygon class="netz" points="219.2,128.7 228.7,122.3 241,109 230.3,115.9"/>
+<polygon class="netz" points="137.1,181 151.1,176.3 154.7,173.1 138.3,177.9"/>
+<polygon class="netz" points="184.6,156.4 197.4,147.3 207,137.8 192.4,148.7"/>
+<polygon class="netz" points="75.4,170.2 89.7,174.6 84,161 67.6,155.2"/>
+<polygon class="netz" points="40.8,145.5 53,150.2 43.4,126.4 29.7,124.1"/>
+<polygon class="netz" points="170.3,165.6 184.6,156.4 192.4,148.7 176,159.4"/>
+<polygon class="netz" points="207,137.8 219.2,128.7 230.3,115.9 216.6,126.4"/>
+<polygon class="netz" points="89.7,174.6 105.3,178 101.8,166.8 84,161"/>
+<polygon class="netz" points="154.7,173.1 170.3,165.6 176,159.4 158.2,167.5"/>
+<polygon class="netz" points="105.3,178 121.7,179.4 120.5,170.9 101.8,166.8"/>
+<polygon class="netz" points="138.3,177.9 154.7,173.1 158.2,167.5 139.5,171.5"/>
+<polygon class="netz" points="121.7,179.4 138.3,177.9 139.5,171.5 120.5,170.9"/>
+<polygon class="netz" points="53,150.2 67.6,155.2 59.8,130.9 43.4,126.4"/>
+<polygon class="netz" points="192.4,148.7 207,137.8 216.6,126.4 200.2,139.1"/>
+<polygon class="netz" points="176,159.4 192.4,148.7 200.2,139.1 181.8,151.2"/>
+<polygon class="netz" points="67.6,155.2 84,161 78.2,138.6 59.8,130.9"/>
+<polygon class="netz" points="158.2,167.5 176,159.4 181.8,151.2 161.7,159.2"/>
+<polygon class="netz" points="139.5,171.5 158.2,167.5 161.7,159.2 140.7,161.1"/>
+<polygon class="netz" points="84,161 101.8,166.8 98.3,148.1 78.2,138.6"/>
+<polygon class="netz" points="120.5,170.9 139.5,171.5 140.7,161.1 119.3,156.7"/>
+<polygon class="netz" points="101.8,166.8 120.5,170.9 119.3,156.7 98.3,148.1"/>
+<circle class="punkt kupfer" cx="130" cy="160.3" r="4"/>
+</svg>
+<svg class="abb" viewBox="0 0 260 190" role="img" aria-label="Fläche x hoch 2 minus y hoch 4: in x-Richtung nach oben gekrümmt, in y-Richtung zunächst flach und dann abfallend; ein Sattel">
+<text class="klein" x="130" y="14" text-anchor="middle">x² − y⁴: Sattel</text>
+<polygon class="netz" points="159.4,100.1 148,89.4 150.3,98.9 163.1,113.8"/>
+<polygon class="netz" points="169.9,106.3 159.4,100.1 163.1,113.8 174.9,121.8"/>
+<polygon class="netz" points="148,89.4 136.1,76.1 136.8,79.9 150.3,98.9"/>
+<polygon class="netz" points="179.2,107.1 169.9,106.3 174.9,121.8 185.4,121.6"/>
+<polygon class="netz" points="136.1,76.1 123.9,62.6 123.2,60.5 136.8,79.9"/>
+<polygon class="netz" points="155.8,92 145.8,84.5 148,89.4 159.4,100.1"/>
+<polygon class="netz" points="165,96.7 155.8,92 159.4,100.1 169.9,106.3"/>
+<polygon class="netz" points="145.8,84.5 135.3,75.4 136.1,76.1 148,89.4"/>
+<polygon class="netz" points="187.1,103.1 179.2,107.1 185.4,121.6 194.2,114.3"/>
+<polygon class="netz" points="173.1,98.1 165,96.7 169.9,106.3 179.2,107.1"/>
+<polygon class="netz" points="135.3,75.4 124.7,66.4 123.9,62.6 136.1,76.1"/>
+<polygon class="netz" points="123.9,62.6 112,51.2 109.7,44 123.2,60.5"/>
+<polygon class="netz" points="152.1,88.1 143.5,83 145.8,84.5 155.8,92"/>
+<polygon class="netz" points="143.5,83 134.6,77 135.3,75.4 145.8,84.5"/>
+<polygon class="netz" points="160,91.7 152.1,88.1 155.8,92 165,96.7"/>
+<polygon class="netz" points="124.7,66.4 114.2,58.7 112,51.2 123.9,62.6"/>
+<polygon class="netz" points="134.6,77 125.4,71.1 124.7,66.4 135.3,75.4"/>
+<polygon class="netz" points="179.9,96.5 173.1,98.1 179.2,107.1 187.1,103.1"/>
+<polygon class="netz" points="166.9,93.3 160,91.7 165,96.7 173.1,98.1"/>
+<polygon class="netz" points="112,51.2 100.6,43.3 96.9,32.5 109.7,44"/>
+<polygon class="netz" points="193.1,96.1 187.1,103.1 194.2,114.3 201,102.4"/>
+<polygon class="netz" points="125.4,71.1 116.5,66.2 114.2,58.7 124.7,66.4"/>
+<polygon class="netz" points="148.4,87.4 141.3,83.9 143.5,83 152.1,88.1"/>
+<polygon class="netz" points="141.3,83.9 133.8,80.1 134.6,77 143.5,83"/>
+<polygon class="netz" points="114.2,58.7 104.2,53.5 100.6,43.3 112,51.2"/>
+<polygon class="netz" points="155,90 148.4,87.4 152.1,88.1 160,91.7"/>
+<polygon class="netz" points="133.8,80.1 126.2,76.5 125.4,71.1 134.6,77"/>
+<polygon class="netz" points="172.8,93.2 166.9,93.3 173.1,98.1 179.9,96.5"/>
+<polygon class="netz" points="116.5,66.2 107.9,63 104.2,53.5 114.2,58.7"/>
+<polygon class="netz" points="126.2,76.5 118.7,73.6 116.5,66.2 125.4,71.1"/>
+<polygon class="netz" points="160.8,91.7 155,90 160,91.7 166.9,93.3"/>
+<polygon class="netz" points="100.6,43.3 90.1,39.4 85.1,26.7 96.9,32.5"/>
+<polygon class="netz" points="185.2,92.9 179.9,96.5 187.1,103.1 193.1,96.1"/>
+<polygon class="netz" points="139,86.6 133,84.3 133.8,80.1 141.3,83.9"/>
+<polygon class="netz" points="144.7,88.8 139,86.6 141.3,83.9 148.4,87.4"/>
+<polygon class="netz" points="104.2,53.5 95,51.1 90.1,39.4 100.6,43.3"/>
+<polygon class="netz" points="133,84.3 127,82.2 126.2,76.5 133.8,80.1"/>
+<polygon class="netz" points="118.7,73.6 111.6,71.8 107.9,63 116.5,66.2"/>
+<polygon class="netz" points="150,90.7 144.7,88.8 148.4,87.4 155,90"/>
+<polygon class="netz" points="127,82.2 121,80.6 118.7,73.6 126.2,76.5"/>
+<polygon class="netz" points="107.9,63 100,61.8 95,51.1 104.2,53.5"/>
+<polygon class="netz" points="165.7,92.5 160.8,91.7 166.9,93.3 172.8,93.2"/>
+<polygon class="netz" points="154.6,92.3 150,90.7 155,90 160.8,91.7"/>
+<polygon class="netz" points="177.3,92 172.8,93.2 179.9,96.5 185.2,92.9"/>
+<polygon class="netz" points="121,80.6 115.3,79.8 111.6,71.8 118.7,73.6"/>
+<polygon class="netz" points="111.6,71.8 105,71.4 100,61.8 107.9,63"/>
+<polygon class="netz" points="136.8,90.2 132.3,88.9 133,84.3 139,86.6"/>
+<polygon class="netz" points="132.3,88.9 127.7,87.9 127,82.2 133,84.3"/>
+<polygon class="netz" points="141,91.6 136.8,90.2 139,86.6 144.7,88.8"/>
+<polygon class="netz" points="90.1,39.4 80.8,39.4 74.6,26 85.1,26.7"/>
+<polygon class="netz" points="95,51.1 86.9,51.6 80.8,39.4 90.1,39.4"/>
+<polygon class="netz" points="197.3,88.3 193.1,96.1 201,102.4 205.7,89.4"/>
+<polygon class="netz" points="127.7,87.9 123.2,87.2 121,80.6 127,82.2"/>
+<polygon class="netz" points="145,92.9 141,91.6 144.7,88.8 150,90.7"/>
+<polygon class="netz" points="115.3,79.8 110,79.9 105,71.4 111.6,71.8"/>
+<polygon class="netz" points="100,61.8 93.1,62.6 86.9,51.6 95,51.1"/>
+<polygon class="netz" points="158.5,93.4 154.6,92.3 160.8,91.7 165.7,92.5"/>
+<polygon class="netz" points="123.2,87.2 119,87 115.3,79.8 121,80.6"/>
+<polygon class="netz" points="169.5,92.6 165.7,92.5 172.8,93.2 177.3,92"/>
+<polygon class="netz" points="105,71.4 99.2,72.4 93.1,62.6 100,61.8"/>
+<polygon class="netz" points="148.5,94.2 145,92.9 150,90.7 154.6,92.3"/>
+<polygon class="netz" points="119,87 115,87.3 110,79.9 115.3,79.8"/>
+<polygon class="netz" points="188.9,88.8 185.2,92.9 193.1,96.1 197.3,88.3"/>
+<polygon class="netz" points="110,79.9 105.4,81 99.2,72.4 105,71.4"/>
+<polygon class="netz" points="134.5,94.4 131.5,93.8 132.3,88.9 136.8,90.2"/>
+<polygon class="netz" points="131.5,93.8 128.5,93.3 127.7,87.9 132.3,88.9"/>
+<polygon class="netz" points="137.4,95.2 134.5,94.4 136.8,90.2 141,91.6"/>
+<polygon class="netz" points="128.5,93.3 125.5,93.2 123.2,87.2 127.7,87.9"/>
+<polygon class="netz" points="151.4,95.4 148.5,94.2 154.6,92.3 158.5,93.4"/>
+<polygon class="netz" points="161.6,94.3 158.5,93.4 165.7,92.5 169.5,92.6"/>
+<polygon class="netz" points="140,96 137.4,95.2 141,91.6 145,92.9"/>
+<polygon class="netz" points="93.1,62.6 87.2,65.4 80.1,54.7 86.9,51.6"/>
+<polygon class="netz" points="125.5,93.2 122.6,93.2 119,87 123.2,87.2"/>
+<polygon class="netz" points="86.9,51.6 80.1,54.7 72.9,42.8 80.8,39.4"/>
+<polygon class="netz" points="115,87.3 111.5,88.3 105.4,81 110,79.9"/>
+<polygon class="netz" points="99.2,72.4 94.3,74.8 87.2,65.4 93.1,62.6"/>
+<polygon class="netz" points="180.5,90.4 177.3,92 185.2,92.9 188.9,88.8"/>
+<polygon class="netz" points="80.8,39.4 72.9,42.8 65.8,29.7 74.6,26"/>
+<polygon class="netz" points="142.3,96.9 140,96 145,92.9 148.5,94.2"/>
+<polygon class="netz" points="105.4,81 101.5,83 94.3,74.8 99.2,72.4"/>
+<polygon class="netz" points="122.6,93.2 120,93.7 115,87.3 119,87"/>
+<polygon class="netz" points="153.7,96.4 151.4,95.4 158.5,93.4 161.6,94.3"/>
+<polygon class="netz" points="111.5,88.3 108.6,89.9 101.5,83 105.4,81"/>
+<polygon class="netz" points="172,92.6 169.5,92.6 177.3,92 180.5,90.4"/>
+<polygon class="netz" points="120,93.7 117.7,94.4 111.5,88.3 115,87.3"/>
+<polygon class="netz" points="144.3,97.8 142.3,96.9 148.5,94.2 151.4,95.4"/>
+<polygon class="netz" points="130.8,98.5 129.2,98.4 128.5,93.3 131.5,93.8"/>
+<polygon class="netz" points="132.3,98.7 130.8,98.5 131.5,93.8 134.5,94.4"/>
+<polygon class="netz" points="129.2,98.4 127.7,98.4 125.5,93.2 128.5,93.3"/>
+<polygon class="netz" points="133.7,99.1 132.3,98.7 134.5,94.4 137.4,95.2"/>
+<polygon class="netz" points="163.6,95 161.6,94.3 169.5,92.6 172,92.6"/>
+<polygon class="netz" points="127.7,98.4 126.3,98.6 122.6,93.2 125.5,93.2"/>
+<polygon class="netz" points="135,99.5 133.7,99.1 137.4,95.2 140,96"/>
+<polygon class="netz" points="94.3,74.8 90.5,78.6 82.7,70 87.2,65.4"/>
+<polygon class="netz" points="117.7,94.4 115.7,95.5 108.6,89.9 111.5,88.3"/>
+<polygon class="netz" points="101.5,83 98.4,85.9 90.5,78.6 94.3,74.8"/>
+<polygon class="netz" points="87.2,65.4 82.7,70 74.8,60.3 80.1,54.7"/>
+<polygon class="netz" points="145.8,98.8 144.3,97.8 151.4,95.4 153.7,96.4"/>
+<polygon class="netz" points="126.3,98.6 125,98.9 120,93.7 122.6,93.2"/>
+<polygon class="netz" points="108.6,89.9 106.3,92 98.4,85.9 101.5,83"/>
+<polygon class="netz" points="136.2,99.9 135,99.5 140,96 142.3,96.9"/>
+<polygon class="netz" points="80.1,54.7 74.8,60.3 66.9,49.3 72.9,42.8"/>
+<polygon class="netz" points="155.2,97.5 153.7,96.4 161.6,94.3 163.6,95"/>
+<polygon class="netz" points="125,98.9 123.8,99.3 117.7,94.4 120,93.7"/>
+<polygon class="netz" points="137.1,100.5 136.2,99.9 142.3,96.9 144.3,97.8"/>
+<polygon class="netz" points="115.7,95.5 114.2,96.9 106.3,92 108.6,89.9"/>
+<polygon class="netz" points="123.8,99.3 122.9,99.9 115.7,95.5 117.7,94.4"/>
+<polygon class="netz" points="72.9,42.8 66.9,49.3 59,37.1 65.8,29.7"/>
+<polygon class="netz" points="146.8,99.8 145.8,98.8 153.7,96.4 155.2,97.5"/>
+<polygon class="netz" points="137.9,101 137.1,100.5 144.3,97.8 145.8,98.8"/>
+<polygon class="netz" points="106.3,92 104.8,94.7 96.4,89.7 98.4,85.9"/>
+<polygon class="netz" points="122.9,99.9 122.1,100.6 114.2,96.9 115.7,95.5"/>
+<polygon class="netz" points="98.4,85.9 96.4,89.7 88,83.6 90.5,78.6"/>
+<polygon class="netz" points="114.2,96.9 113.2,98.5 104.8,94.7 106.3,92"/>
+<polygon class="netz" points="199.4,81.8 197.3,88.3 205.7,89.4 208.1,78.4"/>
+<polygon class="netz" points="90.5,78.6 88,83.6 79.5,76.4 82.7,70"/>
+<polygon class="netz" points="130,103 130,103 129.2,98.4 130.8,98.5"/>
+<polygon class="netz" points="130,103 130,103 130.8,98.5 132.3,98.7"/>
+<polygon class="netz" points="130,103 130,103 127.7,98.4 129.2,98.4"/>
+<polygon class="netz" points="138.4,101.6 137.9,101 145.8,98.8 146.8,99.8"/>
+<polygon class="netz" points="130,103 130,103 132.3,98.7 133.7,99.1"/>
+<polygon class="netz" points="130,103 130,103 126.3,98.6 127.7,98.4"/>
+<polygon class="netz" points="190.7,85.5 188.9,88.8 197.3,88.3 199.4,81.8"/>
+<polygon class="netz" points="130,103 130,103 133.7,99.1 135,99.5"/>
+<polygon class="netz" points="130,103 130,103 125,98.9 126.3,98.6"/>
+<polygon class="netz" points="122.1,100.6 121.6,101.3 113.2,98.5 114.2,96.9"/>
+<polygon class="netz" points="182,89.2 180.5,90.4 188.9,88.8 190.7,85.5"/>
+<polygon class="netz" points="130,103 130,103 135,99.5 136.2,99.9"/>
+<polygon class="netz" points="173.4,92.7 172,92.6 180.5,90.4 182,89.2"/>
+<polygon class="netz" points="130,103 130,103 123.8,99.3 125,98.9"/>
+<polygon class="netz" points="164.7,95.9 163.6,95 172,92.6 173.4,92.7"/>
+<polygon class="netz" points="156,98.7 155.2,97.5 163.6,95 164.7,95.9"/>
+<polygon class="netz" points="82.7,70 79.5,76.4 71.1,68.2 74.8,60.3"/>
+<polygon class="netz" points="130,103 130,103 136.2,99.9 137.1,100.5"/>
+<polygon class="netz" points="130,103 130,103 122.9,99.9 123.8,99.3"/>
+<polygon class="netz" points="147.3,100.8 146.8,99.8 155.2,97.5 156,98.7"/>
+<polygon class="netz" points="130,103 130,103 137.1,100.5 137.9,101"/>
+<polygon class="netz" points="130,103 130,103 122.1,100.6 122.9,99.9"/>
+<polygon class="netz" points="138.7,102.3 138.4,101.6 146.8,99.8 147.3,100.8"/>
+<polygon class="netz" points="113.2,98.5 112.7,100.4 104,97.7 104.8,94.7"/>
+<polygon class="netz" points="130,103 130,103 137.9,101 138.4,101.6"/>
+<polygon class="netz" points="121.6,101.3 121.3,102.2 112.7,100.4 113.2,98.5"/>
+<polygon class="netz" points="130,103 130,103 121.6,101.3 122.1,100.6"/>
+<polygon class="netz" points="104.8,94.7 104,97.7 95.3,94.1 96.4,89.7"/>
+<polygon class="netz" points="130,103 130,103 138.4,101.6 138.7,102.3"/>
+<polygon class="netz" points="130,103 130,103 121.3,102.2 121.6,101.3"/>
+<polygon class="netz" points="74.8,60.3 71.1,68.2 62.7,58.9 66.9,49.3"/>
+<polygon class="netz" points="130,103 130,103 121.3,103 121.3,102.2"/>
+<polygon class="netz" points="130,103 130,103 138.7,102.3 138.7,102.9"/>
+<polygon class="netz" points="96.4,89.7 95.3,94.1 86.6,89.6 88,83.6"/>
+<polygon class="netz" points="121.3,102.2 121.3,103 112.7,102.3 112.7,100.4"/>
+<polygon class="netz" points="138.7,102.9 138.7,102.3 147.3,100.8 147.3,101.9"/>
+<polygon class="netz" points="130,103 130,103 121.6,103.9 121.3,103"/>
+<polygon class="netz" points="130,103 130,103 138.7,102.9 138.4,103.6"/>
+<polygon class="netz" points="130,103 130,103 122.1,104.7 121.6,103.9"/>
+<polygon class="netz" points="130,103 130,103 138.4,103.6 137.9,104.2"/>
+<polygon class="netz" points="112.7,100.4 112.7,102.3 104,100.9 104,97.7"/>
+<polygon class="netz" points="147.3,101.9 147.3,100.8 156,98.7 156,100"/>
+<polygon class="netz" points="88,83.6 86.6,89.6 78,84.4 79.5,76.4"/>
+<polygon class="netz" points="130,103 130,103 122.9,105.4 122.1,104.7"/>
+<polygon class="netz" points="130,103 130,103 137.9,104.2 137.1,104.9"/>
+<polygon class="netz" points="66.9,49.3 62.7,58.9 54.3,48.6 59,37.1"/>
+<polygon class="netz" points="121.3,103 121.6,103.9 113.2,104.3 112.7,102.3"/>
+<polygon class="netz" points="130,103 130,103 123.8,106.1 122.9,105.4"/>
+<polygon class="netz" points="130,103 130,103 137.1,104.9 136.2,105.5"/>
+<polygon class="netz" points="138.4,103.6 138.7,102.9 147.3,101.9 146.8,103.1"/>
+<polygon class="netz" points="130,103 130,103 125,106.6 123.8,106.1"/>
+<polygon class="netz" points="104,97.7 104,100.9 95.3,99 95.3,94.1"/>
+<polygon class="netz" points="156,100 156,98.7 164.7,95.9 164.7,97.1"/>
+<polygon class="netz" points="130,103 130,103 136.2,105.5 135,106"/>
+<polygon class="netz" points="130,103 130,103 126.3,106.9 125,106.6"/>
+<polygon class="netz" points="130,103 130,103 135,106 133.7,106.5"/>
+<polygon class="netz" points="130,103 130,103 127.7,107.2 126.3,106.9"/>
+<polygon class="netz" points="130,103 130,103 133.7,106.5 132.3,106.9"/>
+<polygon class="netz" points="130,103 130,103 129.2,107.2 127.7,107.2"/>
+<polygon class="netz" points="130,103 130,103 132.3,106.9 130.8,107.1"/>
+<polygon class="netz" points="79.5,76.4 78,84.4 69.3,78.4 71.1,68.2"/>
+<polygon class="netz" points="130,103 130,103 130.8,107.1 129.2,107.2"/>
+<polygon class="netz" points="121.6,103.9 122.1,104.7 114.2,106.1 113.2,104.3"/>
+<polygon class="netz" points="112.7,102.3 113.2,104.3 104.8,104.3 104,100.9"/>
+<polygon class="netz" points="137.9,104.2 138.4,103.6 146.8,103.1 145.8,104.3"/>
+<polygon class="netz" points="95.3,94.1 95.3,99 86.6,96.5 86.6,89.6"/>
+<polygon class="netz" points="164.7,97.1 164.7,95.9 173.4,92.7 173.4,93.4"/>
+<polygon class="netz" points="146.8,103.1 147.3,101.9 156,100 155.2,101.4"/>
+<polygon class="netz" points="122.1,104.7 122.9,105.4 115.7,107.8 114.2,106.1"/>
+<polygon class="netz" points="71.1,68.2 69.3,78.4 60.6,71.8 62.7,58.9"/>
+<polygon class="netz" points="137.1,104.9 137.9,104.2 145.8,104.3 144.3,105.5"/>
+<polygon class="netz" points="104,100.9 104.8,104.3 96.4,104.1 95.3,99"/>
+<polygon class="netz" points="86.6,89.6 86.6,96.5 78,93.7 78,84.4"/>
+<polygon class="netz" points="173.4,93.4 173.4,92.7 182,89.2 182,89"/>
+<polygon class="netz" points="113.2,104.3 114.2,106.1 106.3,107.5 104.8,104.3"/>
+<polygon class="netz" points="122.9,105.4 123.8,106.1 117.7,109.2 115.7,107.8"/>
+<polygon class="netz" points="136.2,105.5 137.1,104.9 144.3,105.5 142.3,106.7"/>
+<polygon class="netz" points="155.2,101.4 156,100 164.7,97.1 163.6,98.7"/>
+<polygon class="netz" points="145.8,104.3 146.8,103.1 155.2,101.4 153.7,103.1"/>
+<polygon class="netz" points="123.8,106.1 125,106.6 120,110.3 117.7,109.2"/>
+<polygon class="netz" points="95.3,99 96.4,104.1 88,103.8 86.6,96.5"/>
+<polygon class="netz" points="78,84.4 78,93.7 69.3,90.8 69.3,78.4"/>
+<polygon class="netz" points="182,89 182,89.2 190.7,85.5 190.7,83.7"/>
+<polygon class="netz" points="135,106 136.2,105.5 142.3,106.7 140,107.9"/>
+<polygon class="netz" points="62.7,58.9 60.6,71.8 51.9,64.6 54.3,48.6"/>
+<polygon class="netz" points="114.2,106.1 115.7,107.8 108.6,110.3 106.3,107.5"/>
+<polygon class="netz" points="125,106.6 126.3,106.9 122.6,110.9 120,110.3"/>
+<polygon class="netz" points="104.8,104.3 106.3,107.5 98.4,109 96.4,104.1"/>
+<polygon class="netz" points="133.7,106.5 135,106 140,107.9 137.4,109"/>
+<polygon class="netz" points="126.3,106.9 127.7,107.2 125.5,111.2 122.6,110.9"/>
+<polygon class="netz" points="132.3,106.9 133.7,106.5 137.4,109 134.5,110"/>
+<polygon class="netz" points="127.7,107.2 129.2,107.2 128.5,111.1 125.5,111.2"/>
+<polygon class="netz" points="130.8,107.1 132.3,106.9 134.5,110 131.5,110.7"/>
+<polygon class="netz" points="129.2,107.2 130.8,107.1 131.5,110.7 128.5,111.1"/>
+<polygon class="netz" points="86.6,96.5 88,103.8 79.5,103.9 78,93.7"/>
+<polygon class="netz" points="144.3,105.5 145.8,104.3 153.7,103.1 151.4,104.9"/>
+<polygon class="netz" points="163.6,98.7 164.7,97.1 173.4,93.4 172,94.8"/>
+<polygon class="netz" points="69.3,78.4 69.3,90.8 60.6,87.9 60.6,71.8"/>
+<polygon class="netz" points="190.7,83.7 190.7,85.5 199.4,81.8 199.4,77.9"/>
+<polygon class="netz" points="115.7,107.8 117.7,109.2 111.5,112.7 108.6,110.3"/>
+<polygon class="netz" points="96.4,104.1 98.4,109 90.5,111 88,103.8"/>
+<polygon class="netz" points="153.7,103.1 155.2,101.4 163.6,98.7 161.6,100.6"/>
+<polygon class="netz" points="106.3,107.5 108.6,110.3 101.5,113.4 98.4,109"/>
+<polygon class="netz" points="78,93.7 79.5,103.9 71.1,104.6 69.3,90.8"/>
+<polygon class="netz" points="117.7,109.2 120,110.3 115,114.3 111.5,112.7"/>
+<polygon class="netz" points="142.3,106.7 144.3,105.5 151.4,104.9 148.5,106.8"/>
+<polygon class="netz" points="199.4,77.9 199.4,81.8 208.1,78.4 208.1,71.4"/>
+<polygon class="netz" points="60.6,71.8 60.6,87.9 51.9,85.3 51.9,64.6"/>
+<polygon class="netz" points="88,103.8 90.5,111 82.7,114.1 79.5,103.9"/>
+<polygon class="netz" points="172,94.8 173.4,93.4 182,89 180.5,89.9"/>
+<polygon class="netz" points="120,110.3 122.6,110.9 119,115.3 115,114.3"/>
+<polygon class="netz" points="69.3,90.8 71.1,104.6 62.7,106.4 60.6,87.9"/>
+<polygon class="netz" points="140,107.9 142.3,106.7 148.5,106.8 145,108.7"/>
+<polygon class="netz" points="108.6,110.3 111.5,112.7 105.4,116.9 101.5,113.4"/>
+<polygon class="netz" points="98.4,109 101.5,113.4 94.3,117.4 90.5,111"/>
+<polygon class="netz" points="151.4,104.9 153.7,103.1 161.6,100.6 158.5,102.9"/>
+<polygon class="netz" points="122.6,110.9 125.5,111.2 123.2,115.5 119,115.3"/>
+<polygon class="netz" points="79.5,103.9 82.7,114.1 74.8,118.7 71.1,104.6"/>
+<polygon class="netz" points="60.6,87.9 62.7,106.4 54.3,109.7 51.9,85.3"/>
+<polygon class="netz" points="137.4,109 140,107.9 145,108.7 141,110.6"/>
+<polygon class="netz" points="161.6,100.6 163.6,98.7 172,94.8 169.5,97"/>
+<polygon class="netz" points="125.5,111.2 128.5,111.1 127.7,115 123.2,115.5"/>
+<polygon class="netz" points="134.5,110 137.4,109 141,110.6 136.8,112.4"/>
+<polygon class="netz" points="128.5,111.1 131.5,110.7 132.3,113.9 127.7,115"/>
+<polygon class="netz" points="71.1,104.6 74.8,118.7 66.9,125.6 62.7,106.4"/>
+<polygon class="netz" points="111.5,112.7 115,114.3 110,119.3 105.4,116.9"/>
+<polygon class="netz" points="131.5,110.7 134.5,110 136.8,112.4 132.3,113.9"/>
+<polygon class="netz" points="62.7,106.4 66.9,125.6 59,135.5 54.3,109.7"/>
+<polygon class="netz" points="90.5,111 94.3,117.4 87.2,123.2 82.7,114.1"/>
+<polygon class="netz" points="101.5,113.4 105.4,116.9 99.2,122.5 94.3,117.4"/>
+<polygon class="netz" points="66.9,125.6 72.9,143.1 65.8,159.2 59,135.5"/>
+<polygon class="netz" points="180.5,89.9 182,89 190.7,83.7 188.9,84"/>
+<polygon class="netz" points="148.5,106.8 151.4,104.9 158.5,102.9 154.6,105.6"/>
+<polygon class="netz" points="82.7,114.1 87.2,123.2 80.1,131.4 74.8,118.7"/>
+<polygon class="netz" points="115,114.3 119,115.3 115.3,120.4 110,119.3"/>
+<polygon class="netz" points="74.8,118.7 80.1,131.4 72.9,143.1 66.9,125.6"/>
+<polygon class="netz" points="72.9,143.1 80.8,156.3 74.6,177.1 65.8,159.2"/>
+<polygon class="netz" points="94.3,117.4 99.2,122.5 93.1,130.3 87.2,123.2"/>
+<polygon class="netz" points="105.4,116.9 110,119.3 105,125.7 99.2,122.5"/>
+<polygon class="netz" points="158.5,102.9 161.6,100.6 169.5,97 165.7,99.8"/>
+<polygon class="netz" points="145,108.7 148.5,106.8 154.6,105.6 150,108.4"/>
+<polygon class="netz" points="169.5,97 172,94.8 180.5,89.9 177.3,92.1"/>
+<polygon class="netz" points="119,115.3 123.2,115.5 121,120.2 115.3,120.4"/>
+<polygon class="netz" points="80.1,131.4 86.9,141.2 80.8,156.3 72.9,143.1"/>
+<polygon class="netz" points="87.2,123.2 93.1,130.3 86.9,141.2 80.1,131.4"/>
+<polygon class="netz" points="188.9,84 190.7,83.7 199.4,77.9 197.3,77"/>
+<polygon class="netz" points="80.8,156.3 90.1,163.3 85.1,186 74.6,177.1"/>
+<polygon class="netz" points="123.2,115.5 127.7,115 127,119 121,120.2"/>
+<polygon class="netz" points="141,110.6 145,108.7 150,108.4 144.7,111.4"/>
+<polygon class="netz" points="127.7,115 132.3,113.9 133,116.9 127,119"/>
+<polygon class="netz" points="110,119.3 115.3,120.4 111.6,126.8 105,125.7"/>
+<polygon class="netz" points="99.2,122.5 105,125.7 100,134.5 93.1,130.3"/>
+<polygon class="netz" points="136.8,112.4 141,110.6 144.7,111.4 139,114.3"/>
+<polygon class="netz" points="132.3,113.9 136.8,112.4 139,114.3 133,116.9"/>
+<polygon class="netz" points="154.6,105.6 158.5,102.9 165.7,99.8 160.8,103.2"/>
+<polygon class="netz" points="86.9,141.2 95,146.6 90.1,163.3 80.8,156.3"/>
+<polygon class="netz" points="93.1,130.3 100,134.5 95,146.6 86.9,141.2"/>
+<polygon class="netz" points="115.3,120.4 121,120.2 118.7,126 111.6,126.8"/>
+<polygon class="netz" points="177.3,92.1 180.5,89.9 188.9,84 185.2,86.1"/>
+<polygon class="netz" points="165.7,99.8 169.5,97 177.3,92.1 172.8,95.4"/>
+<polygon class="netz" points="197.3,77 199.4,77.9 208.1,71.4 205.7,68.9"/>
+<polygon class="netz" points="105,125.7 111.6,126.8 107.9,135.5 100,134.5"/>
+<polygon class="netz" points="90.1,163.3 100.6,163.2 96.9,184.9 85.1,186"/>
+<polygon class="netz" points="150,108.4 154.6,105.6 160.8,103.2 155,107"/>
+<polygon class="netz" points="121,120.2 127,119 126.2,123.5 118.7,126"/>
+<polygon class="netz" points="100,134.5 107.9,135.5 104.2,147.2 95,146.6"/>
+<polygon class="netz" points="95,146.6 104.2,147.2 100.6,163.2 90.1,163.3"/>
+<polygon class="netz" points="144.7,111.4 150,108.4 155,107 148.4,111.3"/>
+<polygon class="netz" points="127,119 133,116.9 133.8,119.9 126.2,123.5"/>
+<polygon class="netz" points="111.6,126.8 118.7,126 116.5,133.4 107.9,135.5"/>
+<polygon class="netz" points="133,116.9 139,114.3 141.3,115.6 133.8,119.9"/>
+<polygon class="netz" points="139,114.3 144.7,111.4 148.4,111.3 141.3,115.6"/>
+<polygon class="netz" points="160.8,103.2 165.7,99.8 172.8,95.4 166.9,99.6"/>
+<polygon class="netz" points="185.2,86.1 188.9,84 197.3,77 193.1,78.8"/>
+<polygon class="netz" points="172.8,95.4 177.3,92.1 185.2,86.1 179.9,89.7"/>
+<polygon class="netz" points="118.7,126 126.2,123.5 125.4,129 116.5,133.4"/>
+<polygon class="netz" points="107.9,135.5 116.5,133.4 114.2,143.4 104.2,147.2"/>
+<polygon class="netz" points="100.6,163.2 112,156.7 109.7,174.6 96.9,184.9"/>
+<polygon class="netz" points="155,107 160.8,103.2 166.9,99.6 160,104.6"/>
+<polygon class="netz" points="104.2,147.2 114.2,143.4 112,156.7 100.6,163.2"/>
+<polygon class="netz" points="126.2,123.5 133.8,119.9 134.6,123.1 125.4,129"/>
+<polygon class="netz" points="148.4,111.3 155,107 160,104.6 152.1,110.3"/>
+<polygon class="netz" points="133.8,119.9 141.3,115.6 143.5,116.7 134.6,123.1"/>
+<polygon class="netz" points="116.5,133.4 125.4,129 124.7,136.1 114.2,143.4"/>
+<polygon class="netz" points="141.3,115.6 148.4,111.3 152.1,110.3 143.5,116.7"/>
+<polygon class="netz" points="193.1,78.8 197.3,77 205.7,68.9 201,70.3"/>
+<polygon class="netz" points="166.9,99.6 172.8,95.4 179.9,89.7 173.1,94.7"/>
+<polygon class="netz" points="179.9,89.7 185.2,86.1 193.1,78.8 187.1,82.8"/>
+<polygon class="netz" points="114.2,143.4 124.7,136.1 123.9,145.5 112,156.7"/>
+<polygon class="netz" points="125.4,129 134.6,123.1 135.3,127.1 124.7,136.1"/>
+<polygon class="netz" points="160,104.6 166.9,99.6 173.1,94.7 165,101"/>
+<polygon class="netz" points="112,156.7 123.9,145.5 123.2,157.9 109.7,174.6"/>
+<polygon class="netz" points="134.6,123.1 143.5,116.7 145.8,117.6 135.3,127.1"/>
+<polygon class="netz" points="152.1,110.3 160,104.6 165,101 155.8,108.7"/>
+<polygon class="netz" points="143.5,116.7 152.1,110.3 155.8,108.7 145.8,117.6"/>
+<polygon class="netz" points="173.1,94.7 179.9,89.7 187.1,82.8 179.2,88.7"/>
+<polygon class="netz" points="124.7,136.1 135.3,127.1 136.1,132 123.9,145.5"/>
+<polygon class="netz" points="187.1,82.8 193.1,78.8 201,70.3 194.2,74.6"/>
+<polygon class="netz" points="123.9,145.5 136.1,132 136.8,138.5 123.2,157.9"/>
+<polygon class="netz" points="135.3,127.1 145.8,117.6 148,118.5 136.1,132"/>
+<polygon class="netz" points="165,101 173.1,94.7 179.2,88.7 169.9,96.5"/>
+<polygon class="netz" points="145.8,117.6 155.8,108.7 159.4,106.4 148,118.5"/>
+<polygon class="netz" points="155.8,108.7 165,101 169.9,96.5 159.4,106.4"/>
+<polygon class="netz" points="179.2,88.7 187.1,82.8 194.2,74.6 185.4,81.4"/>
+<polygon class="netz" points="136.1,132 148,118.5 150.3,119.7 136.8,138.5"/>
+<polygon class="netz" points="169.9,96.5 179.2,88.7 185.4,81.4 174.9,90.9"/>
+<polygon class="netz" points="148,118.5 159.4,106.4 163.1,103.5 150.3,119.7"/>
+<polygon class="netz" points="159.4,106.4 169.9,96.5 174.9,90.9 163.1,103.5"/>
+<circle class="punkt kupfer" cx="130" cy="103" r="4"/>
+</svg>
+</div>
+            <figcaption>Abb. 3: Links $x^2 + y^4$, rechts $x^2 - y^4$. Beide
+              sind in $x$-Richtung gleich gekrümmt und in $y$-Richtung im
+              Ursprung flach (Krümmung null). Erst die vierte Potenz entscheidet:
+              links ein Minimum, dessen Mulde in $y$-Richtung sehr flach
+              ausläuft, rechts ein Sattel.</figcaption>
+          </figure>
+
+          <div class="alltag" data-symbole='{"m": "Masse", "x_0": "Gleichgewichtslage", "V": "Potential bzw. potentielle Energie", "Δ": "Laplace-Operator"}'>
+            <span class="titel">In der Physik: Stabilität und kleine Schwingungen</span>
+            <p>Gleichgewichtslagen eines Teilchens im Potential $V$ sind
+              kritische Punkte, $\vec F = -\nabla V = 0$. Nahe einer solchen
+              Lage $x_0$ ist $V \approx V(x_0) + \tfrac12 h^{\mathsf T}Hh$ mit
+              $H = HV(x_0)$, und die Bewegungsgleichung wird linear:
+              $m\ddot h = -Hh$. Entlang der Eigenvektoren von $H$ schwingt das
+              Teilchen mit $\omega_j = \sqrt{\lambda_j/m}$; ein negativer
+              Eigenwert bedeutet exponentielles Weglaufen. Stabil ist die Lage
+              also, wenn $H$ positiv definit ist
+              (<a href="../schwingungen-wellen/gekoppelte-schwingungen.html">gekoppelte
+              Schwingungen</a>).</p>
+            <p>Daraus folgt ein überraschendes Verbot. Im ladungsfreien Raum
+              erfüllt das elektrostatische Potential $\Delta V = 0$, die Spur
+              der Hesse-Matrix ist null. Ihre Eigenwerte können dann nicht alle
+              positiv sein: Mit statischen Feldern lässt sich keine Ladung
+              stabil festhalten (<strong>Earnshaw-Theorem</strong>, Aufgabe&nbsp;5).
+              Die Paul-Falle umgeht das mit einem Sattelpotential, das schnell
+              umgepolt wird. Rotierende Systeme sind eine Ausnahme der anderen
+              Art: Die Lagrange-Punkte L4 und L5 sind Maxima des effektiven
+              Potentials und trotzdem stabil, weil die Corioliskraft das
+              Wegrollen umlenkt, sofern der kleinere Körper weniger als etwa
+              4&nbsp;% der Gesamtmasse hat (Sonne–Jupiter, Erde–Mond)
+              (<a href="../mechanik/scheinkraefte.html">Scheinkräfte</a>).</p>
+          </div>
+
+          <h3 id="global">Globale Extrema</h3>
+
+          <p>Ein lokales Minimum ist nicht automatisch das kleinste. Auf einer
+            kompakten Menge $K$ nimmt eine stetige Funktion ihr Maximum und
+            Minimum an (<a href="metrische-raeume.html#kompaktheit">Kompaktheit</a>).
+            Das Rezept: kritische Punkte im Inneren bestimmen, das Verhalten auf
+            dem Rand untersuchen (oft eine Nebenbedingung, siehe unten), alle
+            Kandidaten vergleichen. Auf nicht kompakten Mengen braucht man ein
+            Zusatzargument, etwa $f \to \infty$ für $\|x\| \to \infty$.
+            Anders als in einer Variablen muss zwischen zwei strikten lokalen
+            Maxima kein Minimum liegen; ein Sattel dazwischen genügt, wie die Landschaft mit Pass in
+            <a href="mehrdim-ableitung.html#richtung">Abb. 1 der Differentialrechnung</a> zeigt.</p>
+
+          <h2 id="lagrange">Extrema unter Nebenbedingungen</h2>
+
+          <p>Gesucht sind Extrema von $f$ auf
+            $M = \{x \in G : g(x) = c\}$ mit $g\colon G \to \mathbb R^m$,
+            $m \lt d$. Damit $M$ eine glatte $(d - m)$-dimensionale Fläche ist,
+            verlangt man, dass $c$ ein <strong>regulärer Wert</strong> ist: An
+            jedem Punkt von $M$ hat $Jg$ den vollen Rang $m$, die Gradienten
+            $\nabla g_1, \dots, \nabla g_m$ sind linear unabhängig. Dann ist der
+            <strong>Tangentialraum</strong> $T_{x_0}M$ (alle Geschwindigkeiten
+            $\dot\gamma(0)$ von Kurven $\gamma$ in $M$ durch $x_0$) gleich
+            $\ker Jg(x_0)$, und der <strong>Normalenraum</strong>
+            $N_{x_0}M = (T_{x_0}M)^\perp$ wird von den Gradienten
+            $\nabla g_j(x_0)$ aufgespannt. Diese Aussagen folgen aus dem Satz
+            über implizite Funktionen.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Lagrange-Multiplikatoren)</span>
+            <p>Seien $f \in C^1(G)$, $g \in C^1(G, \mathbb R^m)$, $c$ ein
+              regulärer Wert von $g$ und $M = g^{-1}(c)$. Hat $f$ in $x_0$ ein
+              lokales Extremum auf $M$, so steht $\nabla f(x_0)$ senkrecht auf
+              $T_{x_0}M$, und es gibt Zahlen $\lambda_1, \dots, \lambda_m$ mit
+              $$ \nabla f(x_0) = \sum_{j=1}^m \lambda_j\,\nabla g_j(x_0) . $$</p>
+          </div>
+
+          <p>Beweis: Ist $\gamma$ eine Kurve in $M$ mit $\gamma(0) = x_0$, hat
+            $f \circ \gamma$ in $0$ ein lokales Extremum, also ist
+            $0 = (f \circ \gamma)'(0) = \nabla f(x_0) \cdot \dot\gamma(0)$. Da
+            jeder Tangentialvektor so entsteht, liegt $\nabla f(x_0)$ im
+            Normalenraum, und der wird von den $\nabla g_j(x_0)$ aufgespannt.
+            Praktisch löst man das System aus $d$ Gleichungen
+            $\nabla f = \sum_j \lambda_j \nabla g_j$ und $m$ Gleichungen
+            $g = c$ nach den $d + m$ Unbekannten $x, \lambda$. Der Satz liefert
+            nur Kandidaten; ob ein Extremum vorliegt, klärt man meist über
+            Kompaktheit und Vergleich der Funktionswerte.</p>
+
+          <p>Beispiel (wie im Modell auf „Verstehen“): $f(x, y) = x^2 - y^2 + x$
+            auf dem Einheitskreis, $g = x^2 + y^2 = 1$. Die Gleichungen
+            $(2x + 1, -2y) = \lambda(2x, 2y)$ verlangen $y = 0$ oder
+            $\lambda = -1$. Aus $y = 0$ folgen $(1, 0)$ mit $f = 2$ und
+            $(-1, 0)$ mit $f = 0$; aus $\lambda = -1$ folgt $x = -\tfrac14$,
+            $y = \pm\tfrac{\sqrt{15}}{4}$ mit $f = -\tfrac98$. Der Kreis ist
+            kompakt, also ist $2$ das Maximum und $-\tfrac98$ das Minimum;
+            $(-1, 0)$ ist ein lokales Maximum auf dem Kreis. Dabei hat $f$ auf
+            der ganzen Ebene kein einziges Extremum, nur einen Sattel in
+            $(-\tfrac12, 0)$.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 420 352" role="img"
+     aria-label="Höhenlinien der Funktion x hoch 2 minus y hoch 2 plus x, dazu der rote Einheitskreis. An vier Punkten berührt der Kreis eine blaue Höhenlinie; dort zeigen der blaue Gradient von f und der graue Gradient der Kreisgleichung in dieselbe oder die entgegengesetzte Richtung. Innen liegt der Sattel von f.">
+<rect class="kurve schwach" fill="none" x="12" y="12" width="396" height="328.1"/>
+<polyline class="kurve schwach" points="86.3,340.1 91.2,338.1 105.1,333.3 120.9,329.2 132.8,327.1 142.7,326.1 152.6,325.7 164.5,326.1 172.4,326.9 188.2,329.7 202.1,333.4 220.6,340.1"/>
+<polyline class="kurve schwach" points="220.6,12 204.1,18.1 188.2,22.4 181,23.9 172.4,25.2 164.5,26 156.5,26.4 150.6,26.4 136.7,25.5 125.8,23.9 118.9,22.5 105.1,18.8 96.6,16 86.3,12"/>
+<polyline class="kurve schwach" points="303.2,340.1 281.3,320.3 253.6,296.5 233.8,280.6 223.9,273.2 214,266.3 198.1,256.5 191.7,253.1 182.3,248.9 174.4,246.2 168.4,244.6 162.5,243.6 154.6,243 146.6,243.3 142.7,243.8 136.7,245 129.3,247.2 122.9,249.6 115.2,253.1 107,257.5 99.1,262.2 83.4,272.9 62.8,288.7 37.7,309.7 12,332.5"/>
+<polyline class="kurve schwach" points="303.2,12 281.3,31.8 251.6,57.3 228.8,75.3 214,85.8 200.1,94.5 191.7,99 184.3,102.4 177.6,104.9 170.9,106.9 164.5,108.2 156.5,109.1 150.6,109.1 142.7,108.3 136.7,107.1 129.3,104.9 122.9,102.5 115.2,99 107,94.6 99.1,89.9 81.3,77.7 62.8,63.4 37.7,42.4 12,19.6"/>
+<polyline class="kurve schwach" points="354.3,340.1 334.7,315.5 314.9,288.5 302,269 296,259.1 290.5,249.2 283.6,235.4 279.3,225.1 275.3,213.8 272.6,203.7 271,195.8 270.4,191.9 269.4,180 269.5,170.1 270.4,160.2 273.6,144.4 275.9,136.5 280.2,124.7 283.6,116.8 288.4,106.9 296,93 301.1,84.6 314.9,63.6 330.9,41.6 354.3,12"/>
+<polyline class="kurve schwach" points="12,95.1 16.4,102.9 24.1,118.7 28.2,128.6 31.6,138.5 33.8,146.4 35.8,156 37.1,166.2 37.5,174.1 37.1,185.9 35.8,196.2 33.8,205.7 31.6,213.6 28.2,223.5 23.9,233.9 16.4,249.2 12,257.1"/>
+<polyline class="kurve schwach" points="372.6,340.1 354.5,315.1 341,294.7 333.7,282.8 325.9,269 317,251.2 313.5,243.3 308.9,231.4 304,215.6 301,201.8 299.8,193.8 298.8,180 298.8,172.1 299.6,160.2 301,150.4 302.6,142.5 305,132.9 308.2,122.7 315.2,104.9 319.8,95 324.8,85.2 333.7,69.3 338.5,61.4 350,43.6 356.8,33.7 372.6,12"/>
+<polyline class="kurve schwach" points="408,328.4 395.5,306.5 386.4,288.7 380.9,276.9 376.7,267 370.1,249.2 364.4,230.1 360.8,213.6 358.5,197.3 357.7,187.9 357.4,180 357.7,164.2 359.8,144.4 362.8,128.6 365.8,116.8 368.8,106.9 375.9,87.1 384.2,68 394.1,48.2 408,23.7"/>
+<polyline class="kurve schwach" points="317.5,340.1 156.5,179 155.2,178 154.6,176.7 152.6,176.4 151.7,178 150.6,178.7 149.6,180 12,317.5"/>
+<polyline class="kurve schwach" points="317.5,12 156.5,173.1 155.2,174.1 154.6,175.4 152.6,175.7 151.7,174.1 150.6,173.4 149.6,172.1 12,34.6"/>
+<polyline class="kurve blau duenn" points="28.1,340.1 47.6,325.7 67.4,312.4 81.3,304.1 97.1,295.9 109,290.8 122.9,286.2 128.8,284.7 136.7,283.2 142.7,282.4 150.6,281.9 160.5,282.1 168.4,282.9 180.3,285.2 192.1,288.7 202.1,292.5 208,295.1 226.3,304.5 243.7,315.1 263.5,328.7 278.8,340.1"/>
+<polyline class="kurve blau duenn" points="278.8,12 262.8,23.9 241.7,38.3 226.3,47.6 210,56.1 194.2,62.7 182.3,66.4 174.4,68.2 168.4,69.2 156.5,70.2 150.6,70.2 140.7,69.5 128.8,67.4 121,65.4 113,62.8 99.9,57.5 84.1,49.6 67.4,39.7 47.6,26.4 28.1,12"/>
+<polyline class="kurve blau duenn" points="327,340.1 295.1,306 269,276.9 247.6,251.4 235.4,235.4 228.5,225.5 222.4,215.6 219.2,209.7 215.9,202.6 213.3,195.8 211.2,187.9 210.5,184 210,178 210.1,172.1 211.2,164.2 213.3,156.3 215.9,149.5 218.2,144.4 222.4,136.5 228.5,126.6 234,118.7 247.6,100.7 267.3,77.2 295.1,46.1 327,12"/>
+<polyline class="kurve blau duenn" points="12,46.4 30.9,67.3 53,93 67.1,110.8 78.3,126.6 85.3,138 89.6,146.4 92.1,152.3 95.2,162.1 96.6,170.1 96.9,176.1 96.6,182 95.2,190 92.1,199.8 89.6,205.7 85.3,214.1 78.3,225.5 71.5,235.4 65.6,243.3 53,259.1 30.9,284.8 12,305.7"/>
+<polyline class="kurve blau duenn" points="389.5,340.1 374.3,317.5 359.3,292.7 348.8,272.9 343.2,261.1 339,251.2 335.2,241.3 331.9,231.4 329.6,223.5 327.2,213.6 324.5,197.8 323.4,185.9 323.1,176.1 323.4,166.2 324.5,154.3 327.2,138.5 329.6,128.6 331.9,120.7 335.2,110.8 339,100.9 345,87.1 348.8,79.2 359.3,59.4 374.3,34.6 389.5,12"/>
+<polyline class="kurve kupfer" points="323.1,176.1 323,170.1 322.5,164.2 320.7,152.5 317.6,141.1 313.4,130 308,119.5 304.9,114.4 297.9,104.9 294.1,100.3 290,96.1 281.2,88.1 271.6,81.2 261.4,75.2 250.5,70.4 239.3,66.8 227.7,64.3 221.8,63.5 210,62.9 198.2,63.5 192.3,64.3 180.7,66.8 169.5,70.4 158.6,75.2 148.4,81.2 138.8,88.1 130,96.1 125.9,100.3 122.1,104.9 115.1,114.4 112,119.5 106.6,130 102.4,141.1 99.3,152.5 97.5,164.2 97,170.1 96.9,176.1 97.5,187.9 99.3,199.6 102.4,211 106.6,222.1 112,232.6 115.1,237.7 122.1,247.3 130,256.1 138.8,264 148.4,270.9 158.6,276.9 169.5,281.7 175,283.7 180.7,285.3 192.3,287.8 198.2,288.6 210,289.2 221.8,288.6 227.7,287.8 239.3,285.3 245,283.7 250.5,281.7 261.4,276.9 271.6,270.9 281.2,264 290,256.1 297.9,247.3 304.9,237.7 308,232.6 313.4,222.1 317.6,211 320.7,199.6 322.5,187.9 323.1,176.1"/>
+<circle class="punkt" cx="153.4" cy="176.1" r="3"/>
+<text class="klein halo" x="153.4" y="192.1" text-anchor="middle">Sattel</text>
+<g class="pfeil duenn"><line x1="323.1" y1="176.1" x2="349.1" y2="176.1"/><polygon points="357.1,176.1 349.1,172.5 349.1,179.7"/></g>
+<g class="pfeil blau"><line x1="323.1" y1="176.1" x2="366.1" y2="176.1"/><polygon points="374.1,176.1 366.1,172.5 366.1,179.7"/></g>
+<circle class="punkt kupfer" cx="323.1" cy="176.1" r="4"/>
+<text class="kupfer klein halo" x="323.1" y="146.1" text-anchor="middle">Maximum, f = 2</text>
+<g class="pfeil duenn"><line x1="96.9" y1="176.1" x2="70.9" y2="176.1"/><polygon points="62.9,176.1 70.9,179.7 70.9,172.5"/></g>
+<g class="pfeil blau"><line x1="96.9" y1="176.1" x2="87.9" y2="176.1"/><polygon points="79.9,176.1 87.9,179.7 87.9,172.5"/></g>
+<circle class="punkt kupfer" cx="96.9" cy="176.1" r="4"/>
+<text class="kupfer klein halo" x="92.9" y="146.1" text-anchor="middle">lokales Max.</text>
+<g class="pfeil duenn"><line x1="181.7" y1="66.5" x2="175.2" y2="41.4"/><polygon points="173.2,33.6 171.7,42.3 178.7,40.5"/></g>
+<g class="pfeil blau"><line x1="181.7" y1="66.5" x2="188.2" y2="91.6"/><polygon points="190.2,99.4 191.7,90.7 184.7,92.5"/></g>
+<circle class="punkt kupfer" cx="181.7" cy="66.5" r="4"/>
+<text class="kupfer klein halo" x="191.7" y="56.5" text-anchor="start">Minimum</text>
+<g class="pfeil duenn"><line x1="181.7" y1="285.6" x2="175.2" y2="310.7"/><polygon points="173.2,318.5 178.7,311.6 171.7,309.8"/></g>
+<g class="pfeil blau"><line x1="181.7" y1="285.6" x2="188.2" y2="260.5"/><polygon points="190.2,252.7 184.7,259.6 191.7,261.4"/></g>
+<circle class="punkt kupfer" cx="181.7" cy="285.6" r="4"/>
+<text class="kupfer klein halo" x="191.7" y="305.6" text-anchor="start">Minimum</text>
+<text class="kupfer klein halo" x="300.5" y="276.6" text-anchor="start">Kreis g = 1</text>
+<text class="blau klein halo" x="353.1" y="192.1" text-anchor="middle">∇f</text>
+</svg>
+            <figcaption>Abb. 4: Höhenlinien von $f = x^2 - y^2 + x$ und der
+              Einheitskreis. An den vier kritischen Punkten auf dem Kreis
+              berührt er eine Höhenlinie, und $\nabla f$ (blau) ist parallel zu
+              $\nabla g$ (grau). Der Sattel von $f$ (Kreuzung der Linien) liegt
+              innerhalb des Kreises.</figcaption>
+          </figure>
+
+          <div class="alltag" data-symbole='{"F": "bester Wert von f unter der Bedingung g = c", "c": "Wert der Nebenbedingung"}'>
+            <span class="titel">Was der Multiplikator bedeutet</span>
+            <p>Ändert man den Wert $c$ der Nebenbedingung, verschiebt sich das
+              Extremum $x^*(c)$, und der beste Wert $F(c) = f(x^*(c))$ ändert
+              sich mit
+              $$ F'(c) = \nabla f \cdot \frac{\mathrm d x^*}{\mathrm d c} = \lambda\,\nabla g \cdot \frac{\mathrm d x^*}{\mathrm d c} = \lambda\,\frac{\mathrm d}{\mathrm d c}\,g(x^*(c)) = \lambda . $$
+              $\lambda$ ist also die Empfindlichkeit des Optimums gegenüber der
+              Nebenbedingung (in der Wirtschaft „Schattenpreis“). Im Beispiel
+              ist auf dem Kreis $x^2 + y^2 = c$ das Maximum $c + \sqrt c$, mit
+              Ableitung $\tfrac32 = \lambda$ bei $c = 1$. In der statistischen
+              Physik ist der Multiplikator der Energie-Nebenbedingung
+              $\partial S/\partial U = 1/T$ (Beispiel&nbsp;2); in der Mechanik
+              mit Zwangsbedingung ist $\lambda\nabla g$ die Zwangskraft
+              (<a href="../mechanik/lagrange.html#lagrange-erste-art">Lagrange-Gleichungen
+              erster Art</a>).</p>
+          </div>
+
+          <p>Die Regularität ist keine Formalie. Auf der Kurve $y^2 = x^3$
+            (Neilsche Parabel) ist $x \ge 0$, also hat $f(x, y) = x$ im
+            Ursprung ein Minimum. Dort ist aber $\nabla g = (-3x^2, 2y) = 0$,
+            und $\nabla f = (1, 0)$ ist kein Vielfaches davon. Punkte mit
+            $\operatorname{rang} Jg \lt m$ muss man stets einzeln
+            untersuchen.</p>
+
+          <h3 id="rayleigh">Eigenwerte als Extrema</h3>
+
+          <p>Eine besonders wichtige Anwendung: Für eine symmetrische Matrix
+            $A$ sucht man das Maximum von $q(x) = x^{\mathsf T}Ax$ auf der
+            Einheitssphäre $\|x\|^2 = 1$. Lagrange liefert
+            $2Ax = \lambda \cdot 2x$: Jeder Kandidat ist ein Eigenvektor, und dort
+            ist $q(x) = \lambda\|x\|^2 = \lambda$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Eigenwerte als Extrema)</span>
+            <p>Für symmetrisches $A \in \mathbb R^{d \times d}$ ist
+              $$ \lambda_1 = \max_{\|x\| = 1} x^{\mathsf T}Ax, \qquad \lambda_d = \min_{\|x\| = 1} x^{\mathsf T}Ax $$
+              der größte bzw. kleinste Eigenwert, und jeder Punkt, an dem das
+              Maximum angenommen wird, ist ein Eigenvektor. Maximiert man
+              zusätzlich unter der Nebenbedingung $x \perp x_1$ (zweite
+              Nebenbedingung), erhält man den zweitgrößten Eigenwert, und so
+              fort: Daraus folgt der Spektralsatz, nach dem $A$ eine
+              Orthonormalbasis aus Eigenvektoren mit reellen Eigenwerten
+              hat.</p>
+          </div>
+
+          <p>Das Maximum existiert, weil die Sphäre kompakt ist, und $1$ ist ein
+            regulärer Wert von $\|x\|^2$, weil $\nabla\|x\|^2 = 2x \ne 0$ auf
+            der Sphäre. Gleichwertig ist der Rayleigh-Quotient
+            $x^{\mathsf T}Ax/x^{\mathsf T}x$ über alle $x \ne 0$.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Hauptachsen und Variationsverfahren</span>
+            <p>Das Trägheitsmoment um eine Achse $\vec n$ ist
+              $\vec n^{\mathsf T}I\vec n$; seine Extrema über alle Richtungen
+              sind die Hauptträgheitsmomente, die Extremalrichtungen die
+              Hauptachsen (<a href="../mechanik/kreisel.html">Kreisel</a>,
+              Aufgabe&nbsp;6). In der Quantenmechanik ist die
+              Grundzustandsenergie das Minimum von
+              $\langle\psi|\hat H|\psi\rangle$ unter $\langle\psi|\psi\rangle = 1$,
+              dieselbe Aussage in unendlich vielen Dimensionen
+              (<a href="../quantenphysik/stoerungstheorie.html#variation">Variationsverfahren</a>).</p>
+          </div>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"x_i": "gemessene Verlängerung", "F_i": "Gewichtskraft der i-ten Masse", "m_i": "angehängte Masse", "i": "Nummer der Messung", "a": "Steigung der Geraden", "b": "Achsenabschnitt", "S": "Summe der Fehlerquadrate", "k": "Federkonstante", "n": "Zahl der Messungen", "g": "Fallbeschleunigung"}'>
+            <h3>Beispiel 1: Die beste Gerade durch Messpunkte</h3>
+            <p>An eine Feder werden Massen gehängt und die Verlängerungen
+              gemessen. Gesucht ist die Gerade $x = aF + b$, für die die Summe
+              der Abweichungsquadrate
+              $S(a, b) = \sum_i (x_i - aF_i - b)^2$ minimal wird
+              (Methode der kleinsten Quadrate).</p>
+            <p><strong>Gegeben:</strong> $m_i = 50, 100, 150, 200, 250\,\mathrm g$,
+              also $F_i = m_i g = 0{,}4905;\ 0{,}9810;\ 1{,}4715;\ 1{,}9620;\ 2{,}4525\,\mathrm N$;
+              Verlängerungen $x_i = 2{,}1;\ 3{,}9;\ 6{,}2;\ 7{,}9;\ 10{,}1\,\mathrm{cm}$.
+              <strong>Gesucht:</strong> $a$, $b$, die Federkonstante
+              $k = 1/a$ und der Nachweis, dass ein Minimum vorliegt.</p>
+            <ol>
+              <li>Kritischer Punkt:
+                $\partial_a S = -2\sum_i F_i(x_i - aF_i - b) = 0$ und
+                $\partial_b S = -2\sum_i (x_i - aF_i - b) = 0$, also
+                $a\sum F_i^2 + b\sum F_i = \sum F_i x_i$ und
+                $a\sum F_i + nb = \sum x_i$.</li>
+              <li>Summen ($n = 5$): $\sum F_i = 7{,}3575\,\mathrm N$,
+                $\sum F_i^2 = 13{,}2325\,\mathrm{N^2}$,
+                $\sum x_i = 30{,}2\,\mathrm{cm}$,
+                $\sum F_i x_i = 54{,}2493\,\mathrm{N\,cm}$.</li>
+              <li>Lösung:
+                $a = \frac{n\sum F_i x_i - \sum F_i\sum x_i}{n\sum F_i^2 - (\sum F_i)^2} = \frac{271{,}247 - 222{,}197}{66{,}162 - 54{,}133}\,\frac{\mathrm{cm}}{\mathrm N} = 4{,}077\,\frac{\mathrm{cm}}{\mathrm N}$,
+                $b = \frac{\sum x_i - a\sum F_i}{n} = 0{,}04\,\mathrm{cm}$.</li>
+              <li>Hesse-Matrix (konstant, $S$ ist quadratisch):
+                $HS = 2\begin{pmatrix} \sum F_i^2 &amp; \sum F_i \\ \sum F_i &amp; n \end{pmatrix}$,
+                $\det HS = 4\bigl(n\sum F_i^2 - (\sum F_i)^2\bigr) = 48{,}1 \gt 0$
+                und $2\sum F_i^2 \gt 0$: positiv definit, also Minimum, und weil
+                $HS$ überall gleich ist, sogar das globale.</li>
+              <li>Federkonstante:
+                $k = 1/a = 1/(0{,}04077\,\mathrm{m/N}) = 24{,}5\,\mathrm{N/m}$.</li>
+            </ol>
+            <p>Einheitencheck: $a$ in $\mathrm{cm/N}$, also $1/a$ in
+              $\mathrm{N/cm}$ bzw. nach Umrechnung $\mathrm{N/m}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong>
+              $k = 24{,}5\,\mathrm{N/m}$, eine weiche Feder aus dem Praktikum. Der
+              Achsenabschnitt $0{,}04\,\mathrm{cm}$ ist kleiner als die
+              Abweichungen der Punkte von der Geraden (bis $0{,}16\,\mathrm{cm}$),
+              also mit null verträglich, wie Hooke es verlangt. Die
+              Determinante ist genau dann positiv, wenn nicht alle $F_i$ gleich
+              sind; mit nur einer Kraft gäbe es unendlich viele beste
+              Geraden.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"p_i": "Wahrscheinlichkeit des Niveaus i", "E_i": "Energie des Niveaus i", "i": "Nummer des Niveaus", "S": "Entropie", "U": "mittlere Energie", "ε": "Abstand der Niveaus", "β": "Multiplikator der Energie, 1/(k_B T)", "α": "Multiplikator der Normierung", "T": "Temperatur", "k_B": "Boltzmann-Konstante", "u": "Abkürzung für e hoch −βε", "Z": "Zustandssumme", "p": "Wahrscheinlichkeitsverteilung", "p_0": "Wahrscheinlichkeit des Grundniveaus", "p_1": "Wahrscheinlichkeit des Niveaus ε", "p_2": "Wahrscheinlichkeit des Niveaus 2ε"}'>
+            <h3>Beispiel 2: Die Boltzmann-Verteilung als Entropiemaximum</h3>
+            <p>Ein Teilchen hat drei Energieniveaus $E_i = 0, \varepsilon, 2\varepsilon$.
+              Gesucht ist die Wahrscheinlichkeitsverteilung $p_i$ mit größter
+              Entropie $S = -k_\mathrm B\sum_i p_i\ln p_i$ bei gegebener mittlerer
+              Energie (<a href="../thermodynamik/ensembles.html">Ensembles</a>).</p>
+            <p><strong>Gegeben:</strong> $\sum_i p_i = 1$,
+              $\sum_i p_i E_i = U = 0{,}5\,\varepsilon$, $\varepsilon = 10\,\mathrm{meV}$.
+              <strong>Gesucht:</strong> die $p_i$, der Multiplikator der Energie
+              und die zugehörige Temperatur.</p>
+            <ol>
+              <li>Zwei Nebenbedingungen, zwei Multiplikatoren:
+                $\partial S/\partial p_i = \alpha + \beta k_\mathrm B E_i$ ergibt
+                $-k_\mathrm B(\ln p_i + 1) = \alpha + \beta k_\mathrm B E_i$, also
+                $p_i = e^{-\beta E_i}/Z$ mit $Z = \sum_i e^{-\beta E_i}$
+                (die Normierung legt $\alpha$ fest; $\beta \gt 0$ ergibt sich, weil $U$ unter dem Wert $\varepsilon$ der Gleichverteilung liegt).</li>
+              <li>Mit $u = e^{-\beta\varepsilon}$:
+                $\frac{U}{\varepsilon} = \frac{u + 2u^2}{1 + u + u^2} = 0{,}5$, also
+                $3u^2 + u - 1 = 0$ und $u = \frac{-1 + \sqrt{13}}{6} = 0{,}4343$.</li>
+              <li>Wahrscheinlichkeiten: $Z = 1 + u + u^2 = 1{,}6229$,
+                $p_0 = 0{,}616$, $p_1 = 0{,}268$, $p_2 = 0{,}116$. Probe:
+                $p_1 + 2p_2 = 0{,}500$.</li>
+              <li>Multiplikator: $\beta\varepsilon = -\ln u = 0{,}834$; mit
+                $\beta = 1/(k_\mathrm B T)$ ist
+                $T = \frac{\varepsilon}{0{,}834\,k_\mathrm B} = \frac{0{,}010\,\mathrm{eV}}{0{,}834 \cdot 8{,}617\cdot 10^{-5}\,\mathrm{eV/K}} = 139\,\mathrm K$.</li>
+              <li>Maximum: $S$ ist streng konkav (die Hesse-Matrix
+                $\mathrm{diag}(-k_\mathrm B/p_i)$ ist negativ definit), auf der
+                durch lineare Bedingungen gegebenen Menge ist der kritische Punkt
+                daher das globale Maximum. $S/k_\mathrm B = 0{,}901$ liegt unter
+                $\ln 3 = 1{,}099$ (Gleichverteilung, nur bei $U = \varepsilon$ erreichbar).</li>
+            </ol>
+            <p>Einheitencheck: $\beta E_i$ ist dimensionslos, $\varepsilon/k_\mathrm B$
+              hat die Einheit $\mathrm{eV}/(\mathrm{eV/K}) = \mathrm K$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong>
+              $p = (0{,}616;\ 0{,}268;\ 0{,}116)$, $T = 139\,\mathrm K$. Die Niveaus
+              sind nach unten hin stärker besetzt, wie erwartet. Der
+              Multiplikator der Energiebedingung ist (bis auf $k_\mathrm B$) die
+              inverse Temperatur: Er misst, wie viel Entropie ein wenig mehr
+              Energie bringt, $\partial S/\partial U = 1/T$.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"A": "Matrix der Kurvengleichung", "μ": "Eigenwert von A", "u": "Koordinate längs der ersten Hauptachse", "v": "Koordinate längs der zweiten Hauptachse"}'>
+            <h3>Beispiel 3: Kürzester Abstand zu einer Hyperbel</h3>
+            <p><strong>Gegeben:</strong> die Kurve
+              $x^2 + 8xy + 7y^2 = 225$.
+              <strong>Gesucht:</strong> die Punkte der Kurve, die dem Ursprung
+              am nächsten liegen, und ihr Abstand.</p>
+            <ol>
+              <li>Ansatz: $f = x^2 + y^2$ minimieren unter
+                $g = x^{\mathsf T}Ax = 225$ mit
+                $A = \begin{pmatrix} 1 &amp; 4 \\ 4 &amp; 7 \end{pmatrix}$.
+                Regulär: $\nabla g = 2Ax \ne 0$ für $x \ne 0$, und $0$ liegt
+                nicht auf der Kurve.</li>
+              <li>Lagrange: $2x = \lambda \cdot 2Ax$, also
+                $Ax = \mu x$ mit $\mu = 1/\lambda$: $x$ ist ein Eigenvektor
+                von $A$.</li>
+              <li>Eigenwerte: $\det(A - \mu) = \mu^2 - 8\mu - 9 = 0$ ergibt
+                $\mu = 9$ und $\mu = -1$.</li>
+              <li>Auf der Kurve gilt $225 = x^{\mathsf T}Ax = \mu\|x\|^2$. Für
+                $\mu = -1$ gibt es keine Lösung, für $\mu = 9$ ist
+                $\|x\|^2 = 25$.</li>
+              <li>Eigenvektor zu $9$: $(A - 9)x = 0$ gibt $-8x + 4y = 0$, also
+                $y = 2x$; mit $\|x\| = 5$: $\pm(\sqrt5,\ 2\sqrt5) = \pm(2{,}236;\ 4{,}472)$.
+                Probe: $5 + 8 \cdot 10 + 7 \cdot 20 = 225$.</li>
+            </ol>
+            <p>Einheitencheck: entfällt, die Aufgabe ist rein geometrisch.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Abstand $5$ an den
+              Punkten $\pm(\sqrt5, 2\sqrt5)$. Ein Maximum gibt es nicht, die
+              Hyperbeläste laufen ins Unendliche. Geometrisch: In den
+              Hauptachsen von $A$ lautet die Kurve $9u^2 - v^2 = 225$, die
+              Scheitel liegen bei $u = \pm 5$. Die Lagrange-Bedingung hat die
+              Hauptachsentransformation von selbst gefunden.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Alle Funktionen sind glatt; „Extremum“ heißt lokales Extremum,
+            sofern nicht „global“ dasteht.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <ol type="a">
+              <li>Bestimme und klassifiziere die kritischen Punkte von
+                $f(x, y) = x^2 + xy + y^2 - 3x$. Ist das Extremum global?</li>
+              <li>Zeige, dass $g(x, y) = x^2 + 4xy + y^2$ in $0$ einen Sattel hat,
+                und gib eine Richtung an, in der $g$ abnimmt.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\nabla f = (2x + y - 3,\ x + 2y) = 0$ ergibt $x = -2y$,
+                  $-3y = 3$, also $(2, -1)$ mit $f(2, -1) = 4 - 2 + 1 - 6 = -3$.
+                  $Hf = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 2\end{pmatrix}$,
+                  $\det = 3 \gt 0$, $f_{xx} = 2 \gt 0$: Minimum. Weil $f$
+                  quadratisch ist, gilt
+                  $f(x_0 + h) = f(x_0) + \tfrac12 h^{\mathsf T}Hh$ exakt; das
+                  Minimum ist global.</li>
+                <li>$Hg = \begin{pmatrix} 2 &amp; 4 \\ 4 &amp; 2\end{pmatrix}$,
+                  $\det = -12 \lt 0$: Sattel. Eigenwerte $6$ (Richtung $(1, 1)$)
+                  und $-2$ (Richtung $(1, -1)$); tatsächlich ist
+                  $g(t, -t) = -2t^2$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"r": "Radius der Dose", "h": "Höhe der Dose", "V": "Volumen", "A": "Blechfläche"}'>
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Eine zylindrische Getränkedose soll $V = 330\,\mathrm{ml}$
+              fassen und dabei möglichst wenig Blech brauchen,
+              $A = 2\pi r^2 + 2\pi rh$.</p>
+            <ol type="a">
+              <li>Stelle die Lagrange-Bedingung auf und zeige $h = 2r$.</li>
+              <li>Berechne $r$, $h$ und $A$.</li>
+              <li>Echte Dosen haben etwa $r = 3{,}3\,\mathrm{cm}$. Wie viel Blech
+                kostet diese Form mehr?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\nabla A = (4\pi r + 2\pi h,\ 2\pi r)$,
+                  $\nabla V = (2\pi rh,\ \pi r^2)$. Aus
+                  $2\pi r = \lambda\pi r^2$ folgt $\lambda = 2/r$, eingesetzt
+                  $4\pi r + 2\pi h = 4\pi h$, also $h = 2r$: Die Dose ist so hoch
+                  wie breit.</li>
+                <li>$V = \pi r^2 \cdot 2r$: $r = \sqrt[3]{V/(2\pi)} = 3{,}74\,\mathrm{cm}$,
+                  $h = 7{,}49\,\mathrm{cm}$, $A = 6\pi r^2 = 264\,\mathrm{cm^2}$.</li>
+                <li>$h = V/(\pi r^2) = 9{,}65\,\mathrm{cm}$,
+                  $A = 268\,\mathrm{cm^2}$, nur 1,5&nbsp;% mehr. Am Minimum ist die
+                  Funktion flach, kleine Abweichungen kosten fast nichts; der
+                  Hersteller gewinnt dafür eine handlichere Form. (Deckel und Boden
+                  sind außerdem dicker als die Wand, was die optimale Dose
+                  ohnehin schlanker macht.)</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"V": "potentielle Energie in Einheiten E₀", "E_0": "Energieeinheit", "m": "Masse"}'>
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Ein Teilchen bewegt sich in der Ebene im Potential
+              $V(x, y) = x^4 - 2x^2 + 2y^2 - 2xy$ (Längen und Energien in
+              passenden Einheiten), einem Doppelmuldenpotential, wie es etwa
+              bei der Umklappbewegung von Molekülen vorkommt.</p>
+            <ol type="a">
+              <li>Bestimme alle Gleichgewichtslagen und ihre Stabilität.</li>
+              <li>Wie hoch ist die Energiebarriere zwischen den Mulden?</li>
+              <li>Berechne die Quadrate der Schwingungsfrequenzen
+                $\omega^2 = \lambda_j/m$ in einer Mulde (mit $m = 1$).</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\nabla V = (4x^3 - 4x - 2y,\ 4y - 2x) = 0$: $y = x/2$, dann
+                  $4x^3 - 5x = 0$, also $x = 0$ oder $x = \pm\sqrt5/2$.
+                  $HV = \begin{pmatrix} 12x^2 - 4 &amp; -2 \\ -2 &amp; 4\end{pmatrix}$.
+                  In $(0, 0)$: $\det = -16 - 4 = -20 \lt 0$, Sattel (instabil).
+                  In $\pm(\sqrt5/2, \sqrt5/4)$: $HV = \begin{pmatrix} 11 &amp; -2 \\ -2 &amp; 4\end{pmatrix}$,
+                  $\det = 40 \gt 0$, $V_{xx} \gt 0$: Minima (stabil).</li>
+                <li>$V$ in den Minima: mit $y = x/2$ ist $V = x^4 - \tfrac52 x^2 = \tfrac{25}{16} - \tfrac{25}{8} = -\tfrac{25}{16}$.
+                  Der Sattel hat $V = 0$; die Barriere ist $\tfrac{25}{16} = 1{,}5625$.
+                  Der Sattel ist der niedrigste Übergang, über den das Teilchen
+                  von einer Mulde in die andere gelangt.</li>
+                <li>$\lambda^2 - 15\lambda + 40 = 0$:
+                  $\lambda = \tfrac{15 \pm \sqrt{65}}{2} = 11{,}53$ und $3{,}47$.
+                  Beide positiv, also zwei echte Schwingungen mit
+                  $\omega^2 = 11{,}53$ und $3{,}47$; die schnelle verläuft
+                  nahezu in $x$-Richtung, die langsame nahezu in $y$-Richtung.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"a": "Abstand des Startpunkts von der Grenzlinie", "b": "Abstand des Zielpunkts von der Grenzlinie", "s": "Strecke entlang der Grenze bis zum Übergang (im ersten Medium)", "u": "Strecke entlang der Grenze ab dem Übergang (im zweiten Medium)", "L": "Abstand von Start und Ziel entlang der Grenze", "v_1": "Geschwindigkeit im ersten Medium", "v_2": "Geschwindigkeit im zweiten Medium", "α": "Einfallswinkel", "β": "Brechungswinkel", "t": "Laufzeit"}'>
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Licht läuft von einem Punkt im Abstand $a$ über einer ebenen
+              Grenzfläche zu einem Punkt im Abstand $b$ darunter; entlang der
+              Grenze liegen die Punkte $L$ auseinander. Es überquert die Grenze
+              nach der Strecke $s$, danach bleibt $u$, mit $s + u = L$. Nach
+              Fermat ist die Laufzeit
+              $t(s, u) = \frac{\sqrt{a^2 + s^2}}{v_1} + \frac{\sqrt{b^2 + u^2}}{v_2}$
+              minimal
+              (<a href="../optik/reflexion-brechung.html#fermat">Fermatsches
+              Prinzip</a>).</p>
+            <ol type="a">
+              <li>Stelle die Lagrange-Bedingung mit der Nebenbedingung
+                $s + u = L$ auf und leite das Brechungsgesetz
+                $\frac{\sin\alpha}{v_1} = \frac{\sin\beta}{v_2}$ her.</li>
+              <li>Welche Bedeutung hat der Multiplikator $\lambda$? (Tipp: Wie
+                ändert sich die minimale Laufzeit, wenn $L$ wächst?)</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\partial_s t = \frac{s}{v_1\sqrt{a^2 + s^2}} = \frac{\sin\alpha}{v_1}$,
+                  $\partial_u t = \frac{u}{v_2\sqrt{b^2 + u^2}} = \frac{\sin\beta}{v_2}$
+                  (Winkel gegen das Lot). Die Bedingung
+                  $\nabla t = \lambda\nabla(s + u) = \lambda(1, 1)$ ergibt
+                  $\frac{\sin\alpha}{v_1} = \frac{\sin\beta}{v_2} = \lambda$, mit
+                  $v = c/n$ also $n_1\sin\alpha = n_2\sin\beta$. Ein Minimum ist es,
+                  weil $t$ konvex ist und für $|s| \to \infty$ wächst.</li>
+                <li>$\lambda = \mathrm d t_\text{min}/\mathrm d L$: die zusätzliche
+                  Laufzeit pro Meter Versatz entlang der Grenze. Physikalisch ist
+                  $\sin\alpha/v_1$ die Komponente der „Langsamkeit“ $1/v$ parallel
+                  zur Grenze, die beim Durchgang erhalten bleibt; in der
+                  Wellenoptik entspricht das der Erhaltung der parallelen
+                  Komponente des Wellenvektors.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"V": "elektrostatisches Potential", "K": "Konstante (Stärke des Quadrupols)", "Δ": "Laplace-Operator", "H": "Hesse-Matrix des Potentials"}'>
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Im ladungsfreien Raum erfüllt das elektrostatische Potential die
+              Laplace-Gleichung $\Delta V = 0$.</p>
+            <ol type="a">
+              <li>Zeige: Ein kritischer Punkt von $V$, an dem $HV$ invertierbar
+                ist, kann weder Minimum noch Maximum sein.</li>
+              <li>Untersuche das Quadrupolpotential
+                $V = K(x^2 + y^2 - 2z^2)$ mit $K \gt 0$: Ist $\Delta V = 0$? Wo ist
+                der kritische Punkt, und in welchen Richtungen wird eine positive
+                Ladung zurückgetrieben?</li>
+              <li>Zum Nachdenken: Warum kann eine Paul-Falle, die dieses Potential
+                mit hoher Frequenz umpolt, Ionen trotzdem festhalten?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\Delta V = \operatorname{Spur} HV$ ist die Summe der Eigenwerte,
+                  also null. Sind alle Eigenwerte ungleich null (invertierbar),
+                  gibt es positive und negative: $HV$ ist indefinit, der Punkt ein
+                  Sattel. (Auch ein striktes Minimum mit nicht invertierbarer $HV$ ist ausgeschlossen: Harmonische
+                  Funktionen sind gleich dem Mittelwert über jede Kugel um den
+                  Punkt, ein striktes Minimum widerspräche dem.)</li>
+                <li>$\Delta V = K(2 + 2 - 4) = 0$. $\nabla V = K(2x, 2y, -4z) = 0$
+                  nur im Ursprung; $HV = K\,\mathrm{diag}(2, 2, -4)$ ist indefinit.
+                  Für eine positive Ladung $q$ ist $qV$ die Energie: In der
+                  $x$-$y$-Ebene steigt sie nach außen (rücktreibend), längs $z$
+                  fällt sie (die Ladung entweicht).</li>
+                <li>Polt man schnell um, wechseln die einfangende und die
+                  entweichende Richtung ständig. Im Mittel überwiegt die
+                  rücktreibende Wirkung, weil das Teilchen in der fokussierenden
+                  Phase weiter außen ist, wo die Kraft größer ist. Das ergibt ein
+                  effektives Potential mit echtem Minimum. Dasselbe Prinzip
+                  fokussiert Teilchenstrahlen mit abwechselnden
+                  Quadrupolmagneten.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"I": "Trägheitstensor", "n": "Einheitsvektor der Drehachse", "I_n": "Trägheitsmoment um die Achse n", "λ": "Lagrange-Multiplikator (Eigenwert)"}'>
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein starrer Körper hat (in Einheiten von $0{,}01\,\mathrm{kg\,m^2}$)
+              den Trägheitstensor
+              $I = \begin{pmatrix} 3 &amp; 1 &amp; 0 \\ 1 &amp; 3 &amp; 0 \\ 0 &amp; 0 &amp; 1\end{pmatrix}$.
+              Das Trägheitsmoment um eine Achse in Richtung des Einheitsvektors
+              $n$ ist $I_n = n^{\mathsf T}In$
+              (<a href="../mechanik/kreisel.html">Kreisel</a>).</p>
+            <ol type="a">
+              <li>Zeige mit Lagrange, dass an den Extremstellen von $I_n$ unter
+                $\|n\| = 1$ gilt $In = \lambda n$ und $I_n = \lambda$.</li>
+              <li>Um welche Achsen ist das Trägheitsmoment am größten und am
+                kleinsten?</li>
+              <li>Maximiere $I_n$ zusätzlich unter $n \perp n_\text{max}$ (zwei
+                Nebenbedingungen). Was kommt heraus?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\nabla(n^{\mathsf T}In) = 2In$, $\nabla\|n\|^2 = 2n$; die
+                  Bedingung $2In = \lambda\cdot 2n$ heißt: $n$ ist Eigenvektor. Dann
+                  ist $I_n = n^{\mathsf T}\lambda n = \lambda$.</li>
+                <li>Eigenwerte: Der $z$-Block gibt $1$ mit $(0, 0, 1)$; der
+                  $2\times 2$-Block $\begin{pmatrix} 3 &amp; 1 \\ 1 &amp; 3\end{pmatrix}$
+                  gibt $4$ mit $(1, 1, 0)/\sqrt2$ und $2$ mit $(1, -1, 0)/\sqrt2$.
+                  Größtes Trägheitsmoment $0{,}04\,\mathrm{kg\,m^2}$ um die
+                  Diagonale $(1, 1, 0)/\sqrt2$, kleinstes $0{,}01\,\mathrm{kg\,m^2}$
+                  um die $z$-Achse. Die Sphäre ist kompakt, also werden beide
+                  angenommen.</li>
+                <li>Nebenbedingungen $\|n\|^2 = 1$ und $n \cdot n_\text{max} = 0$:
+                  $2In = 2\lambda_1 n + \lambda_2 n_\text{max}$. Skalarprodukt mit
+                  $n_\text{max}$ gibt wegen $I n_\text{max} = 4n_\text{max}$ und
+                  $n \perp n_\text{max}$ sofort $\lambda_2 = 0$, also wieder
+                  $In = \lambda_1 n$. Unter den Eigenvektoren senkrecht zu
+                  $n_\text{max}$ ist $(1, -1, 0)/\sqrt2$ mit $I_n = 2$ der beste:
+                  das mittlere Hauptträgheitsmoment. So erhält man der Reihe nach
+                  alle drei Hauptachsen, das ist der Beweisgang des
+                  Spektralsatzes.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

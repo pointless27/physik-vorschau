@@ -137,7 +137,7 @@
       werte.ds.textContent = (Sp - Se < 0.005 ? "" : "+") + zahl(Sp - Se, 2) + " J·s";
       werte.gipfel.textContent = zahl(gipfel, 1) + " m";
       teil.status.textContent = z.a1 === 0 && z.a2 === 0
-        ? "Das ist die echte Bahn – die Wurfparabel. Von allen Bahnen mit diesem Start und dieser Landung hat sie " +
+        ? "Das ist die echte Bahn, die Wurfparabel. Von allen Bahnen mit diesem Start und dieser Landung hat sie " +
           "die kleinste Wirkung."
         : "Deine Probebahn startet und landet zur selben Zeit am selben Ort wie die echte, ihre Wirkung ist aber um " +
           zahl(Sp - Se, 2) + " J·s größer. Probier es aus: Kleiner als bei der echten Bahn wird die Wirkung nie.";
@@ -281,9 +281,9 @@
       werte.T.textContent = O2 > 1e-3 ? zahl(2 * Math.PI / Math.sqrt(O2), 2) + " s" : "sehr lang";
       teil.status.textContent = ts === 0
         ? "Unterhalb von " + zahl(nk, 0) + " U/min ist der tiefste Punkt die Ruhelage: Die Perle pendelt um den Boden " +
-          "des Rings – je näher an der kritischen Drehzahl, desto träger."
+          "des Rings. Je näher an der kritischen Drehzahl, desto träger."
         : "Oberhalb von " + zahl(nk, 0) + " U/min wird der Boden zum Buckel: Die Perle wandert hinauf und pendelt um eine " +
-          "neue Ruhelage bei " + zahl(ts * 180 / Math.PI, 0) + "°. Je schneller der Ring, desto höher – die Mitte (90°) " +
+          "neue Ruhelage bei " + zahl(ts * 180 / Math.PI, 0) + "°. Je schneller der Ring, desto höher. Die Mitte (90°) " +
           "erreicht sie aber nie.";
     }
     rechne();

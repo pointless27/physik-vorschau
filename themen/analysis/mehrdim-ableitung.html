@@ -1,0 +1,1693 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Differentialrechnung im Rⁿ</title>
+  <meta name="description" content="Ableiten mit mehreren Variablen: Kurven und Bogenlänge, partielle und Richtungsableitungen, Gradient, totale Ableitung und Jacobi-Matrix, Kettenregel, Satz von Schwarz und Taylorformel im Rⁿ, mit Anwendungen von der Hangabtriebskraft bis zur Fehlerfortpflanzung.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/mehrdim-ableitung.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "f": "Funktion mehrerer Variablen",
+    "g": "innere Funktion bzw. Fallbeschleunigung",
+    "x": "erste Koordinate bzw. Punkt im Rⁿ",
+    "y": "zweite Koordinate",
+    "z": "dritte Koordinate",
+    "x_0": "Punkt, an dem abgeleitet wird",
+    "x_j": "j-te Koordinate",
+    "h": "kleiner Verschiebungsvektor bzw. Schrittweite",
+    "h_j": "j-te Komponente der Verschiebung",
+    "h_k": "k-te Komponente der Verschiebung",
+    "v": "Richtungsvektor bzw. Geschwindigkeit",
+    "v_1": "erste Komponente des Richtungsvektors",
+    "v_2": "zweite Komponente des Richtungsvektors",
+    "θ": "Winkel zwischen Richtung und Gradient",
+    "d": "Zahl der Variablen (Dimension des Urbildraums)",
+    "p": "Zahl der Komponenten (Dimension des Zielraums) bzw. Druck",
+    "j": "Index der Koordinate",
+    "k": "Index",
+    "m": "Ordnung des Taylorpolynoms bzw. Masse",
+    "e_j": "j-ter Einheitsvektor",
+    "e_k": "k-ter Einheitsvektor",
+    "G": "offene Teilmenge des Rⁿ (Definitionsbereich)",
+    "T": "lineare Abbildung (totale Ableitung) bzw. Temperatur",
+    "r": "Restterm der linearen Näherung bzw. Radius",
+    "A": "Matrix bzw. lineare Abbildung",
+    "B": "symmetrische Matrix",
+    "q": "quadratische Form",
+    "γ": "Kurve (Abbildung von der Zeit auf Punkte)",
+    "t": "Kurvenparameter bzw. Zeit",
+    "t_0": "betrachteter Parameterwert",
+    "a": "Anfang des Parameterintervalls bzw. Anfangspunkt",
+    "b": "Ende des Parameterintervalls bzw. Endpunkt",
+    "L": "Länge einer Kurve bzw. Lipschitz-Konstante",
+    "I": "Parameterintervall bzw. Trägheitstensor",
+    "φ": "Polarwinkel bzw. Umparametrisierung",
+    "Φ": "Koordinatenabbildung der Polarkoordinaten",
+    "u": "Funktion in Polarkoordinaten",
+    "ξ": "Zwischenstelle aus dem Mittelwertsatz",
+    "ξ_k": "Zwischenstelle im k-ten Schritt",
+    "η": "zweite Zwischenstelle",
+    "z_k": "Zwischenpunkt beim Koordinatenweg",
+    "s": "Schrittweite in Richtung e_j bzw. Breite des Hügels",
+    "α": "Multiindex bzw. Abwurfwinkel",
+    "D": "Ableitungsoperator",
+    "R": "Gaskonstante bzw. Radius",
+    "V": "Potential bzw. Volumen",
+    "F": "Kraft",
+    "S": "Entropie",
+    "U": "innere Energie",
+    "ω": "Winkelgeschwindigkeit",
+    "Δ": "Laplace-Operator bzw. Änderung einer Größe",
+    "π": "Kreiszahl 3,14…",
+    "e": "Eulersche Zahl",
+    "r_f": "Restterm der Näherung von f",
+    "r_g": "Restterm der Näherung von g",
+    "C": "Raum stetig differenzierbarer Funktionen",
+    "H": "Höhe des Hügelgipfels",
+    "J": "Jacobi-Matrix",
+    "J_f": "Jacobi-Matrix von f",
+    "J_g": "Jacobi-Matrix von g",
+    "J_f∘g": "Jacobi-Matrix der Verkettung",
+    "c": "konstanter Funktionswert einer Niveaumenge",
+    "i": "Index der Komponente"
+  }
+  </script>
+</head>
+<body data-thema="mehrdim-ableitung">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Differentialrechnung im Rⁿ</h1>
+        <p class="untertitel">Wie man Funktionen mehrerer Variablen ableitet,
+          warum die Steigung eines Hangs von der Richtung abhängt und weshalb
+          die beste Näherung einer gekrümmten Fläche eine Ebene ist.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Ein Schlitten steht auf einem verschneiten Hügel. In welche
+            Richtung rutscht er los, und wie stark zieht es ihn? Mit der
+            Ableitung aus der Schule kommst du hier nicht weit. Die Höhe hängt
+            von zwei Koordinaten ab, Ost–West und Nord–Süd, und auf einem Hang
+            gibt es nicht <em>die</em> Steigung: Quer zum Hang bleibt der Weg
+            eben, den Hang hinab wird er steil, dazwischen liegt alles. Die
+            Differentialrechnung mehrerer Variablen ordnet dieses Durcheinander
+            mit einem einzigen Pfeil, der für jede Richtung die Steigung liefert
+            und die Kraft auf den Schlitten gleich mit.</p>
+
+          <h2 id="richtung">Steigung in jeder Richtung</h2>
+
+          <p>Eine Funktion $f(x, y)$ von zwei Variablen kannst du dir als
+            Gelände vorstellen: Über jedem Punkt der Karte steht eine Höhe.
+            Wanderkarten zeigen sie mit <strong>Höhenlinien</strong>, auf
+            denen die Höhe konstant ist (Abb. 1). Wo sie dicht liegen, ist es
+            steil.</p>
+
+          <p>Den ersten Schritt kennst du schon. Läufst du genau nach Osten,
+            ändert sich nur $x$, und $y$ bleibt fest. Die Steigung, die du dabei
+            spürst, ist eine gewöhnliche Ableitung, nur dass $y$ wie eine
+            Konstante behandelt wird. Sie heißt <strong>partielle
+            Ableitung</strong> nach $x$ und wird $\partial f/\partial x$
+            geschrieben, mit rundem $\partial$ als Hinweis, dass noch andere
+            Variablen im Spiel sind. Genauso gibt es die Steigung nach Norden,
+            $\partial f/\partial y$. Neue Rechenregeln brauchst du dafür
+            nicht. Läufst du in eine
+            schräge Richtung, heißt die gefühlte Steigung
+            <strong>Richtungsableitung</strong>.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 480 316" role="img"
+     aria-label="Höhenlinienkarte einer Landschaft mit zwei Gipfeln und einem Pass dazwischen; blaue Pfeile an verschiedenen Punkten zeigen bergauf, stehen senkrecht auf den Höhenlinien und sind dort am längsten, wo die Linien am dichtesten liegen">
+<rect class="kurve schwach" fill="none" x="10" y="8" width="460" height="294.4"/>
+<polyline class="kurve schwach" points="301.3,299.7 292.1,297.9 286.1,296.3 276.7,293.2 267.6,289.5 255.3,283.2 246.8,277.9 236.9,270.8 215.5,253.1 206.3,246.2 203.1,244.1 194,239.5 187.9,237.4 175.6,235 151.1,233.3 132.7,231.2 123.5,229.3 117.3,227.7 111.2,225.7 98.9,220.5 92.8,217.3 86.7,213.5 80.5,209 74.9,204.3 65.8,195.1 58.7,185.9 54.8,179.7 48.6,167.5 46.3,161.3 43.7,152.7 41.7,142.9 40.8,133.7 40.8,121.5 41.7,112.3 43.7,102.6 46.3,93.9 50,84.7 54.8,75.5 60.9,66.3 68.6,57.1 74.9,50.9 82.5,44.8 89.7,39.9 95.9,36.4 104.3,32.5 111.2,29.9 120.4,27.3 129.6,25.6 138.8,24.7 151.1,24.7 160.3,25.7 172.5,28 187.4,32.5 215.5,43.7 224.7,46.8 230.8,48.2 240,49.3 249.2,48.9 256,47.9 286,40.7 301.3,37.9 313.6,36.7 325.9,36.5 332,36.8 341.2,37.8 347.3,38.8 359.5,41.7 368.8,44.8 381.1,50 390.3,55 402.5,63.2 411.7,70.8 420.9,80 427.1,87.3 433.2,95.8 439.4,106.1 443.9,115.3 447.6,124.5 450.5,133.7 452.7,142.9 454.2,152.1 455.2,164.4 455.2,173.6 454.7,181.2 453.3,192 450.5,204.3 447.6,213.5 443.9,222.7 439.4,231.9 433.2,242.2 427.1,250.7 420.9,258 414.8,264.3 408.7,269.9 399.5,277 390.3,283 381.1,288 371.9,292 362.7,295.3 353.5,297.9 341.2,300.2 332,301.2 322.8,301.5 313.6,301.2 301.3,299.7"/>
+<polyline class="kurve duenn" points="304.4,278.2 295.2,276.3 282.9,272.4 273.7,268.4 264.5,263.4 254,256.4 246.3,250.3 218.5,224.9 211,219.6 204.9,216.5 197.1,214.1 190.9,213.2 181.7,212.9 160.3,213.7 151.1,213.7 138.8,212.8 126.5,210.6 117.3,207.9 108.1,204.1 102.6,201.2 93.3,195.1 86.7,189.6 80.5,183.3 75.3,176.7 69.5,167.5 66.5,161.3 64.1,155.2 61.5,146 60.4,139.9 59.5,130.7 59.5,124.5 60.4,115.3 62.1,106.7 64.1,100 66.5,93.9 71.3,84.6 75.3,78.5 83,69.3 89.7,63.1 95.9,58.4 103,54 111.2,50 120.4,46.8 129,44.8 135.7,43.8 148,43.4 154.1,43.9 163.3,45.3 169.5,46.8 178.7,49.7 187.9,53.5 197.1,58 209.3,64.7 221.6,70.7 230.8,73.6 236.9,74.6 246.1,74.4 252.3,73.3 258.4,71.8 282.9,64.2 292.1,61.8 301.3,59.9 307.5,59 316.7,58.3 325.9,58.2 335.1,58.9 344.3,60.3 350.4,61.7 359.6,64.5 371.9,69.7 381.1,74.8 387.2,78.9 393.3,83.6 399.5,89.1 406.9,96.9 411.8,103.1 414,106.1 419.7,115.3 424.2,124.5 427.8,133.7 430.4,142.9 432.3,152.1 433.3,161.3 433.5,167.5 433.3,176.7 432.3,185.9 430.4,195.1 427.8,204.3 424.2,213.5 421.3,219.6 417.9,225.8 411.8,234.9 406.9,241.1 399.5,248.9 393.3,254.4 387.2,259.1 381.1,263.2 371.9,268.3 365.7,271.1 356.5,274.5 350.4,276.3 338.1,278.7 332,279.4 322.8,279.8 313.6,279.4 304.4,278.2"/>
+<polyline class="kurve schwach" points="304.4,263 295.2,260.8 282.9,256.2 273.7,251.5 264.5,245.5 258.8,241.1 249.2,232.4 240,222.7 230.8,212.4 224.7,206.2 218.5,201.2 213.2,198.1 206.3,195.8 203.2,195.3 196.9,195.1 187.9,195.8 163.3,199.4 154.1,200 144.9,199.9 135.7,198.9 126.5,196.9 117.3,193.7 108.1,189 103.2,185.9 98.9,182.6 92.8,177 89.7,173.6 85.1,167.5 80.5,159.8 77.5,152.9 75.2,146 73.9,139.9 73,133.7 72.8,130.7 73,121.5 74.4,112.7 76.1,106.1 79.8,96.9 83.1,90.8 85.1,87.7 89.7,81.7 92.8,78.3 98.9,72.7 103.5,69.3 111.2,64.7 117.3,61.9 123.5,59.7 132.7,57.6 141.9,56.7 148,56.7 157.2,57.7 163.3,59 169.5,60.7 178.7,64.3 188.5,69.3 194,72.6 212.4,85.2 218.5,89 224.7,92.1 230.8,94.1 236.9,94.8 243.1,94.4 245.8,93.9 255.3,91.1 276.8,82.5 286,79.2 292.1,77.4 298.3,75.8 307.5,74.1 319.7,73.1 322.8,73.1 328.9,73.3 338.1,74.4 344.3,75.6 356.5,79.3 362.7,81.9 371.9,86.7 378,90.7 385.9,96.9 390.3,101 395.1,106.1 400,112.3 405.6,120.9 409.2,127.6 413,136.8 415,142.9 416.5,149.1 417.6,155.2 418.5,164.4 418.5,173.6 418,179.7 417.1,185.9 415,195.1 413,201.2 409.2,210.4 404.1,219.6 400,225.7 396.4,230.3 390.3,237 385.9,241.1 378,247.3 371.9,251.3 365.7,254.6 359.6,257.4 350.4,260.7 341.2,263 335.1,264 328.9,264.6 319.7,264.7 310.5,264 304.4,263"/>
+<polyline class="kurve duenn" points="304.4,250.5 298.3,248.9 292.1,246.8 282.9,242.6 273.7,237 264.5,229.8 257.2,222.7 249.2,213.4 233.9,192.2 227.7,184.5 224.7,181.4 222.6,179.7 218.5,177.2 215.5,176.1 212.4,175.5 209.3,175.4 206.3,175.7 200.1,177 178.7,183.8 169.5,186.2 157.2,188.2 148,188.6 138.8,188 132.7,186.9 126.5,185.2 117.3,181.4 111.2,177.8 108.1,175.6 105.1,173.2 98.9,167.1 92.8,158.8 89.7,153.1 88,149.1 86,142.9 84.7,136.8 84.1,130.7 84.1,124.5 84.7,118.4 86,112.3 88,106.1 90.8,100 92.5,96.9 96.8,90.8 102,85 108.1,79.8 114.3,75.8 120.4,72.7 126.5,70.5 132.7,69 138.8,68.1 148,67.9 157.2,69.1 163.3,70.6 172.5,74 181.3,78.5 186.1,81.6 194.2,87.7 218.5,110.1 221.6,112.3 224.7,114 227.7,115.2 230.8,115.8 233.9,115.9 236.9,115.6 240,114.9 246.1,112.6 252.3,109.6 273.7,98 286,92.5 292.1,90.3 301.3,87.7 313.6,85.7 322.8,85.3 328.9,85.6 338.1,86.8 344.3,88.2 350.4,90.1 359.6,94 365.1,96.9 374.9,103.7 381.1,109.1 386.8,115.3 390.3,119.7 393.5,124.5 395.4,127.6 399.5,135.8 402.2,142.9 403.9,149.1 405.2,155.2 406,161.3 406.3,167.5 406,176.7 405.2,182.8 403.1,192 401.1,198.1 398.5,204.3 395.4,210.4 390.3,218.3 386.8,222.7 381.1,228.9 371.9,236.6 365.1,241.1 359.6,244 353.5,246.7 347.3,248.9 341.2,250.5 332,252.1 325.9,252.5 319.7,252.5 310.5,251.7 304.4,250.5"/>
+<polyline class="kurve schwach" points="313.6,241.1 307.5,240.1 301.3,238.5 292.1,235 286,231.9 279.9,228 273.7,223.3 269.7,219.6 263.9,213.5 256.9,204.3 251.2,195.1 248,188.9 244,179.7 241.8,173.6 239.4,164.4 238.6,158.3 238.8,152.1 239.4,149.1 241.7,142.9 245.6,136.8 250.8,130.7 257,124.5 264.5,118.2 268.3,115.3 277.6,109.2 286,104.7 292.1,102.1 301.3,99 307.5,97.6 311.7,96.9 319.7,96.2 325.9,96.3 332.5,96.9 338.1,97.9 344.3,99.5 353.5,103.1 359.6,106.3 364.1,109.2 371.8,115.3 375,118.4 380.3,124.5 384.1,130 387.2,135.4 390.3,142 392.7,149.1 393.5,152.1 395.1,161.3 395.5,167.5 395.1,176.7 393.5,185.9 392.7,188.9 390.3,196 386.3,204.3 382.5,210.4 378,216.3 371.8,222.7 368.2,225.7 362.7,229.8 356.5,233.4 347.3,237.4 341.2,239.3 332.1,241.1 325.9,241.6 319.7,241.6 313.6,241.1"/>
+<polyline class="kurve schwach" points="135.7,176.9 126.5,174.2 117.3,169.4 110.8,164.4 108.1,161.8 102.9,155.2 99.4,149.1 98,146 96,139.9 95.3,136.8 94.5,130.7 94.6,124.5 95.3,118.4 96.9,112.3 98.9,107.2 103,100 105.2,96.9 108.1,93.6 111.2,90.7 117.3,86.1 123.5,82.8 129.6,80.4 138.8,78.5 148,78.3 157.2,79.7 163.3,81.5 169.5,84.1 178.7,89.6 187.3,96.9 190.3,100 195.4,106.1 201.3,115.3 204.4,121.5 206.3,126.6 208,133.7 208.1,139.9 207.5,142.9 206.3,146.3 204.9,149.1 202.9,152.1 197.1,158.4 193.7,161.3 187.9,165.5 178.7,170.7 171.8,173.6 166.4,175.4 157.2,177.4 148,178.1 138.8,177.5 135.7,176.9"/>
+<polyline class="kurve duenn" points="307.5,229.5 301.3,227.7 295.2,225.1 290.7,222.7 285.8,219.6 279.9,214.9 275.2,210.4 270,204.3 267.6,200.9 264,195.1 261,188.9 258.6,182.8 256.8,176.7 255.7,170.5 255.2,164.4 255.6,158.3 256.7,152.1 258.9,146 260.4,142.9 264.5,136.2 267.6,132.3 272,127.6 276.8,123.3 282.9,118.8 288.6,115.3 295.2,112.1 301.3,109.8 307.5,108.1 313.6,107 319.7,106.5 325.9,106.6 332,107.2 338.1,108.5 344.3,110.4 350.4,113 356.5,116.5 362.7,121 366.5,124.5 371.9,130.5 374.3,133.7 378,139.9 380.8,146 382.9,152.1 384.7,161.3 385.2,167.5 385,173.6 384.3,179.7 382.9,185.9 380.8,192 378,198.1 371.9,207.5 366.5,213.5 362.7,217 354.6,222.7 347.3,226.4 344.3,227.6 338.1,229.5 332,230.7 325.9,231.3 319.7,231.3 313.6,230.7 307.5,229.5"/>
+<polyline class="kurve duenn" points="144.9,167.5 141.9,167.3 135.7,166.2 130.3,164.4 126.5,162.7 123.5,160.9 119.8,158.3 117.3,156.1 114.3,152.9 111.4,149.1 108.1,142.9 106.1,136.8 105.1,130.7 105,127.6 105.1,124.5 106.1,118.4 108.1,112.4 111.6,106.1 113.8,103.1 117.3,99.4 120.2,96.9 123.5,94.7 126.5,92.9 129.6,91.6 132.7,90.5 138.8,89.1 144.9,88.7 148,88.8 154.1,89.7 160.3,91.6 165.3,93.9 169.5,96.3 175.6,101.2 180.3,106.1 182.7,109.2 186.3,115.3 187.7,118.4 189.6,124.5 190.3,130.7 189.9,136.8 189.2,139.9 187.9,143.4 184.7,149.1 181.7,152.7 178.7,155.7 175.6,158.2 169.5,162 164,164.4 160.3,165.6 154.1,167 149.3,167.5 144.9,167.5"/>
+<polyline class="kurve schwach" points="310.5,219.7 304.4,217.9 301.3,216.6 295.2,213.5 292.1,211.5 286.9,207.3 282.9,203.5 276.8,195.6 273.7,190.2 271.7,185.9 269.6,179.7 268.3,173.6 267.8,167.5 267.9,164.4 268.1,161.3 269.3,155.2 271.4,149.1 273.7,144.4 279.1,136.8 282.9,132.7 286,130 289.1,127.6 295.2,123.7 301.3,120.8 304.4,119.7 313.6,117.4 322.8,116.7 328.9,117.1 335.1,118.3 338.1,119.1 344.3,121.5 350,124.5 353.5,126.8 361.2,133.7 365.7,139.4 367.9,142.9 369.6,146 371.9,151.4 373.1,155.2 374.4,161.3 374.9,170.5 374.4,176.7 373.1,182.8 371.9,186.6 369.6,192 367.9,195.1 363.8,201.2 361.2,204.3 358.1,207.3 354.5,210.4 350,213.5 341.2,217.8 335.1,219.7 328.9,220.8 319.7,221.1 313.6,220.4 310.5,219.7"/>
+<polyline class="kurve schwach" points="141.9,155.4 135.7,153.9 132.7,152.6 127.2,149.1 123.5,145.4 119.8,139.9 118.5,136.8 117.1,130.7 117.1,124.5 118.6,118.4 120,115.3 121.8,112.3 124.3,109.2 126.5,107.1 132.7,103.1 135.7,101.9 141.9,100.6 148,100.6 154.1,101.9 160.3,104.7 166.3,109.2 169.5,112.7 171.3,115.3 172.9,118.4 175,124.5 175.4,127.6 175.1,133.7 173.1,139.9 171.3,142.9 168.9,146 165.6,149.1 163.3,150.7 160.3,152.4 154.1,154.7 148,155.6 144.9,155.7 141.9,155.4"/>
+<polyline class="kurve duenn" points="307.5,207.4 301,204.3 295.2,200.1 292.1,197.2 289.1,193.7 286,189.3 282.9,183.1 281.7,179.7 280.3,173.6 279.9,167.5 280.5,161.3 281.1,158.3 282.9,153 286.8,146 289.1,143 292.1,139.8 295.2,137.1 300.1,133.7 307.5,130.2 313.6,128.5 319.7,127.7 322.8,127.6 328.9,128.1 332,128.7 338.1,130.7 344.2,133.7 348.5,136.8 352,139.9 357,146 360.4,152.1 362.7,158.5 363.8,164.4 364,167.5 363.8,173.6 363.3,176.7 362.7,179.5 360.4,185.9 357,192 352,198.1 348.5,201.2 344.2,204.3 338.1,207.3 332,209.2 328.9,209.8 322.8,210.3 319.7,210.2 313.6,209.3 307.5,207.4"/>
+<polyline class="kurve duenn" points="144.9,136.8 141.9,136 138.8,134.1 136.7,130.7 136.2,127.6 137,124.5 139.1,121.5 141.9,119.9 144.9,119.3 148,119.8 151.1,121.3 153.7,124.5 154.5,127.6 154.2,130.7 152.4,133.7 151.1,134.9 148,136.5 144.9,136.8"/>
+<polyline class="kurve schwach" points="313.6,195.9 311.3,195.1 307.5,193.1 304.4,190.9 301.3,188.1 298.3,184.2 295.8,179.7 294.7,176.7 294,173.6 293.5,167.5 293.8,164.4 295.2,159.1 298.3,153.1 301.3,149.3 305.2,146 310.6,142.9 313.6,141.8 319.7,140.6 325.9,140.7 332,142.1 335.1,143.4 338.1,145.1 341.2,147.4 344.3,150.5 347.6,155.2 350.1,161.3 350.8,164.4 351.1,170.5 350.1,176.7 347.6,182.8 344.3,187.5 339.3,192 335.1,194.6 328.9,196.7 322.8,197.4 316.7,196.8 313.6,195.9"/>
+<circle class="punkt" cx="414.8" cy="72.4" r="2.2"/>
+<g class="pfeil blau"><line x1="414.8" y1="72.4" x2="409.4" y2="78"/><polygon points="403.9,83.8 412.1,80.5 406.8,75.5"/></g>
+<circle class="punkt" cx="424" cy="238" r="2.2"/>
+<g class="pfeil blau"><line x1="424" y1="238" x2="413.4" y2="230.7"/><polygon points="406.7,226.2 411.3,233.7 415.4,227.8"/></g>
+<circle class="punkt" cx="286" cy="265.6" r="2.2"/>
+<g class="pfeil blau"><line x1="286" y1="265.6" x2="294.2" y2="244"/><polygon points="297,236.5 290.8,242.7 297.5,245.2"/></g>
+<circle class="punkt" cx="267.6" cy="67.8" r="2.2"/>
+<g class="pfeil blau"><line x1="267.6" y1="67.8" x2="272.7" y2="83.9"/><polygon points="275.1,91.5 276.1,82.8 269.2,84.9"/></g>
+<circle class="punkt" cx="217" cy="233.4" r="2.2"/>
+<g class="pfeil blau"><line x1="217" y1="233.4" x2="225.2" y2="223.2"/><polygon points="230.2,217 222.3,221 228,225.5"/></g>
+<circle class="punkt" cx="65.2" cy="54" r="2.2"/>
+<g class="pfeil blau"><line x1="65.2" y1="54" x2="71.2" y2="59.7"/><polygon points="77,65.1 73.7,57 68.8,62.3"/></g>
+<circle class="punkt" cx="56" cy="192" r="2.2"/>
+<g class="pfeil blau"><line x1="56" y1="192" x2="62.2" y2="187.5"/><polygon points="68.6,182.7 60,184.6 64.3,190.4"/></g>
+<circle class="punkt" cx="148" cy="224.2" r="2.2"/>
+<g class="pfeil blau"><line x1="148" y1="224.2" x2="149" y2="208.9"/><polygon points="149.5,200.9 145.4,208.7 152.6,209.1"/></g>
+<circle class="punkt" cx="391.8" cy="205.8" r="2.2"/>
+<g class="pfeil blau"><line x1="391.8" y1="205.8" x2="361.1" y2="189.4"/><polygon points="354,185.6 359.4,192.6 362.8,186.2"/></g>
+<circle class="punkt" cx="194" cy="67.8" r="2.2"/>
+<g class="pfeil blau"><line x1="194" y1="67.8" x2="180.5" y2="90.8"/><polygon points="176.5,97.7 183.6,92.6 177.4,88.9"/></g>
+<circle class="punkt" cx="322.8" cy="104.6" r="2.2"/>
+<g class="pfeil blau"><line x1="322.8" y1="104.6" x2="322.5" y2="142.3"/><polygon points="322.4,150.3 326.1,142.4 318.9,142.3"/></g>
+<circle class="punkt" cx="69.8" cy="159.8" r="2.2"/>
+<g class="pfeil blau"><line x1="69.8" y1="159.8" x2="92.8" y2="149.8"/><polygon points="100.2,146.6 91.4,146.5 94.3,153.1"/></g>
+<circle class="punkt kupfer" cx="322.5" cy="168.9" r="3.6"/>
+<text class="kupfer klein halo" x="322.5" y="159.9" text-anchor="middle">Gipfel</text>
+<circle class="punkt kupfer" cx="145.3" cy="128" r="3.6"/>
+<text class="kupfer klein halo" x="145.3" y="119" text-anchor="middle">Gipfel</text>
+<circle class="punkt kupfer" cx="223.5" cy="146.1" r="3.6"/>
+<text class="kupfer klein halo" x="223.5" y="163.1" text-anchor="middle">Pass</text>
+</svg>
+            <figcaption>Abb. 1: Höhenlinien einer Landschaft mit zwei Gipfeln
+              und einem Pass dazwischen. Die blauen Pfeile zeigen an einigen
+              Punkten den Gradienten: Er weist bergauf, steht senkrecht auf der
+              Höhenlinie und ist dort lang, wo die Linien dicht liegen. Auf dem
+              Gipfel und im Pass ist er null.</figcaption>
+          </figure>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \frac{\partial f}{\partial x}(x, y) = \lim_{h \to 0} \frac{f(x + h, y) - f(x, y)}{h} $$
+              <p><strong>Partielle Ableitung.</strong> Die Steigung in
+                $x$-Richtung, wenn man $y$ festhält. Gerechnet wird wie in
+                einer Variablen.</p>
+            </div>
+          </div>
+
+          <h2 id="gradient">Der Pfeil des steilsten Anstiegs</h2>
+
+          <p>Die beiden partiellen Ableitungen fasst man zu einem Pfeil
+            zusammen, dem <strong>Gradienten</strong> $\nabla f$ (gesprochen
+            „nabla f“). Das Erstaunliche: Diese zwei Zahlen genügen für alle
+            Richtungen. Die Steigung in einer beliebigen Richtung ist die
+            Projektion des Gradienten auf diese Richtung. Gehst du im Winkel
+            $\theta$ zum Gradienten, ist die Steigung so groß wie seine Länge
+            mal $\cos\theta$.</p>
+
+          <p>Daraus folgt fast alles Weitere. Am steilsten geht es bergauf,
+            wenn du in Richtung des Gradienten läufst ($\cos\theta = 1$), und
+            dann ist die Steigung genau seine Länge. Entgegengesetzt geht es am
+            steilsten bergab; dorthin fließt Wasser, und dorthin rutscht der
+            Schlitten. Quer dazu ($\theta = 90^\circ$) ist die Steigung null,
+            du läufst auf der Höhenlinie. Deshalb steht der Gradient immer
+            senkrecht auf den Höhenlinien.</p>
+
+          <figure class="interaktiv" data-modell="richtungsableitung">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Die Karte aus Abb. 1 mit dem Gradienten (blau) und
+              einer Laufrichtung (rot). Tippe auf die Karte, um den Standort zu
+              wählen, und drehe die Richtung mit dem Regler. Das Diagramm
+              daneben (am Handy darunter) zeigt die Steigung für alle
+              Richtungen: eine Kosinuskurve, deren Höchstwert die Länge des
+              Gradienten ist.</figcaption>
+          </figure>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \nabla f = \begin{pmatrix} \partial f/\partial x \\ \partial f/\partial y \end{pmatrix}, \qquad \partial_v f = \nabla f \cdot v = |\nabla f|\cos\theta $$
+              <p><strong>Gradient und Richtungsableitung.</strong> Für eine
+                Richtung $v$ der Länge 1 ist die Steigung das Skalarprodukt
+                mit dem Gradienten. Am größten ist sie für $\theta = 0$.</p>
+            </div>
+          </div>
+
+          <h2 id="tangentialebene">Ganz nah ist jeder Hang eine Ebene</h2>
+
+          <p>Zwei Zahlen reichen, weil eine glatte Fläche aus der Nähe eben
+            aussieht, so wie die Erde für einen Fußgänger. In
+            einer Variablen ersetzt man die Kurve nahe einem Punkt durch ihre
+            Tangente. Bei zwei Variablen tritt an ihre Stelle die
+            <strong>Tangentialebene</strong> (Abb. 2). Eine Ebene ist durch
+            ihre Neigung in zwei Richtungen festgelegt, und mehr als die zwei
+            partiellen Ableitungen braucht man dann nicht.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 480 250" role="img"
+     aria-label="Schräg von oben gesehener runder Hügel als Gitterfläche; an einem Punkt des vorderen Hangs liegt eine rote, durchscheinende Tangentialebene, die die Fläche dort berührt">
+<polygon class="netz" points="184.4,21.4 196.1,25.3 203.4,19 191.7,15"/>
+<polygon class="netz" points="196.1,25.3 207.8,29.3 215.1,23 203.4,19"/>
+<polygon class="netz" points="177,27.7 188.8,31.7 196.1,25.3 184.4,21.4"/>
+<polygon class="netz" points="207.8,29.3 219.5,33.3 226.8,26.9 215.1,23"/>
+<polygon class="netz" points="188.8,31.7 200.5,35.6 207.8,29.3 196.1,25.3"/>
+<polygon class="netz" points="219.5,33.3 231.2,37.2 238.5,30.9 226.8,26.9"/>
+<polygon class="netz" points="169.7,34.1 181.4,38 188.8,31.7 177,27.7"/>
+<polygon class="netz" points="200.5,35.6 212.2,39.5 219.5,33.3 207.8,29.3"/>
+<polygon class="netz" points="231.2,37.2 242.9,41 250.2,34.8 238.5,30.9"/>
+<polygon class="netz" points="181.4,38 193.1,41.9 200.5,35.6 188.8,31.7"/>
+<polygon class="netz" points="212.2,39.5 223.9,43.4 231.2,37.2 219.5,33.3"/>
+<polygon class="netz" points="162.4,40.4 174.1,44.3 181.4,38 169.7,34.1"/>
+<polygon class="netz" points="242.9,41 254.6,44.9 261.9,38.7 250.2,34.8"/>
+<polygon class="netz" points="193.1,41.9 204.9,45.7 212.2,39.5 200.5,35.6"/>
+<polygon class="netz" points="223.9,43.4 235.6,47.1 242.9,41 231.2,37.2"/>
+<polygon class="netz" points="174.1,44.3 185.8,48.2 193.1,41.9 181.4,38"/>
+<polygon class="netz" points="254.6,44.9 266.3,48.7 273.7,42.7 261.9,38.7"/>
+<polygon class="netz" points="204.9,45.7 216.6,49.4 223.9,43.4 212.2,39.5"/>
+<polygon class="netz" points="155.1,46.8 166.8,50.6 174.1,44.3 162.4,40.4"/>
+<polygon class="netz" points="235.6,47.1 247.3,50.8 254.6,44.9 242.9,41"/>
+<polygon class="netz" points="185.8,48.2 197.5,51.8 204.9,45.7 193.1,41.9"/>
+<polygon class="netz" points="266.3,48.7 278,52.5 285.4,46.6 273.7,42.7"/>
+<polygon class="netz" points="216.6,49.4 228.3,53 235.6,47.1 223.9,43.4"/>
+<polygon class="netz" points="166.8,50.6 178.5,54.3 185.8,48.2 174.1,44.3"/>
+<polygon class="netz" points="247.3,50.8 259,54.4 266.3,48.7 254.6,44.9"/>
+<polygon class="netz" points="197.5,51.8 209.2,55.3 216.6,49.4 204.9,45.7"/>
+<polygon class="netz" points="147.8,53.1 159.5,56.9 166.8,50.6 155.1,46.8"/>
+<polygon class="netz" points="278,52.5 289.8,56.3 297.1,50.5 285.4,46.6"/>
+<polygon class="netz" points="228.3,53 240,56.4 247.3,50.8 235.6,47.1"/>
+<polygon class="netz" points="178.5,54.3 190.2,57.8 197.5,51.8 185.8,48.2"/>
+<polygon class="netz" points="259,54.4 270.7,58 278,52.5 266.3,48.7"/>
+<polygon class="netz" points="209.2,55.3 221,58.5 228.3,53 216.6,49.4"/>
+<polygon class="netz" points="159.5,56.9 171.2,60.4 178.5,54.3 166.8,50.6"/>
+<polygon class="netz" points="289.8,56.3 301.5,60.2 308.8,54.4 297.1,50.5"/>
+<polygon class="netz" points="240,56.4 251.7,59.6 259,54.4 247.3,50.8"/>
+<polygon class="netz" points="190.2,57.8 201.9,60.9 209.2,55.3 197.5,51.8"/>
+<polygon class="netz" points="140.5,59.4 152.2,63.1 159.5,56.9 147.8,53.1"/>
+<polygon class="netz" points="270.7,58 282.4,61.6 289.8,56.3 278,52.5"/>
+<polygon class="netz" points="221,58.5 232.7,61.4 240,56.4 228.3,53"/>
+<polygon class="netz" points="301.5,60.2 313.2,64.1 320.5,58.4 308.8,54.4"/>
+<polygon class="netz" points="171.2,60.4 182.9,63.5 190.2,57.8 178.5,54.3"/>
+<polygon class="netz" points="251.7,59.6 263.4,62.8 270.7,58 259,54.4"/>
+<polygon class="netz" points="201.9,60.9 213.6,63.5 221,58.5 209.2,55.3"/>
+<polygon class="netz" points="152.2,63.1 163.9,66.4 171.2,60.4 159.5,56.9"/>
+<polygon class="netz" points="282.4,61.6 294.1,65.4 301.5,60.2 289.8,56.3"/>
+<polygon class="netz" points="313.2,64.1 324.9,68.2 332.2,62.4 320.5,58.4"/>
+<polygon class="netz" points="232.7,61.4 244.4,64 251.7,59.6 240,56.4"/>
+<polygon class="netz" points="182.9,63.5 194.6,66.1 201.9,60.9 190.2,57.8"/>
+<polygon class="netz" points="133.1,65.7 144.8,69.3 152.2,63.1 140.5,59.4"/>
+<polygon class="netz" points="263.4,62.8 275.1,66.1 282.4,61.6 270.7,58"/>
+<polygon class="netz" points="213.6,63.5 225.4,65.7 232.7,61.4 221,58.5"/>
+<polygon class="netz" points="163.9,66.4 175.6,69.2 182.9,63.5 171.2,60.4"/>
+<polygon class="netz" points="294.1,65.4 305.9,69.3 313.2,64.1 301.5,60.2"/>
+<polygon class="netz" points="324.9,68.2 336.6,72.3 343.9,66.4 332.2,62.4"/>
+<polygon class="netz" points="244.4,64 256.1,66.6 263.4,62.8 251.7,59.6"/>
+<polygon class="netz" points="144.8,69.3 156.6,72.4 163.9,66.4 152.2,63.1"/>
+<polygon class="netz" points="194.6,66.1 206.3,68.1 213.6,63.5 201.9,60.9"/>
+<polygon class="netz" points="275.1,66.1 286.8,69.6 294.1,65.4 282.4,61.6"/>
+<polygon class="netz" points="305.9,69.3 317.6,73.4 324.9,68.2 313.2,64.1"/>
+<polygon class="netz" points="125.8,72 137.5,75.5 144.8,69.3 133.1,65.7"/>
+<polygon class="netz" points="175.6,69.2 187.3,71.2 194.6,66.1 182.9,63.5"/>
+<polygon class="netz" points="225.4,65.7 237.1,67.4 244.4,64 232.7,61.4"/>
+<polygon class="netz" points="336.6,72.3 348.3,76.4 355.6,70.5 343.9,66.4"/>
+<polygon class="netz" points="256.1,66.6 267.8,69.3 275.1,66.1 263.4,62.8"/>
+<polygon class="netz" points="156.6,72.4 168.3,74.8 175.6,69.2 163.9,66.4"/>
+<polygon class="netz" points="286.8,69.6 298.5,73.4 305.9,69.3 294.1,65.4"/>
+<polygon class="netz" points="206.3,68.1 218,69.2 225.4,65.7 213.6,63.5"/>
+<polygon class="netz" points="317.6,73.4 329.3,77.6 336.6,72.3 324.9,68.2"/>
+<polygon class="netz" points="137.5,75.5 149.2,78.4 156.6,72.4 144.8,69.3"/>
+<polygon class="netz" points="348.3,76.4 360,80.6 367.3,74.5 355.6,70.5"/>
+<polygon class="netz" points="237.1,67.4 248.8,69.1 256.1,66.6 244.4,64"/>
+<polygon class="netz" points="187.3,71.2 199,72.2 206.3,68.1 194.6,66.1"/>
+<polygon class="netz" points="267.8,69.3 279.5,72.4 286.8,69.6 275.1,66.1"/>
+<polygon class="netz" points="118.5,78.3 130.2,81.7 137.5,75.5 125.8,72"/>
+<polygon class="netz" points="298.5,73.4 310.3,77.6 317.6,73.4 305.9,69.3"/>
+<polygon class="netz" points="168.3,74.8 180,76.2 187.3,71.2 175.6,69.2"/>
+<polygon class="netz" points="329.3,77.6 341,81.9 348.3,76.4 336.6,72.3"/>
+<polygon class="netz" points="218,69.2 229.7,69.8 237.1,67.4 225.4,65.7"/>
+<polygon class="netz" points="360,80.6 371.7,84.7 379,78.6 367.3,74.5"/>
+<polygon class="netz" points="149.2,78.4 160.9,80.5 168.3,74.8 156.6,72.4"/>
+<polygon class="netz" points="248.8,69.1 260.5,70.9 267.8,69.3 256.1,66.6"/>
+<polygon class="netz" points="199,72.2 210.7,72.2 218,69.2 206.3,68.1"/>
+<polygon class="netz" points="279.5,72.4 291.2,76.1 298.5,73.4 286.8,69.6"/>
+<polygon class="netz" points="310.3,77.6 322,82.1 329.3,77.6 317.6,73.4"/>
+<polygon class="netz" points="130.2,81.7 141.9,84.5 149.2,78.4 137.5,75.5"/>
+<polygon class="netz" points="341,81.9 352.7,86.3 360,80.6 348.3,76.4"/>
+<polygon class="netz" points="180,76.2 191.7,76.2 199,72.2 187.3,71.2"/>
+<polygon class="netz" points="371.7,84.7 383.4,88.9 390.8,82.6 379,78.6"/>
+<polygon class="netz" points="111.2,84.7 122.9,88.1 130.2,81.7 118.5,78.3"/>
+<polygon class="netz" points="229.7,69.8 241.5,70.1 248.8,69.1 237.1,67.4"/>
+<polygon class="netz" points="160.9,80.5 172.7,81.3 180,76.2 168.3,74.8"/>
+<polygon class="netz" points="260.5,70.9 272.2,73.4 279.5,72.4 267.8,69.3"/>
+<polygon class="netz" points="291.2,76.1 302.9,80.4 310.3,77.6 298.5,73.4"/>
+<polygon class="netz" points="322,82.1 333.7,86.7 341,81.9 329.3,77.6"/>
+<polygon class="netz" points="352.7,86.3 364.4,90.7 371.7,84.7 360,80.6"/>
+<polygon class="netz" points="141.9,84.5 153.6,86.3 160.9,80.5 149.2,78.4"/>
+<polygon class="netz" points="210.7,72.2 222.4,71.2 229.7,69.8 218,69.2"/>
+<polygon class="netz" points="383.4,88.9 395.2,93 402.5,86.7 390.8,82.6"/>
+<polygon class="netz" points="122.9,88.1 134.6,90.8 141.9,84.5 130.2,81.7"/>
+<polygon class="netz" points="191.7,76.2 203.4,74.9 210.7,72.2 199,72.2"/>
+<polygon class="netz" points="302.9,80.4 314.6,85.3 322,82.1 310.3,77.6"/>
+<polygon class="netz" points="333.7,86.7 345.4,91.5 352.7,86.3 341,81.9"/>
+<polygon class="netz" points="241.5,70.1 253.2,70.8 260.5,70.9 248.8,69.1"/>
+<polygon class="netz" points="272.2,73.4 283.9,76.8 291.2,76.1 279.5,72.4"/>
+<polygon class="netz" points="364.4,90.7 376.1,95 383.4,88.9 371.7,84.7"/>
+<polygon class="netz" points="103.9,91.1 115.6,94.5 122.9,88.1 111.2,84.7"/>
+<polygon class="netz" points="172.7,81.3 184.4,80.5 191.7,76.2 180,76.2"/>
+<polygon class="netz" points="395.2,93 406.9,97 414.2,90.7 402.5,86.7"/>
+<polygon class="netz" points="153.6,86.3 165.3,86.8 172.7,81.3 160.9,80.5"/>
+<polygon class="netz" points="222.4,71.2 234.1,70 241.5,70.1 229.7,69.8"/>
+<polygon class="netz" points="314.6,85.3 326.4,90.5 333.7,86.7 322,82.1"/>
+<polygon class="netz" points="134.6,90.8 146.3,92.5 153.6,86.3 141.9,84.5"/>
+<polygon class="netz" points="345.4,91.5 357.1,96.2 364.4,90.7 352.7,86.3"/>
+<polygon class="netz" points="283.9,76.8 295.6,81.4 302.9,80.4 291.2,76.1"/>
+<polygon class="netz" points="376.1,95 387.8,99.2 395.2,93 383.4,88.9"/>
+<polygon class="netz" points="253.2,70.8 264.9,72.4 272.2,73.4 260.5,70.9"/>
+<polygon class="netz" points="115.6,94.5 127.3,97.3 134.6,90.8 122.9,88.1"/>
+<polygon class="netz" points="203.4,74.9 215.1,72.4 222.4,71.2 210.7,72.2"/>
+<polygon class="netz" points="406.9,97 418.6,101 425.9,94.7 414.2,90.7"/>
+<polygon class="netz" points="326.4,90.5 338.1,95.9 345.4,91.5 333.7,86.7"/>
+<polygon class="netz" points="184.4,80.5 196.1,78 203.4,74.9 191.7,76.2"/>
+<polygon class="netz" points="96.5,97.5 108.3,101 115.6,94.5 103.9,91.1"/>
+<polygon class="netz" points="357.1,96.2 368.8,100.8 376.1,95 364.4,90.7"/>
+<polygon class="netz" points="295.6,81.4 307.3,86.8 314.6,85.3 302.9,80.4"/>
+<polygon class="netz" points="165.3,86.8 177.1,85.3 184.4,80.5 172.7,81.3"/>
+<polygon class="netz" points="387.8,99.2 399.5,103.3 406.9,97 395.2,93"/>
+<polygon class="netz" points="146.3,92.5 158,92.8 165.3,86.8 153.6,86.3"/>
+<polygon class="netz" points="234.1,70 245.8,69.3 253.2,70.8 241.5,70.1"/>
+<polygon class="netz" points="264.9,72.4 276.6,75.6 283.9,76.8 272.2,73.4"/>
+<polygon class="netz" points="127.3,97.3 139,99.1 146.3,92.5 134.6,90.8"/>
+<polygon class="netz" points="418.6,101 430.3,105.1 437.6,98.7 425.9,94.7"/>
+<polygon class="netz" points="338.1,95.9 349.8,101.2 357.1,96.2 345.4,91.5"/>
+<polygon class="netz" points="368.8,100.8 380.5,105.2 387.8,99.2 376.1,95"/>
+<polygon class="netz" points="307.3,86.8 319,93 326.4,90.5 314.6,85.3"/>
+<polygon class="netz" points="108.3,101 120,103.9 127.3,97.3 115.6,94.5"/>
+<polygon class="netz" points="215.1,72.4 226.8,69.5 234.1,70 222.4,71.2"/>
+<polygon class="netz" points="399.5,103.3 411.3,107.4 418.6,101 406.9,97"/>
+<polygon class="netz" points="276.6,75.6 288.3,80.4 295.6,81.4 283.9,76.8"/>
+<polygon class="netz" points="89.2,104 100.9,107.5 108.3,101 96.5,97.5"/>
+<polygon class="netz" points="196.1,78 207.8,74 215.1,72.4 203.4,74.9"/>
+<polygon class="netz" points="430.3,105.1 442,109.1 449.3,102.7 437.6,98.7"/>
+<polygon class="netz" points="349.8,101.2 361.5,106.3 368.8,100.8 357.1,96.2"/>
+<polygon class="netz" points="177.1,85.3 188.8,82 196.1,78 184.4,80.5"/>
+<polygon class="netz" points="245.8,69.3 257.6,69.9 264.9,72.4 253.2,70.8"/>
+<polygon class="netz" points="319,93 330.7,99.3 338.1,95.9 326.4,90.5"/>
+<polygon class="netz" points="158,92.8 169.7,91.2 177.1,85.3 165.3,86.8"/>
+<polygon class="netz" points="380.5,105.2 392.2,109.5 399.5,103.3 387.8,99.2"/>
+<polygon class="netz" points="139,99.1 150.7,99.5 158,92.8 146.3,92.5"/>
+<polygon class="netz" points="120,103.9 131.7,106 139,99.1 127.3,97.3"/>
+<polygon class="netz" points="411.3,107.4 423,111.4 430.3,105.1 418.6,101"/>
+<polygon class="netz" points="288.3,80.4 300,86.7 307.3,86.8 295.6,81.4"/>
+<polygon class="netz" points="330.7,99.3 342.5,105.5 349.8,101.2 338.1,95.9"/>
+<polygon class="netz" points="361.5,106.3 373.2,111.1 380.5,105.2 368.8,100.8"/>
+<polygon class="netz" points="100.9,107.5 112.7,110.6 120,103.9 108.3,101"/>
+<polygon class="netz" points="226.8,69.5 238.5,67.2 245.8,69.3 234.1,70"/>
+<polygon class="netz" points="392.2,109.5 403.9,113.7 411.3,107.4 399.5,103.3"/>
+<polygon class="netz" points="257.6,69.9 269.3,72.7 276.6,75.6 264.9,72.4"/>
+<polygon class="netz" points="81.9,110.4 93.6,114.1 100.9,107.5 89.2,104"/>
+<polygon class="netz" points="300,86.7 311.7,94 319,93 307.3,86.8"/>
+<polygon class="netz" points="423,111.4 434.7,115.4 442,109.1 430.3,105.1"/>
+<polygon class="netz" points="207.8,74 219.5,69.6 226.8,69.5 215.1,72.4"/>
+<polygon class="netz" points="150.7,99.5 162.4,98.1 169.7,91.2 158,92.8"/>
+<polygon class="netz" points="342.5,105.5 354.2,111.3 361.5,106.3 349.8,101.2"/>
+<polygon class="netz" points="131.7,106 143.4,106.8 150.7,99.5 139,99.1"/>
+<polygon class="netz" points="169.7,91.2 181.4,87.5 188.8,82 177.1,85.3"/>
+<polygon class="netz" points="373.2,111.1 384.9,115.6 392.2,109.5 380.5,105.2"/>
+<polygon class="netz" points="188.8,82 200.5,77.1 207.8,74 196.1,78"/>
+<polygon class="netz" points="112.7,110.6 124.4,113.1 131.7,106 120,103.9"/>
+<polygon class="netz" points="311.7,94 323.4,101.7 330.7,99.3 319,93"/>
+<polygon class="netz" points="403.9,113.7 415.6,117.7 423,111.4 411.3,107.4"/>
+<polygon class="netz" points="269.3,72.7 281,77.9 288.3,80.4 276.6,75.6"/>
+<polygon class="netz" points="93.6,114.1 105.3,117.4 112.7,110.6 100.9,107.5"/>
+<polygon class="netz" points="354.2,111.3 365.9,116.7 373.2,111.1 361.5,106.3"/>
+<polygon class="netz" points="238.5,67.2 250.2,66.8 257.6,69.9 245.8,69.3"/>
+<polygon class="netz" points="384.9,115.6 396.6,119.9 403.9,113.7 392.2,109.5"/>
+<polygon class="netz" points="323.4,101.7 335.1,109.1 342.5,105.5 330.7,99.3"/>
+<polygon class="netz" points="74.6,116.9 86.3,120.6 93.6,114.1 81.9,110.4"/>
+<polygon class="netz" points="281,77.9 292.7,85.2 300,86.7 288.3,80.4"/>
+<polygon class="netz" points="415.6,117.7 427.4,121.8 434.7,115.4 423,111.4"/>
+<polygon class="netz" points="143.4,106.8 155.1,106 162.4,98.1 150.7,99.5"/>
+<polygon class="netz" points="124.4,113.1 136.1,114.4 143.4,106.8 131.7,106"/>
+<polygon class="netz" points="162.4,98.1 174.1,94.8 181.4,87.5 169.7,91.2"/>
+<polygon class="netz" points="219.5,69.6 231.2,66 238.5,67.2 226.8,69.5"/>
+<polygon class="netz" points="365.9,116.7 377.6,121.5 384.9,115.6 373.2,111.1"/>
+<polygon class="netz" points="335.1,109.1 346.9,115.9 354.2,111.3 342.5,105.5"/>
+<polygon class="netz" points="105.3,117.4 117,120.2 124.4,113.1 112.7,110.6"/>
+<polygon class="netz" points="181.4,87.5 193.2,82.3 200.5,77.1 188.8,82"/>
+<polygon class="netz" points="292.7,85.2 304.4,93.9 311.7,94 300,86.7"/>
+<polygon class="netz" points="396.6,119.9 408.3,124.1 415.6,117.7 403.9,113.7"/>
+<polygon class="netz" points="200.5,77.1 212.2,71.6 219.5,69.6 207.8,74"/>
+<polygon class="netz" points="250.2,66.8 262,69.2 269.3,72.7 257.6,69.9"/>
+<polygon class="netz" points="86.3,120.6 98,124.2 105.3,117.4 93.6,114.1"/>
+<polygon class="netz" points="304.4,93.9 316.1,103.1 323.4,101.7 311.7,94"/>
+<polygon class="netz" points="346.9,115.9 358.6,121.9 365.9,116.7 354.2,111.3"/>
+<polygon class="netz" points="377.6,121.5 389.3,126 396.6,119.9 384.9,115.6"/>
+<polygon class="netz" points="67.3,123.3 79,127.2 86.3,120.6 74.6,116.9"/>
+<polygon class="netz" points="136.1,114.4 147.8,114.5 155.1,106 143.4,106.8"/>
+<polygon class="netz" points="408.3,124.1 420,128.1 427.4,121.8 415.6,117.7"/>
+<polygon class="netz" points="117,120.2 128.8,122.2 136.1,114.4 124.4,113.1"/>
+<polygon class="netz" points="316.1,103.1 327.8,112 335.1,109.1 323.4,101.7"/>
+<polygon class="netz" points="155.1,106 166.8,103.5 174.1,94.8 162.4,98.1"/>
+<polygon class="netz" points="262,69.2 273.7,74.8 281,77.9 269.3,72.7"/>
+<polygon class="netz" points="231.2,66 242.9,64.6 250.2,66.8 238.5,67.2"/>
+<polygon class="netz" points="98,124.2 109.7,127.3 117,120.2 105.3,117.4"/>
+<polygon class="netz" points="358.6,121.9 370.3,127.3 377.6,121.5 365.9,116.7"/>
+<polygon class="netz" points="174.1,94.8 185.8,89.8 193.2,82.3 181.4,87.5"/>
+<polygon class="netz" points="389.3,126 401,130.3 408.3,124.1 396.6,119.9"/>
+<polygon class="netz" points="327.8,112 339.5,120 346.9,115.9 335.1,109.1"/>
+<polygon class="netz" points="273.7,74.8 285.4,83.1 292.7,85.2 281,77.9"/>
+<polygon class="netz" points="79,127.2 90.7,130.8 98,124.2 86.3,120.6"/>
+<polygon class="netz" points="193.2,82.3 204.9,76.4 212.2,71.6 200.5,77.1"/>
+<polygon class="netz" points="212.2,71.6 223.9,67 231.2,66 219.5,69.6"/>
+<polygon class="netz" points="370.3,127.3 382,132.1 389.3,126 377.6,121.5"/>
+<polygon class="netz" points="128.8,122.2 140.5,123.2 147.8,114.5 136.1,114.4"/>
+<polygon class="netz" points="339.5,120 351.2,127 358.6,121.9 346.9,115.9"/>
+<polygon class="netz" points="285.4,83.1 297.1,93.4 304.4,93.9 292.7,85.2"/>
+<polygon class="netz" points="60,129.7 71.7,133.6 79,127.2 67.3,123.3"/>
+<polygon class="netz" points="147.8,114.5 159.5,113.2 166.8,103.5 155.1,106"/>
+<polygon class="netz" points="109.7,127.3 121.4,129.9 128.8,122.2 117,120.2"/>
+<polygon class="netz" points="401,130.3 412.7,134.5 420,128.1 408.3,124.1"/>
+<polygon class="netz" points="242.9,64.6 254.6,66.6 262,69.2 250.2,66.8"/>
+<polygon class="netz" points="297.1,93.4 308.8,104.3 316.1,103.1 304.4,93.9"/>
+<polygon class="netz" points="166.8,103.5 178.5,99.6 185.8,89.8 174.1,94.8"/>
+<polygon class="netz" points="90.7,130.8 102.4,134.3 109.7,127.3 98,124.2"/>
+<polygon class="netz" points="308.8,104.3 320.5,114.7 327.8,112 316.1,103.1"/>
+<polygon class="netz" points="351.2,127 363,133 370.3,127.3 358.6,121.9"/>
+<polygon class="netz" points="382,132.1 393.7,136.6 401,130.3 389.3,126"/>
+<polygon class="netz" points="71.7,133.6 83.4,137.4 90.7,130.8 79,127.2"/>
+<polygon class="netz" points="185.8,89.8 197.6,84.3 204.9,76.4 193.2,82.3"/>
+<polygon class="netz" points="320.5,114.7 332.2,124.1 339.5,120 327.8,112"/>
+<polygon class="netz" points="223.9,67 235.6,64.9 242.9,64.6 231.2,66"/>
+<polygon class="netz" points="254.6,66.6 266.3,72.6 273.7,74.8 262,69.2"/>
+<polygon class="netz" points="121.4,129.9 133.1,131.8 140.5,123.2 128.8,122.2"/>
+<polygon class="netz" points="140.5,123.2 152.2,123.2 159.5,113.2 147.8,114.5"/>
+<polygon class="netz" points="204.9,76.4 216.6,71.4 223.9,67 212.2,71.6"/>
+<polygon class="netz" points="363,133 374.7,138.1 382,132.1 370.3,127.3"/>
+<polygon class="netz" points="102.4,134.3 114.1,137.4 121.4,129.9 109.7,127.3"/>
+<polygon class="netz" points="52.6,136.2 64.4,140.1 71.7,133.6 60,129.7"/>
+<polygon class="netz" points="332.2,124.1 343.9,132 351.2,127 339.5,120"/>
+<polygon class="netz" points="159.5,113.2 171.2,110.7 178.5,99.6 166.8,103.5"/>
+<polygon class="netz" points="393.7,136.6 405.4,140.8 412.7,134.5 401,130.3"/>
+<polygon class="netz" points="266.3,72.6 278.1,81.9 285.4,83.1 273.7,74.8"/>
+<polygon class="netz" points="83.4,137.4 95.1,141.1 102.4,134.3 90.7,130.8"/>
+<polygon class="netz" points="278.1,81.9 289.8,93.5 297.1,93.4 285.4,83.1"/>
+<polygon class="netz" points="343.9,132 355.6,138.6 363,133 351.2,127"/>
+<polygon class="netz" points="178.5,99.6 190.2,95.1 197.6,84.3 185.8,89.8"/>
+<polygon class="netz" points="374.7,138.1 386.4,142.8 393.7,136.6 382,132.1"/>
+<polygon class="netz" points="289.8,93.5 301.5,105.9 308.8,104.3 297.1,93.4"/>
+<polygon class="netz" points="64.4,140.1 76.1,144 83.4,137.4 71.7,133.6"/>
+<polygon class="netz" points="133.1,131.8 144.9,133 152.2,123.2 140.5,123.2"/>
+<polygon class="netz" points="235.6,64.9 247.3,66.7 254.6,66.6 242.9,64.6"/>
+<polygon class="netz" points="301.5,105.9 313.2,117.8 320.5,114.7 308.8,104.3"/>
+<polygon class="netz" points="114.1,137.4 125.8,140 133.1,131.8 121.4,129.9"/>
+<polygon class="netz" points="152.2,123.2 163.9,122.3 171.2,110.7 159.5,113.2"/>
+<polygon class="netz" points="313.2,117.8 324.9,128.3 332.2,124.1 320.5,114.7"/>
+<polygon class="netz" points="197.6,84.3 209.3,79.7 216.6,71.4 204.9,76.4"/>
+<polygon class="netz" points="95.1,141.1 106.8,144.6 114.1,137.4 102.4,134.3"/>
+<polygon class="netz" points="45.3,142.5 57,146.5 64.4,140.1 52.6,136.2"/>
+<polygon class="netz" points="355.6,138.6 367.3,144.1 374.7,138.1 363,133"/>
+<polygon class="netz" points="216.6,71.4 228.3,69.1 235.6,64.9 223.9,67"/>
+<polygon class="netz" points="386.4,142.8 398.1,147.1 405.4,140.8 393.7,136.6"/>
+<polygon class="netz" points="324.9,128.3 336.6,137.1 343.9,132 332.2,124.1"/>
+<polygon class="netz" points="171.2,110.7 182.9,107.7 190.2,95.1 178.5,99.6"/>
+<polygon class="netz" points="76.1,144 87.8,147.8 95.1,141.1 83.4,137.4"/>
+<polygon class="netz" points="247.3,66.7 259,72.9 266.3,72.6 254.6,66.6"/>
+<polygon class="netz" points="125.8,140 137.5,142.2 144.9,133 133.1,131.8"/>
+<polygon class="netz" points="144.9,133 156.6,133.6 163.9,122.3 152.2,123.2"/>
+<polygon class="netz" points="367.3,144.1 379.1,149 386.4,142.8 374.7,138.1"/>
+<polygon class="netz" points="336.6,137.1 348.3,144.2 355.6,138.6 343.9,132"/>
+<polygon class="netz" points="57,146.5 68.7,150.4 76.1,144 64.4,140.1"/>
+<polygon class="netz" points="106.8,144.6 118.5,147.8 125.8,140 114.1,137.4"/>
+<polygon class="netz" points="259,72.9 270.7,82.9 278.1,81.9 266.3,72.6"/>
+<polygon class="netz" points="190.2,95.1 201.9,91.5 209.3,79.7 197.6,84.3"/>
+<polygon class="netz" points="163.9,122.3 175.6,121 182.9,107.7 171.2,110.7"/>
+<polygon class="netz" points="270.7,82.9 282.4,95.5 289.8,93.5 278.1,81.9"/>
+<polygon class="netz" points="282.4,95.5 294.2,109 301.5,105.9 289.8,93.5"/>
+<polygon class="netz" points="87.8,147.8 99.5,151.5 106.8,144.6 95.1,141.1"/>
+<polygon class="netz" points="294.2,109 305.9,121.9 313.2,117.8 301.5,105.9"/>
+<polygon class="netz" points="228.3,69.1 240,70.8 247.3,66.7 235.6,64.9"/>
+<polygon class="netz" points="38,148.9 49.7,152.9 57,146.5 45.3,142.5"/>
+<polygon class="netz" points="209.3,79.7 221,77.7 228.3,69.1 216.6,71.4"/>
+<polygon class="netz" points="348.3,144.2 360,150.1 367.3,144.1 355.6,138.6"/>
+<polygon class="netz" points="305.9,121.9 317.6,133.2 324.9,128.3 313.2,117.8"/>
+<polygon class="netz" points="379.1,149 390.8,153.4 398.1,147.1 386.4,142.8"/>
+<polygon class="netz" points="68.7,150.4 80.5,154.3 87.8,147.8 76.1,144"/>
+<polygon class="netz" points="137.5,142.2 149.3,144 156.6,133.6 144.9,133"/>
+<polygon class="netz" points="317.6,133.2 329.3,142.6 336.6,137.1 324.9,128.3"/>
+<polygon class="netz" points="182.9,107.7 194.6,105.5 201.9,91.5 190.2,95.1"/>
+<polygon class="netz" points="118.5,147.8 130.2,150.7 137.5,142.2 125.8,140"/>
+<polygon class="netz" points="156.6,133.6 168.3,133.9 175.6,121 163.9,122.3"/>
+<polygon class="netz" points="240,70.8 251.7,77.1 259,72.9 247.3,66.7"/>
+<polygon class="netz" points="99.5,151.5 111.2,155 118.5,147.8 106.8,144.6"/>
+<polygon class="netz" points="360,150.1 371.7,155.2 379.1,149 367.3,144.1"/>
+<polygon class="netz" points="49.7,152.9 61.4,156.9 68.7,150.4 57,146.5"/>
+<polygon class="netz" points="329.3,142.6 341,150.1 348.3,144.2 336.6,137.1"/>
+<polygon class="netz" points="201.9,91.5 213.7,90.1 221,77.7 209.3,79.7"/>
+<polygon class="netz" points="175.6,121 187.3,120.3 194.6,105.5 182.9,107.7"/>
+<polygon class="netz" points="80.5,154.3 92.2,158.2 99.5,151.5 87.8,147.8"/>
+<polygon class="netz" points="251.7,77.1 263.4,87.4 270.7,82.9 259,72.9"/>
+<polygon class="netz" points="221,77.7 232.7,79.5 240,70.8 228.3,69.1"/>
+<polygon class="netz" points="30.7,155.3 42.4,159.3 49.7,152.9 38,148.9"/>
+<polygon class="netz" points="263.4,87.4 275.1,100.3 282.4,95.5 270.7,82.9"/>
+<polygon class="netz" points="275.1,100.3 286.8,114.2 294.2,109 282.4,95.5"/>
+<polygon class="netz" points="286.8,114.2 298.6,127.4 305.9,121.9 294.2,109"/>
+<polygon class="netz" points="341,150.1 352.7,156.3 360,150.1 348.3,144.2"/>
+<polygon class="netz" points="130.2,150.7 141.9,153.3 149.3,144 137.5,142.2"/>
+<polygon class="netz" points="149.3,144 161,145.6 168.3,133.9 156.6,133.6"/>
+<polygon class="netz" points="298.6,127.4 310.3,139 317.6,133.2 305.9,121.9"/>
+<polygon class="netz" points="371.7,155.2 383.5,159.7 390.8,153.4 379.1,149"/>
+<polygon class="netz" points="111.2,155 122.9,158.4 130.2,150.7 118.5,147.8"/>
+<polygon class="netz" points="61.4,156.9 73.1,160.8 80.5,154.3 68.7,150.4"/>
+<polygon class="netz" points="194.6,105.5 206.3,105.1 213.7,90.1 201.9,91.5"/>
+<polygon class="netz" points="168.3,133.9 180,134.6 187.3,120.3 175.6,121"/>
+<polygon class="netz" points="310.3,139 322,148.6 329.3,142.6 317.6,133.2"/>
+<polygon class="netz" points="92.2,158.2 103.9,161.9 111.2,155 99.5,151.5"/>
+<polygon class="netz" points="232.7,79.5 244.4,85.7 251.7,77.1 240,70.8"/>
+<polygon class="netz" points="352.7,156.3 364.4,161.4 371.7,155.2 360,150.1"/>
+<polygon class="netz" points="42.4,159.3 54.1,163.3 61.4,156.9 49.7,152.9"/>
+<polygon class="netz" points="322,148.6 333.7,156.3 341,150.1 329.3,142.6"/>
+<polygon class="netz" points="213.7,90.1 225.4,92.2 232.7,79.5 221,77.7"/>
+<polygon class="netz" points="187.3,120.3 199,120.9 206.3,105.1 194.6,105.5"/>
+<polygon class="netz" points="141.9,153.3 153.6,155.9 161,145.6 149.3,144"/>
+<polygon class="netz" points="73.1,160.8 84.8,164.7 92.2,158.2 80.5,154.3"/>
+<polygon class="netz" points="161,145.6 172.7,147.4 180,134.6 168.3,133.9"/>
+<polygon class="netz" points="244.4,85.7 256.1,95.7 263.4,87.4 251.7,77.1"/>
+<polygon class="netz" points="122.9,158.4 134.6,161.7 141.9,153.3 130.2,150.7"/>
+<polygon class="netz" points="256.1,95.7 267.8,108.3 275.1,100.3 263.4,87.4"/>
+<polygon class="netz" points="267.8,108.3 279.5,121.7 286.8,114.2 275.1,100.3"/>
+<polygon class="netz" points="279.5,121.7 291.2,134.6 298.6,127.4 286.8,114.2"/>
+<polygon class="netz" points="333.7,156.3 345.4,162.5 352.7,156.3 341,150.1"/>
+<polygon class="netz" points="291.2,134.6 302.9,145.9 310.3,139 298.6,127.4"/>
+<polygon class="netz" points="364.4,161.4 376.1,166 383.5,159.7 371.7,155.2"/>
+<polygon class="netz" points="206.3,105.1 218,107.5 225.4,92.2 213.7,90.1"/>
+<polygon class="netz" points="180,134.6 191.7,136.2 199,120.9 187.3,120.3"/>
+<polygon class="netz" points="103.9,161.9 115.6,165.6 122.9,158.4 111.2,155"/>
+<polygon class="netz" points="54.1,163.3 65.8,167.2 73.1,160.8 61.4,156.9"/>
+<polygon class="netz" points="225.4,92.2 237.1,98.1 244.4,85.7 232.7,79.5"/>
+<polygon class="netz" points="302.9,145.9 314.7,155.3 322,148.6 310.3,139"/>
+<polygon class="netz" points="84.8,164.7 96.6,168.6 103.9,161.9 92.2,158.2"/>
+<polygon class="netz" points="199,120.9 210.7,123.7 218,107.5 206.3,105.1"/>
+<polygon class="netz" points="153.6,155.9 165.4,158.6 172.7,147.4 161,145.6"/>
+<polygon class="netz" points="345.4,162.5 357.1,167.8 364.4,161.4 352.7,156.3"/>
+<polygon class="netz" points="134.6,161.7 146.3,164.9 153.6,155.9 141.9,153.3"/>
+<polygon class="netz" points="237.1,98.1 248.8,107.4 256.1,95.7 244.4,85.7"/>
+<polygon class="netz" points="314.7,155.3 326.4,162.9 333.7,156.3 322,148.6"/>
+<polygon class="netz" points="172.7,147.4 184.4,149.9 191.7,136.2 180,134.6"/>
+<polygon class="netz" points="218,107.5 229.8,113 237.1,98.1 225.4,92.2"/>
+<polygon class="netz" points="248.8,107.4 260.5,119 267.8,108.3 256.1,95.7"/>
+<polygon class="netz" points="115.6,165.6 127.3,169.2 134.6,161.7 122.9,158.4"/>
+<polygon class="netz" points="65.8,167.2 77.5,171.2 84.8,164.7 73.1,160.8"/>
+<polygon class="netz" points="260.5,119 272.2,131.4 279.5,121.7 267.8,108.3"/>
+<polygon class="netz" points="272.2,131.4 283.9,143.3 291.2,134.6 279.5,121.7"/>
+<polygon class="netz" points="191.7,136.2 203.4,139.4 210.7,123.7 199,120.9"/>
+<polygon class="netz" points="283.9,143.3 295.6,153.8 302.9,145.9 291.2,134.6"/>
+<polygon class="netz" points="326.4,162.9 338.1,169 345.4,162.5 333.7,156.3"/>
+<polygon class="netz" points="96.6,168.6 108.3,172.5 115.6,165.6 103.9,161.9"/>
+<polygon class="netz" points="357.1,167.8 368.8,172.4 376.1,166 364.4,161.4"/>
+<polygon class="netz" points="210.7,123.7 222.4,128.9 229.8,113 218,107.5"/>
+<polygon class="netz" points="229.8,113 241.5,121.4 248.8,107.4 237.1,98.1"/>
+<polygon class="netz" points="295.6,153.8 307.3,162.6 314.7,155.3 302.9,145.9"/>
+<polygon class="netz" points="165.4,158.6 177.1,161.7 184.4,149.9 172.7,147.4"/>
+<polygon class="netz" points="146.3,164.9 158,168.2 165.4,158.6 153.6,155.9"/>
+<polygon class="netz" points="184.4,149.9 196.1,153.4 203.4,139.4 191.7,136.2"/>
+<polygon class="netz" points="241.5,121.4 253.2,131.7 260.5,119 248.8,107.4"/>
+<polygon class="netz" points="77.5,171.2 89.2,175.1 96.6,168.6 84.8,164.7"/>
+<polygon class="netz" points="127.3,169.2 139,172.8 146.3,164.9 134.6,161.7"/>
+<polygon class="netz" points="203.4,139.4 215.1,144.2 222.4,128.9 210.7,123.7"/>
+<polygon class="netz" points="253.2,131.7 264.9,142.5 272.2,131.4 260.5,119"/>
+<polygon class="netz" points="338.1,169 349.8,174.2 357.1,167.8 345.4,162.5"/>
+<polygon class="netz" points="307.3,162.6 319.1,169.7 326.4,162.9 314.7,155.3"/>
+<polygon class="netz" points="222.4,128.9 234.2,136.2 241.5,121.4 229.8,113"/>
+<polygon class="netz" points="264.9,142.5 276.6,153 283.9,143.3 272.2,131.4"/>
+<polygon class="netz" points="108.3,172.5 120,176.3 127.3,169.2 115.6,165.6"/>
+<polygon class="netz" points="276.6,153 288.3,162.3 295.6,153.8 283.9,143.3"/>
+<polygon class="netz" points="234.2,136.2 245.9,144.9 253.2,131.7 241.5,121.4"/>
+<polygon class="netz" points="177.1,161.7 188.8,165.4 196.1,153.4 184.4,149.9"/>
+<polygon class="netz" points="158,168.2 169.7,171.7 177.1,161.7 165.4,158.6"/>
+<polygon class="netz" points="196.1,153.4 207.8,157.9 215.1,144.2 203.4,139.4"/>
+<polygon class="netz" points="215.1,144.2 226.8,150.5 234.2,136.2 222.4,128.9"/>
+<polygon class="netz" points="319.1,169.7 330.8,175.6 338.1,169 326.4,162.9"/>
+<polygon class="netz" points="89.2,175.1 101,179.1 108.3,172.5 96.6,168.6"/>
+<polygon class="netz" points="349.8,174.2 361.5,178.8 368.8,172.4 357.1,167.8"/>
+<polygon class="netz" points="139,172.8 150.7,176.5 158,168.2 146.3,164.9"/>
+<polygon class="netz" points="288.3,162.3 300,170.2 307.3,162.6 295.6,153.8"/>
+<polygon class="netz" points="245.9,144.9 257.6,154.2 264.9,142.5 253.2,131.7"/>
+<polygon class="netz" points="257.6,154.2 269.3,163 276.6,153 264.9,142.5"/>
+<polygon class="netz" points="120,176.3 131.7,180.1 139,172.8 127.3,169.2"/>
+<polygon class="netz" points="226.8,150.5 238.5,157.8 245.9,144.9 234.2,136.2"/>
+<polygon class="netz" points="207.8,157.9 219.5,163.4 226.8,150.5 215.1,144.2"/>
+<polygon class="netz" points="300,170.2 311.7,176.8 319.1,169.7 307.3,162.6"/>
+<polygon class="netz" points="188.8,165.4 200.5,169.7 207.8,157.9 196.1,153.4"/>
+<polygon class="netz" points="330.8,175.6 342.5,180.7 349.8,174.2 338.1,169"/>
+<polygon class="netz" points="169.7,171.7 181.5,175.5 188.8,165.4 177.1,161.7"/>
+<polygon class="netz" points="269.3,163 281,171.1 288.3,162.3 276.6,153"/>
+<polygon class="netz" points="101,179.1 112.7,183 120,176.3 108.3,172.5"/>
+<polygon class="netz" points="238.5,157.8 250.3,165.4 257.6,154.2 245.9,144.9"/>
+<polygon class="netz" points="150.7,176.5 162.4,180.2 169.7,171.7 158,168.2"/>
+<polygon class="netz" points="219.5,163.4 231.2,169.5 238.5,157.8 226.8,150.5"/>
+<polygon class="netz" points="311.7,176.8 323.4,182.4 330.8,175.6 319.1,169.7"/>
+<polygon class="netz" points="281,171.1 292.7,178 300,170.2 288.3,162.3"/>
+<polygon class="netz" points="131.7,180.1 143.4,183.9 150.7,176.5 139,172.8"/>
+<polygon class="netz" points="250.3,165.4 262,172.9 269.3,163 257.6,154.2"/>
+<polygon class="netz" points="200.5,169.7 212.2,174.5 219.5,163.4 207.8,157.9"/>
+<polygon class="netz" points="342.5,180.7 354.2,185.2 361.5,178.8 349.8,174.2"/>
+<polygon class="netz" points="181.5,175.5 193.2,179.6 200.5,169.7 188.8,165.4"/>
+<polygon class="netz" points="112.7,183 124.4,186.9 131.7,180.1 120,176.3"/>
+<polygon class="netz" points="231.2,169.5 242.9,175.9 250.3,165.4 238.5,157.8"/>
+<polygon class="netz" points="162.4,180.2 174.1,184.1 181.5,175.5 169.7,171.7"/>
+<polygon class="netz" points="292.7,178 304.4,184 311.7,176.8 300,170.2"/>
+<polygon class="netz" points="262,172.9 273.7,179.7 281,171.1 269.3,163"/>
+<polygon class="netz" points="323.4,182.4 335.2,187.2 342.5,180.7 330.8,175.6"/>
+<polygon class="netz" points="212.2,174.5 223.9,179.8 231.2,169.5 219.5,163.4"/>
+<polygon class="netz" points="143.4,183.9 155.1,187.7 162.4,180.2 150.7,176.5"/>
+<polygon class="netz" points="193.2,179.6 204.9,184.1 212.2,174.5 200.5,169.7"/>
+<polygon class="netz" points="242.9,175.9 254.6,182.1 262,172.9 250.3,165.4"/>
+<polygon class="netz" points="273.7,179.7 285.4,185.7 292.7,178 281,171.1"/>
+<polygon class="netz" points="304.4,184 316.1,189.2 323.4,182.4 311.7,176.8"/>
+<polygon class="netz" points="124.4,186.9 136.1,190.8 143.4,183.9 131.7,180.1"/>
+<polygon class="netz" points="174.1,184.1 185.9,188.2 193.2,179.6 181.5,175.5"/>
+<polygon class="netz" points="335.2,187.2 346.9,191.6 354.2,185.2 342.5,180.7"/>
+<polygon class="netz" points="223.9,179.8 235.6,185.2 242.9,175.9 231.2,169.5"/>
+<polygon class="netz" points="254.6,182.1 266.4,187.9 273.7,179.7 262,172.9"/>
+<polygon class="netz" points="155.1,187.7 166.8,191.7 174.1,184.1 162.4,180.2"/>
+<polygon class="netz" points="285.4,185.7 297.1,191.1 304.4,184 292.7,178"/>
+<polygon class="netz" points="204.9,184.1 216.6,188.8 223.9,179.8 212.2,174.5"/>
+<polygon class="netz" points="316.1,189.2 327.8,193.8 335.2,187.2 323.4,182.4"/>
+<polygon class="netz" points="136.1,190.8 147.8,194.7 155.1,187.7 143.4,183.9"/>
+<polygon class="netz" points="235.6,185.2 247.3,190.5 254.6,182.1 242.9,175.9"/>
+<polygon class="netz" points="185.9,188.2 197.6,192.4 204.9,184.1 193.2,179.6"/>
+<polygon class="netz" points="266.4,187.9 278.1,193.2 285.4,185.7 273.7,179.7"/>
+<polygon class="netz" points="297.1,191.1 308.8,195.9 316.1,189.2 304.4,184"/>
+<polygon class="netz" points="166.8,191.7 178.5,195.7 185.9,188.2 174.1,184.1"/>
+<polygon class="netz" points="216.6,188.8 228.3,193.6 235.6,185.2 223.9,179.8"/>
+<polygon class="netz" points="327.8,193.8 339.5,198.1 346.9,191.6 335.2,187.2"/>
+<polygon class="netz" points="247.3,190.5 259,195.6 266.4,187.9 254.6,182.1"/>
+<polygon class="netz" points="147.8,194.7 159.5,198.7 166.8,191.7 155.1,187.7"/>
+<polygon class="netz" points="197.6,192.4 209.3,196.7 216.6,188.8 204.9,184.1"/>
+<polygon class="netz" points="278.1,193.2 289.8,198.1 297.1,191.1 285.4,185.7"/>
+<polygon class="netz" points="308.8,195.9 320.5,200.3 327.8,193.8 316.1,189.2"/>
+<polygon class="netz" points="228.3,193.6 240,198.3 247.3,190.5 235.6,185.2"/>
+<polygon class="netz" points="178.5,195.7 190.2,199.8 197.6,192.4 185.9,188.2"/>
+<polygon class="netz" points="259,195.6 270.8,200.4 278.1,193.2 266.4,187.9"/>
+<polygon class="netz" points="209.3,196.7 221,201.1 228.3,193.6 216.6,188.8"/>
+<polygon class="netz" points="159.5,198.7 171.2,202.7 178.5,195.7 166.8,191.7"/>
+<polygon class="netz" points="289.8,198.1 301.5,202.6 308.8,195.9 297.1,191.1"/>
+<polygon class="netz" points="240,198.3 251.7,202.8 259,195.6 247.3,190.5"/>
+<polygon class="netz" points="320.5,200.3 332.2,204.6 339.5,198.1 327.8,193.8"/>
+<polygon class="netz" points="190.2,199.8 202,204 209.3,196.7 197.6,192.4"/>
+<polygon class="netz" points="270.8,200.4 282.5,204.9 289.8,198.1 278.1,193.2"/>
+<polygon class="netz" points="221,201.1 232.7,205.5 240,198.3 228.3,193.6"/>
+<polygon class="netz" points="301.5,202.6 313.2,206.9 320.5,200.3 308.8,195.9"/>
+<polygon class="netz" points="171.2,202.7 182.9,206.7 190.2,199.8 178.5,195.7"/>
+<polygon class="netz" points="251.7,202.8 263.4,207.3 270.8,200.4 259,195.6"/>
+<polygon class="netz" points="202,204 213.7,208.1 221,201.1 209.3,196.7"/>
+<polygon class="netz" points="282.5,204.9 294.2,209.2 301.5,202.6 289.8,198.1"/>
+<polygon class="netz" points="232.7,205.5 244.4,209.8 251.7,202.8 240,198.3"/>
+<polygon class="netz" points="313.2,206.9 324.9,211 332.2,204.6 320.5,200.3"/>
+<polygon class="netz" points="182.9,206.7 194.6,210.8 202,204 190.2,199.8"/>
+<polygon class="netz" points="263.4,207.3 275.1,211.6 282.5,204.9 270.8,200.4"/>
+<polygon class="netz" points="213.7,208.1 225.4,212.3 232.7,205.5 221,201.1"/>
+<polygon class="netz" points="294.2,209.2 305.9,213.3 313.2,206.9 301.5,202.6"/>
+<polygon class="netz" points="244.4,209.8 256.1,214 263.4,207.3 251.7,202.8"/>
+<polygon class="netz" points="194.6,210.8 206.3,214.9 213.7,208.1 202,204"/>
+<polygon class="netz" points="275.1,211.6 286.9,215.7 294.2,209.2 282.5,204.9"/>
+<polygon class="netz" points="225.4,212.3 237.1,216.4 244.4,209.8 232.7,205.5"/>
+<polygon class="netz" points="305.9,213.3 317.6,217.4 324.9,211 313.2,206.9"/>
+<polygon class="netz" points="256.1,214 267.8,218.1 275.1,211.6 263.4,207.3"/>
+<polygon class="netz" points="206.3,214.9 218.1,218.9 225.4,212.3 213.7,208.1"/>
+<polygon class="netz" points="286.9,215.7 298.6,219.8 305.9,213.3 294.2,209.2"/>
+<polygon class="netz" points="237.1,216.4 248.8,220.5 256.1,214 244.4,209.8"/>
+<polygon class="netz" points="267.8,218.1 279.5,222.2 286.9,215.7 275.1,211.6"/>
+<polygon class="netz" points="218.1,218.9 229.8,223 237.1,216.4 225.4,212.3"/>
+<polygon class="netz" points="298.6,219.8 310.3,223.8 317.6,217.4 305.9,213.3"/>
+<polygon class="netz" points="248.8,220.5 260.5,224.6 267.8,218.1 256.1,214"/>
+<polygon class="netz" points="279.5,222.2 291.2,226.2 298.6,219.8 286.9,215.7"/>
+<polygon class="netz" points="229.8,223 241.5,227 248.8,220.5 237.1,216.4"/>
+<polygon class="netz" points="260.5,224.6 272.2,228.6 279.5,222.2 267.8,218.1"/>
+<polygon class="netz" points="291.2,226.2 303,230.2 310.3,223.8 298.6,219.8"/>
+<polygon class="netz" points="241.5,227 253.2,231 260.5,224.6 248.8,220.5"/>
+<polygon class="netz" points="272.2,228.6 283.9,232.6 291.2,226.2 279.5,222.2"/>
+<polygon class="netz" points="253.2,231 264.9,235 272.2,228.6 260.5,224.6"/>
+<polygon class="netz" points="283.9,232.6 295.6,236.6 303,230.2 291.2,226.2"/>
+<polygon class="netz" points="264.9,235 276.6,239 283.9,232.6 272.2,228.6"/>
+<polygon class="netz" points="276.6,239 288.3,243 295.6,236.6 283.9,232.6"/>
+<polygon class="flaeche kupfer" points="301.7,122.9 270.8,66.6 227.1,85.2 258,141.5"/>
+<polyline class="kurve kupfer duenn" fill="none" points="290.8,127.6 259.9,71.3" stroke-opacity="0.45"/>
+<polyline class="kurve kupfer duenn" fill="none" points="294,108.9 250.3,127.5" stroke-opacity="0.45"/>
+<polyline class="kurve kupfer duenn" fill="none" points="279.8,132.2 248.9,75.9" stroke-opacity="0.45"/>
+<polyline class="kurve kupfer duenn" fill="none" points="286.3,94.8 242.5,113.4" stroke-opacity="0.45"/>
+<polyline class="kurve kupfer duenn" fill="none" points="268.9,136.9 238,80.6" stroke-opacity="0.45"/>
+<polyline class="kurve kupfer duenn" fill="none" points="278.5,80.7 234.8,99.3" stroke-opacity="0.45"/>
+<polygon class="kurve kupfer duenn" fill="none" points="301.7,122.9 270.8,66.6 227.1,85.2 258,141.5"/>
+<circle class="punkt kupfer" cx="264.4" cy="104.1" r="4"/>
+<text class="kupfer klein halo" x="309.7" y="126.9" text-anchor="start">Tangentialebene</text>
+<text class="klein halo" x="300.3" y="241" text-anchor="start">Graph von f</text>
+</svg>
+            <figcaption>Abb. 2: Ein Hügel als Fläche über der Ebene und die
+              Tangentialebene (rot) an einem Punkt seines Hangs. In der Nähe
+              des Berührpunkts sind Fläche und Ebene kaum zu unterscheiden;
+              weiter weg trennen sie sich.</figcaption>
+          </figure>
+
+          <p>Genau das bedeutet <strong>differenzierbar</strong> in mehreren
+            Dimensionen: Nahe dem Punkt lässt sich die Funktion durch eine
+            lineare Funktion ersetzen, und der Fehler wird schneller klein als
+            der Abstand. Partielle Ableitungen allein garantieren das nicht.
+            Man kann ein Gelände bauen, das entlang beider Achsen flach ist und
+            trotzdem auf der Diagonale einen Sprung hat, wie ein gefaltetes
+            Dach (<a href="metrische-raeume.html#stetigkeit">Abb. 4 bei den
+            metrischen Räumen</a>). Ändern sich die partiellen Ableitungen aber
+            stetig, wie bei allen Funktionen der Physik, gibt es die
+            Tangentialebene immer.</p>
+
+          <p>Hat eine Abbildung mehrere Ausgänge, etwa der Übergang von Polar-
+            zu kartesischen Koordinaten, dann wird ihre Ableitung eine
+            <strong>Matrix</strong>, die Jacobi-Matrix: Jede Zeile ist der
+            Gradient eines Ausgangs. Hintereinander ausgeführte Abbildungen
+            haben als Ableitung das Produkt ihrer Matrizen. Das ist die
+            <strong>Kettenregel</strong>. Mit ihr folgt etwa, wie schnell sich
+            die Höhe des fahrenden Schlittens ändert: Gradient mal
+            Geschwindigkeit.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ f(x_0 + h) \approx f(x_0) + \nabla f(x_0) \cdot h $$
+              <p><strong>Lineare Näherung.</strong> Für eine kleine
+                Verschiebung $h$ ändert sich der Funktionswert um Gradient mal
+                Verschiebung. So rechnet man auch Messunsicherheiten
+                weiter.</p>
+            </div>
+            <div class="formel-zeile">
+              $$ \frac{\mathrm{d}}{\mathrm{d}t} f\bigl(\gamma(t)\bigr) = \nabla f\bigl(\gamma(t)\bigr) \cdot \dot\gamma(t) $$
+              <p><strong>Kettenregel entlang einer Bahn.</strong> Läuft man auf
+                der Bahn $\gamma(t)$ mit der Geschwindigkeit $\dot\gamma$,
+                ändert sich $f$ mit der Rate Gradient mal Geschwindigkeit.</p>
+            </div>
+          </div>
+
+          <p>Leitet man zweimal ab, einmal nach $x$ und einmal nach $y$, spielt
+            bei glatten Funktionen die Reihenfolge keine Rolle (<strong>Satz von
+            Schwarz</strong>). In der Thermodynamik liefert das Beziehungen
+            zwischen Größen, die man sonst mühsam messen müsste.</p>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Kraft und Potential:</strong> Eine konservative Kraft
+                zeigt in Richtung des steilsten Abstiegs der potentiellen
+                Energie, $\vec F = -\nabla V$. Für den Schlitten ist $V$ die
+                Höhe mal $mg$
+                (<a href="../rechenmethoden/differentialoperatoren.html#potential">Gradient
+                und Potential</a>).</li>
+              <li><strong>Wärme und Diffusion:</strong> Wärme fließt gegen den
+                Temperaturgradienten, Teilchen gegen den Gradienten der Dichte
+                (<a href="../thermodynamik/transportphaenomene.html">Wärmeleitung
+                und Diffusion</a>).</li>
+              <li><strong>Thermodynamik:</strong> Die Maxwell-Relationen sind der
+                Satz von Schwarz, angewandt auf die thermodynamischen Potentiale
+                (<a href="../thermodynamik/potentiale.html">Potentiale und
+                Maxwell-Relationen</a>).</li>
+              <li><strong>Messen:</strong> Wie sich Unsicherheiten der
+                Messgrößen auf ein Ergebnis übertragen, sagt die lineare
+                Näherung (Beispiel&nbsp;2).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Bei mehreren Variablen hängt die Steigung von der Richtung ab.
+              Partielle Ableitungen sind Steigungen entlang der Achsen, die
+              übrigen Variablen bleiben dabei fest. Zusammen bilden sie den
+              Gradienten, der zum steilsten Anstieg zeigt, so lang ist wie
+              dessen Steigung und senkrecht auf den Höhenlinien steht.
+              Differenzierbar heißt: Aus der Nähe ist die Funktion linear, ihr
+              Graph eine Ebene. Bei mehreren Ausgängen wird die Ableitung eine
+              Matrix, und die Kettenregel multipliziert Matrizen.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>Diese Seite überträgt die Ableitung aus
+            <a href="ableitung.html">Die Ableitung</a> auf Funktionen mehrerer
+            Variablen. Durchgehend ist $G \subseteq \mathbb R^d$ offen,
+            $f\colon G \to \mathbb R^p$ und $x_0 \in G$. Normen ohne Index sind
+            euklidisch; für Grenzwerte ist die Wahl ohnehin gleichgültig, weil
+            im $\mathbb R^d$ alle Normen äquivalent sind
+            (<a href="metrische-raeume.html">Metrische und normierte
+            Räume</a>).</p>
+
+          <h2 id="kurven">Kurven</h2>
+
+          <p>Der einfachste Fall hat eine Variable und mehrere Ausgänge. Eine
+            <strong>Kurve</strong> ist eine stetige Abbildung
+            $\gamma\colon I \to \mathbb R^d$ auf einem Intervall $I$, ihre
+            <strong>Spur</strong> die Bildmenge
+            $\{\gamma(t) : t \in I\}$. Die Spur ist die Bahn, die Kurve sagt
+            zusätzlich, wann man wo ist. Abgeleitet wird komponentenweise:</p>
+
+          $$ \dot\gamma(t_0) = \lim_{t \to t_0} \frac{\gamma(t) - \gamma(t_0)}{t - t_0} = \bigl(\dot\gamma_1(t_0), \dots, \dot\gamma_d(t_0)\bigr) . $$
+
+          <p>$\dot\gamma(t_0)$ heißt Tangentialvektor; ist $t$ die Zeit, ist es
+            die Geschwindigkeit und $\|\dot\gamma\|$ das Tempo. Der Kreis
+            $\gamma(t) = (r\cos t, r\sin t)$ hat
+            $\dot\gamma(t) = (-r\sin t, r\cos t)$: konstantes Tempo $r$ bei
+            ständig wechselnder Richtung. Ein Punkt auf dem Rand eines
+            rollenden Rades mit Radius 1 beschreibt die <strong>Zykloide</strong>
+            $\gamma(t) = (t - \sin t,\ 1 - \cos t)$ mit
+            $\dot\gamma(t) = (1 - \cos t,\ \sin t)$ und
+            $\|\dot\gamma(t)\| = 2\,|\sin(t/2)|$. Bei $t = 2\pi k$ berührt der
+            Punkt den Boden und steht kurz still (Abb. 3): Die Kurve ist dort
+            differenzierbar, ihre Spur hat aber eine Spitze. Ein glatter
+            Fahrplan kann also eine eckige Bahn erzeugen, sobald die
+            Geschwindigkeit null wird.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 480 150" role="img"
+     aria-label="Zwei Bögen einer Zykloide über einer Bodenlinie mit einem grauen Rad; rote Pfeile zeigen die Geschwindigkeit des Randpunkts, oben sind sie am längsten, am Boden schrumpfen sie auf einen Punkt, wo die Bahn eine Spitze hat">
+<line class="achse" x1="6.3" y1="112" x2="473.8" y2="112"/>
+<polyline class="kurve" points="17,112 17.7,107.6 20.1,100.8 23.2,94.6 28.6,86.4 33.1,80.9 38.4,75.4 44.6,69.8 53.1,63.4 61.2,58.4 68.1,54.7 77.5,50.6 87.4,47.1 99.9,43.9 106.4,42.7 117.4,41.4 126.3,41 139.7,41.4 146.3,42.1 157.1,43.9 165.6,45.9 175.7,49.1 185.3,53 192.5,56.5 197.6,59.4 206.9,65.5 213.8,70.9 222,78.7 227.6,85.3 231.4,90.6 236.2,99.1 239.2,107.1 240.1,112 240.9,107.1 242.2,103.1 244.3,98.3 250.1,88.5 256.1,80.9 261.4,75.4 266.3,70.9 273.2,65.5 284.2,58.4 291.2,54.7 300.5,50.6 310.4,47.1 323,43.9 333.8,42.1 340.4,41.4 353.8,41 364.9,41.6 373.7,42.7 380.2,43.9 388.6,45.9 396.8,48.4 404.6,51.4 412,54.7 423.9,61.4 430,65.5 435.5,69.8 441.7,75.4 447,80.9 451.5,86.4 455.1,91.6 460,100.8 462.1,106.5 463.1,112"/>
+<circle class="kurve schwach" fill="none" cx="318.2" cy="76.5" r="35.5"/>
+<line class="hilfslinie" x1="318.2" y1="76.5" x2="289.5" y2="55.6"/>
+<circle class="punkt" cx="318.2" cy="76.5" r="2.4"/>
+<circle class="punkt kupfer" cx="17" cy="112" r="3.4"/>
+<g class="pfeil kupfer duenn"><line x1="19.8" y1="101.6" x2="21.5" y2="97.4"/><polygon points="24.1,91.1 18.6,96.2 24.5,98.6"/></g>
+<circle class="punkt kupfer" cx="19.8" cy="101.6" r="2"/>
+<g class="pfeil kupfer duenn"><line x1="37.3" y1="76.5" x2="47.2" y2="66.5"/><polygon points="52.2,61.6 45,64.3 49.5,68.8"/></g>
+<circle class="punkt kupfer" cx="37.3" cy="76.5" r="2"/>
+<g class="pfeil kupfer duenn"><line x1="75.5" y1="51.4" x2="94.5" y2="43.5"/><polygon points="101,40.9 93.3,40.6 95.8,46.5"/></g>
+<circle class="punkt kupfer" cx="75.5" cy="51.4" r="2"/>
+<g class="pfeil kupfer duenn"><line x1="128.5" y1="41" x2="151.3" y2="41"/><polygon points="158.3,41 151.3,37.8 151.3,44.2"/></g>
+<circle class="punkt kupfer" cx="128.5" cy="41" r="2"/>
+<g class="pfeil kupfer duenn"><line x1="181.5" y1="51.4" x2="200.5" y2="59.3"/><polygon points="207,61.9 201.7,56.3 199.3,62.2"/></g>
+<circle class="punkt kupfer" cx="181.5" cy="51.4" r="2"/>
+<g class="pfeil kupfer duenn"><line x1="219.8" y1="76.5" x2="229.8" y2="86.5"/><polygon points="234.7,91.4 232,84.2 227.5,88.7"/></g>
+<circle class="punkt kupfer" cx="219.8" cy="76.5" r="2"/>
+<g class="pfeil kupfer duenn"><line x1="237.3" y1="101.6" x2="239" y2="105.8"/><polygon points="241.6,112.1 242,104.6 236.1,107"/></g>
+<circle class="punkt kupfer" cx="237.3" cy="101.6" r="2"/>
+<circle class="punkt kupfer" cx="240.1" cy="112" r="3.4"/>
+<g class="pfeil kupfer duenn"><line x1="242.8" y1="101.6" x2="244.6" y2="97.4"/><polygon points="247.2,91.1 241.6,96.2 247.5,98.6"/></g>
+<circle class="punkt kupfer" cx="242.8" cy="101.6" r="2"/>
+<g class="pfeil kupfer duenn"><line x1="260.3" y1="76.5" x2="270.3" y2="66.5"/><polygon points="275.2,61.6 268,64.3 272.5,68.8"/></g>
+<circle class="punkt kupfer" cx="260.3" cy="76.5" r="2"/>
+<g class="pfeil kupfer duenn"><line x1="298.6" y1="51.4" x2="317.6" y2="43.5"/><polygon points="324,40.9 316.4,40.6 318.8,46.5"/></g>
+<circle class="punkt kupfer" cx="298.6" cy="51.4" r="2"/>
+<g class="pfeil kupfer duenn"><line x1="351.6" y1="41" x2="374.4" y2="41"/><polygon points="381.4,41 374.4,37.8 374.4,44.2"/></g>
+<circle class="punkt kupfer" cx="351.6" cy="41" r="2"/>
+<g class="pfeil kupfer duenn"><line x1="404.6" y1="51.4" x2="423.5" y2="59.3"/><polygon points="430,61.9 424.8,56.3 422.3,62.2"/></g>
+<circle class="punkt kupfer" cx="404.6" cy="51.4" r="2"/>
+<g class="pfeil kupfer duenn"><line x1="442.8" y1="76.5" x2="452.8" y2="86.5"/><polygon points="457.8,91.4 455.1,84.2 450.5,88.7"/></g>
+<circle class="punkt kupfer" cx="442.8" cy="76.5" r="2"/>
+<g class="pfeil kupfer duenn"><line x1="460.3" y1="101.6" x2="462.1" y2="105.8"/><polygon points="464.7,112.1 465,104.6 459.1,107"/></g>
+<circle class="punkt kupfer" cx="460.3" cy="101.6" r="2"/>
+<circle class="punkt kupfer" cx="463.1" cy="112" r="3.4"/>
+<text class="kupfer klein halo" x="240.1" y="129" text-anchor="middle">Spitze: Tempo 0</text>
+<text class="kupfer klein halo" x="128.5" y="19" text-anchor="middle">oben: doppeltes Tempo</text>
+<text class="klein halo" x="324.2" y="80.5" text-anchor="start">Radachse</text>
+</svg>
+            <figcaption>Abb. 3: Zykloide eines Punkts auf einem rollenden Rad
+              (grau) mit Tangentialvektoren $\dot\gamma(t)$ (rot) in gleichen
+              Zeitabständen. Oben ist der Punkt doppelt so schnell wie die
+              Radachse, am Boden steht er still, und die Spur bekommt dort
+              eine Spitze.</figcaption>
+          </figure>
+
+          <div class="merkkasten">
+            <span class="titel">Länge einer Kurve</span>
+            <p>Für eine stetig differenzierbare Kurve
+              $\gamma\colon [a, b] \to \mathbb R^d$ ist
+              $$ L(\gamma) = \int_a^b \|\dot\gamma(t)\|\,\mathrm d t . $$
+              Die Länge ändert sich nicht bei Umparametrisierung
+              $\gamma \circ \varphi$ mit stetig differenzierbarem, bijektivem
+              $\varphi$ und $\varphi' \ne 0$. Der Graph von
+              $f \in C^1([a, b])$ hat die Länge
+              $\int_a^b \sqrt{1 + f'(t)^2}\,\mathrm d t$.</p>
+          </div>
+
+          <p>Die Invarianz ist die Substitutionsregel:
+            $\int \|\dot\gamma(\varphi(t))\|\,|\varphi'(t)|\,\mathrm d t$ geht
+            mit $s = \varphi(t)$ in $\int \|\dot\gamma(s)\|\,\mathrm d s$ über.
+            Doppelt so schnell in halber Zeit ergibt dieselbe Länge. Trotzdem
+            ist die Länge keine Eigenschaft der Spur allein: Wer den Kreis
+            zweimal umrundet, $t \in [0, 4\pi]$, legt $4\pi r$ zurück. Ein
+            Zykloidenbogen ist
+            $\int_0^{2\pi} 2\sin(t/2)\,\mathrm d t = 8$ lang, also länger als
+            der Radumfang $2\pi$ (Aufgabe&nbsp;2).</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Bahnkurven</span>
+            <p>Der Ort eines Teilchens $\vec r(t)$ ist eine Kurve, $\dot{\vec r}$
+              seine Geschwindigkeit und $\int |\dot{\vec r}|\,\mathrm d t$ der
+              zurückgelegte Weg, der beim Hin- und Herlaufen größer ist als der
+              Abstand von Start und Ziel
+              (<a href="../mechanik/bewegung-3d.html">Bewegung in drei
+              Dimensionen</a>, <a href="../rechenmethoden/kurvenintegrale.html#parametrisierung">Parametrisierung</a>).</p>
+          </div>
+
+          <h2 id="partiell">Richtungsableitungen und partielle Ableitungen</h2>
+
+          <p>Für $d \gt 1$ ist der Differenzenquotient
+            $(f(x) - f(x_0))/(x - x_0)$ sinnlos, denn durch Vektoren kann man
+            nicht teilen. Ein Ausweg: Man legt eine Gerade durch $x_0$ und
+            leitet entlang dieser Geraden ab.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Richtungs- und partielle Ableitung)</span>
+            <p>Für $v \in \mathbb R^d$ heißt
+              $$ \partial_v f(x_0) = \lim_{h \to 0} \frac{f(x_0 + h v) - f(x_0)}{h} = \frac{\mathrm d}{\mathrm d h} f(x_0 + h v)\Big|_{h = 0} $$
+              <strong>Richtungsableitung</strong>, falls der Grenzwert
+              existiert. Für die Einheitsvektoren $e_j$ heißt
+              $\partial_j f = \partial_{e_j} f = \dfrac{\partial f}{\partial x_j}$
+              <strong>partielle Ableitung</strong>. Die
+              <strong>Jacobi-Matrix</strong> ist die $p \times d$-Matrix
+              $$ J f(x_0) = \bigl(\partial_j f_i(x_0)\bigr)_{i = 1, \dots, p;\ j = 1, \dots, d} . $$
+              Für $p = 1$ hat sie eine Zeile; deren Einträge bilden den
+              <strong>Gradienten</strong>
+              $\nabla f(x_0) = \bigl(\partial_1 f(x_0), \dots, \partial_d f(x_0)\bigr)$.</p>
+          </div>
+
+          <p>Gerechnet wird nach dem Rezept „alle anderen Variablen sind
+            Konstanten“. Für $f(x, y, z) = x^2\sin(yz)$ ist
+            $\partial_x f = 2x\sin(yz)$, $\partial_y f = x^2 z\cos(yz)$ und
+            $\partial_z f = x^2 y\cos(yz)$. Die $i$-te Zeile der Jacobi-Matrix
+            ist der Gradient der Komponente $f_i$. Manche Skripte schreiben den
+            Gradienten als Zeile, die Physik meist als Spalte; der Inhalt ist
+            derselbe, und $\nabla f \cdot v$ bedeutet immer
+            $\sum_j \partial_j f\, v_j$.</p>
+
+          <p>Partielle Ableitungen sehen nur die Achsen. Das klassische
+            Gegenbeispiel ist
+            $f(x, y) = \dfrac{xy}{x^2 + y^2}$ mit $f(0, 0) = 0$. Auf beiden
+            Achsen ist $f = 0$, also $\partial_x f(0, 0) = \partial_y f(0, 0) = 0$.
+            Auf der Diagonale ist aber $f(t, t) = \tfrac12$: $f$ ist im Ursprung
+            nicht einmal stetig, und für $v_1 v_2 \ne 0$ divergiert der
+            Differenzenquotient $\dfrac{v_1 v_2}{h\,(v_1^2 + v_2^2)}$. Aus
+            partieller Differenzierbarkeit folgt also weder Stetigkeit noch
+            die Existenz anderer Richtungsableitungen.</p>
+
+          <h2 id="total">Totale Differenzierbarkeit</h2>
+
+          <p>In einer Variablen heißt differenzierbar: Die Funktion lässt sich
+            nahe $x_0$ durch eine Gerade annähern, und der Fehler ist klein
+            gegen den Abstand. Diese Fassung überträgt sich, wenn man den Rest
+            durch die Norm von $h$ teilt statt durch $h$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (totale Ableitung)</span>
+            <p>$f$ heißt in $x_0$ <strong>(total) differenzierbar</strong>, wenn
+              es eine lineare Abbildung $T\colon \mathbb R^d \to \mathbb R^p$ gibt
+              mit
+              $$ f(x_0 + h) = f(x_0) + T h + r(h), \qquad \lim_{h \to 0} \frac{r(h)}{\|h\|} = 0 . $$
+              $T$ ist eindeutig und heißt <strong>Ableitung</strong>
+              $Df(x_0)$.</p>
+          </div>
+
+          <p>Eine lineare Abbildung $A$ ist ihre eigene Ableitung ($r = 0$).
+            Interessanter ist die quadratische Form $q(x) = \langle x, Bx\rangle$
+            mit symmetrischer Matrix $B$. Ausmultiplizieren gibt
+            $q(x_0 + h) = q(x_0) + 2\langle Bx_0, h\rangle + \langle h, Bh\rangle$,
+            und wegen $|\langle h, Bh\rangle| \le \|B\|\,\|h\|^2$ ist der letzte
+            Term ein zulässiger Rest. Also ist $Dq(x_0)h = 2\langle Bx_0, h\rangle$
+            und $\nabla q(x_0) = 2Bx_0$, das Gegenstück zu $(bx^2)' = 2bx$.</p>
+
+          <div class="alltag" data-symbole='{"T": "kinetische Energie der Drehung", "L": "Drehimpuls"}'>
+            <span class="titel">In der Physik: Energie als quadratische Form</span>
+            <p>Die kinetische Energie eines starren Körpers ist
+              $T = \tfrac12\langle\omega, I\omega\rangle$ mit dem symmetrischen
+              Trägheitstensor $I$. Nach der Rechnung oben ist ihr Gradient
+              bezüglich $\omega$ gleich $I\omega$, also der Drehimpuls
+              $L$. Ebenso liefert die Ableitung von $\tfrac12 m|\vec v|^2$ nach
+              $\vec v$ den Impuls $m\vec v$
+              (<a href="../mechanik/kreisel.html">Trägheitstensor und
+              Kreisel</a>).</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Folgerungen der Differenzierbarkeit)</span>
+            <p>Ist $f$ in $x_0$ differenzierbar, so gilt:</p>
+            <ol>
+              <li>$f$ ist in $x_0$ stetig.</li>
+              <li>Jede Richtungsableitung existiert, und
+                $\partial_v f(x_0) = Df(x_0)\,v$.</li>
+              <li>$Df(x_0)$ hat bezüglich der Standardbasen die Matrix
+                $Jf(x_0)$, also $\partial_v f(x_0) = Jf(x_0)\,v$ und für
+                $p = 1$: $\partial_v f(x_0) = \nabla f(x_0) \cdot v$.</li>
+            </ol>
+          </div>
+
+          <p>Für (a) gehen in $f(x_0 + h) = f(x_0) + Df(x_0)h + r(h)$ beide
+            letzten Terme gegen null. Für (b) setzt man $h = sv$ ein und teilt
+            durch $s$: $\frac{f(x_0 + sv) - f(x_0)}{s} = Df(x_0)v + \frac{r(sv)}{s}$,
+            und $\frac{\|r(sv)\|}{|s|} = \frac{\|r(sv)\|}{\|sv\|}\,\|v\| \to 0$.
+            (c) folgt aus (b) mit $v = e_j$: Die $j$-te Spalte der Matrix ist
+            $Df(x_0)e_j = \partial_j f(x_0)$.</p>
+
+          <p>Daraus folgt die Rolle des Gradienten. Nach Cauchy-Schwarz ist für
+            $\|v\| = 1$
+            $$ |\partial_v f(x_0)| = |\nabla f(x_0) \cdot v| \le \|\nabla f(x_0)\| , $$
+            mit Gleichheit genau für $v = \pm\nabla f(x_0)/\|\nabla f(x_0)\|$.
+            Ist $\nabla f(x_0) \ne 0$, zeigt der Gradient also in die Richtung
+            des steilsten Anstiegs, und seine Norm ist dessen Steigung. Auf
+            einer Kurve in der Niveaumenge $\{f = c\}$ ist
+            $\frac{\mathrm d}{\mathrm d t}f(\gamma(t)) = 0$, nach der Kettenregel
+            unten also $\nabla f \cdot \dot\gamma = 0$: Der Gradient steht
+            senkrecht auf den Niveaumengen.</p>
+
+          <p>Im Alltag prüft man Differenzierbarkeit fast nie über die
+            Definition, sondern mit dem folgenden Kriterium.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (hinreichendes Kriterium)</span>
+            <p>Existieren alle partiellen Ableitungen von $f$ in einer Umgebung
+              von $x_0$ und sind sie in $x_0$ stetig, so ist $f$ in $x_0$
+              differenzierbar. Insbesondere ist jedes $f \in C^1(G)$ (stetig
+              partiell differenzierbar) auf ganz $G$ differenzierbar mit
+              stetiger Ableitung $x \mapsto Jf(x)$.</p>
+          </div>
+
+          <p>Beweis für $p = 1$ (sonst komponentenweise):</p>
+
+          <ol class="herleitung">
+            <li>
+              <p>Man geht von $x_0$ nach $x_0 + h$ in Koordinatenschritten:
+                $z_0 = x_0$, $z_k = z_{k-1} + h_k e_k$, also $z_d = x_0 + h$,
+                und schreibt die Differenz als Teleskopsumme</p>
+              $$ f(x_0 + h) - f(x_0) = \sum_{k=1}^d \bigl(f(z_k) - f(z_{k-1})\bigr) . $$
+            </li>
+            <li>
+              <p>In jedem Schritt ändert sich nur die $k$-te Koordinate; der
+                Mittelwertsatz einer Variablen liefert eine Zwischenstelle
+                $\xi_k$ auf der Strecke von $z_{k-1}$ nach $z_k$ mit</p>
+              $$ f(z_k) - f(z_{k-1}) = \partial_k f(\xi_k)\,h_k . $$
+            </li>
+            <li>
+              <p>Mit $T h = \sum_k \partial_k f(x_0) h_k$ bleibt der Rest</p>
+              $$ r(h) = \sum_{k=1}^d \bigl(\partial_k f(\xi_k) - \partial_k f(x_0)\bigr) h_k . $$
+            </li>
+            <li>
+              <p>Mit der Summennorm $\|h\|_1 = \sum_k |h_k|$ folgt</p>
+              $$ \frac{|r(h)|}{\|h\|_1} \le \max_k \bigl|\partial_k f(\xi_k) - \partial_k f(x_0)\bigr| \to 0 \quad (h \to 0), $$
+              <p>denn alle $\xi_k$ liegen in der Kugel vom Radius $\|h\|_1$ um
+                $x_0$, und die partiellen Ableitungen sind in $x_0$
+                stetig.</p>
+            </li>
+          </ol>
+
+          <p>Abb. 4 fasst die Begriffe zusammen. Keiner der Pfeile lässt sich
+            umkehren: $\|x\|$ ist stetig, aber im Ursprung nicht partiell
+            differenzierbar; $xy/(x^2 + y^2)$ ist partiell differenzierbar,
+            aber unstetig; $xy^2/(x^2 + y^4)$ hat sogar alle
+            Richtungsableitungen und ist trotzdem nicht differenzierbar
+            (Aufgabe&nbsp;5); und $\|x\|^2\sin(1/\|x\|)$ ist differenzierbar,
+            ohne dass die partiellen Ableitungen in $0$ stetig sind. Ab hier
+            heißt „differenzierbar“ immer total differenzierbar.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 480 178" role="img"
+     aria-label="Diagramm mit fünf Kästen: stetig partiell differenzierbar führt zu total differenzierbar; dieses führt zu stetig und zu alle Richtungsableitungen existieren; daraus folgt partiell differenzierbar">
+<rect class="flaeche" x="6" y="14" width="150" height="52" rx="7"/>
+<text x="81" y="36.5" text-anchor="middle">stetig partiell</text>
+<text x="81" y="52.5" text-anchor="middle">differenzierbar (C¹)</text>
+<rect class="flaeche" x="186" y="14" width="118" height="52" rx="7"/>
+<text x="245" y="36.5" text-anchor="middle">total</text>
+<text x="245" y="52.5" text-anchor="middle">differenzierbar</text>
+<rect class="flaeche" x="334" y="14" width="140" height="52" rx="7"/>
+<text x="404" y="44.5" text-anchor="middle">stetig</text>
+<rect class="flaeche" x="150" y="112" width="190" height="52" rx="7"/>
+<text x="245" y="134.5" text-anchor="middle">alle Richtungs-</text>
+<text x="245" y="150.5" text-anchor="middle">ableitungen existieren</text>
+<rect class="flaeche" x="364" y="112" width="110" height="52" rx="7"/>
+<text x="419" y="134.5" text-anchor="middle">partiell</text>
+<text x="419" y="150.5" text-anchor="middle">differenzierbar</text>
+<g class="pfeil text"><line x1="158" y1="40" x2="175" y2="40"/><polygon points="183,40 175,36.4 175,43.6"/></g>
+<g class="pfeil text"><line x1="306" y1="40" x2="323" y2="40"/><polygon points="331,40 323,36.4 323,43.6"/></g>
+<g class="pfeil text"><line x1="245" y1="68" x2="245" y2="101"/><polygon points="245,109 248.6,101 241.4,101"/></g>
+<g class="pfeil text"><line x1="342" y1="138" x2="353" y2="138"/><polygon points="361,138 353,134.4 353,141.6"/></g>
+</svg>
+            <figcaption>Abb. 4: Wie die Differenzierbarkeitsbegriffe
+              zusammenhängen. Die Pfeile gelten allgemein, keiner lässt sich
+              umkehren. Für die Praxis wichtig ist der linke Pfeil: Stetige
+              partielle Ableitungen genügen.</figcaption>
+          </figure>
+
+          <h2 id="kettenregel">Kettenregel und Mittelwertsatz</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Kettenregel)</span>
+            <p>Sei $g\colon G \to \mathbb R^p$ in $x_0$ differenzierbar,
+              $G' \subseteq \mathbb R^p$ offen mit $g(G) \subseteq G'$ und
+              $f\colon G' \to \mathbb R^q$ in $g(x_0)$ differenzierbar. Dann ist $f \circ g$ in $x_0$
+              differenzierbar mit
+              $$ D(f \circ g)(x_0) = Df\bigl(g(x_0)\bigr)\,Dg(x_0), \qquad J_{f \circ g}(x_0) = J_f\bigl(g(x_0)\bigr)\,J_g(x_0) . $$</p>
+          </div>
+
+          <ol class="herleitung">
+            <li>
+              <p>Man schreibt die Änderung von $g$ als
+                $k(h) = g(x_0 + h) - g(x_0) = Dg(x_0)h + r_g(h)$.</p>
+            </li>
+            <li>
+              <p>Einsetzen in die Näherung von $f$ an der Stelle $g(x_0)$:</p>
+              $$ f\bigl(g(x_0 + h)\bigr) = f\bigl(g(x_0)\bigr) + Df\,Dg\,h + \underbrace{Df\,r_g(h) + r_f\bigl(k(h)\bigr)}_{\text{Rest}} . $$
+            </li>
+            <li>
+              <p>Der erste Restterm ist harmlos:
+                $\|Df\,r_g(h)\| \le \|Df\|\,\|r_g(h)\|$, geteilt durch $\|h\|$
+                geht das gegen null.</p>
+            </li>
+            <li>
+              <p>Für kleine $h$ ist $\|k(h)\| \le (\|Dg\| + 1)\|h\|$. Für
+                $k(h) \ne 0$ ist daher</p>
+              $$ \frac{\|r_f(k(h))\|}{\|h\|} = \frac{\|r_f(k(h))\|}{\|k(h)\|}\cdot\frac{\|k(h)\|}{\|h\|} \le \frac{\|r_f(k(h))\|}{\|k(h)\|}\,(\|Dg\| + 1) \to 0 , $$
+              <p>und für $k(h) = 0$ ist der Term ohnehin null.</p>
+            </li>
+          </ol>
+
+          <p>Der wichtigste Sonderfall ist eine Funktion entlang einer Kurve:
+            $\frac{\mathrm d}{\mathrm d t} f(\gamma(t)) = \nabla f(\gamma(t)) \cdot \dot\gamma(t)$.
+            Ein zweites Standardbeispiel sind Polarkoordinaten
+            $\Phi(r, \varphi) = (r\cos\varphi, r\sin\varphi)$ mit</p>
+
+          $$ J\Phi(r, \varphi) = \begin{pmatrix} \cos\varphi &amp; -r\sin\varphi \\ \sin\varphi &amp; r\cos\varphi \end{pmatrix}, \qquad \det J\Phi = r . $$
+
+          <p>Für $u(r, \varphi) = f(\Phi(r, \varphi))$ gibt die Kettenregel
+            $\partial_r u = \cos\varphi\,\partial_x f + \sin\varphi\,\partial_y f$
+            und $\partial_\varphi u = -r\sin\varphi\,\partial_x f + r\cos\varphi\,\partial_y f$.
+            Die Determinante $r$ ist der Faktor im Flächenelement
+            $\mathrm d A = r\,\mathrm d r\,\mathrm d\varphi$
+            (<a href="../rechenmethoden/koordinatensysteme.html#volumenelement">Volumenelement</a>,
+            <a href="../rechenmethoden/operatoren-krummlinig.html">Operatoren in
+            krummlinigen Koordinaten</a>).</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Leistung und Energieerhaltung</span>
+            <p>Bewegt sich ein Teilchen auf der Bahn $\vec r(t)$ im Potential
+              $V$, so ändert sich seine potentielle Energie mit
+              $\frac{\mathrm d}{\mathrm d t}V(\vec r(t)) = \nabla V \cdot \dot{\vec r} = -\vec F \cdot \vec v$.
+              Das ist minus die Leistung der Kraft, und zusammen mit
+              $\frac{\mathrm d}{\mathrm d t}\tfrac12 m v^2 = m\dot{\vec v} \cdot \vec v = \vec F \cdot \vec v$
+              ergibt sich die Erhaltung von $\tfrac12 m v^2 + V$
+              (<a href="../mechanik/energieerhaltung.html">Energieerhaltung</a>).</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Mittelwertsatz und Schrankensatz)</span>
+            <p>Sei die Verbindungsstrecke von $a$ nach $b$ in $G$ enthalten.</p>
+            <ol>
+              <li>Ist $f\colon G \to \mathbb R$ differenzierbar, so gibt es
+                $\xi$ auf der Strecke mit
+                $f(b) - f(a) = \nabla f(\xi) \cdot (b - a)$.</li>
+              <li>Ist $f\colon G \to \mathbb R^p$ stetig differenzierbar mit
+                $\|Jf(x)\| \le L$ auf der Strecke (Operatornorm), so ist
+                $\|f(b) - f(a)\| \le L\,\|b - a\|$.</li>
+            </ol>
+          </div>
+
+          <p>(a) ist der Mittelwertsatz einer Variablen für
+            $\varphi(t) = f(a + t(b - a))$ mit der Kettenregel. Für
+            vektorwertige $f$ ist die Gleichung im Allgemeinen falsch: Der
+            Einheitskreis $\gamma(t) = (\cos t, \sin t)$ hat
+            $\gamma(2\pi) - \gamma(0) = 0$, aber
+            $2\pi\,\dot\gamma(\xi) \ne 0$ für jedes $\xi$. Übrig bleibt die
+            Ungleichung (b), die aus
+            $f(b) - f(a) = \int_0^1 Jf(a + t(b - a))(b - a)\,\mathrm d t$ folgt.
+            Mit $L \lt 1$ macht sie $f$ auf einer konvexen Menge zur
+            Kontraktion, und der
+            <a href="metrische-raeume.html#fixpunktsatz">Banachsche
+            Fixpunktsatz</a> wird anwendbar.</p>
+
+          <h2 id="hoehere">Höhere Ableitungen und der Satz von Schwarz</h2>
+
+          <p>Partielle Ableitungen kann man wieder partiell ableiten:
+            $\partial_j\partial_k f = \partial_j(\partial_k f)$. $C^k(G)$ ist
+            die Menge der $k$-mal stetig partiell differenzierbaren Funktionen.
+            Für $f(x, y) = x^2 e^{3y}$ ist
+            $\partial_y\partial_x f = \partial_y(2x e^{3y}) = 6x e^{3y}$ und
+            $\partial_x\partial_y f = \partial_x(3x^2 e^{3y}) = 6x e^{3y}$,
+            dasselbe. Das ist kein Zufall.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz von Schwarz</span>
+            <p>Für $f \in C^2(G)$ gilt
+              $\partial_j\partial_k f = \partial_k\partial_j f$ für alle $j, k$.
+              Die <strong>Hesse-Matrix</strong>
+              $Hf(x) = \bigl(\partial_j\partial_k f(x)\bigr)_{j,k=1}^d$ ist also
+              symmetrisch.</p>
+          </div>
+
+          <p>Beweisidee: Man betrachtet die doppelte Differenz
+            $\Delta(s, t) = f(x_0 + se_j + te_k) - f(x_0 + se_j) - f(x_0 + te_k) + f(x_0)$.
+            Wendet man den Mittelwertsatz zuerst in $s$ und dann in $t$ an,
+            erhält man $\Delta = st\,\partial_k\partial_j f(\xi)$; in der
+            anderen Reihenfolge $\Delta = st\,\partial_j\partial_k f(\eta)$,
+            mit $\xi, \eta$ im Rechteck aus $s$ und $t$. Teilen durch $st$ und
+            $s, t \to 0$ gibt wegen der Stetigkeit der zweiten Ableitungen die
+            Gleichheit.</p>
+
+          <p>Ohne Stetigkeit kann es schiefgehen. Für
+            $f(x, y) = \dfrac{xy(x^2 - y^2)}{x^2 + y^2}$, $f(0, 0) = 0$, ist
+            $\partial_x f(0, y) = -y$ und $\partial_y f(x, 0) = x$, also
+            $\partial_y\partial_x f(0, 0) = -1$, aber
+            $\partial_x\partial_y f(0, 0) = +1$. Die zweiten Ableitungen sind
+            im Ursprung unstetig.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Maxwell-Relationen und wirbelfreie Kräfte</span>
+            <p>Die innere Energie $U(S, V)$ hat die partiellen Ableitungen
+              $\partial U/\partial S = T$ und $\partial U/\partial V = -p$. Der
+              Satz von Schwarz liefert
+              $$ \Bigl(\frac{\partial T}{\partial V}\Bigr)_S = -\Bigl(\frac{\partial p}{\partial S}\Bigr)_V , $$
+              eine der Maxwell-Relationen
+              (<a href="../thermodynamik/potentiale.html">Potentiale und
+              Maxwell-Relationen</a>, Aufgabe&nbsp;6). Ebenso folgt aus
+              $\vec F = -\nabla V$ sofort $\partial_x F_y = \partial_y F_x$:
+              Konservative Kräfte sind wirbelfrei
+              (<a href="../rechenmethoden/differentialoperatoren.html#rotation">Rotation</a>).</p>
+          </div>
+
+          <p>Die Spur der Hesse-Matrix ist der
+            <strong>Laplace-Operator</strong>
+            $\Delta f = \partial_1^2 f + \dots + \partial_d^2 f$. Er steht in der
+            <a href="../schwingungen-wellen/wellen.html">Wellengleichung</a>,
+            der <a href="../thermodynamik/transportphaenomene.html">Wärmeleitungsgleichung</a>
+            und der <a href="../quantenphysik/schroedingergleichung.html">Schrödingergleichung</a>.</p>
+
+          <h2 id="taylor-rn">Die Taylorformel im Rⁿ</h2>
+
+          <p>Für höhere Ordnungen spart die <strong>Multiindex-Schreibweise</strong>
+            viel Schreibarbeit. Für $\alpha = (\alpha_1, \dots, \alpha_d) \in \mathbb N_0^d$
+            und $h \in \mathbb R^d$ ist
+            $|\alpha| = \alpha_1 + \dots + \alpha_d$,
+            $\alpha! = \alpha_1! \cdots \alpha_d!$,
+            $h^\alpha = h_1^{\alpha_1} \cdots h_d^{\alpha_d}$ und
+            $D^\alpha f = \partial_1^{\alpha_1} \cdots \partial_d^{\alpha_d} f$.
+            Bei $C^k$-Funktionen ist die Reihenfolge nach dem Satz von Schwarz
+            egal, und nur deshalb ist diese Schreibweise sinnvoll.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Taylorformel im Rⁿ)</span>
+            <p>Sei $f \in C^{m+1}(G)$ reellwertig und die Strecke von $x_0$ nach $x_0 + h$
+              in $G$. Dann gibt es $\xi$ auf dieser Strecke mit
+              $$ f(x_0 + h) = \sum_{|\alpha| \le m} \frac{D^\alpha f(x_0)}{\alpha!}\,h^\alpha + \sum_{|\alpha| = m+1} \frac{D^\alpha f(\xi)}{\alpha!}\,h^\alpha . $$
+              Für $m = 1$ heißt das
+              $$ f(x_0 + h) = f(x_0) + \nabla f(x_0) \cdot h + \tfrac12\,h^{\mathsf T} Hf(\xi)\,h . $$</p>
+          </div>
+
+          <p>Der Beweis führt alles auf eine Variable zurück. Für
+            $F(t) = f(x_0 + th)$ liefert die Kettenregel
+            $F'(t) = \sum_j h_j\,\partial_j f(x_0 + th)$, kurz
+            $(h \cdot \nabla) f$, und induktiv
+            $F^{(\ell)}(t) = (h \cdot \nabla)^\ell f(x_0 + th)$. Die
+            <a href="taylor.html#satz-von-taylor">Taylorformel einer
+            Variablen</a> von $t = 0$ bis $t = 1$ zusammen mit der
+            Multinomialformel
+            $(h \cdot \nabla)^\ell = \ell! \sum_{|\alpha| = \ell} \frac{h^\alpha}{\alpha!} D^\alpha$
+            ergibt den Satz. Das Taylorpolynom zweiter Ordnung lautet damit
+            $f(x_0) + \nabla f(x_0) \cdot h + \tfrac12 h^{\mathsf T} Hf(x_0) h$;
+            sein Fehler ist klein gegen $\|h\|^2$.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Messunsicherheit und Gleichgewicht</span>
+            <p>Hängt ein Ergebnis $f$ von Messgrößen $x_1, \dots, x_d$ mit
+              kleinen Unsicherheiten $\Delta x_j$ ab, so gibt die erste Ordnung
+              den Größtfehler
+              $\Delta f \approx \sum_j |\partial_j f|\,\Delta x_j$; sind die
+              Fehler unabhängig und zufällig, addiert man quadratisch,
+              $\Delta f \approx \bigl(\sum_j (\partial_j f\,\Delta x_j)^2\bigr)^{1/2}$
+              (Beispiel&nbsp;2). Die zweite Ordnung beschreibt die Umgebung
+              eines Gleichgewichts: Dort ist $\nabla V = 0$, und
+              $V \approx V(x_0) + \tfrac12 h^{\mathsf T} HV(x_0) h$ bestimmt, ob die
+              Lage stabil ist und wie schnell kleine Schwingungen sind. Das
+              ist der Stoff des nächsten Themas, der
+              <a href="extrema.html#hesse">Extremwerte</a>.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"h": "Geländehöhe", "H": "Höhe des Gipfels", "s": "Breite des Hügels", "m": "Masse des Schlittens", "g": "Fallbeschleunigung", "F": "Hangabtriebskraft", "v": "Richtungsvektor (Länge 1)", "P": "Standort des Schlittens", "β": "Neigungswinkel des Hangs"}'>
+            <h3>Beispiel 1: Wohin rutscht der Schlitten?</h3>
+            <p>Ein runder Hügel hat die Höhe
+              $h(x, y) = H\,e^{-(x^2 + y^2)/s^2}$ mit dem Gipfel im Ursprung,
+              $x$ nach Osten, $y$ nach Norden.</p>
+            <p><strong>Gegeben:</strong> $H = 120\,\mathrm m$,
+              $s = 400\,\mathrm m$; ein Schlitten der Masse
+              $m = 20\,\mathrm{kg}$ steht bei $P = (300\,\mathrm m,\ 200\,\mathrm m)$.
+              <strong>Gesucht:</strong> der Gradient in $P$, die größte
+              Steigung, die Steigung beim Fahren nach Nordosten, die Richtung
+              der Höhenlinie und die Hangabtriebskraft (ohne Reibung).</p>
+            <ol>
+              <li>Höhe in $P$:
+                $h(P) = 120\,\mathrm m \cdot e^{-(0{,}5625 + 0{,}25)} = 120\,\mathrm m \cdot e^{-0{,}8125} = 53{,}2\,\mathrm m$.</li>
+              <li>Kettenregel für die Exponentialfunktion:
+                $\partial_x h = -\frac{2x}{s^2}\,h$, $\partial_y h = -\frac{2y}{s^2}\,h$.
+                In $P$:
+                $\partial_x h = -\frac{600\,\mathrm m}{160\,000\,\mathrm m^2}\cdot 53{,}25\,\mathrm m = -0{,}200$
+                und $\partial_y h = -\frac{400}{160\,000}\cdot 53{,}25 = -0{,}133$.
+                Also $\nabla h(P) = (-0{,}200;\ -0{,}133)$, dimensionslos
+                (Meter Höhe pro Meter Weg).</li>
+              <li>Größte Steigung:
+                $|\nabla h| = \sqrt{0{,}200^2 + 0{,}133^2} = 0{,}240$, also
+                24&nbsp;%, ein Neigungswinkel von
+                $\arctan 0{,}240 = 13{,}5^\circ$. Der Gradient zeigt nach
+                Südwesten, genau auf den Gipfel zu.</li>
+              <li>Nordosten: $v = \frac{1}{\sqrt 2}(1, 1)$, also
+                $\partial_v h = \nabla h \cdot v = \frac{-0{,}200 - 0{,}133}{\sqrt 2} = -0{,}235$.
+                Es geht mit 23,5&nbsp;% bergab, fast so steil wie möglich,
+                denn Nordosten weicht nur $11^\circ$ von der Richtung genau vom
+                Gipfel weg ab.</li>
+              <li>Höhenlinie: senkrecht zu $\nabla h \parallel (3, 2)$, also in
+                Richtung $(-2, 3)$ bzw. $(2, -3)$. Probe:
+                $\nabla h \cdot (-2, 3) \propto (-3)(-2) + (-2)(3) = 0$.</li>
+              <li>Hangabtriebskraft: Hangneigung $\beta$ mit
+                $\tan\beta = 0{,}240$, $\sin\beta = 0{,}233$;
+                $F = mg\sin\beta = 20\,\mathrm{kg}\cdot 9{,}81\,\mathrm{m/s^2}\cdot 0{,}233 = 45{,}8\,\mathrm N$,
+                gerichtet gegen den Gradienten.</li>
+            </ol>
+            <p>Einheitencheck: $\partial_x h$ hat die Einheit
+              $\frac{\mathrm m}{\mathrm m^2}\cdot\mathrm m = 1$, eine Steigung
+              ist dimensionslos; $\mathrm{kg}\cdot\mathrm{m/s^2} = \mathrm N$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Der Schlitten rutscht
+              radial vom Gipfel weg nach Nordosten (genauer: in Richtung
+              $(3, 2)$, $34^\circ$ nördlich von Ost) und wird mit etwa
+              $46\,\mathrm N$ gezogen. Die Richtung ist bei einem runden Hügel
+              erwartbar, die Steigung von 24&nbsp;% passt zu einer steilen
+              Rodelbahn. Die Probe mit kleinem Schritt,
+              $(h(P + 1\,\mathrm m\cdot v) - h(P))/1\,\mathrm m = -0{,}235$,
+              bestätigt Schritt 4.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"g": "Fallbeschleunigung (aus der Messung)", "L": "Pendellänge", "T": "Schwingungsdauer", "Δ": "Unsicherheit"}'>
+            <h3>Beispiel 2: Wie genau ist das gemessene g?</h3>
+            <p>Aus Länge und Schwingungsdauer eines Fadenpendels folgt
+              $g = 4\pi^2 L/T^2$
+              (<a href="../schwingungen-wellen/harmonische-schwingung.html">harmonischer
+              Oszillator</a>). Beide Messwerte sind unsicher.</p>
+            <p><strong>Gegeben:</strong> $L = 0{,}800\,\mathrm m$ mit
+              $\Delta L = 0{,}002\,\mathrm m$;
+              $T = 1{,}795\,\mathrm s$ mit $\Delta T = 0{,}005\,\mathrm s$.
+              <strong>Gesucht:</strong> $g$, seine Unsicherheit als Größtfehler
+              und bei quadratischer Addition, und welcher Messwert mehr
+              beiträgt.</p>
+            <ol>
+              <li>Wert:
+                $g = \frac{4\pi^2 \cdot 0{,}800\,\mathrm m}{(1{,}795\,\mathrm s)^2} = 9{,}802\,\mathrm{m/s^2}$.</li>
+              <li>Partielle Ableitungen:
+                $\frac{\partial g}{\partial L} = \frac{4\pi^2}{T^2} = \frac{g}{L} = 12{,}25\,\mathrm{s^{-2}}$,
+                $\frac{\partial g}{\partial T} = -\frac{8\pi^2 L}{T^3} = -\frac{2g}{T} = -10{,}92\,\mathrm{m/s^3}$.</li>
+              <li>Beiträge:
+                $\bigl|\frac{\partial g}{\partial L}\bigr|\Delta L = 12{,}25\,\mathrm{s^{-2}}\cdot 0{,}002\,\mathrm m = 0{,}0245\,\mathrm{m/s^2}$;
+                $\bigl|\frac{\partial g}{\partial T}\bigr|\Delta T = 10{,}92\,\mathrm{m/s^3}\cdot 0{,}005\,\mathrm s = 0{,}0546\,\mathrm{m/s^2}$.</li>
+              <li>Größtfehler (lineare Näherung, Vorzeichen ungünstig):
+                $\Delta g = 0{,}0245 + 0{,}0546 = 0{,}079\,\mathrm{m/s^2}$.</li>
+              <li>Quadratische Addition (unabhängige, zufällige Fehler):
+                $\Delta g = \sqrt{0{,}0245^2 + 0{,}0546^2}\,\mathrm{m/s^2} = 0{,}060\,\mathrm{m/s^2}$.</li>
+              <li>Relativ ist es übersichtlicher: Aus $\ln g = \ln(4\pi^2) + \ln L - 2\ln T$ folgt
+                $\frac{\Delta g}{g} \le \frac{\Delta L}{L} + 2\frac{\Delta T}{T} = 0{,}25\,\% + 0{,}56\,\%$.
+                Die Zeit geht doppelt ein, weil sie quadriert wird.</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm{s^{-2}}\cdot\mathrm m$ und
+              $\mathrm{m/s^3}\cdot\mathrm s$ ergeben beide
+              $\mathrm{m/s^2}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong>
+              $g = (9{,}80 \pm 0{,}06)\,\mathrm{m/s^2}$ (quadratisch) bzw.
+              $\pm 0{,}08\,\mathrm{m/s^2}$ (Größtfehler); der Literaturwert
+              $9{,}81\,\mathrm{m/s^2}$ liegt im Bereich. Die exakte Rechnung mit
+              $L + \Delta L$ und $T - \Delta T$ ergibt $+0{,}0795\,\mathrm{m/s^2}$,
+              die lineare Näherung ist also sehr gut. Verbessern lohnt sich bei
+              der Zeit: Misst man zehn Schwingungen am Stück, sinkt $\Delta T$
+              etwa auf ein Zehntel.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Taylorpolynom zweiter Ordnung</h3>
+            <p><strong>Gegeben:</strong> $f(x, y) = e^x\cos y$, Entwicklungspunkt
+              $x_0 = (0, 0)$.
+              <strong>Gesucht:</strong> Gradient, Hesse-Matrix, das
+              Taylorpolynom $T_2$, sein Fehler bei $(0{,}1;\ 0{,}2)$ und
+              $\Delta f$.</p>
+            <ol>
+              <li>Erste Ableitungen: $\partial_x f = e^x\cos y$,
+                $\partial_y f = -e^x\sin y$; in $(0, 0)$ ist
+                $\nabla f = (1, 0)$ und $f(0, 0) = 1$.</li>
+              <li>Zweite Ableitungen: $\partial_x^2 f = e^x\cos y$,
+                $\partial_y^2 f = -e^x\cos y$,
+                $\partial_y\partial_x f = -e^x\sin y = \partial_x\partial_y f$
+                (Schwarz). In $(0, 0)$:
+                $Hf = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}$.</li>
+              <li>Taylorpolynom:
+                $T_2(x, y) = 1 + x + \tfrac12(x^2 - y^2)$.</li>
+              <li>Bei $(0{,}1;\ 0{,}2)$: $T_2 = 1 + 0{,}1 + \tfrac12(0{,}01 - 0{,}04) = 1{,}0850$,
+                exakt $e^{0{,}1}\cos 0{,}2 = 1{,}10517 \cdot 0{,}98007 = 1{,}08314$.
+                Fehler $-0{,}0019$, die lineare Näherung $1 + x = 1{,}1$ läge
+                um $0{,}017$ daneben.</li>
+              <li>Dritte Ordnung zur Kontrolle: Die Terme
+                $\frac{x^3}{6} - \frac{xy^2}{2} = 0{,}00017 - 0{,}00200 = -0{,}0018$
+                erklären fast den ganzen Fehler.</li>
+              <li>Laplace: $\Delta f = e^x\cos y - e^x\cos y = 0$; die Spur der
+                Hesse-Matrix ist überall null.</li>
+            </ol>
+            <p>Einheitencheck: entfällt, $x$, $y$ und $f$ sind
+              dimensionslos.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong>
+              $T_2 = 1 + x + \tfrac12(x^2 - y^2)$. Der Fehler schrumpft mit der
+              dritten Potenz des Abstands, wie die Taylorformel verspricht.
+              Dass $\Delta f = 0$ ist, hat einen Grund: $e^x\cos y$ ist der
+              Realteil von $e^{x + iy}$, und Real- und Imaginärteile
+              komplex differenzierbarer Funktionen sind harmonisch. Deshalb
+              ist der quadratische Anteil $x^2 - y^2$ ein Sattel und keine
+              Mulde: Nichtkonstante harmonische Funktionen haben im Inneren keine
+              Maxima und Minima.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Normen ohne Index sind euklidisch, Winkel im Bogenmaß, sofern
+            nicht in Grad angegeben. $R = 8{,}314\,\mathrm{J/(mol\,K)}$,
+            $g = 9{,}81\,\mathrm{m/s^2}$.</p>
+
+          <div class="aufgabe" data-symbole='{"p": "Druck", "V": "Volumen", "T": "Temperatur", "n": "Stoffmenge", "R": "Gaskonstante"}'>
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Der Druck eines idealen Gases ist $p(V, T) = nRT/V$. Es sei
+              $n = 1{,}00\,\mathrm{mol}$, $V = 25{,}0\,\mathrm L$ und
+              $T = 300\,\mathrm K$.</p>
+            <ol type="a">
+              <li>Berechne $p$, $\partial p/\partial T$ und $\partial p/\partial V$.</li>
+              <li>Schätze mit der linearen Näherung die Druckänderung, wenn das
+                Gas um $2{,}0\,\mathrm K$ erwärmt und gleichzeitig auf
+                $24{,}8\,\mathrm L$ zusammengedrückt wird. Vergleiche mit dem
+                exakten Wert.</li>
+              <li>Prüfe $\partial_V\partial_T p = \partial_T\partial_V p$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$p = \frac{8{,}314 \cdot 300}{0{,}0250}\,\mathrm{Pa} = 99{,}8\,\mathrm{kPa}$.
+                  $\frac{\partial p}{\partial T} = \frac{nR}{V} = 333\,\mathrm{Pa/K}$,
+                  $\frac{\partial p}{\partial V} = -\frac{nRT}{V^2} = -3{,}99\cdot 10^6\,\mathrm{Pa/m^3} = -3{,}99\,\mathrm{kPa/L}$.</li>
+                <li>$\Delta p \approx 333\,\mathrm{Pa/K}\cdot 2{,}0\,\mathrm K + (-3{,}99\,\mathrm{kPa/L})(-0{,}2\,\mathrm L) = 665\,\mathrm{Pa} + 798\,\mathrm{Pa} = 1{,}46\,\mathrm{kPa}$.
+                  Exakt: $p(24{,}8\,\mathrm L, 302\,\mathrm K) = 101{,}24\,\mathrm{kPa}$, also
+                  $\Delta p = 1{,}48\,\mathrm{kPa}$. Die Abweichung von gut 1&nbsp;% stammt aus
+                  Termen zweiter Ordnung.</li>
+                <li>$\partial_V\partial_T p = \partial_V(nR/V) = -nR/V^2$ und
+                  $\partial_T\partial_V p = \partial_T(-nRT/V^2) = -nR/V^2$. Gleich, wie
+                  der Satz von Schwarz verlangt.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"R": "Radius des Rades", "v": "Fahrgeschwindigkeit", "t": "Parameter (Drehwinkel)"}'>
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Ein Steinchen klemmt im Profil eines Fahrradreifens mit Radius
+              $R = 0{,}35\,\mathrm m$. Das Rad rollt ohne Rutschen; als Parameter
+              dient der Drehwinkel $t$, sodass das Steinchen die Zykloide
+              $\gamma(t) = R\,(t - \sin t,\ 1 - \cos t)$ durchläuft.</p>
+            <ol type="a">
+              <li>Berechne $\gamma'(t)$ und $\|\gamma'(t)\|$.</li>
+              <li>Das Fahrrad fährt mit $v = 5{,}0\,\mathrm{m/s}$, also
+                $t = vt'/R$ mit der Zeit $t'$. Wie schnell ist das Steinchen
+                ganz oben und ganz unten?</li>
+              <li>Welchen Weg legt es während einer Radumdrehung zurück, und
+                wie weit kommt das Fahrrad dabei?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\gamma'(t) = R\,(1 - \cos t,\ \sin t)$,
+                  $\|\gamma'\| = R\sqrt{2 - 2\cos t} = 2R\,|\sin(t/2)|$
+                  (mit $1 - \cos t = 2\sin^2(t/2)$).</li>
+                <li>Kettenregel: Geschwindigkeit in der Zeit $t'$ ist
+                  $\gamma'(t)\cdot v/R$, das Tempo $2v\,|\sin(t/2)|$. Oben ($t = \pi$):
+                  $2v = 10\,\mathrm{m/s}$; unten ($t = 0$): $0$. Das Steinchen
+                  steht am Boden kurz still, und oben ist er doppelt so schnell wie das
+                  Fahrrad.</li>
+                <li>$L = \int_0^{2\pi} 2R\sin(t/2)\,\mathrm d t = 2R\,[-2\cos(t/2)]_0^{2\pi} = 8R = 2{,}80\,\mathrm m$.
+                  Das Fahrrad kommt $2\pi R = 2{,}20\,\mathrm m$ weit. Das Verhältnis
+                  $8/(2\pi) = 1{,}27$ hängt nicht von $R$ ab.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"V": "potentielle Energie", "K": "Federkonstante", "A": "Radius der Kreisbahn", "ω": "Winkelgeschwindigkeit", "P": "Leistung der Feldkraft"}'>
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Eine Perle gleitet auf einem Drahtring vom Radius $A$ mit
+              konstanter Winkelgeschwindigkeit,
+              $\gamma(t) = (A\cos\omega t,\ A\sin\omega t)$. Sie spürt zusätzlich
+              ein Federpotential, das in $y$-Richtung steifer ist:
+              $V(x, y) = \tfrac{K}{2}(x^2 + 4y^2)$.</p>
+            <ol type="a">
+              <li>Berechne $\frac{\mathrm d}{\mathrm d t}V(\gamma(t))$ mit der
+                Kettenregel und kontrolliere durch Einsetzen.</li>
+              <li>Die Leistung der Federkraft ist
+                $P = \vec F \cdot \dot\gamma = -\frac{\mathrm d V}{\mathrm d t}$.
+                Wie groß ist $|P|$ höchstens für $K = 2{,}0\,\mathrm{N/m}$,
+                $A = 0{,}10\,\mathrm m$, $\omega = 3{,}0\,\mathrm{s^{-1}}$?</li>
+              <li>An welchen Stellen ist $P = 0$? Deute das mit Gradient und
+                Höhenlinien.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\nabla V = K(x, 4y)$, $\dot\gamma = A\omega(-\sin\omega t, \cos\omega t)$:
+                  $\frac{\mathrm d V}{\mathrm d t} = KA^2\omega(-\cos\omega t\sin\omega t + 4\sin\omega t\cos\omega t) = 3KA^2\omega\sin\omega t\cos\omega t = \tfrac32 KA^2\omega\sin 2\omega t$.
+                  Einsetzen: $V(\gamma(t)) = \tfrac{K}{2}A^2(1 + 3\sin^2\omega t)$, abgeleitet
+                  $\tfrac{K}{2}A^2\cdot 6\omega\sin\omega t\cos\omega t$. Gleich.</li>
+                <li>$|P|_\text{max} = \tfrac32 KA^2\omega = 1{,}5 \cdot 2{,}0 \cdot 0{,}010 \cdot 3{,}0\,\mathrm W = 0{,}090\,\mathrm W$.
+                  Einheit: $\mathrm{N/m}\cdot\mathrm m^2\cdot\mathrm s^{-1} = \mathrm{N\,m/s} = \mathrm W$.</li>
+                <li>$P = 0$ für $\sin 2\omega t = 0$, also auf den Achsen
+                  $(\pm A, 0)$ und $(0, \pm A)$. Dort zeigt $\nabla V$ radial, die
+                  Geschwindigkeit tangential, beide stehen senkrecht. Anschaulich
+                  berührt der Kreis dort eine Höhenlinie (Ellipse) von $V$, und
+                  längs einer Höhenlinie ändert sich $V$ nicht.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"w": "Wurfweite", "v": "Abwurfgeschwindigkeit", "α": "Abwurfwinkel", "δ": "kleine Winkelabweichung", "g": "Fallbeschleunigung"}'>
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Die Weite eines Wurfs auf ebenem Boden ist
+              $w(v, \alpha) = v^2\sin(2\alpha)/g$
+              (<a href="../mechanik/bewegung-3d.html#schraeger-wurf">schräger
+              Wurf</a>). Gemessen wurden $v = (12{,}0 \pm 0{,}2)\,\mathrm{m/s}$ und
+              $\alpha = 40^\circ \pm 1^\circ$.</p>
+            <ol type="a">
+              <li>Berechne $w$ und den Größtfehler $\Delta w$ aus der linearen
+                Näherung. Welche Unsicherheit dominiert?</li>
+              <li>Bei $\alpha = 45^\circ$ ist $\partial w/\partial\alpha = 0$. Heißt
+                das, ein Winkelfehler sei dort bedeutungslos? Schätze mit dem
+                Taylorpolynom zweiter Ordnung in $\alpha$ ab, wie stark eine
+                Abweichung $\delta = 1^\circ$ die Weite verringert.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$w = \frac{144 \cdot \sin 80^\circ}{9{,}81}\,\mathrm m = 14{,}46\,\mathrm m$.
+                  $\frac{\partial w}{\partial v} = \frac{2w}{v} = 2{,}41\,\mathrm s$,
+                  Beitrag $2{,}41\,\mathrm s \cdot 0{,}2\,\mathrm{m/s} = 0{,}48\,\mathrm m$.
+                  $\frac{\partial w}{\partial\alpha} = \frac{2v^2\cos 2\alpha}{g} = 5{,}10\,\mathrm m$
+                  pro Radiant; $1^\circ = 0{,}01745$, Beitrag $0{,}089\,\mathrm m$.
+                  $\Delta w = 0{,}57\,\mathrm m$; die Geschwindigkeit dominiert,
+                  weil sie quadratisch eingeht und relativ ungenauer ist (1,7&nbsp;%).</li>
+                <li>Nein, der Fehler ist nur von höherer Ordnung. Mit
+                  $\alpha = 45^\circ + \delta$ ist $\sin 2\alpha = \cos 2\delta \approx 1 - 2\delta^2$,
+                  also $w \approx w_\text{max}(1 - 2\delta^2)$. Für
+                  $\delta = 0{,}01745$: relativ $-6{,}1\cdot 10^{-4}$, bei
+                  $w_\text{max} = 14{,}68\,\mathrm m$ also nur $-0{,}009\,\mathrm m$.
+                  Am Maximum ist die Funktion flach, deshalb ist die Weite bei
+                  $45^\circ$ am unempfindlichsten gegen Winkelfehler.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Sei $f(x, y) = \dfrac{xy^2}{x^2 + y^4}$ für $(x, y) \ne (0, 0)$
+              und $f(0, 0) = 0$.</p>
+            <ol type="a">
+              <li>Zeige, dass in $(0, 0)$ alle Richtungsableitungen existieren,
+                und berechne $\partial_v f(0, 0)$ für $v = (v_1, v_2)$.</li>
+              <li>Folgere, dass $f$ in $(0, 0)$ nicht differenzierbar ist.</li>
+              <li>Berechne $f$ auf der Parabel $x = y^2$. Was folgt?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\frac{f(hv) - f(0)}{h} = \frac{h^3 v_1 v_2^2}{h\,(h^2 v_1^2 + h^4 v_2^4)} = \frac{v_1 v_2^2}{v_1^2 + h^2 v_2^4}$.
+                  Für $v_1 \ne 0$ geht das gegen $v_2^2/v_1$; für $v_1 = 0$ ist
+                  $f(hv) = 0$ und die Ableitung $0$. Alle Richtungsableitungen
+                  existieren, insbesondere $\nabla f(0, 0) = (0, 0)$.</li>
+                <li>Wäre $f$ differenzierbar, müsste
+                  $\partial_v f(0, 0) = \nabla f(0, 0) \cdot v = 0$ für alle $v$ sein.
+                  Aber $\partial_{(1,1)} f(0, 0) = 1$. Die Abbildung
+                  $v \mapsto \partial_v f(0, 0)$ ist nicht einmal linear.</li>
+                <li>$f(y^2, y) = \frac{y^4}{2y^4} = \frac12$ für $y \ne 0$. Entlang
+                  der Parabel strebt $f$ gegen $\frac12 \ne f(0, 0)$: $f$ ist im
+                  Ursprung nicht einmal stetig, obwohl es auf jeder Geraden durch
+                  den Ursprung differenzierbar ist. Geraden sehen die Parabel nicht:
+                  Eine Gerade $y = mx$ trifft sie außer im Ursprung erst bei
+                  $x = 1/m^2$, nahe am Ursprung also gar nicht.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"F": "freie Energie", "S": "Entropie", "p": "Druck", "V": "Volumen", "T": "Temperatur", "n": "Stoffmenge", "a": "Van-der-Waals-Konstante der Anziehung", "b": "Eigenvolumen pro Mol"}'>
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Die freie Energie $F(T, V)$ eines Gases hat die partiellen
+              Ableitungen $\partial F/\partial T = -S$ und
+              $\partial F/\partial V = -p$
+              (<a href="../thermodynamik/potentiale.html">thermodynamische
+              Potentiale</a>).</p>
+            <ol type="a">
+              <li>Leite mit dem Satz von Schwarz die Maxwell-Relation
+                $\bigl(\frac{\partial S}{\partial V}\bigr)_T = \bigl(\frac{\partial p}{\partial T}\bigr)_V$
+                her.</li>
+              <li>Für ein Van-der-Waals-Gas ist
+                $p = \frac{nRT}{V - nb} - \frac{an^2}{V^2}$
+                (<a href="../thermodynamik/reale-gase.html">reale Gase</a>).
+                Berechne die Entropieänderung bei isothermer Ausdehnung von
+                $V_1$ auf $V_2$.</li>
+              <li>Werte für $1{,}00\,\mathrm{mol}$ CO₂
+                ($b = 4{,}27\cdot 10^{-5}\,\mathrm{m^3/mol}$) von $1{,}00\,\mathrm L$
+                auf $2{,}00\,\mathrm L$ aus und vergleiche mit dem idealen Gas.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$F \in C^2$ vorausgesetzt, gilt
+                  $\partial_V\partial_T F = \partial_T\partial_V F$, also
+                  $\partial_V(-S) = \partial_T(-p)$ und damit
+                  $(\partial S/\partial V)_T = (\partial p/\partial T)_V$.</li>
+                <li>$(\partial p/\partial T)_V = \frac{nR}{V - nb}$; der
+                  Anziehungsterm hängt nicht von $T$ ab und fällt heraus. Integration
+                  bei festem $T$:
+                  $\Delta S = \int_{V_1}^{V_2}\frac{nR}{V - nb}\,\mathrm d V = nR\ln\frac{V_2 - nb}{V_1 - nb}$.</li>
+                <li>$nb = 0{,}0427\,\mathrm L$:
+                  $\Delta S = 8{,}314\,\mathrm{J/K}\cdot\ln\frac{1{,}9573}{0{,}9573} = 8{,}314 \cdot 0{,}7152\,\mathrm{J/K} = 5{,}95\,\mathrm{J/K}$.
+                  Ideal: $R\ln 2 = 5{,}76\,\mathrm{J/K}$. Das Eigenvolumen verkleinert
+                  den freien Raum am Anfang stärker als am Ende, daher ist
+                  $\frac{V_2 - nb}{V_1 - nb} \gt \frac{V_2}{V_1}$ und $\Delta S$
+                  um gut 3&nbsp;% größer.
+                  Eine Wärmemessung braucht man dafür nicht, nur die
+                  Zustandsgleichung.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

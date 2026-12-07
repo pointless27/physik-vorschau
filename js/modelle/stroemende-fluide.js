@@ -127,12 +127,12 @@
       } else if (z.d2 >= 40) {
         satz = "Ohne Engstelle fließt das Wasser überall gleich schnell, und alle Säulen stehen gleich hoch.";
       } else if (h2 >= 0) {
-        satz = "In der Engstelle muss dieselbe Wassermenge durch einen kleineren Querschnitt – sie fließt " +
+        satz = "In der Engstelle muss dieselbe Wassermenge durch einen kleineren Querschnitt. Sie fließt " +
           zahl(v2 / v1, 1) + "-mal so schnell. Dafür ist der Druck dort kleiner: Die mittlere Säule steht " +
           zahl((H1 - h2) * 100, 0) + " cm tiefer (Bernoulli).";
       } else {
-        satz = "Die Engstelle ist so eng, dass der Druck dort unter den Luftdruck fällt: Das mittlere Röhrchen saugt Luft an – " +
-          "genau so funktioniert eine Wasserstrahlpumpe.";
+        satz = "Die Engstelle ist so eng, dass der Druck dort unter den Luftdruck fällt: Das mittlere Röhrchen saugt Luft an. " +
+          "Genau so funktioniert eine Wasserstrahlpumpe.";
       }
       teil.status.textContent = satz;
     }
@@ -224,13 +224,13 @@
       werte.vmax.textContent = tempoText(vm);
       werte.q.textContent = stromText(q);
       werte.anteil.textContent = zahl(Math.pow(z.R / RMAX, 4) * 100, Math.pow(z.R / RMAX, 4) < 0.1 ? 2 : 0) + " %";
-      werte.re.textContent = (re >= 10 ? tausender(re) : zahl(re, re >= 0.01 ? 2 : 5)) + (re > 2300 ? " – turbulent!" : " – laminar");
+      werte.re.textContent = (re >= 10 ? tausender(re) : zahl(re, re >= 0.01 ? 2 : 5)) + (re > 2300 ? " (turbulent!)" : " (laminar)");
       teil.status.textContent = re > 2300
         ? "Die Reynolds-Zahl liegt über etwa 2300: Die Strömung wird turbulent, das Parabelprofil zerfällt in Wirbel. " +
-          "Hagen-Poiseuille gilt dann nicht mehr – in Wirklichkeit fließt weniger, als die Formel verspricht."
+          "Hagen-Poiseuille gilt dann nicht mehr. In Wirklichkeit fließt weniger, als die Formel verspricht."
         : "Laminar: Die Schichten gleiten geordnet aneinander vorbei, in der Mitte am schnellsten. Halbierst du den Radius, " +
           "sinkt der Durchfluss auf ein Sechzehntel (R⁴!)." +
-          (z.fl === 2 ? " Honig ist 10 000-mal zäher als Wasser – bei gleichem Druck fließt 10 000-mal weniger." : "");
+          (z.fl === 2 ? " Honig ist 10 000-mal zäher als Wasser: Bei gleichem Druck fließt 10 000-mal weniger." : "");
     }
     zeichne();
   }

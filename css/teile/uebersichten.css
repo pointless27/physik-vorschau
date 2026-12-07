@@ -306,7 +306,7 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
   align-items: center;
   gap: 0.55rem;
   font-family: var(--schrift-titel);
-  font-size: 1.08rem;
+  font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
@@ -323,14 +323,18 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
 
 /* Themen eines Kapitels als ruhige Liste wie ein Inhaltsverzeichnis
    (2026-11-25): eine Zeile je Thema, feine Trennlinie, Pfeil rechts;
-   geplante Themen blass. Vorher graue Kästen. */
+   geplante Themen blass. Vorher graue Kästen.
+   2026-12-06 (Wunsch Betreiber): Kapitel und Themen klarer getrennt. Die
+   Themen rücken unter den Kapitelstrich ein und hängen an einer feinen
+   blauen Leitlinie, die am Strich beginnt; Themen in normalem Gewicht. */
 .themen-liste {
   list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--rand);
+  margin: 0 0 0 0.4rem;
+  padding: 0 0 0 0.9rem;
+  border-left: 2px solid color-mix(in srgb, var(--akzent) 30%, transparent);
 }
 .themen-liste li { margin: 0; border-bottom: 1px solid var(--rand); }
+.themen-liste li:last-child { border-bottom: none; }
 
 .themen-liste a,
 .themen-liste .geplant-eintrag {
@@ -340,8 +344,8 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
   padding: 0.55rem 0.4rem;
   text-decoration: none;
   color: var(--text);
-  font-weight: 500;
-  font-size: 0.97rem;
+  font-weight: 400;
+  font-size: 0.95rem;
   line-height: 1.4;
   transition: color 0.15s ease, background 0.15s ease;
 }
@@ -482,10 +486,8 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
    Idee "Branched Menu" (React Bits, MIT), flach im Heft-Stil: dünne
    Linien in --rand-stark, beim Überfahren eine Spur in der Bereichsfarbe. */
 .themen-baum {
-  max-width: 44rem;
+  max-width: 46rem;
   margin-top: 1.5rem;
-  border-left: 2px solid var(--rand);
-  padding-left: 0.9rem;
 }
 .baum-ast[data-zweig="methoden"]      { --karten-farbe: var(--zweig-methoden); }
 .baum-ast[data-zweig="physik"]        { --karten-farbe: var(--zweig-physik); }
@@ -666,4 +668,166 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
 @media (max-width: 30rem) {
   .gebiet-abschnitt > summary { padding: 0.85rem 1rem 0.85rem 1.1rem; }
   .gebiet-abschnitt > :not(summary) { margin-left: 1.1rem; margin-right: 1.1rem; }
+}
+
+/* ---- Themenübersicht als Skript-Inhaltsverzeichnis (2026-12-06)
+   themen/index.html, js/uebersichten.js baueThemenBaum: Bereich → Fachgebiet
+   (1) → Kapitel (1.1) → Thema (1.1.1), Punktlinie wie im Heft. Flach, nur
+   dünne Linien; die Bereichsfarbe erscheint beim Überfahren. ---- */
+.skript-bereich[data-zweig="methoden"]      { --karten-farbe: var(--zweig-methoden); }
+.skript-bereich[data-zweig="physik"]        { --karten-farbe: var(--zweig-physik); }
+.skript-bereich[data-zweig="mathematik"]    { --karten-farbe: var(--zweig-mathematik); }
+.skript-bereich[data-zweig="kosmos"]        { --karten-farbe: var(--zweig-kosmos); }
+.skript-bereich[data-zweig="alltagsphysik"] { --karten-farbe: var(--zweig-alltag); }
+.skript-bereich[data-zweig="universum"]     { --karten-farbe: var(--zweig-universum); }
+
+.skript-bereich { border-bottom: 1px solid var(--rand); }
+.skript-bereich.skript-trenn { margin-top: 1.1rem; border-top: 1px dashed var(--rand-stark); }
+.skript-bereich > summary,
+.skript-gebiet > summary { list-style: none; cursor: pointer; }
+.skript-bereich > summary::-webkit-details-marker,
+.skript-gebiet > summary::-webkit-details-marker { display: none; }
+.skript-bereich > summary:focus-visible,
+.skript-gebiet > summary:focus-visible,
+.skript-zum:focus-visible,
+.skript-link:focus-visible {
+  outline: 2px solid var(--akzent);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+.skript-pfeil {
+  flex: none;
+  width: 0.8rem;
+  text-align: center;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--text-schwach);
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.skript-pfeil::before { content: "›"; }
+details[open] > summary > .skript-pfeil { transform: rotate(90deg); }
+
+.skript-bereich > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 0;
+}
+.skript-bereich > summary .karten-icon {
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  flex: none;
+  color: var(--karten-farbe, var(--akzent));
+}
+.skript-bereich > summary .karten-icon svg { width: 1.05rem; height: 1.05rem; }
+.skript-bereich-titel { display: flex; flex-direction: column; min-width: 0; }
+.skript-bereich-titel h2 { margin: 0; font-size: 1.3rem; line-height: 1.25; transition: color 0.15s ease; }
+.skript-bereich > summary:hover h2 { color: var(--karten-farbe, var(--akzent)); }
+.skript-untertitel { font-size: 0.82rem; line-height: 1.3; color: var(--text-schwach); }
+.skript-zahl {
+  flex: none;
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--text-schwach);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.skript-bereich-innen { padding: 0 0 0.9rem 2.1rem; }
+.skript-zum {
+  display: inline-block;
+  margin: 0.5rem 0 0 3.2rem;
+  font-size: 0.85rem;
+  color: var(--text-schwach);
+  text-decoration: none;
+}
+.skript-zum:hover { color: var(--karten-farbe, var(--akzent)); }
+
+/* Fachgebiet: große Nummer wie in einem Skript */
+.skript-gebiet { margin: 0.1rem 0; }
+.skript-gebiet > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+.skript-gebiet > summary .skript-pfeil { font-size: 1.05rem; }
+.skript-gebiet > summary h3 { margin: 0; font-size: 1.15rem; line-height: 1.25; transition: color 0.15s ease; }
+.skript-gebiet > summary:hover h3 { color: var(--karten-farbe, var(--akzent)); }
+.skript-gebiet > summary .skript-nr {
+  font-family: var(--schrift-titel);
+  font-size: 1.15rem;
+  color: var(--akzent);
+  min-width: 1.6rem;
+}
+.skript-gebiet-innen { padding: 0 0 0.6rem 1.55rem; }
+
+.skript-nr {
+  flex: none;
+  color: var(--text-schwach);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  min-width: 2.6rem;
+}
+.skript-kapitel { margin: 0.35rem 0 0.5rem; }
+.skript-kapitel-kopf {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0;
+}
+.skript-kapitel-kopf .skript-nr { font-weight: 400; }
+.skript-kapitel-name { min-width: 0; }
+.skript-art { font-size: 0.8rem; font-weight: 600; color: var(--akzent-lila); white-space: nowrap; }
+.skript-punkte {
+  flex: 1 1 1rem;
+  min-width: 1rem;
+  border-bottom: 2px dotted var(--rand-stark);
+  transform: translateY(-0.25em);
+}
+.skript-kapitel-kopf .skript-zahl { margin-left: 0; font-weight: 400; }
+
+.skript-themen { list-style: none; margin: 0; padding: 0; }
+.skript-thema {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.14rem 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.skript-link {
+  min-width: 0;
+  font-weight: 400;
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.skript-link:hover { color: var(--karten-farbe, var(--akzent)); text-decoration: underline; text-underline-offset: 0.18em; }
+.skript-geplant { color: var(--text-schwach); }
+.skript-geplant .geplant-marke { margin-left: auto; }
+
+.skript-links { list-style: none; margin: 0; padding: 0 0 0 3.2rem; }
+.skript-links li { display: flex; align-items: baseline; gap: 0.9rem; padding: 0.14rem 0; font-size: 0.95rem; }
+.skript-links a { color: var(--text); font-weight: 400; text-decoration: none; }
+.skript-links a:hover { color: var(--karten-farbe, var(--akzent)); text-decoration: underline; text-underline-offset: 0.18em; }
+.skript-zusatz { font-size: 0.82rem; color: var(--text-schwach); }
+.skript-bereich-innen:has(> .skript-links) { padding-left: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skript-pfeil { transition: none; }
+}
+@media (max-width: 40rem) {
+  .skript-bereich > summary .karten-icon { display: none; }
+  .skript-bereich-titel h2 { font-size: 1.15rem; }
+  .skript-bereich-innen { padding-left: 0; }
+  .skript-gebiet-innen { padding-left: 0; }
+  .skript-zum { margin-left: 1.55rem; }
+  .skript-nr { min-width: 2.2rem; }
+  .skript-bereich > summary .skript-zahl { display: none; }
+  .skript-gebiet > summary .skript-zahl { font-size: 0.78rem; }
+  .skript-links { padding-left: 0; }
+  .skript-bereich-innen:has(> .skript-links) { padding-left: 0; }
 }

@@ -279,7 +279,7 @@ function starteFormeln() {
     marke.href = ROOT + "index.html";
     var symbol = el("span", "marke-symbol");
     symbol.innerHTML = LOGO_SVG;
-    marke.append(symbol, el("span", null, "Physik verstehen"));
+    marke.append(symbol, el("span", null, "Physik für Neugierige"));
 
     /* Menü: "Themen" klappt die Bereiche auf, daneben die Themensuche.
        Zur Startseite führt das Logo. */
@@ -806,8 +806,8 @@ function starteFormeln() {
   function baueFuss() {
     var footer = el("footer", "seitenfuss");
     footer.append(el("p", null,
-      "Eine wachsende Physik-Seite aus dem Studium heraus. " +
-      "Erklärungen für Neugierige, Tiefe für Fortgeschrittene."));
+      "Eine Physik-Seite, die mit jedem Thema wächst. " +
+      "Anschaulich für Neugierige, mit voller Mathematik für alle, die tiefer wollen."));
     /* Rechtliches/Credits; Impressum und Datenschutz sind noch Entwürfe
        mit Platzhaltern (vor dem Veröffentlichen ausfüllen, siehe
        _doku/lizenzen.md) */

@@ -129,7 +129,7 @@
       werte.dd.textContent = laenge(st.nu * eps * D0);
       var satz;
       if (z.m === 0) {
-        satz = "Häng ein Gewicht an den Stab – und vergleiche dann die Werkstoffe.";
+        satz = "Häng ein Gewicht an den Stab und vergleiche dann die Werkstoffe.";
       } else {
         satz = "Der Stab aus " + st.name + " (1 m lang, 2 cm dick) wird um " + laenge(eps * L0) +
           " länger und dabei um " + laenge(st.nu * eps * D0) + " dünner.";
@@ -209,9 +209,10 @@
       if (z.eps === 0) {
         satz = "Ohne Dehnung passiert nichts. Zieh am Block (positive Dehnung) oder drück ihn zusammen.";
       } else if (Math.abs(z.nu - 0.5) < 0.01) {
-        satz = "Bei ν = 0,5 bleibt das Volumen (für kleine Dehnungen) gleich – wie bei Gummi: Was länger wird, wird im gleichen Maß dünner.";
+        satz = "Bei ν = 0,5 bleibt das Volumen (für kleine Dehnungen) gleich, wie bei Gummi: Was länger wird, wird im gleichen Maß dünner." +
+          (Math.abs(dV) >= 0.005 ? " Bei so großer Dehnung weicht der exakte Wert aber schon spürbar ab (" + prozent(dV, 1) + ")." : "");
       } else if (Math.abs(z.nu) < 0.01) {
-        satz = "Bei ν = 0 ändert sich die Dicke überhaupt nicht – so verhält sich Kork. Darum lässt sich ein Korken in den Flaschenhals drücken, ohne dass er dicker wird und klemmt.";
+        satz = "Bei ν = 0 ändert sich die Dicke überhaupt nicht. So verhält sich Kork. Darum lässt sich ein Korken in den Flaschenhals drücken, ohne dass er dicker wird und klemmt.";
       } else if (z.nu < 0) {
         satz = "Auxetisch: Beim " + (z.eps > 0 ? "Ziehen wird das Material dicker statt dünner" : "Stauchen wird es dünner statt dicker") +
           ". Möglich machen das Hohlräume, die sich wie ein Scherengitter aufklappen.";

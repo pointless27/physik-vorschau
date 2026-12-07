@@ -2010,6 +2010,82 @@ var FORMELSAMMLUNG = {
    "ω_d": "Kreisfrequenz der gedämpften Schwingung"
   }
  },
+ "extrema": {
+  "kaesten": [
+   {
+    "html": "<p>$f$ hat in $x_0$ ein <strong>lokales Maximum</strong>, wenn es eine\nUmgebung $U$ von $x_0$ gibt mit $f(x) \\le f(x_0)$ für alle\n$x \\in U$; ein <strong>lokales Minimum</strong> mit $\\ge$; ein\n<strong>striktes</strong>, wenn für $x \\ne x_0$ sogar $\\lt$ bzw.\n$\\gt$ gilt. Ist $f$ in $x_0$ partiell differenzierbar und hat dort\nein lokales Extremum, so ist\n$$ \\nabla f(x_0) = 0 . $$\nEin Punkt mit $\\nabla f(x_0) = 0$ heißt <strong>kritisch</strong>;\nein kritischer Punkt ohne Extremum heißt\n<strong>Sattelpunkt</strong>.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition und notwendige Bedingung"
+   },
+   {
+    "html": "<p>Sei $f \\in C^2(G)$ und $\\nabla f(x_0) = 0$.</p>\n<ol>\n<li>$Hf(x_0)$ positiv definit $\\Rightarrow$ striktes lokales\nMinimum.</li>\n<li>$Hf(x_0)$ negativ definit $\\Rightarrow$ striktes lokales\nMaximum.</li>\n<li>$Hf(x_0)$ indefinit $\\Rightarrow$ Sattelpunkt.</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Satz (hinreichende Bedingung)"
+   },
+   {
+    "html": "<p>Eine symmetrische Matrix $A = (a_{jk})$ ist</p>\n<ul>\n<li>positiv definit $\\iff$ alle Eigenwerte $\\gt 0$ $\\iff$ alle\nführenden Hauptminoren\n$\\det(a_{jk})_{j,k \\le m} \\gt 0$ (Sylvester-Kriterium),</li>\n<li>negativ definit $\\iff$ alle Eigenwerte $\\lt 0$ $\\iff$\n$(-1)^m\\det(a_{jk})_{j,k \\le m} \\gt 0$ für alle $m$,</li>\n<li>indefinit $\\iff$ es gibt einen positiven und einen negativen\nEigenwert.</li>\n</ul>\n<p>Für $d = 2$ mit $H = \\begin{pmatrix} f_{xx} &amp; f_{xy} \\\\ f_{xy} &amp; f_{yy}\\end{pmatrix}$:\n$\\det H \\gt 0$ und $f_{xx} \\gt 0$ ergibt Minimum, $\\det H \\gt 0$\nund $f_{xx} \\lt 0$ Maximum, $\\det H \\lt 0$ Sattel.</p>",
+    "tab": "vertiefung",
+    "titel": "Definitheit prüfen"
+   },
+   {
+    "html": "<p>Seien $f \\in C^1(G)$, $g \\in C^1(G, \\mathbb R^m)$, $c$ ein\nregulärer Wert von $g$ und $M = g^{-1}(c)$. Hat $f$ in $x_0$ ein\nlokales Extremum auf $M$, so steht $\\nabla f(x_0)$ senkrecht auf\n$T_{x_0}M$, und es gibt Zahlen $\\lambda_1, \\dots, \\lambda_m$ mit\n$$ \\nabla f(x_0) = \\sum_{j=1}^m \\lambda_j\\,\\nabla g_j(x_0) . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Lagrange-Multiplikatoren)"
+   },
+   {
+    "html": "<p>Für symmetrisches $A \\in \\mathbb R^{d \\times d}$ ist\n$$ \\lambda_1 = \\max_{\\|x\\| = 1} x^{\\mathsf T}Ax, \\qquad \\lambda_d = \\min_{\\|x\\| = 1} x^{\\mathsf T}Ax $$\nder größte bzw. kleinste Eigenwert, und jeder Punkt, an dem das\nMaximum angenommen wird, ist ein Eigenvektor. Maximiert man\nzusätzlich unter der Nebenbedingung $x \\perp x_1$ (zweite\nNebenbedingung), erhält man den zweitgrößten Eigenwert, und so\nfort: Daraus folgt der Spektralsatz, nach dem $A$ eine\nOrthonormalbasis aus Eigenvektoren mit reellen Eigenwerten\nhat.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Eigenwerte als Extrema)"
+   }
+  ],
+  "symbole": {
+   "A": "symmetrische Matrix",
+   "B": "Matrix nahe bei A",
+   "C": "C²: zweimal stetig differenzierbare Funktionen",
+   "F": "Kraft bzw. Optimalwert als Funktion von c",
+   "G": "offene Definitionsmenge",
+   "H": "Hesse-Matrix",
+   "I": "Trägheitstensor",
+   "J": "J g: Jacobi-Matrix von g",
+   "K": "kompakte Menge",
+   "M": "Menge, auf der gesucht wird (Nebenbedingung)",
+   "N": "Normalenraum",
+   "S": "Summe der Fehlerquadrate bzw. Entropie",
+   "T": "Tangentialraum",
+   "U": "Umgebung des Punktes",
+   "a": "Steigung der Ausgleichsgeraden bzw. Länge",
+   "c": "vorgegebener Wert der Nebenbedingung",
+   "d": "Zahl der Variablen",
+   "e": "Eulersche Zahl",
+   "f": "Funktion, deren Extrema gesucht sind",
+   "g": "Funktion der Nebenbedingung",
+   "g_j": "j-te Nebenbedingungsfunktion",
+   "h": "kleine Verschiebung vom Punkt x₀",
+   "j": "Index",
+   "k": "Index bzw. Federkonstante",
+   "m": "Zahl der Nebenbedingungen bzw. Masse",
+   "n": "Zahl der Messpunkte",
+   "q": "quadratische Form",
+   "t": "Kurvenparameter",
+   "v": "Richtungsvektor",
+   "w": "zweiter Richtungsvektor",
+   "x": "erste Koordinate bzw. Punkt im Rⁿ",
+   "x_0": "betrachteter (kritischer) Punkt",
+   "y": "zweite Koordinate",
+   "z": "dritte Koordinate",
+   "α": "untere Schranke der quadratischen Form",
+   "γ": "Kurve in der Nebenbedingungsmenge",
+   "λ": "Lagrange-Multiplikator bzw. Eigenwert",
+   "λ_1": "größter Eigenwert",
+   "λ_d": "kleinster Eigenwert",
+   "λ_j": "j-ter Lagrange-Multiplikator bzw. Eigenwert",
+   "ξ": "Zwischenstelle auf der Strecke",
+   "π": "Kreiszahl 3,14…",
+   "ψ": "Wellenfunktion (Zustand)",
+   "ω": "Kreisfrequenz",
+   "ω_j": "Eigenkreisfrequenz"
+  }
+ },
  "feinstruktur": {
   "kaesten": [
    {
@@ -4781,6 +4857,120 @@ var FORMELSAMMLUNG = {
    "ω": "Kreisfrequenz"
   }
  },
+ "mehrdim-ableitung": {
+  "kaesten": [
+   {
+    "html": "<p>Für eine stetig differenzierbare Kurve\n$\\gamma\\colon [a, b] \\to \\mathbb R^d$ ist\n$$ L(\\gamma) = \\int_a^b \\|\\dot\\gamma(t)\\|\\,\\mathrm d t . $$\nDie Länge ändert sich nicht bei Umparametrisierung\n$\\gamma \\circ \\varphi$ mit stetig differenzierbarem, bijektivem\n$\\varphi$ und $\\varphi' \\ne 0$. Der Graph von\n$f \\in C^1([a, b])$ hat die Länge\n$\\int_a^b \\sqrt{1 + f'(t)^2}\\,\\mathrm d t$.</p>",
+    "tab": "vertiefung",
+    "titel": "Länge einer Kurve"
+   },
+   {
+    "html": "<p>Für $v \\in \\mathbb R^d$ heißt\n$$ \\partial_v f(x_0) = \\lim_{h \\to 0} \\frac{f(x_0 + h v) - f(x_0)}{h} = \\frac{\\mathrm d}{\\mathrm d h} f(x_0 + h v)\\Big|_{h = 0} $$\n<strong>Richtungsableitung</strong>, falls der Grenzwert\nexistiert. Für die Einheitsvektoren $e_j$ heißt\n$\\partial_j f = \\partial_{e_j} f = \\dfrac{\\partial f}{\\partial x_j}$\n<strong>partielle Ableitung</strong>. Die\n<strong>Jacobi-Matrix</strong> ist die $p \\times d$-Matrix\n$$ J f(x_0) = \\bigl(\\partial_j f_i(x_0)\\bigr)_{i = 1, \\dots, p;\\ j = 1, \\dots, d} . $$\nFür $p = 1$ hat sie eine Zeile; deren Einträge bilden den\n<strong>Gradienten</strong>\n$\\nabla f(x_0) = \\bigl(\\partial_1 f(x_0), \\dots, \\partial_d f(x_0)\\bigr)$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Richtungs- und partielle Ableitung)"
+   },
+   {
+    "html": "<p>$f$ heißt in $x_0$ <strong>(total) differenzierbar</strong>, wenn\nes eine lineare Abbildung $T\\colon \\mathbb R^d \\to \\mathbb R^p$ gibt\nmit\n$$ f(x_0 + h) = f(x_0) + T h + r(h), \\qquad \\lim_{h \\to 0} \\frac{r(h)}{\\|h\\|} = 0 . $$\n$T$ ist eindeutig und heißt <strong>Ableitung</strong>\n$Df(x_0)$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (totale Ableitung)"
+   },
+   {
+    "html": "<p>Ist $f$ in $x_0$ differenzierbar, so gilt:</p>\n<ol>\n<li>$f$ ist in $x_0$ stetig.</li>\n<li>Jede Richtungsableitung existiert, und\n$\\partial_v f(x_0) = Df(x_0)\\,v$.</li>\n<li>$Df(x_0)$ hat bezüglich der Standardbasen die Matrix\n$Jf(x_0)$, also $\\partial_v f(x_0) = Jf(x_0)\\,v$ und für\n$p = 1$: $\\partial_v f(x_0) = \\nabla f(x_0) \\cdot v$.</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Satz (Folgerungen der Differenzierbarkeit)"
+   },
+   {
+    "html": "<p>Existieren alle partiellen Ableitungen von $f$ in einer Umgebung\nvon $x_0$ und sind sie in $x_0$ stetig, so ist $f$ in $x_0$\ndifferenzierbar. Insbesondere ist jedes $f \\in C^1(G)$ (stetig\npartiell differenzierbar) auf ganz $G$ differenzierbar mit\nstetiger Ableitung $x \\mapsto Jf(x)$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (hinreichendes Kriterium)"
+   },
+   {
+    "html": "<p>Sei $g\\colon G \\to \\mathbb R^p$ in $x_0$ differenzierbar,\n$G' \\subseteq \\mathbb R^p$ offen mit $g(G) \\subseteq G'$ und\n$f\\colon G' \\to \\mathbb R^q$ in $g(x_0)$ differenzierbar. Dann ist $f \\circ g$ in $x_0$\ndifferenzierbar mit\n$$ D(f \\circ g)(x_0) = Df\\bigl(g(x_0)\\bigr)\\,Dg(x_0), \\qquad J_{f \\circ g}(x_0) = J_f\\bigl(g(x_0)\\bigr)\\,J_g(x_0) . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Kettenregel)"
+   },
+   {
+    "html": "<p>Sei die Verbindungsstrecke von $a$ nach $b$ in $G$ enthalten.</p>\n<ol>\n<li>Ist $f\\colon G \\to \\mathbb R$ differenzierbar, so gibt es\n$\\xi$ auf der Strecke mit\n$f(b) - f(a) = \\nabla f(\\xi) \\cdot (b - a)$.</li>\n<li>Ist $f\\colon G \\to \\mathbb R^p$ stetig differenzierbar mit\n$\\|Jf(x)\\| \\le L$ auf der Strecke (Operatornorm), so ist\n$\\|f(b) - f(a)\\| \\le L\\,\\|b - a\\|$.</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Satz (Mittelwertsatz und Schrankensatz)"
+   },
+   {
+    "html": "<p>Für $f \\in C^2(G)$ gilt\n$\\partial_j\\partial_k f = \\partial_k\\partial_j f$ für alle $j, k$.\nDie <strong>Hesse-Matrix</strong>\n$Hf(x) = \\bigl(\\partial_j\\partial_k f(x)\\bigr)_{j,k=1}^d$ ist also\nsymmetrisch.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz von Schwarz"
+   },
+   {
+    "html": "<p>Sei $f \\in C^{m+1}(G)$ reellwertig und die Strecke von $x_0$ nach $x_0 + h$\nin $G$. Dann gibt es $\\xi$ auf dieser Strecke mit\n$$ f(x_0 + h) = \\sum_{|\\alpha| \\le m} \\frac{D^\\alpha f(x_0)}{\\alpha!}\\,h^\\alpha + \\sum_{|\\alpha| = m+1} \\frac{D^\\alpha f(\\xi)}{\\alpha!}\\,h^\\alpha . $$\nFür $m = 1$ heißt das\n$$ f(x_0 + h) = f(x_0) + \\nabla f(x_0) \\cdot h + \\tfrac12\\,h^{\\mathsf T} Hf(\\xi)\\,h . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Taylorformel im Rⁿ)"
+   }
+  ],
+  "symbole": {
+   "A": "Matrix bzw. lineare Abbildung",
+   "B": "symmetrische Matrix",
+   "C": "Raum stetig differenzierbarer Funktionen",
+   "D": "Ableitungsoperator",
+   "F": "Kraft",
+   "G": "offene Teilmenge des Rⁿ (Definitionsbereich)",
+   "H": "Höhe des Hügelgipfels",
+   "I": "Parameterintervall bzw. Trägheitstensor",
+   "J": "Jacobi-Matrix",
+   "J_f": "Jacobi-Matrix von f",
+   "J_f∘g": "Jacobi-Matrix der Verkettung",
+   "J_g": "Jacobi-Matrix von g",
+   "L": "Länge einer Kurve bzw. Lipschitz-Konstante",
+   "R": "Gaskonstante bzw. Radius",
+   "S": "Entropie",
+   "T": "lineare Abbildung (totale Ableitung) bzw. Temperatur",
+   "U": "innere Energie",
+   "V": "Potential bzw. Volumen",
+   "a": "Anfang des Parameterintervalls bzw. Anfangspunkt",
+   "b": "Ende des Parameterintervalls bzw. Endpunkt",
+   "c": "konstanter Funktionswert einer Niveaumenge",
+   "d": "Zahl der Variablen (Dimension des Urbildraums)",
+   "e": "Eulersche Zahl",
+   "e_j": "j-ter Einheitsvektor",
+   "e_k": "k-ter Einheitsvektor",
+   "f": "Funktion mehrerer Variablen",
+   "g": "innere Funktion bzw. Fallbeschleunigung",
+   "h": "kleiner Verschiebungsvektor bzw. Schrittweite",
+   "h_j": "j-te Komponente der Verschiebung",
+   "h_k": "k-te Komponente der Verschiebung",
+   "i": "Index der Komponente",
+   "j": "Index der Koordinate",
+   "k": "Index",
+   "m": "Ordnung des Taylorpolynoms bzw. Masse",
+   "p": "Zahl der Komponenten (Dimension des Zielraums) bzw. Druck",
+   "q": "quadratische Form",
+   "r": "Restterm der linearen Näherung bzw. Radius",
+   "r_f": "Restterm der Näherung von f",
+   "r_g": "Restterm der Näherung von g",
+   "s": "Schrittweite in Richtung e_j bzw. Breite des Hügels",
+   "t": "Kurvenparameter bzw. Zeit",
+   "t_0": "betrachteter Parameterwert",
+   "u": "Funktion in Polarkoordinaten",
+   "v": "Richtungsvektor bzw. Geschwindigkeit",
+   "v_1": "erste Komponente des Richtungsvektors",
+   "v_2": "zweite Komponente des Richtungsvektors",
+   "x": "erste Koordinate bzw. Punkt im Rⁿ",
+   "x_0": "Punkt, an dem abgeleitet wird",
+   "x_j": "j-te Koordinate",
+   "y": "zweite Koordinate",
+   "z": "dritte Koordinate",
+   "z_k": "Zwischenpunkt beim Koordinatenweg",
+   "Δ": "Laplace-Operator bzw. Änderung einer Größe",
+   "Φ": "Koordinatenabbildung der Polarkoordinaten",
+   "α": "Multiindex bzw. Abwurfwinkel",
+   "γ": "Kurve (Abbildung von der Zeit auf Punkte)",
+   "η": "zweite Zwischenstelle",
+   "θ": "Winkel zwischen Richtung und Gradient",
+   "ξ": "Zwischenstelle aus dem Mittelwertsatz",
+   "ξ_k": "Zwischenstelle im k-ten Schritt",
+   "π": "Kreiszahl 3,14…",
+   "φ": "Polarwinkel bzw. Umparametrisierung",
+   "ω": "Winkelgeschwindigkeit"
+  }
+ },
  "mehrelektronen": {
   "kaesten": [
    {
@@ -4881,6 +5071,131 @@ var FORMELSAMMLUNG = {
    "ψ_α": "Einteilchenzustand α",
    "ψ_β": "Einteilchenzustand β",
    "ψ_ν": "Einteilchenzustand ν"
+  }
+ },
+ "metrische-raeume": {
+  "kaesten": [
+   {
+    "html": "<p>Eine <strong>Norm</strong> auf einem $\\mathbb K$-Vektorraum $V$\nist eine Abbildung $\\|\\cdot\\|\\colon V \\to \\mathbb R$ mit</p>\n<ol>\n<li>$\\|x\\| = 0 \\iff x = 0$ (Definitheit),</li>\n<li>$\\|\\lambda x\\| = |\\lambda|\\,\\|x\\|$ für $\\lambda \\in \\mathbb K$ (Homogenität),</li>\n<li>$\\|x + y\\| \\le \\|x\\| + \\|y\\|$ (Dreiecksungleichung).</li>\n</ol>\n<p>$(V, \\|\\cdot\\|)$ heißt <strong>normierter Raum</strong>.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Norm)"
+   },
+   {
+    "html": "<p>Für $x \\in \\mathbb K^d$ und $1 \\le p \\lt \\infty$ gilt\n$$ \\|x\\|_\\infty \\le \\|x\\|_p \\le d^{1/p}\\,\\|x\\|_\\infty , \\qquad \\lim_{p\\to\\infty}\\|x\\|_p = \\|x\\|_\\infty . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Vergleich der p-Normen)"
+   },
+   {
+    "html": "<p>Ein <strong>Skalarprodukt</strong> auf $V$ ist eine Abbildung\n$\\langle\\cdot,\\cdot\\rangle\\colon V\\times V \\to \\mathbb K$, die\nlinear im ersten Argument ist, mit\n$\\langle x, y\\rangle = \\overline{\\langle y, x\\rangle}$ und\n$\\langle x, x\\rangle \\gt 0$ für $x \\ne 0$. Dann ist\n$\\|x\\| = \\sqrt{\\langle x, x\\rangle}$ eine Norm, und es gilt die\n<strong>Cauchy-Schwarz-Ungleichung</strong>\n$$ |\\langle x, y\\rangle| \\le \\|x\\|\\,\\|y\\| $$\nmit Gleichheit genau dann, wenn $x$ und $y$ linear abhängig\nsind.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Skalarprodukt)"
+   },
+   {
+    "html": "<p>Eine <strong>Metrik</strong> auf einer nichtleeren Menge $M$ ist\neine Abbildung $d\\colon M \\times M \\to \\mathbb R$ mit\n$d(x, y) = 0 \\iff x = y$, $d(x, y) = d(y, x)$ und\n$d(x, y) \\le d(x, z) + d(z, y)$. $(M, d)$ heißt\n<strong>metrischer Raum</strong>.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Metrik)"
+   },
+   {
+    "html": "<p>$X \\subseteq M$ heißt <strong>offen</strong>, wenn zu jedem\n$x \\in X$ ein $\\varepsilon \\gt 0$ mit $U_\\varepsilon(x) \\subseteq X$\nexistiert, und <strong>abgeschlossen</strong>, wenn\n$M \\setminus X$ offen ist. $X$ heißt beschränkt, wenn es in einer\nKugel liegt.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>$(M, d)$ heißt <strong>vollständig</strong>, wenn jede\nCauchy-Folge konvergiert. Ein vollständiger normierter Raum heißt\n<strong>Banachraum</strong>, ein Banachraum, dessen Norm von einem\nSkalarprodukt kommt, <strong>Hilbertraum</strong>.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Vollständigkeit)"
+   },
+   {
+    "html": "<p>Sei $(M, d)$ vollständig und $f\\colon M \\to M$ eine\n<strong>Kontraktion</strong>, das heißt\n$d\\bigl(f(x), f(y)\\bigr) \\le q\\,d(x, y)$ mit einem $q \\lt 1$.\nDann hat $f$ genau einen Fixpunkt $x^*$, und für jeden Startwert\n$x_0$ konvergiert $x_{n+1} = f(x_n)$ gegen $x^*$ mit\n$$ d(x_n, x^*) \\le \\frac{q^n}{1 - q}\\,d(x_1, x_0) \\quad\\text{(a priori)}, \\qquad d(x_n, x^*) \\le \\frac{1}{1 - q}\\,d(x_n, x_{n+1}) \\quad\\text{(a posteriori)}. $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Banachscher Fixpunktsatz)"
+   },
+   {
+    "html": "<p>$K \\subseteq M$ heißt <strong>kompakt</strong>, wenn jede\nÜberdeckung von $K$ durch offene Mengen $O_i$ eine endliche\nTeilüberdeckung besitzt.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>$K$ ist genau dann kompakt, wenn jede Folge in $K$ eine\nTeilfolge mit Grenzwert in $K$ besitzt.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Folgenkompaktheit)"
+   },
+   {
+    "html": "<p>$f$ ist genau dann in $x_0$ stetig, wenn für jede Folge\n$x_n \\to x_0$ auch $f(x_n) \\to f(x_0)$ gilt. $f$ ist genau dann auf\nganz $M$ stetig, wenn die Urbilder offener Mengen offen sind\n(äquivalent: die Urbilder abgeschlossener Mengen\nabgeschlossen).</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Charakterisierungen der Stetigkeit)"
+   },
+   {
+    "html": "<p>Für eine lineare Abbildung $T\\colon V \\to W$ zwischen normierten\nRäumen sind äquivalent: $T$ ist stetig; $T$ ist in einem Punkt\nstetig; es gibt $C \\ge 0$ mit $\\|Tx\\|_W \\le C\\,\\|x\\|_V$ für alle\n$x$ („$T$ ist beschränkt“). Die kleinste solche Konstante ist die\n<strong>Operatornorm</strong>\n$$ \\|T\\| = \\sup_{\\|x\\|_V = 1} \\|Tx\\|_W , \\qquad \\|Tx\\|_W \\le \\|T\\|\\,\\|x\\|_V, \\qquad \\|TS\\| \\le \\|T\\|\\,\\|S\\| . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz"
+   },
+   {
+    "html": "<p>$M$ heißt <strong>zusammenhängend</strong>, wenn aus\n$M = O_1 \\cup O_2$ mit offenen, disjunkten $O_1, O_2$ folgt, dass\n$O_1$ oder $O_2$ leer ist.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Das stetige Bild eines zusammenhängenden Raums ist\nzusammenhängend. Ist $M$ zusammenhängend und $f\\colon M \\to \\mathbb R$\nstetig, so nimmt $f$ jeden Wert zwischen $f(a)$ und $f(b)$ an,\n$a, b \\in M$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Zwischenwertsatz, allgemein)"
+   }
+  ],
+  "symbole": {
+   "A": "Teilmenge bzw. Matrix",
+   "B": "Teilmenge",
+   "C": "obere Konstante bzw. Raum der stetigen Funktionen",
+   "D": "Definitionsbereich (Teilmenge von M)",
+   "E": "exzentrische Anomalie (Winkel auf der Keplerellipse)",
+   "K": "Zahlkörper ℝ oder ℂ bzw. kompakte Menge",
+   "K_r": "abgeschlossene Kugel vom Radius r",
+   "M": "Menge, auf der ein Abstand erklärt ist",
+   "N": "zweiter metrischer Raum (Zielraum)",
+   "O": "offene Menge",
+   "O_i": "offene Menge einer Überdeckung",
+   "S": "Einheitssphäre der Summennorm",
+   "T": "lineare Abbildung bzw. Temperatur",
+   "U_1/2": "offene Kugel vom Radius 1/2",
+   "U_r": "offene Kugel vom Radius r",
+   "U_ε": "offene Kugel vom Radius ε",
+   "V": "Vektorraum",
+   "W": "zweiter Vektorraum (Zielraum)",
+   "X": "Teilmenge",
+   "a": "linker Intervallrand",
+   "b": "rechter Intervallrand",
+   "c": "untere Konstante der Normäquivalenz",
+   "d": "Metrik (Abstandsfunktion) bzw. Dimension",
+   "e": "Eulersche Zahl bzw. Exzentrizität",
+   "e_j": "Einheitsvektor bzw. Basisvektor",
+   "f": "Funktion bzw. Abbildung",
+   "f_n": "Folge von Funktionen",
+   "g": "Funktion",
+   "j": "Koordinatenindex",
+   "k": "Index",
+   "m": "Folgenindex",
+   "n": "Folgenindex bzw. Exponent",
+   "p": "Exponent der p-Norm",
+   "q": "Kontraktionskonstante",
+   "r": "Radius einer Kugel",
+   "t": "Variable der Funktionen bzw. Zeit",
+   "x": "Punkt bzw. Vektor",
+   "x_0": "Startwert bzw. betrachteter Punkt",
+   "x_1": "erstes Iterationsglied",
+   "x_j": "j-te Koordinate von x",
+   "x_m": "Folgenglied",
+   "x_n": "Folgenglied",
+   "y": "Punkt bzw. Vektor",
+   "y_j": "j-te Koordinate von y",
+   "z": "Punkt bzw. Vektor",
+   "δ": "kleiner Radius bzw. Rauschamplitude",
+   "ε": "beliebig kleine positive Zahl",
+   "λ": "Zahl (Skalar)",
+   "μ": "Vorsilbe Mikro, ein Millionstel",
+   "ξ": "Zwischenstelle aus dem Mittelwertsatz",
+   "π": "Kreiszahl 3,14…",
+   "φ": "Polarwinkel bzw. zweiter Zustand",
+   "ψ": "Wellenfunktion (quantenmechanischer Zustand)",
+   "ω": "Kreisfrequenz"
   }
  },
  "molekuelbindung": {
@@ -5283,9 +5598,9 @@ var FORMELSAMMLUNG = {
    "c": "cos θ (Abkürzung)",
    "c_0": "cos θ₀",
    "c_1": "Kosinus des zweiten Umkehrwinkels",
-   "f": "Funktion f(q, t) der Eichtransformation",
+   "f": "Funktion f(q, t) der Eichtransformation (im Hamilton-Formalismus: beliebige Observable f(q, p, t))",
    "g": "Fallbeschleunigung",
-   "i": "Nummer des Teilchens",
+   "i": "Nummer des Teilchens bzw. des Freiheitsgrads",
    "j": "Nummer der Koordinate",
    "k": "Konstante",
    "k_1": "Federkonstante in x-Richtung",
@@ -5295,9 +5610,9 @@ var FORMELSAMMLUNG = {
    "m_2": "Masse des Pendelkörpers",
    "m_i": "Masse des i-ten Teilchens",
    "m_jl": "Element der Massenmatrix",
-   "n": "Einheitsvektor der Drehachse",
+   "n": "Einheitsvektor der Drehachse (beim Satz von Liouville: Zahl der Freiheitsgrade)",
    "p": "generalisierter Impuls",
-   "p_i": "Impuls des i-ten Teilchens",
+   "p_i": "Impuls des i-ten Teilchens (im Hamilton-Formalismus: zu q_i kanonischer Impuls)",
    "p_j": "generalisierter Impuls zu q_j",
    "p_k": "generalisierter Impuls zu q_k",
    "p_r": "generalisierter Impuls zu r",
@@ -7538,7 +7853,7 @@ var FORMELSAMMLUNG = {
    }
   ],
   "symbole": {
-   "A": "Querschnittsfläche",
+   "A": "Querschnittsfläche (bei der Plattenströmung: Plattenfläche)",
    "A_1": "Querschnitt an Stelle 1",
    "A_2": "Querschnitt an Stelle 2",
    "A_K": "Querschnitt des Spritzenkolbens",
@@ -7546,8 +7861,8 @@ var FORMELSAMMLUNG = {
    "F_R": "Reibungskraft",
    "G": "Schubmodul",
    "H": "Höhe des Wasserspiegels",
-   "L": "Länge des Rohrs",
-   "R": "Radius des Rohrs",
+   "L": "Länge des Rohrs (bei der Reynolds-Zahl: charakteristische Länge)",
+   "R": "Radius des Rohrs bzw. der Kugel",
    "R_S": "Strömungswiderstand",
    "T": "Höhe des Tischs",
    "V": "Volumen (mit Punkt: Volumenstrom)",
@@ -7558,7 +7873,7 @@ var FORMELSAMMLUNG = {
    "d_1": "Durchmesser an Stelle 1",
    "d_2": "Durchmesser an Stelle 2",
    "g": "Fallbeschleunigung",
-   "h": "Höhe",
+   "h": "Höhe (bei Torricelli: Tiefe unter dem Wasserspiegel)",
    "h_1": "Höhe von Stelle 1",
    "h_2": "Höhe von Stelle 2",
    "j": "Massenstromdichte",
@@ -7578,7 +7893,7 @@ var FORMELSAMMLUNG = {
    "v_2": "Geschwindigkeit an Stelle 2",
    "v_max": "größte Geschwindigkeit (in der Rohrmitte)",
    "v_∞": "Endgeschwindigkeit der sinkenden Kugel",
-   "x": "Ort entlang der Strömung",
+   "x": "Ort entlang der Strömung (in Aufgabe 6: Wurfweite)",
    "x_1": "Weg an Stelle 1",
    "y": "Höhe des Lochs über dem Boden",
    "z": "Ort senkrecht zur Strömung",
@@ -7707,6 +8022,104 @@ var FORMELSAMMLUNG = {
    "λ": "Wellenlänge",
    "π": "Kreiszahl",
    "φ": "Phase",
+   "ω": "Kreisfrequenz"
+  }
+ },
+ "taylor": {
+  "kaesten": [
+   {
+    "html": "<p>Ist $f\\colon I \\to \\mathbb R$ in $x_0 \\in I$ $n$-mal\ndifferenzierbar, so heißt\n$$ T_n(x) = \\sum_{k=0}^{n} \\frac{f^{(k)}(x_0)}{k!}\\,(x - x_0)^k $$\ndas <strong>$n$-te Taylorpolynom</strong> von $f$ um $x_0$ und\n$R_n(x) = f(x) - T_n(x)$ das <strong>Restglied</strong>.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>$T_n$ ist das einzige Polynom $p$ vom Grad höchstens $n$ mit\n$p^{(k)}(x_0) = f^{(k)}(x_0)$ für $k = 0, 1, \\dots, n$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Eindeutigkeit)"
+   },
+   {
+    "html": "<p>Ist $f\\colon I \\to \\mathbb R$ auf $I$ $(n+1)$-mal differenzierbar\nund sind $x, x_0 \\in I$, so gibt es ein $\\xi$ zwischen $x_0$ und\n$x$ mit\n$$ f(x) = \\sum_{k=0}^{n} \\frac{f^{(k)}(x_0)}{k!}\\,(x - x_0)^k + \\frac{f^{(n+1)}(\\xi)}{(n+1)!}\\,(x - x_0)^{n+1} . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz von Taylor (Lagrange-Restglied)"
+   },
+   {
+    "html": "<p>Für $f \\in C^\\infty(I)$ und $x_0 \\in I$ heißt\n$$ \\sum_{k=0}^{\\infty} \\frac{f^{(k)}(x_0)}{k!}\\,(x - x_0)^k $$\ndie <strong>Taylorreihe</strong> von $f$ um $x_0$. Wird $f$ in\neiner Umgebung jedes Punktes durch seine Taylorreihe dargestellt,\nheißt $f$ <strong>(reell) analytisch</strong>.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Sei $f \\in C^\\infty(I)$, und es gebe ein $C \\gt 0$ mit\n$\\bigl|f^{(n)}(x)\\bigr|/n! \\le C^n$ für alle $n$ und alle\n$x \\in I$. Dann gilt für jedes $x_0 \\in I$\n$$ f(x) = \\sum_{k=0}^{\\infty} \\frac{f^{(k)}(x_0)}{k!}\\,(x - x_0)^k \\quad\\text{für alle}\\ x \\in I\\ \\text{mit}\\ |x - x_0| \\lt \\tfrac1C . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Konvergenzkriterium)"
+   },
+   {
+    "html": "$$ \\mathrm e^x = \\sum_{k=0}^\\infty \\frac{x^k}{k!}, \\qquad\n\\sin x = \\sum_{k=0}^\\infty \\frac{(-1)^k x^{2k+1}}{(2k+1)!}, \\qquad\n\\cos x = \\sum_{k=0}^\\infty \\frac{(-1)^k x^{2k}}{(2k)!} \\qquad (x \\in \\mathbb R), $$\n$$ \\ln(1 + x) = \\sum_{k=1}^\\infty \\frac{(-1)^{k-1}}{k}\\,x^k \\quad (-1 \\lt x \\le 1), \\qquad\n(1 + x)^\\alpha = \\sum_{k=0}^\\infty \\binom{\\alpha}{k} x^k \\quad (|x| \\lt 1) , $$\n<p>mit dem verallgemeinerten Binomialkoeffizienten\n$\\binom{\\alpha}{k} = \\frac{\\alpha(\\alpha - 1)\\cdots(\\alpha - k + 1)}{k!}$\nfür reelles $\\alpha$.</p>",
+    "tab": "vertiefung",
+    "titel": "die wichtigsten Taylorreihen um 0"
+   },
+   {
+    "html": "<p>Die Eulersche Zahl $\\mathrm e$ ist irrational.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz"
+   },
+   {
+    "html": "<p>Sei $I$ offen, $f \\in C^n(I)$ mit $n \\ge 2$, und\n$f'(x_0) = \\dots = f^{(n-1)}(x_0) = 0$, aber\n$f^{(n)}(x_0) \\ne 0$. Dann gilt:</p>\n<ul>\n<li>$n$ gerade und $f^{(n)}(x_0) \\gt 0$: lokales Minimum,</li>\n<li>$n$ gerade und $f^{(n)}(x_0) \\lt 0$: lokales Maximum,</li>\n<li>$n$ ungerade: kein Extremum (Sattelpunkt).</li>\n</ul>",
+    "tab": "vertiefung",
+    "titel": "Satz (hinreichendes Kriterium)"
+   }
+  ],
+  "symbole": {
+   "C": "Schranke im Konvergenzkriterium bzw. Klasse stetig differenzierbarer Funktionen",
+   "D": "Tiefe der Potentialmulde (Dissoziationsenergie)",
+   "E": "Gesamtenergie",
+   "E_kin": "kinetische Energie",
+   "I": "Intervall",
+   "O": "Landau-Symbol: höchstens von der Größenordnung",
+   "R_2": "Restglied der Näherung durch T₂",
+   "R_n": "Restglied (Fehler) der Näherung durch Tₙ",
+   "R_n−1": "Restglied der Näherung durch Tₙ₋₁",
+   "T_1": "Taylorpolynom vom Grad 1 (Tangente)",
+   "T_2": "Taylorpolynom vom Grad 2",
+   "T_3": "Taylorpolynom vom Grad 3",
+   "T_4": "Taylorpolynom vom Grad 4",
+   "T_5": "Taylorpolynom vom Grad 5",
+   "T_7": "Taylorpolynom vom Grad 7",
+   "T_n": "Taylorpolynom vom Grad n",
+   "V": "potentielle Energie",
+   "a": "Breitenparameter des Morse-Potentials",
+   "b_j": "Koeffizient eines Polynoms",
+   "b_k": "Koeffizient eines Polynoms",
+   "c": "Lichtgeschwindigkeit",
+   "e": "Eulersche Zahl 2,718…",
+   "f": "Funktion",
+   "g": "Hilfsfunktion im Beweis bzw. Fallbeschleunigung",
+   "i": "imaginäre Einheit",
+   "j": "Summationsindex",
+   "k": "Summationsindex",
+   "l": "Pendellänge",
+   "m": "Masse bzw. ganze Zahl im Beweis",
+   "n": "Grad des Taylorpolynoms",
+   "o": "Landau-Symbol: verschwindet schneller als",
+   "p": "Polynom",
+   "q": "Ladung bzw. ganze Zahl im Beweis",
+   "r": "Konvergenzradius bzw. Kernabstand",
+   "r_0": "Gleichgewichtsabstand",
+   "s": "Abstand bzw. Hilfsgröße",
+   "t": "Variable der Hilfsfunktion bzw. Zeit",
+   "u": "kleine Hilfsgröße",
+   "v": "Geschwindigkeit",
+   "x": "Stelle, an der genähert wird",
+   "x_0": "Entwicklungsstelle",
+   "y": "Hilfsvariable 1/x",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "α": "reeller Exponent",
+   "β": "Geschwindigkeit in Einheiten von c",
+   "γ": "Lorentzfaktor",
+   "θ": "Auslenkwinkel des Pendels",
+   "μ": "reduzierte Masse",
+   "ξ": "unbekannte Zwischenstelle zwischen x₀ und x",
+   "π": "Kreiszahl 3,14…",
+   "ρ": "Hilfszahl im Beweis",
    "ω": "Kreisfrequenz"
   }
  },
