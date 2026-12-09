@@ -17,17 +17,7 @@
       abspieler = I.abspieler, geruest = I.geruest, auswahl = I.auswahl,
       markiere = I.markiere, pfeil = I.pfeil;
 
-  /* =======================================================================
-     MODELL: MACHKEGEL  (schwingungen-wellen/schall)
-     Einheiten: Schallgeschwindigkeit c = 1, Periode T = 1, also λ = 1.
-     Die Quelle fährt mit v = Ma · c nach rechts und sendet zu den Zeiten
-     n = 0, 1, 2, … je einen Wellenberg aus. Der Berg n ist zur Zeit t ein
-     Kreis um den damaligen Ort der Quelle mit Radius t − n.
-     Gehörte Frequenz (Quelle bewegt, Beobachter ruht):
-       vorne  f'/f = 1/(1 − Ma)   (nur für Ma < 1)
-       hinten f'/f = 1/(1 + Ma)
-     Machkegel für Ma > 1: halber Öffnungswinkel θ mit sin θ = 1/Ma.
-     ======================================================================= */
+  
   function machkegel(fig) {
     var MACH = [0, 0.5, 1, 1.5];
     var FAELLE = ["steht", "Ma 0,5", "Ma 1", "Ma 1,5"];
@@ -65,7 +55,7 @@
       if (!B) return;
       var ma = MACH[z.fall], t = z.t;
       var u = B / BREITE;                                    // Pixel je Wellenlänge
-      var xEnde = ma === 0 ? 0.5 * B : 0.66 * B;             // Ort der Quelle bei t = TENDE
+      var xEnde = ma === 0 ? 0.5 * B : 0.66 * B;
       var yc = H / 2 + 8;
       var xQ = function (zeit) { return xEnde - ma * (TENDE - zeit) * u; };
       markiere(knoepfe, z.fall);
@@ -95,7 +85,7 @@
         s("line", { "class": "kurve kupfer duenn", x1: xq, y1: yc - 0.42 * H, x2: xq, y2: yc + 0.42 * H }, g);
       }
 
-      /* Quelle mit Geschwindigkeitspfeil */
+      
       s("circle", { "class": "punkt kupfer", cx: xq.toFixed(1), cy: yc, r: 5 }, g);
       if (ma > 0) pfeil(g, xq + 8, yc, xq + 8 + 1.6 * ma * u, yc, "kupfer duenn");
 

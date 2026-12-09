@@ -129,7 +129,7 @@
     var teil = geruest(fig);
     var flaeche = zeichenflaeche(teil.buehne, null, "Treppe und Vergleich deiner Leistung mit Alltagsgeräten",
       function (b) { return begrenze(b * 0.4, 200, 260); }, zeichne);
-    // PRÜFEN: Vergleichswerte (Dauerleistung Mensch ≈ 100 W, Radprofi ≈ 400 W über eine Stunde)
+
     var VERGLEICH = [["LED-Lampe", 10], ["Mensch (Dauer)", 100], ["Radprofi (1 h)", 400], ["Wasserkocher", 2000]];
 
     function zeichneBuehne(P) {

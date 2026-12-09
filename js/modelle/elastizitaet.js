@@ -32,7 +32,7 @@
       { name: "Beton", E: 30e9, nu: 0.2 },
       { name: "Glas", E: 70e9, nu: 0.22 },
       { name: "Stahl", E: 210e9, nu: 0.3 },
-      { name: "Diamant", E: 1.2e12, nu: 0.1 }        // PRÜFEN: ν von Diamant je nach Quelle 0,07–0,2
+      { name: "Diamant", E: 1.2e12, nu: 0.1 }
     ];
     var z = { stoff: 4, m: 50 };
     var teil = geruest(fig);
@@ -151,7 +151,7 @@
      ======================================================================= */
   function querkontraktion(fig) {
     var VORGABEN = [["Kork", 0], ["Stahl", 0.3], ["Gummi", 0.5], ["Auxetischer Schaum", -0.7]];
-    // PRÜFEN: Kork ν ≈ 0; auxetische Schäume erreichen etwa ν ≈ −0,7
+
     var z = { eps: 0.2, nu: 0.5 };
     var teil = geruest(fig);
     var flaeche = zeichenflaeche(teil.buehne, null,

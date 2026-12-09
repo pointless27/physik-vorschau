@@ -40,7 +40,7 @@
   if (!THREE || !U) return;
 
   var G = 6.674e-11, C = 2.998e8, M_SONNE = 1.989e30, ERDE_G = 9.81;
-  var MASSE_MENSCH = 75, GROESSE = 1.8, REISSKRAFT = 1.0e4;   // PRÜFEN: Reißkraft nur grob geschätzt
+  var MASSE_MENSCH = 75, GROESSE = 1.8, REISSKRAFT = 1.0e4;
   var K1 = 8 * REISSKRAFT / (MASSE_MENSCH * GROESSE);        // 593 1/s²
   var R_START = 400, R_ENDE = 1.02, N = 2000;
 

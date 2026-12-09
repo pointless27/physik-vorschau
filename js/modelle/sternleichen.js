@@ -32,7 +32,7 @@
     var MARKEN = [
       { r: R_SONNE, name: "Sonne heute", zeile: 0, anker: "start" },
       { r: 5.56e6, name: "Weißer Zwerg", zeile: 1, anker: "middle" },   // Masse-Radius-Beziehung (Nauenberg 1972) für 1 M☉
-      { r: 1.2e4, name: "Neutronenstern", zeile: 0, anker: "end" },     // PRÜFEN: hängt von der Zustandsgleichung ab (etwa 11–13 km)
+      { r: 1.2e4, name: "Neutronenstern", zeile: 0, anker: "end" },
       { r: RS, name: "Schwarzes Loch", zeile: 1, anker: "end" }
     ];
     var z = { w: 0 };                                  // Regler 0 … 1000

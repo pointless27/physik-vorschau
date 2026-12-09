@@ -110,13 +110,7 @@
     document.body.append(deko);
   }
 
-  /* ---------------------------------------------------------------------
-     Erklärungen zur Deko: Jedes Element mit data-info="schlüssel" (die
-     Zeichnungen und Formeln in den Seitenrändern, die handschriftlichen
-     Notizen am Sonnensystem) wird anklickbar und öffnet einen kleinen
-     Infokasten. Texte hier pflegen. thema = id einer Themenseite für
-     „Mehr dazu“ – der Link erscheint erst, wenn das Thema online ist.
-     --------------------------------------------------------------------- */
+  
   var DEKO_INFO = {
     wellenpaket: {
       gebiet: "Quantenmechanik",
@@ -716,7 +710,7 @@
   /* Aufruf aus js/seite.js (DOMContentLoaded), in dieser Reihenfolge */
   Seite.baueEffekte = function () {
     baueRandDeko();
-    baueDekoInfo();     // nach baueRandDeko: macht Deko und Notizen anklickbar
+    baueDekoInfo();
     baueEinblenden();   // muss nach dem Erzeugen der Karten laufen
     baueWortAnimation();
     baueCountUp();

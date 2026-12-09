@@ -1689,11 +1689,8 @@ var FORMELSAMMLUNG = {
    "a": "Kantenlänge",
    "d": "Abstand",
    "e": "Elementarladung, 1,602·10⁻¹⁹ C",
-   "k": "Coulomb-Konstante 1/(4π ε₀)",
    "n": "Normalenvektor",
-   "q": "Ladung",
    "r": "Abstand von der Achse bzw. vom Mittelpunkt",
-   "t": "Zeit",
    "Φ": "elektrischer Fluss",
    "Ω": "Raumwinkel",
    "ε_0": "elektrische Feldkonstante, 8,854·10⁻¹² A s/(V m)",
@@ -1701,9 +1698,8 @@ var FORMELSAMMLUNG = {
    "μ": "Vorsilbe Mikro, ein Millionstel",
    "π": "Kreiszahl",
    "ρ": "Raumladungsdichte",
-   "ρ_0": "Ladungsdichte im Zentrum bzw. Konstante der Ladungsdichte",
-   "σ": "Flächenladungsdichte",
-   "φ": "Potential"
+   "ρ_0": "Ladungsdichte am Rand (r = R)",
+   "σ": "Flächenladungsdichte"
   }
  },
  "elektronengas": {
@@ -2621,7 +2617,7 @@ var FORMELSAMMLUNG = {
    "π": "Kreiszahl π ≈ 3,14159",
    "τ": "Spur der Jacobi-Matrix",
    "φ": "Winkel",
-   "φ_0": "Anfangsphase",
+   "φ_0": "maximale Auslenkung (Amplitude) des Pendels",
    "ψ": "quantenmechanische Wellenfunktion",
    "ω": "Kreisfrequenz",
    "ω_0": "Kreisfrequenz bei kleiner Auslenkung",
@@ -2950,7 +2946,7 @@ var FORMELSAMMLUNG = {
  "induktion": {
   "kaesten": [
    {
-    "html": "<p>Faraday: $U_\\text{ind} = -N\\dot{\\Phi}_M$, differentiell $\\operatorname{rot}\\vec{E} = -\\partial_t\\vec{B}$.\nDas Minus (Lenz) sorgt dafür, dass der induzierte Strom seiner Ursache entgegenwirkt.\nSelbstinduktion: $\\Phi_M = L I$, $U_\\text{ind} = -L\\dot{I}$, Lange Spule $L = \\mu_0 n^2 V$.\nRL-Kreis: $I(t) = \\tfrac{U_0}{R}(1 - \\mathrm{e}^{-t/\\tau})$ mit $\\tau = L/R$.\nEnergie im Magnetfeld: $W = \\tfrac{1}{2}LI^2$, Dichte $B^2/(2\\mu_0)$.</p>",
+    "html": "<p>Faraday: $U_\\text{ind} = -N\\dot{\\Phi}_M$, differentiell $\\operatorname{rot}\\vec{E} = -\\partial_t\\vec{B}$.\nDas Minus (Lenz) sorgt dafür, dass der induzierte Strom seiner Ursache entgegenwirkt.\nSelbstinduktion: $N\\Phi_M = L I$, $U_\\text{ind} = -L\\dot{I}$, Lange Spule $L = \\mu_0 n^2 V$.\nRL-Kreis: $I(t) = \\tfrac{U_0}{R}(1 - \\mathrm{e}^{-t/\\tau})$ mit $\\tau = L/R$.\nEnergie im Magnetfeld: $W = \\tfrac{1}{2}LI^2$, Dichte $B^2/(2\\mu_0)$.</p>",
     "tab": "vertiefung",
     "titel": "Merke"
    }
@@ -2958,7 +2954,6 @@ var FORMELSAMMLUNG = {
   "symbole": {
    "A": "Fläche der Schleife oder Spule",
    "B": "magnetische Flussdichte",
-   "B_0": "Flussdichte im Feldgebiet",
    "C": "Kapazität",
    "D": "Länge der Spule",
    "E": "elektrische Feldstärke",
@@ -2971,16 +2966,13 @@ var FORMELSAMMLUNG = {
    "L": "Induktivität",
    "N": "Windungszahl",
    "P": "Leistung",
-   "R": "Widerstand (im Aufgabenteil auch Radius des Feldgebiets)",
+   "R": "Widerstand (beim Wirbelfeld und in Aufgabe 5 auch Radius des Feldgebiets)",
    "S": "Schalter im Stromkreis",
-   "T": "Periodendauer",
    "U": "Spannung",
    "U_0": "Quellenspannung",
    "U_ind": "Induktionsspannung",
    "V": "Volumen der Spule",
    "W": "Energie im Magnetfeld",
-   "a": "Kantenlänge",
-   "c": "Lichtgeschwindigkeit",
    "f": "Frequenz",
    "k": "Abklingrate R/L",
    "l": "Länge des Leiterstabs",
@@ -4322,7 +4314,7 @@ var FORMELSAMMLUNG = {
   "symbole": {
    "A": "Fläche",
    "B": "magnetische Flussdichte (Magnetfeld)",
-   "B_0": "Magnetfeld im Aufbau",
+   "B_0": "Magnetfeld hinter dem Geschwindigkeitsfilter",
    "E": "elektrische Feldstärke",
    "E_kin": "kinetische Energie",
    "F": "Kraft",
@@ -4341,7 +4333,6 @@ var FORMELSAMMLUNG = {
    "a": "Länge der Schleife",
    "b": "Breite der Schleife",
    "c": "Lichtgeschwindigkeit, 3,00·10⁸ m/s",
-   "d": "Abstand",
    "e": "Elementarladung, 1,602·10⁻¹⁹ C",
    "f": "Frequenz",
    "g": "Fallbeschleunigung, 9,81 m/s²",
@@ -4352,12 +4343,10 @@ var FORMELSAMMLUNG = {
    "p_M": "magnetisches Dipolmoment",
    "q": "Ladung des Teilchens",
    "r": "Abstand der Leiter",
-   "u": "atomare Masseneinheit, 1,661·10⁻²⁷ kg",
    "v": "Geschwindigkeit",
    "v_∥": "Geschwindigkeitskomponente parallel zum Magnetfeld",
    "v_⊥": "Geschwindigkeitskomponente senkrecht zum Magnetfeld",
    "Φ_M": "magnetischer Fluss",
-   "α": "Winkel zwischen Geschwindigkeit und Magnetfeld",
    "ε_0": "elektrische Feldkonstante",
    "θ": "Winkel",
    "μ": "Vorsilbe Mikro, ein Millionstel",
@@ -4365,7 +4354,6 @@ var FORMELSAMMLUNG = {
    "μ_r": "relative Permeabilität",
    "π": "Kreiszahl",
    "ρ": "Ladungsdichte",
-   "ω": "Kreisfrequenz",
    "ω_c": "Zyklotronfrequenz"
   }
  },
@@ -4797,7 +4785,7 @@ var FORMELSAMMLUNG = {
  "maxwell": {
   "kaesten": [
    {
-    "html": "<p>Maxwell im Vakuum: $\\operatorname{div}\\vec{E} = \\rho/\\varepsilon_0$, $\\operatorname{div}\\vec{B} = 0$, $\\operatorname{rot}\\vec{E} = -\\partial_t\\vec{B}$,\n$\\operatorname{rot}\\vec{B} = \\mu_0\\vec{j} + \\tfrac{1}{c^2}\\partial_t\\vec{E}$ mit $c^2 = 1/(\\varepsilon_0\\mu_0)$.\nIntegralform: $\\oint_{\\partial V}\\vec{E}\\cdot\\mathrm{d}\\vec{A} = Q/\\varepsilon_0$, $\\oint_{\\partial V}\\vec{B}\\cdot\\mathrm{d}\\vec{A} = 0$,\n$\\oint_{\\partial A}\\vec{E}\\cdot\\mathrm{d}\\vec{s} = -\\tfrac{\\mathrm{d}}{\\mathrm{d}t}\\int_A\\vec{B}\\cdot\\mathrm{d}\\vec{A}$,\n$\\oint_{\\partial A}\\vec{B}\\cdot\\mathrm{d}\\vec{s} = \\mu_0 I + \\tfrac{1}{c^2}\\tfrac{\\mathrm{d}}{\\mathrm{d}t}\\int_A\\vec{E}\\cdot\\mathrm{d}\\vec{A}$.\nVerschiebungsstrom: $\\vec{j}_D = \\partial_t\\vec{D}$, folgt aus der Ladungserhaltung.\nEnergiedichte $w = \\tfrac{1}{2}(\\vec{E}\\cdot\\vec{D} + \\vec{H}\\cdot\\vec{B})$, Energiestrom $\\vec{S} = \\vec{E}\\times\\vec{H}$,\nPoynting-Satz $\\mathrm{d}(W_\\text{mech} + W_\\text{Feld})/\\mathrm{d}t = -\\oint \\vec{S}\\cdot\\mathrm{d}\\vec{A}$.\nImpulsdichte des Feldes $\\vec{g} = \\vec{D}\\times\\vec{B}$.</p>",
+    "html": "<p>Maxwell im Vakuum: $\\operatorname{div}\\vec{E} = \\rho/\\varepsilon_0$, $\\operatorname{div}\\vec{B} = 0$, $\\operatorname{rot}\\vec{E} = -\\partial_t\\vec{B}$,\n$\\operatorname{rot}\\vec{B} = \\mu_0\\vec{j} + \\tfrac{1}{c^2}\\partial_t\\vec{E}$ mit $c^2 = 1/(\\varepsilon_0\\mu_0)$.\nIntegralform: $\\oint_{\\partial V}\\vec{E}\\cdot\\mathrm{d}\\vec{A} = Q/\\varepsilon_0$, $\\oint_{\\partial V}\\vec{B}\\cdot\\mathrm{d}\\vec{A} = 0$,\n$\\oint_{\\partial A}\\vec{E}\\cdot\\mathrm{d}\\vec{s} = -\\tfrac{\\mathrm{d}}{\\mathrm{d}t}\\int_A\\vec{B}\\cdot\\mathrm{d}\\vec{A}$,\n$\\oint_{\\partial A}\\vec{B}\\cdot\\mathrm{d}\\vec{s} = \\mu_0 I + \\tfrac{1}{c^2}\\tfrac{\\mathrm{d}}{\\mathrm{d}t}\\int_A\\vec{E}\\cdot\\mathrm{d}\\vec{A}$.\nVerschiebungsstrom: $\\vec{j}_D = \\partial_t\\vec{D}$, die einfachste Wahl, die zur Ladungserhaltung passt.\nEnergiedichte $w = \\tfrac{1}{2}(\\vec{E}\\cdot\\vec{D} + \\vec{H}\\cdot\\vec{B})$, Energiestrom $\\vec{S} = \\vec{E}\\times\\vec{H}$,\nPoynting-Satz $\\mathrm{d}(W_\\text{mech} + W_\\text{Feld})/\\mathrm{d}t = -\\oint \\vec{S}\\cdot\\mathrm{d}\\vec{A}$.\nImpulsdichte des Feldes $\\vec{g} = \\vec{D}\\times\\vec{B}$.</p>",
     "tab": "vertiefung",
     "titel": "Merke"
    }
@@ -4834,26 +4822,24 @@ var FORMELSAMMLUNG = {
    "j_0": "Ergänzungsstrom (Verschiebungsstrom)",
    "j_D": "Verschiebungsstromdichte",
    "l": "Länge des Drahtes",
-   "p": "Impuls",
    "q": "Ladung",
    "r": "Abstand von der Achse",
    "s": "Weg entlang des Rings, ds ist ein kleines Wegstück",
    "t": "Zeit",
    "v": "Geschwindigkeit",
    "w": "Energiedichte des Feldes",
-   "Φ": "magnetischer Fluss",
    "Φ_E": "elektrischer Fluss",
+   "Φ_M": "magnetischer Fluss",
    "ε_0": "elektrische Feldkonstante, ≈ 8,854·10⁻¹² F/m",
    "ε_r": "relative Permittivität",
    "μ_0": "magnetische Feldkonstante, ≈ 4π·10⁻⁷ N/A²",
    "μ_r": "relative Permeabilität",
    "π": "Kreiszahl",
    "ρ": "Ladungsdichte",
-   "ρ_spez": "spezieller Widerstand des Drahtes",
+   "ρ_spez": "spezifischer Widerstand des Drahtes",
    "σ": "elektrische Leitfähigkeit",
    "τ": "Relaxationszeit",
    "φ": "elektrisches Potential",
-   "χ": "elektrische Suszeptibilität",
    "ω": "Kreisfrequenz"
   }
  },
@@ -8518,6 +8504,7 @@ var FORMELSAMMLUNG = {
    "c": "spezifische Wärmekapazität",
    "c_1": "spezifische Wärmekapazität des ersten Körpers",
    "c_2": "spezifische Wärmekapazität des zweiten Körpers",
+   "c_p": "spezifische Wärmekapazität bei konstantem Druck",
    "d": "Dicke der Schicht",
    "e": "Eulersche Zahl",
    "f": "Anzahl der Freiheitsgrade",
@@ -8531,11 +8518,11 @@ var FORMELSAMMLUNG = {
    "p": "Druck",
    "t": "Zeit",
    "x": "Abkürzung Θ/T",
-   "α": "thermischer Ausdehnungskoeffizient",
+   "α": "Volumenausdehnungskoeffizient",
    "γ": "Adiabatenexponent C_p/C_V",
    "δ": "kleine Menge einer Prozessgröße (kein Differential einer Zustandsgröße)",
    "ε": "Emissionsgrad",
-   "κ": "Kompressibilität",
+   "κ": "isotherme Kompressibilität",
    "λ": "Wärmeleitfähigkeit",
    "σ": "Stefan-Boltzmann-Konstante, 5,67·10⁻⁸ W/(m² K⁴)"
   }

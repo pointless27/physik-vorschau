@@ -18,21 +18,7 @@
       geruest = I.geruest, auswahl = I.auswahl, markiere = I.markiere,
       pfeil = I.pfeil, werteLeiste = I.werteLeiste, txtIndex = I.txtIndex;
 
-  /* =======================================================================
-     MODELL: ZEIGERDIAGRAMM  (elektrodynamik/wechselstrom)
-     Einheiten: R = 1, ω0 = 1/√(LC) = 1, L = 2, C = 1/2 (also Güte
-     Q = √(L/C)/R = 2), Û = 1. Die Quelle liefert U = Û sin(ωt), der Strom
-     ist I = Î sin(ωt − φ) mit Î = Û/|Z| und tan φ = X/R.
-       Widerstand:   Z = R                 → φ = 0
-       Kondensator:  Z = 1/(iωC)           → φ = −90°, Î = ωC Û
-       Spule:        Z = iωL               → φ = +90°, Î = Û/(ωL)
-       Reihenkreis:  Z = R + i(ωL − 1/(ωC))
-     Zeiger: Winkel ωt gegen die waagerechte Achse, die Höhe der Spitze ist
-     der Momentanwert (deshalb sin). Zeitachse in Einheiten der Phase ωt
-     (zwei Perioden), damit das Diagramm bei jeder Frequenz gleich breit ist.
-     Im Reihenkreis zusätzlich dünn die Teilspannungen U_R, U_L, U_C
-     (an der Spule und am Kondensator bis zu etwa Q·Û = 2Û).
-     ======================================================================= */
+  
   function zeiger(fig) {
     var ZPI = 2 * Math.PI;
     var L = 2, C = 0.5, R = 1;

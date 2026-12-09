@@ -127,7 +127,7 @@
      ======================================================================= */
   function fallschirm(fig) {
     var TMAX = 60, DT = 0.01, RHO = 1.2, CA_ZU = 0.45, CA_AUF = 35, OEFFNEN_DAUER = 3, H0 = 4000;
-    // PRÜFEN: c_w·A Bauchlage ≈ 0,45 m², offener Schirm ≈ 35 m² (typische Lehrbuchgrößen)
+
     var z = { m: 80, oeffnen: 25, t: 15 };
     var teil = geruest(fig);
     var bahn = [];

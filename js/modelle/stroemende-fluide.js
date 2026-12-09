@@ -148,8 +148,8 @@
   function rohrstroemung(fig) {
     var FL = [
       { name: "Wasser", eta: 1e-3, rho: 1000 },
-      { name: "Olivenöl", eta: 0.08, rho: 910 },      // PRÜFEN: Olivenöl ≈ 0,08 Pa·s bei 20 °C
-      { name: "Honig", eta: 10, rho: 1400 }           // PRÜFEN: Honig je nach Sorte und Temperatur 2–20 Pa·s
+      { name: "Olivenöl", eta: 0.08, rho: 910 },
+      { name: "Honig", eta: 10, rho: 1400 }
     ];
     var RMAX = 5e-3;
     var z = { fl: 0, R: 3e-3, dp: 50 };              // dp = Druckgefälle in Pa pro Meter Rohr

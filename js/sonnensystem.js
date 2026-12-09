@@ -1,25 +1,4 @@
-/* =========================================================================
-   INTERAKTIVES SONNENSYSTEM (nur auf der Startseite)
-   =========================================================================
-   Baut in <div id="sonnensystem"> ein SVG-Modell mit Sonne, acht Planeten,
-   Erdmond und Asteroidengürtel. Ein Klick auf einen Körper oder seine Bahn
-   zoomt hinein und zeigt in <aside id="planet-info"> Fakten an.
 
-   Modell:
-     - Größen und Bahnradien sind NICHT maßstabsgetreu (sonst wäre Merkur
-       neben Neptun unsichtbar).
-     - Umlaufzeiten stehen im echten Verhältnis: 1 Erdjahr ≙ 40 s.
-     - Startstellung ≈ heutige Planetenstellung, berechnet aus den mittleren
-       Längen (JPL-Näherung, Standish). Abweichungen von einigen Grad sind
-       normal, weil die Bahnen hier als Kreise gezeichnet werden.
-     - Mond: mittlere geozentrische Länge (Meeus) → die Mondphase im Modell
-       stimmt ungefähr mit der echten überein.
-     - Asteroiden: Jeder Brocken kreist mit T² ∝ a³ (3. Kepler-Gesetz),
-       innere also schneller als äußere.
-
-   Fakten mit unsicheren oder veränderlichen Zahlen sind mit
-   "PRÜFEN:" kommentiert.
-   ========================================================================= */
 
 (function () {
   "use strict";
@@ -59,7 +38,7 @@
       fakten: [
         "Jede Sekunde verwandelt die Sonne rund 4 Millionen Tonnen Masse in Energie – Einsteins E = mc² im größten Maßstab.",
         "In die Sonne würden etwa 1,3 Millionen Erden hineinpassen.",
-        // PRÜFEN: Schätzungen für die Diffusionszeit der Strahlung reichen von ~10 000 bis ~170 000 Jahren.
+
         "Das Sonnenlicht, das du siehst, ist an der Oberfläche gut 8 Minuten alt. Die Energie dafür hat sich aber vorher Zehntausende bis Hunderttausende Jahre vom Kern nach außen gearbeitet."
       ],
       themen: ["sternentwicklung", "sternleichen", "spaltung-fusion", "gravitation", "kepler", "relativistische-dynamik", "hohlraumstrahlung", "stoerungstheorie", "bohr", "zeeman", "alkaliatome", "mehrelektronen"]
@@ -160,7 +139,7 @@
       ],
       fakten: [
         "Seine Farbe verdankt er Eisenoxid im Staub – der Mars ist im Grunde verrostet.",
-        // PRÜFEN: Höhenangaben für Olympus Mons schwanken je nach Bezugsfläche (ca. 22–26 km).
+
         "Der Vulkan Olympus Mons ragt rund 22 km über seine Umgebung – etwa zweieinhalbmal so hoch wie der Mount Everest über dem Meer.",
         "Sonnenuntergänge auf dem Mars sind bläulich: Der feine Staub streut blaues Licht bevorzugt nach vorne, also in Richtung der Sonne."
       ],
@@ -177,9 +156,9 @@
         ["Umlaufzeiten", "ca. 3–6 Jahre"]
       ],
       fakten: [
-        // PRÜFEN: Typische Abstände zwischen größeren Asteroiden – Angaben meist „rund eine Million km".
+
         "Anders als im Film ist der Gürtel ziemlich leer: Zwischen größeren Asteroiden liegen meist Hunderttausende Kilometer. Raumsonden fliegen einfach hindurch.",
-        // PRÜFEN: Anteil von Ceres an der Gürtelmasse, Literaturwerte ca. 25–40 %.
+
         "Der Zwergplanet Ceres allein enthält rund ein Drittel der Masse des gesamten Gürtels.",
         "Schau genau hin: Im Modell kreisen die inneren Brocken schneller als die äußeren – genau wie es das dritte Keplersche Gesetz (T² ∝ a³) vorhersagt."
       ],
@@ -196,12 +175,12 @@
         ["Umlaufzeit", "11,9 Jahre"],
         ["Rotation", "9 h 56 min"],
         ["Temperatur", "ca. −110 °C (Wolkenobergrenze)"],
-        // PRÜFEN: Mondzahlen ändern sich mit neuen Entdeckungen.
+
         ["Monde", "95 bekannte (Stand 2025)"]
       ],
       fakten: [
         "Jupiter ist zweieinhalbmal so schwer wie alle anderen Planeten zusammen.",
-        // PRÜFEN: Durchgehend beobachtet seit ca. 1830.
+
         "Der Große Rote Fleck ist ein Wirbelsturm, in den die Erde hineinpassen würde – er wird seit fast 200 Jahren beobachtet.",
         "Kein Planet dreht sich schneller: Ein Jupitertag dauert keine 10 Stunden."
       ],
@@ -218,12 +197,12 @@
         ["Umlaufzeit", "29,4 Jahre"],
         ["Rotation", "10 h 33 min"],
         ["Dichte", "0,69 g/cm³ (Wasser: 1)"],
-        // PRÜFEN: Mondzahlen ändern sich mit neuen Entdeckungen.
+
         ["Monde", "274 bekannte (Stand 2025)"]
       ],
       fakten: [
         "Saturns mittlere Dichte ist kleiner als die von Wasser – in einer (sehr) großen Badewanne würde er schwimmen.",
-        // PRÜFEN: Ringdicke – meist „etwa 10 m bis 1 km" angegeben.
+
         "Die Hauptringe spannen sich über rund 270 000 km, sind an vielen Stellen aber nur etwa zehn Meter dick.",
         "Am Nordpol dreht sich ein riesiger, sechseckiger Wolkenwirbel – das Saturn-Hexagon."
       ],
@@ -240,7 +219,7 @@
         ["Umlaufzeit", "84 Jahre"],
         ["Rotation", "17 h 14 min, rückwärts"],
         ["Temperatur", "bis −224 °C"],
-        // PRÜFEN: Mondzahlen ändern sich mit neuen Entdeckungen.
+
         ["Monde", "29 bekannte (Stand 2025)"]
       ],
       fakten: [
@@ -261,7 +240,7 @@
         ["Umlaufzeit", "164,8 Jahre"],
         ["Rotation", "16 h 6 min"],
         ["Temperatur", "ca. −200 °C"],
-        // PRÜFEN: Mondzahlen ändern sich mit neuen Entdeckungen.
+
         ["Monde", "16 bekannte (Stand 2025)"]
       ],
       fakten: [

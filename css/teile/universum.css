@@ -1004,7 +1004,7 @@
 .loch-werte dd { margin: 0.15rem 0 0; font-size: 0.95rem; font-weight: 600; line-height: 1.2; color: var(--uni-text); font-variant-numeric: tabular-nums; }
 .loch-werte dd small { display: block; margin-top: 0.1rem; font-size: 0.68rem; font-weight: 500; color: var(--uni-text-schwach); }
 
-/* Schwarzes Loch: Masse, Steckbrief, Notiz, Größenvergleich */
+
 .spiel-leiste .loch-masse-wahl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3rem; }
 .spiel-leiste .loch-masse-wahl .uni-wahl-knopf { justify-content: flex-start; min-width: 0; padding: 0.5rem 0.45rem; }
 .spiel-leiste .loch-masse-wahl .spiel-name small { white-space: nowrap; }
@@ -1187,7 +1187,7 @@
 .uni-main .spiel-auswahl-werte { font-family: var(--schrift-mono); }
 .uni-main .uni-link,
 .uni-main .uni-mehr { color: var(--uni-labor); }
-/* Notizen: sachlich mit Akzentlinie statt Handschrift */
+
 .uni-main .uni-fakt,
 .uni-main .loch-notiz,
 .uni-main .loch-koerper-status {
@@ -1606,6 +1606,433 @@
   .qlab-legende { left: 1rem; bottom: 0.9rem; }
 }
 
+/* ----- Optik-Labor (js/universum/optik-labor.js, Physik optik-physik.js) -----
+   Optischer Tisch zum Bauen. Rahmen .qlab-rahmen.olab-rahmen: übernimmt
+   den Messgerät-Stil des Quanten-Labors (Knöpfe, Schalter, Tafeln) und
+   ordnet eigene Teile an: Kopf (Modus, Aufbau, Rückgängig), Palette der
+   Bauteile, Bühne, Seitenleiste mit Reitern. Container olab:
+   ab 74rem Palette | Bühne | Seite nebeneinander, ab 50rem Bühne | Seite
+   mit der Palette darüber, schmaler alles untereinander. */
+.qlab-rahmen.olab-rahmen { container: olab / inline-size; --olab-h: clamp(28rem, 74vh, 48rem); }
+.olab-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; padding: 0.45rem 0.55rem; }
+.olab-rahmen .spiel-leiste .spiel-segment { display: inline-flex; }
+.olab-rahmen .spiel-leiste .olab-modus .uni-wahl-knopf { padding: 0.55rem 1rem; font-size: 0.9rem; }
+.olab-luecke { flex: 1 1 0; }
+.olab-rahmen select.spiel-szene-wahl {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.5rem 2rem 0.5rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--uni-text) 12%, transparent);
+  border-radius: 4px;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--uni-text-schwach) 50%) right 0.95rem top 55% / 5px 5px no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--uni-text-schwach) 50%) right 0.65rem top 55% / 5px 5px no-repeat,
+    var(--uni-labor-flaeche);
+  color: var(--uni-text);
+  font: 500 0.88rem var(--schrift-text);
+}
+.olab-rahmen .olab-kopf select.spiel-szene-wahl { flex: 0 1 19rem; }
+.olab-rahmen .spiel-leiste .uni-knopf.olab-gefahr:hover { border-color: var(--uni-gefahr); color: var(--uni-gefahr); }
+
+.olab-haupt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; align-items: start; }
+.olab-mitte { position: relative; min-width: 0; }
+.olab-rahmen .uni-buehne.olab-buehne {
+  height: var(--olab-h);
+  margin: 0;
+  border: 1px solid var(--uni-linie);
+  border-radius: var(--qlab-rund);
+  box-shadow: none;
+  touch-action: none;
+}
+.olab-buehne:focus-visible { box-shadow: 0 0 0 1px var(--uni-labor); }
+.olab-buehne canvas { display: block; }
+
+/* Kopf: Knopf „Versuche“ öffnet die Galerie */
+.olab-rahmen .spiel-leiste .uni-knopf.olab-versuche {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.5rem 0.8rem;
+  border-color: color-mix(in srgb, var(--uni-labor) 55%, transparent);
+  color: var(--uni-text);
+  font: 500 0.88rem var(--schrift-text);
+}
+.olab-rahmen .spiel-leiste .uni-knopf.olab-versuche:hover,
+.olab-rahmen .spiel-leiste .uni-knopf.olab-versuche[aria-expanded="true"] { border-color: var(--uni-labor); background: color-mix(in srgb, var(--uni-labor) 12%, transparent); }
+.olab-versuche svg { width: 1rem; height: 1rem; flex: none; color: var(--uni-labor); }
+.olab-versuche-wort { font: 500 0.76rem var(--schrift-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--uni-labor); }
+.olab-versuche-titel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Palette: Gruppen zum Aufklappen */
+.olab-palette { order: 2; display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; padding: 0.6rem 0.65rem; align-content: start; align-items: flex-start; }
+.olab-pal-kopf { display: flex; align-items: center; gap: 0.5rem; flex: 1 1 100%; }
+.olab-rahmen .olab-palette .olab-pal-titel { display: none; margin: 0; }
+.olab-pal-suche {
+  width: 100%;
+  max-width: 16rem;
+  min-width: 0;
+  padding: 0.38rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--uni-text) 12%, transparent);
+  border-radius: 4px;
+  background: var(--uni-labor-flaeche);
+  color: var(--uni-text);
+  font: 500 0.82rem var(--schrift-text);
+  color-scheme: dark;
+}
+.olab-pal-suche:focus { outline: none; border-color: var(--uni-labor); }
+.olab-pal-gruppe { min-width: 0; border: 1px solid color-mix(in srgb, var(--uni-text) 8%, transparent); border-radius: 4px; }
+.olab-pal-gruppe[open] { border-color: color-mix(in srgb, var(--uni-labor) 30%, transparent); }
+.olab-pal-gruppe[hidden] { display: none; }
+.olab-pal-name {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.55rem;
+  list-style: none;
+  cursor: pointer;
+  font: 500 0.7rem var(--schrift-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--uni-text-schwach);
+  user-select: none;
+}
+.olab-pal-name::-webkit-details-marker { display: none; }
+.olab-pal-name::before { content: ""; width: 0.38rem; height: 0.38rem; flex: none; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.olab-pal-gruppe[open] > .olab-pal-name::before { transform: rotate(45deg); }
+.olab-pal-name:hover, .olab-pal-gruppe[open] > .olab-pal-name { color: var(--uni-text); }
+.olab-pal-gname { min-width: 0; line-height: 1.35; }   /* lange Gruppennamen dürfen umbrechen statt abgeschnitten zu werden */
+.olab-pal-mini { display: inline-flex; gap: 0.15rem; margin-left: auto; color: var(--uni-text-schwach); opacity: 0.75; }
+.olab-pal-mini i { display: block; width: 0.95rem; height: 0.95rem; }
+.olab-pal-mini svg { display: block; width: 100%; height: 100%; }
+.olab-pal-gruppe[open] .olab-pal-mini { display: none; }
+.olab-pal-zahl { min-width: 1.3rem; padding: 0.05rem 0.3rem; border-radius: 3px; background: color-mix(in srgb, var(--uni-text) 9%, transparent); font: 500 0.68rem var(--schrift-mono); letter-spacing: 0; text-align: center; color: var(--uni-text-schwach); }
+.olab-pal-gruppe[open] .olab-pal-zahl { margin-left: auto; }
+.olab-pal-raster { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0 0.3rem 0.35rem; }
+.olab-pal-knopf[hidden] { display: none !important; }
+.olab-rahmen .spiel-leiste .uni-wahl-knopf.olab-pal-knopf { justify-content: flex-start; gap: 0.45rem; padding: 0.42rem 0.55rem; font-size: 0.82rem; text-align: left; }
+.olab-rahmen .spiel-leiste .olab-pal-knopf svg { width: 1.15rem; height: 1.15rem; flex: none; }
+.olab-pal-knopf span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Seitenleiste */
+.olab-seite { order: 3; display: grid; gap: 0; align-content: start; padding: 0; overflow: hidden; }
+.olab-reiter { display: flex; margin: 0.6rem 0.6rem 0; }
+.olab-rahmen .spiel-leiste .olab-reiter .uni-wahl-knopf { flex: 1 1 0; min-width: 0; padding: 0.5rem 0.3rem; font-size: 0.8rem; }
+.olab-seiten-inhalt { min-width: 0; }
+.olab-rahmen .olab-seite .spiel-tafel { padding: 0.8rem 0.9rem 0.9rem; border: none; border-radius: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.olab-rahmen .olab-seite .spiel-tafel + .spiel-tafel { border-top: 1px solid var(--uni-linie); }
+.olab-anzeigen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; padding: 0.7rem 0.9rem 0.9rem; border-top: 1px solid var(--uni-linie); }
+.olab-rahmen .spiel-leiste .olab-anzeigen .uni-schalter,
+.olab-rahmen .spiel-leiste .uni-schalter.olab-schalter { padding: 0.42rem 0.5rem; border: 1px solid color-mix(in srgb, var(--uni-text) 7%, transparent); border-radius: 4px; background: transparent; font-size: 0.8rem; }
+.olab-rahmen .spiel-leiste .uni-schalter.olab-schalter { width: 100%; margin-top: 0.5rem; }
+.olab-leer { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--uni-text-schwach); }
+.olab-hilfe { margin: 0.7rem 0 0; padding-left: 1.1rem; font-size: 0.84rem; line-height: 1.5; color: var(--uni-text-schwach); }
+.olab-hilfe li + li { margin-top: 0.25rem; }
+.olab-probier { margin: 0.85rem 0 0; padding-left: 0.65rem; border-left: 1px solid var(--uni-labor); font-size: 0.88rem; line-height: 1.5; color: var(--uni-text-schwach); }
+.olab-probier::before { content: "PROBIER  "; font: 500 0.72rem var(--schrift-mono); letter-spacing: 0.14em; color: var(--uni-labor); white-space: pre; }
+.olab-name {
+  width: 100%;
+  margin: 0 0 0.45rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--uni-text);
+  font: 600 1.1rem/1.3 var(--schrift-text);
+}
+.olab-name:hover { border-color: var(--uni-linie); }
+.olab-name:focus { outline: none; border-color: var(--uni-labor); }
+.olab-info { margin: 0; font-size: 0.86rem; line-height: 1.5; color: var(--uni-text-schwach); }
+.olab-aktionen { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.65rem; }
+.olab-rahmen .spiel-leiste .olab-aktionen .uni-knopf { padding: 0.45rem 0.6rem; font-size: 0.8rem; }
+.olab-unter { margin: 0.7rem 0 0.35rem; font-size: 0.8rem; color: var(--uni-text-schwach); }
+/* Zahlenfelder */
+.olab-lage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3rem; }
+.olab-zahl-feld { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 0.25rem; font-size: 0.78rem; color: var(--uni-text-schwach); }
+.olab-zahl-feld > span:first-child { grid-column: 1 / -1; margin-bottom: 0.15rem; }
+.olab-zahl {
+  width: 100%;
+  min-width: 0;
+  padding: 0.3rem 0.35rem;
+  border: 1px solid color-mix(in srgb, var(--uni-text) 12%, transparent);
+  border-radius: 3px;
+  background: var(--uni-labor-flaeche);
+  color: var(--uni-text);
+  font: 500 0.84rem var(--schrift-mono);
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+}
+.olab-zahl:focus { outline: none; border-color: var(--uni-labor); }
+.olab-einheit { font: 500 0.76rem var(--schrift-mono); color: var(--uni-text-schwach); }
+.olab-rechen-aus { margin-top: 0.5rem; }
+.olab-tafel > .olab-zahl-feld + .olab-zahl-feld,
+.olab-tafel > .olab-wahl + .olab-zahl-feld,
+.olab-tafel > .olab-zahl-feld + .olab-wahl { margin-top: 0.4rem; }
+.olab-tafel > .olab-zahl-feld { grid-template-columns: minmax(0, 1fr) 7rem 2rem; }
+.olab-tafel > .olab-zahl-feld > span:first-child { grid-column: auto; margin: 0; }
+/* Regler mit Zahl */
+.olab-regler { margin-top: 0.55rem; }
+.olab-regler:first-of-type { margin-top: 0; }
+.olab-regler-kopf { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.84rem; color: var(--uni-text-schwach); }
+.olab-zahl-box { display: inline-flex; align-items: center; gap: 0.25rem; flex: none; }
+.olab-zahl-box .olab-zahl { width: 5.6rem; text-align: right; }
+.olab-regler .loch-regler { width: 100%; margin-top: 0.2rem; }
+.olab-wahl { display: grid; gap: 0.2rem; margin-top: 0.55rem; font-size: 0.84rem; color: var(--uni-text-schwach); }
+.olab-tafel > .olab-wahl:nth-child(2) { margin-top: 0; }
+.olab-rahmen .olab-wahl select.spiel-szene-wahl { width: 100%; }
+/* Justierschrauben */
+.olab-justier { margin-top: 0.4rem; }
+.olab-schritt { margin-bottom: 0.35rem; }
+.olab-rahmen .spiel-leiste .olab-schritt .uni-wahl-knopf { padding: 0.32rem 0.55rem; font-size: 0.76rem; }
+.olab-just-zeile { display: grid; grid-template-columns: 5.8rem 2.2rem minmax(0, 1fr) 2.2rem; align-items: center; gap: 0.25rem; margin-top: 0.25rem; }
+.olab-just-name { font-size: 0.8rem; color: var(--uni-text-schwach); }
+.olab-just-wert { font: 500 0.82rem var(--schrift-mono); text-align: center; font-variant-numeric: tabular-nums; }
+.olab-rahmen .spiel-leiste .olab-just-zeile .uni-knopf { padding: 0.4rem 0; font-size: 0.7rem; }
+/* Messwerte */
+.olab-werte { display: grid; gap: 1px; margin: 0.4rem 0 0; background: var(--uni-linie); border: 1px solid var(--uni-linie); border-radius: 4px; overflow: hidden; }
+.olab-werte > div { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.32rem 0.55rem; background: var(--uni-labor-flaeche); }
+.olab-werte dt { flex: 0 1 auto; font-size: 0.78rem; color: var(--uni-text-schwach); }
+.olab-werte dd { margin: 0; text-align: right; font: 500 0.82rem/1.35 var(--schrift-mono); font-variant-numeric: tabular-nums; color: var(--uni-text); }
+.olab-werte .olab-warn dd, .olab-notiz.olab-warn { color: var(--uni-kupfer); }
+.olab-gross { margin: 0; font: 500 2rem/1.1 var(--schrift-mono); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--uni-labor); }
+.olab-balken { display: block; height: 4px; margin: 0.45rem 0 0.2rem; border-radius: 2px; background: color-mix(in srgb, var(--uni-text) 12%, transparent); overflow: hidden; }
+.olab-balken i { display: block; height: 100%; background: var(--uni-labor); transition: width 0.25s; }
+.olab-notiz { margin: 0.55rem 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--uni-text-schwach); }
+.olab-kamerabild { display: block; width: 100%; max-width: 13rem; aspect-ratio: 1; margin: 0.6rem auto 0.2rem; border: 1px solid var(--uni-linie); border-radius: 3px; image-rendering: auto; }
+.olab-strahl-kopf { display: flex; align-items: center; gap: 0.5rem; margin: 0; font: 600 1.05rem var(--schrift-text); }
+.olab-farbpunkt { width: 0.75rem; height: 0.75rem; border-radius: 50%; flex: none; }
+.olab-plot { display: block; width: 100%; height: 8.5rem; }
+.olab-pol { display: block; width: 100%; height: 9rem; }
+.olab-plot-legende { margin: 0.3rem 0 0; font-size: 0.76rem; color: var(--uni-text-schwach); }
+.olab-weg { margin: 0; padding-left: 1.3rem; font-size: 0.82rem; line-height: 1.55; color: var(--uni-text-schwach); }
+.olab-weg li::marker { font-family: var(--schrift-mono); color: var(--uni-labor); }
+.olab-messliste { display: grid; gap: 0.25rem; }
+.olab-mess-zeile {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.42rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--uni-text) 8%, transparent);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--uni-text-schwach);
+  font: 500 0.84rem var(--schrift-text);
+  text-align: left;
+  cursor: pointer;
+}
+.olab-mess-zeile b { font: 500 0.82rem var(--schrift-mono); color: var(--uni-text); text-align: right; }
+.olab-mess-zeile:hover { border-color: var(--uni-labor); }
+.olab-status { margin: 0.5rem 0 0; font: 500 0.74rem var(--schrift-mono); color: var(--uni-text-schwach); }
+
+/* Auf der Bühne: Aufgabe oben links, Ansicht oben rechts */
+.olab-hud { position: absolute; left: 1.2rem; top: 1rem; max-width: min(30rem, calc(100% - 13rem)); pointer-events: none; }
+.olab-hud p { margin: 0; }
+.olab-hud-kopf { font: 500 0.74rem var(--schrift-mono); letter-spacing: 0.16em; color: var(--uni-labor); }
+.olab-hud-titel { margin-top: 0.3rem !important; font: 600 1.3rem/1.25 var(--schrift-text); color: var(--uni-text); }
+.olab-hud-text {
+  margin-top: 0.3rem !important;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--uni-text-schwach);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.olab-hud-offen .olab-hud-text { display: block; }
+.olab-hud-mehr {
+  pointer-events: auto;
+  margin-top: 0.2rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--uni-labor);
+  font: 500 0.78rem var(--schrift-mono);
+  cursor: pointer;
+}
+.olab-hud-offen .olab-hud-mehr::after { content: " schließen"; }
+.olab-hud-mehr:hover { text-decoration: underline; }
+.olab-ziel { display: grid; gap: 0.3rem; margin-top: 0.6rem !important; padding: 0.45rem 0.6rem; max-width: 22rem; border: 1px solid color-mix(in srgb, var(--uni-labor) 40%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--uni-himmel-all) 75%, transparent); font: 500 0.8rem var(--schrift-mono); color: var(--uni-text); }
+.olab-ziel[hidden] { display: none; }
+.olab-ziel-balken { display: block; height: 3px; background: color-mix(in srgb, var(--uni-text) 15%, transparent); border-radius: 2px; overflow: hidden; }
+.olab-ziel-balken i { display: block; height: 100%; background: var(--uni-labor); transition: width 0.3s; }
+.olab-ziel-ok { border-color: var(--uni-labor); color: var(--uni-labor); }
+/* Schirme mit Polarisations-Anzeige als kleine Tafeln unten links in der Bühne */
+.olab-schirmbilder { position: absolute; left: 0.9rem; bottom: 0.9rem; display: flex; gap: 0.5rem; max-width: calc(100% - 4rem); pointer-events: none; }
+.olab-schirmbild { margin: 0; width: clamp(5.5rem, 18%, 11rem); pointer-events: auto; cursor: pointer; border: 1px solid var(--uni-linie); border-radius: 4px; overflow: hidden; background: var(--uni-himmel-all); }
+.olab-schirmbild canvas { display: block; width: 100%; height: auto; background: var(--uni-optik-schirm); }
+.olab-schirmbild figcaption { padding: 0.15rem 0.4rem; font: 500 0.7rem var(--schrift-mono); color: var(--uni-text-schwach); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.olab-buehne .uni-knopf.olab-ziel-weiter { pointer-events: auto; justify-self: start; margin-top: 0.15rem; padding: 0.4rem 0.7rem; border: 1px solid var(--uni-labor); border-radius: 4px; background: color-mix(in srgb, var(--uni-labor) 14%, transparent); color: var(--uni-labor); font: 500 0.8rem var(--schrift-mono); box-shadow: none; }
+
+/* Galerie der Versuche: legt sich über die Bühne */
+.olab-galerie {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  border: 1px solid var(--uni-linie);
+  border-radius: var(--qlab-rund);
+  background: color-mix(in srgb, var(--uni-himmel-all) 97%, transparent);
+}
+.olab-galerie[hidden] { display: none; }
+.olab-gal-innen { padding: 1rem 1.2rem 1.4rem; }
+.olab-gal-kopf { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.4rem; }
+.olab-gal-titel { margin: 0; font: 500 0.76rem var(--schrift-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--uni-labor); }
+.olab-galerie .uni-knopf.olab-gal-zu { padding: 0.35rem 0.6rem; border: 1px solid var(--uni-linie); border-radius: 4px; background: transparent; color: var(--uni-text-schwach); box-shadow: none; }
+.olab-gal-teil + .olab-gal-teil, .olab-gal-profi { margin-top: 1.4rem; }
+.olab-gal-h { margin: 0; font: 600 1.2rem/1.3 var(--schrift-text); color: var(--uni-text); }
+.olab-gal-unter { margin: 0.2rem 0 0.75rem; font-size: 0.86rem; line-height: 1.5; color: var(--uni-text-schwach); }
+.olab-gal-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 0.7rem; }
+.olab-gal-raster-klein { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0.5rem; }
+.olab-karte {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  min-width: 0;
+  padding: 0 0 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--uni-text) 10%, transparent);
+  border-radius: 6px;
+  background: var(--uni-labor-flaeche);
+  color: var(--uni-text);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.olab-karte:hover, .olab-karte:focus-visible { border-color: var(--uni-labor); outline: none; }
+.olab-karte[aria-current="true"] { border-color: color-mix(in srgb, var(--uni-labor) 60%, transparent); }
+.olab-karte-bild { display: block; width: 100%; height: auto; aspect-ratio: 240 / 140; margin-bottom: 0.35rem; background: var(--uni-optik-tisch); }
+.olab-karte-titel { padding: 0 0.7rem; font: 600 0.95rem/1.3 var(--schrift-text); }
+.olab-karte-text { padding: 0 0.7rem; font-size: 0.82rem; line-height: 1.45; color: var(--uni-text-schwach); }
+.olab-karte-klein .olab-karte-titel { font-size: 0.84rem; }
+.olab-karte-klein .olab-karte-text { font-size: 0.76rem; }
+.olab-gal-profi { padding-top: 1.1rem; border-top: 1px solid var(--uni-linie); }
+.olab-gal-profi > summary { display: flex; align-items: center; gap: 0.6rem; list-style: none; cursor: pointer; }
+.olab-gal-profi > summary::-webkit-details-marker { display: none; }
+.olab-gal-profi > summary::before { content: ""; width: 0.45rem; height: 0.45rem; flex: none; border-right: 1.5px solid var(--uni-text-schwach); border-bottom: 1.5px solid var(--uni-text-schwach); transform: rotate(-45deg); transition: transform 0.15s; }
+.olab-gal-profi[open] > summary::before { transform: rotate(45deg); }
+.olab-gal-profi > summary .olab-gal-h { font-size: 1rem; color: var(--uni-text-schwach); }
+.olab-gal-profi > summary:hover .olab-gal-h { color: var(--uni-text); }
+.olab-gal-profi[open] > .olab-gal-unter { margin-top: 0.5rem; }
+.olab-werkzeug { position: absolute; right: 0.9rem; top: 0.9rem; display: flex; gap: 0.3rem; }
+.olab-buehne .uni-knopf.olab-ecke {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--uni-text) 14%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--uni-himmel-all) 70%, transparent);
+  color: var(--uni-text-schwach);
+  font: 500 0.8rem var(--schrift-mono);
+  box-shadow: none;
+}
+.olab-buehne .uni-knopf.olab-ecke svg { width: 1rem; height: 1rem; }
+.olab-buehne .uni-knopf.olab-ecke.an { border-color: var(--uni-labor); color: var(--uni-labor); }
+.olab-tipp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--uni-linie);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--uni-himmel-all) 88%, transparent);
+  font: 500 0.78rem var(--schrift-mono);
+  color: var(--uni-text);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.olab-hinweis {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--uni-labor) 45%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--uni-himmel-all) 85%, transparent);
+  font-size: 0.84rem;
+  color: var(--uni-text);
+  text-align: center;
+  transform: translate(-50%, 0.5rem);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.olab-hinweis-an { opacity: 1; transform: translate(-50%, 0); }
+.olab-schilder { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.olab-buehne .uni-schild-punkt { display: none; }
+.olab-buehne .uni-schild-text {
+  padding: 0.08rem 0.3rem;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--uni-himmel-all) 70%, transparent);
+  font: 500 0.72rem var(--schrift-mono);
+  letter-spacing: 0.03em;
+  color: var(--uni-text-schwach);
+  text-shadow: none;
+  white-space: pre;
+  transform: translate(-50%, -100%);
+}
+.olab-buehne .olab-schild-wert .uni-schild-text { color: var(--uni-text); border: 1px solid color-mix(in srgb, var(--uni-labor) 40%, transparent); }
+.olab-buehne .olab-schild-warn .uni-schild-text { color: var(--uni-kupfer); border-color: color-mix(in srgb, var(--uni-kupfer) 50%, transparent); }
+
+/* Formeln im Lesetext (ohne KaTeX, nur Zeichen) */
+.olab-formel { margin: 0.6rem 0 0.9rem; padding: 0.5rem 0.9rem; border-left: 2px solid var(--akzent); font-size: 1.05rem; }
+
+/* Vollbild */
+.olab-rahmen:fullscreen .uni-buehne.olab-buehne,
+.olab-rahmen.spiel-vollbild .uni-buehne.olab-buehne { height: calc(100dvh - 5rem); }
+.olab-rahmen:fullscreen { --olab-h: calc(100dvh - 5rem); }
+
+@container olab (min-width: 50rem) {
+  .olab-haupt { grid-template-columns: minmax(0, 1fr) 20rem; }
+  .olab-mitte { grid-column: 1; grid-row: 2; }
+  .olab-palette { order: 0; grid-column: 1 / -1; grid-row: 1; }
+  .olab-seite { grid-column: 2; grid-row: 2; max-height: var(--olab-h); overflow-y: auto; scrollbar-width: thin; }
+}
+@container olab (min-width: 76rem) {
+  .olab-haupt { grid-template-columns: 12.5rem minmax(0, 1fr) 21rem; }
+  .olab-palette { grid-column: 1; grid-row: 1; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0.3rem; max-height: var(--olab-h); overflow-y: auto; scrollbar-width: thin; }
+  .olab-pal-kopf { flex: none; flex-direction: column; align-items: stretch; gap: 0.4rem; margin-bottom: 0.2rem; }
+  .olab-rahmen .olab-palette .olab-pal-titel { display: block; }
+  .olab-pal-name { letter-spacing: 0.06em; padding-left: 0.5rem; padding-right: 0.45rem; }
+  .olab-pal-suche { max-width: none; }
+  .olab-pal-mini { display: none; }
+  .olab-pal-zahl { margin-left: auto; }
+  .olab-pal-gruppe { flex: none; }
+  .olab-pal-raster { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .olab-rahmen .spiel-leiste .uni-wahl-knopf.olab-pal-knopf { width: 100%; }
+  .olab-mitte { grid-column: 2; grid-row: 1; }
+  .olab-seite { grid-column: 3; grid-row: 1; }
+}
+@container olab (max-width: 50rem) {
+  /* Palette als wischbare Leiste, damit die Einstellungen nah am Bild bleiben */
+  .olab-palette { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; gap: 0.4rem; padding-bottom: 0.5rem; }
+  .olab-pal-kopf { flex: 0 0 9rem; }
+  .olab-pal-gruppe { flex: none; display: flex; align-items: center; }
+  .olab-pal-gruppe[open] { display: flex; }
+  .olab-pal-raster { flex-wrap: nowrap; padding: 0.25rem; }
+  .olab-palette { order: 1; }
+}
+@container olab (max-width: 40rem) {
+  .olab-hud { left: 0.8rem; top: 0.7rem; max-width: calc(100% - 4rem); }
+  .olab-hud-titel { font-size: 1.05rem; }
+  .olab-hud-text { -webkit-line-clamp: 2; font-size: 0.82rem; }
+  .olab-werkzeug { right: 0.6rem; top: auto; bottom: 0.6rem; }
+  .olab-buehne .uni-knopf.olab-ecke { padding: 0.5rem; }
+  .olab-hinweis { bottom: 3.6rem; }
+  .olab-schirmbilder { left: 0.6rem; bottom: 3.5rem; max-width: calc(100% - 1.2rem); gap: 0.35rem; }
+  .olab-schirmbild { width: 6.2rem; }
+  .olab-kopf .olab-luecke { display: none; }
+  .olab-rahmen .spiel-leiste .uni-knopf.olab-versuche { flex: 1 1 100%; justify-content: flex-start; }
+  .olab-gal-innen { padding: 0.8rem 0.8rem 1.2rem; }
+  .olab-gal-raster { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.5rem; }
+  .olab-karte-text { display: none; }
+}
+
 /* ----- Kleine Bildschirme ----- */
 @media (max-width: 52rem) {
   .uni-schieber {
@@ -1668,6 +2095,9 @@
   .spiel-rahmen.spiel-vollbild .spiel-leiste { max-height: 34vh; }
   /* Quanten-Labor: Bühne bis an den Rand wie die anderen Modelle */
   .qlab-rahmen .uni-buehne.qlab-buehne { height: clamp(20rem, 62svh, 30rem); }
+  /* Optik-Labor */
+  .qlab-rahmen.olab-rahmen { --olab-h: clamp(24rem, 66svh, 34rem); margin-left: -0.4rem; margin-right: -0.4rem; }
+  .olab-rahmen .spiel-leiste { margin: 0; }
 }
 @media (max-width: 26rem) {
   .uni-knopf .uni-knopf-text { display: none; }

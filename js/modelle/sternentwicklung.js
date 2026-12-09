@@ -18,25 +18,7 @@
       tausender = I.tausender, auswahl = I.auswahl, markiere = I.markiere,
       hoch10 = I.hoch10;
 
-  /* =======================================================================
-     MODELL: HR-SPUR – Lebenswege im Hertzsprung-Russell-Diagramm
-     (sternentwicklung)
-     Statisches Bild, keine Animation (Wunsch des Betreibers 2026-11-12):
-     Man wählt einen von fünf Sternen, die je einen Massenbereich vertreten,
-     und sieht dessen ganzen Weg mit nummerierten Phasen. Darunter steht die
-     Liste der Phasen mit Dauer und Erklärung.
-     Gestaltung nach dem Vorbild klassischer HR-Poster: dunkle Tafel,
-     farbige Bereiche (Hauptreihe, Riesen, Überriesen, Weiße Zwerge),
-     Farbleiste der Spektralklassen. Alle Farben kommen aus den
-     --hr-…-Variablen in Abschnitt 1 von css/stil.css.
-     Spuren: schematisch nach veröffentlichten Entwicklungsrechnungen
-     (Sonnen-Metallizität), Stützstellen [T_eff in K, L in L☉], zwischen
-     den Stützstellen als Catmull-Rom-Kurve geglättet.
-     PRÜFEN: Stützstellen und Phasendauern mit Entwicklungsgittern
-     (z. B. MIST/PARSEC) abgleichen; Werte auf etwa 0,1 dex gerundet.
-     PRÜFEN: Eta Carinae (Masse, Leuchtkraft, heutige Temperatur) ist sehr
-     unsicher, der Stern ist ein Doppelstern in einem Staubnebel.
-     ======================================================================= */
+  
   var T_SONNE = 5772;
   var HR_STERNE = [
     {
@@ -129,7 +111,7 @@
     {
       name: "Beteigeuze", kurzname: "Beteigeuze", masse: 18, typ: "M1–M2 Ia",
       leben: "rund 10 Mio. Jahre", ende: "Supernova (Typ II) und Neutronenstern", heute: [3600, 1.2e5],
-      // PRÜFEN: Entfernung (500–700 Lichtjahre) und Zeitpunkt der Supernova sind unsicher.
+
       kurz: "Der rote Schulterstern des Orion, etwa 550 Lichtjahre entfernt. Als Roter Überriese ist er fast 900 Sonnenradien groß und wird vermutlich innerhalb der nächsten 100 000 Jahre als Supernova explodieren.",
       phasen: [
         { name: "Hauptreihe", dauer: "rund 8 Mio. Jahre",
@@ -170,15 +152,15 @@
     }
   ];
 
-  /* Bekannte Sterne als Orientierung (heutige Lage). PRÜFEN: Literaturwerte, gerundet */
+  
   var HR_BEKANNT = [
     ["Rigel", 12100, 1.2e5], ["Canopus", 7400, 1.07e4],
     ["Arktur", 4290, 170], ["Aldebaran", 3900, 440], ["Spica", 25300, 2e4],
     ["Sirius B", 25000, 0.026], ["Procyon B", 7740, 5e-4]
   ];
-  /* Massen entlang der Nullalter-Hauptreihe. PRÜFEN: gerundet */
+  
   var HR_MASSEN = [[0.1, 2900, 1.2e-3], [1, 5800, 1], [3, 12500, 90], [10, 25000, 6000], [60, 45000, 4e5]];
-  /* Nullalter-Hauptreihe (gerundet; PRÜFEN) */
+  
   var HR_ZAMS = [[2800, 1e-3], [3200, 5e-3], [3700, 0.03], [4500, 0.15], [5300, 0.5], [5800, 1], [6500, 2.5],
     [7500, 7], [9000, 20], [12000, 100], [17000, 800], [25000, 8000], [35000, 60000], [45000, 400000], [52000, 1.2e6]];
 

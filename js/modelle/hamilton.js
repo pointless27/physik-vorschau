@@ -104,7 +104,7 @@
     s("line", { "class": "achse", x1: box.l, y1: Y(0), x2: box.l + box.b, y2: Y(0) }, svg);
     s("line", { "class": "achse", x1: box.l, y1: box.o, x2: box.l, y2: box.o + box.h }, svg);
     txt(svg, box.l + 6, box.o + 12, "Impuls p in kg·m²/s", "klein halo");
-    txt(svg, box.l + box.b - 4, Y(0) - 6, "Winkel θ", "klein halo", "end");
+    txt(svg, box.l + box.b - 4, Y(0) - 6, "Winkel φ", "klein halo", "end");
     return { X: X, Y: Y, bild: bild };
   }
 
@@ -168,7 +168,7 @@
       s("line", { "class": "kurve duenn", x1: pend.x, y1: pend.y, x2: bx, y2: by }, f.svg);
       s("circle", { "class": "punkt", cx: pend.x, cy: pend.y, r: 3.5 }, f.svg);
       s("circle", { "class": "ball", cx: bx, cy: by, r: 9 }, f.svg);
-      txt(f.svg, pend.x, pend.y + pend.L + 30, "θ = " + zahl(aufKreis(pq[0]) * 180 / Math.PI, 0) + "°", "klein", "middle");
+      txt(f.svg, pend.x, pend.y + pend.L + 30, "φ = " + zahl(aufKreis(pq[0]) * 180 / Math.PI, 0) + "°", "klein", "middle");
 
       var ph = phasenRahmen(f.svg, box, PMAX, false);
       phasenBahn(ph.bild, bahn, ph.X, ph.Y, "kurve blau");
@@ -216,18 +216,18 @@
         werte.T.textContent = zahl(T, 2) + " s";
       }
       teil.status.textContent = E < 1e-6
-        ? "Das Pendel hängt ruhig – im Phasenraum ist das ein einziger Punkt in der Mitte."
+        ? "Das Pendel hängt ruhig. Im Phasenraum ist das ein einziger Punkt in der Mitte."
         : Math.abs(E - E2) < 0.02
           ? "Grenzfall: Die Energie reicht genau, um das Pendel bis ganz nach oben zu bringen. " +
             (Math.abs(z.p0) < 0.05
               ? "Steht es dort still, bleibt es (instabil) kopfüber stehen"
               : "Es schleicht immer langsamer hinauf") +
-            " – die rote Separatrix trennt Schwingen von Überschlagen."
+            ". Die rote Separatrix trennt Schwingen von Überschlagen."
           : E < E2
             ? "Das Pendel schwingt: Im Phasenraum läuft der Punkt auf einer geschlossenen Kurve im Uhrzeigersinn. " +
-              "Jede Kurve gehört zu einer festen Energie – der Punkt kann seine Kurve nie verlassen."
+              "Jede Kurve gehört zu einer festen Energie, der Punkt kann seine Kurve nie verlassen."
             : "Das Pendel überschlägt sich: Der Impuls wechselt nie das Vorzeichen, der Punkt läuft am rechten (oder linken) " +
-              "Rand aus dem Bild und kommt mit gleichem Impuls am anderen Rand wieder herein – θ = 180° und θ = −180° sind dieselbe Lage.";
+              "Rand aus dem Bild und kommt mit gleichem Impuls am anderen Rand wieder herein, denn φ = 180° und φ = −180° sind dieselbe Lage.";
     }
     rechne();
     zeichne();
@@ -305,7 +305,7 @@
     markiere(knoepfe, 0);
     regler(teil.regler, {
       name: "Startlage der Wolke", min: 0, max: 130, schritt: 5, wert: z.q0,
-      anzeige: function (w) { return "θ = " + w + "°"; }
+      anzeige: function (w) { return "φ = " + w + "°"; }
     }, function (w) { spieler.stopp(); z.q0 = w; z.f = 0; rZeit.setze(0); rechne(); zeichne(); });
     var rZeit = regler(teil.regler, {
       name: "Zeit", min: 0, max: 1, schritt: 0.005, wert: z.f,
@@ -332,7 +332,7 @@
         ? "Beim harmonischen Oszillator brauchen alle Zustände gleich lang für eine Runde: Die Wolke dreht sich als " +
           "Ganzes und behält ihre Form. Ihre Fläche bleibt gleich."
         : "Beim Pendel brauchen weite Schwingungen länger als enge: Die Wolke wird zu einem immer längeren Band " +
-          "verschert. Der Rand wird länger – die Fläche bleibt trotzdem gleich. Das ist der Satz von Liouville.";
+          "verschert. Der Rand wird länger, die Fläche bleibt trotzdem gleich. Das ist der Satz von Liouville.";
     }
     rechne();
     zeichne();

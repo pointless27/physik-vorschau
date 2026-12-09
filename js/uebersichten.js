@@ -138,18 +138,7 @@
     });
   }
 
-  /* ---------------------------------------------------------------------
-     Themenübersicht als Skript-Inhaltsverzeichnis (themen/index.html,
-     #themen-baum; 2026-12-06, Variante „Heft“ aus der Demo)
-     ---------------------------------------------------------------------
-     Je Bereich ein aufklappbarer Abschnitt, darin die Fachgebiete (bei nur
-     einem Fachgebiet gleich die Kapitel), nummeriert wie in einem Skript:
-     1 Fachgebiet, 1.1 Kapitel, 1.1.1 Thema. Die Nummern zählen je Bereich
-     und ergeben sich aus der Reihenfolge in js/daten.js (sie stehen nicht
-     dort). Zugeklappte Bereiche: localStorage "baum-zu"; geöffnete
-     Fachgebiete: "themen-offen" (gleicher Schlüssel wie auf den
-     Bereichsseiten, dort gilt dasselbe Fachgebiet).
-     --------------------------------------------------------------------- */
+  
   function lesBaumZu() {
     try { return JSON.parse(localStorage.getItem("baum-zu") || "[]"); } catch (e) { return []; }
   }

@@ -159,7 +159,7 @@
 
     function zeichne() {
       zeichneSzene();
-      // PRÜFEN: 7,9 km/s = erste kosmische Geschwindigkeit (Kreisbahn knapp über der Erdoberfläche)
+
       zeitDiagramm(dV, geschw, "Geschwindigkeit v in km/s", TB, z.t, { linie: [7.9, "Kreisbahn um die Erde: 7,9 km/s"] });
       werte.v.textContent = zahl(geschw(z.t), 2) + " km/s";
       werte.dv.textContent = zahl(geschw(TB), 2) + " km/s";

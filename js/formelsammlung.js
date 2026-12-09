@@ -115,8 +115,7 @@
     var info = document.getElementById("fs-anzahl");
     if (info) info.textContent = summe + " Merkkästen aus " + themenZahl + " Themen";
 
-    /* Formeln setzen (KaTeX ist hier schon geladen: defer-Skripte laufen
-       vor DOMContentLoaded, starteFormeln() kam also vor diesem Inhalt) */
+    
     if (window.renderMathInElement) {
       renderMathInElement(wurzel, {
         delimiters: [

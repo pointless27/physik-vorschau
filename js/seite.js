@@ -855,12 +855,7 @@ function starteFormeln() {
     leiste.setAttribute("role", "tablist");
     leiste.setAttribute("aria-label", "Ebene und Teil der Seite");
 
-    /* Ebenen-Paar (2026-11-29): Verstehen und Vertiefung stehen als
-       eigener Umschalter mit Gleiter vor Beispielen und Aufgaben. Nur
-       Darstellung: Klicks und gemerkte Ebene laufen wie bisher.
-       (Notizen „für alle“ / „fürs Studium“ am 2026-11-29 wieder entfernt;
-       die Gruppen heißen seit 2026-12-03 „für Neugierige“ / „für Fortgeschrittene“.)
-       CSS: .ebenen-paar, .ebenen-gleiter in themenseite.css */
+    
     var hat = function (id) { return gefuellt.some(function (s) { return s.id === id; }); };
     var EBENE = { verstehen: true, vertiefung: true };
     var paar = null;

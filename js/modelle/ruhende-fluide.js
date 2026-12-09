@@ -101,7 +101,7 @@
   function auftrieb(fig) {
     var KOERPER = [["Kork", 240], ["Holz", 450], ["Eis", 917], ["Mensch", 985], ["Aluminium", 2700], ["Stahl", 7850], ["Gold", 19300]];
     var FLUESSIG = [["Alkohol", 789], ["Wasser", 1000], ["Totes Meer", 1240], ["Quecksilber", 13534]];
-    // PRÜFEN: Mensch mit Luft in der Lunge ≈ 985 kg/m³; Totes Meer ≈ 1240 kg/m³
+
     var V = 1e-3;
     var z = { k: 2, f: 1 };
     var teil = geruest(fig);
