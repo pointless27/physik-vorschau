@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Existenz und Eindeutigkeit: der Satz von Picard-Lindelöf</title>
+  <meta name="description" content="Wann legt eine Differentialgleichung die Zukunft fest? Satz von Peano, Lipschitz-Bedingung, Gronwall-Lemma, Satz von Picard-Lindelöf mit Banachschem Fixpunktsatz, Picard-Iteration, maximale Lösungen und Blow-up, stetige Abhängigkeit, mit Nortons Kuppel und dem Pendel.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/picard-lindeloef.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "t": "Zeit (unabhängige Variable)",
+    "y": "gesuchte Funktion bzw. Zustand",
+    "f": "rechte Seite der Differentialgleichung y′ = f(t, y)",
+    "t_0": "Anfangszeit",
+    "y_0": "Anfangswert y(t₀)",
+    "y_1": "zweiter Zustand bzw. zweiter Anfangswert",
+    "y_2": "zweiter Zustand im Vergleich",
+    "L": "Lipschitz-Konstante",
+    "n": "Nummer des Iterationsschritts bzw. Ordnung der Gleichung",
+    "y_n": "n-te Picard-Näherung",
+    "s": "Integrationsvariable (Zeit)",
+    "u": "Lösung bzw. stetige Funktion auf J",
+    "v": "zweite Lösung bzw. Gewichtsfunktion im Gronwall-Lemma",
+    "w": "zweite stetige Funktion im Operator-Vergleich",
+    "e": "Eulersche Zahl",
+    "D": "offener Definitionsbereich von f in (t, y)",
+    "I": "Zeitintervall, auf dem f erklärt ist",
+    "J": "Teilintervall, auf dem eine Lösung lebt",
+    "K": "kompakter Zylinder bzw. kompakte Menge in D",
+    "B_r": "abgeschlossene Kugel vom Radius r um y₀",
+    "B_δ": "Kugel vom Radius δ um y₁",
+    "T_0": "halbe Länge des Zylinders in der Zeit",
+    "M": "Schranke für |f|",
+    "T": "Endzeit bzw. halbe Länge des Existenzintervalls",
+    "r": "Radius des Zylinders im Zustandsraum",
+    "P": "Zerlegung (Peano) bzw. Picard-Operator",
+    "u_P": "Euler-Polygonzug zur Zerlegung P",
+    "a": "Konstante (Gronwall) bzw. Abzweigzeit",
+    "b": "Wachstumskoeffizient",
+    "X": "Raum der stetigen Funktionen auf J",
+    "C": "Raum der stetigen Funktionen",
+    "α": "Gewicht der Norm, α = 1/(L+1)",
+    "u_n": "n-te Picard-Näherung",
+    "u_0": "Startfunktion der Iteration",
+    "u_1": "erste Lösung bzw. erste Näherung",
+    "u_2": "zweite Lösung bzw. zweite Näherung",
+    "u_3": "dritte Picard-Näherung",
+    "u_4": "vierte Picard-Näherung",
+    "t_+": "rechtes Ende des maximalen Existenzintervalls",
+    "t_−": "linkes Ende des maximalen Existenzintervalls",
+    "t_K": "Zeit, ab der der Graph K verlassen hat",
+    "g": "zweite rechte Seite zum Vergleich",
+    "F": "rechte Seite der Gleichung n-ter Ordnung",
+    "v_2": "zweite Komponente des Zustandsvektors",
+    "v_n": "letzte Komponente des Zustandsvektors",
+    "y_j": "Anfangswert der j-ten Ableitung",
+    "δ": "kleiner Radius",
+    "t_1": "Zeit eines Punktes in D",
+    "τ": "Zeitpunkt, an dem zwei Lösungen übereinstimmen",
+    "y_a": "Lösung, die bei t = a abzweigt",
+    "π": "Kreiszahl",
+    "A": "Matrix der linearen Gleichung"
+  }
+  </script>
+</head>
+<body data-thema="picard-lindeloef">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Existenz und Eindeutigkeit: der Satz von Picard-Lindelöf</h1>
+        <p class="untertitel">Legt der Zustand von heute die Zukunft fest?
+          Für Differentialgleichungen mit nicht zu steiler rechter Seite ja,
+          und man kann die Lösung sogar Schritt für Schritt
+          herbeirechnen.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p data-symbole='{"r": "Abstand von der Kuppelspitze", "T": "Zeitpunkt des Losrollens"}'>Die klassische Mechanik gilt als Musterbeispiel einer
+            deterministischen Theorie: Kennst du Ort und Geschwindigkeit aller
+            Teilchen in einem Augenblick, so legen Newtons Gleichungen die
+            ganze Zukunft fest. Mathematisch heißt das: Das
+            Anfangswertproblem hat genau eine Lösung. Stimmt das immer? Der
+            Philosoph John Norton hat 2003 ein einfaches Gegenbeispiel
+            angegeben. Eine Kugel ruht reibungsfrei genau auf der Spitze einer
+            Kuppel, deren Höhe nach außen wie $r^{3/2}$ abfällt. Liegen bleiben
+            ist eine Lösung der Bewegungsgleichung. Aber auch: zu einer
+            beliebigen Zeit $T$ von selbst loszurollen, in jede Richtung, ohne
+            dass ein Anstoß nötig wäre (Beispiel 1). Newtons Gleichungen
+            erlauben beides. Woran das liegt und wann es nicht passieren kann,
+            sagt der Satz von Picard-Lindelöf.</p>
+
+          <h2 id="existenz">Existenz ist leicht, Eindeutigkeit nicht</h2>
+
+          <p>Für eine Gleichung $y' = f(t, y)$ mit stetiger rechter Seite gibt
+            es immer eine Lösung durch jeden Startpunkt, zumindest für eine
+            kurze Zeit. Das ist der <strong>Satz von Peano</strong>. Die Idee:
+            Man geht mit der Steigung $f$ ein kleines Stück geradeaus, liest
+            dort die neue Steigung ab und so weiter. Macht man die Stücke immer
+            kleiner, nähern sich diese Polygonzüge einer Lösung.</p>
+
+          <p>Dass es nur eine Lösung gibt, folgt daraus nicht. Das
+            Standardbeispiel ist $y' = \sqrt{|y|}$ mit $y(0) = 0$. Die
+            Nullfunktion ist eine Lösung, $t^2/4$ für $t \ge 0$ eine andere,
+            und man kann beliebig lange bei null warten, bevor die Parabel
+            beginnt (Abb. 1). Das Problem sitzt bei $y = 0$: Dort hat die
+            Wurzel eine senkrechte Tangente. Ein winziger Unterschied in $y$
+            bewirkt einen riesigen Unterschied in der Steigung, und aus dem
+            Nichts kann eine Lösung wegwachsen.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 280" role="img" aria-label="Diagramm: Lösungen von y Strich gleich Wurzel aus Betrag y mit Startwert null. Die Nullfunktion liegt auf der Zeitachse, drei rote Parabeln zweigen bei t gleich null, eins und zwei von ihr ab. Alle gehen durch denselben Startpunkt.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="204.6" y1="22" x2="204.6" y2="248"/>
+<text class="klein" x="204.6" y="248.5" text-anchor="middle">1</text>
+<line class="gitter" x1="271" y1="22" x2="271" y2="248"/>
+<text class="klein" x="271" y="248.5" text-anchor="middle">2</text>
+<line class="gitter" x1="337.3" y1="22" x2="337.3" y2="248"/>
+<text class="klein" x="337.3" y="248.5" text-anchor="middle">3</text>
+<line class="gitter" x1="403.7" y1="22" x2="403.7" y2="248"/>
+<text class="klein" x="403.7" y="248.5" text-anchor="middle">4</text>
+<line class="gitter" x1="470" y1="22" x2="470" y2="248"/>
+<text class="klein" x="470" y="248.5" text-anchor="middle">5</text>
+<line class="gitter" x1="52" y1="170.6" x2="470" y2="170.6"/>
+<text class="klein" x="131.3" y="174.6" text-anchor="end">1</text>
+<line class="gitter" x1="52" y1="108.7" x2="470" y2="108.7"/>
+<text class="klein" x="131.3" y="112.7" text-anchor="end">2</text>
+<line class="gitter" x1="52" y1="46.8" x2="470" y2="46.8"/>
+<text class="klein" x="131.3" y="50.8" text-anchor="end">3</text>
+<line class="achse" x1="52" y1="232.5" x2="486" y2="232.5" marker-end="url(#pfeil-abb1)"/>
+<line class="achse" x1="138.3" y1="248" x2="138.3" y2="10" marker-end="url(#pfeil-abb1)"/>
+<polyline class="kurve kupfer" fill="none" points="138.3,232.5 144.9,232.4 152.9,231.8 163.5,230.3 170.1,229 183.4,225.4 198,220 212.6,213.1 223.2,207.2 228.5,203.9 243.1,193.9 253.7,185.7 261.7,179 276.3,165.6 286.9,154.9 297.5,143.4 306.8,132.7 320.1,116.3 336,95.1 350.6,74 365.2,51.5 382.4,22.9"/>
+<polyline class="kurve kupfer" fill="none" points="204.6,232.5 211.2,232.4 219.2,231.8 229.8,230.3 236.5,229 252.4,224.5 261.7,221.1 268.3,218.3 282.9,211 297.5,202.2 310.8,192.9 320.1,185.7 328,179 342.6,165.6 359.9,147.8 374.5,131.1 389.1,112.9 403.7,93.2 419.6,70 434.2,47.2 448.8,22.9"/>
+<polyline class="kurve kupfer" fill="none" points="271,232.5 277.6,232.4 285.5,231.8 296.2,230.3 308.1,227.7 321.4,223.6 336,217.7 345.3,213.1 355.9,207.2 371.8,196.8 381.1,189.9 394.4,179 409,165.6 419.6,154.9 430.2,143.4 443.5,127.9 459.4,107.7 470,93.2"/>
+<line class="kurve blau" x1="52" y1="232.5" x2="470" y2="232.5"/>
+<text class="kupfer halo" x="363.9" y="44.6" text-anchor="end">a = 0</text>
+<text class="kupfer halo" x="430.2" y="44.6" text-anchor="end">a = 1</text>
+<text class="kupfer halo" x="450.6" y="112.7" text-anchor="end">a = 2</text>
+<text class="blau halo" x="397" y="224.5" text-anchor="middle">y = 0</text>
+<circle class="punkt" cx="138.3" cy="232.5" r="4"/>
+<text class="klein halo" x="132.3" y="248.5" text-anchor="end">Start</text>
+<text class="klein" x="488" y="236.5">t</text>
+<text class="klein" x="146.3" y="20">y</text>
+</svg>
+<figcaption>Abb. 1: Lösungen von $y' = \sqrt{|y|}$ mit $y(0) = 0$.
+              Die Nullfunktion (blau) ist eine Lösung, ebenso jede Kurve, die
+              eine Weile bei null bleibt und dann als Parabel
+              $(t - a)^2/4$ aufsteigt (rot). Durch denselben Startpunkt gehen
+              unendlich viele Lösungen.</figcaption>
+          </figure>
+
+          <h2 id="lipschitz">Die rechte Seite darf nicht zu steil sein</h2>
+
+          <p>Die Bedingung, die das verhindert, heißt
+            <strong>Lipschitz-Bedingung</strong>. Sie verlangt, dass sich die
+            rechte Seite zwischen zwei Zuständen höchstens proportional zu
+            deren Abstand unterscheidet. Anschaulich: Zwei benachbarte
+            Lösungen dürfen sich nur mit einer begrenzten Rate voneinander
+            entfernen. Wer bei demselben Zustand startet, hat Abstand null und
+            behält ihn. Jede Funktion mit stetiger Ableitung nach $y$ erfüllt
+            die Bedingung zumindest in der Nähe jedes Punktes. Die Wurzel bei
+            null tut es nicht, und Nortons Kuppel auch nicht: Ihre Krümmung ist
+            an der Spitze unendlich groß.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ |f(t, y_1) - f(t, y_2)| \le L\,|y_1 - y_2| $$
+              <p><strong>Lipschitz-Bedingung.</strong> Die rechte Seite ändert
+                sich höchstens $L$-mal so stark wie der Zustand. Dann gibt es
+                durch jeden Startpunkt genau eine Lösung.</p>
+            </div>
+          </div>
+
+          <h2 id="iteration">Die Lösung herbeirechnen</h2>
+
+          <p>Der Beweis des Satzes ist zugleich ein Rechenverfahren. Man
+            schreibt die Gleichung als
+            $y(t) = y_0 + \int_{t_0}^{t} f(s, y(s))\,\mathrm ds$. Rechts steht
+            die gesuchte Funktion noch einmal, aber unter einem Integral.
+            Setzt man rechts eine grobe Schätzung ein, etwa die Konstante
+            $y_0$, so kommt links eine bessere Schätzung heraus. Diese setzt
+            man wieder ein, und so weiter. Das ist die
+            <strong>Picard-Iteration</strong>. Für $y' = y$ mit $y(0) = 1$
+            liefert sie nacheinander $1$, $1 + t$, $1 + t + t^2/2$, also Schritt
+            für Schritt die Reihe der Exponentialfunktion.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ y_{n+1}(t) = y_0 + \int_{t_0}^{t} f\bigl(s, y_n(s)\bigr)\,\mathrm ds $$
+              <p><strong>Picard-Iteration.</strong> Jede Näherung entsteht aus
+                der vorigen durch Integrieren. Unter der Lipschitz-Bedingung
+                strebt die Folge gegen die einzige Lösung.</p>
+            </div>
+          </div>
+
+          <p>Warum das klappt: Unterscheiden sich zwei Schätzungen um einen
+            bestimmten Betrag, so unterscheiden sich ihre Nachfolger auf einem
+            kurzen Zeitstück um weniger. Die Abbildung von einer Schätzung zur
+            nächsten zieht alles zusammen, und eine solche Abbildung hat nach
+            dem Banachschen Fixpunktsatz genau einen festen Punkt: die
+            Lösung.</p>
+
+          <figure class="interaktiv" data-modell="picard">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Die rote Kurve ist die $n$-te Picard-Näherung, die blaue
+              gestrichelte die Lösung, die grauen Kurven sind die früheren
+              Näherungen. Erhöhe $n$: Bei $y' = y$ wird die Näherung überall
+              gut. Bei $y' = 1 + y^2$ gelingt das nur für $|t| \lt \pi/2$,
+              dahinter gibt es keine Lösung. Bei $y' = t - y^2$ findet die
+              Iteration eine Lösung, für die keine Formel existiert.</figcaption>
+          </figure>
+
+          <h2 id="reichweite">Wie lange die Lösung lebt</h2>
+
+          <p>Der Satz garantiert die Lösung zunächst nur für eine kurze Zeit.
+            Länger geht es, solange nichts schiefgeht, und es kann nur eines
+            schiefgehen: Die Lösung läuft ins Unendliche oder an den Rand des
+            Bereichs, in dem die Gleichung erklärt ist. Bleibt sie
+            beschränkt und fern vom Rand, lebt sie für immer. Für die Physik heißt das: Kann man
+            mit einem Erhaltungssatz zeigen, dass Ort und Geschwindigkeit
+            beschränkt bleiben, so existiert die Bewegung für alle Zeiten.</p>
+
+          <h2 id="abhaengigkeit">Kleine Ursachen, begrenzte Wirkung</h2>
+
+          <p>Der Satz sagt noch mehr: Zwei Lösungen mit fast gleichem Start
+            bleiben eine Zeit lang nahe beieinander. Ihr Abstand wächst
+            höchstens wie $\mathrm e^{Lt}$. Das ist eine gute und eine schlechte
+            Nachricht. Gut, weil Messfehler im Anfangswert die Vorhersage nur
+            stetig verderben; sonst wäre jede Rechnung sinnlos. Schlecht, weil
+            exponentielles Wachstum schnell riesig wird. Beim Wetter verdoppelt
+            sich ein kleiner Fehler in wenigen Tagen. Die Zukunft ist dann
+            immer noch eindeutig bestimmt, aber praktisch nicht mehr
+            vorhersagbar. Das ist Chaos, und es widerspricht dem Satz nicht.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ |u(t) - v(t)| \le \mathrm e^{L\,(t - t_0)}\,|u(t_0) - v(t_0)| $$
+              <p><strong>Stetige Abhängigkeit.</strong> Zwei Lösungen entfernen
+                sich höchstens exponentiell, mit der Lipschitz-Konstanten $L$ als
+                Rate.</p>
+            </div>
+          </div>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Determinismus:</strong> Sind die Kräfte stetig
+                differenzierbar, legen Ort und Geschwindigkeit die Bewegung
+                eindeutig fest
+                (<a href="../mechanik/newton-axiome.html">Newtonsche
+                Axiome</a>). Nortons Kuppel zeigt, was sonst passieren kann
+                (Beispiel 1).</li>
+              <li><strong>Phasenraum:</strong> Weil die Lösung durch jeden Punkt
+                eindeutig ist, kreuzen sich Bahnen im Phasenraum nie
+                (<a href="../mechanik/hamilton.html#phasenraum">Phasenraum</a>).</li>
+              <li><strong>Numerik:</strong> Die Lipschitz-Konstante steuert, wie
+                schnell sich Rundungs- und Verfahrensfehler aufschaukeln
+                können (<a href="../rechenmethoden/dgl-physik.html#numerisch">numerisch
+                lösen</a>, Beispiel 3).</li>
+              <li><strong>Chaos:</strong> Exponentiell auseinanderlaufende Bahnen
+                in der Nähe instabiler Gleichgewichte
+                (<a href="../mechanik/hamilton.html#fixpunkte">Fixpunkte und
+                Stabilität</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Merke</span>
+            <ul>
+              <li>Ist die rechte Seite stetig, gibt es eine Lösung (Peano).</li>
+              <li>Erfüllt sie zusätzlich eine Lipschitz-Bedingung, etwa weil sie
+                stetig differenzierbar ist, ist die Lösung eindeutig
+                (Picard-Lindelöf).</li>
+              <li>Die Picard-Iteration nähert die Lösung durch wiederholtes
+                Integrieren an.</li>
+              <li>Eine Lösung endet nur, wenn sie ins Unendliche oder an den
+                Rand läuft; Fehler im Start wachsen höchstens exponentiell.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>Auf dieser Seite ist $I \subseteq \mathbb R$ ein Intervall,
+            $D \subseteq I \times \mathbb R^d$ offen (relativ zu
+            $I \times \mathbb R^d$), $f: D \to \mathbb R^d$ stetig und
+            $(t_0, y_0) \in D$. $|\cdot|$ ist eine feste Norm auf
+            $\mathbb R^d$. Wir betrachten das Anfangswertproblem
+            $$ y' = f(t, y), \qquad y(t_0) = y_0 . $$
+            Begriffe wie Lösung, Fortsetzung und maximale Lösung stehen auf
+            der Seite <a href="dgl-elementar.html#begriffe">Elementare
+            Lösungsmethoden</a>.</p>
+
+          <h2 id="integralgleichung">Die Integralgleichung</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Lemma</span>
+            <p>Eine stetige Funktion $u: J \to \mathbb R^d$ auf einem Intervall
+              $J \ni t_0$ mit $(t, u(t)) \in D$ löst das Anfangswertproblem genau
+              dann, wenn
+              $$ u(t) = y_0 + \int_{t_0}^{t} f\bigl(s, u(s)\bigr)\,\mathrm ds \qquad \text{für alle } t \in J . $$</p>
+          </div>
+
+          <p>Beide Richtungen folgen aus dem
+            <a href="../analysis/integration.html#hauptsatz">Hauptsatz</a>: Eine
+            Lösung integriert man von $t_0$ bis $t$; umgekehrt ist die rechte
+            Seite stetig differenzierbar mit Ableitung $f(t, u(t))$, weil der
+            Integrand stetig ist. Der Vorteil der Integralgleichung: Sie
+            verlangt von $u$ nur Stetigkeit, und Integrale vertragen
+            gleichmäßige Grenzwerte.</p>
+
+          <h2 id="peano">Existenz: der Satz von Peano</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Peano)</span>
+            <p>Ist $f$ stetig, so hat das Anfangswertproblem mindestens eine
+              Lösung auf einem Intervall um $t_0$. Genauer: Liegt der Zylinder
+              $K = [t_0 - T_0, t_0 + T_0] \times \overline{B_r(y_0)}$ in $D$ und
+              ist $M = \max_K |f|$, so gibt es eine Lösung auf
+              $[t_0 - T, t_0 + T]$ mit
+              $$ T = \min\Bigl\{T_0, \frac rM\Bigr\} . $$</p>
+          </div>
+
+          <p>Der Wert von $T$ ist leicht zu verstehen: Mit Steigung höchstens
+            $M$ braucht eine Lösung mindestens die Zeit $r/M$, um den Zylinder
+            seitlich zu verlassen. Zum Beweis bildet man
+            <strong>Euler-Polygonzüge</strong> $u_P$ zu Zerlegungen $P$ von
+            $[t_0, t_0 + T]$: auf jedem Teilstück eine Gerade mit der Steigung
+            $f$ am linken Ende. Sie bleiben in $K$ und sind Lipschitz-stetig
+            mit Konstante $M$, also gleichgradig stetig und beschränkt. Nach
+            dem <strong>Satz von Arzelà-Ascoli</strong> hat jede Folge solcher
+            Funktionen eine gleichmäßig konvergente Teilfolge. Ihr Grenzwert
+            erfüllt die Integralgleichung, weil $f$ auf $K$ gleichmäßig stetig
+            ist. Der Beweis ist nicht konstruktiv, und verschiedene Teilfolgen
+            könnten gegen verschiedene Lösungen streben.</p>
+
+          <p>Dass das tatsächlich passiert, zeigt $y' = \sqrt{|y|}$,
+            $y(0) = 0$. Für jedes $a \ge 0$ ist
+            $$ y_a(t) = \begin{cases} 0, & t \lt a, \\ (t - a)^2/4, & t \ge a, \end{cases} $$
+            eine Lösung auf $\mathbb R$, stetig differenzierbar auch bei
+            $t = a$. Mit $y$ ist auch $-y(-t)$ eine Lösung; damit lassen sich
+            Äste nach unten für $t \lt 0$ anfügen.</p>
+
+          <h2 id="lipschitz-bedingung">Die Lipschitz-Bedingung</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>$f$ erfüllt eine <strong>globale Lipschitz-Bedingung</strong>
+              (bezüglich $y$) auf $D$, wenn es ein $L \ge 0$ gibt mit
+              $$ \begin{gathered} |f(t, y_1) - f(t, y_2)| \le L\,|y_1 - y_2| \\ \text{für alle } (t, y_1), (t, y_2) \in D . \end{gathered} $$
+              $f$ heißt <strong>lokal Lipschitz</strong>, wenn jeder Punkt von
+              $D$ eine Umgebung hat, auf der eine solche Bedingung mit einer
+              eigenen Konstanten gilt.</p>
+          </div>
+
+          <p>Ist $\partial f/\partial y$ (die Jacobi-Matrix nach den
+            $y$-Komponenten) stetig auf $D$, so ist $f$ lokal Lipschitz. Man
+            wählt um jeden Punkt einen kleinen kompakten Zylinder
+            $[t_1 - \delta, t_1 + \delta] \times \overline{B_\delta(y_1)}$ in $D$;
+            er ist in $y$ konvex, und der
+            <a href="../analysis/mehrdim-ableitung.html#kettenregel">Schrankensatz</a>
+            gibt $L = \max \|\partial_y f\|$ auf dem Zylinder. Die Umkehrung gilt
+            nicht: $|y|$ ist global Lipschitz mit $L = 1$, aber bei $0$ nicht
+            differenzierbar. $y^2$ ist lokal, aber nicht global Lipschitz.
+            $\sqrt{|y|}$ ist bei $0$ nicht einmal lokal Lipschitz, denn
+            $\sqrt{|y|}/|y| \to \infty$.</p>
+
+          <h2 id="gronwall">Das Lemma von Gronwall</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Lemma (Gronwall)</span>
+            <p>Seien $u, v: [t_0, T] \to \mathbb R$ stetig, $v \ge 0$ und
+              $a \in \mathbb R$. Gilt
+              $$ u(t) \le a + \int_{t_0}^{t} v(s)\,u(s)\,\mathrm ds \qquad \text{für alle } t, $$
+              so folgt
+              $$ u(t) \le a \exp\Bigl(\int_{t_0}^{t} v(s)\,\mathrm ds\Bigr) . $$</p>
+          </div>
+
+          <ol class="herleitung" data-symbole='{"φ": "Hilfsfunktion ∫ v u ds", "V": "Hilfsfunktion ∫ v ds", "a": "Konstante der Voraussetzung"}'>
+            <li>Setze $\varphi(t) = \int_{t_0}^{t} v\,u\,\mathrm ds$ und
+              $V(t) = \int_{t_0}^{t} v\,\mathrm ds$. Aus der Voraussetzung und
+              $v \ge 0$ folgt
+              $$ \varphi' = v\,u \le v\,(a + \varphi) . $$</li>
+            <li>Multipliziere mit $\mathrm e^{-V} \gt 0$:
+              $$ \begin{aligned} \bigl(\varphi\,\mathrm e^{-V}\bigr)' &= (\varphi' - v\,\varphi)\,\mathrm e^{-V} \\ &\le a\,v\,\mathrm e^{-V} = -a\,\bigl(\mathrm e^{-V}\bigr)' . \end{aligned} $$</li>
+            <li>Integriere von $t_0$ bis $t$, mit $\varphi(t_0) = 0$ und
+              $V(t_0) = 0$:
+              $$ \begin{gathered} \varphi(t)\,\mathrm e^{-V(t)} \le a\,\bigl(1 - \mathrm e^{-V(t)}\bigr), \\ \text{also}\quad \varphi(t) \le a\,\bigl(\mathrm e^{V(t)} - 1\bigr) . \end{gathered} $$</li>
+            <li>Einsetzen in die Voraussetzung: $u \le a + \varphi \le a\,\mathrm e^{V}$.</li>
+          </ol>
+
+          <p>Die Stärke des Lemmas: In der Voraussetzung steht $u$ auf beiden
+            Seiten, in der Folgerung nur noch auf der linken. Für $a = 0$ und
+            $u \ge 0$ folgt $u = 0$; daraus kommt die Eindeutigkeit.</p>
+
+          <h2 id="eindeutigkeit">Eindeutigkeit und der Satz von Picard-Lindelöf</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Eindeutigkeit)</span>
+            <p>Ist $f$ lokal Lipschitz auf $D$ und sind $u_1, u_2: J \to \mathbb R^d$
+              zwei Lösungen des Anfangswertproblems auf demselben Intervall
+              $J \ni t_0$, so ist $u_1 = u_2$.</p>
+          </div>
+
+          <p>Beweis. Gilt $u_1(\tau) = u_2(\tau)$ für ein $\tau \in J$, so liegen
+            beide Graphen für $t$ nahe $\tau$ in einer Umgebung mit
+            Lipschitz-Konstante $L$, und
+            $$ \begin{aligned} |u_1(t) - u_2(t)| &\le \Bigl|\int_\tau^t |f(s, u_1) - f(s, u_2)|\,\mathrm ds\Bigr| \\ &\le L\,\Bigl|\int_\tau^t |u_1 - u_2|\,\mathrm ds\Bigr| . \end{aligned} $$
+            Gronwall mit $a = 0$ gibt $u_1 = u_2$ für $t \ge \tau$ nahe $\tau$; für $t \lt \tau$ wendet man dasselbe auf die zeitgespiegelten Lösungen $u_i(2\tau - t)$ an.
+            Die Menge der $t \in J$ mit $u_1 = u_2$ auf dem Stück zwischen $t_0$
+            und $t$ ist also offen in $J$, wegen der Stetigkeit abgeschlossen und
+            nicht leer, also ganz $J$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Picard-Lindelöf, lokale Fassung)</span>
+            <p>Ist $f$ stetig und lokal Lipschitz auf $D$, so hat das
+              Anfangswertproblem für jedes $(t_0, y_0) \in D$ eine Lösung auf
+              dem Intervall aus dem Satz von Peano, und je zwei Lösungen stimmen
+              auf ihrem gemeinsamen Intervall überein.</p>
+          </div>
+
+          <p>Die lokale Fassung folgt aus Peano und dem Eindeutigkeitssatz. Die
+            globale Fassung kommt ohne Peano aus und liefert die Lösung
+            konstruktiv.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Picard-Lindelöf, globale Fassung)</span>
+            <p>Sei $f: I \times \mathbb R^d \to \mathbb R^d$ stetig mit einer
+              globalen Lipschitz-Bedingung. Dann hat das Anfangswertproblem für
+              jedes $t_0 \in I$ und $y_0 \in \mathbb R^d$ genau eine Lösung, und
+              diese ist auf ganz $I$ definiert.</p>
+          </div>
+
+          <ol class="herleitung">
+            <li>Es genügt, ein kompaktes Intervall $J \subseteq I$ mit
+              $t_0 \in J$ zu betrachten; die Lösungen auf wachsenden $J$ stimmen
+              nach dem Eindeutigkeitssatz überein und setzen sich zur Lösung auf
+              $I$ zusammen.</li>
+            <li>Auf $X = C(J, \mathbb R^d)$ nimm für ein $\alpha \gt 0$ die
+              gewichtete Norm
+              $$ \|u\|_\alpha = \max_{t \in J} |u(t)|\,\mathrm e^{-|t - t_0|/\alpha} . $$
+              Sie ist zur Maximumsnorm äquivalent, also ist $X$ damit ein
+              <a href="../analysis/metrische-raeume.html#fixpunktsatz">vollständiger</a>
+              Raum.</li>
+            <li>Der Operator
+              $(Pu)(t) = y_0 + \int_{t_0}^{t} f(s, u(s))\,\mathrm ds$ bildet $X$
+              in sich ab, und seine Fixpunkte sind nach dem Lemma genau die
+              Lösungen auf $J$.</li>
+            <li>Abschätzen mit
+              $|u(s) - w(s)| \le \|u - w\|_\alpha\,\mathrm e^{|s - t_0|/\alpha}$:
+              $$ \begin{aligned} &|(Pu)(t) - (Pw)(t)| \\ &\quad\le L\,\|u - w\|_\alpha\,\Bigl|\int_{t_0}^{t} \mathrm e^{|s - t_0|/\alpha}\,\mathrm ds\Bigr| \\ &\quad\le L\alpha\,\|u - w\|_\alpha\,\mathrm e^{|t - t_0|/\alpha} . \end{aligned} $$</li>
+            <li>Mit $\mathrm e^{-|t - t_0|/\alpha}$ multiplizieren und das
+              Maximum nehmen: $\|Pu - Pw\|_\alpha \le L\alpha\,\|u - w\|_\alpha$.
+              Für $\alpha = 1/(L + 1)$ ist $L\alpha \lt 1$, also ist $P$ eine
+              strikte Kontraktion.</li>
+            <li>Nach dem Banachschen Fixpunktsatz hat $P$ genau einen Fixpunkt
+              in $X$, und die Folge $u_{n+1} = P u_n$ konvergiert für jeden
+              Startwert gegen ihn.</li>
+          </ol>
+
+          <p>Die gewichtete Norm bestraft Abweichungen weit weg von $t_0$
+            weniger. So wird $P$ auf dem ganzen Intervall eine Kontraktion,
+            während das mit der Maximumsnorm nur für $|J| \lt 1/L$ gelänge.</p>
+
+          <h2 id="picard-iteration">Die Picard-Iteration</h2>
+
+          <p>Der Beweis ist ein Verfahren: Man startet meist mit
+            $u_0 \equiv y_0$ und setzt
+            $$ u_{n+1}(t) = y_0 + \int_{t_0}^{t} f\bigl(s, u_n(s)\bigr)\,\mathrm ds . $$
+            Unter der globalen Lipschitz-Bedingung gibt es sogar eine
+            Fehlerschranke ohne gewichtete Norm. Ist
+            $|f(s, y_0)| \le M$ auf $J$, so zeigt man durch Induktion
+            $$ |u_{n+1}(t) - u_n(t)| \le \frac{M\,L^n\,|t - t_0|^{n+1}}{(n + 1)!} . $$
+            Für $n = 0$ ist das $|\int f(s, y_0)\,\mathrm ds| \le M|t - t_0|$; der
+            Schritt von $n$ nach $n + 1$ integriert die Schranke einmal und
+            multipliziert mit $L$. Die Summe der Schranken ist eine
+            Exponentialreihe, die Folge konvergiert also gleichmäßig auf $J$,
+            und der Fehler nach $n$ Schritten ist höchstens der Rest
+            dieser Reihe.</p>
+
+          <div class="alltag" data-symbole='{"A": "konstante Matrix", "x": "Zustandsvektor"}'>
+            <span class="titel">In der Physik: Iteration als Störungsrechnung</span>
+            <p>Dieselbe Idee steckt hinter der Bornschen Reihe der
+              Streutheorie und der Dyson-Reihe der Quantenmechanik: Man schreibt
+              die Gleichung als Integralgleichung, setzt die ungestörte Lösung
+              rechts ein und erhält die erste, zweite, dritte Ordnung der
+              Störungsrechnung. Für lineare Systeme $\dot x = Ax$ liefert die
+              Picard-Iteration genau die Teilsummen der Reihe für
+              $\mathrm e^{At}$
+              (<a href="lineare-systeme.html#matrixexponential">Lineare Systeme
+              und Matrixexponential</a>).</p>
+          </div>
+
+          <h2 id="maximal">Maximale Lösungen und Blow-up</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Fortsetzungssatz)</span>
+            <p>Sei $f$ stetig und lokal Lipschitz auf $D$. Dann hat das
+              Anfangswertproblem genau eine maximale Lösung
+              $u: (t_-, t_+) \to \mathbb R^d$, und ihr Graph verlässt für
+              $t \to t_+$ jede kompakte Menge $K \subseteq D$: Es gibt ein
+              $t_K \lt t_+$ mit $(t, u(t)) \notin K$ für $t \gt t_K$. Für
+              $t \to t_-$ gilt dasselbe. Ist $D = I \times \mathbb R^d$ und
+              $t_+ \lt \sup I$, so folgt $|u(t)| \to \infty$ für $t \to t_+$.</p>
+          </div>
+
+          <p>Beweisidee. Die maximale Lösung ist die Vereinigung aller
+            Lösungen; wegen der Eindeutigkeit passen sie zusammen. Bliebe der
+            Graph für alle $t$ nahe $t_+$ in einem Kompaktum $K$, so wäre
+            dort $|u'| \le \max_K |f|$, der Grenzwert $u(t_+)$ würde existieren,
+            der Punkt $(t_+, u(t_+))$ läge in $K \subseteq D$, und die lokale
+            Fassung würde die Lösung über $t_+$ hinaus fortsetzen. Ein
+            Widerspruch zur Maximalität. Dass der Graph $K$ sogar endgültig
+            verlässt, also nie mehr zurückkehrt, zeigt eine Verschärfung: Die
+            Existenzzeit aus dem Satz von Peano lässt sich für alle Startpunkte
+            nahe $K$ gleich groß wählen.</p>
+
+          <p>Daraus folgen Kriterien für globale Existenz. Wächst die rechte
+            Seite höchstens linear,
+            $|f(t, y)| \le a(t) + b(t)\,|y|$ mit stetigen $a, b \ge 0$, so gibt
+            Gronwall eine Schranke für $|u|$ auf jedem kompakten Teilintervall,
+            und die Lösung ist global. Das gilt insbesondere für lineare
+            Systeme $y' = A(t)\,y + b(t)$. Bei $y' = 1 + y^2$ wächst die rechte
+            Seite quadratisch, und die Lösung $\tan t$ endet bei $\pi/2$.</p>
+
+          <div class="alltag" data-symbole='{"m": "Masse", "x": "Ort", "V": "Potential", "V_0": "untere Schranke des Potentials", "E": "Gesamtenergie", "G": "Gravitationskonstante", "M": "Masse des Zentralkörpers", "r": "Abstand vom Zentrum"}'>
+            <span class="titel">In der Physik: Erhaltungssätze sichern die Zukunft</span>
+            <p>Für eine Bewegung $m\ddot x = -\nabla V(x)$ mit nach unten
+              beschränktem Potential $V \ge V_0$ gilt
+              $\tfrac12 m|\dot x|^2 \le E - V_0$. Die Geschwindigkeit bleibt
+              beschränkt, der Ort wächst höchstens linear, ein Blow-up ist
+              unmöglich: Die Bewegung existiert für alle Zeiten. Beim
+              Keplerproblem ist $V = -GMm/r$ nicht beschränkt; dort kann die
+              Lösung tatsächlich enden, beim Zusammenstoß im Zentrum, also am
+              Rand des Bereichs $r \gt 0$.</p>
+          </div>
+
+          <h2 id="stetige-abhaengigkeit">Stetige Abhängigkeit</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (stetige Abhängigkeit)</span>
+            <p>Sei $f: [t_0, T] \times \mathbb R^d \to \mathbb R^d$ stetig und
+              global Lipschitz mit Konstante $L$.</p>
+            <ol type="a">
+              <li>Lösen $u$ und $v$ die Gleichung $y' = f(t, y)$ mit den
+                Anfangswerten $y_0$ und $y_1$, so gilt
+                $$ \|u - v\|_\infty \le \mathrm e^{L(T - t_0)}\,|y_0 - y_1| . $$</li>
+              <li>Ist $g$ eine zweite rechte Seite mit
+                $\|f - g\|_\infty \lt \infty$ und lösen $u' = f(t, u)$,
+                $v' = g(t, v)$ dasselbe Anfangswertproblem, so gilt
+                $$ \|u - v\|_\infty \le (T - t_0)\,\mathrm e^{L(T - t_0)}\,\|f - g\|_\infty . $$</li>
+            </ol>
+          </div>
+
+          <p>Beweis von a): Die Integralgleichungen geben
+            $|u - v|(t) \le |y_0 - y_1| + L\int_{t_0}^{t} |u - v|\,\mathrm ds$, und
+            Gronwall liefert die Behauptung. Für b) schätzt man
+            $|f(s, u) - g(s, v)| \le |f(s, u) - f(s, v)| + \|f - g\|_\infty$ ab.
+            Teil b) rechtfertigt Modelle: Ein kleiner Fehler in der rechten
+            Seite, etwa ein vernachlässigter Reibungsterm, ändert die Lösung auf
+            einem festen Zeitintervall nur wenig.</p>
+
+          <p>Die Schranke ist ein schlimmster Fall. Wie schnell benachbarte
+            Bahnen tatsächlich auseinanderlaufen, misst der
+            <strong>Ljapunow-Exponent</strong>; bei regulärer Bewegung ist er
+            null (der Abstand wächst dann typisch nur wie eine Potenz von $t$),
+            bei chaotischer positiv. Beispiel 3 vergleicht beides am
+            Pendel.</p>
+
+          <h2 id="hoehere-ordnung">Gleichungen höherer Ordnung</h2>
+
+          <p>Eine explizite Gleichung
+            $y^{(n)} = F(t, y, y', \dots, y^{(n-1)})$ wird mit
+            $v = (y, y', \dots, y^{(n-1)})$ zum System
+            $$ v' = \bigl(v_2, \dots, v_n, F(t, v)\bigr), $$
+            und $y$ löst das Anfangswertproblem mit
+            $y^{(j)}(t_0) = y_j$ genau dann, wenn $v$ das System mit
+            $v(t_0) = (y_0, \dots, y_{n-1})$ löst. Ist $F$ Lipschitz mit
+            Konstante $L$, so ist die neue rechte Seite Lipschitz mit
+            Konstante höchstens $L + 1$ (in der Summennorm). Alle Sätze dieser
+            Seite gelten daher für Gleichungen höherer Ordnung, wenn man als
+            Anfangswerte die Ableitungen bis zur Ordnung $n - 1$ vorgibt.</p>
+
+          <div class="alltag" data-symbole='{"m": "Masse", "x": "Ort", "F": "Kraft", "r": "Abstand von der Kuppelspitze"}'>
+            <span class="titel">In der Physik: Newtons Gleichung und Nortons Kuppel</span>
+            <p>$m\ddot x = F(t, x, \dot x)$ ist für stetig differenzierbares $F$
+              eindeutig lösbar: Ort und Geschwindigkeit bestimmen die Bewegung.
+              Gibt es Kräfte, die nur stetig sind, kann das scheitern. Auf
+              Nortons Kuppel ist die Hangabtriebskraft proportional zu
+              $\sqrt r$ und bei $r = 0$ nicht Lipschitz (Beispiel 1, Aufgabe 6).
+              Reale Oberflächen sind glatter, und Quanteneffekte verwischen
+              die Spitze ohnehin.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"r": "Abstand von der Spitze längs der Oberfläche", "h": "Höhe unter der Spitze", "k": "Formkonstante der Kuppel", "g": "Fallbeschleunigung", "θ": "Neigungswinkel der Oberfläche", "c": "Vorfaktor des Ansatzes", "T": "Zeitpunkt des Losrollens"}'>
+            <h3>Beispiel 1: Nortons Kuppel</h3>
+            <p>Eine Kugel gleitet reibungsfrei auf einer drehsymmetrischen
+              Kuppel. $r$ ist der längs der Oberfläche gemessene Abstand von
+              der Spitze, und die Höhe unter der Spitze ist
+              $h(r) = \frac{2k}{3g}\,r^{3/2}$ mit
+              $k = 1{,}0\,\mathrm{m^{1/2}/s^2}$. Die Kugel liegt zur Zeit
+              $t = 0$ in Ruhe auf der Spitze.</p>
+            <p><strong>Gegeben:</strong> $h(r)$, $k$, $r(0) = 0$,
+              $\dot r(0) = 0$.
+              <strong>Gesucht:</strong> Bewegungsgleichung, alle Lösungen,
+              Energiekontrolle, Zeit bis $r = 1\,\mathrm m$ nach dem Losrollen,
+              die verletzte Voraussetzung.</p>
+            <ol>
+              <li>Hangabtriebskraft: Weil $r$ die Bogenlänge ist, ist die
+                Neigung $\sin\theta = \mathrm dh/\mathrm dr = \frac{k}{g}\sqrt r$
+                und die Bewegungsgleichung längs der Oberfläche (radial, ohne
+                Drehung um die Achse)
+                $$ \ddot r = g\,\frac{\mathrm dh}{\mathrm dr} = k\sqrt r . $$</li>
+              <li>Liegen bleiben: $r \equiv 0$ erfüllt die Gleichung und die
+                Anfangswerte.</li>
+              <li>Ansatz für eine zweite Lösung: $r = c\,(t - T)^4$ für $t \ge T$
+                und $r = 0$ davor. Dann ist $\ddot r = 12c\,(t - T)^2$ und
+                $k\sqrt r = k\sqrt c\,(t - T)^2$, also $12c = k\sqrt c$ und
+                $$ r(t) = \frac{k^2}{144}\,(t - T)^4 \quad (t \ge T) . $$
+                Bei $t = T$ sind $r$, $\dot r$ und $\ddot r$ null, die
+                zusammengesetzte Funktion ist zweimal stetig differenzierbar.
+                $T \ge 0$ ist beliebig.</li>
+              <li>Energie pro Masse:
+                $\dot r = \frac{k^2}{36}(t - T)^3$, also
+                $\tfrac12 \dot r^2 = \frac{k^4}{2592}(t - T)^6$, und der Höhenverlust
+                ist $g\,h = \frac{2k}{3}\,r^{3/2} = \frac{2k}{3} \cdot \frac{k^3}{1728}(t - T)^6 = \frac{k^4}{2592}(t - T)^6$.
+                Die Energie bleibt null, wie auf der Spitze.</li>
+              <li>Zeit bis $r = 1\,\mathrm m$:
+                $$ \begin{aligned} t - T &= \Bigl(\frac{144\,r}{k^2}\Bigr)^{1/4} \\ &= \Bigl(\frac{144 \cdot 1{,}0\,\mathrm m}{1{,}0\,\mathrm{m/s^4}}\Bigr)^{1/4} = 3{,}5\,\mathrm s . \end{aligned} $$</li>
+              <li>Als System für $(r, \dot r)$ ist die rechte Seite
+                $(\dot r, k\sqrt r)$. Sie ist stetig, aber bei $r = 0$ nicht
+                Lipschitz, denn $k\sqrt r / r \to \infty$. Peano gilt,
+                Picard-Lindelöf nicht.</li>
+            </ol>
+            <p>Einheitencheck: $k\sqrt r$ hat
+              $\mathrm{m^{1/2}/s^2} \cdot \mathrm{m^{1/2}} = \mathrm{m/s^2}$;
+              $k^2(t - T)^4$ hat $\mathrm{m/s^4} \cdot \mathrm{s^4} = \mathrm m$;
+              $h$ hat $\frac{\mathrm{m^{1/2}/s^2}}{\mathrm{m/s^2}}\,\mathrm{m^{3/2}} = \mathrm m$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Durch denselben
+              Anfangszustand gehen unendlich viele Bewegungen, die sich in
+              Startzeit und Richtung unterscheiden, alle mit erhaltener Energie.
+              Bei einer glatten Kuppel ($h \propto r^2$) wäre die Kraft
+              proportional zu $r$, also Lipschitz, und die Kugel bliebe für
+              immer liegen. Der Unterschied liegt allein in der unendlich großen
+              Krümmung an der Spitze, $h'' \propto r^{-1/2}$.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"x": "Auslenkung", "p": "Impuls pro Masse (Geschwindigkeit)", "A": "Drehmatrix des Oszillators", "ω": "Kreisfrequenz", "y": "Zustandsvektor (x, p)", "u": "Lösung (x(t), p(t))", "k": "Summationsindex"}'>
+            <h3>Beispiel 2: Picard-Iteration für den Oszillator</h3>
+            <p>Ein harmonischer Oszillator in Einheiten, in denen
+              $\omega = 1$ ist, wird aus der Auslenkung $1$ losgelassen:
+              $\dot x = p$, $\dot p = -x$, $x(0) = 1$, $p(0) = 0$.</p>
+            <p><strong>Gegeben:</strong> das System
+              $y' = Ay$ mit $y = (x, p)$ und
+              $A = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$,
+              $y(0) = (1, 0)$.
+              <strong>Gesucht:</strong> die ersten Picard-Näherungen, ihr
+              Grenzwert und die Zahl der Schritte für einen Fehler unter
+              $10^{-3}$ bis zur Viertelperiode $t = \pi/2$.</p>
+            <ol>
+              <li>Lipschitz: $|Ay_1 - Ay_2| = |y_1 - y_2|$ in der euklidischen
+                Norm, denn $A$ ist eine Drehung um $90^\circ$. Also $L = 1$ und
+                eine eindeutige Lösung für alle $t$.</li>
+              <li>$u_0 = (1, 0)$.
+                $u_1(t) = (1, 0) + \int_0^t A\,(1, 0)\,\mathrm ds = (1, -t)$.</li>
+              <li>$u_2(t) = (1, 0) + \int_0^t (-s, -1)\,\mathrm ds = \bigl(1 - \tfrac{t^2}{2}, -t\bigr)$.</li>
+              <li>$u_3(t) = \bigl(1 - \tfrac{t^2}{2}, -t + \tfrac{t^3}{6}\bigr)$,
+                $u_4(t) = \bigl(1 - \tfrac{t^2}{2} + \tfrac{t^4}{24}, -t + \tfrac{t^3}{6}\bigr)$.
+                Allgemein ist $u_n(t) = \sum_{k=0}^{n} \frac{(tA)^k}{k!}\,y_0$.</li>
+              <li>Grenzwert: Die Reihen sind die Taylorreihen von $\cos t$ und
+                $-\sin t$, also $x(t) = \cos t$, $p(t) = -\sin t$.</li>
+              <li>Fehler: Wegen $|A^k y_0| = 1$ ist
+                $$ |u(t) - u_n(t)| \le \sum_{k = n + 1}^{\infty} \frac{t^k}{k!} . $$
+                Bei $t = \pi/2$ ergibt das $1{,}1 \cdot 10^{-3}$ für $n = 7$ und
+                $1{,}9 \cdot 10^{-4}$ für $n = 8$. Man braucht $8$ Schritte.</li>
+            </ol>
+            <p>Einheitencheck: entfällt, in diesen Einheiten sind $t$, $x$ und
+              $p$ dimensionslos ($t$ steht für $\omega t$).</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Iteration baut
+              Kosinus und Sinus Glied für Glied auf. Für längere Zeiten braucht
+              sie mehr Schritte, konvergiert aber für jedes $t$, wie der globale
+              Satz verspricht. Die allgemeine Form
+              $\sum (tA)^k/k!$ ist die Reihe des Matrixexponentials.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"φ": "Auslenkwinkel", "ω_0": "Eigenkreisfrequenz √(g/l)", "g": "Fallbeschleunigung", "l": "Pendellänge", "y": "Zustand (φ, φ̇/ω₀)", "z": "zweiter Zustand", "u": "Bahn mit Start bei 30°", "v": "Bahn mit Start bei 31°"}'>
+            <h3>Beispiel 3: Wie schnell laufen Pendelbahnen auseinander?</h3>
+            <p>Ein Pendel der Länge $l = 1{,}0\,\mathrm m$ wird einmal bei
+              $30^\circ$, einmal bei $31^\circ$ aus der Ruhe losgelassen. Wie
+              weit liegen die Bahnen nach $10\,\mathrm s$ auseinander, nach der
+              Gronwall-Schranke und in Wirklichkeit?</p>
+            <p><strong>Gegeben:</strong> $\ddot\varphi = -\omega_0^2 \sin\varphi$,
+              $\omega_0 = \sqrt{g/l}$, $\varphi(0) = 30^\circ$ bzw. $31^\circ$,
+              $\dot\varphi(0) = 0$.
+              <strong>Gesucht:</strong> Lipschitz-Konstante, Schranke für den
+              Abstand nach $10\,\mathrm s$, tatsächlicher Abstand.</p>
+            <ol>
+              <li>Zustand $y = (\varphi, \dot\varphi/\omega_0)$, beide Komponenten
+                im Bogenmaß. Dann ist
+                $$ y' = \omega_0\,\bigl(y_2, -\sin y_1\bigr) . $$</li>
+              <li>Lipschitz: Wegen $|\sin a - \sin b| \le |a - b|$ ist
+                $|f(y) - f(z)| \le \omega_0\,|y - z|$ (euklidisch), also
+                $L = \omega_0 = \sqrt{9{,}81}\,\mathrm{s^{-1}} = 3{,}13\,\mathrm{s^{-1}}$.</li>
+              <li>Gronwall: Mit $|y_0 - y_1| = 1^\circ$ ist
+                $$ |u(t) - v(t)| \le \mathrm e^{3{,}13 \cdot 10} \cdot 1^\circ = 4 \cdot 10^{13} \cdot 1^\circ . $$
+                Die Schranke ist wertlos.</li>
+              <li>Tatsächlich (numerisch gerechnet): Der Abstand im Zustandsraum
+                bleibt bis $10\,\mathrm s$ unter $1{,}5^\circ$. Startet man bei
+                $90^\circ$ und $91^\circ$, wächst er bis $10\,\mathrm s$ auf etwa
+                $10^\circ$, weil die Periode mit der Amplitude zunimmt und die
+                beiden Pendel aus dem Takt geraten.</li>
+            </ol>
+            <p>Einheitencheck: $L\,t = 3{,}13\,\mathrm{s^{-1}} \cdot 10\,\mathrm s$
+              ist dimensionslos, wie es im Exponenten sein muss.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Gronwall rechnet mit
+              dem schlimmsten Fall, dass sich jede Abweichung in jedem Augenblick
+              mit der vollen Rate $L$ vergrößert. Beim Pendel drehen sich die
+              Abweichungen aber im Phasenraum mit; sie wachsen nur durch den
+              Gangunterschied, also linear in $t$. Exponentiell wachsen sie nur
+              in der Nähe des instabilen Gleichgewichts oben oder in
+              chaotischen Systemen wie dem Doppelpendel.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Gib bei Existenz- und Eindeutigkeitsfragen immer an, welche
+            Voraussetzung du prüfst, und auf welchem Bereich.</p>
+
+          <div class="aufgabe" data-symbole='{"f": "rechte Seite"}'>
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Sind die folgenden Funktionen $f(y)$ auf $\mathbb R$ global
+              Lipschitz, nur lokal Lipschitz oder nicht einmal das? Gib, wo
+              möglich, eine Lipschitz-Konstante an.</p>
+            <ol type="a">
+              <li>$f(y) = 3\sin y$</li>
+              <li>$f(y) = y^3$</li>
+              <li>$f(y) = |y - 1|$</li>
+              <li>$f(y) = \sqrt[3]{y}$</li>
+              <li>$f(t, y) = t\,y$ auf $[0, 2] \times \mathbb R$ bzw. auf
+                $\mathbb R \times \mathbb R$</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Global, $L = 3$, denn $|f'| = |3\cos y| \le 3$.</li>
+                <li>Lokal ($f' = 3y^2$ stetig), aber nicht global, weil $f'$
+                  unbeschränkt ist.</li>
+                <li>Global mit $L = 1$ (Dreiecksungleichung), obwohl bei $y = 1$
+                  nicht differenzierbar.</li>
+                <li>Bei $y = 0$ nicht einmal lokal: $|f(y) - f(0)|/|y| = |y|^{-2/3} \to \infty$.
+                  Außerhalb jeder Umgebung von $0$ ist $f$ lokal Lipschitz.</li>
+                <li>Auf $[0, 2] \times \mathbb R$ global mit $L = 2$; auf
+                  $\mathbb R \times \mathbb R$ nur lokal, denn die Konstante muss
+                  für alle $t$ gelten. Der globale Satz greift trotzdem auf jedem
+                  kompakten Zeitintervall, die Lösungen
+                  $y_0\,\mathrm e^{t^2/2}$ existieren für alle $t$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"τ": "Zeitkonstante RC", "R": "Widerstand", "C": "Kapazität", "y": "Kondensatorspannung in Einheiten der Batteriespannung", "k": "Summationsindex"}'>
+            <h3>Aufgabe 2: Einen Kondensator iterativ laden
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>In Einheiten von $\tau = RC$ und der Batteriespannung lautet die
+              Gleichung für die Kondensatorspannung $y' = 1 - y$, $y(0) = 0$.</p>
+            <ol type="a">
+              <li>Berechne die Picard-Näherungen $u_1$ bis $u_4$ mit
+                $u_0 \equiv 0$.</li>
+              <li>Gegen welche Funktion konvergieren sie? Prüfe mit der
+                Variation der Konstanten.</li>
+              <li>Wie groß ist der Fehler von $u_4$ bei $t = 1$?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$u_1 = \int_0^t 1\,\mathrm ds = t$;
+                  $u_2 = \int_0^t (1 - s)\,\mathrm ds = t - \tfrac{t^2}{2}$;
+                  $u_3 = t - \tfrac{t^2}{2} + \tfrac{t^3}{6}$;
+                  $u_4 = t - \tfrac{t^2}{2} + \tfrac{t^3}{6} - \tfrac{t^4}{24}$.</li>
+                <li>$u_n = \sum_{k=1}^{n} (-1)^{k+1} t^k/k! \to 1 - \mathrm e^{-t}$.
+                  Duhamel mit $a = -1$, $b = 1$:
+                  $y = \int_0^t \mathrm e^{-(t - s)}\,\mathrm ds = 1 - \mathrm e^{-t}$.</li>
+                <li>$u_4(1) = 1 - 0{,}5 + 0{,}1667 - 0{,}0417 = 0{,}6250$, exakt
+                  $1 - \mathrm e^{-1} = 0{,}6321$. Fehler $0{,}0071$, passend zur
+                  Schranke $\sum_{k \ge 5} 1/k! = 0{,}0099$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"a": "Ende der Ruhephase", "b": "Beginn der Ruhephase"}'>
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Betrachte $y' = 3\,|y|^{2/3}$.</p>
+            <ol type="a">
+              <li>Zeige, dass für $y(0) = 0$ jede Funktion
+                $$ y(t) = \begin{cases} (t - b)^3, & t \lt b, \\ 0, & b \le t \le a, \\ (t - a)^3, & t \gt a, \end{cases} $$
+                mit $b \le 0 \le a$ eine Lösung auf $\mathbb R$ ist.</li>
+              <li>Welche Voraussetzung von Picard-Lindelöf ist verletzt, welche
+                von Peano erfüllt?</li>
+              <li>Nun sei $y(0) = 1$. Auf welchem Intervall ist die Lösung
+                eindeutig, und wie sieht sie dort aus?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Für $t \gt a$: $y' = 3(t - a)^2 = 3\,|(t - a)^3|^{2/3}$. Für
+                  $t \lt b$ ebenso, mit $|(t - b)^3|^{2/3} = (t - b)^2$. Auf
+                  $[b, a]$ sind beide Seiten null. An den Nahtstellen sind $y$ und
+                  $y'$ null von beiden Seiten, $y$ ist also stetig
+                  differenzierbar.</li>
+                <li>$f(y) = 3|y|^{2/3}$ ist stetig (Peano erfüllt), aber bei
+                  $y = 0$ nicht Lipschitz:
+                  $f(y)/|y| = 3|y|^{-1/3} \to \infty$.</li>
+                <li>Solange $y \gt 0$ ist, ist $f$ dort stetig differenzierbar
+                  und die Lösung eindeutig: Trennung der Variablen gibt
+                  $y^{1/3} = t + 1$, also $y = (t + 1)^3$ für $t \gt -1$. Bei
+                  $t = -1$ erreicht sie null; rückwärts kann sie dort beliebig
+                  lange verweilen und dann als $(t - b)^3$ mit $b \le -1$ ins
+                  Negative laufen. Eindeutig ist sie auf $(-1, \infty)$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"φ": "Auslenkwinkel", "ω_0": "Eigenkreisfrequenz", "γ": "Dämpfungskonstante", "w": "Winkelgeschwindigkeit φ̇", "E": "Energie pro Trägheitsmoment", "y": "Zustand (φ, w)", "z": "zweiter Zustand"}'>
+            <h3>Aufgabe 4: Das gedämpfte Pendel lebt ewig
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Für das gedämpfte Pendel gilt
+              $\ddot\varphi = -\omega_0^2 \sin\varphi - \gamma\dot\varphi$ mit
+              $\omega_0, \gamma \gt 0$.</p>
+            <ol type="a">
+              <li>Schreibe die Gleichung als System erster Ordnung und zeige,
+                dass die rechte Seite global Lipschitz ist. Was folgt daraus?</li>
+              <li>Zeige ohne den globalen Satz, nur mit dem Fortsetzungssatz,
+                dass jede Lösung für alle $t \ge 0$ existiert. Benutze
+                $E = \tfrac12\dot\varphi^2 + \omega_0^2(1 - \cos\varphi)$.</li>
+              <li>Warum können sich zwei Bahnen in der
+                $(\varphi, \dot\varphi)$-Ebene nicht schneiden?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$y = (\varphi, w)$ mit $w = \dot\varphi$:
+                  $y' = f(y) = (w, -\omega_0^2\sin\varphi - \gamma w)$. Mit
+                  $|\sin a - \sin b| \le |a - b|$ ist in der Summennorm
+                  $|f(y) - f(z)| \le (1 + \omega_0^2 + \gamma)\,|y - z|$. Nach dem
+                  globalen Satz gibt es genau eine Lösung, definiert für alle
+                  $t \in \mathbb R$.</li>
+                <li>$\dot E = \dot\varphi\,\ddot\varphi + \omega_0^2\sin\varphi\,\dot\varphi = -\gamma\dot\varphi^2 \le 0$.
+                  Also $\tfrac12\dot\varphi^2 \le E(0)$ für $t \ge 0$, die
+                  Geschwindigkeit ist beschränkt und
+                  $|\varphi(t)| \le |\varphi(0)| + \sqrt{2E(0)}\,t$. Auf jedem
+                  Intervall $[0, t^*]$ bleibt die Lösung in einem Kompaktum, nach
+                  dem Fortsetzungssatz ist also $t_+ = \infty$.</li>
+                <li>Das System ist autonom. Ginge eine Bahn zu verschiedenen
+                  Zeiten durch denselben Punkt wie eine andere, so wäre die
+                  zeitverschobene zweite Lösung eine Lösung durch denselben
+                  Anfangswert; nach der Eindeutigkeit sind dann beide Bahnen
+                  gleich.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"b": "halbe Höhe des Zylinders", "T_0": "halbe Länge des Zylinders in der Zeit", "M": "größte Steigung im Zylinder"}'>
+            <h3>Aufgabe 5: Wie weit trägt der lokale Satz?
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Betrachte $y' = 1 + y^2$, $y(0) = 0$.</p>
+            <ol type="a">
+              <li>Wende das Existenzintervall aus dem Satz von Peano mit dem
+                Zylinder $[0, T_0] \times [-b, b]$ an. Welches $b$ liefert die
+                längste garantierte Zeit, und wie lang ist sie?</li>
+              <li>Vergleiche mit dem tatsächlichen maximalen Intervall.</li>
+              <li>Berechne die Picard-Näherungen $u_1, u_2, u_3$ ($u_0 \equiv 0$)
+                und vergleiche mit der Taylorreihe von $\tan t$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$M = 1 + b^2$, also $T = \min\{T_0, b/(1 + b^2)\}$. Mit
+                  großem $T_0$ ist $b/(1 + b^2)$ zu maximieren: Ableitung
+                  $(1 - b^2)/(1 + b^2)^2 = 0$ bei $b = 1$, also
+                  $T = 1/2$.</li>
+                <li>Die Lösung ist $\tan t$ auf $(-\pi/2, \pi/2)$, also bis
+                  $1{,}571$. Der Satz garantiert weniger als ein Drittel davon;
+                  er rechnet nur mit der größten Steigung im Zylinder.</li>
+                <li>$u_1 = t$, $u_2 = \int_0^t (1 + s^2)\,\mathrm ds = t + \tfrac{t^3}{3}$,
+                  $$ \begin{aligned} u_3 &= \int_0^t \Bigl(1 + \bigl(s + \tfrac{s^3}{3}\bigr)^2\Bigr)\mathrm ds \\ &= t + \frac{t^3}{3} + \frac{2t^5}{15} + \frac{t^7}{63} . \end{aligned} $$
+                  $\tan t = t + \tfrac{t^3}{3} + \tfrac{2t^5}{15} + \tfrac{17t^7}{315} + \dots$:
+                  $u_3$ stimmt bis $t^5$, der Koeffizient von $t^7$ ist noch
+                  zu klein ($\tfrac{5}{315}$ statt $\tfrac{17}{315}$). Jeder Schritt
+                  macht mindestens ein weiteres Glied richtig.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"m": "Masse", "c": "Stärke des Hügels", "α": "Exponent der Hügelform", "V": "Potential", "x": "Ort", "A": "Vorfaktor des Ansatzes", "p": "Exponent des Ansatzes", "T": "Zeitpunkt des Losrollens", "κ": "Konstante cα/m", "ε": "Startabstand von der Spitze", "μ": "Mikro (10⁻⁶)", "k": "Formkonstante der Kuppel aus Beispiel 1"}'>
+            <h3>Aufgabe 6: Spitze Hügel und glatte Hügel
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein Teilchen der Masse $m$ bewegt sich in einer Dimension im
+              Potential $V(x) = -c\,|x|^\alpha$ mit $c \gt 0$, $\alpha \gt 1$.
+              Es ruht zur Zeit $0$ bei $x = 0$.</p>
+            <ol type="a">
+              <li>Für welche $\alpha$ ist die Lösung nach Picard-Lindelöf
+                eindeutig?</li>
+              <li>Für $1 \lt \alpha \lt 2$: Bestimme eine Lösung der Form
+                $x = A\,t^p$ für $t \ge 0$ mit $A \gt 0$. Prüfe für
+                $\alpha = 3/2$ das Ergebnis aus Beispiel 1.</li>
+              <li>Für $\alpha = 2$ und $2c/m = 1{,}0\,\mathrm{s^{-2}}$: Das
+                Teilchen startet in Ruhe bei $\varepsilon = 1{,}0\,\mu\mathrm m$.
+                Wann ist es $1{,}0\,\mathrm m$ entfernt?</li>
+            </ol>
+            <p><em>Zum Nachdenken:</em> Was unterscheidet „startet bei
+              $\varepsilon$“ physikalisch von „startet bei $0$“?</p>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$m\ddot x = -V'(x) = c\alpha\,|x|^{\alpha - 1}\operatorname{sgn} x$.
+                  Diese Kraft ist bei $0$ genau dann Lipschitz, wenn
+                  $\alpha - 1 \ge 1$, also $\alpha \ge 2$. Für $\alpha \ge 2$ ist
+                  $x \equiv 0$ die einzige Lösung.</li>
+                <li>Mit $\kappa = c\alpha/m$ und $x = At^p$:
+                  $p(p - 1)A\,t^{p - 2} = \kappa A^{\alpha - 1} t^{p(\alpha - 1)}$.
+                  Gleiche Exponenten: $p - 2 = p(\alpha - 1)$, also
+                  $p = \frac{2}{2 - \alpha}$, und
+                  $A^{2 - \alpha} = \frac{\kappa}{p(p - 1)}$. Für $\alpha = 3/2$ ist
+                  $p = 4$, $p(p - 1) = 12$ und $A^{1/2} = \kappa/12$, also
+                  $A = \kappa^2/144$; mit $\kappa = k$ ist das Beispiel 1. Mit
+                  $x = 0$ für $t \lt T$ und $A(t - T)^p$ danach gibt es wieder eine
+                  Schar.</li>
+                <li>$\ddot x = x$ (in $\mathrm s^{-2}$), $x(0) = \varepsilon$,
+                  $\dot x(0) = 0$: $x = \varepsilon\cosh t$. Aus
+                  $\cosh t = 10^6$ folgt
+                  $t = \operatorname{arcosh} 10^6 = \ln(2 \cdot 10^6) = 14{,}5\,\mathrm s$.</li>
+              </ol>
+              <p>Zum Nachdenken: Beim glatten Hügel braucht jede Abweichung
+                $\varepsilon \gt 0$ eine Zeit $\approx \ln(2/\varepsilon)$, und bei
+                $\varepsilon = 0$ wird diese Zeit unendlich: Das Teilchen bleibt
+                liegen, eindeutig. Beim spitzen Hügel ist die Fluchtzeit auch für
+                $\varepsilon \to 0$ endlich, und genau dadurch kann das Teilchen
+                aus der exakten Ruhe heraus „irgendwann“ losrollen.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eigenwerte und Diagonalisierung</title>
+  <meta name="description" content="Eigenwerte und Eigenvektoren anschaulich und exakt: Richtungen, die eine Matrix nur streckt, charakteristisches Polynom, Spur und Determinante, Diagonalisierung, Vielfachheiten, komplexe Eigenwerte, Matrixexponential, vertauschbare Matrizen und Cayley-Hamilton, mit Normalschwingungen, Ammoniak-Molekül und Quantenmechanik.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/eigenwerte.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "A": "quadratische Matrix",
+    "B": "quadratische Matrix",
+    "S": "Matrix aus Eigenvektoren (Basiswechsel)",
+    "D": "Diagonalmatrix der Eigenwerte",
+    "E": "Einheitsmatrix",
+    "E_n": "n×n-Einheitsmatrix",
+    "E_2": "2×2-Einheitsmatrix",
+    "F": "lineare Abbildung V → V (Endomorphismus)",
+    "G": "lineare Abbildung V → V",
+    "V": "Vektorraum",
+    "W": "Untervektorraum",
+    "K": "Körper der Skalare (meist ℝ oder ℂ)",
+    "v": "Eigenvektor",
+    "v_i": "i-ter Eigenvektor",
+    "v_1": "erster Eigenvektor",
+    "v_2": "zweiter Eigenvektor",
+    "v_m": "m-ter Eigenvektor",
+    "v_n": "n-ter Eigenvektor",
+    "x": "Vektor (Zustand des Systems)",
+    "x_1": "Auslenkung des ersten Pendels bzw. Körpers",
+    "x_2": "Auslenkung des zweiten Pendels bzw. Körpers",
+    "x_0": "Anfangszustand",
+    "y": "Koordinaten in der Eigenbasis",
+    "y_i": "i-te Koordinate in der Eigenbasis",
+    "λ": "Eigenwert",
+    "λ_i": "i-ter Eigenwert",
+    "λ_1": "erster Eigenwert",
+    "λ_2": "zweiter Eigenwert",
+    "λ_k": "k-ter Eigenwert",
+    "λ_m": "m-ter Eigenwert",
+    "λ_n": "n-ter Eigenwert",
+    "μ": "Eigenwert",
+    "α": "Drehwinkel",
+    "c_i": "Koeffizient",
+    "c_k": "Koeffizient",
+    "c_0": "absoluter Koeffizient des Polynoms",
+    "c_1": "Koeffizient",
+    "c_n−1": "Koeffizient vor tⁿ⁻¹",
+    "c_2": "Koeffizient",
+    "c_m": "Koeffizient",
+    "a_11": "Diagonaleintrag oben links",
+    "a_nn": "letzter Diagonaleintrag",
+    "J": "Jordan-Block",
+    "L": "Bahndrehimpuls",
+    "L_x": "x-Komponente des Bahndrehimpulses",
+    "L_z": "z-Komponente des Bahndrehimpulses",
+    "l": "Drehimpulsquantenzahl",
+    "M": "Minimalpolynom",
+    "M_J": "Minimalpolynom des Jordan-Blocks",
+    "g": "Restfaktor mit g(λ) ≠ 0",
+    "e": "Eulersche Zahl",
+    "π": "Kreiszahl",
+    "p_A": "charakteristisches Polynom von A",
+    "p_F": "charakteristisches Polynom von F",
+    "p": "Polynom",
+    "M_F": "Minimalpolynom von F",
+    "t": "Unbestimmte des Polynoms bzw. Zeit",
+    "n": "Größe der Matrix (Dimension)",
+    "m": "Anzahl bzw. Masse",
+    "k": "Exponent bzw. Index",
+    "r": "algebraische Vielfachheit",
+    "s": "geometrische Vielfachheit",
+    "i": "Index bzw. imaginäre Einheit",
+    "j": "Index",
+    "a_ij": "Eintrag von A in Zeile i, Spalte j",
+    "a_ii": "Diagonaleintrag von A",
+    "b_ji": "Eintrag von B",
+    "ω": "Kreisfrequenz",
+    "K_ij": "Kopplungsmatrix (Federkonstanten durch Massen)",
+    "H": "Hamilton-Operator bzw. -Matrix",
+    "σ_x": "erste Pauli-Matrix",
+    "σ_y": "zweite Pauli-Matrix",
+    "σ_z": "dritte Pauli-Matrix",
+    "γ": "Abklingkonstante",
+    "ω_0": "Eigenkreisfrequenz ohne Dämpfung"
+  }
+  </script>
+</head>
+<body data-thema="eigenwerte">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Eigenwerte und Diagonalisierung</h1>
+        <p class="untertitel">Welche Richtungen eine Matrix nur streckt: Daraus
+          folgen die Eigenschwingungen eines Moleküls, die Energieniveaus der
+          Quantenmechanik und die Achsen, um die ein Körper ruhig rotiert.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Zwei gleiche Pendel hängen nebeneinander, verbunden durch eine
+            weiche Feder. Stößt du eines an, wandert die Bewegung hinüber: Das
+            erste kommt zur Ruhe, während das zweite immer weiter ausschlägt,
+            dann kehrt sich das Spiel um. Jede Auslenkung zieht über die Feder
+            an der anderen, die beiden Bewegungsgleichungen hängen aneinander.
+            Es gibt aber zwei besondere Arten, die Pendel loszulassen: beide
+            gleich weit zur selben Seite oder gleich weit zu entgegengesetzten
+            Seiten. Dann schwingen beide mit einer einzigen Frequenz, ohne dass
+            je Energie hin und her wandert (Abb. 1). Jede andere Bewegung ist
+            eine Überlagerung dieser zwei. Solche besonderen Zustände findet
+            man mit <strong>Eigenvektoren</strong>, und ihre Frequenzen stecken
+            in den <strong>Eigenwerten</strong>.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 250" role="img" aria-label="Zwei Bilder mit je zwei Pendeln, die durch eine Feder verbunden sind. Links sind beide Pendel gleich weit nach rechts ausgelenkt, rechts sind sie gleich weit in entgegengesetzte Richtungen ausgelenkt.">
+<defs><marker id="pfeil-abb1-blau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="achse" x1="45" y1="40" x2="225" y2="40"/>
+<line class="achse" x1="50" y1="40" x2="58" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="68" y1="40" x2="76" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="86" y1="40" x2="94" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="104" y1="40" x2="112" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="122" y1="40" x2="130" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="140" y1="40" x2="148" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="158" y1="40" x2="166" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="176" y1="40" x2="184" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="194" y1="40" x2="202" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="212" y1="40" x2="220" y2="32" style="stroke-width:1"/>
+<line class="hilfslinie" x1="80" y1="40" x2="80" y2="187"/>
+<line class="kurve duenn" x1="80" y1="40" x2="110.4" y2="171.5"/>
+<line class="hilfslinie" x1="190" y1="40" x2="190" y2="187"/>
+<line class="kurve duenn" x1="190" y1="40" x2="220.4" y2="171.5"/>
+<polyline class="kurve kupfer duenn" fill="none" points="95.2,105.8 111.7,105.8 116.5,110.8 126.1,100.8 135.7,110.8 145.4,100.8 155,110.8 164.6,100.8 174.2,110.8 183.9,100.8 188.7,105.8 205.2,105.8"/>
+<circle class="flaeche" cx="110.4" cy="171.5" r="11" style="opacity:1"/>
+<circle class="kurve duenn" fill="none" cx="110.4" cy="171.5" r="11"/>
+<path class="kurve blau" d="M80 195.5L114 195.5" marker-end="url(#pfeil-abb1-blau)"/>
+<circle class="flaeche" cx="220.4" cy="171.5" r="11" style="opacity:1"/>
+<circle class="kurve duenn" fill="none" cx="220.4" cy="171.5" r="11"/>
+<path class="kurve blau" d="M190 195.5L224 195.5" marker-end="url(#pfeil-abb1-blau)"/>
+<text class="halo" x="135" y="233" text-anchor="middle">gleichsinnig</text>
+<text class="klein blau" x="135" y="251" text-anchor="middle">Eigenvektor (1, 1), langsam</text>
+<line class="achse" x1="305" y1="40" x2="485" y2="40"/>
+<line class="achse" x1="310" y1="40" x2="318" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="328" y1="40" x2="336" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="346" y1="40" x2="354" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="364" y1="40" x2="372" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="382" y1="40" x2="390" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="400" y1="40" x2="408" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="418" y1="40" x2="426" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="436" y1="40" x2="444" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="454" y1="40" x2="462" y2="32" style="stroke-width:1"/>
+<line class="achse" x1="472" y1="40" x2="480" y2="32" style="stroke-width:1"/>
+<line class="hilfslinie" x1="340" y1="40" x2="340" y2="187"/>
+<line class="kurve duenn" x1="340" y1="40" x2="309.6" y2="171.5"/>
+<line class="hilfslinie" x1="450" y1="40" x2="450" y2="187"/>
+<line class="kurve duenn" x1="450" y1="40" x2="480.4" y2="171.5"/>
+<polyline class="kurve kupfer duenn" fill="none" points="324.8,105.8 345.9,105.8 352,110.8 364.3,100.8 376.6,110.8 388.9,100.8 401.1,110.8 413.4,100.8 425.7,110.8 438,100.8 444.1,105.8 465.2,105.8"/>
+<circle class="flaeche" cx="309.6" cy="171.5" r="11" style="opacity:1"/>
+<circle class="kurve duenn" fill="none" cx="309.6" cy="171.5" r="11"/>
+<path class="kurve blau" d="M340 195.5L306 195.5" marker-end="url(#pfeil-abb1-blau)"/>
+<circle class="flaeche" cx="480.4" cy="171.5" r="11" style="opacity:1"/>
+<circle class="kurve duenn" fill="none" cx="480.4" cy="171.5" r="11"/>
+<path class="kurve blau" d="M450 195.5L484 195.5" marker-end="url(#pfeil-abb1-blau)"/>
+<text class="halo" x="395" y="233" text-anchor="middle">gegensinnig</text>
+<text class="klein blau" x="395" y="251" text-anchor="middle">Eigenvektor (1, −1), schneller</text>
+</svg>
+<figcaption>Abb. 1: Die beiden Eigenschwingungen gekoppelter Pendel.
+              Links schwingen beide gleichsinnig, die Feder bleibt entspannt und
+              die Frequenz ist die eines einzelnen Pendels. Rechts schwingen sie
+              gegensinnig, die Feder wird gedehnt und gestaucht, die Frequenz
+              ist höher. Als Vektoren der Auslenkungen sind das die
+              Eigenvektoren $(1, 1)$ und $(1, -1)$.</figcaption>
+          </figure>
+
+          <h2 id="richtungen">Richtungen, die nur gestreckt werden</h2>
+
+          <p>Eine Matrix $A$ macht aus einem Vektor $x$ einen neuen Vektor
+            $Ax$. Meist zeigt $Ax$ in eine andere Richtung als $x$, die Matrix
+            dreht und verzerrt. Für manche Richtungen aber tut sie nichts
+            anderes als strecken: $Ax$ liegt auf derselben Geraden wie $x$.
+            Ein solcher Vektor heißt Eigenvektor, der Streckfaktor $\lambda$
+            Eigenwert. Ist $\lambda$ größer als $1$, wird der Vektor länger,
+            zwischen $0$ und $1$ kürzer; ein negatives $\lambda$ klappt ihn
+            zusätzlich um. Mit $v$ ist auch jedes Vielfache $2v$ oder $-v$ ein
+            Eigenvektor, gemeint ist also eigentlich eine Richtung.</p>
+
+          <p>Bei den Pendeln fasst man beide Auslenkungen zu einem Vektor
+            zusammen. Die Matrix gibt an, welche Rückstellkraft auf jedes Pendel
+            wirkt. Ist die Auslenkung ein Eigenvektor, dann ist die Kraft auf
+            jedes Pendel proportional zu seiner eigenen Auslenkung, und zwar
+            mit demselben Faktor. Jedes Pendel verhält sich dann so, als hinge
+            es allein an einer Feder dieser Stärke, und beide schwingen im
+            Gleichtakt weiter. Probier im Bild aus, welche Richtungen eine
+            Matrix nur streckt.</p>
+
+          <figure class="interaktiv" data-modell="eigenrichtung">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Der blaue Pfeil ist ein Vektor $x$ der Länge $1$, der
+              rote sein Bild $Ax$. Die gestrichelte Linie ist der Einheitskreis,
+              die dünne rote Kurve sein Bild. Drehe $x$, bis beide Pfeile auf
+              einer Geraden liegen: Dann ist $x$ ein Eigenvektor. Vergleiche
+              die Matrizen. Bei der Scherung findest du nur eine Richtung, bei
+              der Drehung gar keine.</figcaption>
+          </figure>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ A v = \lambda v, \qquad v \neq 0 $$
+              <p><strong>Eigenwertgleichung.</strong> Die Matrix bildet den
+                Vektor $v$ auf ein Vielfaches von sich selbst ab. $v$ heißt
+                Eigenvektor, die Zahl $\lambda$ Eigenwert.</p>
+            </div>
+          </div>
+
+          <h2 id="finden">Wie man Eigenwerte findet</h2>
+
+          <p>In der Ebene kann man suchen, bei einem Molekül mit vielen Atomen
+            nicht. Dort hilft eine Umformung: $Av = \lambda v$ heißt dasselbe
+            wie $(A - \lambda E)v = 0$, mit der Einheitsmatrix $E$. Gesucht ist
+            ein Vektor $v$, der nicht null ist und trotzdem auf null abgebildet
+            wird. Das gelingt nur, wenn die Matrix $A - \lambda E$ den Raum
+            zusammenquetscht, und genau dann ist ihre
+            <a href="determinanten.html#null">Determinante</a> null. Die
+            Determinante hängt von $\lambda$ ab, sie ist ein Polynom vom Grad
+            $n$, das <strong>charakteristische Polynom</strong>. Seine
+            Nullstellen sind die Eigenwerte, und ein Polynom vom Grad $n$ hat
+            höchstens $n$ davon. Kennt man einen Eigenwert, ist der Rest ein
+            <a href="gleichungssysteme.html#struktur">lineares
+            Gleichungssystem</a>: Man sucht alle Lösungen von
+            $(A - \lambda E)v = 0$.</p>
+
+          <p>Zwei Proben gibt es umsonst. Die Summe aller Eigenwerte ist die
+            Summe der Diagonaleinträge, die <strong>Spur</strong>. Das Produkt
+            aller Eigenwerte ist die Determinante. Eine Matrix mit Eigenwert
+            $0$ ist deshalb nicht umkehrbar: Sie quetscht die zugehörige
+            Richtung auf null.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ p_A(\lambda) = \det(\lambda E - A) = 0 $$
+              <p><strong>Charakteristische Gleichung.</strong> Ihre Lösungen
+                sind die Eigenwerte. Für eine $n \times n$-Matrix ist links ein
+                Polynom vom Grad $n$.</p>
+            </div>
+            <div class="formel-zeile">
+              $$ \begin{gathered} \lambda_1 + \dots + \lambda_n = \operatorname{tr} A \\ \lambda_1 \cdots \lambda_n = \det A \end{gathered} $$
+              <p><strong>Spur und Determinante.</strong> Die Eigenwerte
+                addieren sich zur Spur und multiplizieren sich zur
+                Determinante, eine schnelle Kontrolle jeder Rechnung.</p>
+            </div>
+          </div>
+
+          <h2 id="diagonal">In der Eigenbasis wird alles einfach</h2>
+
+          <p>Findet man in $n$ Dimensionen $n$ unabhängige Eigenvektoren, kann
+            man jeden Vektor aus ihnen zusammensetzen. In diesen Koordinaten
+            wirkt die Matrix auf jede Koordinate einzeln: Sie multipliziert
+            die erste mit $\lambda_1$, die zweite mit $\lambda_2$ und so weiter.
+            Die Matrix ist dann diagonal, man sagt, sie wird
+            <strong>diagonalisiert</strong>. Für die Physik heißt das: Ein
+            System gekoppelter Gleichungen zerfällt in lauter einzelne
+            Gleichungen. Bei den Pendeln sind die Summe $x_1 + x_2$ und die
+            Differenz $x_1 - x_2$ der Auslenkungen solche Koordinaten. Jede
+            schwingt für sich mit ihrer eigenen Frequenz, und die Schwebung ist
+            nichts anderes als die Überlagerung der beiden.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ S^{-1} A S = \begin{pmatrix} \lambda_1 & & 0 \\ & \ddots & \\ 0 & & \lambda_n \end{pmatrix} $$
+              <p><strong>Diagonalisierung.</strong> In den Spalten von $S$
+                stehen die Eigenvektoren. Im Koordinatensystem aus
+                Eigenvektoren wird $A$ zur Diagonalmatrix der Eigenwerte.</p>
+            </div>
+          </div>
+
+          <h2 id="grenzen">Wann es nicht klappt</h2>
+
+          <p>Eine Drehung der Ebene um $60°$ lässt keine Richtung an ihrem
+            Platz, sie hat keinen reellen Eigenvektor. Rechnet man mit
+            komplexen Zahlen, findet man doch zwei Eigenwerte, nämlich
+            $\mathrm e^{\pm\mathrm i \cdot 60°}$: Komplexe Eigenwerte stehen
+            für Drehungen. In der Physik zeigen sie Schwingungen an, denn eine
+            Schwingung ist eine Drehung in der Ebene aus Ort und
+            Geschwindigkeit. Anders scheitert die Scherung. Sie hat zwar einen
+            Eigenwert, aber nur eine Eigenrichtung, zu wenig für eine Basis.
+            So etwas passiert genau beim aperiodischen Grenzfall einer
+            gedämpften Schwingung, und deshalb sieht dessen Lösung anders aus
+            als die übrigen. Gute Nachricht für die Physik: Symmetrische
+            Matrizen, wie sie aus Federn, Energien und Trägheitsmomenten
+            entstehen, lassen sich immer diagonalisieren, sogar mit
+            senkrechten Eigenvektoren.</p>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Normalschwingungen:</strong> Gekoppelte Pendel,
+                schwingende Moleküle und Kristallgitter zerlegt man in
+                Eigenschwingungen; die Eigenwerte liefern die Frequenzen
+                (<a href="../schwingungen-wellen/gekoppelte-schwingungen.html#matrixmethode">gekoppelte
+                Schwingungen</a>,
+                <a href="../atomphysik/molekuelspektren.html#mehratomig">Molekülschwingungen</a>).</li>
+              <li><strong>Quantenmechanik:</strong> Die möglichen Messwerte
+                einer Größe sind die Eigenwerte ihres Operators, die
+                Energieniveaus eines Atoms die Eigenwerte des
+                Hamilton-Operators
+                (<a href="../quantenphysik/formalismus.html#postulate">Postulate</a>).</li>
+              <li><strong>Kreisel:</strong> Die Eigenvektoren des
+                Trägheitstensors sind die Hauptachsen, um die ein Körper ohne
+                Taumeln rotieren kann
+                (<a href="../mechanik/kreisel.html#hauptachsen">Trägheitstensor</a>).</li>
+              <li><strong>Stabilität:</strong> Ob ein Gleichgewicht stabil ist,
+                entscheiden die Eigenwerte der linearisierten
+                Bewegungsgleichung
+                (<a href="../mechanik/hamilton.html#fixpunkte">Fixpunkte</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Merke</span>
+            <ul>
+              <li>Ein Eigenvektor ist eine Richtung, die die Matrix nur streckt
+                oder umklappt; der Streckfaktor ist der Eigenwert.</li>
+              <li>Die Eigenwerte sind die Nullstellen von $\det(\lambda E - A)$,
+                die Eigenvektoren die Lösungen von $(A - \lambda E)v = 0$.</li>
+              <li>Gibt es genug Eigenvektoren für eine Basis, wird die Matrix in
+                dieser Basis diagonal und gekoppelte Gleichungen entkoppeln.</li>
+              <li>Drehungen haben komplexe Eigenwerte, Scherungen zu wenige
+                Eigenvektoren; symmetrische Matrizen lassen sich immer
+                diagonalisieren.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>$K$ ist ein Körper, $V$ ein $K$-Vektorraum der Dimension
+            $n \lt \infty$ und $F: V \to V$ linear (ein Endomorphismus).
+            Matrizen $A \in K^{n \times n}$ stehen für die Abbildung
+            $x \mapsto Ax$ auf $K^n$. Basiswechsel und Darstellungsmatrizen
+            stehen auf der Seite
+            <a href="lineare-abbildungen.html">Lineare Abbildungen</a>.</p>
+
+          <h2 id="aehnlich">Ähnliche Matrizen</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Ähnlichkeit)</span>
+            <p>$A, B \in K^{n \times n}$ heißen <strong>ähnlich</strong>, wenn
+              es eine invertierbare Matrix $S$ gibt mit $B = S^{-1}AS$.</p>
+          </div>
+
+          <p>Ähnlichkeit ist eine Äquivalenzrelation. Ähnliche Matrizen
+            beschreiben dieselbe lineare Abbildung in zwei verschiedenen Basen;
+            in den Spalten von $S$ stehen die neuen Basisvektoren, ausgedrückt
+            in der alten Basis. Die Leitfrage dieser Seite lautet daher: Gibt
+            es eine Basis, in der $F$ eine Diagonalmatrix hat? Größen, die sich
+            beim Basiswechsel nicht ändern, wie die
+            <a href="determinanten.html#endomorphismus">Determinante</a>, sind
+            Eigenschaften der Abbildung selbst.</p>
+
+          <h2 id="definition">Eigenwerte, Eigenvektoren, Eigenräume</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>$\lambda \in K$ heißt <strong>Eigenwert</strong> von $F$, wenn
+              es ein $v \in V$, $v \ne 0$, gibt mit $F(v) = \lambda v$; jedes
+              solche $v$ heißt <strong>Eigenvektor</strong> zu $\lambda$. Der
+              <strong>Eigenraum</strong>
+              $$ \operatorname{Eig}(F, \lambda) = \{ v \in V \mid F(v) = \lambda v \} = \operatorname{Ker}(F - \lambda\,\mathrm{id}_V) $$
+              ist ein Untervektorraum. $F$ heißt
+              <strong>diagonalisierbar</strong>, wenn $V$ eine Basis aus
+              Eigenvektoren von $F$ hat.</p>
+          </div>
+
+          <p>$\lambda$ ist genau dann Eigenwert, wenn
+            $\operatorname{Eig}(F, \lambda) \ne \{0\}$; die Eigenvektoren sind
+            die Elemente des Eigenraums außer der Null. In einer Basis aus
+            Eigenvektoren $v_1, \dots, v_n$ mit $F(v_i) = \lambda_i v_i$ ist die
+            Darstellungsmatrix $\operatorname{diag}(\lambda_1, \dots, \lambda_n)$.
+            Eine Matrix ist also genau dann diagonalisierbar, wenn sie zu einer
+            Diagonalmatrix ähnlich ist.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Eigenvektoren zu verschiedenen Eigenwerten)</span>
+            <p>Sind $v_1, \dots, v_m$ Eigenvektoren zu paarweise verschiedenen
+              Eigenwerten $\lambda_1, \dots, \lambda_m$, so sind sie linear
+              unabhängig. Insbesondere hat $F$ höchstens $n$ verschiedene
+              Eigenwerte, und hat $F$ genau $n$ verschiedene, so ist $F$
+              diagonalisierbar.</p>
+          </div>
+
+          <p>Beweis durch Induktion über $m$; für $m = 1$ ist $v_1 \ne 0$
+            unabhängig.</p>
+          <ol class="herleitung">
+            <li>Angenommen, $c_1 v_1 + \dots + c_m v_m = 0$. Wende $F$ an:
+              $$ c_1 \lambda_1 v_1 + c_2 \lambda_2 v_2 + \dots + c_m \lambda_m v_m = 0 . $$</li>
+            <li>Ziehe das $\lambda_1$-Fache der Ausgangsgleichung ab; der erste
+              Summand fällt weg:
+              $$ c_2 (\lambda_2 - \lambda_1) v_2 + \dots + c_m (\lambda_m - \lambda_1) v_m = 0 . $$</li>
+            <li>Nach Induktionsannahme sind $v_2, \dots, v_m$ unabhängig, also
+              $c_k(\lambda_k - \lambda_1) = 0$ und wegen
+              $\lambda_k \ne \lambda_1$ auch $c_k = 0$ für $k \ge 2$.</li>
+            <li>Übrig bleibt $c_1 v_1 = 0$ mit $v_1 \ne 0$, also $c_1 = 0$.</li>
+          </ol>
+
+          <p>Ebenso schneiden sich Eigenräume zu verschiedenen Eigenwerten nur
+            in der Null. Die Umkehrung des Satzes gilt nicht: Die
+            Einheitsmatrix hat nur den Eigenwert $1$ und ist trotzdem
+            diagonal.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Messwerte und Entartung</span>
+            <p>In der Quantenmechanik sind die möglichen Messwerte einer
+              Observablen die Eigenwerte ihres Operators, und nach der Messung
+              ist das System in einem Eigenzustand. Zustände zu verschiedenen
+              Energien sind nach dem Satz unabhängig (für hermitesche Operatoren
+              sogar orthogonal). Hat ein Eigenraum die Dimension größer als
+              $1$, heißt der Eigenwert <strong>entartet</strong>: Beim
+              Wasserstoffatom gehören zur Energie $E_2$ vier Bahnzustände
+              (<a href="../quantenphysik/formalismus.html#postulate">Postulate
+              der Quantenmechanik</a>).</p>
+          </div>
+
+          <h2 id="charakteristisch">Das charakteristische Polynom</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz und Definition</span>
+            <p>$\lambda$ ist genau dann Eigenwert von $A$, wenn
+              $\det(\lambda E_n - A) = 0$. Das <strong>charakteristische
+              Polynom</strong> und die <strong>Spur</strong> sind
+              $$ p_A(t) = \det(t E_n - A), \qquad \operatorname{tr} A = \sum_{i=1}^n a_{ii} . $$
+              Es gilt
+              $$ p_A(t) = t^n - \operatorname{tr}(A)\, t^{n-1} + \dots + (-1)^n \det A . $$</p>
+          </div>
+
+          <p>Die erste Aussage ist eine Kette von Äquivalenzen:
+            $\operatorname{Ker}(\lambda E_n - A) \ne \{0\}$ genau dann, wenn
+            der Rang kleiner als $n$ ist, genau dann, wenn die Determinante
+            verschwindet. Für die Koeffizienten schaut man in die
+            <a href="determinanten.html#leibniz">Leibniz-Formel</a>: Nur die
+            identische Permutation liefert das Produkt
+            $(t - a_{11}) \cdots (t - a_{nn})$ der Diagonale, alle anderen
+            Permutationen lassen mindestens zwei Diagonalfaktoren aus und haben
+            höchstens Grad $n - 2$. Also kommen $t^n$ und
+            $-(a_{11} + \dots + a_{nn})\,t^{n-1}$ nur von der Diagonale. Der
+            absolute Koeffizient ist $p_A(0) = \det(-A) = (-1)^n \det A$.
+            Viele Physikbücher schreiben $\det(A - \lambda E) = 0$; das ist
+            $(-1)^n p_A(\lambda)$ und hat dieselben Nullstellen.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Invarianz)</span>
+            <p>Es ist $\operatorname{tr}(AB) = \operatorname{tr}(BA)$. Ähnliche
+              Matrizen haben dasselbe charakteristische Polynom, also dieselben
+              Eigenwerte, dieselbe Spur und dieselbe Determinante. Zerfällt
+              $p_A(t) = (t - \lambda_1) \cdots (t - \lambda_n)$ in
+              Linearfaktoren (Eigenwerte mehrfach gezählt), so ist
+              $$ \operatorname{tr} A = \lambda_1 + \dots + \lambda_n, \qquad \det A = \lambda_1 \cdots \lambda_n . $$</p>
+          </div>
+
+          <p>Beweis: $\operatorname{tr}(AB) = \sum_i \sum_j a_{ij} b_{ji}$ ist
+            symmetrisch in $A$ und $B$. Für $B = S^{-1}AS$ ist
+            $tE_n - B = S^{-1}(tE_n - A)S$, und der
+            <a href="determinanten.html#rechenregeln">Produktsatz</a> gibt
+            $p_B = p_A$. Die letzte Zeile folgt durch Ausmultiplizieren und
+            Koeffizientenvergleich. Eigenwerte, Spur und Determinante gehören
+            damit zur Abbildung $F$, nicht zur gewählten Basis. Für
+            $2 \times 2$-Matrizen ist
+            $p_A(t) = t^2 - (\operatorname{tr} A)\,t + \det A$, also
+            $$ \lambda_{1,2} = \frac{\operatorname{tr} A}{2} \pm \sqrt{\left(\frac{\operatorname{tr} A}{2}\right)^2 - \det A} . $$</p>
+
+          <p>Das Rechenrezept lautet: $p_A$ aufstellen, Nullstellen suchen, für
+            jeden Eigenwert das homogene System $(\lambda E_n - A)v = 0$ mit dem
+            <a href="gleichungssysteme.html#gauss">Gauß-Verfahren</a> lösen.
+            Bei Dreiecksmatrizen stehen die Eigenwerte schon auf der Diagonale.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Stabilität aus Spur und Determinante</span>
+            <p>Linearisiert man eine Bewegungsgleichung um eine Ruhelage, bleibt
+              $\dot x = Ax$ mit einer $2 \times 2$-Matrix. Ist die Determinante
+              negativ, haben die Eigenwerte verschiedene Vorzeichen und die
+              Ruhelage ist ein Sattel, instabil wie ein Pendel im oberen
+              Totpunkt. Ist sie positiv und die Spur negativ, haben beide
+              Eigenwerte negativen Realteil und Störungen klingen ab; bei
+              positiver Spur wachsen sie, bei Spur null kreist der Zustand
+              um die Ruhelage. Die
+              ganze Klassifikation kommt ohne ausgerechnete Eigenwerte aus
+              (<a href="../mechanik/hamilton.html#fixpunkte">Fixpunkte</a>).</p>
+          </div>
+
+          <h2 id="komplex">Komplexe Eigenwerte</h2>
+
+          <p>Die Drehung der Ebene um den Winkel $\alpha$ hat
+            $$ A = \begin{pmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{pmatrix}, \qquad p_A(t) = t^2 - 2t\cos\alpha + 1 . $$
+            Die Nullstellen $t = \cos\alpha \pm \mathrm i \sin\alpha = \mathrm e^{\pm\mathrm i\alpha}$
+            sind nur für $\alpha = 0$ und $\alpha = \pi$ reell. Über
+            $K = \mathbb R$ ist die Drehung sonst nicht diagonalisierbar, über
+            $\mathbb C$ schon: Die Eigenvektoren sind $(1, \mp\mathrm i)$. Nach
+            dem Fundamentalsatz der Algebra zerfällt jedes Polynom über
+            $\mathbb C$ in Linearfaktoren. Jede komplexe Matrix hat deshalb
+            Eigenwerte; ob sie diagonalisierbar ist, hängt dann nur noch an der
+            Zahl der Eigenvektoren.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Schwingung als Drehung</span>
+            <p>Der ungedämpfte Oszillator $\ddot x = -\omega^2 x$ wird mit
+              $(x, \dot x/\omega)$ zu einem System erster Ordnung mit der Matrix
+              $\omega\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ und den
+              Eigenwerten $\pm\mathrm i\omega$. Der Zustand dreht sich im
+              Phasenraum mit $\omega$ im Kreis, und $\mathrm e^{\pm\mathrm i\omega t}$
+              sind genau die komplexen Lösungen, mit denen man Schwingungen
+              rechnet. Dasselbe Muster beschreibt ein Elektron im Magnetfeld
+              (Aufgabe 6).</p>
+          </div>
+
+          <h2 id="diagonalisieren">Diagonalisieren</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Diagonalisierung)</span>
+            <p>Sei $S = (v_1, \dots, v_n)$ mit Spalten $v_i \in K^n$. Dann
+              gilt $S^{-1}AS = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$
+              genau dann, wenn $S$ invertierbar ist und $Av_i = \lambda_i v_i$
+              für alle $i$.</p>
+          </div>
+
+          <p>$AS = SD$ mit $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$
+            heißt spaltenweise gelesen $Av_i = \lambda_i v_i$, und
+            invertierbar ist $S$ genau dann, wenn die $v_i$ eine Basis sind.
+            Abb. 2 zeigt, was die Diagonalform geometrisch bedeutet: Im Gitter
+            aus Eigenrichtungen wird jede Masche nur in Richtung der Kanten
+            gestreckt.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 260" role="img" aria-label="Links ein schiefes Gitter aus den Eigenrichtungen v1 waagerecht und v2 schräg nach links oben, eine Masche getönt. Rechts das Bild unter A: das Gitter ist waagerecht gestreckt und schräg gestaucht, die Masche entsprechend verformt.">
+<defs><marker id="pfeil-abb2-blau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2-kupfer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="130" y1="216" x2="282" y2="216" style="stroke-width:1.2"/>
+<line class="gitter" x1="130" y1="216" x2="-22" y2="64" style="stroke-width:1.2"/>
+<line class="gitter" x1="92" y1="178" x2="244" y2="178" style="stroke-width:1.2"/>
+<line class="gitter" x1="168" y1="216" x2="16" y2="64" style="stroke-width:1.2"/>
+<line class="gitter" x1="54" y1="140" x2="206" y2="140" style="stroke-width:1.2"/>
+<line class="gitter" x1="206" y1="216" x2="54" y2="64" style="stroke-width:1.2"/>
+<line class="gitter" x1="16" y1="102" x2="168" y2="102" style="stroke-width:1.2"/>
+<line class="gitter" x1="244" y1="216" x2="92" y2="64" style="stroke-width:1.2"/>
+<line class="gitter" x1="-22" y1="64" x2="130" y2="64" style="stroke-width:1.2"/>
+<line class="gitter" x1="282" y1="216" x2="130" y2="64" style="stroke-width:1.2"/>
+<polygon class="flaeche" points="130,140 168,140 130,102 92,102"/>
+<path class="kurve blau" d="M130 140L168 140" marker-end="url(#pfeil-abb2-blau)"/>
+<path class="kurve kupfer" d="M130 140L92 102" marker-end="url(#pfeil-abb2-kupfer)"/>
+<circle class="punkt" cx="130" cy="140" r="3"/>
+<text class="blau halo" x="172" y="158" text-anchor="middle" font-style="italic">v₁</text>
+<text class="kupfer halo" x="82" y="96" text-anchor="end" font-style="italic">v₂</text>
+<line class="gitter" x1="314" y1="178" x2="542" y2="178" style="stroke-width:1.2"/>
+<line class="gitter" x1="314" y1="178" x2="238" y2="102" style="stroke-width:1.2"/>
+<line class="gitter" x1="295" y1="159" x2="523" y2="159" style="stroke-width:1.2"/>
+<line class="gitter" x1="371" y1="178" x2="295" y2="102" style="stroke-width:1.2"/>
+<line class="gitter" x1="276" y1="140" x2="504" y2="140" style="stroke-width:1.2"/>
+<line class="gitter" x1="428" y1="178" x2="352" y2="102" style="stroke-width:1.2"/>
+<line class="gitter" x1="257" y1="121" x2="485" y2="121" style="stroke-width:1.2"/>
+<line class="gitter" x1="485" y1="178" x2="409" y2="102" style="stroke-width:1.2"/>
+<line class="gitter" x1="238" y1="102" x2="466" y2="102" style="stroke-width:1.2"/>
+<line class="gitter" x1="542" y1="178" x2="466" y2="102" style="stroke-width:1.2"/>
+<polygon class="flaeche" points="390,140 447,140 428,121 371,121"/>
+<path class="kurve blau" d="M390 140L447 140" marker-end="url(#pfeil-abb2-blau)"/>
+<path class="kurve kupfer" d="M390 140L371 121" marker-end="url(#pfeil-abb2-kupfer)"/>
+<circle class="punkt" cx="390" cy="140" r="3"/>
+<text class="blau halo" x="451" y="158" text-anchor="middle" font-style="italic">1,5 v₁</text>
+<text class="kupfer halo" x="363" y="115" text-anchor="end" font-style="italic">0,5 v₂</text>
+<path class="kurve duenn" d="M236 28L284 28" marker-end="url(#pfeil-abb2)"/>
+<text class="halo" x="260" y="20" text-anchor="middle" font-style="italic">A</text>
+<text class="klein" x="130" y="248" text-anchor="middle">Gitter aus Eigenrichtungen</text>
+<text class="klein" x="390" y="248" text-anchor="middle">Bild unter A</text>
+</svg>
+<figcaption>Abb. 2: Die Matrix $A = \begin{pmatrix} 1{,}5 & 1 \\ 0 & 0{,}5 \end{pmatrix}$
+              hat die Eigenvektoren $v_1 = (1, 0)$ zu $\lambda_1 = 1{,}5$ und
+              $v_2 = (-1, 1)$ zu $\lambda_2 = 0{,}5$, die nicht senkrecht
+              aufeinander stehen. Links ein Gitter in Richtung der
+              Eigenvektoren, rechts sein Bild: Jede Masche wird längs $v_1$
+              (blau) auf das $1{,}5$-Fache gestreckt und längs $v_2$ (rot) auf
+              die Hälfte gestaucht. Die Fläche schrumpft auf
+              $\det A = 0{,}75$.</figcaption>
+          </figure>
+
+          <p>Ob es genug Eigenvektoren gibt, misst man mit zwei Zahlen. Ist
+            $p_F(t) = (t - \lambda)^r g(t)$ mit $g(\lambda) \ne 0$, so heißt
+            $r$ die <strong>algebraische Vielfachheit</strong> von $\lambda$,
+            und $s = \dim \operatorname{Eig}(F, \lambda)$ die
+            <strong>geometrische Vielfachheit</strong>.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Vielfachheiten und Diagonalisierbarkeit)</span>
+            <p>Für jeden Eigenwert gilt $1 \le s \le r$. Folgende Aussagen sind
+              äquivalent:</p>
+            <ol type="a">
+              <li>$F$ ist diagonalisierbar.</li>
+              <li>$p_F$ zerfällt über $K$ in Linearfaktoren, und für jeden
+                Eigenwert ist die geometrische gleich der algebraischen
+                Vielfachheit.</li>
+              <li>$V$ ist die direkte Summe der Eigenräume,
+                $V = \operatorname{Eig}(F, \lambda_1) \oplus \dots \oplus \operatorname{Eig}(F, \lambda_m)$
+                über die verschiedenen Eigenwerte.</li>
+            </ol>
+          </div>
+
+          <p>Beweisidee: Für $s \le r$ ergänzt man eine Basis des Eigenraums
+            ($s$ Vektoren) zu einer Basis von $V$. Darin hat $F$ die
+            Blockdreiecksgestalt
+            $\begin{pmatrix} \lambda E_s & * \\ 0 & A' \end{pmatrix}$, und
+            nach dem Satz über
+            <a href="determinanten.html#rechenregeln">Blockdeterminanten</a>
+            ist $p_F(t) = (t - \lambda)^s\, p_{A'}(t)$, also $r \ge s$. Für die
+            Äquivalenz zählt man: Die Summe der Eigenräume ist nach dem Satz
+            oben direkt und hat die Dimension $\sum s_i$. Diese ist höchstens
+            $\sum r_i \le n$, und Gleichheit überall ($\sum s_i = n$) bedeutet
+            genau, dass die Eigenvektoren eine Basis bilden.</p>
+
+          <p>Das Standardbeispiel für das Scheitern ist der
+            <strong>Jordan-Block</strong>
+            $$ J = \begin{pmatrix} \lambda & 1 \\ 0 & \lambda \end{pmatrix}, \qquad p_J(t) = (t - \lambda)^2, \qquad \operatorname{Eig}(J, \lambda) = \operatorname{span}\{(1, 0)\} . $$
+            Hier ist $r = 2$, aber $s = 1$. Die Scherung im Modell auf
+            „Verstehen“ ist von dieser Art. Was man in solchen Fällen statt
+            der Diagonalform erreicht, beschreibt die
+            <a href="jordan.html">Jordansche Normalform</a>.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: der aperiodische Grenzfall</span>
+            <p>Der gedämpfte Oszillator
+              $\ddot x + 2\gamma\dot x + \omega_0^2 x = 0$ hat als System für
+              $(x, \dot x)$ die Eigenwerte
+              $-\gamma \pm \sqrt{\gamma^2 - \omega_0^2}$. Für
+              $\gamma = \omega_0$ fallen sie zu $-\gamma$ zusammen, und die
+              Matrix hat dann nur eine Eigenrichtung: Sie ist ein Jordan-Block.
+              Deshalb lautet die Lösung dort
+              $(c_1 + c_2 t)\,\mathrm e^{-\gamma t}$ und nicht wie sonst eine
+              Summe zweier Exponentialfunktionen
+              (<a href="../schwingungen-wellen/erzwungene-schwingung.html#gedaempft">gedämpfte
+              Schwingung</a>, Aufgabe 4).</p>
+          </div>
+
+          <h2 id="exponential">Potenzen und Matrixexponential</h2>
+
+          <p>Ist $A = SDS^{-1}$, dann heben sich in
+            $A^k = SDS^{-1}\,SDS^{-1} \cdots SDS^{-1}$ alle inneren Faktoren
+            weg, und $D^k$ ist einfach $\operatorname{diag}(\lambda_1^k, \dots, \lambda_n^k)$.
+            Dasselbe gilt für jede Potenzreihe, insbesondere für die
+            Exponentialreihe:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Funktionen diagonalisierbarer Matrizen)</span>
+            <p>Ist $A = SDS^{-1}$ mit $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$, so ist
+              $$ A^k = S D^k S^{-1}, \qquad \mathrm e^{At} = \sum_{k=0}^\infty \frac{(At)^k}{k!} = S \operatorname{diag}\left(\mathrm e^{\lambda_1 t}, \dots, \mathrm e^{\lambda_n t}\right) S^{-1} . $$</p>
+          </div>
+
+          <p>Damit löst man lineare Differentialgleichungssysteme:</p>
+          <ol class="herleitung">
+            <li>Gesucht ist $x(t)$ mit $\dot x = Ax$ und $x(0) = x_0$. Setze
+              $x = Sy$, also $y$ = Koordinaten in der Eigenbasis:
+              $$ S\dot y = ASy \quad\Longrightarrow\quad \dot y = S^{-1}AS\,y = Dy . $$</li>
+            <li>Das sind $n$ entkoppelte Gleichungen $\dot y_i = \lambda_i y_i$
+              mit den Lösungen
+              $$ y_i(t) = c_i\, \mathrm e^{\lambda_i t} . $$</li>
+            <li>Zurück in die alten Koordinaten:
+              $$ x(t) = Sy(t) = \sum_{i=1}^n c_i\, \mathrm e^{\lambda_i t}\, v_i , $$
+              die Konstanten $c_i$ sind die Koordinaten von $x_0$ in der
+              Eigenbasis.</li>
+          </ol>
+
+          <div class="merkkasten">
+            <span class="titel">Ergebnis</span>
+            <p>Die Lösung von $\dot x = Ax$ ist
+              $x(t) = \mathrm e^{At} x_0 = \sum_i c_i\, \mathrm e^{\lambda_i t} v_i$.
+              Bei $\ddot x = -Kx$ macht der Ansatz $x = v\cos(\omega t)$ daraus
+              $Kv = \omega^2 v$: Die Eigenwerte von $K$ sind die Quadrate der
+              Normalfrequenzen.</p>
+          </div>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Normalschwingungen, Zerfallsketten, Zeitentwicklung</span>
+            <p>Bei gekoppelten Massen ist $K_{ij}$ die Federmatrix geteilt
+              durch die Massen, und jede Eigenschwingung ist ein Eigenvektor
+              (<a href="../schwingungen-wellen/gekoppelte-schwingungen.html#matrixmethode">Matrixmethode</a>,
+              Beispiel 1). Bei einer
+              <a href="../kernphysik/radioaktiver-zerfall.html#zerfallsketten">Zerfallskette</a>
+              ist die Matrix eine Dreiecksmatrix, die Eigenwerte sind die
+              negativen Zerfallskonstanten auf der Diagonale, und die
+              Bateman-Lösung ist die Summe $\sum c_i \mathrm e^{\lambda_i t} v_i$.
+              In der Quantenmechanik ist die Zeitentwicklung
+              $\mathrm e^{-\mathrm iHt/\hbar}$; in der Eigenbasis von $H$
+              bekommt jeder Energiezustand nur eine Phase (Beispiel 2).</p>
+          </div>
+
+          <h2 id="simultan">Vertauschbare Abbildungen</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (simultane Diagonalisierung)</span>
+            <p>$F$ und $G$ seien diagonalisierbar. Es gibt genau dann eine
+              gemeinsame Basis aus Eigenvektoren von $F$ und $G$, wenn
+              $F \circ G = G \circ F$.</p>
+          </div>
+
+          <p>Haben $F$ und $G$ eine gemeinsame Eigenbasis, sind beide darin
+            diagonal, und Diagonalmatrizen vertauschen. Umgekehrt: Ist
+            $v \in \operatorname{Eig}(F, \lambda)$, so ist
+            $F(Gv) = G(Fv) = \lambda\, Gv$, also bildet $G$ jeden Eigenraum von
+            $F$ in sich ab. Die Einschränkung von $G$ auf diesen Eigenraum ist
+            wieder diagonalisierbar (ihr Minimalpolynom teilt das von $G$,
+            siehe den Satz über das Minimalpolynom unten), man findet also in jedem Eigenraum von
+            $F$ eine Basis aus Eigenvektoren von $G$. Zusammengesetzt ergibt das
+            die gemeinsame Basis.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: verträgliche Observablen</span>
+            <p>Vertauschen zwei Operatoren, gibt es Zustände, in denen beide
+              Größen einen scharfen Wert haben. Beim Wasserstoffatom vertauschen
+              der Hamilton-Operator, $\vec L^2$ und $L_z$; deshalb kann man die
+              Zustände durch die drei Quantenzahlen $n$, $l$, $m$ gleichzeitig
+              kennzeichnen. $L_x$ und $L_z$ vertauschen nicht, sie haben keine
+              gemeinsame Eigenbasis
+              (<a href="../quantenphysik/formalismus.html#kommutatoren">Kommutatoren</a>).</p>
+          </div>
+
+          <h2 id="cayley-hamilton">Der Satz von Cayley-Hamilton</h2>
+
+          <p>Ein Polynom $p(t) = c_k t^k + \dots + c_1 t + c_0$ kann man in
+            einen Endomorphismus einsetzen:
+            $p(F) = c_k F^k + \dots + c_1 F + c_0\,\mathrm{id}_V$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Cayley-Hamilton)</span>
+            <p>Jeder Endomorphismus ist Nullstelle seines charakteristischen
+              Polynoms: $p_F(F) = 0$.</p>
+          </div>
+
+          <p>Für diagonalisierbares $A = SDS^{-1}$ sieht man es sofort:
+            $p_A(A) = S\,p_A(D)\,S^{-1}$, und $p_A(D)$ ist diagonal mit den
+            Einträgen $p_A(\lambda_i) = 0$. Im allgemeinen Fall nimmt man ein
+            $v \ne 0$ und das kleinste $j$, für das
+            $v, Fv, \dots, F^j v$ linear abhängig sind. Der Raum
+            $W = \operatorname{span}(v, \dots, F^{j-1}v)$ wird von $F$ in sich
+            abgebildet; die Einschränkung auf $W$ hat ein charakteristisches
+            Polynom, das $v$ annulliert und $p_F$ teilt. Also ist $p_F(F)v = 0$
+            für jedes $v$. (Einfach $t = A$ in $\det(tE_n - A)$ einzusetzen ist
+            kein Beweis: Dort steht eine Zahl, hier eine Matrix.)</p>
+
+          <p>Eine Anwendung: Aus
+            $A^n + c_{n-1}A^{n-1} + \dots + c_1 A + c_0 E_n = 0$ mit
+            $c_0 = (-1)^n \det A \ne 0$ folgt
+            $$ A^{-1} = -\frac{1}{c_0}\left(A^{n-1} + c_{n-1}A^{n-2} + \dots + c_1 E_n\right) , $$
+            und jede Potenz $A^k$ lässt sich auf Potenzen unter $n$
+            zurückführen.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Minimalpolynom, ohne Beweis)</span>
+            <p>Es gibt genau ein normiertes Polynom $M_F$ kleinsten Grades mit
+              $M_F(F) = 0$, das <strong>Minimalpolynom</strong>. Es teilt $p_F$
+              und hat dieselben Nullstellen. $F$ ist genau dann
+              diagonalisierbar, wenn $M_F$ über $K$ in paarweise verschiedene
+              Linearfaktoren zerfällt.</p>
+          </div>
+
+          <p>Beim Jordan-Block ist $M_J = (t - \lambda)^2$, denn
+            $J - \lambda E_2 \ne 0$: Der doppelte Faktor verrät, dass $J$ nicht
+            diagonalisierbar ist. Für eine Diagonalmatrix
+            $\operatorname{diag}(1, 1, 2)$ dagegen ist $M = (t - 1)(t - 2)$
+            vom Grad $2$, obwohl $p$ Grad $3$ hat.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Pauli-Matrizen und Parität</span>
+            <p>Die Pauli-Matrizen erfüllen
+              $\sigma_x^2 = \sigma_y^2 = \sigma_z^2 = E_2$. Ihr Minimalpolynom
+              teilt also $t^2 - 1 = (t - 1)(t + 1)$, sie sind diagonalisierbar,
+              und ihre Eigenwerte sind $\pm 1$. Das ist der Grund, warum jede
+              Messung einer Spinkomponente $\pm\hbar/2$ ergibt, ohne dass man
+              eine Determinante ausrechnet
+              (<a href="../quantenphysik/drehimpuls-qm.html#spin">Spin und
+              Pauli-Matrizen</a>). Dasselbe gilt für die Parität, die zweimal
+              angewandt nichts ändert.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"m_O": "Masse eines Sauerstoffatoms", "m_C": "Masse des Kohlenstoffatoms", "x_1": "Auslenkung des linken O-Atoms", "x_2": "Auslenkung des C-Atoms", "x_3": "Auslenkung des rechten O-Atoms", "k": "Federkonstante einer C=O-Bindung", "K": "Kopplungsmatrix", "x": "Vektor der Auslenkungen", "v": "Eigenvektor (Schwingungsform)", "ω": "Kreisfrequenz", "ω_s": "Kreisfrequenz der symmetrischen Streckschwingung", "ω_as": "Kreisfrequenz der antisymmetrischen Streckschwingung", "ν": "Wellenzahl", "ν_s": "Wellenzahl der symmetrischen Streckschwingung", "ν_as": "Wellenzahl der antisymmetrischen Streckschwingung", "c": "Lichtgeschwindigkeit", "a": "Abkürzung k/m_O", "b": "Abkürzung k/m_C", "t": "Unbestimmte des Polynoms", "u": "atomare Masseneinheit", "E": "Einheitsmatrix"}'>
+            <h3>Beispiel 1: Wie das CO₂-Molekül längs seiner Achse schwingt</h3>
+            <p>Im Modell sitzen die drei Atome von O=C=O auf einer Geraden und
+              sind durch zwei gleiche Federn $k$ verbunden. Betrachtet werden
+              nur Bewegungen längs der Achse, mit den Auslenkungen $x_1$,
+              $x_2$, $x_3$ aus der Ruhelage. Die Massen sind
+              $m_O = 15{,}995\,u$ und $m_C = 12{,}000\,u$ mit
+              $u = 1{,}6605 \cdot 10^{-27}\,\mathrm{kg}$. Gemessen ist die
+              symmetrische Streckschwingung bei
+              $\tilde\nu_s = 1388\,\mathrm{cm^{-1}}$.</p>
+            <p><strong>Gegeben:</strong> $m_O$, $m_C$, $\tilde\nu_s$,
+              $c = 2{,}998 \cdot 10^8\,\mathrm{m/s}$.
+              <strong>Gesucht:</strong> Eigenschwingungen, Federkonstante $k$
+              und die Wellenzahl $\tilde\nu_{as}$ der antisymmetrischen
+              Streckschwingung.</p>
+            <ol>
+              <li>Bewegungsgleichungen (jede Feder zieht proportional zu ihrer
+                Längenänderung):
+                $$ m_O\ddot x_1 = -k(x_1 - x_2), \quad m_C\ddot x_2 = -k(x_2 - x_1) - k(x_2 - x_3), \quad m_O\ddot x_3 = -k(x_3 - x_2) . $$</li>
+              <li>Als Matrix $\ddot x = -Kx$ mit $a = k/m_O$ und $b = k/m_C$:
+                $$ K = \begin{pmatrix} a & -a & 0 \\ -b & 2b & -b \\ 0 & -a & a \end{pmatrix} . $$
+                Der Ansatz $x = v\cos(\omega t)$ ergibt $Kv = \omega^2 v$.</li>
+              <li>Charakteristisches Polynom, entwickelt nach der ersten Zeile:
+                $$ \det(tE - K) = (t - a)\bigl[(t - 2b)(t - a) - ab\bigr] - a \cdot b\,(t - a) = (t - a)\bigl[t^2 - (a + 2b)t\bigr] , $$
+                also $\det(tE - K) = t\,(t - a)\,(t - a - 2b)$.</li>
+              <li>Eigenwerte und Eigenvektoren (Abb. 3):
+                <ul>
+                  <li>$\omega^2 = 0$, $v = (1, 1, 1)$: Das Molekül verschiebt sich als Ganzes, keine Schwingung.</li>
+                  <li>$\omega_s^2 = a = k/m_O$, $v = (1, 0, -1)$: Die O-Atome schwingen gegeneinander, das C-Atom ruht.</li>
+                  <li>$\omega_{as}^2 = a + 2b = \frac{k}{m_O}\left(1 + \frac{2m_O}{m_C}\right)$, $v = \left(1, -\frac{2m_O}{m_C}, 1\right)$: Das C-Atom schwingt gegen beide O-Atome.</li>
+                </ul>
+                Spur zur Kontrolle: $0 + a + (a + 2b) = 2a + 2b = \operatorname{tr} K$.</li>
+              <li>Federkonstante aus der symmetrischen Schwingung:
+                $$ \omega_s = 2\pi c\,\tilde\nu_s = 2\pi \cdot 2{,}998 \cdot 10^{8}\,\mathrm{m/s} \cdot 1{,}388 \cdot 10^{5}\,\mathrm{m^{-1}} = 2{,}615 \cdot 10^{14}\,\mathrm{s^{-1}} , $$
+                $$ k = m_O\,\omega_s^2 = 2{,}656 \cdot 10^{-26}\,\mathrm{kg} \cdot (2{,}615 \cdot 10^{14}\,\mathrm{s^{-1}})^2 = 1{,}82 \cdot 10^{3}\,\mathrm{N/m} . $$</li>
+              <li>Vorhersage für die antisymmetrische Schwingung:
+                $$ \tilde\nu_{as} = \tilde\nu_s\sqrt{1 + \frac{2m_O}{m_C}} = 1388\,\mathrm{cm^{-1}} \cdot \sqrt{3{,}666} = 1388\,\mathrm{cm^{-1}} \cdot 1{,}915 = 2658\,\mathrm{cm^{-1}} . $$</li>
+            </ol>
+            <p>Einheitencheck: $k/m$ hat $\mathrm{N/(m\,kg)} = \mathrm{s^{-2}}$,
+              wie $\omega^2$; $2\pi c\tilde\nu$ hat
+              $\mathrm{m/s} \cdot \mathrm{m^{-1}} = \mathrm{s^{-1}}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Das Modell hat drei
+              Eigenvektoren: Verschiebung, symmetrische und antisymmetrische
+              Streckschwingung. In beiden Schwingungen bleibt der Schwerpunkt in
+              Ruhe, etwa
+              $m_O \cdot 1 + m_C \cdot (-2m_O/m_C) + m_O \cdot 1 = 0$. Die
+              Federkonstante $1{,}8\,\mathrm{kN/m}$ ist typisch für eine
+              Doppelbindung. Gemessen wird die antisymmetrische Schwingung bei
+              $2349\,\mathrm{cm^{-1}}$
+              (<a href="../atomphysik/molekuelspektren.html#mehratomig">Molekülschwingungen</a>),
+              das Modell liegt also $13\,\%$ zu hoch. Es vernachlässigt, dass
+              die Dehnung der einen Bindung die Kraft in der anderen ändert,
+              und die gemessene symmetrische Linie ist durch eine Resonanz mit
+              der Biegeschwingung verschoben, sodass schon $k$ etwas daneben
+              liegt. Die Schwingungsformen stimmen
+              trotzdem, und dass die symmetrische Schwingung kein Dipolmoment
+              erzeugt und im Infrarot fehlt, liest man direkt am Eigenvektor
+              $(1, 0, -1)$ ab.</p>
+            <figure class="abbildung">
+              <svg class="abb" viewBox="0 0 520 250" role="img" aria-label="Drei Zeilen mit dem Molekül O, C, O, verbunden durch Federn. Pfeile über den Atomen zeigen die Auslenkungen: oben alle gleich nach rechts, in der Mitte die beiden O-Atome nach außen bei ruhendem C, unten beide O nach rechts und C weit nach links.">
+<defs><marker id="pfeil-abb3-blau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb3-kupfer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<polyline class="kurve duenn" fill="none" points="104,58 116.6,58 121.5,62 131.3,54 141.1,62 150.9,54 160.7,62 170.5,54 175.4,58 188,58"/>
+<polyline class="kurve duenn" fill="none" points="214,58 226.6,58 231.5,62 241.3,54 251.1,62 260.9,54 270.7,62 280.5,54 285.4,58 298,58"/>
+<circle class="flaeche" cx="90" cy="58" r="14" style="opacity:1"/>
+<circle class="kurve duenn" fill="none" cx="90" cy="58" r="14"/>
+<text class="klein" x="90" y="62" text-anchor="middle">O</text>
+<circle class="flaeche" cx="200" cy="58" r="12" style="opacity:1"/>
+<circle class="kurve duenn" fill="none" cx="200" cy="58" r="12"/>
+<text class="klein" x="200" y="62" text-anchor="middle">C</text>
+<circle class="flaeche" cx="310" cy="58" r="14" style="opacity:1"/>
+<circle class="kurve duenn" fill="none" cx="310" cy="58" r="14"/>
+<text class="klein" x="310" y="62" text-anchor="middle">O</text>
+<path class="kurve blau" d="M90 34L116 34" marker-end="url(#pfeil-abb3-blau)"/>
+<path class="kurve kupfer" d="M200 34L226 34" marker-end="url(#pfeil-abb3-kupfer)"/>
+<path class="kurve blau" d="M310 34L336 34" marker-end="url(#pfeil-abb3-blau)"/>
+<text class="halo" x="380" y="56">Verschiebung</text>
+<text class="klein blau" x="380" y="74">(1, 1, 1), ω = 0</text>
+<polyline class="kurve duenn" fill="none" points="104,130 116.6,130 121.5,134 131.3,126 141.1,134 150.9,126 160.7,134 170.5,126 175.4,130 188,130"/>
+<polyline class="kurve duenn" fill="none" points="214,130 226.6,130 231.5,134 241.3,126 251.1,134 260.9,126 270.7,134 280.5,126 285.4,130 298,130"/>
+<circle class="flaeche" cx="90" cy="130" r="14" style="opacity:1"/>
+<circle class="kurve duenn" fill="none" cx="90" cy="130" r="14"/>
+<text class="klein" x="90" y="134" text-anchor="middle">O</text>
+<circle class="flaeche" cx="200" cy="130" r="12" style="opacity:1"/>
+<circle class="kurve duenn" fill="none" cx="200" cy="130" r="12"/>
+<text class="klein" x="200" y="134" text-anchor="middle">C</text>
+<circle class="flaeche" cx="310" cy="130" r="14" style="opacity:1"/>
+<circle class="kurve duenn" fill="none" cx="310" cy="130" r="14"/>
+<text class="klein" x="310" y="134" text-anchor="middle">O</text>
+<path class="kurve blau" d="M90 106L116 106" marker-end="url(#pfeil-abb3-blau)"/>
+<text class="klein kupfer" x="200" y="106" text-anchor="middle">ruht</text>
+<path class="kurve blau" d="M310 106L284 106" marker-end="url(#pfeil-abb3-blau)"/>
+<text class="halo" x="380" y="128">symmetrisch</text>
+<text class="klein blau" x="380" y="146">(1, 0, −1)</text>
+<polyline class="kurve duenn" fill="none" points="104,202 116.6,202 121.5,206 131.3,198 141.1,206 150.9,198 160.7,206 170.5,198 175.4,202 188,202"/>
+<polyline class="kurve duenn" fill="none" points="214,202 226.6,202 231.5,206 241.3,198 251.1,206 260.9,198 270.7,206 280.5,198 285.4,202 298,202"/>
+<circle class="flaeche" cx="90" cy="202" r="14" style="opacity:1"/>
+<circle class="kurve duenn" fill="none" cx="90" cy="202" r="14"/>
+<text class="klein" x="90" y="206" text-anchor="middle">O</text>
+<circle class="flaeche" cx="200" cy="202" r="12" style="opacity:1"/>
+<circle class="kurve duenn" fill="none" cx="200" cy="202" r="12"/>
+<text class="klein" x="200" y="206" text-anchor="middle">C</text>
+<circle class="flaeche" cx="310" cy="202" r="14" style="opacity:1"/>
+<circle class="kurve duenn" fill="none" cx="310" cy="202" r="14"/>
+<text class="klein" x="310" y="206" text-anchor="middle">O</text>
+<path class="kurve blau" d="M90 178L116 178" marker-end="url(#pfeil-abb3-blau)"/>
+<path class="kurve kupfer" d="M200 178L130.7 178" marker-end="url(#pfeil-abb3-kupfer)"/>
+<path class="kurve blau" d="M310 178L336 178" marker-end="url(#pfeil-abb3-blau)"/>
+<text class="halo" x="380" y="200">antisymmetrisch</text>
+<text class="klein blau" x="380" y="218">(1; −2,67; 1)</text>
+</svg>
+<figcaption>Abb. 3: Die drei Eigenvektoren des CO₂-Modells. Oben
+                die Verschiebung des ganzen Moleküls ($\omega = 0$), in der
+                Mitte die symmetrische Streckschwingung (C ruht), unten die
+                antisymmetrische (C schwingt gegen beide O). Die Pfeillängen
+                sind die Einträge der Eigenvektoren.</figcaption>
+            </figure>
+          </div>
+
+          <div class="beispiel" data-symbole='{"H": "Hamilton-Matrix in der Basis L, R", "E_0": "Energie ohne Tunneln", "A": "Tunnel-Kopplung (halbe Aufspaltung)", "E": "Energie-Eigenwert", "E_+": "obere Energie", "E_-": "untere Energie", "h": "Plancksches Wirkungsquantum", "ħ": "h/2π", "f": "Frequenz des Inversionsübergangs", "t": "Zeit", "d": "elektrisches Dipolmoment", "ℰ": "elektrische Feldstärke", "ψ": "Zustand des Moleküls", "e": "Eulersche Zahl", "L": "Zustand: N-Atom auf der einen Seite der H-Ebene", "R": "Zustand: N-Atom auf der anderen Seite", "k_B": "Boltzmann-Konstante", "T": "Temperatur"}'>
+            <h3>Beispiel 2: Das Ammoniak-Molekül klappt um</h3>
+            <p>Im Molekül NH₃ sitzt das Stickstoffatom über oder unter der
+              Ebene der drei Wasserstoffatome. Diese beiden Lagen $|L\rangle$
+              und $|R\rangle$ haben ohne Tunneln dieselbe Energie $E_0$. Weil
+              das Stickstoffatom durch die Ebene tunneln kann, koppelt ein
+              Matrixelement $-A$ die beiden Zustände:
+              $$ H = \begin{pmatrix} E_0 & -A \\ -A & E_0 \end{pmatrix} . $$
+              Gemessen wird der Übergang zwischen den beiden
+              Energieeigenzuständen bei $f = 23{,}87\,\mathrm{GHz}$.</p>
+            <p><strong>Gegeben:</strong> $H$, $f$,
+              $h = 4{,}136 \cdot 10^{-15}\,\mathrm{eV\,s}$, Dipolmoment
+              $d = 4{,}90 \cdot 10^{-30}\,\mathrm{C\,m}$.
+              <strong>Gesucht:</strong> Energieniveaus und Eigenzustände, $A$,
+              die Zeit, nach der ein Molekül aus $|L\rangle$ in $|R\rangle$
+              ist, und die Niveaus im elektrischen Feld $\mathcal E$.</p>
+            <ol>
+              <li>Charakteristisches Polynom:
+                $$ \det(tE - H) = (t - E_0)^2 - A^2 = 0 \quad\Longrightarrow\quad E_\mp = E_0 \mp A . $$
+                Spur $2E_0$ und Determinante $E_0^2 - A^2$ passen.</li>
+              <li>Eigenvektoren aus $(H - E)v = 0$:
+                $$ E_- = E_0 - A:\; \tfrac{1}{\sqrt2}\bigl(|L\rangle + |R\rangle\bigr), \qquad E_+ = E_0 + A:\; \tfrac{1}{\sqrt2}\bigl(|L\rangle - |R\rangle\bigr) . $$
+                Im Energiezustand ist das Stickstoffatom mit gleicher
+                Wahrscheinlichkeit oben und unten.</li>
+              <li>Die Aufspaltung ist $E_+ - E_- = 2A = hf$:
+                $$ A = \frac{hf}{2} = \frac{4{,}136 \cdot 10^{-15}\,\mathrm{eV\,s} \cdot 2{,}387 \cdot 10^{10}\,\mathrm{s^{-1}}}{2} = 4{,}94 \cdot 10^{-5}\,\mathrm{eV} . $$</li>
+              <li>Zeitentwicklung: $|L\rangle$ ist die Summe der beiden
+                Eigenzustände, geteilt durch $\sqrt2$, und jeder Eigenzustand bekommt nur seine Phase
+                $\mathrm e^{-\mathrm iEt/\hbar}$:
+                $$ \psi(t) = \mathrm e^{-\mathrm iE_0 t/\hbar}\left[\cos\frac{At}{\hbar}\,|L\rangle + \mathrm i\sin\frac{At}{\hbar}\,|R\rangle\right] . $$
+                Ganz in $|R\rangle$ ist das Molekül erstmals bei
+                $At/\hbar = \pi/2$, also nach
+                $$ t = \frac{\pi\hbar}{2A} = \frac{h}{4A} = \frac{1}{2f} = \frac{1}{2 \cdot 2{,}387 \cdot 10^{10}\,\mathrm{s^{-1}}} = 20{,}9\,\mathrm{ps} . $$</li>
+              <li>Im Feld $\mathcal E$ senkrecht zur H-Ebene verschiebt sich die
+                Energie der Lagen um $\pm d\mathcal E$:
+                $$ H = \begin{pmatrix} E_0 + d\mathcal E & -A \\ -A & E_0 - d\mathcal E \end{pmatrix}, \qquad E_\pm = E_0 \pm \sqrt{A^2 + (d\mathcal E)^2} . $$
+                Für $\mathcal E = 1{,}0 \cdot 10^6\,\mathrm{V/m}$ ist
+                $d\mathcal E = 4{,}90 \cdot 10^{-24}\,\mathrm J = 3{,}06 \cdot 10^{-5}\,\mathrm{eV}$
+                und die Aufspaltung
+                $2\sqrt{(4{,}94^2 + 3{,}06^2)} \cdot 10^{-5}\,\mathrm{eV} = 1{,}16 \cdot 10^{-4}\,\mathrm{eV}$
+                (Abb. 4).</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm{eV\,s} \cdot \mathrm{s^{-1}} = \mathrm{eV}$;
+              $\hbar/A$ hat $\mathrm{eV\,s}/\mathrm{eV} = \mathrm s$;
+              $d\mathcal E$ hat $\mathrm{C\,m} \cdot \mathrm{V/m} = \mathrm{J}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Niveaus liegen
+              $49\,\mu\mathrm{eV}$ unter und über $E_0$; die Zustände mit
+              festem Ort des Stickstoffs sind keine Energiezustände, das
+              Molekül pendelt alle $42\,\mathrm{ps}$ hin und zurück. Die
+              Energie ist winzig gegen die thermische Energie
+              $k_BT \approx 26\,\mathrm{meV}$ bei $300\,\mathrm K$, deshalb sind beide Niveaus fast
+              gleich besetzt. Im Feld wächst die Aufspaltung, und das obere
+              Niveau wird aus starken Feldern hinausgedrängt. Damit
+              fokussierten Gordon, Zeiger und Townes 1954 die oberen Moleküle,
+              sortierten die unteren aus und bauten den ersten Maser
+              (<a href="../optik/laser.html">Laser</a>). Das volle Dipolmoment
+              zu nehmen, überschätzt die Verschiebung; im echten Molekül wirkt
+              je nach Rotationszustand nur ein Teil davon.</p>
+            <figure class="abbildung">
+              <svg class="abb" viewBox="0 0 520 300" role="img" aria-label="Diagramm: zwei Kurven der Energie über der Feldenergie. Bei null Feld liegen sie bei plus und minus A, mit wachsendem Feld laufen sie auseinander und nähern sich den gestrichelten Geraden plus und minus d mal E.">
+<defs><marker id="pfeil-abb4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="70" y1="255.9" x2="470" y2="255.9"/>
+<text class="klein" x="62" y="259.9" text-anchor="end">−3</text>
+<line class="gitter" x1="70" y1="220.6" x2="470" y2="220.6"/>
+<text class="klein" x="62" y="224.6" text-anchor="end">−2</text>
+<line class="gitter" x1="70" y1="185.3" x2="470" y2="185.3"/>
+<text class="klein" x="62" y="189.3" text-anchor="end">−1</text>
+<line class="gitter" x1="70" y1="150" x2="470" y2="150"/>
+<text class="klein" x="62" y="154" text-anchor="end">0</text>
+<line class="gitter" x1="70" y1="114.7" x2="470" y2="114.7"/>
+<text class="klein" x="62" y="118.7" text-anchor="end">1</text>
+<line class="gitter" x1="70" y1="79.4" x2="470" y2="79.4"/>
+<text class="klein" x="62" y="83.4" text-anchor="end">2</text>
+<line class="gitter" x1="70" y1="44.1" x2="470" y2="44.1"/>
+<text class="klein" x="62" y="48.1" text-anchor="end">3</text>
+<line class="gitter" x1="203.3" y1="30" x2="203.3" y2="270"/>
+<text class="klein" x="203.3" y="166" text-anchor="middle">1</text>
+<line class="gitter" x1="336.7" y1="30" x2="336.7" y2="270"/>
+<text class="klein" x="336.7" y="166" text-anchor="middle">2</text>
+<line class="gitter" x1="470" y1="30" x2="470" y2="270"/>
+<text class="klein" x="470" y="166" text-anchor="middle">3</text>
+<path class="achse" d="M70 150L484 150" marker-end="url(#pfeil-abb4)"/>
+<path class="achse" d="M70 276L70 16" marker-end="url(#pfeil-abb4)"/>
+<text class="klein" x="484" y="142" text-anchor="end">dℰ / A</text>
+<text class="klein" x="78" y="26">(E − E₀) / A</text>
+<line class="hilfslinie" x1="70.0" y1="150" x2="470" y2="44.1"/>
+<line class="hilfslinie" x1="70.0" y1="150" x2="470" y2="255.9"/>
+<polyline class="kurve kupfer" fill="none" points="70,114.7 93.3,114.2 110,113.2 126.7,111.7 146.7,109.3 170,105.9 206.7,99.5 260,88.6 313.3,76.6 383.3,59.9 470,38.4"/>
+<polyline class="kurve blau" fill="none" points="70,185.3 93.3,185.8 110,186.8 126.7,188.3 146.7,190.7 170,194.1 206.7,200.5 260,211.4 313.3,223.4 383.3,240.1 470,261.6"/>
+<text class="kupfer halo" x="363.3" y="52.7" text-anchor="end">E₊</text>
+<text class="blau halo" x="363.3" y="257.3" text-anchor="end">E₋</text>
+<line class="kurve duenn" x1="86" y1="114.7" x2="86" y2="185.3"/>
+<line class="kurve duenn" x1="82" y1="114.7" x2="90" y2="114.7"/>
+<line class="kurve duenn" x1="82" y1="185.3" x2="90" y2="185.3"/>
+<text class="klein halo" x="94" y="137.6">2A</text>
+<text class="klein halo" x="436.7" y="68.9" text-anchor="end">+dℰ</text>
+</svg>
+<figcaption>Abb. 4: Die beiden Energie-Eigenwerte des
+                Ammoniak-Modells in Abhängigkeit von der Feldenergie
+                $d\mathcal E$, beides in Einheiten von $A$. Ohne Feld sind sie
+                um $2A$ getrennt; bei schwachem Feld wächst der Abstand
+                quadratisch, bei starkem fast linear (gestrichelt: $\pm d\mathcal E$
+                ohne Tunneln). Wo sich ohne Kopplung die Geraden kreuzen
+                würden, stoßen sich die Eigenwerte ab.</figcaption>
+            </figure>
+          </div>
+
+          <div class="beispiel" data-symbole='{"A": "erste Matrix", "B": "zweite Matrix", "S": "Matrix aus Eigenvektoren von A", "D": "Diagonalmatrix der Eigenwerte", "v_1": "Eigenvektor", "v_2": "Eigenvektor", "v_3": "Eigenvektor", "w": "Eigenvektor von B", "t": "Unbestimmte des Polynoms", "E": "Einheitsmatrix", "k": "Exponent"}'>
+            <h3>Beispiel 3: Gleiches Polynom, verschiedenes Verhalten</h3>
+            <p>Untersuche die beiden Matrizen
+              $$ A = \begin{pmatrix} 4 & 1 & -1 \\ 2 & 5 & -2 \\ 1 & 1 & 2 \end{pmatrix}, \qquad B = \begin{pmatrix} 4 & -1 & 0 \\ 1 & 2 & 0 \\ 3 & 1 & 5 \end{pmatrix} . $$</p>
+            <p><strong>Gegeben:</strong> $A$, $B$.
+              <strong>Gesucht:</strong> Eigenwerte und Eigenräume; wenn möglich
+              die Diagonalisierung und $A^4$; sind $A$ und $B$ ähnlich?</p>
+            <ol>
+              <li>Charakteristisches Polynom von $A$, entwickelt nach der
+                ersten Zeile:
+                $$ \det(tE - A) = (t - 4)\bigl[(t - 5)(t - 2) + 2\bigr] + \bigl[-2(t - 2) + 2\bigr] + \bigl[2 + (t - 5)\bigr] $$
+                $$ = (t - 4)(t - 3)(t - 4) - 2(t - 3) + (t - 3) = (t - 3)\bigl[(t - 4)^2 - 1\bigr] = (t - 3)^2(t - 5) . $$
+                Kontrolle: Spur $4 + 5 + 2 = 11 = 3 + 3 + 5$.</li>
+              <li>Eigenraum zu $3$:
+                $$ A - 3E = \begin{pmatrix} 1 & 1 & -1 \\ 2 & 2 & -2 \\ 1 & 1 & -1 \end{pmatrix} $$
+                hat Rang $1$, der Kern hat also Dimension $2$:
+                $v_1 = (-1, 1, 0)$, $v_2 = (1, 0, 1)$. Geometrische gleich
+                algebraische Vielfachheit.</li>
+              <li>Eigenraum zu $5$: $A - 5E$ hat die Zeilenstufenform mit den
+                Zeilen $(1, 0, -1)$ und $(0, 1, -2)$, also $v_3 = (1, 2, 1)$.</li>
+              <li>Diagonalisierung:
+                $$ S = \begin{pmatrix} -1 & 1 & 1 \\ 1 & 0 & 2 \\ 0 & 1 & 1 \end{pmatrix}, \quad S^{-1} = \frac12\begin{pmatrix} -2 & 0 & 2 \\ -1 & -1 & 3 \\ 1 & 1 & -1 \end{pmatrix}, \quad S^{-1}AS = \begin{pmatrix} 3 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 5 \end{pmatrix} . $$</li>
+              <li>Potenz: $A^4 = S\operatorname{diag}(81, 81, 625)S^{-1}$, ausmultipliziert
+                $$ A^4 = \begin{pmatrix} 353 & 272 & -272 \\ 544 & 625 & -544 \\ 272 & 272 & -191 \end{pmatrix} . $$</li>
+              <li>Für $B$ ist die rechte Spalte $(0, 0, 5)$, Entwicklung nach
+                ihr gibt
+                $$ \det(tE - B) = (t - 5)\bigl[(t - 4)(t - 2) + 1\bigr] = (t - 5)(t - 3)^2 , $$
+                dasselbe Polynom wie bei $A$.</li>
+              <li>Aber $B - 3E = \begin{pmatrix} 1 & -1 & 0 \\ 1 & -1 & 0 \\ 3 & 1 & 2 \end{pmatrix}$
+                hat Rang $2$, der Eigenraum zu $3$ ist nur die Gerade durch
+                $w = (1, 1, -2)$. $B$ ist nicht diagonalisierbar.</li>
+            </ol>
+            <p>Einheitencheck: entfällt, alle Einträge sind reine Zahlen.
+              Probe: $A v_3 = (4 + 2 - 1,\; 2 + 10 - 2,\; 1 + 2 + 2) = (5, 10, 5) = 5v_3$
+              und $Bw = (3, 3, -6) = 3w$. In $A^4$ ist die Spur
+              $353 + 625 - 191 = 787 = 2 \cdot 81 + 625$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> $A$ und $B$ haben
+              dasselbe charakteristische Polynom $(t - 3)^2(t - 5)$, also gleiche
+              Eigenwerte, Spur $11$ und Determinante $45$. Trotzdem sind sie
+              nicht ähnlich: Ähnliche Matrizen haben gleich große Eigenräume,
+              und hier hat der Eigenraum zu $3$ einmal die Dimension $2$ und
+              einmal $1$. Das charakteristische Polynom allein legt eine Matrix
+              also nicht bis auf Ähnlichkeit fest.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Alle Matrizen sind reell, wenn nichts anderes dasteht. Prüfe jedes
+            Ergebnis mit Spur und Determinante.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Bestimme Eigenwerte und Eigenvektoren und beschreibe in Worten,
+              was die Matrix mit der Ebene macht.</p>
+            <ol type="a">
+              <li>$\begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$</li>
+              <li>$\begin{pmatrix} 2 & 5 \\ 0 & -1 \end{pmatrix}$</li>
+              <li>$\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Spur $7$, Determinante $10$, also
+                  $t^2 - 7t + 10 = (t - 5)(t - 2)$. Zu $5$: $(A - 5E)v = 0$
+                  mit erster Zeile $(-1, 1)$ gibt $v = (1, 1)$. Zu $2$: erste
+                  Zeile $(2, 1)$ gibt $v = (1, -2)$. Die Matrix streckt die
+                  Diagonale $(1, 1)$ auf das Fünffache und die Richtung
+                  $(1, -2)$ auf das Doppelte.</li>
+                <li>Dreiecksmatrix: Eigenwerte $2$ und $-1$ auf der Diagonale.
+                  Zu $2$: $v = (1, 0)$. Zu $-1$: $A + E = \begin{pmatrix} 3 & 5 \\ 0 & 0 \end{pmatrix}$,
+                  also $v = (5, -3)$. Die $x$-Achse wird verdoppelt, die
+                  Richtung $(5, -3)$ umgeklappt. Probe:
+                  $A(5, -3) = (10 - 15, 3) = (-5, 3)$.</li>
+                <li>Spur $0$, Determinante $-1$: $t^2 - 1$, Eigenwerte $\pm 1$
+                  mit $(1, 1)$ und $(1, -1)$. Das ist die Spiegelung an der
+                  Winkelhalbierenden: Die Spiegelachse bleibt (Eigenwert $1$),
+                  die Richtung senkrecht dazu klappt um (Eigenwert $-1$).</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"P": "Jones-Matrix des Polarisators", "α": "Winkel der Durchlassrichtung gegen die x-Achse", "J": "Jones-Vektor des einfallenden Lichts", "φ": "Polarisationswinkel des einfallenden Lichts", "u": "Einheitsvektor der Durchlassrichtung", "I": "Intensität", "I_0": "einfallende Intensität"}'>
+            <h3>Aufgabe 2: Der Polarisationsfilter
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Ein Polarisationsfilter mit Durchlassrichtung unter dem Winkel
+              $\alpha$ zur $x$-Achse wirkt auf den Jones-Vektor des Lichts mit
+              $$ P(\alpha) = \begin{pmatrix} \cos^2\alpha & \cos\alpha\sin\alpha \\ \cos\alpha\sin\alpha & \sin^2\alpha \end{pmatrix} . $$</p>
+            <ol type="a">
+              <li>Bestimme die Eigenwerte über Spur und Determinante und die
+                Eigenvektoren. Was bedeuten sie physikalisch?</li>
+              <li>Zeige $P^2 = P$ und folgere daraus ohne Rechnung, dass nur
+                die Eigenwerte $0$ und $1$ möglich sind.</li>
+              <li>Linear polarisiertes Licht $J = (\cos\varphi, \sin\varphi)$
+                fällt ein. Zerlege $J$ in die Eigenvektoren und leite das
+                Gesetz von Malus her.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Spur $\cos^2\alpha + \sin^2\alpha = 1$, Determinante
+                  $\cos^2\alpha\sin^2\alpha - (\cos\alpha\sin\alpha)^2 = 0$,
+                  also $t^2 - t = 0$ mit den Eigenwerten $1$ und $0$.
+                  Eigenvektor zu $1$ ist $(\cos\alpha, \sin\alpha)$, die
+                  Durchlassrichtung: Licht in dieser Richtung geht unverändert
+                  durch. Eigenvektor zu $0$ ist $(-\sin\alpha, \cos\alpha)$:
+                  Licht senkrecht dazu wird ganz geschluckt.</li>
+                <li>$P = uu^{\mathsf T}$ mit $u = (\cos\alpha, \sin\alpha)$
+                  und $u^{\mathsf T}u = 1$, also
+                  $P^2 = u(u^{\mathsf T}u)u^{\mathsf T} = P$. Aus $Pv = \lambda v$
+                  folgt $\lambda v = Pv = P^2 v = \lambda^2 v$, wegen $v \ne 0$
+                  also $\lambda^2 = \lambda$, $\lambda \in \{0, 1\}$. Ein
+                  zweiter Filter in gleicher Stellung ändert nichts mehr.</li>
+                <li>$J = \cos(\varphi - \alpha)\,(\cos\alpha, \sin\alpha) + \sin(\varphi - \alpha)\,(-\sin\alpha, \cos\alpha)$.
+                  $P$ multipliziert den ersten Anteil mit $1$, den zweiten mit
+                  $0$: $PJ = \cos(\varphi - \alpha)\,(\cos\alpha, \sin\alpha)$.
+                  Die Intensität ist das Betragsquadrat,
+                  $I = I_0\cos^2(\varphi - \alpha)$
+                  (<a href="../optik/polarisation.html#jones">Gesetz von
+                  Malus</a>).</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"σ": "Leitfähigkeitstensor", "σ_0": "Leitfähigkeitsskala", "j": "Stromdichte", "ℰ": "elektrische Feldstärke", "v_1": "Eigenvektor", "v_2": "Eigenvektor"}'>
+            <h3>Aufgabe 3: Strom quer zum Feld
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>In einem geschichteten Kristall hängen Stromdichte und Feld in der
+              Ebene über einen Leitfähigkeitstensor zusammen:
+              $$ \vec j = \sigma\vec{\mathcal E}, \qquad \sigma = \sigma_0\begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}, \qquad \sigma_0 = 1{,}0 \cdot 10^4\,\mathrm{S/m} . $$</p>
+            <ol type="a">
+              <li>Ein Feld $\mathcal E = 1{,}0\,\mathrm{V/m}$ zeigt in
+                $x$-Richtung. Berechne $\vec j$ und den Winkel zwischen Strom
+                und Feld.</li>
+              <li>In welchen Richtungen fließt der Strom parallel zum Feld, und
+                wie groß ist die Leitfähigkeit dort?</li>
+              <li>In welche Richtung muss das Feld zeigen, damit der Strom genau
+                in $x$-Richtung fließt?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\vec j = \sigma_0(5, 2) \cdot 1{,}0\,\mathrm{V/m} = (5{,}0;\, 2{,}0) \cdot 10^4\,\mathrm{A/m^2}$.
+                  Winkel $\arctan(2/5) = 21{,}8°$: Der Strom läuft schräg zum
+                  Feld.</li>
+                <li>Parallel heißt $\sigma\vec{\mathcal E} = \lambda\vec{\mathcal E}$,
+                  ein Eigenwertproblem. Spur $7\sigma_0$, Determinante
+                  $6\sigma_0^2$: $\lambda = 6\sigma_0$ und $\lambda = \sigma_0$.
+                  Zu $6\sigma_0$: $(-1, 2)$ ist die erste Zeile von
+                  $\sigma - 6\sigma_0 E$ (geteilt durch $\sigma_0$), also
+                  $v_1 = (2, 1)$, $26{,}6°$ zur $x$-Achse, mit
+                  $6{,}0 \cdot 10^4\,\mathrm{S/m}$. Zu $\sigma_0$: $v_2 = (1, -2)$
+                  mit $1{,}0 \cdot 10^4\,\mathrm{S/m}$. Die beiden Richtungen
+                  stehen senkrecht aufeinander, weil $\sigma$ symmetrisch ist. Im
+                  Kristall sind das die Richtungen entlang der Schichten (gut
+                  leitend) und quer dazu.</li>
+                <li>$\vec{\mathcal E} \propto \sigma^{-1}(1, 0)$ mit
+                  $\sigma^{-1} = \frac{1}{6\sigma_0}\begin{pmatrix} 2 & -2 \\ -2 & 5 \end{pmatrix}$,
+                  also $\vec{\mathcal E} \propto (1, -1)$, unter $-45°$. Das Feld
+                  muss zur schlecht leitenden Richtung $v_2$ hin gedreht werden,
+                  damit die Komponente längs $v_1$ den Strom nicht aus der
+                  $x$-Richtung zieht. Probe: $\sigma_0(5 - 2,\, 2 - 2) = \sigma_0(3, 0)$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"x": "Auslenkung", "v": "Geschwindigkeit", "y": "Zustandsvektor (x, v)", "A": "Systemmatrix", "γ": "Abklingkonstante", "ω_0": "Eigenkreisfrequenz ohne Dämpfung", "λ": "Eigenwert", "t": "Zeit", "c_1": "Konstante", "c_2": "Konstante"}'>
+            <h3>Aufgabe 4: Wann ein gedämpfter Oszillator nicht diagonalisierbar ist
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Der gedämpfte Oszillator $\ddot x + 2\gamma\dot x + \omega_0^2 x = 0$
+              hat $\omega_0 = 4{,}0\,\mathrm{s^{-1}}$.</p>
+            <ol type="a">
+              <li>Schreibe ihn mit $y = (x, v)$, $v = \dot x$, als
+                $\dot y = Ay$ und bestimme die Eigenwerte allgemein.</li>
+              <li>Berechne die Eigenwerte für $\gamma = 5{,}0$, $4{,}0$ und
+                $1{,}0\,\mathrm{s^{-1}}$ und benenne die drei Fälle.</li>
+              <li>Zeige, dass $A$ für $\gamma = 4{,}0\,\mathrm{s^{-1}}$ nicht
+                diagonalisierbar ist, und prüfe, dass
+                $x = (c_1 + c_2 t)\,\mathrm e^{-\gamma t}$ die Gleichung
+                löst.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\dot x = v$, $\dot v = -\omega_0^2 x - 2\gamma v$:
+                  $$ A = \begin{pmatrix} 0 & 1 \\ -\omega_0^2 & -2\gamma \end{pmatrix}, \qquad \operatorname{tr} A = -2\gamma, \quad \det A = \omega_0^2 , $$
+                  also $\lambda^2 + 2\gamma\lambda + \omega_0^2 = 0$ und
+                  $\lambda = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}$.</li>
+                <li>$\gamma = 5{,}0\,\mathrm{s^{-1}}$: $\lambda = -5 \pm 3$, also
+                  $-2{,}0$ und $-8{,}0\,\mathrm{s^{-1}}$, Kriechfall (zwei
+                  reelle Abklingraten). $\gamma = 4{,}0\,\mathrm{s^{-1}}$:
+                  doppelt $-4{,}0\,\mathrm{s^{-1}}$, aperiodischer Grenzfall.
+                  $\gamma = 1{,}0\,\mathrm{s^{-1}}$:
+                  $\lambda = -1{,}0 \pm \mathrm i\sqrt{15}\,\mathrm{s^{-1}} = -1{,}0 \pm 3{,}87\mathrm i\,\mathrm{s^{-1}}$,
+                  Schwingfall mit Kreisfrequenz $3{,}87\,\mathrm{s^{-1}}$.
+                  Probe: Produkt $(-2) \cdot (-8) = 16 = \omega_0^2$.</li>
+                <li>$A + 4E = \begin{pmatrix} 4 & 1 \\ -16 & -4 \end{pmatrix}$
+                  hat Rang $1$, der Eigenraum ist die Gerade durch $(1, -4)$.
+                  Algebraische Vielfachheit $2$, geometrische $1$: nicht
+                  diagonalisierbar. Mit $x = (c_1 + c_2t)\mathrm e^{-4t}$ ist
+                  $\dot x = (c_2 - 4c_1 - 4c_2 t)\mathrm e^{-4t}$ und
+                  $\ddot x = (-8c_2 + 16c_1 + 16c_2 t)\mathrm e^{-4t}$.
+                  Eingesetzt:
+                  $-8c_2 + 16c_1 + 16c_2t + 8(c_2 - 4c_1 - 4c_2t) + 16(c_1 + c_2t) = 0$.
+                  Der Faktor $t$ ersetzt den fehlenden zweiten Eigenvektor.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"M": "2×2-Matrix", "E": "Einheitsmatrix", "A": "Matrix mit A² = E", "v": "Eigenvektor", "λ": "Eigenwert", "p": "Polynom", "P_+": "Projektor auf den Eigenraum zu +1", "P_−": "Projektor auf den Eigenraum zu −1", "P_±": "Projektor auf den Eigenraum zu ±1"}'>
+            <h3>Aufgabe 5: Rechnen mit Cayley-Hamilton
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <ol type="a">
+              <li>Für $M = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$:
+                Stelle $p_M$ auf, schreibe $M^2$ als Kombination von $M$ und
+                $E$ und berechne damit $M^{-1}$ und $M^4$, ohne zu
+                diagonalisieren.</li>
+              <li>Zeige: Ist $Av = \lambda v$, dann ist $p(A)v = p(\lambda)v$
+                für jedes Polynom $p$.</li>
+              <li>Eine Matrix erfülle $A^2 = E$ (zum Beispiel eine
+                Pauli-Matrix oder die Parität). Zeige mit
+                $P_\pm = \frac12(E \pm A)$, dass $A$ diagonalisierbar ist und
+                nur die Eigenwerte $\pm 1$ hat.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$p_M(t) = t^2 - 5t - 2$ (Spur $5$, Determinante
+                  $4 - 6 = -2$). Cayley-Hamilton: $M^2 = 5M + 2E$. Dann
+                  $M(M - 5E) = 2E$, also
+                  $$ M^{-1} = \tfrac12(M - 5E) = \begin{pmatrix} -2 & 1 \\ 1{,}5 & -0{,}5 \end{pmatrix} . $$
+                  Weiter $M^4 = (5M + 2E)^2 = 25M^2 + 20M + 4E = 25(5M + 2E) + 20M + 4E = 145M + 54E$:
+                  $$ M^4 = \begin{pmatrix} 199 & 290 \\ 435 & 634 \end{pmatrix} . $$
+                  Probe: $MM^{-1} = \begin{pmatrix} -2 + 3 & 1 - 1 \\ -6 + 6 & 3 - 2 \end{pmatrix} = E$.</li>
+                <li>$A^k v = A^{k-1}(\lambda v) = \dots = \lambda^k v$, und
+                  wegen der Linearität gilt das für jede Summe
+                  $p(A) = \sum c_k A^k$. Folgerung: Die Eigenwerte von $A^{-1}$
+                  sind $1/\lambda$, die von $\mathrm e^{A}$ sind
+                  $\mathrm e^{\lambda}$, und aus $p_A(A) = 0$ folgt erneut
+                  $p_A(\lambda) = 0$.</li>
+                <li>Aus $A^2 = E$ und b) folgt $\lambda^2 = 1$, also
+                  $\lambda = \pm 1$. Weiter ist $P_+ + P_- = E$ und
+                  $AP_\pm = \frac12(A \pm E) = \pm P_\pm$. Jeder Vektor
+                  $x = P_+x + P_-x$ ist also Summe eines Eigenvektors zu $+1$
+                  und eines zu $-1$ (oder null), die beiden Eigenräume
+                  spannen $V$ auf, und $A$ ist diagonalisierbar. Das ist der
+                  Satz über das Minimalpolynom im Kleinen: $M_A$ teilt
+                  $(t - 1)(t + 1)$ und hat keine doppelte Nullstelle.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"v": "Geschwindigkeit des Elektrons in der Ebene", "v_x": "x-Komponente der Geschwindigkeit", "v_y": "y-Komponente der Geschwindigkeit", "v_0": "Anfangsgeschwindigkeit", "e": "Elementarladung", "m": "Elektronenmasse", "B": "magnetische Flussdichte", "ω": "Zyklotron-Kreisfrequenz", "A": "Systemmatrix", "S": "Matrix der komplexen Eigenvektoren", "T": "Umlaufzeit", "r": "Bahnradius", "t": "Zeit", "u_1": "komplexer Eigenvektor", "u_2": "komplexer Eigenvektor", "z": "Koordinate längs des Magnetfelds", "e": "Elementarladung (in e^{…}: Eulersche Zahl)"}'>
+            <h3>Aufgabe 6: Ein Elektron im Magnetfeld
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein Elektron bewegt sich in der $xy$-Ebene, das Magnetfeld
+              $B = 0{,}50\,\mathrm{mT}$ zeigt in $z$-Richtung. Aus der
+              Lorentzkraft $m\dot{\vec v} = -e\,\vec v \times \vec B$ folgt
+              $$ \begin{pmatrix} \dot v_x \\ \dot v_y \end{pmatrix} = A\begin{pmatrix} v_x \\ v_y \end{pmatrix}, \qquad A = \omega\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad \omega = \frac{eB}{m} . $$
+              Zu Beginn ist $\vec v = (v_0, 0)$ mit
+              $v_0 = 2{,}0 \cdot 10^6\,\mathrm{m/s}$.</p>
+            <ol type="a">
+              <li>Bestätige $A$ aus der Lorentzkraft und berechne $\omega$, die
+                Umlaufzeit $T$ und den Bahnradius $r = v_0/\omega$.</li>
+              <li>Diagonalisiere $A$ über $\mathbb C$ und berechne
+                $\mathrm e^{At} = S\,\operatorname{diag}(\mathrm e^{\mathrm i\omega t}, \mathrm e^{-\mathrm i\omega t})\,S^{-1}$.
+                Wohin zeigt $\vec v$ nach $T/4$?</li>
+              <li>Begründe mit $\mathrm e^{At}$, dass das Magnetfeld den Betrag
+                der Geschwindigkeit nicht ändert.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\vec v \times \vec B = (v_y B, -v_x B, 0)$, also
+                  $m\dot v_x = -ev_yB$ und $m\dot v_y = ev_xB$. Das ist
+                  $A = \omega\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. Zahlen:
+                  $$ \omega = \frac{1{,}602 \cdot 10^{-19}\,\mathrm C \cdot 5{,}0 \cdot 10^{-4}\,\mathrm T}{9{,}109 \cdot 10^{-31}\,\mathrm{kg}} = 8{,}79 \cdot 10^{7}\,\mathrm{s^{-1}}, $$
+                  $T = 2\pi/\omega = 71{,}5\,\mathrm{ns}$,
+                  $r = v_0/\omega = 2{,}0 \cdot 10^6/8{,}79 \cdot 10^7\,\mathrm m = 2{,}3\,\mathrm{cm}$.
+                  Einheit: $\mathrm{C\,T/kg} = \mathrm{C \cdot kg/(C\,s)/kg} = \mathrm{s^{-1}}$.</li>
+                <li>Spur $0$, Determinante $\omega^2$: $\lambda^2 + \omega^2 = 0$,
+                  $\lambda = \pm\mathrm i\omega$. Eigenvektoren
+                  $u_1 = (1, -\mathrm i)$ zu $\mathrm i\omega$ (Probe:
+                  $A u_1 = \omega(\mathrm i, 1) = \mathrm i\omega(1, -\mathrm i)$)
+                  und $u_2 = (1, \mathrm i)$ zu $-\mathrm i\omega$. Mit
+                  $S = \begin{pmatrix} 1 & 1 \\ -\mathrm i & \mathrm i \end{pmatrix}$,
+                  $S^{-1} = \frac12\begin{pmatrix} 1 & \mathrm i \\ 1 & -\mathrm i \end{pmatrix}$:
+                  $$ \mathrm e^{At} = \frac12\begin{pmatrix} \mathrm e^{\mathrm i\omega t} + \mathrm e^{-\mathrm i\omega t} & \mathrm i(\mathrm e^{\mathrm i\omega t} - \mathrm e^{-\mathrm i\omega t}) \\ -\mathrm i(\mathrm e^{\mathrm i\omega t} - \mathrm e^{-\mathrm i\omega t}) & \mathrm e^{\mathrm i\omega t} + \mathrm e^{-\mathrm i\omega t} \end{pmatrix} = \begin{pmatrix} \cos\omega t & -\sin\omega t \\ \sin\omega t & \cos\omega t \end{pmatrix} . $$
+                  Das Ergebnis ist reell, obwohl unterwegs komplex gerechnet
+                  wurde. Nach $T/4$ ist $\omega t = \pi/2$ und
+                  $\vec v = (0, v_0)$: Die Geschwindigkeit hat sich um $90°$
+                  gegen den Uhrzeigersinn gedreht, das Elektron kreist von
+                  $+z$ aus gesehen links herum.</li>
+                <li>$\mathrm e^{At}$ ist eine Drehmatrix, orthogonal mit
+                  Determinante $1$, und erhält die Länge:
+                  $|\vec v(t)| = v_0$. Gleichwertig: Beide Eigenwerte von
+                  $\mathrm e^{At}$ haben den Betrag
+                  $|\mathrm e^{\pm\mathrm i\omega t}| = 1$. Die kinetische
+                  Energie bleibt konstant, die Lorentzkraft leistet keine Arbeit.
+                  <strong>Zum Nachdenken:</strong> Mit zusätzlicher Reibung
+                  $-\gamma\vec v$ wird $A$ zu $A - \gamma E$. Die Eigenvektoren
+                  bleiben, die Eigenwerte werden $-\gamma \pm \mathrm i\omega$:
+                  Aus dem Kreis wird eine Spirale.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

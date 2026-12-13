@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Euklidische und unitäre Vektorräume</title>
+  <meta name="description" content="Skalarprodukte anschaulich und exakt: Länge, Winkel und Senkrechtstehen in beliebigen Vektorräumen, Cauchy-Schwarz, Orthonormalbasen, Projektion, Gram-Schmidt, Funktionen als Vektoren, komplexe Skalarprodukte, orthogonale und unitäre Matrizen, mit Gitarrensaite, Polarisation, Strahlteiler und Drehungen.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/skalarprodukte.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "V": "Vektorraum",
+    "W": "Untervektorraum",
+    "K": "Körper der Skalare (ℝ oder ℂ)",
+    "x": "Vektor",
+    "y": "Vektor",
+    "z": "Vektor bzw. komplexe Zahl",
+    "u": "Vektor",
+    "v": "Vektor",
+    "w": "Vektor",
+    "x_i": "i-te Koordinate von x",
+    "y_i": "i-te Koordinate von y",
+    "x_1": "erste Koordinate von x",
+    "x_2": "zweite Koordinate von x",
+    "y_1": "erste Koordinate von y",
+    "y_2": "zweite Koordinate von y",
+    "x_n": "letzte Koordinate von x",
+    "y_n": "letzte Koordinate von y",
+    "e_i": "i-ter Vektor einer Orthonormalbasis",
+    "e_j": "j-ter Vektor einer Orthonormalbasis",
+    "e_1": "erster Vektor einer Orthonormalbasis",
+    "e_2": "zweiter Vektor einer Orthonormalbasis",
+    "e_k": "k-ter Vektor einer Orthonormalbasis",
+    "e_m": "letzter Vektor der Orthonormalbasis von W",
+    "e_n": "letzter Vektor der Orthonormalbasis",
+    "v_1": "erster Vektor der Ausgangsbasis",
+    "v_2": "zweiter Vektor der Ausgangsbasis",
+    "v_k": "k-ter Vektor der Ausgangsbasis",
+    "w_k": "k-ter orthogonalisierter Vektor (noch nicht normiert)",
+    "w_2": "zweiter orthogonalisierter Vektor",
+    "c_i": "Koordinate bezüglich der Orthonormalbasis",
+    "f": "Funktion",
+    "g": "Funktion",
+    "L": "Länge der Saite",
+    "n": "Dimension bzw. Nummer der Schwingungsform",
+    "k": "Index",
+    "i": "Index bzw. imaginäre Einheit",
+    "j": "Index",
+    "m": "Dimension von W",
+    "φ": "Winkel zwischen zwei Vektoren",
+    "λ": "Eigenwert bzw. Zahl",
+    "α": "Drehwinkel",
+    "A": "Matrix",
+    "M": "positiv definite Matrix (z. B. Massenmatrix)",
+    "Q": "orthogonale Matrix",
+    "U": "unitäre Matrix",
+    "E": "Einheitsmatrix",
+    "F": "lineare Abbildung V → V",
+    "P_W": "orthogonale Projektion auf W",
+    "a": "Vektor",
+    "b": "Vektor",
+    "t": "Parameter bzw. Ort auf der Saite",
+    "π": "Kreiszahl",
+    "C": "Raum der stetigen Funktionen",
+    "N": "Anzahl der Sinusformen in der Näherung",
+    "X": "Orthonormalbasis",
+    "c_j": "Koeffizient",
+    "e": "Eulersche Zahl",
+    "e_k−1": "(k−1)-ter Vektor der Orthonormalbasis",
+    "r": "Korrelationskoeffizient",
+    "δ_ij": "Kronecker-Delta (1 für i = j, sonst 0)",
+    "μ": "Zahl",
+    "ϑ": "Winkel zur Achse"
+  }
+  </script>
+</head>
+<body data-thema="skalarprodukte">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Euklidische und unitäre Vektorräume</h1>
+        <p class="untertitel">Länge, Winkel und Senkrechtstehen in jedem
+          Vektorraum: Mit einem Skalarprodukt zerlegt man den Klang einer
+          Saite in Obertöne, rechnet Wahrscheinlichkeiten der Quantenmechanik
+          aus und erkennt Drehungen an ihrer Matrix.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Zupfst du eine Gitarrensaite nah am Steg, klingt sie hell und
+            hart; in der Mitte gezupft klingt sie weich und hohl. Die Tonhöhe
+            ist beide Male dieselbe. Der Unterschied liegt in den Obertönen:
+            Jede Saite schwingt in einer Grundform, einem halben Sinusbogen,
+            und in Formen mit zwei, drei, vier Bögen. Die Form, in die du die
+            Saite vor dem Loslassen ziehst, ist eine Mischung dieser
+            Sinusformen. Wie viel von jedem Oberton darin steckt, findest du mit
+            demselben Werkzeug, mit dem du bei Pfeilen misst, wie sehr zwei in
+            dieselbe Richtung zeigen: mit einem <strong>Skalarprodukt</strong>.
+            Dass das mit Funktionen genauso geht wie mit Pfeilen, ist die
+            Idee dieser Seite.</p>
+
+          <h2 id="axiome">Was ein Skalarprodukt können muss</h2>
+
+          <p>Für Pfeile kennst du das
+            <a href="../rechenmethoden/vektoren.html#skalarprodukt">Skalarprodukt</a>
+            als Länge mal Länge mal Kosinus des Winkels, in Koordinaten als
+            Summe der Produkte der Komponenten. Die Mathematik nennt jede Vorschrift
+            mit denselben Rechenregeln ein Skalarprodukt. Es sind drei: Man darf die Faktoren vertauschen, es ist in jedem Faktor
+            linear, und ein Vektor mit sich selbst multipliziert ergibt eine
+            positive Zahl, außer beim Nullvektor. Die Länge eines Vektors ist die Wurzel aus dem
+            Skalarprodukt mit sich selbst, und senkrecht heißen zwei Vektoren,
+            wenn ihr Skalarprodukt null ist. Ein reeller Vektorraum mit
+            Skalarprodukt heißt <strong>euklidisch</strong>.</p>
+
+          <p>Für Winkel braucht man noch eine Garantie: Der Kosinus darf nicht
+            größer als $1$ werden. Die liefert die
+            <strong>Cauchy-Schwarz-Ungleichung</strong>. Sie sagt, dass das
+            Skalarprodukt zweier Vektoren nie größer ist als das Produkt ihrer
+            Längen. Gleichheit (im Betrag) gibt es nur, wenn beide in dieselbe
+            oder in die entgegengesetzte Richtung zeigen.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \begin{gathered} \langle x, y \rangle = x_1 y_1 + \dots + x_n y_n, \\ \|x\| = \sqrt{\langle x, x \rangle} \end{gathered} $$
+              <p><strong>Standard-Skalarprodukt und Länge.</strong> So rechnet
+                man im $\mathbb R^n$; die Länge ist die Wurzel aus dem
+                Skalarprodukt eines Vektors mit sich selbst.</p>
+            </div>
+            <div class="formel-zeile">
+              $$ |\langle x, y \rangle| \le \|x\|\,\|y\| $$
+              <p><strong>Cauchy-Schwarz-Ungleichung.</strong> Das Skalarprodukt
+                ist nie größer als das Produkt der Längen. Deshalb kann man
+                $\cos\varphi = \langle x, y\rangle / (\|x\|\,\|y\|)$ als
+                Winkel deuten.</p>
+            </div>
+          </div>
+
+          <h2 id="onb">Senkrechte Basen sparen Arbeit</h2>
+
+          <p>In einem schiefen Koordinatensystem sind Koordinaten mühsam: Um
+            einen Vektor aus den Basisvektoren zusammenzusetzen, musst du ein
+            <a href="gleichungssysteme.html">Gleichungssystem</a> lösen. Stehen
+            die Basisvektoren dagegen paarweise senkrecht und haben die Länge
+            $1$, bilden sie eine <strong>Orthonormalbasis</strong>. Dann ist
+            jede Koordinate einfach das Skalarprodukt mit dem passenden
+            Basisvektor, also der Schatten des Vektors auf diese Achse. Außerdem gilt der Satz des
+            Pythagoras in jeder Dimension: Das Längenquadrat ist die Summe der
+            Koordinatenquadrate.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ x = \sum_{i=1}^n \langle x, e_i \rangle\, e_i, \qquad \|x\|^2 = \sum_{i=1}^n |\langle x, e_i \rangle|^2 $$
+              <p><strong>Entwicklung nach einer Orthonormalbasis.</strong> Die
+                Koordinaten sind Skalarprodukte mit den Basisvektoren, und
+                ihre Quadrate addieren sich zum Längenquadrat.</p>
+            </div>
+          </div>
+
+          <h2 id="funktionen">Funktionen als Vektoren</h2>
+
+          <p>Funktionen kann man addieren und mit Zahlen strecken, sie bilden
+            einen <a href="vektorraeume.html">Vektorraum</a>. Ein Skalarprodukt
+            bekommt er, wenn man statt über Komponenten über die Funktionswerte
+            summiert, also integriert: Man multipliziert zwei Funktionen Punkt
+            für Punkt und nimmt die Fläche unter dem Produkt. Für die
+            Schwingungsformen einer Saite ist diese Fläche null, wenn die
+            Formen verschieden sind (Abb. 1). Sie stehen senkrecht aufeinander,
+            obwohl es keine Pfeile sind, die man zeichnen könnte.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 260" role="img" aria-label="Diagramm über der Saitenlänge: ein halber Sinusbogen in Blau, ein ganzer Sinus in Rot und ihr Produkt in Grau. Die Fläche unter dem Produkt ist links positiv und rechts gleich groß negativ.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb1-blau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb1-kupfer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="50" y1="39" x2="470" y2="39"/>
+<line class="gitter" x1="50" y1="225.7" x2="470" y2="225.7"/>
+<line class="gitter" x1="260" y1="235" x2="260" y2="29.7"/>
+<text class="klein" x="42" y="43" text-anchor="end">1</text>
+<text class="klein" x="42" y="229.7" text-anchor="end">−1</text>
+<text class="klein" x="42" y="136.3" text-anchor="end">0</text>
+<polygon class="flaeche" points="50,132.3 58.4,131.6 64.7,130.1 73.1,126.9 79.4,123.7 87.8,118.4 96.2,112.2 102.5,107.1 131.9,81.8 138.2,76.9 146.6,71.1 155,66.3 161.3,63.6 169.7,61.2 176,60.5 184.4,61 188.6,61.9 194.9,64.1 203.3,68.5 211.7,74.6 215.9,78.2 222.2,84.3 232.7,96 243.2,109.3 260,132.3"/>
+<polygon class="flaeche kupfer" points="260,132.3 274.7,152.6 285.2,166.1 295.7,178.2 304.1,186.5 308.3,190.1 314.6,194.8 320.9,198.6 325.1,200.6 333.5,203.2 341.9,204.2 348.2,203.8 352.4,203 358.7,201.1 367.1,197.3 373.4,193.6 379.7,189.3 392.3,179.4 413.3,161.1 423.8,152.5 432.2,146.3 440.6,141 449,136.8 453.2,135.2 463.7,132.7 470,132.3"/>
+<line class="achse" x1="50" y1="132.3" x2="486" y2="132.3" marker-end="url(#pfeil-abb1)"/>
+<text class="klein" x="484" y="150.3" text-anchor="end">t</text>
+<text class="klein" x="260" y="249" text-anchor="middle">L/2</text>
+<text class="klein" x="470" y="150.3" text-anchor="middle">L</text>
+<polyline class="kurve schwach" fill="none" points="50,132.3 58.4,131.6 64.7,130.1 73.1,126.9 83.6,121.2 92,115.4 102.5,107.1 127.7,85.3 136.1,78.5 146.6,71.1 155,66.3 159.2,64.4 165.5,62.2 171.8,60.9 176,60.5 182.3,60.7 188.6,61.9 194.9,64.1 199.1,66.1 205.4,69.9 209.6,72.9 215.9,78.2 224.3,86.5 232.7,96 239,103.8 247.4,114.9 274.7,152.6 283.1,163.5 293.6,175.9 304.1,186.5 308.3,190.1 314.6,194.8 320.9,198.6 325.1,200.6 333.5,203.2 341.9,204.2 348.2,203.8 352.4,203 358.7,201.1 367.1,197.3 373.4,193.6 379.7,189.3 392.3,179.4 413.3,161.1 423.8,152.5 432.2,146.3 440.6,141 449,136.8 453.2,135.2 463.7,132.7 470,132.3"/>
+<polyline class="kurve blau" fill="none" points="50,132.3 75.2,114.8 98.3,99.3 121.4,84.8 142.4,72.8 163.4,62.3 176,56.8 184.4,53.5 194.9,49.8 211.7,45 220.1,43.1 232.7,40.9 243.2,39.7 255.8,39 264.2,39 281,40.1 293.6,41.9 304.1,44 312.5,46.1 327.2,50.5 339.8,55.1 352.4,60.4 365,66.3 377.6,72.8 398.6,84.8 421.7,99.3 444.8,114.8 470,132.3"/>
+<polyline class="kurve kupfer" fill="none" points="50,132.3 73.1,100.7 87.8,82.3 96.2,72.8 102.5,66.3 108.8,60.4 117.2,53.5 125.6,47.9 131.9,44.5 138.2,41.9 144.5,40.1 152.9,39 157.1,39 163.4,39.7 169.7,41.2 178.1,44.5 182.3,46.7 188.6,50.5 192.8,53.5 203.3,62.3 209.6,68.4 215.9,75.1 224.3,84.8 236.9,100.7 247.4,114.8 274.7,152.7 289.4,172.1 302,187.2 308.3,194.1 314.6,200.4 320.9,206.1 329.3,212.7 335.6,216.8 339.8,219.1 346.1,222 352.4,224 358.7,225.3 365,225.7 371.3,225.3 375.5,224.5 379.7,223.4 386,221.1 392.3,218 396.5,215.5 400.7,212.7 409.1,206.1 415.4,200.4 421.7,194.1 436.4,177.3 451.1,158.4 470,132.3"/>
+<text class="blau halo" x="260" y="31" text-anchor="middle">sin(πt/L)</text>
+<text class="kupfer halo" x="394.4" y="219.8" text-anchor="start">sin(2πt/L)</text>
+<text class="halo" x="163.4" y="106.2" text-anchor="middle">+</text>
+<text class="halo" x="356.6" y="163.1" text-anchor="middle">−</text>
+<text class="klein halo" x="104.6" y="74.5" text-anchor="end">Produkt</text>
+</svg>
+<figcaption>Abb. 1: Grundform $\sin(\pi t/L)$ (blau) und erster
+              Oberton $\sin(2\pi t/L)$ (rot) einer Saite der Länge $L$.
+              Ihr Produkt (grau) ist in der linken Hälfte positiv und in der
+              rechten genauso stark negativ. Die Flächen heben sich auf, das
+              Skalarprodukt ist null: Die beiden Formen stehen senkrecht.</figcaption>
+          </figure>
+
+          <p>Weil die Sinusformen senkrecht stehen, gilt alles von eben: Wie
+            viel von der $n$-ten Form in der gezupften Saite steckt, ist das
+            Skalarprodukt der Saitenform mit dieser Sinusform. Zupfst du genau
+            an einem Knoten einer Schwingungsform, ist es null, und der Oberton
+            fehlt im Klang. Probier es aus.</p>
+
+          <figure class="interaktiv" data-modell="zerlegen">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Oben die gezupfte Saite (grau) und ihre Näherung aus den
+              ersten $N$ Sinusformen (rot), unten die Anteile der ersten zehn
+              Formen. Jede Säule ist ein Skalarprodukt. Verschiebe die
+              Zupfstelle: Bei einem Fünftel der Länge fehlen die 5. und die
+              10. Schwingungsform, in der Mitte alle mit gerader Nummer.</figcaption>
+          </figure>
+
+          <h2 id="komplex">Komplexe Vektoren</h2>
+
+          <p>In der Quantenmechanik und in der Optik haben Vektoren komplexe
+            Einträge. Die einfache Summe der Produkte taugt dort nicht: Der
+            Vektor $(1, \mathrm i)$ hätte mit sich selbst das Produkt
+            $1 + \mathrm i^2 = 0$, also die Länge null. Abhilfe schafft die
+            komplexe Konjugation. Man konjugiert in jedem Produkt einen Faktor,
+            dann steht beim Vektor mit sich selbst $|z|^2$, und das ist nie
+            negativ. Der Preis: Vertauscht man die Faktoren, wird das Ergebnis
+            konjugiert. Ein komplexer Vektorraum mit solchem Skalarprodukt
+            heißt <strong>unitär</strong>. Die Mathematik konjugiert meist den
+            zweiten Faktor, die Physik den ersten.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \langle x, y \rangle = x_1 \overline{y_1} + \dots + x_n \overline{y_n}, \qquad \langle y, x \rangle = \overline{\langle x, y \rangle} $$
+              <p><strong>Komplexes Skalarprodukt.</strong> Ein Faktor wird
+                konjugiert, damit jeder Vektor eine positive Länge hat.
+                Vertauschen konjugiert das Ergebnis.</p>
+            </div>
+          </div>
+
+          <h2 id="orthogonal">Abbildungen, die nichts verzerren</h2>
+
+          <p>Drehungen und Spiegelungen ändern weder Längen noch Winkel; sie
+            erhalten das Skalarprodukt. Ihre Matrizen erkennt man sofort: Die
+            Spalten bilden eine Orthonormalbasis, denn sie sind die Bilder der
+            Einheitsvektoren. Daraus folgt, dass man eine solche
+            <strong>orthogonale Matrix</strong> umkehrt, indem man sie
+            transponiert. Im Komplexen heißen die passenden Matrizen
+            <strong>unitär</strong>. Sie beschreiben in der Quantenmechanik die
+            Zeitentwicklung und jeden verlustfreien Strahlteiler: Die
+            Gesamtwahrscheinlichkeit bleibt $1$. Eine Grenze zeigt die
+            Relativitätstheorie. Im
+            <a href="../relativitaet/vierervektoren.html#skalarprodukt">Minkowski-Raum</a>
+            kann das Längenquadrat negativ sein, das ist kein Skalarprodukt im
+            Sinne dieser Seite, und Lorentz-Transformationen sind keine
+            Drehungen.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ Q^{\mathsf T} Q = E, \qquad U^\dagger U = E $$
+              <p><strong>Orthogonale und unitäre Matrizen.</strong> Die Inverse
+                ist die Transponierte, im Komplexen die konjugiert
+                Transponierte $U^\dagger$. Solche Matrizen erhalten Längen und
+                Winkel.</p>
+            </div>
+          </div>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Obertöne und Fourier:</strong> Die Anteile der
+                Sinusformen sind Skalarprodukte, die Energie verteilt sich wie im
+                Satz des Pythagoras auf die Formen
+                (<a href="../schwingungen-wellen/ueberlagerung.html#fourier">Fourier-Zerlegung</a>,
+                Beispiel 1).</li>
+              <li><strong>Quantenmechanik:</strong> Zustände sind Vektoren eines
+                unitären Raums; die Wahrscheinlichkeit, einen Zustand in einem
+                anderen zu finden, ist das Betragsquadrat ihres Skalarprodukts
+                (<a href="../quantenphysik/formalismus.html#hilbertraum">Hilbertraum</a>).</li>
+              <li><strong>Polarisation:</strong> Welcher Anteil des Lichts einen
+                Filter passiert, ist ein komplexes Skalarprodukt von
+                Jones-Vektoren
+                (<a href="../optik/polarisation.html#jones">Jones-Vektoren</a>,
+                Aufgabe 2).</li>
+              <li><strong>Drehungen:</strong> Lage und Drehung eines starren
+                Körpers beschreibt eine orthogonale Matrix
+                (<a href="../mechanik/kreisel.html#hauptachsen">Kreisel</a>,
+                Beispiel 3).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Merke</span>
+            <ul>
+              <li>Ein Skalarprodukt ist jede symmetrische, lineare, positive
+                Rechenvorschrift; aus ihm folgen Länge, Winkel und
+                Senkrechtstehen.</li>
+              <li>In einer Orthonormalbasis sind Koordinaten einfach
+                Skalarprodukte, und Pythagoras gilt in jeder Dimension.</li>
+              <li>Auch Funktionen haben ein Skalarprodukt, das Integral des
+                Produkts; die Schwingungsformen einer Saite stehen darin
+                senkrecht.</li>
+              <li>Im Komplexen konjugiert man einen Faktor. Längen erhaltende
+                Matrizen heißen orthogonal bzw. unitär; ihre Inverse ist die
+                (konjugiert) Transponierte.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>$K$ ist $\mathbb R$ oder $\mathbb C$, $V$ ein $K$-Vektorraum.
+            Für $K = \mathbb R$ ist die Konjugation $\overline{\lambda} = \lambda$
+            und kann überall weggelassen werden. Normen und die Topologie, die
+            sie erzeugen, behandelt die Seite
+            <a href="../analysis/metrische-raeume.html#normen">Metrische und
+            normierte Räume</a>.</p>
+
+          <h2 id="definition">Skalarprodukte</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>Ein <strong>Skalarprodukt</strong> auf $V$ ist eine Abbildung
+              $\langle\cdot,\cdot\rangle\colon V \times V \to K$ mit</p>
+            <ol type="i">
+              <li>$\langle \lambda u + \mu v, w \rangle = \lambda \langle u, w \rangle + \mu \langle v, w \rangle$
+                (linear im ersten Argument),</li>
+              <li>$\langle v, w \rangle = \overline{\langle w, v \rangle}$
+                (symmetrisch für $K = \mathbb R$, hermitesch für $K = \mathbb C$),</li>
+              <li>$\langle v, v \rangle \gt 0$ für $v \ne 0$ (positiv definit).</li>
+            </ol>
+            <p>$(V, \langle\cdot,\cdot\rangle)$ heißt <strong>euklidischer</strong>
+              Raum für $K = \mathbb R$ und <strong>unitärer</strong> Raum für
+              $K = \mathbb C$.</p>
+          </div>
+
+          <p>Aus i) und ii) folgt
+            $\langle u, \lambda v + \mu w \rangle = \overline{\lambda}\langle u, v \rangle + \overline{\mu}\langle u, w \rangle$:
+            Im zweiten Argument ist das Skalarprodukt nur
+            <strong>semilinear</strong>. Aus ii) folgt außerdem,
+            dass $\langle v, v \rangle$ reell ist; erst dadurch hat iii) einen
+            Sinn.
+            Beispiele:</p>
+          <ul>
+            <li>$K^n$ mit $\langle x, y \rangle = \sum_i x_i \overline{y_i} = x^{\mathsf T}\overline{y}$ (Standard-Skalarprodukt).</li>
+            <li>$\mathbb R^n$ mit $\langle x, y \rangle_M = x^{\mathsf T} M y$ für eine
+              symmetrische Matrix $M$ mit $x^{\mathsf T} M x \gt 0$ für alle $x \ne 0$.</li>
+            <li>Der Raum $C([a, b])$ der stetigen Funktionen mit
+              $\langle f, g \rangle = \int_a^b f(t)\,\overline{g(t)}\,\mathrm dt$.
+              Positiv definit ist es, weil eine stetige Funktion mit
+              $\int |f|^2 = 0$ überall null ist.</li>
+          </ul>
+
+          <div class="alltag" data-symbole='{"φ": "Zustand (Wellenfunktion)", "ψ": "Zustand (Wellenfunktion)"}'>
+            <span class="titel">In der Physik: zwei Konventionen und die Massenmatrix</span>
+            <p>In der Quantenmechanik ist das Skalarprodukt linear im
+              <em>zweiten</em> Argument: $\langle\varphi|\psi\rangle = \int \overline{\varphi(x)}\,\psi(x)\,\mathrm dx$.
+              In der Schreibweise dieser Seite ist das
+              $\langle \psi, \varphi \rangle$; die Formeln übertragen sich, wenn
+              man die Argumente vertauscht. Ein gewichtetes Skalarprodukt
+              $x^{\mathsf T} M y$ mit der Massenmatrix $M$ steckt in der
+              kinetischen Energie $\tfrac12 \dot x^{\mathsf T} M \dot x$
+              gekoppelter Massen; in ihm stehen die Normalschwingungen
+              <a href="../schwingungen-wellen/gekoppelte-schwingungen.html#matrixmethode">gekoppelter
+              Schwingungen</a> senkrecht aufeinander.</p>
+          </div>
+
+          <h2 id="cauchy-schwarz">Cauchy-Schwarz, Norm und Winkel</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Cauchy-Schwarz-Ungleichung)</span>
+            <p>Für alle $v, w \in V$ gilt
+              $$ |\langle v, w \rangle|^2 \le \langle v, v \rangle\,\langle w, w \rangle , $$
+              mit Gleichheit genau dann, wenn $v$ und $w$ linear abhängig
+              sind.</p>
+          </div>
+
+          <p>Für $w = 0$ ist nichts zu zeigen. Sonst:</p>
+          <ol class="herleitung">
+            <li>Positivität für den Vektor $\lambda v + \mu w$ mit beliebigen
+              $\lambda, \mu \in K$:
+              $$ \begin{aligned} 0 &\le \langle \lambda v + \mu w, \lambda v + \mu w \rangle \\ &= |\lambda|^2 \langle v, v\rangle + \lambda\overline{\mu}\langle v, w\rangle \\ &\quad + \mu\overline{\lambda}\langle w, v\rangle + |\mu|^2\langle w, w\rangle . \end{aligned} $$</li>
+            <li>Wähle $\lambda = \langle w, w \rangle \gt 0$ und
+              $\mu = -\langle v, w \rangle$. Die beiden mittleren Terme werden
+              je $-\langle w, w\rangle\,|\langle v, w\rangle|^2$:
+              $$ 0 \le \langle w, w\rangle^2\langle v, v\rangle - \langle w, w\rangle\,|\langle v, w\rangle|^2 . $$</li>
+            <li>Teilen durch $\langle w, w \rangle \gt 0$ gibt die Ungleichung.
+              Gleichheit heißt $\lambda v + \mu w = 0$ mit $\lambda \ne 0$, also
+              lineare Abhängigkeit.</li>
+          </ol>
+
+          <div class="merkkasten">
+            <span class="titel">Folgerung (Norm, Winkel, Polarisation)</span>
+            <p>$\|v\| = \sqrt{\langle v, v\rangle}$ ist eine Norm, und es gilt
+              $|\langle v, w\rangle| \le \|v\|\,\|w\|$. Im reellen Fall ist der
+              <strong>Winkel</strong> $\varphi \in [0, \pi]$ zwischen
+              $v, w \ne 0$ durch
+              $$ \cos\varphi = \frac{\langle v, w \rangle}{\|v\|\,\|w\|} $$
+              definiert. Das Skalarprodukt ist durch die Norm bestimmt
+              (Polarisationsformel, reell):
+              $$ \langle v, w \rangle = \tfrac14\left(\|v + w\|^2 - \|v - w\|^2\right) . $$</p>
+          </div>
+
+          <p>Die Dreiecksungleichung folgt aus
+            $\|v + w\|^2 = \|v\|^2 + 2\operatorname{Re}\langle v, w\rangle + \|w\|^2 \le (\|v\| + \|w\|)^2$,
+            denn $\operatorname{Re} z \le |z|$. Im Komplexen braucht die
+            Polarisationsformel vier Terme,
+            $\langle v, w\rangle = \tfrac14 \sum_{k=0}^{3} \mathrm i^k \|v + \mathrm i^k w\|^2$.
+            Eine Norm kommt genau dann von einem Skalarprodukt, wenn sie die
+            Parallelogrammgleichung
+            $\|v + w\|^2 + \|v - w\|^2 = 2\|v\|^2 + 2\|w\|^2$ erfüllt.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: der Korrelationskoeffizient</span>
+            <p>Zieht man von zwei Messreihen $x$ und $y$ ihre Mittelwerte ab,
+              so ist ihr Korrelationskoeffizient genau der Kosinus des Winkels
+              zwischen den beiden Vektoren im $\mathbb R^n$. Cauchy-Schwarz
+              garantiert $-1 \le r \le 1$, und $|r| = 1$ heißt: Die Punkte
+              liegen exakt auf einer Geraden. Auf derselben Ungleichung beruht
+              die allgemeine
+              <a href="../quantenphysik/formalismus.html#unschaerfe">Unschärferelation</a>.</p>
+          </div>
+
+          <h2 id="orthonormal">Orthogonalität und Orthonormalbasen</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>$v$ und $w$ heißen <strong>orthogonal</strong>, $v \perp w$, wenn
+              $\langle v, w \rangle = 0$. Für $A \subseteq V$ ist
+              $A^\perp = \{ v \in V \mid \langle v, a \rangle = 0 \text{ für alle } a \in A \}$
+              das <strong>orthogonale Komplement</strong>; es ist ein
+              Untervektorraum. Eine Familie $(e_i)$ mit
+              $\langle e_i, e_j \rangle = \delta_{ij}$ heißt
+              <strong>Orthonormalsystem</strong>, und ist sie eine Basis,
+              <strong>Orthonormalbasis</strong> (ONB).</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Entwicklung, Parseval, Bessel)</span>
+            <p>Jedes Orthonormalsystem ist linear unabhängig. Ist
+              $(e_1, \dots, e_n)$ eine ONB, so gilt für alle $x, y \in V$
+              $$ \begin{gathered} x = \sum_{i=1}^n \langle x, e_i \rangle\, e_i, \qquad \|x\|^2 = \sum_{i=1}^n |\langle x, e_i \rangle|^2, \\ \langle x, y \rangle = \sum_{i=1}^n \langle x, e_i \rangle\,\overline{\langle y, e_i \rangle} . \end{gathered} $$
+              Für ein Orthonormalsystem $(e_1, \dots, e_m)$, das keine Basis
+              ist, gilt die <strong>Besselsche Ungleichung</strong>
+              $\sum_{i=1}^m |\langle x, e_i \rangle|^2 \le \|x\|^2$.</p>
+          </div>
+
+          <p>Beweis: Aus $\sum_i c_i e_i = 0$ folgt nach Skalarprodukt mit
+            $e_j$ sofort $c_j = 0$. Ist $x = \sum_i c_i e_i$, so gibt dasselbe
+            Skalarprodukt $\langle x, e_j \rangle = c_j$. Die beiden anderen
+            Formeln folgen durch Einsetzen; Bessel ergibt sich aus dem
+            Projektionssatz unten. Die mittlere Formel sagt: In
+            Orthonormalkoordinaten ist jedes Skalarprodukt das
+            Standard-Skalarprodukt. Im Komplexen kommt es auf die Reihenfolge
+            an. Mit der Physik-Konvention lautet die Entwicklung
+            $|x\rangle = \sum_i |e_i\rangle\langle e_i|x\rangle$.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Fourier-Reihe und Energie</span>
+            <p>Auf $[0, L]$ bilden die Funktionen
+              $e_n(t) = \sqrt{2/L}\,\sin(n\pi t/L)$ ein Orthonormalsystem, und
+              es ist vollständig: Jede quadratintegrierbare Saitenform lässt
+              sich danach entwickeln. Das ist die Sinus-Fourier-Reihe. Die
+              Parseval-Gleichung, angewandt auf die Ableitung, verteilt die
+              Spannenergie der Saite auf die Schwingungsformen (Beispiel 1). In
+              unendlicher Dimension ist $\sum$ eine Reihe, und
+              „vollständig“ ersetzt den Begriff Basis.</p>
+          </div>
+
+          <h2 id="projektion">Orthogonale Projektion</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Projektion und Bestapproximation)</span>
+            <p>$W \subseteq V$ sei ein Untervektorraum mit ONB
+              $(e_1, \dots, e_m)$. Die Abbildung
+              $$ P_W(v) = \sum_{k=1}^m \langle v, e_k \rangle\, e_k $$
+              ist linear, $P_W$ ist auf $W$ die Identität, und
+              $v - P_W(v) \perp W$. Diese Eigenschaften legen $P_W$ eindeutig
+              fest. $P_W(v)$ ist der Punkt von $W$ mit dem kleinsten Abstand zu
+              $v$:
+              $$ \|v - w\| \ge \|v - P_W(v)\| \quad\text{für alle } w \in W . $$</p>
+          </div>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 300" role="img" aria-label="Schräg von oben gesehene Ebene W als Parallelogramm. Ein schwarzer Pfeil v ragt aus der Ebene, ein blauer Pfeil liegt in der Ebene unter seiner Spitze, ein roter senkrechter Pfeil verbindet beide. Gestrichelt ein Abstand zu einem anderen Punkt w der Ebene.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2-blau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2-kupfer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<polygon class="flaeche" points="14.7,244.2 386.7,244.2 519.1,173.8 147.1,173.8"/>
+<polyline class="hilfslinie" fill="none" points="14.7,244.2 386.7,244.2 519.1,173.8 147.1,173.8 14.7,244.2"/>
+<line class="hilfslinie" x1="284.1" y1="183.4" x2="347" y2="75.4"/>
+<line class="kurve blau" x1="150" y1="225" x2="347" y2="199.4" marker-end="url(#pfeil-abb2-blau)"/>
+<line class="kurve kupfer" x1="347" y1="199.4" x2="347" y2="75.4" marker-end="url(#pfeil-abb2-kupfer)"/>
+<line class="kurve" x1="150" y1="225" x2="347" y2="75.4" marker-end="url(#pfeil-abb2)"/>
+<polyline class="achse" fill="none" points="326.5,202.1 326.5,186.6 347,183.9"/>
+<circle class="punkt" cx="150" cy="225" r="3"/>
+<circle class="punkt" cx="284.1" cy="183.4" r="3.5"/>
+<circle class="punkt blau" cx="347" cy="199.4" r="3.5"/>
+<text class="klein" x="142" y="241">0</text>
+<text class="halo" x="277" y="105.4">v</text>
+<text class="blau halo" x="339" y="219.4" text-anchor="end">P<tspan baseline-shift="sub" class="klein">W</tspan>(v)</text>
+<text class="kupfer halo" x="357" y="141.4">v − P<tspan baseline-shift="sub" class="klein">W</tspan>(v)</text>
+<text class="halo" x="274.1" y="187.4" text-anchor="end">w</text>
+<text class="halo" x="507.1" y="193.8" text-anchor="end">W</text>
+</svg>
+<figcaption>Abb. 2: Orthogonale Projektion auf eine Ebene $W$. Der
+              Vektor $v$ (schwarz) zerfällt in seinen Schatten $P_W(v)$ in der
+              Ebene (blau) und das Lot $v - P_W(v)$ (rot), das auf allen
+              Vektoren von $W$ senkrecht steht. Jeder andere Punkt $w$ der
+              Ebene ist weiter von $v$ entfernt.</figcaption>
+          </figure>
+
+          <p>Für die Orthogonalität rechnet man
+            $\langle v - P_W(v), e_j \rangle = \langle v, e_j \rangle - \langle v, e_j \rangle = 0$.
+            Für den Abstand ist $v - w = (v - P_W v) + (P_W v - w)$, der erste
+            Summand steht auf $W$ senkrecht, der zweite liegt in $W$, und
+            Pythagoras gibt
+            $\|v - w\|^2 = \|v - P_W v\|^2 + \|P_W v - w\|^2$. Daraus folgt
+            auch Bessel, denn $\|P_W v\|^2 = \sum_k |\langle v, e_k \rangle|^2$
+            und $\|v\|^2 = \|P_W v\|^2 + \|v - P_W v\|^2$.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: die Ausgleichsgerade</span>
+            <p>Passt man eine Gerade an Messpunkte an, sucht man im
+              Spaltenraum der Matrix den Punkt, der dem Messvektor am nächsten
+              liegt. Das ist die orthogonale Projektion, und die
+              <a href="gleichungssysteme.html#ausgleich">Normalgleichungen</a>
+              $A^{\mathsf T} A x = A^{\mathsf T} b$ sagen genau, dass das Residuum
+              auf dem Spaltenraum senkrecht steht (Aufgabe 4).</p>
+          </div>
+
+          <h2 id="gram-schmidt">Das Gram-Schmidt-Verfahren</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Gram-Schmidt)</span>
+            <p>Aus linear unabhängigen $v_1, v_2, \dots$ erhält man ein
+              Orthonormalsystem $e_1, e_2, \dots$ mit
+              $\operatorname{span}(e_1, \dots, e_k) = \operatorname{span}(v_1, \dots, v_k)$
+              für jedes $k$, nämlich
+              $$ w_k = v_k - \sum_{i=1}^{k-1} \langle v_k, e_i \rangle\, e_i, \qquad e_k = \frac{w_k}{\|w_k\|} . $$
+              Insbesondere hat jeder endlichdimensionale euklidische oder
+              unitäre Raum eine ONB, und für jeden Untervektorraum gilt
+              $V = W \oplus W^\perp$.</p>
+          </div>
+
+          <p>Schritt $k$ zieht von $v_k$ seine Projektion auf
+            $\operatorname{span}(e_1, \dots, e_{k-1})$ ab; übrig bleibt das Lot
+            $w_k$ (Abb. 3). Es ist nicht null, weil $v_k$ nicht in diesem Raum
+            liegt, und man darf normieren. Für $V = W \oplus W^\perp$ ergänzt
+            man eine ONB von $W$ zu einer ONB von $V$; die neuen Vektoren
+            spannen $W^\perp$ auf. In $\mathbb C^n$ muss man auf die
+            Reihenfolge im Skalarprodukt achten: Der Koeffizient ist
+            $\langle v_k, e_i \rangle$, nicht $\langle e_i, v_k \rangle$
+            (Beispiel 2).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 250" role="img" aria-label="Zwei Pfeile v1 und v2 in der Ebene. Auf v1 liegt der blaue Einheitsvektor e1, die gestrichelte Projektion von v2 auf e1 und von ihrer Spitze aus der rote Rest w2 bis zur Spitze von v2. Vom Ursprung aus der rote Einheitsvektor e2 senkrecht auf e1.">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb3-blau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb3-kupfer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="39.4" y1="205" x2="467.2" y2="205"/>
+<line class="gitter" x1="120" y1="229.8" x2="120" y2="25.2"/>
+<line class="kurve schwach" x1="120" y1="205" x2="380.8" y2="149.6" marker-end="url(#pfeil-abb3)"/>
+<line class="kurve" x1="120" y1="205" x2="219.2" y2="43.8" marker-end="url(#pfeil-abb3)"/>
+<line class="hilfslinie blau" x1="120" y1="205" x2="247.7" y2="177.9"/>
+<line class="kurve kupfer duenn" x1="247.7" y1="177.9" x2="219.2" y2="43.8" marker-end="url(#pfeil-abb3-kupfer)"/>
+<line class="kurve blau" x1="120" y1="205" x2="180.6" y2="192.1" marker-end="url(#pfeil-abb3-blau)"/>
+<line class="kurve kupfer" x1="120" y1="205" x2="107.1" y2="144.4" marker-end="url(#pfeil-abb3-kupfer)"/>
+<polyline class="achse" fill="none" points="234.4,180.7 231.5,167.4 244.9,164.5"/>
+<circle class="punkt" cx="120" cy="205" r="3"/>
+<text class="klein" x="387" y="171.3">v₁</text>
+<text class="halo" x="209.9" y="36.4" text-anchor="end">v₂</text>
+<text class="blau halo" x="177.5" y="215.7">e₁</text>
+<text class="kupfer halo" x="81.1" y="150.6">e₂</text>
+<text class="kupfer halo" x="242.7" y="110.8">w₂ = v₂ − ⟨v₂, e₁⟩ e₁</text>
+<text class="blau halo" x="253.9" y="203.9">⟨v₂, e₁⟩ e₁</text>
+</svg>
+<figcaption>Abb. 3: Ein Schritt von Gram-Schmidt in der Ebene. Von
+              $v_2$ wird der Anteil längs $e_1$ abgezogen (gestrichelt); der
+              Rest $w_2$ steht senkrecht auf $e_1$ und wird zu $e_2$
+              normiert.</figcaption>
+          </figure>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Legendre-Polynome</span>
+            <p>Gram-Schmidt auf $1, t, t^2, \dots$ mit
+              $\langle f, g \rangle = \int_{-1}^{1} f(t)g(t)\,\mathrm dt$ liefert
+              bis auf die Normierung die Legendre-Polynome
+              $1,\ t,\ \tfrac12(3t^2 - 1), \dots$ (Aufgabe 3). Mit $t = \cos\vartheta$
+              beschreiben sie Winkelverteilungen und die Multipolentwicklung
+              (<a href="../elektrodynamik/randwertprobleme.html#kugelkoordinaten">Separation
+              in Kugelkoordinaten</a>).</p>
+          </div>
+
+          <h2 id="riesz">Linearformen als Skalarprodukte</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Darstellungssatz von Riesz, endlichdimensional)</span>
+            <p>Ist $\dim V \lt \infty$, so gibt es zu jeder linearen Abbildung
+              $\ell\colon V \to K$ genau ein $y \in V$ mit
+              $\ell(x) = \langle x, y \rangle$ für alle $x$.</p>
+          </div>
+
+          <p>Mit einer ONB setzt man $y = \sum_i \overline{\ell(e_i)}\,e_i$ und
+            prüft die Formel an den Basisvektoren; ist $\langle x, y - y'\rangle = 0$
+            für alle $x$, so folgt mit $x = y - y'$, dass $y = y'$. Die Abbildung
+            $y \mapsto \langle\cdot, y\rangle$ vom Raum in seinen
+            <a href="lineare-abbildungen.html#dualraum">Dualraum</a> ist
+            bijektiv, aber im Komplexen semilinear. In der Physik ist das die
+            Zuordnung von Ket $|y\rangle$ zu Bra $\langle y|$.</p>
+
+          <h2 id="isometrien">Orthogonale und unitäre Abbildungen</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition und Satz</span>
+            <p>$V$ sei endlichdimensional. $F\colon V \to V$ heißt
+              <strong>orthogonal</strong> ($K = \mathbb R$) bzw.
+              <strong>unitär</strong> ($K = \mathbb C$), wenn
+              $\langle F v, F w \rangle = \langle v, w \rangle$ für alle $v, w$.
+              Das gilt genau dann, wenn $\|Fv\| = \|v\|$ für alle $v$
+              (Isometrie). Dann ist $F$ invertierbar, $F^{-1}$ ist wieder
+              orthogonal bzw. unitär, und jeder Eigenwert hat $|\lambda| = 1$.</p>
+          </div>
+
+          <p>Dass schon die Längen das Skalarprodukt festlegen, folgt aus der
+            Polarisationsformel. Ist $Fv = \lambda v$ mit $v \ne 0$, so ist
+            $\|v\| = \|Fv\| = |\lambda|\,\|v\|$, also $|\lambda| = 1$. Aus
+            $Fv = 0$ folgt $\|v\| = 0$, also ist $F$ injektiv und damit
+            bijektiv.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Matrizen)</span>
+            <p>Für $Q \in \mathbb R^{n \times n}$ bzw. $U \in \mathbb C^{n \times n}$
+              sind äquivalent: Die Abbildung $x \mapsto Qx$ ist orthogonal; die
+              Spalten bilden eine ONB; die Zeilen bilden eine ONB;
+              $Q^{\mathsf T} Q = E$. Im Komplexen entsprechend mit
+              $U^\dagger = \overline{U}^{\mathsf T}$ und $U^\dagger U = E$. Die
+              Gruppen
+              $$ \begin{gathered} \mathrm O(n) = \{ Q \mid Q^{\mathsf T}Q = E \}, \\ \mathrm{SO}(n) = \{ Q \in \mathrm O(n) \mid \det Q = 1 \}, \\ \mathrm U(n) = \{ U \mid U^\dagger U = E \}, \\ \mathrm{SU}(n) = \{ U \in \mathrm U(n) \mid \det U = 1 \} \end{gathered} $$
+              heißen orthogonale, spezielle orthogonale, unitäre und spezielle
+              unitäre Gruppe. Es gilt $\det Q = \pm 1$ und $|\det U| = 1$.</p>
+          </div>
+
+          <p>Der Eintrag $(i, j)$ von $Q^{\mathsf T}Q$ ist das Skalarprodukt der
+            Spalten $i$ und $j$; $Q^{\mathsf T} Q = E$ heißt also, dass die
+            Spalten orthonormal sind. Aus dem Determinanten-Produktsatz folgt
+            $(\det Q)^2 = \det(Q^{\mathsf T}Q) = 1$. Ist $F$ orthogonal und $X$ eine
+            ONB, so ist die Darstellungsmatrix von $F$ bezüglich $X$
+            orthogonal; in einer schiefen Basis gilt das nicht.</p>
+
+          <p>In der Ebene gibt es nur zwei Sorten. Die erste Spalte ist ein
+            Einheitsvektor $(\cos\alpha, \sin\alpha)$, die zweite steht darauf
+            senkrecht, und je nach Richtung ergibt das
+            $$ \begin{gathered} \begin{pmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{pmatrix} \ (\det = 1, \text{ Drehung}), \\[4pt] \begin{pmatrix} \cos\alpha & \sin\alpha \\ \sin\alpha & -\cos\alpha \end{pmatrix} \ (\det = -1, \text{ Spiegelung}) . \end{gathered} $$
+            Die Spiegelung hat die Eigenwerte $1$ und $-1$; ihre Achse ist der
+            Eigenraum zu $1$ und bildet mit der $x$-Achse den Winkel
+            $\alpha/2$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Drehungen im Raum)</span>
+            <p>Jedes $Q \in \mathrm{SO}(3)$ ist eine Drehung um eine Achse
+              $\mathbb R n$ mit $Qn = n$ um einen Winkel $\alpha$ mit
+              $$ \operatorname{tr} Q = 1 + 2\cos\alpha . $$
+              Jedes $Q \in \mathrm O(3)$ mit $\det Q = -1$ ist $-1$ mal einer
+              Drehung (Drehspiegelung).</p>
+          </div>
+
+          <p>Das charakteristische Polynom hat Grad $3$, also eine reelle
+            Nullstelle; wegen $|\lambda| = 1$ ist sie $\pm 1$. Die beiden
+            anderen sind entweder ein Paar $\mathrm e^{\pm\mathrm i\alpha}$
+            mit Produkt $1$; dann ist die reelle Nullstelle gleich
+            $\det Q = 1$. Oder alle drei sind $\pm 1$ mit Produkt $1$; dann
+            können nicht alle $-1$ sein. In beiden Fällen ist $1$ ein
+            Eigenwert.
+            Ergänzt man den Eigenvektor $n$ zu einer ONB $(n, a, b)$, so
+            bleibt die Ebene $\operatorname{span}(a, b) = n^\perp$ invariant,
+            und darin wirkt $Q$ als Drehung um $\alpha$. Die Spur hängt nicht
+            von der Basis ab und ist $1 + 2\cos\alpha$. Allgemein lässt sich
+            jede orthogonale Abbildung in einer ONB als Blockdiagonalmatrix
+            aus Einträgen $\pm 1$ und $2 \times 2$-Drehblöcken schreiben;
+            unitäre Abbildungen sind sogar in einer ONB diagonal, mit
+            Eigenwerten auf dem Einheitskreis.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Drehungen, Parität und Spin</span>
+            <p>$\mathrm{SO}(3)$ ist die Gruppe der Drehungen eines starren
+              Körpers; zwei Drehungen hintereinander sind wieder eine Drehung
+              um eine Achse (Beispiel 3). $\det Q = -1$ gehört zur
+              Punktspiegelung $x \mapsto -x$, der Paritätsoperation. Die
+              Spin-Zustände eines Elektrons drehen sich mit Matrizen aus
+              $\mathrm{SU}(2)$ (<a href="../quantenphysik/drehimpuls-qm.html#spin">Spin</a>),
+              und jede verlustfreie optische Anordnung mit zwei Ein- und
+              Ausgängen ist eine unitäre $2 \times 2$-Matrix (Aufgabe 6).</p>
+          </div>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"y_0": "Auslenkung der Saite vor dem Loslassen", "h": "Auslenkung an der Zupfstelle", "p": "Zupfstelle als Bruchteil der Länge", "b_n": "Anteil der n-ten Sinusform", "b_1": "Anteil der Grundform", "e_n": "normierte n-te Sinusform", "t": "Ort auf der Saite", "L": "Länge der Saite", "n": "Nummer der Schwingungsform", "E_n": "Energie in der n-ten Schwingungsform", "y": "Auslenkung"}'>
+            <h3>Beispiel 1: Welche Obertöne eine gezupfte Saite hat</h3>
+            <p>Eine Gitarrensaite der Länge $L = 0{,}65\,\mathrm m$ wird bei einem
+              Fünftel ihrer Länge um $h = 3{,}0\,\mathrm{mm}$ ausgelenkt und
+              losgelassen. Vor dem Loslassen ist sie ein Dreieck: $y_0$ steigt
+              linear von $0$ bei $t = 0$ auf $h$ bei $t = pL$ und fällt dann
+              linear auf $0$ bei $t = L$, mit $p = 0{,}2$.</p>
+            <p><strong>Gegeben:</strong> $L = 0{,}65\,\mathrm m$,
+              $h = 3{,}0\,\mathrm{mm}$, $p = 0{,}2$.
+              <strong>Gesucht:</strong> Anteile $b_n$ in
+              $y_0 = \sum_n b_n \sin(n\pi t/L)$; Erklärung für fehlende
+              Obertöne; Energieanteil des Grundtons.</p>
+            <ol>
+              <li>Die Funktionen $\sin(n\pi t/L)$ sind auf $[0, L]$ orthogonal
+                und haben $\langle \sin, \sin \rangle = L/2$. Wie bei einer
+                Orthogonalbasis ist der Anteil daher
+                $$ \begin{aligned} b_n &= \frac{\langle y_0, \sin(n\pi t/L) \rangle}{L/2} \\ &= \frac{2}{L}\int_0^L y_0(t)\,\sin\frac{n\pi t}{L}\,\mathrm dt . \end{aligned} $$</li>
+              <li>Das Integral über die zwei Geradenstücke (partielle
+                Integration auf beiden Stücken) ergibt
+                $$ b_n = \frac{2h\,\sin(n\pi p)}{n^2\pi^2\,p(1 - p)} . $$
+                Die Einheit ist die von $h$, also Millimeter.</li>
+              <li>Zahlen mit $p(1 - p) = 0{,}16$:
+                <div class="tabelle-huelle">
+                  <table>
+                    <thead><tr><th>$n$</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+                    <tbody><tr><td>$b_n$ in mm</td><td>2,23</td><td>0,90</td><td>0,40</td><td>0,14</td><td>0</td><td>−0,06</td></tr></tbody>
+                  </table>
+                </div></li>
+              <li>Bei $n = 5$ ist $\sin(5\pi \cdot 0{,}2) = \sin\pi = 0$. Die 5.
+                Schwingungsform hat bei $t = L/5$ einen Knoten; die Saitenform
+                steht auf ihr senkrecht, denn in der Formel aus Schritt 2 steht
+                der Faktor $\sin(n\pi p) = 0$: Die Fläche über der ersten
+                Halbwelle hebt sich gegen die über den übrigen vier auf. Ebenso fehlt
+                $n = 10$.</li>
+              <li>Energie: Losgelassen aus der Ruhe steckt die Energie in der
+                Dehnung, proportional zu $\int_0^L y_0'(t)^2\,\mathrm dt$.
+                Parseval für die Ableitung, deren Entwicklung die Kosinusformen
+                mit den Anteilen $b_n n\pi/L$ hat, gibt
+                $$ \begin{gathered} \int_0^L y_0'^2\,\mathrm dt = \frac L2 \sum_n \Bigl(\frac{n\pi}{L}\Bigr)^2 b_n^2 \\ \Longrightarrow\quad E_n \propto n^2 b_n^2 . \end{gathered} $$</li>
+              <li>Die linke Seite direkt: Die Steigungen sind $h/(pL)$ und $-h/((1-p)L)$,
+                also
+                $$ \begin{aligned} \int_0^L y_0'^2\,\mathrm dt &= \frac{h^2}{L\,p(1 - p)} = \frac{9{,}0\,\mathrm{mm^2}}{0{,}65\,\mathrm m \cdot 0{,}16} \\ &= 86{,}5\,\mathrm{mm^2/m} . \end{aligned} $$</li>
+              <li>Anteil des Grundtons:
+                $$ \frac{E_1}{E} = \frac{\tfrac L2 (\pi/L)^2 b_1^2}{h^2/(L\,p(1 - p))} = \frac{2\sin^2(\pi p)}{\pi^2 p(1 - p)} = 0{,}44 . $$</li>
+            </ol>
+            <p>Einheitencheck: $b_n$ hat die Einheit von $h$; in Schritt 6 steht
+              $\mathrm{mm^2/m}$ auf beiden Seiten, denn
+              $\tfrac L2 (\pi/L)^2 b_1^2 = \pi^2 b_1^2/(2L) = 9{,}87 \cdot 4{,}99\,\mathrm{mm^2}/1{,}30\,\mathrm m = 37{,}9\,\mathrm{mm^2/m}$,
+              und $37{,}9/86{,}5 = 0{,}44$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Bei einem Fünftel
+              gezupft, steckt nur $44\,\%$ der Energie im Grundton, der Rest in
+              den Schwingungsformen 2, 3, 4, 6, … Mittig gezupft wären es
+              $2/(\pi^2 \cdot 0{,}25) = 81\,\%$, und alle Formen mit gerader
+              Nummer fehlen. Nah am Steg gezupft ($p \to 0$) sinkt der Grundton-Anteil
+              weiter und die hohen Formen werden stärker: Deshalb klingt die Saite
+              dort heller. Die Anteile
+              fallen wie $1/n^2$, weil das Dreieck einen Knick hat; eine glatte
+              Form hätte schneller fallende Anteile.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"v_1": "erster Ausgangsvektor", "v_2": "zweiter Ausgangsvektor", "v_3": "dritter Ausgangsvektor", "w_2": "zweiter Vektor nach Abzug der Projektion", "w_3": "dritter Vektor nach Abzug der Projektionen", "e_1": "erster Vektor der ONB", "e_2": "zweiter Vektor der ONB", "e_3": "dritter Vektor der ONB", "U": "unitäre Matrix mit den Spalten e₁, e₂, e₃"}'>
+            <h3>Beispiel 2: Gram-Schmidt in ℂ³</h3>
+            <p>Orthonormiere bezüglich
+              $\langle x, y \rangle = \sum_j x_j \overline{y_j}$
+              $$ v_1 = (1, \mathrm i, 1), \quad v_2 = (1, 0, 0), \quad v_3 = (0, 0, 1) . $$</p>
+            <p><strong>Gegeben:</strong> $v_1, v_2, v_3$.
+              <strong>Gesucht:</strong> ONB $e_1, e_2, e_3$ mit gleichen
+              Aufspannräumen; Probe als unitäre Matrix.</p>
+            <ol>
+              <li>Länge von $v_1$:
+                $\langle v_1, v_1 \rangle = 1 + \mathrm i\,\overline{\mathrm i} + 1 = 1 + 1 + 1 = 3$,
+                also $e_1 = \tfrac{1}{\sqrt 3}(1, \mathrm i, 1)$. Ohne
+                Konjugation käme $1 + \mathrm i^2 + 1 = 1$ heraus, falsch.</li>
+              <li>Zweiter Schritt:
+                $\langle v_2, e_1 \rangle = \tfrac{1}{\sqrt 3}\cdot 1 \cdot \overline{1} = \tfrac{1}{\sqrt 3}$,
+                $$ \begin{aligned} w_2 &= v_2 - \tfrac{1}{\sqrt 3}\, e_1 = (1, 0, 0) - \tfrac13 (1, \mathrm i, 1) \\ &= \tfrac13 (2, -\mathrm i, -1) . \end{aligned} $$
+                $\|w_2\|^2 = \tfrac19(4 + 1 + 1) = \tfrac23$, also
+                $e_2 = \tfrac{1}{\sqrt 6}(2, -\mathrm i, -1)$.</li>
+              <li>Dritter Schritt:
+                $\langle v_3, e_1 \rangle = \tfrac{1}{\sqrt 3}$ und
+                $\langle v_3, e_2 \rangle = \tfrac{1}{\sqrt 6}\,\overline{(-1)} = -\tfrac{1}{\sqrt 6}$:
+                $$ \begin{aligned} w_3 &= (0, 0, 1) - \tfrac13(1, \mathrm i, 1) + \tfrac16(2, -\mathrm i, -1) \\ &= \bigl(0, -\tfrac{\mathrm i}{2}, \tfrac12\bigr) . \end{aligned} $$
+                $\|w_3\|^2 = \tfrac14 + \tfrac14 = \tfrac12$, also
+                $e_3 = \tfrac{1}{\sqrt 2}(0, -\mathrm i, 1)$.</li>
+              <li>Probe:
+                $\langle e_2, e_1 \rangle = \tfrac{1}{\sqrt{18}}\bigl(2 + (-\mathrm i)(-\mathrm i) - 1\bigr) = \tfrac{1}{\sqrt{18}}(2 - 1 - 1) = 0$,
+                $\langle e_3, e_1 \rangle = \tfrac{1}{\sqrt 6}\bigl((-\mathrm i)(-\mathrm i) + 1\bigr) = 0$,
+                $\langle e_3, e_2 \rangle = \tfrac{1}{\sqrt{12}}\bigl((-\mathrm i)\,\mathrm i - 1\bigr) = 0$.</li>
+              <li>Die Matrix mit den Spalten $e_1, e_2, e_3$,
+                $$ U = \begin{pmatrix} 1/\sqrt 3 & 2/\sqrt 6 & 0 \\ \mathrm i/\sqrt 3 & -\mathrm i/\sqrt 6 & -\mathrm i/\sqrt 2 \\ 1/\sqrt 3 & -1/\sqrt 6 & 1/\sqrt 2 \end{pmatrix} , $$
+                ist unitär: $U^\dagger U = E$.</li>
+            </ol>
+            <p>Einheitencheck: entfällt, reine Zahlen.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong>
+              $e_1 = (1, \mathrm i, 1)/\sqrt 3$, $e_2 = (2, -\mathrm i, -1)/\sqrt 6$,
+              $e_3 = (0, -\mathrm i, 1)/\sqrt 2$. Jeder Schritt verändert nur den
+              neuen Vektor; $e_1$ zeigt in Richtung $v_1$, und $e_3$ ist bis auf
+              einen Faktor der einzige Vektor, der auf $v_1$ und $v_2$ senkrecht
+              steht. Die häufigste Fehlerquelle ist die Konjugation: Mit
+              $\langle e_1, v_2 \rangle$ statt $\langle v_2, e_1 \rangle$ wäre das
+              Ergebnis hier zufällig gleich, weil der Koeffizient reell ist,
+              im Allgemeinen aber nicht.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"R_x": "Drehung um die x-Achse", "R_z": "Drehung um die z-Achse", "Q": "Gesamtdrehung", "n": "Einheitsvektor der Drehachse", "α": "Drehwinkel", "Q′": "Gesamtdrehung in umgekehrter Reihenfolge"}'>
+            <h3>Beispiel 3: Zwei Drehungen sind eine Drehung</h3>
+            <p>Eine Drohne dreht sich zuerst um $90°$ um die senkrechte
+              $z$-Achse und dann um $90°$ um die raumfeste $x$-Achse (beides
+              gegen den Uhrzeigersinn, von der Spitze der Achse aus gesehen).</p>
+            <p><strong>Gegeben:</strong> $R_z(90°)$, danach $R_x(90°)$.
+              <strong>Gesucht:</strong> Gesamtmatrix $Q$, Nachweis
+              $Q \in \mathrm{SO}(3)$, Drehachse und Drehwinkel; Vergleich mit
+              der umgekehrten Reihenfolge.</p>
+            <ol>
+              <li>Die Einzeldrehungen:
+                $$ R_z = \begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix},; R_x = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & -1 \\ 0 & 1 & 0 \end{pmatrix} . $$</li>
+              <li>Zuerst $R_z$, also steht $R_z$ rechts:
+                $$ Q = R_x R_z = \begin{pmatrix} 0 & -1 & 0 \\ 0 & 0 & -1 \\ 1 & 0 & 0 \end{pmatrix} . $$</li>
+              <li>Probe: Die Spalten $(0, 0, 1)$, $(-1, 0, 0)$, $(0, -1, 0)$ sind
+                Einheitsvektoren und paarweise senkrecht, also
+                $Q^{\mathsf T}Q = E$; $\det Q = 1$ (Entwicklung nach der ersten
+                Spalte: $1 \cdot \det\begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} = 1$).</li>
+              <li>Achse: $(Q - E)n = 0$ gibt $-n_1 - n_2 = 0$ und
+                $-n_2 - n_3 = 0$, also $n = \tfrac{1}{\sqrt 3}(1, -1, 1)$.
+                Probe $Q(1, -1, 1) = (1, -1, 1)$.</li>
+              <li>Winkel: $\operatorname{tr} Q = 0 = 1 + 2\cos\alpha$, also
+                $\cos\alpha = -\tfrac12$ und $\alpha = 120°$. Den Drehsinn
+                liefert der schiefsymmetrische Teil: $\tfrac12(Q - Q^{\mathsf T})$
+                hat unter der Diagonale die Einträge $\tfrac12, \tfrac12, \tfrac12$,
+                das ist $\sin\alpha\,(n_3, -n_2, n_1)$ mit
+                $\sin\alpha = +\tfrac{\sqrt 3}{2}$. Die Drehung um $n$ ist also
+                gegen den Uhrzeigersinn.</li>
+              <li>Umgekehrte Reihenfolge:
+                $$ Q' = R_z R_x = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix} , $$
+                Spur ebenfalls $0$, also wieder $120°$, aber um die Achse
+                $\tfrac{1}{\sqrt 3}(1, 1, 1)$.</li>
+            </ol>
+            <p>Einheitencheck: entfällt, Drehmatrizen sind dimensionslos.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Zwei
+              Vierteldrehungen um senkrechte Achsen ergeben eine Drehung um
+              $120°$ um eine Raumdiagonale des Würfels; vertauscht man die
+              Reihenfolge, ist es eine andere Raumdiagonale. Drehungen im Raum
+              vertauschen nicht. Dass ein Dreifaches der Drehung die Identität
+              gibt, $Q^3 = E$, passt zu $3 \cdot 120° = 360°$; die
+              $x$-, $y$- und $z$-Achse werden bis auf Vorzeichen zyklisch vertauscht.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Skalarprodukte sind wie auf dieser Seite linear im ersten Argument,
+            wenn nichts anderes dasteht.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Welche Vorschriften sind Skalarprodukte auf $\mathbb R^2$?
+              Begründe.</p>
+            <ol type="a">
+              <li>$\langle x, y \rangle = x_1 y_1 + 4 x_2 y_2$</li>
+              <li>$\langle x, y \rangle = x_1 y_1 - x_2 y_2$</li>
+              <li>$\langle x, y \rangle = x_1 y_2 + x_2 y_1$</li>
+              <li>$\langle x, y \rangle = 2x_1 y_1 + x_1 y_2 + x_2 y_1 + x_2 y_2$</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>Alle vier sind symmetrisch und bilinear; es kommt auf die
+                Positivität an.</p>
+              <ol type="a">
+                <li>Ja: $\langle x, x \rangle = x_1^2 + 4x_2^2 \gt 0$ für
+                  $x \ne 0$. Die Länge des Vektors $(0, 1)$ ist $2$.</li>
+                <li>Nein: $\langle (0, 1), (0, 1) \rangle = -1$. Das ist die Form
+                  des Minkowski-Raums in einer Raum- und einer Zeitdimension.</li>
+                <li>Nein: $\langle x, x \rangle = 2x_1x_2$, für $(1, -1)$ ist das
+                  $-2$, für $(1, 0)$ null.</li>
+                <li>Ja: $\langle x, x \rangle = 2x_1^2 + 2x_1x_2 + x_2^2 = x_1^2 + (x_1 + x_2)^2$,
+                  und das ist nur für $x_1 = 0$ und $x_1 + x_2 = 0$, also
+                  $x = 0$, null. Es ist $x^{\mathsf T}My$ mit
+                  $M = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"J": "Jones-Vektor des Lichts", "e": "Jones-Vektor der Durchlassrichtung des Filters", "R": "zirkular polarisiert (rechts)", "L": "zirkular polarisiert (links)", "d_±": "Jones-Vektoren für ±45°", "d_+": "Jones-Vektor für +45°", "d_−": "Jones-Vektor für −45°"}'>
+            <h3>Aufgabe 2: Wie viel Licht durch welchen Filter geht
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Elliptisch polarisiertes Licht hat den normierten Jones-Vektor
+              $J = \bigl(\tfrac{\sqrt 3}{2}, \tfrac{\mathrm i}{2}\bigr)$. Ein
+              idealer Filter mit dem normierten Jones-Vektor $e$ lässt den
+              Bruchteil $|\langle J, e \rangle|^2$ der Intensität durch.</p>
+            <ol type="a">
+              <li>Berechne den Bruchteil für Filter in $x$-Richtung, in
+                $y$-Richtung und unter $\pm 45°$,
+                $d_\pm = \tfrac{1}{\sqrt 2}(1, \pm 1)$.</li>
+              <li>Ebenso für zirkulare Filter $R = \tfrac{1}{\sqrt 2}(1, \mathrm i)$
+                und $L = \tfrac{1}{\sqrt 2}(1, -\mathrm i)$.</li>
+              <li>Warum ergeben je zwei Filter zusammen $1$? Was geht schief,
+                wenn man die Konjugation vergisst?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$x$: $|\tfrac{\sqrt 3}{2}|^2 = \tfrac34$. $y$:
+                  $|\tfrac{\mathrm i}{2}|^2 = \tfrac14$. $\pm 45°$:
+                  $\langle J, d_\pm \rangle = \tfrac{1}{\sqrt 2}\bigl(\tfrac{\sqrt 3}{2} \pm \tfrac{\mathrm i}{2}\bigr)$,
+                  Betragsquadrat $\tfrac12\bigl(\tfrac34 + \tfrac14\bigr) = \tfrac12$
+                  für beide.</li>
+                <li>$\langle J, R \rangle = \tfrac{1}{\sqrt 2}\bigl(\tfrac{\sqrt 3}{2} + \tfrac{\mathrm i}{2}\,\overline{\mathrm i}\bigr) = \tfrac{1}{\sqrt 2}\cdot\tfrac{\sqrt 3 + 1}{2}$,
+                  also $\tfrac{(\sqrt 3 + 1)^2}{8} = \tfrac{2 + \sqrt 3}{4} = 0{,}933$.
+                  Für $L$: $\tfrac{(\sqrt 3 - 1)^2}{8} = \tfrac{2 - \sqrt 3}{4} = 0{,}067$.
+                  Das Licht ist also überwiegend rechtszirkular (in der Konvention der
+                  Seite <a href="../optik/polarisation.html">Polarisation</a>; manche
+                  Optikbücher nennen $(1, -\mathrm i)$ rechtszirkular).</li>
+                <li>$(e_x, e_y)$, $(d_+, d_-)$ und $(R, L)$ sind jeweils
+                  Orthonormalbasen des $\mathbb C^2$; nach Parseval addieren sich
+                  die Betragsquadrate der Koordinaten zu $\|J\|^2 = 1$. Ohne
+                  Konjugation würden $R$ und $L$ vertauscht ($0{,}067$ für $R$),
+                  und $R$ hätte mit sich selbst das Produkt
+                  $\tfrac12(1 + \mathrm i^2) = 0$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"f": "Polynom", "g": "Polynom", "t": "Variable, t = cos ϑ", "e_0": "erstes Orthonormalpolynom", "e_1": "zweites Orthonormalpolynom", "e_2": "drittes Orthonormalpolynom", "P_2": "zweites Legendre-Polynom", "ϑ": "Winkel zur Achse", "I": "Intensität"}'>
+            <h3>Aufgabe 3: Legendre-Polynome aus Gram-Schmidt
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Auf den Polynomen vom Grad höchstens $2$ sei
+              $\langle f, g \rangle = \int_{-1}^{1} f(t)\,g(t)\,\mathrm dt$.</p>
+            <ol type="a">
+              <li>Orthonormiere $1, t, t^2$ mit Gram-Schmidt.</li>
+              <li>Schreibe $t^2$ als Kombination von $1$ und
+                $P_2(t) = \tfrac12(3t^2 - 1)$.</li>
+              <li>Die Intensität einer Strahlung hängt vom Winkel $\vartheta$ zur
+                Achse ab wie $I \propto \cos^2\vartheta$. Zerlege das in einen
+                kugelsymmetrischen Anteil und einen Anteil mit $P_2(\cos\vartheta)$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\langle 1, 1 \rangle = 2$, also $e_0 = \tfrac{1}{\sqrt 2}$.
+                  $\langle t, e_0 \rangle = 0$ (ungerade), und
+                  $\langle t, t \rangle = \tfrac23$, also
+                  $e_1 = \sqrt{\tfrac32}\,t$. Für $t^2$:
+                  $\langle t^2, e_0 \rangle = \tfrac{1}{\sqrt 2}\cdot\tfrac23$,
+                  $\langle t^2, e_1 \rangle = 0$, also
+                  $w_2 = t^2 - \tfrac13$. $\|w_2\|^2 = \int_{-1}^1 (t^2 - \tfrac13)^2\,\mathrm dt = \tfrac25 - \tfrac49 + \tfrac29 = \tfrac{8}{45}$,
+                  also $e_2 = \sqrt{\tfrac{45}{8}}\,(t^2 - \tfrac13) = \sqrt{\tfrac58}\,(3t^2 - 1)$.</li>
+                <li>$t^2 = \tfrac13 + \tfrac23 P_2(t)$. Probe:
+                  $\tfrac13 + \tfrac13(3t^2 - 1) = t^2$.</li>
+                <li>$\cos^2\vartheta = \tfrac13 + \tfrac23 P_2(\cos\vartheta)$. Der
+                  erste Teil ist in alle Richtungen gleich, der zweite ist der
+                  Quadrupol-Anteil. Weil $P_2$ auf $1$ senkrecht steht, mittelt
+                  er sich über die Kugel heraus: Der Mittelwert von
+                  $\cos^2\vartheta$ über alle Richtungen ist genau $\tfrac13$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"U": "Vektor der gemessenen Spannungen", "I": "Vektor der Stromstärken", "R": "Widerstand", "r": "Residuum (Vektor der Abweichungen)"}'>
+            <h3>Aufgabe 4: Ein Widerstand als Projektion
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>An einem Widerstand werden gemessen:</p>
+            <div class="tabelle-huelle">
+              <table>
+                <thead><tr><th>$I$ in A</th><th>0,10</th><th>0,20</th><th>0,30</th><th>0,40</th></tr></thead>
+                <tbody><tr><td>$U$ in V</td><td>2,3</td><td>4,4</td><td>6,9</td><td>9,1</td></tr></tbody>
+              </table>
+            </div>
+            <ol type="a">
+              <li>Gesucht ist $R$, sodass $U = RI$ die Messwerte am besten
+                trifft (kleinste Summe der Abweichungsquadrate). Fasse $U$ und
+                $I$ als Vektoren im $\mathbb R^4$ auf und begründe, dass
+                $RI$ die orthogonale Projektion von $U$ auf
+                $\operatorname{span}(I)$ ist.</li>
+              <li>Berechne $R$ und das Residuum $r = U - RI$. Prüfe
+                $\langle r, I \rangle = 0$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Die Summe der Abweichungsquadrate ist $\|U - RI\|^2$, der
+                  Abstand von $U$ zum Punkt $RI$ der Geraden
+                  $\operatorname{span}(I)$. Nach dem Projektionssatz ist er am
+                  kleinsten für die Projektion,
+                  $RI = \frac{\langle U, I \rangle}{\langle I, I \rangle}\,I$.</li>
+                <li>$\langle U, I \rangle = 0{,}23 + 0{,}88 + 2{,}07 + 3{,}64 = 6{,}82\,\mathrm{V\,A}$,
+                  $\langle I, I \rangle = 0{,}30\,\mathrm{A^2}$, also
+                  $$ R = \frac{6{,}82\,\mathrm{V\,A}}{0{,}30\,\mathrm{A^2}} = 22{,}7\,\Omega . $$
+                  $r = (0{,}027;\ -0{,}147;\ 0{,}080;\ 0{,}007)\,\mathrm V$, und
+                  $\langle r, I \rangle = 0{,}0027 - 0{,}0293 + 0{,}0240 + 0{,}0027 = 0$
+                  (bis auf Rundung). Die Abweichungen sind höchstens
+                  $0{,}15\,\mathrm V$, die Messwerte passen also gut zu einem
+                  ohmschen Widerstand.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"Q": "Matrix", "F": "orthogonale Abbildung", "v": "Vektor", "w": "Vektor", "n": "Normalenvektor der Spiegelebene", "λ": "Eigenwert"}'>
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <ol type="a">
+              <li>Zeige: Erhält eine lineare Abbildung $F$ eines reellen
+                Raums alle Längen, so erhält sie das Skalarprodukt.</li>
+              <li>Untersuche
+                $$ Q = \frac13\begin{pmatrix} 1 & -2 & -2 \\ -2 & 1 & -2 \\ -2 & -2 & 1 \end{pmatrix} . $$
+                Ist $Q$ orthogonal? Bestimme $\det Q$, die Eigenwerte und
+                Eigenräume, und beschreibe $Q$ geometrisch.</li>
+              <li>Zeige, dass für jedes $Q \in \mathrm O(3)$ mit $\det Q = -1$
+                die Matrix $-Q$ eine Drehung ist. Was ist $-Q$ für das $Q$ aus
+                b)?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Polarisationsformel:
+                  $\langle Fv, Fw \rangle = \tfrac14\bigl(\|Fv + Fw\|^2 - \|Fv - Fw\|^2\bigr) = \tfrac14\bigl(\|F(v + w)\|^2 - \|F(v - w)\|^2\bigr) = \tfrac14\bigl(\|v + w\|^2 - \|v - w\|^2\bigr) = \langle v, w \rangle$.
+                  Die Linearität steckt im zweiten Schritt.</li>
+                <li>Jede Spalte hat das Längenquadrat $\tfrac19(1 + 4 + 4) = 1$,
+                  und z. B. Spalte 1 mal Spalte 2 ist
+                  $\tfrac19(-2 - 2 + 4) = 0$; also $Q^{\mathsf T}Q = E$. $Q$ ist
+                  außerdem symmetrisch, also $Q^2 = E$: Eigenwerte nur $\pm 1$.
+                  Es ist $Q = E - \tfrac23 nn^{\mathsf T}$ mit $n = (1, 1, 1)$,
+                  also $Qn = n - 2n = -n$ und $Qv = v$ für $v \perp n$. Eigenwert
+                  $-1$ einfach (Richtung $n$), $1$ doppelt (die Ebene
+                  $x_1 + x_2 + x_3 = 0$), $\det Q = -1$. $Q$ ist die Spiegelung an
+                  dieser Ebene.</li>
+                <li>$-Q$ ist orthogonal, und
+                  $\det(-Q) = (-1)^3\det Q = 1$, also $-Q \in \mathrm{SO}(3)$.
+                  Hier: $-Q$ hat Eigenwert $1$ auf $n$ und $-1$ auf der Ebene,
+                  das ist die Drehung um $180°$ um die Achse $(1, 1, 1)$; Probe:
+                  $\operatorname{tr}(-Q) = -1 = 1 + 2\cos 180°$. Eine Spiegelung
+                  an einer Ebene ist also Punktspiegelung mal Halbdrehung.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"B": "Matrix des Strahlteilers", "U": "unitäre 2×2-Matrix", "a": "komplexe Zahl", "b": "komplexe Zahl", "φ": "Phasenverschiebung im oberen Arm", "M": "Matrix des Mach-Zehnder-Interferometers", "D": "Matrix der Phasenverschiebung", "P_1": "Wahrscheinlichkeit am ersten Ausgang", "P_2": "Wahrscheinlichkeit am zweiten Ausgang", "c": "komplexe Zahl vom Betrag 1"}'>
+            <h3>Aufgabe 6: Der Strahlteiler ist unitär
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein verlustfreier 50:50-Strahlteiler verknüpft die komplexen
+              Amplituden in seinen zwei Eingängen mit denen in den zwei
+              Ausgängen durch
+              $$ B = \frac{1}{\sqrt 2}\begin{pmatrix} 1 & \mathrm i \\ \mathrm i & 1 \end{pmatrix} . $$</p>
+            <ol type="a">
+              <li>Zeige $B^\dagger B = E$ und $\det B = 1$. Warum muss ein
+                verlustfreies Bauteil unitär sein?</li>
+              <li>Licht fällt nur in Eingang 1. Welche Anteile kommen an den
+                Ausgängen an? Was macht $B^2$?</li>
+              <li>Im Mach-Zehnder-Interferometer folgen Strahlteiler,
+                Phasenverschiebung $D = \operatorname{diag}(\mathrm e^{\mathrm i\varphi}, 1)$
+                im oberen Arm und ein zweiter Strahlteiler: $M = BDB$. Berechne
+                die Wahrscheinlichkeiten $P_1$, $P_2$ an den Ausgängen für Licht
+                in Eingang 1.</li>
+              <li>Zeige: Jede Matrix in $\mathrm{SU}(2)$ hat die Form
+                $\begin{pmatrix} a & -\overline b \\ b & \overline a \end{pmatrix}$
+                mit $|a|^2 + |b|^2 = 1$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$B^\dagger = \tfrac{1}{\sqrt 2}\begin{pmatrix} 1 & -\mathrm i \\ -\mathrm i & 1 \end{pmatrix}$,
+                  $B^\dagger B = \tfrac12\begin{pmatrix} 1 + 1 & \mathrm i - \mathrm i \\ -\mathrm i + \mathrm i & 1 + 1 \end{pmatrix} = E$,
+                  $\det B = \tfrac12(1 - \mathrm i^2) = 1$. Die Intensität ist
+                  das Längenquadrat des Amplitudenvektors; ohne Verluste muss
+                  sie für jeden Eingang erhalten bleiben, also muss $B$ Längen
+                  erhalten und damit unitär sein.</li>
+                <li>$B(1, 0) = \tfrac{1}{\sqrt 2}(1, \mathrm i)$: je
+                  $\tfrac12$, der reflektierte Anteil mit der Phase
+                  $\mathrm i$. $B^2 = \begin{pmatrix} 0 & \mathrm i \\ \mathrm i & 0 \end{pmatrix}$:
+                  Zwei Strahlteiler hintereinander schicken alles Licht in den
+                  anderen Ausgang.</li>
+                <li>$M(1, 0) = \tfrac12\bigl(\mathrm e^{\mathrm i\varphi} - 1,\ \mathrm i(\mathrm e^{\mathrm i\varphi} + 1)\bigr)$,
+                  also
+                  $P_1 = \tfrac14|\mathrm e^{\mathrm i\varphi} - 1|^2 = \sin^2\tfrac{\varphi}{2}$ und
+                  $P_2 = \tfrac14|\mathrm e^{\mathrm i\varphi} + 1|^2 = \cos^2\tfrac{\varphi}{2}$.
+                  $P_1 + P_2 = 1$, wie es für eine unitäre Matrix sein muss. Für
+                  $\varphi = 0$ kommt alles bei Ausgang 2 an, wie in b).</li>
+                <li>Die erste Spalte $(a, b)$ hat Länge $1$. Die zweite steht
+                  darauf senkrecht und hat Länge $1$, also ist sie
+                  $c\,(-\overline b, \overline a)$ mit $|c| = 1$, denn in
+                  $\mathbb C^2$ ist das orthogonale Komplement von $(a, b)$
+                  eindimensional. $\det = c(|a|^2 + |b|^2) = c = 1$.
+                  <strong>Zum Nachdenken:</strong> Mit $a = a_0 + \mathrm i a_3$,
+                  $b = a_2 + \mathrm i a_1$ wird $\mathrm{SU}(2)$ zur Einheitskugel
+                  im $\mathbb R^4$; das ist der Ausgangspunkt der Spin-Drehungen.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

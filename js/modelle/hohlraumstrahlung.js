@@ -111,7 +111,8 @@
       werte.sicht.textContent = sicht < 1e-4 ? "praktisch nichts" : zahl(100 * sicht, sicht < 0.01 ? 2 : 0) + " %";
 
       var satz = q.wer + ", Maximum bei " + laengeText(lm) + ". ";
-      if (lm > 750e-9 && sicht < 1e-4) satz += "Sichtbares Licht gibt es praktisch keines, der Körper glüht nicht. ";
+      if (lm > 750e-9 && sicht < 1e-12) satz += "Sichtbares Licht gibt es praktisch keines, der Körper glüht nicht. ";
+      else if (lm > 750e-9 && sicht < 1e-4) satz += "Sichtbar ist nur ein winziger Bruchteil, gerade genug für ein schwaches dunkelrotes Glimmen im Dunkeln. ";
       else if (lm > 750e-9) satz += "Das Maximum liegt im Infraroten, nur der kurzwellige Ausläufer ist sichtbar. ";
       else if (lm < 380e-9) satz += "Das Maximum liegt im Ultravioletten, der Stern wirkt bläulich weiß. ";
       else satz += "Das Maximum liegt mitten im Sichtbaren. ";

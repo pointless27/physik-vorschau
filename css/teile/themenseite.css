@@ -310,6 +310,23 @@
 .formel-zeile .katex-display { margin: 0; overflow-x: auto; overflow-y: hidden; }
 .formel-zeile p { margin: 0; font-size: 0.95rem; line-height: 1.55; }
 .formel-blick > :last-child { padding-bottom: 0; }
+/* Zu breite Formel: Satz darunter, Formel über die ganze Breite
+   (Klasse setzt js/seite.js, „Lange Formeln einpassen“) */
+.formel-zeile.gestapelt { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+
+/* Kurze Formel im Fließtext nicht umbrechen („$Q = [a,b]$“ bleibt eine Zeile;
+   Klasse setzt js/seite.js „Lange Formeln einpassen“, seit 2026-12-11) */
+.thema .katex.am-stueck { white-space: nowrap; }
+/* TeX-Knopf sitzt an der Hülle, nicht in der scrollenden Formel
+   (baueFormelKopieren() in js/seite.js) */
+.formel-huelle { position: relative; min-width: 0; }
+.formel-huelle > .formel-kopieren { top: -0.85rem; }
+/* Breite Bildschirme (ab 110rem, Breiten in variablen.css): Schrift etwas
+   größer, damit die breitere Lesespalte nicht zu lange Zeilen bekommt */
+@media (min-width: 110rem) {
+  .thema > .tabs,
+  .thema > .erklaerung { font-size: 1.06em; }
+}
 
 /* Durchgerechnete Beispiele und Aufgaben */
 .beispiel,
@@ -668,7 +685,6 @@ details.rechnung .rechnung-notiz {
 }
 
 /* „TeX“-Knopf an abgesetzten Formeln (nur beim Überfahren/Fokus) */
-.katex-display.mit-kopieren { position: relative; }
 .formel-kopieren {
   position: absolute;
   top: 0.2rem;
@@ -685,7 +701,7 @@ details.rechnung .rechnung-notiz {
   opacity: 0;
   transition: opacity 0.15s ease;
 }
-.katex-display:hover > .formel-kopieren,
+.formel-huelle:hover > .formel-kopieren,
 .formel-kopieren:focus-visible { opacity: 1; }
 .formel-kopieren:hover { color: var(--akzent); border-color: var(--akzent); }
 .formel-kopieren:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }

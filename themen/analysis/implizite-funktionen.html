@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Umkehrsatz und implizite Funktionen</title>
+  <meta name="description" content="Wann man eine Gleichung nach einer Variablen auflösen und eine Abbildung umkehren kann: Satz über implizite Funktionen, Umkehrsatz, Diffeomorphismen, Niveaumengen und Untermannigfaltigkeiten, mit Anwendungen vom realen Gas bis zu Zwangsbedingungen in der Mechanik.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/implizite-funktionen.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "f": "Funktion, deren Gleichung aufgelöst bzw. die umgekehrt wird",
+    "f_j": "j-te Komponente von f",
+    "g": "aufgelöste (implizit definierte) Funktion",
+    "x": "freie Variable bzw. Punkt im Rᵈ",
+    "y": "aufzulösende Variable bzw. Bildpunkt",
+    "z": "dritte Koordinate",
+    "x_0": "betrachteter Punkt",
+    "y_0": "Bildpunkt f(x₀)",
+    "x_1": "erster Punkt",
+    "x_2": "zweiter Punkt",
+    "y_1": "erster Bildpunkt",
+    "y_2": "zweiter Bildpunkt",
+    "a": "freier Teil des bekannten Lösungspunkts",
+    "b": "aufgelöster Teil des bekannten Lösungspunkts",
+    "c": "vorgegebener Wert (Höhe der Niveaumenge)",
+    "d": "Zahl der Variablen",
+    "p": "Zahl der Gleichungen bzw. Impuls",
+    "k": "Zahl der freien Variablen",
+    "m": "Zahl der Gleichungen bzw. Masse",
+    "n": "Grad des Polynoms bzw. Summationsindex",
+    "j": "Index",
+    "h": "kleine Verschiebung",
+    "r": "Abstand vom Ursprung (Polar- und Kugelkoordinate)",
+    "φ": "Polarwinkel",
+    "θ": "Polarwinkel der Kugelkoordinaten (von der z-Achse)",
+    "ρ": "Radius der Kugel im Beweis",
+    "q": "generalisierte Koordinaten",
+    "λ": "Vielfaches (Lagrange-Multiplikator)",
+    "ℓ": "Länge des Pendels",
+    "s": "Zahl der Zwangsbedingungen",
+    "χ": "Diffeomorphismus, der M glattzieht",
+    "c_0": "konstanter Koeffizient des Polynoms",
+    "t_0": "einfache Nullstelle",
+    "o": "Landau-Symbol: geht schneller gegen null als",
+    "v": "Tangentialvektor bzw. Geschwindigkeit",
+    "t": "Kurvenparameter bzw. Zeit",
+    "ε": "kleiner Abstand",
+    "γ": "Kurve in der Niveaumenge",
+    "A": "Matrix",
+    "B": "Matrix",
+    "I": "Einheitsmatrix",
+    "I_d": "Einheitsmatrix der Größe d",
+    "I_k": "Einheitsmatrix der Größe k",
+    "D": "Ableitung (Jacobi-Matrix)",
+    "F": "Hilfsabbildung (x, f(x, y)) bzw. Zustandsfunktion",
+    "G": "offene Definitionsmenge",
+    "H": "Bildmenge bzw. Hamilton-Funktion",
+    "U": "Umgebung im Urbild bzw. der freien Variablen",
+    "V": "Umgebung im Bild bzw. Volumen bzw. potentielle Energie",
+    "W": "offene Umgebung",
+    "K": "abgeschlossene Kugel",
+    "M": "Untermannigfaltigkeit bzw. Lösungsmenge",
+    "N": "Niveaumenge bzw. Normalenraum",
+    "T": "Tangentialraum bzw. Temperatur",
+    "L": "Lagrange-Funktion",
+    "Φ": "Polarkoordinaten-Abbildung",
+    "π": "Kreiszahl 3,14…",
+    "e": "Exzentrizität bzw. Eulersche Zahl",
+    "C": "C¹: stetig differenzierbare Funktionen",
+    "S": "Sphäre",
+    "Q": "Quadrik",
+    "ψ": "Fixpunktabbildung im Beweis",
+    "u": "erste Koordinate im Bild von F",
+    "w": "zweite Koordinate im Bild von F"
+  }
+  </script>
+</head>
+<body data-thema="implizite-funktionen">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Umkehrsatz und implizite Funktionen</h1>
+        <p class="untertitel">Wann eine Gleichung eine Größe als Funktion der
+          anderen festlegt, auch wenn man sie nicht auflösen kann, und wann
+          sich eine Abbildung umkehren lässt.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Die Van-der-Waals-Gleichung eines realen Gases sagt, welcher Druck
+            zu gegebenem Volumen und gegebener Temperatur gehört. Wer wissen will,
+            wie stark sich das Gas bei gleichem Druck beim Erwärmen ausdehnt,
+            braucht aber das Volumen als Funktion von Druck und Temperatur, und
+            dazu müsste man eine Gleichung dritten Grades nach dem Volumen
+            auflösen. Trotzdem lässt sich die Ausdehnung genau berechnen, ohne die
+            Lösung je hinzuschreiben. Warum das geht, sagt der Satz über implizite
+            Funktionen.</p>
+
+          <h2 id="aufloesen">Auflösen, ohne aufzulösen</h2>
+
+          <p>Das einfachste Beispiel ist der Kreis $x^2 + y^2 = 1$. Die Gleichung
+            verknüpft $x$ und $y$, ohne $y$ direkt anzugeben; man sagt, sie legt
+            $y$ <strong>implizit</strong> fest. Löst man auf, erhält man zwei
+            Antworten, $y = \sqrt{1 - x^2}$ und $y = -\sqrt{1 - x^2}$. Der ganze
+            Kreis ist also kein Graph einer Funktion, wohl aber jedes kleine Stück
+            davon, solange man sich von den Punkten ganz links und ganz rechts
+            fernhält (Abb. 1). Dort steht die Tangente senkrecht, und zu einem $x$
+            gehören zwei nah beieinander liegende Werte von $y$. In der Nähe dieser
+            Punkte hilft ein Rollentausch: Dort ist $x$ eine Funktion von $y$.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 460 330" role="img" aria-label="Einheitskreis mit zwei quadratischen Fenstern. Oben links ist das Kreisstück im Fenster blau und ein Graph über der x-Achse; rechts, wo der Kreis die x-Achse schneidet, liegen im Fenster zwei rote Bögen übereinander, die Tangente steht senkrecht. An beiden Stellen zeigt ein Pfeil den Gradienten nach außen.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="pfeil-abb1-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="achse" d="M36.75 170L410.5 170" marker-end="url(#pfeil-abb1)"/>
+<path class="achse" d="M215 319.5L215 18.2" marker-end="url(#pfeil-abb1)"/>
+<text x="408.5" y="187" text-anchor="end" font-style="italic">x</text>
+<text x="223" y="28.2" text-anchor="start" font-style="italic">y</text>
+<polyline class="kurve schwach" points="330,170 329.4,158 328.1,149 325.3,137.3 322.4,128.8 317.5,117.8 313.1,109.9 304.4,97.6 298.4,90.8 292,84.5 287.4,80.6 280.1,75.2 269.9,68.9 261.8,64.9 250.5,60.6 238.9,57.5 227,55.6 218,55 212,55 203,55.6 194,56.9 182.3,59.7 173.8,62.6 162.8,67.5 154.9,71.9 147.4,77 138,84.5 129.5,93 122,102.4 116.9,109.9 113.9,115.1 109.9,123.2 105.6,134.5 102.5,146.1 100.6,158 100,167 100,173 100.6,182 101.9,191 104.7,202.7 107.6,211.2 112.5,222.2 116.9,230.1 122,237.6 129.5,247 138,255.5 147.4,263 154.9,268.1 160.1,271.1 168.2,275.1 179.5,279.4 191.1,282.5 203,284.4 212,285 218,285 227,284.4 236,283.1 247.7,280.3 256.2,277.4 267.2,272.5 275.1,268.1 287.4,259.4 294.2,253.4 300.5,247 304.4,242.4 309.8,235.1 316.1,224.9 320.1,216.8 324.4,205.5 327.5,193.9 329.4,182 330,170"/>
+<rect class="hilfslinie blau" x="118" y="44.7" width="62.1" height="62.1" fill="none"/>
+<polyline class="kurve blau" points="179.5,60.6 169.1,64.5 160.1,68.9 151.5,74.1 142.6,80.6 138,84.5 129.5,93 125.6,97.6 119.1,106.5"/>
+<line class="hilfslinie" x1="188.6" y1="48.1" x2="109.5" y2="103.5"/>
+<line class="kurve kupfer duenn" x1="149" y1="75.8" x2="116.1" y2="28.7" marker-end="url(#pfeil-abb1-k)"/>
+<circle class="punkt" cx="149" cy="75.8" r="3.5"/>
+<text class="kupfer" x="110.1" y="24.7" text-anchor="end">∇f</text>
+<text class="blau klein" x="118" y="122.8" text-anchor="start">Graph y = g(x)</text>
+<rect class="hilfslinie kupfer" x="298.9" y="138.9" width="62.1" height="62.1" fill="none"/>
+<polyline class="kurve kupfer" points="330,170 329.6,160 328.9,154 327.1,144.1 325.8,139.3"/>
+<polyline class="kurve kupfer" points="330,170 329.6,180 328.9,186 327.1,195.9 325.8,200.7"/>
+<line class="hilfslinie" x1="330" y1="121.7" x2="330" y2="218.3"/>
+<line class="kurve kupfer duenn" x1="330" y1="170" x2="387.5" y2="170" marker-end="url(#pfeil-abb1-k)"/>
+<circle class="punkt" cx="330" cy="170" r="3.5"/>
+<text class="kupfer" x="385.5" y="162" text-anchor="end">∇f</text>
+<text class="kupfer klein" x="298.9" y="116.9" text-anchor="start">zwei Punkte je x,</text>
+<text class="kupfer klein" x="298.9" y="130.9" text-anchor="start">senkrechte Tangente</text>
+<text class="klein" x="220.8" y="307" text-anchor="start">x² + y² = 1</text>
+</svg>
+            <figcaption>Abb. 1: Der Einheitskreis als Lösungsmenge von
+              $x^2 + y^2 = 1$. Im linken Fenster ist das Kurvenstück (blau) ein
+              Graph $y = g(x)$, zu jedem $x$ gehört genau ein Punkt. Im rechten
+              Fenster gehören zu jedem $x$ zwei Punkte (rot), die Tangente steht
+              senkrecht. Die Pfeile zeigen den Gradienten von
+              $f(x, y) = x^2 + y^2$: Rechts hat er keinen Anteil in
+              $y$-Richtung.</figcaption>
+          </figure>
+
+          <p>Der Satz über implizite Funktionen macht daraus eine Regel für jede
+            glatte Gleichung $f(x, y) = 0$. Kennt man einen Punkt, der sie
+            erfüllt, und ändert sich $f$ dort, wenn man $y$ ein wenig verschiebt,
+            dann gibt es in der Nähe zu jedem $x$ genau ein passendes $y$, und es
+            hängt glatt von $x$ ab. Die Bedingung leuchtet ein: Würde $f$ auf eine
+            Änderung von $y$ nicht reagieren, könnte $y$ eine Änderung von $x$
+            nicht ausgleichen. Beim Kreis ist die Ableitung nach $y$ gleich $2y$,
+            null genau bei senkrechter Tangente.</p>
+
+          <p>Die Steigung der unbekannten Funktion bekommt man dabei geschenkt.
+            Wer auf der Kurve entlangläuft, ändert den Wert von $f$ nicht, also
+            heben sich die Änderungen durch $x$ und durch $y$ gerade auf. Beim
+            Van-der-Waals-Gas ist es genauso: Die Ausdehnung beim Erwärmen ist ein
+            Verhältnis zweier Ableitungen des Drucks, und die liest man direkt aus
+            der Gleichung ab (Beispiel&nbsp;1). Mit mehreren Gleichungen geht es
+            ebenso, wenn die Ableitungen nach den Unbekannten eine umkehrbare
+            Matrix bilden.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ g'(x) = -\frac{\partial_x f(x, g(x))}{\partial_y f(x, g(x))} $$
+              <p><strong>Implizites Ableiten.</strong> Die Steigung der Kurve
+                $f(x, y) = 0$ folgt aus den partiellen Ableitungen von $f$, ohne
+                dass man nach $y$ auflöst. Der Nenner darf nicht null sein.</p>
+            </div>
+            <div class="formel-zeile">
+              $$ Dg(x) = -\bigl(D_y f(x, g(x))\bigr)^{-1} D_x f(x, g(x)) $$
+              <p><strong>Satz über implizite Funktionen.</strong> Dieselbe Regel
+                für mehrere Gleichungen und Unbekannte: Statt durch eine Zahl
+                teilt man durch eine Matrix, also muss sie umkehrbar sein.</p>
+            </div>
+          </div>
+
+          <h2 id="hoehenlinien">Höhenlinien und wo sie sich kreuzen</h2>
+
+          <p>Jede Gleichung $f(x, y) = c$ beschreibt eine Höhenlinie der
+            Landschaft $f$. Nach dem Satz ist sie in der Nähe jedes Punktes, an
+            dem der <a href="mehrdim-ableitung.html#gradient">Gradient</a> von
+            $f$ nicht null ist, eine glatte Linie. Schiefgehen kann es nur an
+            Gipfeln, Mulden und Pässen: In einer Mulde schrumpft die Höhenlinie
+            auf einen Punkt, an einem Pass kreuzen sich zwei Äste.</p>
+
+          <p>In der Physik begegnen dir solche Linien im
+            <a href="../mechanik/hamilton.html#phasenraum">Phasenraum</a>. Ein
+            Teilchen in einer Doppelmulde (zwei Täler, dazwischen ein Buckel)
+            behält seine Energie und läuft deshalb in der Ebene aus Ort und Impuls
+            auf einer Höhenlinie der Energie. Bei kleiner Energie pendelt es in
+            einem Tal, bei großer über beide hinweg. Bei der Energie des Buckels
+            wird die Höhenlinie zu einer Acht, die sich im wackligen Gleichgewicht
+            kreuzt, der <strong>Separatrix</strong>. Im Modell wanderst du mit
+            einem Punkt über solche Höhenlinien.</p>
+
+          <figure class="interaktiv" data-modell="aufloesung">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Höhenlinien der Energie $f(x, p) = p^2 + (x^2 - 1)^2$
+              eines Teilchens in einer Doppelmulde, mit Ort $x$ und Impuls $p$.
+              Wähle eine Energie und verschiebe den Punkt mit dem Regler. Das blaue
+              Stück ist der größte Bogen um den Punkt, der ein Graph $p = g(x)$
+              ist; darunter sein Definitionsbereich auf der $x$-Achse. Er endet
+              dort, wo die Tangente senkrecht steht oder die Kurve sich
+              kreuzt.</figcaption>
+          </figure>
+
+          <h2 id="umkehren">Umkehren im Kleinen</h2>
+
+          <p>Eine verwandte Frage stellt sich beim Wechsel der Koordinaten:
+            Polarkoordinaten machen aus Abstand $r$ und Winkel $\varphi$ einen
+            Punkt der Ebene, und man will zu jedem Punkt $r$ und $\varphi$
+            zurückgewinnen. In einer Variablen lässt sich eine Funktion, deren
+            Ableitung nirgends null ist,
+            <a href="ableitung.html#umkehrfunktion">umkehren</a>.
+            Der <strong>Umkehrsatz</strong> überträgt das auf mehrere Variablen. Die
+            Rolle der Ableitung übernimmt die
+            <a href="mehrdim-ableitung.html#total">Jacobi-Matrix</a>, die beste
+            lineare Näherung der Abbildung. Ist diese Näherung umkehrbar, ihre
+            Determinante also nicht null, dann ist die Abbildung selbst in der
+            Nähe des Punktes umkehrbar, und die Umkehrung ist wieder glatt.</p>
+
+          <p>Der Satz ist ausdrücklich lokal, und das ist keine Spitzfindigkeit.
+            Bei Polarkoordinaten ist die Determinante gleich $r$, für $r \gt 0$
+            also nie null. Trotzdem gehören die Winkel $\varphi$ und
+            $\varphi + 2\pi$ zum selben Punkt: Im Kleinen ist die Abbildung
+            umkehrbar, im Großen nicht, denn in der Ebene kann man im Kreis laufen.
+            Im Ursprung ist $r = 0$, und dort hat der Winkel keinen Sinn.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \begin{gathered} \det Df(x_0) \ne 0 \\ \Longrightarrow\quad D\bigl(f^{-1}\bigr)(y_0) = \bigl(Df(x_0)\bigr)^{-1} \end{gathered} $$
+              <p><strong>Umkehrsatz.</strong> Ist die Jacobi-Matrix im Punkt
+                umkehrbar, besitzt $f$ in der Nähe eine glatte Umkehrung, und deren
+                Ableitung ist die inverse Matrix.</p>
+            </div>
+          </div>
+
+          <p>Beide Sätze sagen im Grunde dasselbe: Was die lineare Näherung kann,
+            kann die Funktion in der Nähe des Punktes auch. Bewiesen wird das mit
+            dem <a href="metrische-raeume.html#fixpunktsatz">Banachschen
+            Fixpunktsatz</a>.</p>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Thermodynamik:</strong> Aus Zustandsgleichungen folgen
+                Größen wie der Ausdehnungskoeffizient durch implizites Ableiten
+                (<a href="../thermodynamik/reale-gase.html">reale Gase</a>,
+                <a href="../thermodynamik/potentiale.html">thermodynamische
+                Potentiale</a>).</li>
+              <li><strong>Mechanik mit Zwang:</strong> Unabhängige
+                Zwangsbedingungen lassen sich lokal nach einigen Koordinaten
+                auflösen, die übrigen sind die Freiheitsgrade
+                (<a href="../mechanik/lagrange.html#zwangsbedingungen">generalisierte
+                Koordinaten</a>).</li>
+              <li><strong>Hamiltonsche Mechanik:</strong> Der Wechsel von den
+                Geschwindigkeiten zu den Impulsen ist eine Umkehrung im Sinne des
+                Umkehrsatzes
+                (<a href="../mechanik/hamilton.html#legendre">Legendre-Transformation</a>).</li>
+              <li><strong>Himmelsmechanik:</strong> Die Kepler-Gleichung gibt die
+                Lage eines Planeten nur implizit an
+                (<a href="../mechanik/kepler.html">Planetenbewegung</a>,
+                Beispiel&nbsp;2).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>Eine Gleichung zwischen mehreren Größen legt eine von ihnen in der
+              Nähe einer bekannten Lösung als glatte Funktion der übrigen fest,
+              wenn die Gleichung dort auf Änderungen dieser Größe reagiert. Die
+              Ableitungen der Lösung erhält man, ohne aufzulösen. Ebenso ist eine Abbildung in der Nähe eines Punktes umkehrbar, wenn
+              ihre lineare Näherung dort umkehrbar ist. Beide Aussagen gelten nur
+              lokal.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>Diese Seite baut auf
+            <a href="mehrdim-ableitung.html">Differentialrechnung im Rⁿ</a>
+            (Jacobi-Matrix, Kettenregel, Schrankensatz) und auf dem
+            <a href="metrische-raeume.html#fixpunktsatz">Banachschen
+            Fixpunktsatz</a> auf. Durchgehend sind die Definitionsmengen offen und
+            die Funktionen stetig differenzierbar ($C^1$).</p>
+
+          <h2 id="gleichungssysteme">Nichtlineare Gleichungssysteme</h2>
+
+          <p>Gesucht sind Lösungen von $f(x) = b$ mit $f\colon G \to \mathbb R^p$,
+            $G \subseteq \mathbb R^d$. Im linearen Fall $f(x) = Ax$ ist alles
+            bekannt: Für $p \gt d$ ist das System überbestimmt und meist
+            unlösbar; für $p = d$ und invertierbares $A$ gibt es genau eine Lösung;
+            für $p \lt d$ ist die Lösungsmenge, falls nicht leer, ein affiner
+            Unterraum der Dimension $d - p$, wenn $A$ vollen Rang hat. Für
+            nichtlineare $f$ gibt es kein allgemeines Lösungsverfahren. Man kann
+            aber die Struktur der Lösungsmenge nahe einer bekannten Lösung
+            beschreiben, und zwar durch die Linearisierung $Df$. Der Umkehrsatz
+            behandelt den Fall $p = d$, der Satz über implizite Funktionen den Fall
+            $p \lt d$. (Systeme mit $p = d$ heißen oft „quadratisch“, wie die
+            Matrix; gemeint sind nicht Gleichungen zweiten Grades.)</p>
+
+          <h2 id="diffeomorphismus">Diffeomorphismen</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>Seien $G \subseteq \mathbb R^d$ und $H \subseteq \mathbb R^p$ offen.
+              Eine Abbildung $f\colon G \to H$ heißt
+              <strong>Diffeomorphismus</strong>, wenn sie bijektiv und stetig
+              differenzierbar ist und auch $f^{-1}\colon H \to G$ stetig
+              differenzierbar ist.</p>
+          </div>
+
+          <p>Die Differenzierbarkeit der Umkehrung folgt nicht von selbst:
+            $f(x) = x^3$ ist bijektiv von $\mathbb R$ nach $\mathbb R$ und glatt,
+            aber $f^{-1}(y) = \sqrt[3]{y}$ hat in $0$ eine senkrechte Tangente. Der
+            Grund ist $f'(0) = 0$, und das ist bereits das ganze Hindernis:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Ableitung eines Diffeomorphismus)</span>
+            <p>Ist $f\colon G \to H$ ein Diffeomorphismus, so ist $d = p$, die
+              Jacobi-Matrix $Df(x)$ ist für alle $x \in G$ invertierbar, und
+              $$ D\bigl(f^{-1}\bigr)\bigl(f(x)\bigr) = \bigl(Df(x)\bigr)^{-1} . $$</p>
+          </div>
+
+          <p>Beweis: Die <a href="mehrdim-ableitung.html#kettenregel">Kettenregel</a>
+            auf $f^{-1} \circ f = \mathrm{id}_G$ und $f \circ f^{-1} = \mathrm{id}_H$
+            angewandt gibt $D(f^{-1})(f(x))\,Df(x) = I_d$ und
+            $Df(x)\,D(f^{-1})(f(x)) = I_p$. Die $p \times d$-Matrix $Df(x)$ hat
+            also eine Links- und eine Rechtsinverse; das geht nur für $d = p$, und
+            dann ist sie invertierbar.</p>
+
+          <p>In einer Variablen gilt auch die Umkehrung: Ist $f'$ auf einem
+            Intervall nirgends null, ist $f$ streng monoton und ein
+            Diffeomorphismus auf sein Bild. In mehreren Variablen ist
+            $\det Df(x) \ne 0$ für alle $x$ nur noch notwendig. Das Standardbeispiel
+            sind die <strong>Polarkoordinaten</strong>
+            $$ \Phi(r, \varphi) = \begin{pmatrix} r\cos\varphi \\ r\sin\varphi \end{pmatrix}, \qquad D\Phi(r, \varphi) = \begin{pmatrix} \cos\varphi &amp; -r\sin\varphi \\ \sin\varphi &amp; r\cos\varphi \end{pmatrix}, \qquad \det D\Phi = r $$
+            auf $(0, \infty) \times \mathbb R$. Die Determinante ist überall
+            positiv, und doch ist $\Phi(r, \varphi) = \Phi(r, \varphi + 2\pi)$.
+            Schränkt man den Winkel auf $(-\pi, \pi)$ ein, wird $\Phi$ ein
+            Diffeomorphismus auf die längs der negativen $x$-Achse aufgeschlitzte
+            Ebene $\mathbb R^2 \setminus \{(x, 0) : x \le 0\}$ (Abb. 2). Die
+            Umkehrung lautet dort
+            $$ r = \sqrt{x^2 + y^2}, \qquad \varphi = 2\arctan\frac{y}{x + r} , $$
+            denn $\tan(\varphi/2) = \sin\varphi/(1 + \cos\varphi) = y/(x + r)$,
+            und der Nenner $x + r$ verschwindet genau auf dem Schlitz.</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+<svg class="abb" viewBox="0 0 250 300" role="img" aria-label="Rechteck der Polarkoordinaten: waagerecht der Abstand r von 0 bis 2, senkrecht der Winkel von minus pi bis pi, mit Gitterlinien; oberer und unterer Rand rot, ein Kästchen blau gefüllt.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line class="kurve schwach" x1="94.5" y1="24" x2="94.5" y2="274"/>
+<line class="kurve schwach" x1="137" y1="24" x2="137" y2="274"/>
+<line class="kurve schwach" x1="179.5" y1="24" x2="179.5" y2="274"/>
+<line class="kurve schwach" x1="52" y1="242.8" x2="222" y2="242.8"/>
+<line class="kurve schwach" x1="52" y1="211.5" x2="222" y2="211.5"/>
+<line class="kurve schwach" x1="52" y1="180.2" x2="222" y2="180.2"/>
+<line class="kurve schwach" x1="52" y1="149" x2="222" y2="149"/>
+<line class="kurve schwach" x1="52" y1="117.8" x2="222" y2="117.8"/>
+<line class="kurve schwach" x1="52" y1="86.5" x2="222" y2="86.5"/>
+<line class="kurve schwach" x1="52" y1="55.2" x2="222" y2="55.2"/>
+<rect class="flaeche" x="158.2" y="86.5" width="21.2" height="31.2"/>
+<rect class="kurve blau duenn" x="158.2" y="86.5" width="21.2" height="31.2"/>
+<line class="kurve kupfer" x1="52" y1="24" x2="222" y2="24"/>
+<line class="kurve kupfer" x1="52" y1="274" x2="222" y2="274"/>
+<line class="hilfslinie" x1="52" y1="24" x2="52" y2="274"/>
+<line class="kurve" x1="222" y1="24" x2="222" y2="274" stroke-width="1.3"/>
+<path class="achse" d="M52 149L240 149" marker-end="url(#pfeil-abb2)"/>
+<text x="240" y="166" text-anchor="end" font-style="italic">r</text>
+<text class="kupfer" x="44" y="28" text-anchor="end">π</text>
+<text class="kupfer" x="44" y="278" text-anchor="end">−π</text>
+<text x="44" y="153" text-anchor="end">0</text>
+<text class="klein" x="44" y="90.5" text-anchor="end">π/2</text>
+<text class="klein" x="44" y="215.5" text-anchor="end">−π/2</text>
+<text x="22" y="122.8" text-anchor="middle" font-style="italic">φ</text>
+<text class="klein" x="222" y="292" text-anchor="middle">2</text>
+<text class="klein" x="137" y="292" text-anchor="middle">1</text>
+<text class="klein" x="52" y="292" text-anchor="middle">0</text>
+</svg>
+<svg class="abb" viewBox="0 0 300 300" role="img" aria-label="Bild unter den Polarkoordinaten: konzentrische Kreise um den Ursprung und Strahlen; die negative x-Achse ist als roter Schlitz markiert, das blaue Kästchen ist zu einem Ringstück geworden.">
+<defs><marker id="pfeil-abb2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M6.0 150L294.0 150" marker-end="url(#pfeil-abb2b)"/>
+<path class="achse" d="M150 294.0L150 6.0" marker-end="url(#pfeil-abb2b)"/>
+<text x="292" y="167" text-anchor="end" font-style="italic">x</text>
+<text x="158" y="16" text-anchor="start" font-style="italic">y</text>
+<polyline class="kurve schwach" points="118,150 118.6,156.2 120.4,162.2 123.4,167.8 126.5,171.7 131.2,175.9 136.6,179.1 142.5,181.1 148.7,182 153.8,181.8 156.2,181.4 162.2,179.6 167.8,176.6 171.7,173.5 175.9,168.8 179.1,163.4 181.1,157.5 182,151.3 181.8,146.2 181.4,143.8 179.6,137.8 176.6,132.2 173.5,128.3 168.8,124.1 163.4,120.9 157.5,118.9 151.3,118 148.7,118 143.8,118.6 137.8,120.4 132.2,123.4 128.3,126.5 124.1,131.2 120.9,136.6 118.6,143.8 118,150"/>
+<polyline class="kurve schwach" points="86,150 86.4,157.5 87.2,162.5 89.1,169.8 90.9,174.5 93,179.1 96.8,185.6 101.3,191.6 104.7,195.3 108.4,198.7 114.4,203.2 123.2,208.1 130.2,210.9 137.5,212.8 147.5,214 155,213.8 162.5,212.8 167.4,211.6 172.2,210 179.1,207 183.4,204.6 189.6,200.3 195.3,195.3 198.7,191.6 203.2,185.6 208.1,176.8 210.9,169.8 212.8,162.5 214,152.5 213.8,145 212.8,137.5 211.6,132.6 210,127.8 207,120.9 204.6,116.6 200.3,110.4 195.3,104.7 191.6,101.3 185.6,96.8 176.8,91.9 169.8,89.1 162.5,87.2 152.5,86 147.5,86 137.5,87.2 132.6,88.4 127.8,90 120.9,93 116.6,95.4 110.4,99.7 104.7,104.7 101.3,108.4 96.8,114.4 93,120.9 90.9,125.5 89.1,130.2 87.2,137.5 86.4,142.5 86,150"/>
+<polyline class="kurve schwach" points="54,150 54.3,157.5 55.8,168.7 57.6,176.1 61.3,186.7 64.5,193.6 68.1,200.2 74.6,209.4 82.1,217.9 90.6,225.4 99.8,231.9 106.4,235.5 113.3,238.7 120.3,241.3 131.3,244.2 142.5,245.7 150,246 157.5,245.7 168.7,244.2 176.1,242.4 186.7,238.7 193.6,235.5 200.2,231.9 209.4,225.4 217.9,217.9 225.4,209.4 231.9,200.2 235.5,193.6 238.7,186.7 241.3,179.7 244.2,168.7 245.7,157.5 246,150 245.7,142.5 244.2,131.3 241.3,120.3 238.7,113.3 235.5,106.4 231.9,99.8 225.4,90.6 217.9,82.1 209.4,74.6 200.2,68.1 193.6,64.5 186.7,61.3 179.7,58.7 168.7,55.8 157.5,54.3 150,54 142.5,54.3 131.3,55.8 123.9,57.6 113.3,61.3 106.4,64.5 99.8,68.1 90.6,74.6 82.1,82.1 74.6,90.6 68.1,99.8 64.5,106.4 61.3,113.3 58.7,120.3 55.8,131.3 54.3,142.5 54,150"/>
+<polyline class="kurve" points="22,150 22.4,160 24.5,175 26.8,184.7 31.7,199 38.3,212.5 43.6,221.1 49.5,229.2 56,236.9 59.5,240.5 63.1,244 70.8,250.5 78.9,256.4 87.5,261.7 101,268.3 115.3,273.2 125,275.5 135,277.1 150,278 165,277.1 175,275.5 184.7,273.2 199,268.3 212.5,261.7 221.1,256.4 229.2,250.5 236.9,244 240.5,240.5 244,236.9 250.5,229.2 256.4,221.1 261.7,212.5 268.3,199 273.2,184.7 275.5,175 277.1,165 278,150 277.1,135 275.5,125 273.2,115.3 268.3,101 261.7,87.5 256.4,78.9 250.5,70.8 244,63.1 240.5,59.5 236.9,56 229.2,49.5 221.1,43.6 212.5,38.3 199,31.7 184.7,26.8 175,24.5 165,22.9 150,22 140,22.4 125,24.5 115.3,26.8 101,31.7 87.5,38.3 78.9,43.6 70.8,49.5 63.1,56 59.5,59.5 56,63.1 49.5,70.8 43.6,78.9 38.3,87.5 31.7,101 26.8,115.3 24.5,125 22.9,135 22,150" stroke-width="1.3"/>
+<line class="kurve schwach" x1="150" y1="150" x2="59.5" y2="240.5"/>
+<line class="kurve schwach" x1="150" y1="150" x2="150" y2="278"/>
+<line class="kurve schwach" x1="150" y1="150" x2="240.5" y2="240.5"/>
+<line class="kurve schwach" x1="150" y1="150" x2="278" y2="150"/>
+<line class="kurve schwach" x1="150" y1="150" x2="240.5" y2="59.5"/>
+<line class="kurve schwach" x1="150" y1="150" x2="150" y2="22"/>
+<line class="kurve schwach" x1="150" y1="150" x2="59.5" y2="59.5"/>
+<path class="flaeche" d="M206.6 93.4L199.5 87.2L191.8 81.8L183.5 77.3L177.7 74.9L171.7 73L165.6 71.5L156.3 70.2L150 70L150 54L157.5 54.3L168.7 55.8L176.1 57.6L186.7 61.3L193.6 64.5L200.2 68.1L209.4 74.6L217.9 82.1Z"/>
+<path class="kurve blau duenn" d="M206.6 93.4L199.5 87.2L191.8 81.8L183.5 77.3L177.7 74.9L171.7 73L165.6 71.5L156.3 70.2L150 70L150 54L157.5 54.3L168.7 55.8L176.1 57.6L186.7 61.3L193.6 64.5L200.2 68.1L209.4 74.6L217.9 82.1Z"/>
+<line class="kurve kupfer" x1="22" y1="150" x2="150" y2="150" stroke-width="3"/>
+<circle class="punkt" cx="150" cy="150" r="3.5"/>
+<text class="kupfer klein" x="82.8" y="168" text-anchor="middle">Schlitz</text>
+<text class="blau klein halo" x="210.8" y="46.3" text-anchor="start">r Δr Δφ</text>
+</svg>
+</div>
+            <figcaption>Abb. 2: Polarkoordinaten als Abbildung. Links das Rechteck
+              $0 \lt r \le 2$, $-\pi \lt \varphi \lt \pi$ mit einem Gitter, rechts
+              sein Bild: Kreise um den Ursprung und Strahlen. Die Ränder
+              $\varphi = \pm\pi$ werden beide auf den roten Schlitz abgebildet; der
+              Rand $r = 0$, der nicht mehr dazugehört, schrumpft zum Ursprung. Das blaue Kästchen der Größe
+              $\Delta r \times \Delta\varphi$ wird zu einem Ringstück der Fläche
+              etwa $r\,\Delta r\,\Delta\varphi$.</figcaption>
+          </figure>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: das Flächenelement</span>
+            <p>Der Betrag der Jacobi-Determinante misst, wie stark eine Abbildung
+              kleine Flächen streckt. Ein Kästchen $\Delta r \times \Delta\varphi$
+              wird zu einem Ringstück der Fläche $r\,\Delta r\,\Delta\varphi$
+              (Abb. 2). Beim <a href="mehrfachintegrale.html#transformationsformel">Integrieren</a> in Polarkoordinaten wird daraus das
+              Flächenelement $r\,\mathrm dr\,\mathrm d\varphi$, in
+              Kugelkoordinaten entsprechend $r^2\sin\theta$ (Aufgabe&nbsp;3). Die
+              Stellen mit $\det D\Phi = 0$, der Ursprung und die $z$-Achse, sind
+              genau die, an denen die Winkel unbestimmt werden.</p>
+          </div>
+
+          <h2 id="umkehrsatz">Der Umkehrsatz</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Umkehrsatz)</span>
+            <p>Sei $G \subseteq \mathbb R^d$ offen, $f \in C^1(G; \mathbb R^d)$,
+              $x_0 \in G$ und $Df(x_0)$ invertierbar. Dann gibt es offene
+              Umgebungen $U$ von $x_0$ und $V$ von $y_0 = f(x_0)$, so dass
+              $f|_U\colon U \to V$ ein Diffeomorphismus ist. Insbesondere gilt
+              $D(f|_U^{-1})(y) = \bigl(Df(f|_U^{-1}(y))\bigr)^{-1}$ für alle
+              $y \in V$.</p>
+          </div>
+
+          <p>In Worten: Zu jedem $y$ nahe $y_0$ gibt es genau ein $x$ nahe $x_0$
+            mit $f(x) = y$, und es hängt stetig differenzierbar von $y$ ab. Über
+            Lösungen weiter weg sagt der Satz nichts; dass eine Abbildung global
+            umkehrbar ist, ist meist viel schwerer zu zeigen. Für den Beweis
+            braucht man zwei Aussagen über Matrizen, mit einer festen Norm auf
+            $\mathbb R^d$ und der zugehörigen
+            <a href="metrische-raeume.html#lineare-abbildungen">Operatornorm</a>:</p>
+
+          <ul>
+            <li><strong>Neumann-Reihe:</strong> Ist $\|A\| \lt 1$, so ist $I - A$
+              invertierbar mit $(I - A)^{-1} = \sum_{n=0}^\infty A^n$. Die Reihe
+              konvergiert absolut wegen $\|A^n\| \le \|A\|^n$, und
+              $(I - A)\sum_{n=0}^N A^n = I - A^{N+1} \to I$.</li>
+            <li><strong>Inversion ist stetig:</strong> Ist $A$ invertierbar und
+              $\|B - A\| \lt 1/\|A^{-1}\|$, so ist
+              $B = A\bigl(I + A^{-1}(B - A)\bigr)$ nach der Neumann-Reihe
+              invertierbar. Die invertierbaren Matrizen bilden also eine offene
+              Menge, und $A \mapsto A^{-1}$ ist dort stetig.</li>
+          </ul>
+
+          <p>Der Beweis des Umkehrsatzes ist der aufwendigste der Analysis in
+            mehreren Variablen. Seine Idee ist das Newton-Verfahren mit fest
+            gehaltener Ableitung.</p>
+
+          <ol class="herleitung">
+            <li>
+              <p>Normieren. Mit
+                $\tilde f(x) = \bigl(Df(x_0)\bigr)^{-1}\bigl(f(x_0 + x) - f(x_0)\bigr)$
+                gilt $\tilde f(0) = 0$ und $D\tilde f(0) = I$. Ist $\tilde f$ nahe
+                $0$ umkehrbar, so auch $f$ nahe $x_0$. Wir nehmen daher $x_0 = 0$,
+                $f(0) = 0$ und $Df(0) = I$ an.</p>
+            </li>
+            <li>
+              <p>Als Fixpunktproblem schreiben. Für festes $y$ gilt</p>
+              $$ f(x) = y \iff \psi_y(x) = x, \qquad \psi_y(x) = y + x - f(x) . $$
+              <p>Die Ableitung $D\psi_y = I - Df$ hängt nicht von $y$ ab und ist in
+                $0$ gleich null.</p>
+            </li>
+            <li>
+              <p>Kontraktion. Weil $Df$ stetig ist, gibt es $\rho \gt 0$ mit
+                $\|I - Df(x)\| \le \frac12$ auf der abgeschlossenen Kugel
+                $K = \{\|x\| \le 2\rho\}$. Nach dem Schrankensatz ist</p>
+              $$ \|\psi_y(x_1) - \psi_y(x_2)\| \le \tfrac12\,\|x_1 - x_2\| \qquad (x_1, x_2 \in K) . $$
+            </li>
+            <li>
+              <p>Selbstabbildung. Für $\|y\| \lt \rho$ und $x \in K$ ist</p>
+              $$ \|\psi_y(x)\| \le \|\psi_y(x) - \psi_y(0)\| + \|\psi_y(0)\| \le \tfrac12 \cdot 2\rho + \|y\| \lt 2\rho , $$
+              <p>also bildet $\psi_y$ die vollständige Menge $K$ in sich ab.</p>
+            </li>
+            <li>
+              <p>Fixpunktsatz. Zu jedem $y$ mit $\|y\| \lt \rho$ gibt es genau ein
+                $x \in K$ mit $f(x) = y$. Mit $V = \{\|y\| \lt \rho\}$ und
+                $U = f^{-1}(V) \cap \{\|x\| \lt 2\rho\}$ (beide offen) ist
+                $f\colon U \to V$ bijektiv.</p>
+            </li>
+            <li>
+              <p>Die Umkehrung ist Lipschitz-stetig. Für $x_j = f^{-1}(y_j)$ ist
+                $x_1 - x_2 = \psi_0(x_1) - \psi_0(x_2) + (y_1 - y_2)$, also</p>
+              $$ \|x_1 - x_2\| \le \tfrac12\|x_1 - x_2\| + \|y_1 - y_2\| \quad\Longrightarrow\quad \|x_1 - x_2\| \le 2\,\|y_1 - y_2\| . $$
+            </li>
+            <li>
+              <p>Differenzierbarkeit. Auf $U$ ist $Df(x) = I - (I - Df(x))$ nach der
+                Neumann-Reihe invertierbar. Mit $h = f^{-1}(y + k) - f^{-1}(y)$ und
+                dem Rest $f(x + h) - f(x) - Df(x)h = o(\|h\|)$ folgt</p>
+              $$ f^{-1}(y + k) - f^{-1}(y) = \bigl(Df(x)\bigr)^{-1}k + o(\|k\|) , $$
+              <p>weil $\|h\| \le 2\|k\|$. Also ist
+                $D(f^{-1})(y) = \bigl(Df(f^{-1}(y))\bigr)^{-1}$, und das ist als
+                Verkettung stetiger Abbildungen ($f^{-1}$, $Df$, Inversion)
+                stetig.</p>
+            </li>
+          </ol>
+
+          <div class="merkkasten">
+            <span class="titel">Folgerungen</span>
+            <ol type="a">
+              <li>Ist $Df(x)$ für alle $x \in G$ invertierbar, so ist $f(G)$
+                offen.</li>
+              <li>Ist $f$ außerdem injektiv, so ist $f\colon G \to f(G)$ ein
+                Diffeomorphismus.</li>
+            </ol>
+          </div>
+
+          <p>Für (a) ist jeder Bildpunkt $f(x)$ nach dem Umkehrsatz innerer Punkt
+            von $f(G)$. Stetigkeit allein reicht nicht: $x \mapsto x^2$ bildet das
+            offene Intervall $(-1, 1)$ auf $[0, 1)$ ab, und genau in $0$ ist die
+            Ableitung null. Bei (b) verkleben die lokalen Umkehrungen zur globalen,
+            weil es wegen der Injektivität nur eine gibt.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: von Geschwindigkeiten zu Impulsen</span>
+            <p>Die Hamiltonsche Mechanik ersetzt die Geschwindigkeiten $\dot q$
+              durch die Impulse $p = \partial L/\partial\dot q$
+              (<a href="../mechanik/hamilton.html#legendre">Legendre-Transformation</a>).
+              Das geht lokal genau dann, wenn die Jacobi-Matrix dieser Abbildung,
+              die Matrix der zweiten Ableitungen
+              $\partial^2 L/\partial\dot q_j\partial\dot q_k$, invertierbar ist.
+              Für $L = \tfrac12\,\dot q^{\mathsf T}A(q)\,\dot q - V(q)$ mit
+              positiv definiter Massenmatrix $A$ ist sie gleich $A$, und
+              $\dot q = A^{-1}p$. Beim relativistischen Teilchen ist die Abbildung
+              nichtlinear, aber ebenfalls umkehrbar (Aufgabe&nbsp;4).</p>
+          </div>
+
+          <h2 id="implizit">Der Satz über implizite Funktionen</h2>
+
+          <p>Nun sei $p \lt d$, $k = d - p$, und wir schreiben
+            $\mathbb R^d = \mathbb R^k \times \mathbb R^p$ mit Punkten $(x, y)$:
+            $x \in \mathbb R^k$ sind die freien Variablen, $y \in \mathbb R^p$ die,
+            nach denen aufgelöst wird. Ohne Einschränkung ist die rechte Seite
+            null (sonst betrachtet man $f - b$). $D_x f(x, y) \in \mathbb R^{p\times k}$
+            bezeichnet die Matrix der partiellen Ableitungen nach den $x_j$,
+            $D_y f(x, y) \in \mathbb R^{p\times p}$ die nach den $y_j$. Im linearen
+            Fall $f(x, y) = Ax + By$ ist $Ax + By = 0$ genau dann nach $y$
+            auflösbar, wenn $B$ invertierbar ist, und dann ist $y = -B^{-1}Ax$. Der
+            Satz sagt, dass das lokal auch nichtlinear gilt, mit $D_y f$ an Stelle
+            von $B$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (über implizite Funktionen)</span>
+            <p>Sei $G \subseteq \mathbb R^k \times \mathbb R^p$ offen,
+              $f \in C^1(G; \mathbb R^p)$, $(a, b) \in G$ mit $f(a, b) = 0$ und
+              $\det D_y f(a, b) \ne 0$. Dann gibt es offene Umgebungen
+              $U \subseteq \mathbb R^k$ von $a$ und $V \subseteq \mathbb R^p$ von
+              $b$ mit $U \times V \subseteq G$ und genau eine Funktion
+              $g\colon U \to V$ mit</p>
+            $$ f(x, y) = 0 \iff y = g(x) \qquad \text{für alle } x \in U,\ y \in V . $$
+            <p>Es ist $g(a) = b$, $g$ ist stetig differenzierbar, und</p>
+            $$ Dg(x) = -\bigl(D_y f(x, g(x))\bigr)^{-1} D_x f(x, g(x)) . $$
+          </div>
+
+          <ol class="herleitung">
+            <li>
+              <p>Hilfsabbildung. $F\colon G \to \mathbb R^k \times \mathbb R^p$,
+                $F(x, y) = (x, f(x, y))$, hat die Jacobi-Matrix in Blockform</p>
+              $$ DF = \begin{pmatrix} I_k &amp; 0 \\ D_x f &amp; D_y f \end{pmatrix}, \qquad \det DF = \det D_y f . $$
+            </li>
+            <li>
+              <p>Umkehrsatz. $DF(a, b)$ ist invertierbar, also gibt es eine offene
+                Umgebung $W$ von $(a, b)$, auf der $F$ ein Diffeomorphismus auf das
+                offene Bild $F(W)$ ist. Da $F$ die erste Komponente nicht ändert,
+                hat die Umkehrung die Form $F^{-1}(u, w) = (u, h(u, w))$ mit einer
+                $C^1$-Funktion $h$.</p>
+            </li>
+            <li>
+              <p>Umgebungen wählen. Wähle $U$, $V$ offen mit
+                $U \times V \subseteq W$ und verkleinere $U$, bis $(x, 0)$ für alle
+                $x \in U$ im offenen Bild $F(U \times V)$ liegt. Das geht, weil
+                $(a, 0) = F(a, b)$ darin liegt.</p>
+            </li>
+            <li>
+              <p>Auflösen. Für $(x, y) \in U \times V$ gilt</p>
+              $$ f(x, y) = 0 \iff F(x, y) = (x, 0) \iff y = h(x, 0) =: g(x) . $$
+              <p>$g$ ist als Teil von $F^{-1}$ stetig differenzierbar.</p>
+            </li>
+            <li>
+              <p>Ableitung. Die Kettenregel auf $f(x, g(x)) = 0$ ergibt
+                $D_x f + D_y f\,Dg = 0$; Auflösen nach $Dg$ gibt die Formel.</p>
+            </li>
+          </ol>
+
+          <p>Die Funktion $g$ ist meist nicht explizit angebbar, ihre Ableitung
+            im bekannten Punkt aber immer. Ein typisches Beispiel ist die
+            Abhängigkeit der Nullstellen eines Polynoms von seinen Koeffizienten.
+            Ist $t_0$ eine einfache Nullstelle von
+            $f(c, t) = t^n + c_{n-1}t^{n-1} + \dots + c_0$, so ist
+            $\partial_t f = f'(t_0) \ne 0$, und die Nullstelle ist nahe $c$ eine
+            $C^1$-Funktion der Koeffizienten. Bei einer doppelten Nullstelle
+            versagt der Satz zu Recht: Die Nullstellen $\pm\sqrt{c_0}$ von
+            $t^2 - c_0$ laufen für $c_0 \to 0$ zusammen und hängen dort nicht
+            differenzierbar von $c_0$ ab.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Zustandsgleichungen und Eigenwerte</span>
+            <p>Eine Zustandsgleichung $F(p, V, T) = 0$ legt lokal jede Größe als
+              Funktion der beiden anderen fest, solange die zugehörige partielle
+              Ableitung nicht null ist. Mit dem Satz folgt etwa
+              $(\partial V/\partial T)_p = -F_T/F_V$, und das Produkt der drei
+              Ableitungen
+              $(\partial p/\partial V)_T(\partial V/\partial T)_p(\partial T/\partial p)_V$
+              ist immer $-1$ (Aufgabe&nbsp;2). Am kritischen Punkt eines realen
+              Gases ist $(\partial p/\partial V)_T = 0$; dort versagt die Auflösung
+              nach $V$, und Kompressibilität und Ausdehnungskoeffizient werden
+              unendlich (<a href="../thermodynamik/phasenuebergaenge.html">Phasenübergänge</a>).
+              Ebenso hängen einfache Eigenwerte einer Matrix glatt von ihren
+              Einträgen ab, als einfache Nullstellen des charakteristischen
+              Polynoms; darauf beruht die
+              <a href="../quantenphysik/stoerungstheorie.html">Störungstheorie</a>,
+              die bei entarteten Eigenwerten eigens behandelt werden muss.</p>
+          </div>
+
+          <h2 id="niveaumengen">Niveaumengen</h2>
+
+          <p>Für $f\colon G \to \mathbb R^p$ heißt
+            $N_f(c) = \{x \in G : f(x) = c\} = f^{-1}(\{c\})$
+            <strong>Niveaumenge</strong>; für $d = 2$, $p = 1$ ist sie die
+            Höhenlinie zur Höhe $c$. Sie muss keine Linie sein: Ist $f$ konstant
+            gleich $c$, so ist $N_f(c) = G$; die Niveaumenge von
+            $f(x, y) = x^2 - y^2$ zur Höhe $0$ besteht aus den beiden
+            Winkelhalbierenden, die sich im Ursprung kreuzen. In beiden Fällen ist
+            dort $\nabla f = 0$. Das ist kein Zufall: Ist $f(a, b) = c$ und
+            $\partial_y f(a, b) \ne 0$, so ist $N_f(c)$ nahe $(a, b)$ nach dem Satz
+            der Graph einer $C^1$-Funktion $y = g(x)$; ist
+            $\partial_x f(a, b) \ne 0$, einer Funktion $x = g(y)$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Höhenlinien</span>
+            <p>Ist $f \in C^1(G; \mathbb R)$, $G \subseteq \mathbb R^2$, und
+              $\nabla f(x_0) \ne 0$, so ist die Höhenlinie durch $x_0$ nahe $x_0$
+              eine glatte Kurve, und $\nabla f(x_0)$ steht senkrecht auf ihr.</p>
+          </div>
+
+          <p>Senkrecht steht der Gradient, weil für jede Kurve $\gamma$ in der
+            Niveaumenge $f(\gamma(t)) = c$ gilt; Ableiten bei $t = 0$ gibt
+            $\nabla f(x_0) \cdot \gamma'(0) = 0$ (siehe
+            <a href="mehrdim-ableitung.html#gradient">Gradient</a>).</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Bahnen im Phasenraum</span>
+            <p>Bei einer Bewegung in einer Dimension mit
+              $H(x, p) = p^2/(2m) + V(x)$ bleibt $H$ erhalten, die Bahn liegt auf
+              einer Höhenlinie von $H$. Wegen $\nabla H = (V'(x), p/m)$ ist der
+              Gradient nur in den Gleichgewichtslagen null. Alle anderen
+              Höhenlinien sind daher glatte Kurven, und nur die Höhenlinie durch ein
+              instabiles (nicht entartetes) Gleichgewicht kann sich kreuzen: die Separatrix aus dem
+              Modell im Reiter Verstehen (Aufgabe&nbsp;6, und
+              <a href="../mechanik/hamilton.html#fixpunkte">Fixpunkte im
+              Phasenraum</a>).</p>
+          </div>
+
+          <h2 id="untermannigfaltigkeiten">Untermannigfaltigkeiten</h2>
+
+          <p>Die Lösungsmengen guter Gleichungssysteme sind gekrümmte Kurven,
+            Flächen oder höherdimensionale Gebilde, die im Kleinen wie ein Stück
+            $\mathbb R^k$ aussehen. Das fasst der folgende Begriff.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Untermannigfaltigkeit)</span>
+            <p>Sei $k \le d$. Eine nichtleere Menge $M \subseteq \mathbb R^d$ heißt
+              <strong>$k$-dimensionale Untermannigfaltigkeit</strong>, wenn es zu
+              jedem $a \in M$ eine offene Umgebung $U$ von $a$, eine offene Menge
+              $V \subseteq \mathbb R^d$ und einen Diffeomorphismus
+              $\chi\colon U \to V$ gibt mit
+              $$ \chi(M \cap U) = V \cap \bigl(\mathbb R^k \times \{0\}\bigr) . $$</p>
+          </div>
+
+          <p>Salopp: Um jeden Punkt lässt sich $M$ durch eine glatte
+            Koordinatenänderung „glattziehen“ zu einem Stück eines $k$-dimensionalen
+            Unterraums. Für $k = 1$ sind das Kurven ohne Ecken und Kreuzungen, für
+            $k = 2$ Flächen, für $k = d - 1$ Hyperflächen. Jeder Graph einer
+            $C^1$-Funktion $f\colon G \to \mathbb R^m$ ist eine $d$-dimensionale
+            Untermannigfaltigkeit des $\mathbb R^{d+m}$: Der Diffeomorphismus
+            $\chi(x, y) = (x, y - f(x))$ bildet den Graphen auf $G \times \{0\}$
+            ab.</p>
+
+          <p>Ein Punkt $x \in G$ heißt <strong>regulärer Punkt</strong> von
+            $f \in C^1(G; \mathbb R^m)$, wenn $Df(x)$ surjektiv ist, also Rang $m$
+            hat; für $m = 1$ heißt das $\nabla f(x) \ne 0$. Ein Wert $c$ heißt
+            <strong>regulärer Wert</strong>, wenn jeder Punkt der Niveaumenge
+            $f^{-1}(\{c\})$ regulär ist.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (vom regulären Wert)</span>
+            <p>Sei $d \gt m$, $f \in C^1(G; \mathbb R^m)$ und $c \in f(G)$ ein
+              regulärer Wert. Dann ist $M = f^{-1}(\{c\})$ eine
+              $(d - m)$-dimensionale Untermannigfaltigkeit des $\mathbb R^d$.</p>
+          </div>
+
+          <p>Beweisidee: In $a \in M$ hat $Df(a)$ Rang $m$, also $m$ linear
+            unabhängige Spalten. Nennt man die zugehörigen Koordinaten (nach
+            Umnummerieren) $y$ und die übrigen $x$, ist $D_y f(a)$ invertierbar.
+            Nach dem Satz über implizite Funktionen ist $M$ nahe $a$ ein Graph
+            $y = g(x)$, und Graphen sind Untermannigfaltigkeiten. Die
+            Dimensionsformel $d - m$ entspricht genau dem linearen Fall.</p>
+
+          <p>Beispiele: Die Sphäre
+            $S^{d-1} = \{x : \|x\|^2 = 1\}$ ist eine $(d-1)$-dimensionale
+            Untermannigfaltigkeit, denn $\nabla\|x\|^2 = 2x \ne 0$ auf $S^{d-1}$.
+            Ebenso jede Quadrik $Q = \{x : x^{\mathsf T}Ax = 1\}$ mit symmetrischem,
+            invertierbarem $A$, denn $\nabla(x^{\mathsf T}Ax) = 2Ax \ne 0$ für
+            $x \ne 0$. Dazu gehören Ellipsoide und Hyperboloide.</p>
+
+          <p>Ein Vektor $v$ heißt <strong>Tangentialvektor</strong> an $M$ in
+            $x_0$, wenn es eine differenzierbare Kurve
+            $\gamma\colon (-\varepsilon, \varepsilon) \to M$ mit
+            $\gamma(0) = x_0$ und $\gamma'(0) = v$ gibt. Die Menge aller
+            Tangentialvektoren ist der <strong>Tangentialraum</strong>
+            $T_{x_0}M$; für eine $k$-dimensionale Untermannigfaltigkeit ist er ein
+            $k$-dimensionaler Untervektorraum. Sein orthogonales Komplement
+            $N_{x_0}M = (T_{x_0}M)^\perp$ heißt
+            <strong>Normalenraum</strong>.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Tangential- und Normalenraum)</span>
+            <p>Ist $c$ regulärer Wert von $f \in C^1(G; \mathbb R^m)$ und
+              $M = f^{-1}(\{c\})$, so gilt für $x_0 \in M$</p>
+            $$ T_{x_0}M = \ker Df(x_0), \qquad N_{x_0}M = \operatorname{span}\{\nabla f_1(x_0), \dots, \nabla f_m(x_0)\} . $$
+          </div>
+
+          <p>Beweis: Für eine Kurve in $M$ ist $f(\gamma(t)) = c$, Ableiten gibt
+            $Df(x_0)\gamma'(0) = 0$, also $T_{x_0}M \subseteq \ker Df(x_0)$. Beide
+            Räume haben die Dimension $d - m$, also sind sie gleich. Die Zeilen von
+            $Df(x_0)$ sind die Gradienten $\nabla f_j(x_0)$, und der Zeilenraum einer
+            Matrix ist das orthogonale Komplement ihres Kerns.</p>
+
+          <p>Für die Sphäre ist $T_{x_0}S^{d-1} = \{v : x_0 \cdot v = 0\}$ und
+            $N_{x_0}S^{d-1} = \{\lambda x_0\}$, die Normale zeigt radial (Abb. 3).
+            Das Kreuz $\{x^2 = y^2\}$ dagegen ist keine Untermannigfaltigkeit: Die
+            Kurven $t \mapsto (t, t)$ und $t \mapsto (t, -t)$ liegen darin, im
+            Ursprung gäbe es also zwei linear unabhängige Tangentialvektoren, was
+            für eine Kurve nicht sein kann. Zweidimensional ist das Kreuz auch
+            nicht, denn eine zweidimensionale Untermannigfaltigkeit der Ebene ist
+            eine offene Menge. Hier ist $0$ kein regulärer Wert von
+            $x^2 - y^2$, die Nachbarwerte $\pm\frac12$ sind es, und ihre
+            Niveaumengen sind glatte Hyperbeln.</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+<svg class="abb" viewBox="0 0 300 300" role="img" aria-label="Kugel mit Breiten- und Längenkreisen; an einem Punkt auf der Vorderseite liegt eine blau getönte Tangentialebene an, und ein roter Pfeil zeigt senkrecht dazu radial nach außen.">
+<defs><marker id="pfeil-abb3-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<circle class="kurve" cx="150" cy="160" r="100" fill="none" stroke-width="1.5"/>
+<polyline class="kurve schwach" points="175,255.7 184.7,253.5 190.5,251.4"/>
+<polyline class="kurve schwach" points="109.5,251.4 115.3,253.5 122,255.2 128.1,256.3 137.9,257.4 146.5,257.8 157,257.7 165.5,257.1 175,255.7"/>
+<polyline class="kurve schwach" points="193.3,230.7 205.7,228.1 214.4,225.5 220.1,223.3 226.5,220.1 230.3,217.6 232.4,215.8 234.7,213.1"/>
+<polyline class="kurve schwach" points="65.3,213.1 68.6,216.7 72.2,219.3 78.2,222.5 83.7,224.8 94.3,228.1 99.1,229.2 109.3,231.2 117.6,232.4 137.9,234.1 159.1,234.2 173.9,233.3 182.4,232.4 193.3,230.7"/>
+<polyline class="kurve schwach" points="200,186.8 211.6,184.4 221.9,181.5 230.9,178.2 236.6,175.5 241.4,172.6 244,170.6 247,167.5 248.5,165.4 249.5,163.2 250,160"/>
+<polyline class="kurve schwach" points="50.1,161.1 50.5,163.2 51.5,165.4 53.9,168.5 56,170.6 58.6,172.6 63.4,175.5 69.1,178.2 78.1,181.5 88.4,184.4 100,186.8 112.5,188.7 125.8,190 146.5,190.9 163.9,190.6 174.2,190 187.5,188.7 200,186.8"/>
+<polyline class="kurve schwach" points="193.3,135.6 200.9,134.1 214.4,130.4 220.1,128.2 227.8,124.2 232.4,120.7 234.7,118 235.8,116.2 236.6,112.4 236.4,110.6 235.3,107.8"/>
+<polyline class="kurve schwach" points="64.7,107.8 63.6,110.6 63.4,112.4 64.2,116.2 66,118.9 69.7,122.5 73.5,125 79.9,128.2 89.8,131.7 99.1,134.1 109.3,136.1 123.2,137.9 135,138.8 147,139.2 159.1,139.1 173.9,138.2 182.4,137.3 193.3,135.6"/>
+<polyline class="kurve schwach" points="175,91 184.7,88.8 191.5,86.3 195.7,83.9 198.5,81.4 199.5,79.8 200,78.2 199.9,76.6 198.9,74.4 196.4,71.8 191.5,69"/>
+<polyline class="kurve schwach" points="108.5,69 103.6,71.8 101.9,73.4 100.3,76 100,77.1 100.1,78.7 101.9,81.9 104.3,83.9 108.5,86.3 114,88.4 126.5,91.3 132.9,92.2 141.3,92.9 158.7,92.9 167.1,92.2 175,91"/>
+<polyline class="kurve schwach" points="200,186.8 199.5,173.3 198.1,159.5 196.4,149.2 193.3,135.6 190.5,125.7 187.2,116.2 183.5,107.2 178,96.1 173.5,88.6 168.7,81.8 165.5,77.8 162.1,74.2 157,69.5 150,64.9 144.8,62.6 137.9,61.2 132.9,61.5"/>
+<polyline class="kurve schwach" points="168.7,258.2 171.9,257.2 175,255.7 178,253.8 180.8,251.4 183.5,248.6 186,245.3 188.3,241.6 191.5,235.4 195.7,223.1 197.6,214.8 199.5,199.7 200,186.8"/>
+<polyline class="kurve schwach" points="236.6,175.5 235.8,162.1 234,152 232.4,145.3 230.3,138.7 225,125.8 220.1,116.6 214.4,107.8 210.2,102.3 200.9,92.1 195.9,87.5 190.7,83.3 179.6,75.9 173.9,72.8 168,70.2 159.1,67 147,64.4 137.9,63.7 126.1,64.3 120.4,65.3 114.8,66.8 109.3,68.8 104.1,71.2"/>
+<polyline class="kurve schwach" points="198.4,247.5 205.7,242.8 210.2,239.1 214.4,235.1 220.1,228.4 226.5,218.3 230.3,210 232.4,204.1 234,198 235.8,188.5 236.6,175.5"/>
+<polyline class="kurve schwach" points="250,160 249.5,150.1 247.8,140.2 245.1,130.6 241.4,121.3 236.6,112.4 232.9,106.8 226.6,98.9 219.5,91.6 214.3,87.1 203,79.3 193.8,74.5 187.5,71.8 180.9,69.5 174.2,67.7 167.4,66.3 157,65.1 150,64.9 143,65.1 132.6,66.3 125.8,67.7 119.1,69.5 112.5,71.8 106.2,74.5 97,79.3 85.7,87.1 80.5,91.6 73.4,98.9 67.1,106.8 63.4,112.4 58.6,121.3 54.9,130.6 52.2,140.2 50.5,150.1 50.1,156.7"/>
+<polyline class="kurve schwach" points="195.9,71.2 188,67.7 179.6,65.3 173.9,64.3 165,63.7 156,64 150,64.9 140.9,67 132,70.2 126.1,72.8 117.6,77.6 112,81.3 104.1,87.5 99.1,92.1 89.8,102.3 85.6,107.8 78.2,119.6 73.5,129 69.7,138.7 67.6,145.3 65.3,155.3 64.2,162.1 63.4,175.5 63.6,182 64.7,191.7 67.6,204.1 69.7,210 73.5,218.3 78.2,226 83.7,233 87.7,237.2 94.3,242.8 101.6,247.5"/>
+<polyline class="kurve schwach" points="167.1,61.5 162.1,61.2 158.7,61.7 155.2,62.6 151.7,64 148.3,65.9 143,69.5 139.6,72.5 134.5,77.8 129.7,84 126.5,88.6 122,96.1 116.5,107.2 114,113.2 108.5,129 103.6,149.2 101.9,159.5 101.1,166.4 100,183.4 100.1,193.3 101.1,206 102.4,214.8 103.6,220.4 105.9,228.3 108.5,235.4 111.7,241.6 114,245.3 117.9,250.1 122,253.8 126.5,256.5 131.3,258.2"/>
+<polyline class="kurve schwach" points="150,60.1 150,260"/>
+<path class="flaeche" d="M175.8 83.9L232.9 165.9L270.3 137.3L213.3 55.2Z"/>
+<path class="kurve blau duenn" d="M175.8 83.9L232.9 165.9L270.3 137.3L213.3 55.2Z"/>
+<line class="kurve kupfer" x1="223.1" y1="110.6" x2="268.4" y2="79.9" marker-end="url(#pfeil-abb3-k)"/>
+<circle class="punkt" cx="223.1" cy="110.6" r="3.5"/>
+<text class="kupfer" x="276.4" y="83.9" text-anchor="start">∇f(x₀)</text>
+<text x="217.1" y="127.6" text-anchor="end">x₀</text>
+<text class="blau" x="229.5" y="159.1" text-anchor="middle">T</text>
+</svg>
+<svg class="abb" viewBox="0 0 300 300" role="img" aria-label="Höhenlinien von x Quadrat minus y Quadrat: vier blaue Hyperbeläste zu den Höhen plus und minus ein halb, dazwischen das rote Kreuz aus den beiden Winkelhalbierenden zur Höhe null, das sich im Ursprung schneidet.">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M10.5 150L289.5 150" marker-end="url(#pfeil-abb3)"/>
+<path class="achse" d="M150 289.5L150 10.5" marker-end="url(#pfeil-abb3)"/>
+<text x="287.5" y="167" text-anchor="end" font-style="italic">x</text>
+<text x="158" y="20.5" text-anchor="start" font-style="italic">y</text>
+<polyline class="kurve blau" points="274,266 252,242.1 237.7,226 221,205.9 208.9,189.4 201.8,177.7 198.7,171.3 197.1,167.2 194.8,159.4 193.8,150 194.8,140.6 197.1,132.8 198.7,128.7 201.8,122.3 208.9,110.6 221,94.1 237.7,74 252,57.9 274,34"/>
+<polyline class="kurve blau" points="34,26 57.9,48 74,62.3 94.1,79 110.6,91.1 122.3,98.2 128.7,101.3 132.8,102.9 140.6,105.2 150,106.2 159.4,105.2 167.2,102.9 171.3,101.3 177.7,98.2 189.4,91.1 205.9,79 226,62.3 242.1,48 266,26"/>
+<polyline class="kurve blau" points="26,266 48,242.1 62.3,226 79,205.9 91.1,189.4 98.2,177.7 101.3,171.3 102.9,167.2 105.2,159.4 106.2,150 105.2,140.6 102.9,132.8 101.3,128.7 98.2,122.3 91.1,110.6 79,94.1 62.3,74 48,57.9 26,34"/>
+<polyline class="kurve blau" points="34,274 57.9,252 74,237.7 94.1,221 110.6,208.9 122.3,201.8 128.7,198.7 132.8,197.1 140.6,194.8 150,193.8 159.4,194.8 167.2,197.1 171.3,198.7 177.7,201.8 189.4,208.9 205.9,221 226,237.7 242.1,252 266,274"/>
+<line class="kurve kupfer" x1="26" y1="274" x2="274" y2="26"/>
+<line class="kurve kupfer" x1="26" y1="26" x2="274" y2="274"/>
+<circle class="punkt kupfer" cx="150" cy="150" r="4.5"/>
+<text class="blau klein halo" x="270.9" y="111.6" text-anchor="end">f = ½</text>
+<text class="blau klein halo" x="156.2" y="267.8" text-anchor="start">f = −½</text>
+<text class="kupfer klein halo" x="258.5" y="24.8" text-anchor="end">f = 0</text>
+<text class="kupfer klein halo" x="150" y="188.4" text-anchor="middle">∇f = 0</text>
+</svg>
+</div>
+            <figcaption>Abb. 3: Links die Kugel $x^2 + y^2 + z^2 = 1$ mit der
+              Tangentialebene $T_{x_0}M$ in einem Punkt und dem Gradienten
+              $\nabla f(x_0)$ (rot), der den Normalenraum aufspannt. Rechts
+              Niveaumengen von $f(x, y) = x^2 - y^2$: Zu den regulären Werten
+              $\pm\frac12$ gehören glatte Hyperbeln (blau), zum kritischen Wert $0$
+              das Kreuz (rot), das im Ursprung keine Untermannigfaltigkeit
+              ist.</figcaption>
+          </figure>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Zwangsbedingungen</span>
+            <p>Ein Kugelpendel der Länge $\ell$ bewegt sich auf der Sphäre
+              $\{\vec r : |\vec r|^2 = \ell^2\}$. Sein Tangentialraum enthält die
+              erlaubten Geschwindigkeiten und die virtuellen Verrückungen, sein
+              Normalenraum die Richtung der Fadenkraft. Allgemein bilden $N$
+              Teilchen mit $s$ holonomen Zwangsbedingungen $g_j(x) = 0$, deren
+              Gradienten linear unabhängig sind (regulärer Wert!), eine
+              Untermannigfaltigkeit der Dimension $3N - s$ im $\mathbb R^{3N}$. Die
+              generalisierten Koordinaten sind lokale Koordinaten darauf, und nach
+              dem <a href="../mechanik/lagrange.html#dalembert">d'Alembertschen
+              Prinzip</a> liegen die Zwangskräfte im Normalenraum. Das ist
+              derselbe Gedanke wie bei den
+              <a href="extrema.html#lagrange">Lagrange-Multiplikatoren</a>
+              (Aufgabe&nbsp;5).</p>
+          </div>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"p": "Druck", "V": "Volumen", "T": "Temperatur", "n": "Stoffmenge", "R": "Gaskonstante", "a": "Van-der-Waals-Parameter der Anziehung", "b": "Van-der-Waals-Parameter des Eigenvolumens", "α": "Ausdehnungskoeffizient bei konstantem Druck", "T_k": "kritische Temperatur"}'>
+            <h3>Beispiel 1: Wie stark dehnt sich ein reales Gas aus?</h3>
+            <p>Ein Mol Kohlendioxid folgt der Van-der-Waals-Gleichung
+              $p = \frac{nRT}{V - nb} - \frac{an^2}{V^2}$
+              (<a href="../thermodynamik/reale-gase.html">reale Gase</a>). Gesucht
+              ist der Ausdehnungskoeffizient
+              $\alpha = \frac1V\bigl(\frac{\partial V}{\partial T}\bigr)_p$, ohne
+              die Gleichung nach $V$ aufzulösen.</p>
+            <p><strong>Gegeben:</strong> $n = 1\,\mathrm{mol}$,
+              $a = 0{,}3640\,\mathrm{Pa\,m^6/mol^2}$,
+              $b = 4{,}267\cdot 10^{-5}\,\mathrm{m^3/mol}$,
+              $R = 8{,}314\,\mathrm{J/(mol\,K)}$; Zustand
+              $T = 320\,\mathrm K$, $V = 0{,}300\,\mathrm{L} = 3{,}00\cdot 10^{-4}\,\mathrm{m^3}$.
+              <strong>Gesucht:</strong> $p$, $\alpha$ und der Vergleich mit dem
+              idealen Gas.</p>
+            <ol>
+              <li>Druck: $V - nb = 2{,}5733\cdot 10^{-4}\,\mathrm{m^3}$,
+                $p = \frac{8{,}314 \cdot 320}{2{,}5733\cdot 10^{-4}}\,\mathrm{Pa} - \frac{0{,}3640}{(3{,}00\cdot 10^{-4})^2}\,\mathrm{Pa} = 10{,}339\,\mathrm{MPa} - 4{,}044\,\mathrm{MPa} = 6{,}29\,\mathrm{MPa}$.</li>
+              <li>Ansatz: $F(p, V, T) = \frac{nRT}{V - nb} - \frac{an^2}{V^2} - p = 0$.
+                Nach dem Satz über implizite Funktionen ist $V$ lokal eine Funktion
+                von $(p, T)$, wenn $\partial F/\partial V \ne 0$, und
+                $\bigl(\frac{\partial V}{\partial T}\bigr)_p = -\frac{\partial F/\partial T}{\partial F/\partial V}$.</li>
+              <li>Ableitung nach $T$:
+                $\frac{\partial F}{\partial T} = \frac{nR}{V - nb} = \frac{8{,}314\,\mathrm{J/K}}{2{,}5733\cdot 10^{-4}\,\mathrm{m^3}} = 3{,}231\cdot 10^{4}\,\mathrm{Pa/K}$.</li>
+              <li>Ableitung nach $V$:
+                $\frac{\partial F}{\partial V} = -\frac{nRT}{(V - nb)^2} + \frac{2an^2}{V^3} = (-4{,}018 + 2{,}696)\cdot 10^{10}\,\mathrm{Pa/m^3} = -1{,}322\cdot 10^{10}\,\mathrm{Pa/m^3}$.
+                Sie ist nicht null, die Auflösung ist erlaubt.</li>
+              <li>Ergebnis:
+                $\bigl(\frac{\partial V}{\partial T}\bigr)_p = \frac{3{,}231\cdot 10^4}{1{,}322\cdot 10^{10}}\,\mathrm{m^3/K} = 2{,}445\cdot 10^{-6}\,\mathrm{m^3/K}$,
+                also $\alpha = \frac{2{,}445\cdot 10^{-6}}{3{,}00\cdot 10^{-4}}\,\mathrm{K^{-1}} = 8{,}15\cdot 10^{-3}\,\mathrm{K^{-1}}$.</li>
+            </ol>
+            <p>Einheitencheck: $\frac{\mathrm{Pa/K}}{\mathrm{Pa/m^3}} = \mathrm{m^3/K}$,
+              geteilt durch $\mathrm{m^3}$ bleibt $\mathrm{K^{-1}}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Bei $63\,\mathrm{bar}$
+              und $320\,\mathrm K$ dehnt sich das Gas je Kelvin um
+              $0{,}82\,\%$ aus. Ein ideales Gas hätte $\alpha = 1/T = 3{,}13\cdot 10^{-3}\,\mathrm{K^{-1}}$,
+              das reale Gas also das 2,6-Fache. Das passt: Die kritische Temperatur
+              von $\mathrm{CO_2}$ liegt mit
+              $T_\mathrm k = 8a/(27Rb) = 304\,\mathrm K$ knapp darunter, und am
+              kritischen Punkt wird $\partial F/\partial V$ null. Schon in seiner
+              Nähe ist der Nenner klein und die Ausdehnung groß.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"E": "exzentrische Anomalie (Winkel auf der Ellipse)", "M": "mittlere Anomalie (wächst gleichmäßig mit der Zeit)", "e": "Exzentrizität der Bahn", "F": "Funktion der Kepler-Gleichung", "t": "Zeit", "T": "Umlaufzeit"}'>
+            <h3>Beispiel 2: Wie empfindlich ist die Lage Merkurs?</h3>
+            <p>Die Kepler-Gleichung $E - e\sin E = M$ legt die exzentrische Anomalie
+              $E$ nur implizit fest. Auf der Seite über
+              <a href="metrische-raeume.html#fixpunktsatz">metrische Räume</a> wurde
+              sie für Merkur durch Iteration gelöst. Hier geht es darum, wie stark
+              $E$ von der Zeit (über $M$) und von der Exzentrizität $e$
+              abhängt.</p>
+            <p><strong>Gegeben:</strong> $e = 0{,}2056$, $M = \pi/3$, Lösung
+              $E = 1{,}241768$; Umlaufzeit $T = 87{,}97\,\mathrm d$.
+              <strong>Gesucht:</strong> $\partial E/\partial M$,
+              $\partial E/\partial e$, die Änderung von $E$ pro Tag und die
+              Verschiebung bei einem Fehler $\Delta e = 0{,}001$.</p>
+            <ol>
+              <li>Ansatz: $F(M, e, E) = E - e\sin E - M = 0$. Es ist
+                $\partial F/\partial E = 1 - e\cos E \ge 1 - e \gt 0$ für jedes
+                $E$, die Gleichung ist also überall nach $E$ auflösbar, und wegen
+                der strengen Monotonie in $E$ sogar global.</li>
+              <li>Im Punkt: $1 - e\cos E = 1 - 0{,}2056 \cdot \cos(1{,}241768) = 1 - 0{,}2056 \cdot 0{,}3231 = 0{,}93357$.</li>
+              <li>Implizit ableiten:
+                $\frac{\partial E}{\partial M} = -\frac{\partial F/\partial M}{\partial F/\partial E} = \frac{1}{1 - e\cos E} = 1{,}0712$
+                und
+                $\frac{\partial E}{\partial e} = -\frac{\partial F/\partial e}{\partial F/\partial E} = \frac{\sin E}{1 - e\cos E} = \frac{0{,}9464}{0{,}93357} = 1{,}0137$.</li>
+              <li>Pro Tag: $M = 2\pi t/T$, also
+                $\frac{\mathrm dE}{\mathrm dt} = \frac{2\pi}{T}\cdot 1{,}0712 = \frac{2\pi}{87{,}97\,\mathrm d}\cdot 1{,}0712 = 0{,}0765\,\mathrm{rad/d} = 4{,}38^\circ/\mathrm d$.</li>
+              <li>Fehler: $\Delta E \approx 1{,}0137 \cdot 0{,}001 = 1{,}01\cdot 10^{-3}\,\mathrm{rad} = 0{,}058^\circ$.</li>
+            </ol>
+            <p>Einheitencheck: $E$ und $M$ sind Winkel im Bogenmaß, $e$ ist
+              dimensionslos; $\mathrm dE/\mathrm dt$ hat die Einheit
+              $\mathrm{rad}$ pro Zeit.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> An dieser Stelle der Bahn
+              wächst $E$ um $4{,}38^\circ$ pro Tag, $7\,\%$ schneller als der
+              Mittelwert $360^\circ/87{,}97\,\mathrm d = 4{,}09^\circ/\mathrm d$, weil
+              Merkur noch nahe am sonnennächsten Punkt ist. Ein Fehler von $0{,}001$ in der
+              Exzentrizität verschiebt $E$ um etwa $0{,}06^\circ$. Eine Probe:
+              Iteriert man die Kepler-Gleichung mit $e = 0{,}2066$ neu, erhält man
+              $E = 1{,}242782$, also $\Delta E = 1{,}014\cdot 10^{-3}$, wie
+              vorhergesagt.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"f_1": "Kugelgleichung", "f_2": "Ebenengleichung", "g": "Auflösung (y, z) = g(x)", "x": "freie Koordinate", "y": "aufzulösende Koordinate", "z": "aufzulösende Koordinate", "v": "Tangentenvektor"}'>
+            <h3>Beispiel 3: Ein Kreis im Raum, Stück für Stück</h3>
+            <p>Die Kugel $x^2 + y^2 + z^2 = 9$ und die Ebene $x + y + z = 1$
+              schneiden sich in einem Kreis. Gesucht ist, nahe dem Punkt
+              $(2, 1, -2)$, die Auflösung $(y, z) = g(x)$ und ihre Ableitung, und wo
+              diese Auflösung unmöglich ist.</p>
+            <p><strong>Gegeben:</strong>
+              $f(x, y, z) = \begin{pmatrix} x^2 + y^2 + z^2 - 9 \\ x + y + z - 1 \end{pmatrix}$,
+              Punkt $(2, 1, -2)$.
+              <strong>Gesucht:</strong> $g'(2)$, Probe, und die Punkte, an denen
+              $D_{(y,z)}f$ singulär ist.</p>
+            <ol>
+              <li>Probe des Punkts: $4 + 1 + 4 = 9$ und $2 + 1 - 2 = 1$.</li>
+              <li>Ableitungen:
+                $D_{(y,z)}f = \begin{pmatrix} 2y &amp; 2z \\ 1 &amp; 1 \end{pmatrix} = \begin{pmatrix} 2 &amp; -4 \\ 1 &amp; 1 \end{pmatrix}$
+                mit Determinante $2y - 2z = 6 \ne 0$, und
+                $D_x f = \begin{pmatrix} 2x \\ 1 \end{pmatrix} = \begin{pmatrix} 4 \\ 1 \end{pmatrix}$.</li>
+              <li>Formel:
+                $g'(2) = -\frac16\begin{pmatrix} 1 &amp; 4 \\ -1 &amp; 2 \end{pmatrix}\begin{pmatrix} 4 \\ 1 \end{pmatrix} = -\frac16\begin{pmatrix} 8 \\ -2 \end{pmatrix} = \begin{pmatrix} -4/3 \\ 1/3 \end{pmatrix}$.</li>
+              <li>Probe: Der Tangentenvektor $v = (1, -\tfrac43, \tfrac13)$ steht
+                senkrecht auf beiden Gradienten:
+                $(2, 1, -2) \cdot v = 2 - \tfrac43 - \tfrac23 = 0$ und
+                $(1, 1, 1) \cdot v = 0$.</li>
+              <li>Singuläre Stellen: $2y - 2z = 0$, also $y = z$. Mit der Ebene ist
+                $x = 1 - 2y$, mit der Kugel $3y^2 - 2y - 4 = 0$, also
+                $y = \frac{1 \mp\sqrt{13}}{3}$ und $x = \frac{1 \pm 2\sqrt{13}}{3}$:
+                $x = 2{,}737$ und $x = -2{,}070$.</li>
+            </ol>
+            <p>Einheitencheck: entfällt, rein mathematisch; $g'$ ist ein Vektor
+              aus zwei dimensionslosen Steigungen.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Nahe $(2, 1, -2)$ ist
+              der Kreis der Graph $x \mapsto (y, z)$ mit Steigung
+              $(-\tfrac43, \tfrac13)$. Die beiden singulären Stellen sind genau der
+              größte und der kleinste Wert von $x$ auf dem Kreis. Dort läuft der
+              Kreis quer zur $x$-Richtung, und zu einem $x$ gehören auf beiden
+              Seiten zwei Punkte. Zur Kontrolle: Der Kreis hat den Mittelpunkt
+              $(\tfrac13, \tfrac13, \tfrac13)$ und den Radius
+              $\sqrt{9 - \tfrac13} = 2{,}944$, also ist
+              $x_\text{max} = \tfrac13 + 2{,}944\sqrt{2/3} = 2{,}737$. Dass
+              Extremstellen gerade die Punkte sind, an denen die Auflösung versagt,
+              ist der Kern der
+              <a href="extrema.html#lagrange">Lagrange-Methode</a>.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Alle Funktionen sind stetig differenzierbar. „Lokal auflösbar“ heißt:
+            in einer Umgebung des Punktes als Graph einer $C^1$-Funktion
+            darstellbar.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Betrachte die Kurve $x^2 + xy + y^2 = 3$ (eine gedrehte
+              Ellipse).</p>
+            <ol type="a">
+              <li>Zeige, dass sie nahe $(1, 1)$ als $y = g(x)$ geschrieben werden
+                kann, und bestimme $g'(1)$ und die Tangente.</li>
+              <li>In welchen Punkten der Kurve ist die Auflösung nach $y$ nicht
+                möglich? Kann man dort nach $x$ auflösen?</li>
+              <li>Berechne $g''(1)$ durch zweimaliges Ableiten der Gleichung.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$f(x, y) = x^2 + xy + y^2 - 3$, $f(1, 1) = 0$,
+                  $\partial_y f = x + 2y = 3 \ne 0$. Also
+                  $g'(1) = -\frac{2x + y}{x + 2y} = -\frac33 = -1$, Tangente
+                  $y = 2 - x$.</li>
+                <li>$\partial_y f = x + 2y = 0$ gibt $x = -2y$, eingesetzt
+                  $4y^2 - 2y^2 + y^2 = 3y^2 = 3$: die Punkte $(-2, 1)$ und
+                  $(2, -1)$. Dort ist $\partial_x f = 2x + y = \mp 3 \ne 0$, die
+                  Kurve ist nach $x$ auflösbar und hat eine senkrechte
+                  Tangente.</li>
+                <li>Ableiten von $2x + y + xy' + 2yy' = 0$ nach $x$:
+                  $2 + 2y' + 2y'^2 + (x + 2y)y'' = 0$. In $(1, 1)$ mit $y' = -1$:
+                  $2 - 2 + 2 + 3y'' = 0$, also $g''(1) = -\frac23$. Negativ, wie es
+                  für den oberen rechten Rand einer Ellipse sein muss.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"p": "Druck", "V": "Volumen", "T": "Temperatur", "n": "Stoffmenge", "R": "Gaskonstante", "F": "Zustandsfunktion F(p, V, T)", "α": "Ausdehnungskoeffizient", "κ_T": "isotherme Kompressibilität"}'>
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Für Zustandsgleichungen gilt die Regel
+              $\bigl(\frac{\partial p}{\partial V}\bigr)_T\bigl(\frac{\partial V}{\partial T}\bigr)_p\bigl(\frac{\partial T}{\partial p}\bigr)_V = -1$.</p>
+            <ol type="a">
+              <li>Prüfe sie für das ideale Gas $pV = nRT$, indem du jede Größe
+                explizit auflöst.</li>
+              <li>Beweise sie für eine beliebige Gleichung $F(p, V, T) = 0$ mit
+                $F_p, F_V, F_T \ne 0$ mit dem Satz über implizite Funktionen.</li>
+              <li>Aus der Regel folgt
+                $\bigl(\frac{\partial p}{\partial T}\bigr)_V = \alpha/\kappa_T$ mit
+                $\alpha = \frac1V\bigl(\frac{\partial V}{\partial T}\bigr)_p$ und
+                $\kappa_T = -\frac1V\bigl(\frac{\partial V}{\partial p}\bigr)_T$.
+                Um wie viel steigt der Druck in einer verschlossenen Flasche Luft
+                (ideales Gas, $1\,\mathrm{bar}$, $20\,{}^\circ\mathrm C$) je Kelvin
+                Erwärmung?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\bigl(\frac{\partial p}{\partial V}\bigr)_T = -\frac{nRT}{V^2} = -\frac pV$,
+                  $\bigl(\frac{\partial V}{\partial T}\bigr)_p = \frac{nR}{p} = \frac VT$,
+                  $\bigl(\frac{\partial T}{\partial p}\bigr)_V = \frac{V}{nR} = \frac Tp$;
+                  Produkt $-\frac pV\cdot\frac VT\cdot\frac Tp = -1$.</li>
+                <li>Implizit abgeleitet ist
+                  $\bigl(\frac{\partial p}{\partial V}\bigr)_T = -\frac{F_V}{F_p}$,
+                  $\bigl(\frac{\partial V}{\partial T}\bigr)_p = -\frac{F_T}{F_V}$,
+                  $\bigl(\frac{\partial T}{\partial p}\bigr)_V = -\frac{F_p}{F_T}$.
+                  Das Produkt ist $(-1)^3\,\frac{F_V F_T F_p}{F_p F_V F_T} = -1$.
+                  Das Minuszeichen ist kein Rechenfehler: Partielle Ableitungen bei
+                  verschiedenen festgehaltenen Größen sind keine Brüche, die man
+                  kürzen darf.</li>
+                <li>Aus der Regel:
+                  $\bigl(\frac{\partial p}{\partial T}\bigr)_V = -\bigl(\frac{\partial V}{\partial T}\bigr)_p\big/\bigl(\frac{\partial V}{\partial p}\bigr)_T = \alpha/\kappa_T$.
+                  Ideales Gas: $\alpha = 1/T$, $\kappa_T = 1/p$, also
+                  $\bigl(\frac{\partial p}{\partial T}\bigr)_V = p/T = 10^5\,\mathrm{Pa}/293{,}15\,\mathrm K = 341\,\mathrm{Pa/K}$,
+                  also $3{,}4\,\mathrm{mbar}$ je Kelvin.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"r": "Abstand vom Ursprung", "θ": "Winkel zur z-Achse", "φ": "Azimutwinkel", "Φ": "Kugelkoordinaten-Abbildung"}'>
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Kugelkoordinaten:
+              $\Phi(r, \theta, \varphi) = (r\sin\theta\cos\varphi,\ r\sin\theta\sin\varphi,\ r\cos\theta)$.</p>
+            <ol type="a">
+              <li>Berechne $\det D\Phi$.</li>
+              <li>In welchen Punkten ist $\Phi$ nicht lokal umkehrbar? Was ist dort
+                anschaulich los?</li>
+              <li>Bestimme im Punkt $r = 2$, $\theta = \pi/3$, $\varphi = \pi/2$ mit
+                dem Umkehrsatz die partiellen Ableitungen von $r$ und $\theta$ nach
+                $y$ und vergleiche mit den expliziten Formeln
+                $r = \sqrt{x^2 + y^2 + z^2}$, $\theta = \arccos(z/r)$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$$ D\Phi = \begin{pmatrix} \sin\theta\cos\varphi &amp; r\cos\theta\cos\varphi &amp; -r\sin\theta\sin\varphi \\ \sin\theta\sin\varphi &amp; r\cos\theta\sin\varphi &amp; r\sin\theta\cos\varphi \\ \cos\theta &amp; -r\sin\theta &amp; 0 \end{pmatrix} . $$
+                  Entwickeln nach der letzten Zeile:
+                  $\det D\Phi = \cos\theta\cdot r^2\sin\theta\cos\theta + r\sin\theta\cdot r\sin^2\theta = r^2\sin\theta$.</li>
+                <li>Bei $r = 0$ (Ursprung) und $\sin\theta = 0$ (die ganze
+                  $z$-Achse). Dort ist der Azimut $\varphi$ unbestimmt, im Ursprung
+                  auch $\theta$, so wie die geographische Länge am Nordpol keinen
+                  Sinn hat.</li>
+                <li>Der Punkt ist $(x, y, z) = (0, \sqrt3, 1)$. Mit
+                  $\sin\theta = \tfrac{\sqrt3}{2}$, $\cos\theta = \tfrac12$,
+                  $\cos\varphi = 0$, $\sin\varphi = 1$ ist
+                  $D\Phi = \begin{pmatrix} 0 &amp; 0 &amp; -\sqrt3 \\ \sqrt3/2 &amp; 1 &amp; 0 \\ 1/2 &amp; -\sqrt3 &amp; 0 \end{pmatrix}$,
+                  $\det = 2\sqrt3 = r^2\sin\theta$. Die Inverse ist
+                  $\begin{pmatrix} 0 &amp; \sqrt3/2 &amp; 1/2 \\ 0 &amp; 1/4 &amp; -\sqrt3/4 \\ -1/\sqrt3 &amp; 0 &amp; 0 \end{pmatrix}$;
+                  ihre Zeilen sind die Gradienten von $r$, $\theta$, $\varphi$. Also
+                  $\partial r/\partial y = \sqrt3/2$ und
+                  $\partial\theta/\partial y = 1/4$. Explizit:
+                  $\partial r/\partial y = y/r = \sqrt3/2$ und
+                  $\partial\theta/\partial y = \frac{zy}{r^2\sqrt{x^2 + y^2}} = \frac{\sqrt3}{4\sqrt3} = \frac14$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"m": "Ruhemasse", "c": "Lichtgeschwindigkeit", "v": "Geschwindigkeit (Vektor im R³)", "p": "relativistischer Impuls", "γ": "Lorentzfaktor", "L": "Lagrange-Funktion des freien Teilchens", "β": "v/c", "δ_jk": "Kronecker-Delta (1 für j = k, sonst 0)"}'>
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Der relativistische Impuls ist
+              $p(v) = \gamma m v$ mit $\gamma = (1 - |v|^2/c^2)^{-1/2}$, für
+              $v$ in der offenen Kugel $|v| \lt c$ des $\mathbb R^3$.</p>
+            <ol type="a">
+              <li>Zeige $Dp(v) = \gamma m\,\bigl(I + \gamma^2 v v^{\mathsf T}/c^2\bigr)$
+                und bestimme die Eigenwerte. Ist $p$ überall lokal umkehrbar?</li>
+              <li>Zeige, dass $p$ ein Diffeomorphismus von der Kugel auf ganz
+                $\mathbb R^3$ ist, indem du die Umkehrung angibst.</li>
+              <li>Ein Elektron ($mc^2 = 0{,}511\,\mathrm{MeV}$) hat den Impuls
+                $|p| = 1{,}00\,\mathrm{MeV}/c$. Wie groß ist $|v|/c$, und um welchen
+                Faktor ist es in Flugrichtung „träger“ als quer dazu?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\partial\gamma/\partial v_k = \gamma^3 v_k/c^2$, also
+                  $\partial p_j/\partial v_k = m(\gamma\delta_{jk} + \gamma^3 v_j v_k/c^2)$.
+                  Quer zu $v$ ist der Eigenwert $\gamma m$ (doppelt), in Richtung
+                  $v$ ist er $\gamma m(1 + \gamma^2|v|^2/c^2) = \gamma^3 m$ wegen
+                  $1 + \gamma^2\beta^2 = \gamma^2$ mit $\beta = |v|/c$. Alle positiv,
+                  $\det Dp = \gamma^5 m^3 \gt 0$: überall lokal umkehrbar.</li>
+                <li>Aus $|p| = \gamma m|v|$ folgt $|p|^2(1 - |v|^2/c^2) = m^2|v|^2$,
+                  also $|v| = |p|/\sqrt{m^2 + |p|^2/c^2}$ und
+                  $v = \frac{p}{m\sqrt{1 + |p|^2/(m^2c^2)}}$. Das ist für jedes
+                  $p \in \mathbb R^3$ definiert, glatt und liefert $|v| \lt c$;
+                  also ist $p$ bijektiv mit glatter Umkehrung. (Alternativ:
+                  Folgerung (b) des Umkehrsatzes, denn $p$ ist injektiv.) $p$ ist
+                  der Gradient von $L = -mc^2/\gamma$, und die Umkehrung ist die
+                  Legendre-Transformation.</li>
+                <li>$\beta = \frac{pc}{\sqrt{(pc)^2 + (mc^2)^2}} = \frac{1}{\sqrt{1 + 0{,}511^2}} = 0{,}890$,
+                  $\gamma = 2{,}198$. Das Verhältnis der Eigenwerte ist
+                  $\gamma^2 = 4{,}83$: Eine Kraft in Flugrichtung beschleunigt fast
+                  fünfmal schwächer als dieselbe Kraft quer dazu.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"r_1": "Ort des ersten Teilchens", "r_2": "Ort des zweiten Teilchens", "v_1": "Geschwindigkeit des ersten Teilchens", "v_2": "Geschwindigkeit des zweiten Teilchens", "ℓ": "Länge der Stange", "g": "Funktion der Zwangsbedingung", "M": "Konfigurationsraum"}'>
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Zwei Massenpunkte an den Orten $\vec r_1, \vec r_2 \in \mathbb R^3$
+              sind durch eine starre, masselose Stange der Länge $\ell \gt 0$
+              verbunden (eine Hantel). Ihr Konfigurationsraum ist
+              $M = \{(\vec r_1, \vec r_2) \in \mathbb R^6 : g = \ell^2\}$ mit
+              $g(\vec r_1, \vec r_2) = |\vec r_1 - \vec r_2|^2$.</p>
+            <ol type="a">
+              <li>Zeige, dass $M$ eine fünfdimensionale Untermannigfaltigkeit ist.
+                Welche fünf Freiheitsgrade sind das?</li>
+              <li>Bestimme den Tangentialraum und deute die Bedingung an die
+                Geschwindigkeiten $(\vec v_1, \vec v_2)$.</li>
+              <li>Bestimme den Normalenraum. Was folgt für die Kräfte, die die
+                Stange auf die beiden Massen ausübt?</li>
+              <li>Was ändert sich für $\ell = 0$?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\nabla g = 2(\vec r_1 - \vec r_2,\ \vec r_2 - \vec r_1)$ ist
+                  auf $M$ nicht null, weil $|\vec r_1 - \vec r_2| = \ell \gt 0$. Also
+                  ist $\ell^2$ regulärer Wert und $M$ eine
+                  $(6 - 1)$-dimensionale Untermannigfaltigkeit: drei Koordinaten des
+                  Schwerpunkts und zwei Winkel für die Richtung der Stange.</li>
+                <li>$T M = \ker Dg$:
+                  $(\vec r_1 - \vec r_2) \cdot (\vec v_1 - \vec v_2) = 0$. Die
+                  Relativgeschwindigkeit steht senkrecht auf der Stange; genau das
+                  sagt $\frac{\mathrm d}{\mathrm dt}|\vec r_1 - \vec r_2|^2 = 0$.</li>
+                <li>$N M = \operatorname{span}\{(\vec r_1 - \vec r_2,\ \vec r_2 - \vec r_1)\}$.
+                  Zwangskräfte im Normalenraum haben die Form
+                  $(\lambda(\vec r_1 - \vec r_2),\ -\lambda(\vec r_1 - \vec r_2))$:
+                  gleich groß, entgegengesetzt und längs der Stange, wie es das
+                  dritte Newtonsche Axiom für eine Stange verlangt.</li>
+                <li>Für $\ell = 0$ ist $M$ die Diagonale $\vec r_1 = \vec r_2$, und
+                  dort ist $\nabla g = 0$: Der Wert $0$ ist nicht regulär. $M$ ist
+                  zwar eine Untermannigfaltigkeit, aber der Dimension $3$, nicht
+                  $5$. Der Satz vom regulären Wert ist hier nicht anwendbar, und seine
+                  Dimensionsformel stimmt prompt nicht.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"x": "Ort (dimensionslos)", "p": "Impuls (dimensionslos)", "H": "Energie im Phasenraum", "c": "Wert der Energie", "t": "Zeit (dimensionslos)"}'>
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein Teilchen in einer Doppelmulde hat in passenden Einheiten die
+              Energie $H(x, p) = p^2 + (x^2 - 1)^2$ (wie im Modell im Reiter
+              Verstehen), die Bewegungsgleichungen sind
+              $\dot x = \partial H/\partial p$,
+              $\dot p = -\partial H/\partial x$.</p>
+            <ol type="a">
+              <li>Für welche $c$ ist die Höhenlinie $H = c$ eine eindimensionale
+                Untermannigfaltigkeit des $\mathbb R^2$ nach dem Satz vom regulären
+                Wert? Was ist sie für $c = 0$?</li>
+              <li>Zeige, dass sich die Höhenlinie $H = 1$ nahe dem Ursprung als
+                zwei Kurven $p = \pm x\sqrt{2 - x^2}$ schreiben lässt, die sich mit
+                den Steigungen $\pm\sqrt2$ kreuzen.</li>
+              <li>An welchen Punkten von $H = 1$ ist die Auflösung nach $p$ nicht
+                möglich? Gelingt dort die nach $x$?</li>
+              <li>Zum Nachdenken: Ein Teilchen startet auf der Separatrix. Warum
+                erreicht es den Ursprung nie in endlicher Zeit?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\nabla H = (4x(x^2 - 1),\ 2p)$ verschwindet nur in $(0, 0)$ mit
+                  $H = 1$ und in $(\pm1, 0)$ mit $H = 0$. Für $c \gt 0$,
+                  $c \ne 1$, ist $c$ regulärer Wert und die Höhenlinie eine Kurve
+                  (für $0 \lt c \lt 1$ zwei Ovale, für $c \gt 1$ eines). Für
+                  $c \lt 0$ ist sie leer. Für $c = 0$ besteht sie aus den zwei
+                  Punkten $(\pm1, 0)$, den Ruhelagen in den Mulden.</li>
+                <li>$p^2 = 1 - (x^2 - 1)^2 = 2x^2 - x^4 = x^2(2 - x^2)$, also
+                  $p = \pm x\sqrt{2 - x^2}$ für $|x| \le \sqrt2$. Beide Kurven gehen
+                  durch den Ursprung, ihre Ableitungen dort sind
+                  $\pm\sqrt{2 - 0} = \pm\sqrt2$. Zwei verschiedene Tangenten: keine
+                  Untermannigfaltigkeit.</li>
+                <li>$\partial_p H = 2p = 0$ heißt $p = 0$, mit $H = 1$ also
+                  $(x^2 - 1)^2 = 1$: $x = 0$ oder $x = \pm\sqrt2$. In $(\pm\sqrt2, 0)$
+                  ist $\partial_x H = 4x(x^2 - 1) = \pm 4\sqrt2 \ne 0$: Dort ist die
+                  Kurve nach $x$ auflösbar und hat eine senkrechte Tangente, die
+                  Umkehrpunkte der Bewegung. Im Ursprung geht keines von beiden.</li>
+                <li>Nahe dem Ursprung ist auf der Separatrix
+                  $\dot x = 2p \approx \pm 2\sqrt2\,x$. Bei Annäherung ist das
+                  $\dot x = -2\sqrt2\,x$, die Lösung $x(t) = x_0 e^{-2\sqrt2\,t}$
+                  wird nie null. Das Teilchen kriecht immer langsamer auf den
+                  Buckel zu und kommt nie an; die Periode auf der Separatrix ist
+                  unendlich.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

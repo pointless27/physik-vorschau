@@ -962,7 +962,11 @@
     var hinweis = el("p", "olab-hinweis", "");
     var schildBox = el("div", "olab-schilder");
     var schirmBox = el("div", "olab-schirmbilder");
-    buehne.append(hud, werkzeug, tipp, hinweis, schildBox, schirmBox);
+    // Mülleimer neben dem ausgewählten Bauteil (Lage setzt muellLage() in jedem Bild)
+    var MUELL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5M10 11v5.5M14 11v5.5"/></svg>';
+    var muellKnopf = knopf(MUELL_SVG, "Bauteil entfernen (Entf)", function () { if (Z.auswahl) loesche(Z.auswahl); buehne.focus({ preventScroll: true }); }, "olab-muell");
+    muellKnopf.hidden = true;
+    buehne.append(hud, werkzeug, tipp, hinweis, schildBox, schirmBox, muellKnopf);
     var schilder = new U.Beschriftungen(schildBox);
 
     /* Galerie der Versuche: über der Bühne, Laien-Versuche vorn */
@@ -1317,6 +1321,28 @@
       pos.setXYZ(0, c.x, H, c.z);
       pos.setXYZ(1, griff.position.x, H, griff.position.z);
       pos.needsUpdate = true;
+    }
+    var muellP = new THREE.Vector3();
+    function muellLage() {
+      var c = Z.auswahl ? bauteil(Z.auswahl) : null;
+      var ziehen = zug && (zug.art === "drehen" || zug.art === "zwei" || zug.bewegt);
+      if (!c || ziehen || Z.platz) { muellKnopf.hidden = true; return; }
+      // rechte obere Ecke des Auswahlrings auf dem Bildschirm
+      var gr = groesseVon(c), r = Math.max(gr[0], gr[1]) / 2 + 16;
+      var maxX = -Infinity, minY = Infinity, sichtbar = false;
+      for (var i = 0; i < 12; i++) {
+        var a = i / 12 * 2 * Math.PI;
+        muellP.set(c.x + r * Math.cos(a), 0.6, c.z + r * Math.sin(a)).project(kamera);
+        if (muellP.z > 1) continue;
+        sichtbar = true;
+        maxX = Math.max(maxX, (muellP.x + 1) / 2 * groesse.b);
+        minY = Math.min(minY, (1 - muellP.y) / 2 * groesse.h);
+      }
+      if (!sichtbar) { muellKnopf.hidden = true; return; }
+      muellKnopf.hidden = false;
+      var x = Math.max(4, Math.min(groesse.b - 40, maxX - 6));
+      var y = Math.max(4, Math.min(groesse.h - 40, minY - 30));
+      muellKnopf.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
     }
 
     /* ---------------------------------------------------------------------
@@ -2287,6 +2313,7 @@
       }
       if (zug.art === "schieben" && zug.bewegt) seiteNeu();
       zug = null;
+      anfordern();                                               // Mülleimer wieder zeigen
       anfordern();
     }
     cv.addEventListener("pointerup", ende);
@@ -2512,7 +2539,7 @@
           "Bauteil ziehen: verschieben (rastet am Strahl ein). Umschalt: frei.",
           "Kugel am Auswahlring ziehen: drehen. Q/E: 15°, mit Umschalt 1°, mit Alt 0,1°.",
           "Leere Fläche ziehen: Ansicht drehen; rechte Maustaste: verschieben; Rad: zoomen.",
-          "Entf löscht, Strg+D verdoppelt, Strg+Z macht rückgängig, T wechselt zur Draufsicht."
+          "Löschen: Mülleimer neben dem Bauteil oder Entf. Strg+D verdoppelt, Strg+Z macht rückgängig, T wechselt zur Draufsicht."
         ].forEach(function (s) { hilfe.appendChild(el("li", "", s)); });
         t0.appendChild(hilfe);
         var A = aufbauDaten();
@@ -3161,6 +3188,7 @@
       strahlMat.uniforms.uDick.value = Z.dicke;
       rendere();
       schilder.aktualisiere(kamera, groesse.b, groesse.h);
+      muellLage();
       if (weiter) anfordern();
       else letzteZeit = 0;
     }

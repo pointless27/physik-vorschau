@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Determinanten</title>
+  <meta name="description" content="Determinanten als Volumen mit Vorzeichen: Regeln, Permutationen und Signum, Leibniz-Formel, Sarrus, Produktsatz, Gauß-Verfahren, Laplace-Entwicklung, Adjunkte, Cramersche Regel und Vandermonde, mit Kristallzellen, Lorentz-Transformation, Parität und Phasenraum.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/determinanten.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "A": "quadratische Matrix (A′ mit Index: Streichmatrix, Aᵃᵈ: Adjunkte)",
+    "Q": "orthogonale Matrix",
+    "E_2": "2×2-Einheitsmatrix",
+    "S_3": "Permutationen von drei Elementen",
+    "e_i1": "Standardbasisvektor (vom ersten Argument gewählt)",
+    "e_in": "Standardbasisvektor (vom n-ten Argument gewählt)",
+    "e_σ(1)": "Standardbasisvektor Nummer σ(1)",
+    "e_σ(n)": "Standardbasisvektor Nummer σ(n)",
+    "π": "Kreiszahl",
+    "B": "quadratische Matrix",
+    "C": "Matrixblock",
+    "A_1": "quadratischer Diagonalblock",
+    "A_2": "quadratischer Diagonalblock",
+    "E_n": "n×n-Einheitsmatrix",
+    "E_3": "3×3-Einheitsmatrix",
+    "K": "Körper der Skalare (meist ℝ oder ℂ)",
+    "V": "Vektorraum bzw. Volumen",
+    "F": "lineare Abbildung (Endomorphismus)",
+    "T": "Basiswechselmatrix",
+    "X": "Basis",
+    "a": "Vektor (Kante) bzw. Matrixeintrag",
+    "b": "Vektor (Kante) bzw. rechte Seite",
+    "c": "Vektor (Kante) bzw. Matrixeintrag",
+    "d": "Matrixeintrag",
+    "a_i": "i-te Spalte",
+    "a_j": "j-te Spalte",
+    "a_1": "erste Spalte",
+    "a_n": "n-te Spalte",
+    "a_ij": "Eintrag in Zeile i, Spalte j",
+    "a_11": "Eintrag oben links",
+    "a_nn": "letzter Diagonaleintrag",
+    "a_σ(1)1": "Eintrag der ersten Spalte in Zeile σ(1)",
+    "a_σ(n)n": "Eintrag der n-ten Spalte in Zeile σ(n)",
+    "a_σ(2)2": "Eintrag der zweiten Spalte in Zeile σ(2)",
+    "e_i": "i-ter Standardbasisvektor",
+    "e_1": "erster Standardbasisvektor",
+    "e_n": "n-ter Standardbasisvektor",
+    "x": "Lösungsvektor",
+    "x_i": "i-te Unbekannte",
+    "n": "Größe der Matrix",
+    "i": "Zeilenindex",
+    "j": "Spaltenindex",
+    "k": "Index",
+    "m": "Zahl der Fehlstände bzw. Transpositionen",
+    "ω": "Determinantenfunktion",
+    "σ": "Permutation",
+    "τ": "Permutation bzw. Transposition",
+    "λ": "Skalar",
+    "α": "Skalar",
+    "α_ij": "Cofaktor (−1)^(i+j) det A′_ij",
+    "α_i": "Stützstelle",
+    "α_j": "Stützstelle",
+    "α_n": "Stützstelle",
+    "δ_ik": "Kronecker-Delta",
+    "S_n": "symmetrische Gruppe (alle Permutationen von n Elementen)",
+    "A_n": "alternierende Gruppe (gerade Permutationen)",
+    "ψ": "Mehrteilchen-Wellenfunktion",
+    "q": "Ort im Phasenraum",
+    "p": "Impuls im Phasenraum",
+    "r": "Radius",
+    "φ": "Polarwinkel"
+  }
+  </script>
+</head>
+<body data-thema="determinanten">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Determinanten</h1>
+        <p class="untertitel">Eine Zahl, die das Volumen einer schiefen
+          Kristallzelle misst, rechte von linken Händen unterscheidet und
+          entscheidet, ob ein Gleichungssystem lösbar ist.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Magnesium kristallisiert in einem Gitter, dessen Grundbaustein
+            ein schiefes Prisma ist: Zwei Kanten liegen in einer Ebene und
+            schließen $120°$ ein, die dritte steht senkrecht darauf. Wer aus
+            den Gittervektoren die Dichte des Metalls ausrechnen will, braucht
+            das Volumen dieser Zelle. Bei einem Quader multipliziert man die
+            Kantenlängen, bei schiefen Zellen geht das nicht, und die meisten
+            Kristalle haben schiefe Zellen. Es gibt aber eine Zahl, die man
+            direkt aus den Koordinaten der drei Kantenvektoren ausrechnet und
+            die genau das Volumen liefert, sogar mit einem Vorzeichen, das die
+            Händigkeit verrät: die <strong>Determinante</strong>.</p>
+
+          <h2 id="volumen">Ein Volumen mit Vorzeichen</h2>
+
+          <p>Schreib die drei Kantenvektoren als Spalten in eine Matrix. Ihre
+            Determinante ist das Volumen des schiefen Körpers, den sie
+            aufspannen, eines <strong>Spats</strong> (Abb. 1). In der Ebene
+            genügen zwei Vektoren, und die Determinante ist die Fläche des
+            Parallelogramms. Zugleich ist ihr Betrag der Faktor, um den die Matrix
+            als Abbildung Volumina vergrößert. Der Einheitswürfel wird genau auf
+            diesen Spat abgebildet, und weil eine lineare Abbildung den Raum
+            überall gleich verformt, wächst jedes Volumen um denselben
+            Faktor.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 300" role="img" aria-label="Schiefer Körper (Spat), aufgespannt von drei Vektoren a und b in der Grundebene und c schräg nach oben. Die Grundfläche ist getönt, die Höhe gestrichelt eingezeichnet.">
+<defs><marker id="pfeil-abb1-blau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb1-kupfer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<polygon class="flaeche" points="120,235 312,235 432,194 240,194"/>
+<line class="hilfslinie" x1="240" y1="194" x2="302" y2="42.5"/>
+<line class="kurve duenn" x1="312" y1="235" x2="432" y2="194"/>
+<line class="kurve duenn" x1="432" y1="194" x2="494" y2="42.5"/>
+<line class="kurve duenn" x1="312" y1="235" x2="374" y2="83.5"/>
+<line class="kurve duenn" x1="182" y1="83.5" x2="374" y2="83.5"/>
+<line class="kurve duenn" x1="374" y1="83.5" x2="494" y2="42.5"/>
+<line class="kurve duenn" x1="182" y1="83.5" x2="302" y2="42.5"/>
+<line class="kurve duenn" x1="302" y1="42.5" x2="494" y2="42.5"/>
+<line class="kurve duenn" x1="240" y1="194" x2="432" y2="194" style="opacity:.55"/>
+<line class="hilfslinie kupfer" x1="314" y1="71.2" x2="314" y2="211.2" style="stroke-width:1.6"/>
+<circle class="punkt kupfer" cx="314" cy="211.2" r="2.5"/>
+<circle class="punkt kupfer" cx="314" cy="71.2" r="2.5"/>
+<text class="kupfer klein halo" x="322" y="141.2">Höhe</text>
+<path class="kurve blau" d="M120 235L312 235" marker-end="url(#pfeil-abb1-blau)"/>
+<text class="blau halo" x="216" y="257" text-anchor="middle" font-style="italic" font-weight="bold">a</text>
+<path class="kurve blau" d="M120 235L240 194" marker-end="url(#pfeil-abb1-blau)"/>
+<text class="blau halo" x="164" y="214.5" text-anchor="middle" font-style="italic" font-weight="bold">b</text>
+<path class="kurve kupfer" d="M120 235L182 83.5" marker-end="url(#pfeil-abb1-kupfer)"/>
+<text class="kupfer halo" x="137" y="155.2" text-anchor="middle" font-style="italic" font-weight="bold">c</text>
+<circle class="punkt" cx="120" cy="235" r="3"/>
+<text class="klein halo" x="226" y="230" text-anchor="middle">Grundfläche</text>
+<text x="20" y="34">V = Grundfläche · Höhe</text>
+<text x="20" y="56">   = det(a, b, c)</text>
+</svg>
+<figcaption>Abb. 1: Drei Vektoren $a$, $b$ (blau) und $c$ (rot)
+              spannen einen Spat auf. Sein Volumen ist Grundfläche mal Höhe,
+              und genau das liefert die Determinante der Matrix mit den
+              Spalten $a$, $b$, $c$.</figcaption>
+          </figure>
+
+          <p>Anders als ein gewöhnliches Volumen kann die Determinante negativ
+            sein. Das Vorzeichen sagt, ob die drei Vektoren liegen wie Daumen,
+            Zeigefinger und Mittelfinger der rechten Hand (positiv) oder wie die
+            der linken (negativ). Eine Spiegelung macht aus einer rechten Hand
+            eine linke, ihre Determinante ist $-1$.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc $$
+              <p><strong>Determinante in der Ebene.</strong> Die Fläche des
+                Parallelogramms aus den Spalten, mit Vorzeichen für den
+                Umlaufsinn.</p>
+            </div>
+            <div class="formel-zeile">
+              $$ \det(\vec a, \vec b, \vec c) = \vec a \cdot (\vec b \times \vec c) $$
+              <p><strong>Spatprodukt.</strong> Im Raum ist die Determinante der
+                drei Spalten das Volumen des Spats, das man auch mit Kreuz- und
+                Skalarprodukt ausrechnen kann.</p>
+            </div>
+          </div>
+
+          <h2 id="regeln">Drei Regeln legen alles fest</h2>
+
+          <p>Was muss eine Zahl erfüllen, damit sie ein Volumen mit Vorzeichen
+            misst? Erstens: Streckst du eine Kante auf das Doppelte, verdoppelt
+            sich das Volumen, und setzt du eine Kante aus zwei Stücken zusammen,
+            addieren sich die Volumina. Die Determinante ist also in jeder
+            Spalte linear. Zweitens: Zeigen zwei Kanten in dieselbe Richtung,
+            ist der Körper flach und sein Volumen null. Drittens hat der
+            Einheitswürfel das Volumen eins. Es gibt genau eine Funktion mit
+            diesen Eigenschaften, und alle Rechenregeln folgen aus ihnen.</p>
+
+          <p>Schiebst du zum Beispiel die Spitze einer Kante parallel zu einer
+            anderen Kante, bleibt das Volumen gleich. Ein Stapel Spielkarten,
+            den du schräg schiebst, behält sein Volumen, denn Grundfläche und
+            Höhe ändern sich nicht. Vertauschst du zwei Kanten, kehrt sich das
+            Vorzeichen um, aus der rechten Hand wird eine linke. Probier es in
+            der Ebene aus.</p>
+
+          <figure class="interaktiv" data-modell="parallelogramm">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Die Spalten $a$ (blau) und $b$ (rot) spannen ein
+              Parallelogramm auf; gestrichelt bleibt das Ausgangsbild stehen.
+              „Addieren“ ersetzt $b$ durch $b + \lambda a$: Die Fläche bleibt
+              gleich. „Strecken“ multipliziert $b$ mit einer Zahl. „Drehen“
+              dreht $b$ um $a$ herum; liegt $b$ rechts von $a$, wird die
+              Determinante negativ und die Fläche rot.</figcaption>
+          </figure>
+
+          <h2 id="null">Wenn die Determinante null ist</h2>
+
+          <p>Ist die Determinante null, ist der Spat flach: Die Vektoren liegen
+            in einer Ebene, sie sind linear abhängig. Die Matrix quetscht dann
+            den ganzen Raum auf eine Ebene oder Gerade, und was einmal
+            zerquetscht ist, lässt sich nicht wieder entfalten. Die Matrix ist
+            nicht umkehrbar, und das Gleichungssystem $Ax = 0$ hat Lösungen
+            außer der Null. Ist die Determinante dagegen nicht null, ist die
+            Matrix umkehrbar und jedes Gleichungssystem mit ihr eindeutig
+            lösbar (<a href="gleichungssysteme.html#wie-viele">Lineare
+            Gleichungssysteme</a>). Eine einzige Zahl entscheidet also über die
+            Lösbarkeit.</p>
+
+          <p>Genau deshalb taucht sie in der Physik so oft auf. Gekoppelte
+            Pendel schwingen nur bei Frequenzen, bei denen eine bestimmte
+            Determinante verschwindet, denn nur dann gibt es eine Bewegung, die
+            nicht null ist. Führst du zwei Abbildungen hintereinander aus,
+            multiplizieren sich die Volumenfaktoren; das ist der
+            Produktsatz.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \begin{gathered} \det(AB) = \det A \cdot \det B \\ A \text{ umkehrbar} \iff \det A \ne 0 \end{gathered} $$
+              <p><strong>Produktsatz und Invertierbarkeit.</strong>
+                Hintereinander ausgeführte Abbildungen multiplizieren ihre
+                Volumenfaktoren; eine Abbildung mit Faktor null lässt sich nicht
+                rückgängig machen.</p>
+            </div>
+          </div>
+
+          <h2 id="ausrechnen">Wie man sie ausrechnet</h2>
+
+          <p>Für eine $2 \times 2$-Matrix gibt es die Formel oben. Bei
+            $3 \times 3$ sind es sechs Produkte aus je drei Einträgen, drei mit
+            Plus und drei mit Minus (Regel von Sarrus, Vertiefung). Allgemein
+            nimmt man aus jeder Spalte einen Eintrag, ohne eine Zeile doppelt
+            zu benutzen, multipliziert und summiert über alle Möglichkeiten,
+            jeweils mit dem passenden Vorzeichen. Das sind $n!$ Summanden. Für
+            eine $20 \times 20$-Matrix wären es $2{,}4 \cdot 10^{18}$, ein Rechner mit
+            einer Milliarde Produkten pro Sekunde bräuchte dafür Jahrzehnte.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \det A = \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma)\, a_{\sigma(1)1}\, a_{\sigma(2)2} \cdots a_{\sigma(n)n} $$
+              <p><strong>Leibniz-Formel.</strong> Summe über alle Arten, aus
+                jeder Spalte genau einen Eintrag in einer anderen Zeile zu
+                wählen; das Vorzeichen zählt, wie oft man dafür Zeilen
+                vertauschen muss.</p>
+            </div>
+          </div>
+
+          <p>In der Praxis geht man anders vor. Das Gauß-Verfahren bringt die
+            Matrix auf Dreiecksform, und dabei ändern die Scherungen die
+            Determinante nicht, nur jede Zeilenvertauschung kehrt ihr
+            Vorzeichen um. Bei einer Dreiecksmatrix ist die Determinante
+            einfach das Produkt der Diagonale. Für $n = 20$ kostet das einige
+            tausend Rechenschritte statt Trillionen.</p>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Koordinatenwechsel in Integralen:</strong> Beim
+                Übergang zu Polar- oder Kugelkoordinaten misst die
+                Jacobi-Determinante, wie stark sich kleine Volumina ändern,
+                daher $r\,\mathrm dr\,\mathrm d\varphi$
+                (<a href="../analysis/mehrfachintegrale.html#koordinaten">Mehrfachintegrale</a>).</li>
+              <li><strong>Kreuz- und Spatprodukt:</strong> Drehmoment,
+                Drehimpuls und Lorentzkraft schreibt man als formale
+                Determinante
+                (<a href="../rechenmethoden/vektoren.html#spatprodukt">Vektoren</a>).</li>
+              <li><strong>Pauli-Prinzip:</strong> Im einfachsten Ansatz ist die
+                Wellenfunktion mehrerer Elektronen eine Determinante. Besetzen zwei Elektronen
+                denselben Zustand, hat sie zwei gleiche Spalten und ist null
+                (<a href="../quantenphysik/vielteilchen.html#slater">Slater-Determinante</a>).</li>
+              <li><strong>Phasenraum:</strong> Die Zeitentwicklung eines
+                mechanischen Systems hat die Determinante $1$, das Volumen im
+                Phasenraum bleibt erhalten
+                (<a href="../mechanik/hamilton.html#liouville">Satz von
+                Liouville</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Merke</span>
+            <ul>
+              <li>Die Determinante einer Matrix ist das Volumen des Spats aus
+                ihren Spalten, mit Vorzeichen für die Händigkeit. Sie ist auch
+                der Faktor, um den die Abbildung Volumina streckt.</li>
+              <li>Sie ist in jeder Spalte linear, verschwindet bei zwei gleichen
+                Spalten und ist für die Einheitsmatrix eins. Diese Regeln legen
+                sie eindeutig fest.</li>
+              <li>Determinante null heißt: Spalten abhängig, Matrix nicht
+                umkehrbar, $Ax = 0$ hat Lösungen außer der Null.</li>
+              <li>Ausrechnen mit dem Gauß-Verfahren: Dreiecksform, Produkt der
+                Diagonale, ein Minus je Zeilentausch.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>$K$ ist ein Körper, $A = (a_{ij}) = (a_1, \dots, a_n) \in K^{n \times n}$
+            mit den Spalten $a_j$. Das Rechnen mit $2 \times 2$- und
+            $3 \times 3$-Determinanten ohne Beweise steht auf der Seite
+            <a href="../rechenmethoden/matrizen.html#determinante">Matrizen und
+            Determinanten</a>. Hier wird die Determinante wie in der Vorlesung
+            aus ihren Eigenschaften gebaut.</p>
+
+          <h2 id="permutationen">Permutationen und Signum</h2>
+
+          <p>Eine <strong>Permutation</strong> ist eine Bijektion
+            $\sigma: \{1, \dots, n\} \to \{1, \dots, n\}$. Alle Permutationen
+            bilden mit der Hintereinanderausführung die <strong>symmetrische
+            Gruppe</strong> $S_n$ mit $n!$ Elementen, für $n \ge 3$ nicht abelsch
+            (<a href="algebraische-strukturen.html">Gruppen</a>). Eine
+            <strong>Transposition</strong> vertauscht genau zwei Zahlen. Jede
+            Permutation ist ein Produkt von Transpositionen: Man sortiert die
+            Zahlen Stelle für Stelle durch Tauschen an ihren Platz.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition und Satz (Signum)</span>
+            <p>Ein <strong>Fehlstand</strong> von $\sigma$ ist ein Paar $i \lt j$
+              mit $\sigma(i) \gt \sigma(j)$. Bei $m$ Fehlständen ist
+              $\operatorname{sgn}(\sigma) = (-1)^m$. Es gilt
+              $$ \operatorname{sgn}(\sigma) = \prod_{1 \le i \lt j \le n} \frac{\sigma(j) - \sigma(i)}{j - i}, \qquad \operatorname{sgn}(\sigma\tau) = \operatorname{sgn}(\sigma)\operatorname{sgn}(\tau) . $$
+              Jede Transposition hat Signum $-1$. Ist $\sigma$ ein Produkt von
+              $m$ Transpositionen, so ist $\operatorname{sgn}\sigma = (-1)^m$;
+              die Zerlegung ist nicht eindeutig, ihre Parität schon.</p>
+          </div>
+
+          <p>Die Produktformel zählt die Fehlstände: Im Zähler stehen dieselben
+            Differenzen wie im Nenner, nur in anderer Reihenfolge, und jeder
+            Fehlstand liefert ein Minus. Daraus folgt die Multiplikativität,
+            weil man den Bruch für $\sigma\tau$ über die Zwischenwerte
+            $\tau(i), \tau(j)$ in zwei Brüche zerlegen kann. Die Permutationen
+            mit Signum $+1$ heißen gerade; sie bilden die
+            <strong>alternierende Gruppe</strong> $A_n$ mit $n!/2$ Elementen.
+            Beispiel in $S_3$: Die zyklische Vertauschung $1 \to 2 \to 3 \to 1$
+            hat die Fehlstände $(1, 3)$ und $(2, 3)$, Signum $+1$; sie ist das
+            Produkt zweier Transpositionen.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Fermionen</span>
+            <p>Vertauscht man zwei Elektronen, ändert die Wellenfunktion ihr
+              Vorzeichen. Für eine beliebige Permutation der Teilchen heißt das
+              $\psi \to \operatorname{sgn}(\sigma)\,\psi$: Fermionen tragen das
+              Signum als Darstellung von $S_n$, Bosonen die triviale
+              (<a href="../quantenphysik/vielteilchen.html#austausch">Ununterscheidbare
+              Teilchen</a>).</p>
+          </div>
+
+          <h2 id="determinantenfunktion">Determinantenfunktionen</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Determinantenfunktion)</span>
+            <p>Sei $\dim V = n$. Eine Abbildung $\omega: V^n \to K$ heißt
+              <strong>multilinear</strong>, wenn sie in jedem Argument linear ist,
+              und <strong>alternierend</strong>, wenn
+              $\omega(a_1, \dots, a_n) = 0$ ist, sobald zwei Argumente gleich
+              sind. Eine multilineare, alternierende Abbildung heißt
+              <strong>Determinantenfunktion</strong>.</p>
+          </div>
+
+          <p>Für eine Determinantenfunktion $\omega$ gilt:</p>
+          <ul>
+            <li>Vertauschen zweier Argumente kehrt das Vorzeichen um. Denn mit
+              $a_i + a_j$ an beiden Stellen ist der Wert null, und
+              ausmultipliziert bleibt
+              $0 = \omega(\dots, a_i, \dots, a_j, \dots) + \omega(\dots, a_j, \dots, a_i, \dots)$.
+              Allgemein:
+              $\omega(a_{\sigma(1)}, \dots, a_{\sigma(n)}) = \operatorname{sgn}(\sigma)\,\omega(a_1, \dots, a_n)$.</li>
+            <li>Addiert man zu einem Argument ein Vielfaches eines anderen,
+              ändert sich nichts:
+              $\omega(\dots, a_i + \lambda a_j, \dots, a_j, \dots) = \omega(\dots, a_i, \dots, a_j, \dots) + \lambda \cdot 0$.</li>
+            <li>$\omega$ verschwindet auf jeder linear abhängigen Familie: Ist
+              ein $a_i$ Kombination der anderen, gibt Ausmultiplizieren nur
+              Terme mit zwei gleichen Argumenten. Umgekehrt folgt aus dem Verschwinden auf
+              abhängigen Familien wieder das Alternieren, denn zwei gleiche
+              Argumente sind abhängig.</li>
+          </ul>
+
+          <h2 id="leibniz">Die Leibniz-Formel</h2>
+
+          <p>Wie sieht eine Determinantenfunktion auf $K^n$ aus? Man rechnet
+            es einfach aus:</p>
+          <ol class="herleitung">
+            <li>Schreibe jede Spalte in der Standardbasis:
+              $$ a_j = \sum_{i=1}^n a_{ij}\, e_i . $$</li>
+            <li>Multipliziere in allen $n$ Argumenten aus. Jedes Argument wählt
+              einen Summanden, also einen Zeilenindex $i_j$:
+              $$ \omega(a_1, \dots, a_n) = \sum_{i_1, \dots, i_n} a_{i_1 1} \cdots a_{i_n n}\; \omega(e_{i_1}, \dots, e_{i_n}) . $$</li>
+            <li>Kommt ein Index doppelt vor, ist $\omega(e_{i_1}, \dots) = 0$.
+              Übrig bleiben die Fälle, in denen $j \mapsto i_j = \sigma(j)$ eine
+              Permutation ist.</li>
+            <li>Für diese ist
+              $\omega(e_{\sigma(1)}, \dots, e_{\sigma(n)}) = \operatorname{sgn}(\sigma)\,\omega(e_1, \dots, e_n)$.</li>
+          </ol>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Existenz und Eindeutigkeit, Leibniz-Formel)</span>
+            <p>Jede Determinantenfunktion auf $K^n$ ist
+              $\omega = \omega(e_1, \dots, e_n) \cdot \det$ mit
+              $$ \det A = \det(a_1, \dots, a_n) = \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma)\, a_{\sigma(1)1} \cdots a_{\sigma(n)n} . $$
+              Umgekehrt ist $\det$ eine Determinantenfunktion mit
+              $\det E_n = 1$, und sie ist die einzige mit dieser Normierung.</p>
+          </div>
+
+          <p>Die Herleitung zeigt die Eindeutigkeit. Für die Existenz prüft man,
+            dass die Formel alterniert: Sind die Spalten $i$ und $j$ gleich,
+            zerfallen die Summanden in Paare $\sigma$ und $\sigma\tau$ mit der
+            Transposition $\tau = (i\;j)$, die gleiche Produkte und entgegengesetzte
+            Vorzeichen haben. Für $n = 2$ gibt es zwei Permutationen,
+            $\det A = a_{11}a_{22} - a_{21}a_{12}$. Für $n = 3$ sechs: drei
+            gerade (die Identität und die beiden zyklischen) und drei
+            Transpositionen. Das ergibt die <strong>Regel von Sarrus</strong>
+            (Abb. 2), die es nur für $n = 3$ gibt.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 250" role="img" aria-label="Regel von Sarrus: Matrix mit drei Zeilen, rechts daneben die ersten beiden Spalten wiederholt. Drei blaue Diagonalen von links oben nach rechts unten zählen positiv, drei rote von rechts oben nach links unten negativ.">
+<line class="kurve blau duenn" x1="77" y1="61" x2="237" y2="177" style="opacity:.6"/>
+<text class="blau" x="241" y="195" text-anchor="middle">+</text>
+<line class="kurve kupfer duenn" x1="237" y1="61" x2="77" y2="177" style="opacity:.6"/>
+<text class="kupfer" x="241" y="53" text-anchor="middle">−</text>
+<line class="kurve blau duenn" x1="139" y1="61" x2="299" y2="177" style="opacity:.6"/>
+<text class="blau" x="303" y="195" text-anchor="middle">+</text>
+<line class="kurve kupfer duenn" x1="299" y1="61" x2="139" y2="177" style="opacity:.6"/>
+<text class="kupfer" x="303" y="53" text-anchor="middle">−</text>
+<line class="kurve blau duenn" x1="201" y1="61" x2="361" y2="177" style="opacity:.6"/>
+<text class="blau" x="365" y="195" text-anchor="middle">+</text>
+<line class="kurve kupfer duenn" x1="361" y1="61" x2="201" y2="177" style="opacity:.6"/>
+<text class="kupfer" x="365" y="53" text-anchor="middle">−</text>
+<text class="halo" x="95" y="80" text-anchor="middle" font-style="italic">a₁₁</text>
+<text class="halo" x="157" y="80" text-anchor="middle" font-style="italic">a₁₂</text>
+<text class="halo" x="219" y="80" text-anchor="middle" font-style="italic">a₁₃</text>
+<text class="halo" x="281" y="80" text-anchor="middle" font-style="italic" style="opacity:.55">a₁₁</text>
+<text class="halo" x="343" y="80" text-anchor="middle" font-style="italic" style="opacity:.55">a₁₂</text>
+<text class="halo" x="95" y="124" text-anchor="middle" font-style="italic">a₂₁</text>
+<text class="halo" x="157" y="124" text-anchor="middle" font-style="italic">a₂₂</text>
+<text class="halo" x="219" y="124" text-anchor="middle" font-style="italic">a₂₃</text>
+<text class="halo" x="281" y="124" text-anchor="middle" font-style="italic" style="opacity:.55">a₂₁</text>
+<text class="halo" x="343" y="124" text-anchor="middle" font-style="italic" style="opacity:.55">a₂₂</text>
+<text class="halo" x="95" y="168" text-anchor="middle" font-style="italic">a₃₁</text>
+<text class="halo" x="157" y="168" text-anchor="middle" font-style="italic">a₃₂</text>
+<text class="halo" x="219" y="168" text-anchor="middle" font-style="italic">a₃₃</text>
+<text class="halo" x="281" y="168" text-anchor="middle" font-style="italic" style="opacity:.55">a₃₁</text>
+<text class="halo" x="343" y="168" text-anchor="middle" font-style="italic" style="opacity:.55">a₃₂</text>
+<path class="kurve duenn" d="M75 51L67 51L67 183L75 183" fill="none"/>
+<path class="kurve duenn" d="M239 51L247 51L247 183L239 183" fill="none"/>
+<text class="klein" x="260.0" y="236" text-anchor="middle">det A = a₁₁a₂₂a₃₃ + a₁₂a₂₃a₃₁ + a₁₃a₂₁a₃₂ − a₁₃a₂₂a₃₁ − a₁₁a₂₃a₃₂ − a₁₂a₂₁a₃₃</text>
+</svg>
+<figcaption>Abb. 2: Regel von Sarrus. Man schreibt die ersten
+              beiden Spalten noch einmal rechts daneben. Die drei Produkte
+              entlang der blauen Diagonalen zählen mit Plus, die drei entlang
+              der roten mit Minus. Für $4 \times 4$ und größer funktioniert das
+              Schema nicht.</figcaption>
+          </figure>
+
+          <h2 id="rechenregeln">Rechenregeln</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Eigenschaften der Determinante)</span>
+            <ol>
+              <li>$\det(\alpha A) = \alpha^n \det A$.</li>
+              <li>$\det(AB) = \det A \cdot \det B$ (Produktsatz).</li>
+              <li>$A$ ist genau dann invertierbar, wenn $\det A \ne 0$; dann
+                ist $\det(A^{-1}) = 1/\det A$.</li>
+              <li>$\det(A^{\mathsf T}) = \det A$. Alles über Spalten gilt
+                daher auch für Zeilen.</li>
+              <li>Für eine obere oder untere Dreiecksmatrix ist
+                $\det A = a_{11} a_{22} \cdots a_{nn}$.</li>
+              <li>Für eine Blockdreiecksmatrix mit quadratischen Blöcken
+                $A_1$, $A_2$ gilt
+                $\det\begin{pmatrix} A_1 & C \\ 0 & A_2 \end{pmatrix} = \det A_1 \cdot \det A_2$.</li>
+            </ol>
+          </div>
+
+          <p><strong>Beweisideen.</strong> (2): Bei festem $A$ ist
+            $(b_1, \dots, b_n) \mapsto \det(Ab_1, \dots, Ab_n)$ multilinear und
+            alternierend, also nach dem Eindeutigkeitssatz ein Vielfaches von
+            $\det$; Einsetzen von $E_n$ zeigt, dass der Faktor $\det A$ ist.
+            (3): Ist $A$ invertierbar, folgt aus (2)
+            $\det A \cdot \det A^{-1} = \det E_n = 1$. Ist $A$ nicht
+            invertierbar, sind die Spalten abhängig, und $\det A = 0$. (4): Die
+            Summanden der Leibniz-Formel für $A^{\mathsf T}$ sind die für $A$
+            mit $\sigma^{-1}$ statt $\sigma$, und
+            $\operatorname{sgn}\sigma^{-1} = \operatorname{sgn}\sigma$. (5): Bei
+            einer Dreiecksmatrix enthält jeder Summand außer dem für
+            $\sigma = \mathrm{id}$ einen Eintrag unterhalb (bzw. oberhalb) der
+            Diagonale, also eine Null.</p>
+
+          <p>Für das Rechnen heißt das: Zeilenumformungen vom Typ „Vielfaches
+            addieren“ lassen $\det$ unverändert, Vertauschen gibt einen
+            Faktor $-1$, Multiplizieren einer Zeile mit $\lambda$ einen Faktor
+            $\lambda$. Gauß bis zur Dreiecksform kostet etwa $\tfrac23 n^3$
+            Operationen (<a href="gleichungssysteme.html#lr">LR-Zerlegung</a>),
+            die Leibniz-Formel $n \cdot n!$. Beispiel 3 rechnet eine
+            $4 \times 4$-Determinante so.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Drehungen und Spiegelungen</span>
+            <p>Für eine orthogonale Matrix ($Q^{\mathsf T}Q = E_n$) gibt der
+              Produktsatz $(\det Q)^2 = 1$, also $\det Q = \pm 1$. Die mit
+              $+1$ sind die Drehungen ($\mathrm{SO}(n)$), die mit $-1$ enthalten
+              eine Spiegelung. Die Paritätstransformation
+              $\vec r \mapsto -\vec r$ hat im Raum die Determinante
+              $(-1)^3 = -1$ und ist deshalb keine Drehung; in der Ebene wäre
+              $\det(-E_2) = +1$ eine Drehung um $180°$. Ein Experiment und sein Spiegelbild lassen sich
+              also nicht durch Drehen ineinander überführen. Dass die schwache
+              Wechselwirkung beide verschieden behandelt, ist deshalb eine echte
+              Eigenschaft der Natur
+              (<a href="../kernphysik/standardmodell.html">Paritätsverletzung im
+              Standardmodell</a>).</p>
+          </div>
+
+          <h2 id="laplace">Laplace-Entwicklung und Adjunkte</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Cofaktor, Adjunkte)</span>
+            <p>$A'_{ij} \in K^{(n-1) \times (n-1)}$ entsteht aus $A$ durch
+              Streichen von Zeile $i$ und Spalte $j$. Der
+              <strong>Cofaktor</strong> ist
+              $\alpha_{ij} = (-1)^{i+j}\det A'_{ij}$, und die
+              <strong>Adjunkte</strong> ist die transponierte Cofaktormatrix,
+              $A^{\mathrm{ad}} = (\alpha_{ji})_{ij}$.</p>
+          </div>
+
+          <p>Vorsicht mit dem Namen: Im Skript heißt $A^{\mathrm{ad}}$
+            „adjungierte Matrix“. In der Physik ist die Adjungierte etwas ganz
+            anderes, nämlich $A^\dagger = \bar A^{\mathsf T}$. Auf dieser Seite
+            heißt $A^{\mathrm{ad}}$ deshalb Adjunkte.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Adjunkte und Laplace-Entwicklung)</span>
+            <p>$A\,A^{\mathrm{ad}} = A^{\mathrm{ad}}A = \det(A)\,E_n$. Die
+              Diagonale dieser Gleichung ist die Entwicklung nach Zeile $i$
+              bzw. Spalte $j$:
+              $$ \det A = \sum_{j=1}^n (-1)^{i+j} a_{ij} \det A'_{ij} = \sum_{i=1}^n (-1)^{i+j} a_{ij} \det A'_{ij} . $$
+              Für invertierbares $A$ folgt
+              $A^{-1} = \frac{1}{\det A}\,A^{\mathrm{ad}}$.</p>
+          </div>
+
+          <p><strong>Beweisidee.</strong> Ersetze in $A$ die Spalte $k$ durch
+            die Spalte $i$. Die neue Matrix hat Determinante $\det A$ für
+            $i = k$ und $0$ sonst (zwei gleiche Spalten). Entwickelt man sie
+            nach der Spalte $k$, steht dort
+            $\sum_j a_{ji}\,\alpha_{jk} = \delta_{ik}\det A$, und das ist der
+            Eintrag $(i, k)$ von $A^{\mathrm{ad}}A$, nur transponiert gelesen.
+            Die Entwicklung selbst folgt aus der Leibniz-Formel, indem man die
+            Summanden nach dem Eintrag der Spalte $j$ sortiert. Die Vorzeichen
+            $(-1)^{i+j}$ bilden ein Schachbrett.</p>
+
+          <p>Laplace lohnt sich bei Zeilen oder Spalten mit vielen Nullen.
+            Beispiel:</p>
+          $$ \det\begin{pmatrix} 2 & 0 & 1 \\ 3 & 0 & 4 \\ 1 & 5 & 2 \end{pmatrix} = (-1)^{3+2}\cdot 5 \cdot \det\begin{pmatrix} 2 & 1 \\ 3 & 4 \end{pmatrix} = -5 \cdot 5 = -25 , $$
+          <p>entwickelt nach der zweiten Spalte, in der nur ein Eintrag nicht
+            null ist.</p>
+
+          <h2 id="cramer">Die Cramersche Regel</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Cramersche Regel)</span>
+            <p>Ist $\det A \ne 0$, so hat $Ax = b$ die eindeutige Lösung
+              $$ x_i = \frac{\det(a_1, \dots, a_{i-1},\, b,\, a_{i+1}, \dots, a_n)}{\det A}, \qquad i = 1, \dots, n , $$
+              das heißt, im Zähler ist die Spalte $i$ durch $b$ ersetzt.</p>
+          </div>
+
+          <p>Kürzester Beweis ohne Adjunkte: Aus $b = \sum_j x_j a_j$ folgt
+            durch Einsetzen in Spalte $i$ und Multilinearität
+            $\det(\dots, b, \dots) = \sum_j x_j \det(\dots, a_j, \dots)$, und
+            nur $j = i$ überlebt. Die Regel ist für Rechnungen mit Parametern
+            und für Beweise wertvoll, etwa um zu sehen, dass die Lösung stetig
+            von $A$ und $b$ abhängt. Zum numerischen Lösen großer Systeme ist
+            sie ungeeignet. Sie lohnt sich, wenn man nur eine einzige
+            Unbekannte braucht (Aufgabe 4).</p>
+
+          <h2 id="vandermonde">Die Vandermonde-Determinante</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Vandermonde)</span>
+            $$ \det\begin{pmatrix} 1 & 1 & \cdots & 1 \\ \alpha_1 & \alpha_2 & \cdots & \alpha_n \\ \vdots & \vdots & & \vdots \\ \alpha_1^{n-1} & \alpha_2^{n-1} & \cdots & \alpha_n^{n-1} \end{pmatrix} = \prod_{1 \le i \lt j \le n} (\alpha_j - \alpha_i) $$
+          </div>
+
+          <p>Beweisidee: Als Polynom in $\alpha_n$ hat die Determinante den
+            Grad $n - 1$ und verschwindet für $\alpha_n = \alpha_i$ (zwei gleiche
+            Spalten), hat also die Nullstellen $\alpha_1, \dots, \alpha_{n-1}$.
+            Den Vorfaktor liefert Induktion. Die Folgerung: Durch $n$ Punkte mit
+            verschiedenen Stellen $\alpha_i$ geht genau ein Polynom vom Grad
+            höchstens $n - 1$, denn die Matrix des Gleichungssystems für die
+            Koeffizienten ist (transponiert) diese Vandermonde-Matrix. Aufgabe 5
+            nutzt das für eine Wurfparabel.</p>
+
+          <h2 id="endomorphismus">Determinante einer linearen Abbildung</h2>
+
+          <p>Für $F: V \to V$ linear setzt man $\det F = \det A$ mit der Matrix
+            $A$ von $F$ in irgendeiner Basis $X$. Das hängt von der Basis nicht
+            ab, denn in einer anderen Basis ist die Matrix $T^{-1}AT$
+            (<a href="lineare-abbildungen.html#basiswechsel">Basiswechsel</a>),
+            und
+            $\det(T^{-1}AT) = \det(T)^{-1}\det A \det T = \det A$. Über
+            $\mathbb R$ ist $|\det F|$ der Faktor, um den $F$ jedes Volumen
+            streckt: Ein Würfel aus Basisvektoren geht in den Spat aus ihren
+            Bildern über, und jedes andere Gebiet lässt sich durch immer kleinere
+            Würfel ausschöpfen. Genau das braucht die Transformationsformel für
+            Integrale, nur mit der Ableitung einer nichtlinearen Abbildung an
+            der Stelle der Matrix
+            (<a href="../analysis/mehrfachintegrale.html#transformationsformel">Transformationsformel</a>).</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Volumen im Phasenraum</span>
+            <p>Die Zeitentwicklung eines Hamiltonschen Systems bildet
+              Anfangswerte $(q, p)$ auf spätere Werte ab. Ihre Jacobi-Matrix hat
+              stets die Determinante $1$: Das Volumen einer Wolke von Zuständen
+              im Phasenraum bleibt erhalten, auch wenn sich ihre Form stark
+              verzerrt. Reibung zerstört das, die Determinante wird kleiner als
+              $1$. Aufgabe 6 zeigt, dass auch Rechenverfahren daran scheitern
+              können (<a href="../mechanik/hamilton.html#liouville">Satz von
+              Liouville</a>).</p>
+          </div>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"a": "Gitterkonstante in der Ebene", "c": "Gitterkonstante senkrecht zur Ebene", "a_1": "erster Gittervektor", "a_2": "zweiter Gittervektor", "a_3": "dritter Gittervektor", "V": "Volumen der Elementarzelle", "M": "molare Masse", "N_A": "Avogadro-Konstante", "m": "Masse in der Zelle", "ρ": "Dichte", "A": "Matrix mit den Gittervektoren als Spalten"}'>
+            <h3>Beispiel 1: Wie dicht ist Magnesium?</h3>
+            <p>Magnesium hat ein hexagonales Gitter mit den Gitterkonstanten
+              $a = 0{,}3209\,\mathrm{nm}$ und $c = 0{,}5211\,\mathrm{nm}$. Die
+              Elementarzelle wird von
+              $\vec a_1 = a\,(1, 0, 0)$,
+              $\vec a_2 = a\,(-\tfrac12, \tfrac{\sqrt3}{2}, 0)$ und
+              $\vec a_3 = c\,(0, 0, 1)$ aufgespannt und enthält zwei Atome. Die
+              molare Masse ist $M = 24{,}305\,\mathrm{g/mol}$.</p>
+            <p><strong>Gegeben:</strong> $a$, $c$, Gittervektoren, zwei Atome
+              pro Zelle, $M$, $N_A = 6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}}$.
+              <strong>Gesucht:</strong> Zellvolumen $V$ und Dichte $\rho$.</p>
+            <ol>
+              <li>Gittervektoren als Spalten:
+                $$ A = \begin{pmatrix} a & -a/2 & 0 \\ 0 & \sqrt3\,a/2 & 0 \\ 0 & 0 & c \end{pmatrix} . $$</li>
+              <li>$A$ ist eine obere Dreiecksmatrix, die Determinante ist das
+                Produkt der Diagonale:
+                $$ V = \det A = a \cdot \frac{\sqrt3}{2}a \cdot c = \frac{\sqrt3}{2}a^2 c . $$</li>
+              <li>Zahlen:
+                $a^2 = 0{,}10298\,\mathrm{nm^2}$,
+                $$ V = 0{,}8660 \cdot 0{,}10298\,\mathrm{nm^2} \cdot 0{,}5211\,\mathrm{nm} = 0{,}04647\,\mathrm{nm^3} = 4{,}647 \cdot 10^{-23}\,\mathrm{cm^3} . $$</li>
+              <li>Masse in der Zelle:
+                $$ m = \frac{2M}{N_A} = \frac{2 \cdot 24{,}305\,\mathrm{g/mol}}{6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}}} = 8{,}072 \cdot 10^{-23}\,\mathrm g . $$</li>
+              <li>Dichte:
+                $$ \rho = \frac mV = \frac{8{,}072 \cdot 10^{-23}\,\mathrm g}{4{,}647 \cdot 10^{-23}\,\mathrm{cm^3}} = 1{,}737\,\mathrm{g/cm^3} . $$</li>
+              <li>Orientierung: $\det A \gt 0$, die Vektoren bilden ein
+                Rechtssystem. Vertauscht man $\vec a_1$ und $\vec a_2$, wird die
+                Determinante $-0{,}04647\,\mathrm{nm^3}$; das Volumen ist dann
+                ihr Betrag.</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm{nm} \cdot \mathrm{nm} \cdot \mathrm{nm} = \mathrm{nm^3}$
+              und $1\,\mathrm{nm^3} = 10^{-21}\,\mathrm{cm^3}$; die Dichte hat
+              $\mathrm{g/cm^3}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong>
+              $V = 0{,}0465\,\mathrm{nm^3}$, $\rho = 1{,}74\,\mathrm{g/cm^3}$.
+              Das ist der Tabellenwert von Magnesium, dem leichtesten
+              Baumetall, etwa zwei Drittel der Dichte von Aluminium. Mit
+              $V = a^2 c$ (Quader statt Prisma) käme $1{,}50\,\mathrm{g/cm^3}$
+              heraus: Die Schiefe der Zelle steckt im Faktor
+              $\sqrt3/2 = \sin 120°$.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"β": "Geschwindigkeit in Einheiten der Lichtgeschwindigkeit", "γ": "Lorentz-Faktor", "L": "Lorentz-Matrix für (ct, x)", "c": "Lichtgeschwindigkeit", "t": "Zeit im System Σ", "x": "Ort im System Σ", "t′": "Zeit im bewegten System Σ′", "x′": "Ort im bewegten System Σ′", "v": "Relativgeschwindigkeit", "s": "Raumzeit-Intervall"}'>
+            <h3>Beispiel 2: Die Lorentz-Transformation erhält Flächen</h3>
+            <p>Das System $\Sigma'$ bewegt sich mit $v = 0{,}60\,c$ gegen
+              $\Sigma$. Für die Koordinaten $(ct, x)$ ist
+              $$ \begin{pmatrix} ct' \\ x' \end{pmatrix} = L\begin{pmatrix} ct \\ x \end{pmatrix}, \qquad L = \gamma\begin{pmatrix} 1 & -\beta \\ -\beta & 1 \end{pmatrix} . $$
+              Ein Ereignis hat in $\Sigma'$ die Koordinaten
+              $ct' = 2{,}0\,\mathrm m$, $x' = 4{,}0\,\mathrm m$.</p>
+            <p><strong>Gegeben:</strong> $\beta = 0{,}60$, $(ct', x')$.
+              <strong>Gesucht:</strong> $\det L$, $L^{-1}$ und die Koordinaten
+              $(ct, x)$ des Ereignisses in $\Sigma$.</p>
+            <ol>
+              <li>Lorentz-Faktor:
+                $\gamma = 1/\sqrt{1 - 0{,}36} = 1/0{,}80 = 1{,}25$, also
+                $$ L = \begin{pmatrix} 1{,}25 & -0{,}75 \\ -0{,}75 & 1{,}25 \end{pmatrix} . $$</li>
+              <li>Determinante: allgemein
+                $\det L = \gamma^2(1 - \beta^2) = 1$; in Zahlen
+                $1{,}5625 - 0{,}5625 = 1$.</li>
+              <li>Inverse über die Adjunkte (Diagonale tauschen, Nebendiagonale
+                mit Minus, durch $\det L = 1$ teilen):
+                $$ L^{-1} = \gamma\begin{pmatrix} 1 & \beta \\ \beta & 1 \end{pmatrix} . $$
+                Das ist $L$ mit $-v$ statt $v$, wie es das Relativitätsprinzip
+                verlangt.</li>
+              <li>Cramersche Regel für $L\,(ct, x)^{\mathsf T} = (2{,}0;\, 4{,}0)\,\mathrm m$:
+                $$ ct = \frac{\det\begin{pmatrix} 2{,}0 & -0{,}75 \\ 4{,}0 & 1{,}25 \end{pmatrix}}{1}\,\mathrm m = (2{,}5 + 3{,}0)\,\mathrm m = 5{,}5\,\mathrm m, $$
+                $$ x = \frac{\det\begin{pmatrix} 1{,}25 & 2{,}0 \\ -0{,}75 & 4{,}0 \end{pmatrix}}{1}\,\mathrm m = (5{,}0 + 1{,}5)\,\mathrm m = 6{,}5\,\mathrm m . $$</li>
+              <li>Probe mit dem Intervall:
+                $(ct)^2 - x^2 = 30{,}25 - 42{,}25 = -12\,\mathrm{m^2}$ und
+                $(ct')^2 - x'^2 = 4{,}0 - 16 = -12\,\mathrm{m^2}$.</li>
+            </ol>
+            <p>Einheitencheck: $L$ ist dimensionslos, beide Seiten haben die
+              Einheit m. Die Zeit in $\Sigma$ ist
+              $t = 5{,}5\,\mathrm m / c = 18\,\mathrm{ns}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> $\det L = 1$,
+              $(ct, x) = (5{,}5\,\mathrm m;\, 6{,}5\,\mathrm m)$. Die
+              Determinante $1$ heißt: Im Minkowski-Diagramm hat jedes Gebiet
+              in beiden Systemen denselben Flächeninhalt, obwohl die
+              Lorentz-Transformation Quadrate zu schmalen Rauten verzerrt. Auch
+              die Galilei-Transformation hat Determinante $1$; erst die
+              Invarianz von $(ct)^2 - x^2$ kennzeichnet die Lorentz-Transformation
+              (<a href="../relativitaet/lorentz.html#struktur">Lorentz-Transformation</a>).</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Eine 4×4-Determinante mit Gauß</h3>
+            <p>Berechne
+              $$ \det A, \qquad A = \begin{pmatrix} 2 & 1 & 0 & 3 \\ 4 & 2 & 1 & 7 \\ -2 & 3 & 1 & 0 \\ 0 & 4 & 2 & 5 \end{pmatrix} $$
+              mit dem Gauß-Verfahren und prüfe mit der Laplace-Entwicklung.</p>
+            <p><strong>Gegeben:</strong> $A$. <strong>Gesucht:</strong>
+              $\det A$.</p>
+            <ol>
+              <li>Zeile 2 minus $2 \cdot$ Zeile 1, Zeile 3 plus Zeile 1
+                (ändert $\det$ nicht):
+                $$ \begin{pmatrix} 2 & 1 & 0 & 3 \\ 0 & 0 & 1 & 1 \\ 0 & 4 & 1 & 3 \\ 0 & 4 & 2 & 5 \end{pmatrix} . $$</li>
+              <li>In Spalte 2 steht in Zeile 2 eine Null. Zeilen 2 und 3
+                tauschen (Faktor $-1$):
+                $$ -\det\begin{pmatrix} 2 & 1 & 0 & 3 \\ 0 & 4 & 1 & 3 \\ 0 & 0 & 1 & 1 \\ 0 & 4 & 2 & 5 \end{pmatrix} . $$</li>
+              <li>Zeile 4 minus Zeile 2, danach Zeile 4 minus Zeile 3:
+                $$ -\det\begin{pmatrix} 2 & 1 & 0 & 3 \\ 0 & 4 & 1 & 3 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 1 \end{pmatrix} = -(2 \cdot 4 \cdot 1 \cdot 1) = -8 . $$</li>
+              <li>Probe: Entwicklung nach der ersten Spalte mit den
+                Vorzeichen $+, -, +, -$. Die drei nötigen Streichdeterminanten
+                (Sarrus) sind $\det A'_{11} = 9$, $\det A'_{21} = 11$,
+                $\det A'_{31} = -9$:
+                $$ \det A = 2 \cdot 9 - 4 \cdot 11 + (-2) \cdot (-9) - 0 = 18 - 44 + 18 = -8 . $$</li>
+            </ol>
+            <p>Einheitencheck: entfällt, die Matrix ist rein mathematisch.
+              Kontrolle: Beide Wege geben dasselbe.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> $\det A = -8$. Die
+              Matrix ist invertierbar, und das Vorzeichen sagt, dass sie die
+              Orientierung umkehrt. Gauß brauchte fünf Umformungen, die Laplace-Probe
+              drei $3 \times 3$-Determinanten mit je sechs Produkten; die
+              Leibniz-Formel hätte $4! = 24$ Produkte aus je vier Faktoren
+              gebraucht. Der Vorteil von Gauß wächst mit $n$ sehr schnell.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Alle Matrizen sind reell. Nutze die Rechenregeln, wo es geht;
+            Ausmultiplizieren mit der Leibniz-Formel ist fast nie der kürzeste
+            Weg.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>$A$ und $B$ sind $3 \times 3$-Matrizen mit $\det A = -3$ und
+              $\det B = 2$. Berechne</p>
+            <ol type="a">
+              <li>$\det(2A)$,</li>
+              <li>$\det(A^{\mathsf T}B)$,</li>
+              <li>$\det(A^{-1}B^2)$,</li>
+              <li>$\det(BAB^{-1})$,</li>
+              <li>und begründe, warum man $\det(A + B)$ nicht angeben kann.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$2^3 \cdot (-3) = -24$. Jede der drei Spalten wird
+                  verdoppelt.</li>
+                <li>$\det A^{\mathsf T} \det B = (-3) \cdot 2 = -6$.</li>
+                <li>$\frac{1}{-3} \cdot 2^2 = -\frac43$.</li>
+                <li>$2 \cdot (-3) \cdot \frac12 = -3$. Ähnliche Matrizen haben
+                  dieselbe Determinante.</li>
+                <li>Die Determinante ist nicht additiv. Schon $A = B = E_3$
+                  gibt $\det(2E_3) = 8 \ne 1 + 1$. Für $B = -A$ (dann wäre allerdings
+                  $\det B = +3$) wäre sie $0$, für $B = A$ dagegen $8\det A$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"q": "Ladung", "e": "Elementarladung", "v": "Geschwindigkeit", "B": "magnetische Flussdichte", "F": "Lorentzkraft", "e_x": "Einheitsvektor in x-Richtung", "e_y": "Einheitsvektor in y-Richtung", "e_z": "Einheitsvektor in z-Richtung", "a": "Kantenvektor", "b": "Kantenvektor", "c": "Kantenvektor"}'>
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <ol type="a">
+              <li>Ein Elektron ($q = -e = -1{,}602 \cdot 10^{-19}\,\mathrm C$)
+                fliegt mit $\vec v = (2{,}0;\, 0;\, 1{,}0) \cdot 10^5\,\mathrm{m/s}$
+                durch das Feld $\vec B = (0;\, 0{,}50;\, 0)\,\mathrm T$. Berechne
+                $\vec F = q\,\vec v \times \vec B$ mit der formalen Determinante
+                $$ \vec v \times \vec B = \det\begin{pmatrix} \hat e_x & v_x & B_x \\ \hat e_y & v_y & B_y \\ \hat e_z & v_z & B_z \end{pmatrix} $$
+                und prüfe, dass $\vec F$ senkrecht auf $\vec v$ steht.</li>
+              <li>Welches Volumen hat der Spat aus
+                $\vec a = (1, 0, 0)$, $\vec b = (1, 2, 0)$, $\vec c = (1, 1, 3)$
+                (in cm)? Bilden die Vektoren ein Rechtssystem?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Entwicklung nach der ersten Spalte (Einheiten
+                  $10^5\,\mathrm{m/s} \cdot \mathrm T$):
+                  $\hat e_x(0 \cdot 0 - 1{,}0 \cdot 0{,}50) - \hat e_y(2{,}0 \cdot 0 - 1{,}0 \cdot 0) + \hat e_z(2{,}0 \cdot 0{,}50 - 0)$,
+                  also
+                  $\vec v \times \vec B = (-0{,}50;\, 0;\, 1{,}0) \cdot 10^5\,\mathrm{T\,m/s}$
+                  und
+                  $$ \vec F = (8{,}0;\, 0;\, -16) \cdot 10^{-15}\,\mathrm N . $$
+                  Probe: $\vec F \cdot \vec v \propto 2{,}0 \cdot 8{,}0 + 1{,}0 \cdot (-16) = 0$.
+                  Einheit: $\mathrm{C \cdot m/s \cdot T} = \mathrm{C \cdot m/s \cdot N/(A\,m)} = \mathrm N$.</li>
+                <li>Mit den Vektoren als Spalten ist die Matrix eine obere
+                  Dreiecksmatrix mit Diagonale $1, 2, 3$, also
+                  $\det = 6$ und $V = 6\,\mathrm{cm^3}$. Positiv: ein
+                  Rechtssystem.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"R": "Drehmatrix", "S": "Spiegelungsmatrix", "P": "Paritätsmatrix", "φ": "Drehwinkel", "n": "Dimension", "x": "Koordinate", "y": "Koordinate", "z": "Koordinate (Drehachse)"}'>
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <ol type="a">
+              <li>Berechne die Determinanten der Drehung um die $z$-Achse
+                $R = \begin{pmatrix} \cos\varphi & -\sin\varphi & 0 \\ \sin\varphi & \cos\varphi & 0 \\ 0 & 0 & 1 \end{pmatrix}$,
+                der Spiegelung an der $xy$-Ebene $S = \mathrm{diag}(1, 1, -1)$
+                und der Parität $P = -E_3$.</li>
+              <li>Zeige: In der Ebene ist $-E_2$ eine Drehung, im Raum ist
+                $-E_3$ keine.</li>
+              <li>Was ist $PS$? Ist das eine Drehung, und wenn ja, welche?</li>
+              <li>Warum kann eine Folge von Drehungen nie eine Spiegelung
+                ergeben?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Entwicklung nach der dritten Zeile:
+                  $\det R = \cos^2\varphi + \sin^2\varphi = 1$. $S$ und $P$ sind
+                  Diagonalmatrizen: $\det S = -1$, $\det P = (-1)^3 = -1$.</li>
+                <li>$-E_2$ ist die Drehmatrix mit $\varphi = 180°$
+                  ($\cos = -1$, $\sin = 0$), Determinante $+1$. Jede Drehung
+                  im Raum hat Determinante $+1$, aber $\det(-E_3) = -1$.</li>
+                <li>$PS = \mathrm{diag}(-1, -1, 1)$ mit $\det = (-1)(-1) = 1$.
+                  Das ist $R$ mit $\varphi = 180°$: eine Drehung um die
+                  $z$-Achse, also um die Normale der Spiegelebene.</li>
+                <li>Nach dem Produktsatz ist die Determinante einer Folge von
+                  Drehungen $1 \cdot 1 \cdots 1 = 1$, eine Spiegelung hat $-1$.
+                  Eine rechte Hand lässt sich durch Drehen nie in eine linke
+                  verwandeln; dazu braucht es einen Spiegel.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"I_1": "Strom durch R₁", "I_2": "Strom durch die zweite Quelle", "I_3": "Strom durch R₃", "A_2": "A mit der zweiten Spalte ersetzt durch die rechte Seite", "R_3": "Widerstand in der Mitte"}'>
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>In Beispiel 1 der Seite
+              <a href="gleichungssysteme.html#beispiele">Lineare
+              Gleichungssysteme</a> führen die Kirchhoffschen Regeln auf</p>
+            $$ \begin{pmatrix} 1 & 1 & -1 \\ 2 & 0 & 6 \\ 0 & 3 & 6 \end{pmatrix}\begin{pmatrix} I_1 \\ I_2 \\ I_3 \end{pmatrix} = \begin{pmatrix} 0 \\ 12 \\ 4{,}5 \end{pmatrix} $$
+            <p>(Ströme in A, Widerstände in $\Omega$, Spannungen in V).</p>
+            <ol type="a">
+              <li>Berechne $\det A$ mit der Regel von Sarrus.</li>
+              <li>Berechne nur $I_2$ mit der Cramerschen Regel.</li>
+              <li>Für welche Widerstände $R_3$ in der Mitte wäre das System
+                nicht eindeutig lösbar? (Ersetze die $6$ in der Spalte von $I_3$
+                durch $R_3$.)</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Plus-Diagonalen: $1 \cdot 0 \cdot 6 + 1 \cdot 6 \cdot 0 + (-1) \cdot 2 \cdot 3 = -6$.
+                  Minus-Diagonalen: $(-1) \cdot 0 \cdot 0 + 1 \cdot 6 \cdot 3 + 1 \cdot 2 \cdot 6 = 30$.
+                  $\det A = -6 - 30 = -36$ (Einheit $\Omega^2$).</li>
+                <li>Spalte 2 durch die rechte Seite ersetzen:
+                  $$ \det A_2 = \det\begin{pmatrix} 1 & 0 & -1 \\ 2 & 12 & 6 \\ 0 & 4{,}5 & 6 \end{pmatrix} = 72 + 0 - 9 - (0 + 27 + 0) = 36 , $$
+                  also $I_2 = 36/(-36) = -1{,}0\,\mathrm A$ (Einheit
+                  $\mathrm{V\,\Omega}/\Omega^2 = \mathrm A$), wie in Beispiel 1.</li>
+                <li>Mit $R_3$ statt $6$:
+                  $\det = 1 \cdot (0 - 3R_3) - 1 \cdot (2R_3 - 0) + (-1)(6 - 0) = -5R_3 - 6$.
+                  Null wäre das nur für $R_3 = -1{,}2\,\Omega$. Mit echten, positiven
+                  Widerständen ist das Netz immer eindeutig lösbar; physikalisch
+                  ist das klar, denn Ströme in einem Netz aus Widerständen sind
+                  durch die Quellen festgelegt.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"z": "Höhe", "z_0": "Anfangshöhe", "v_0": "Anfangsgeschwindigkeit nach oben", "g": "Fallbeschleunigung", "t": "Zeit", "t_1": "erster Messzeitpunkt", "t_2": "zweiter Messzeitpunkt", "t_3": "dritter Messzeitpunkt", "V": "Vandermonde-Matrix der Messzeiten", "V_3": "V mit der dritten Spalte ersetzt durch die Messwerte", "k": "Koeffizient vor t²"}'>
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein Ball wird senkrecht hochgeworfen (z-Achse nach oben). Eine
+              Kamera misst die Höhe zu drei Zeiten:
+              $z(0{,}20\,\mathrm s) = 1{,}604\,\mathrm m$,
+              $z(0{,}40\,\mathrm s) = 1{,}815\,\mathrm m$,
+              $z(0{,}60\,\mathrm s) = 1{,}634\,\mathrm m$. Ohne Luftwiderstand
+              ist $z(t) = z_0 + v_0 t + k t^2$ mit $k = -g/2$.</p>
+            <ol type="a">
+              <li>Stelle das lineare Gleichungssystem für $z_0$, $v_0$, $k$
+                auf. Welche Matrix entsteht?</li>
+              <li>Berechne ihre Determinante mit der Vandermonde-Formel. Warum
+                ist das System für drei verschiedene Zeiten immer eindeutig
+                lösbar?</li>
+              <li>Bestimme $g$ mit der Cramerschen Regel, ohne $z_0$ und $v_0$
+                auszurechnen.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Je Messung eine Zeile $z_0 + v_0 t_i + k t_i^2 = z(t_i)$:
+                  $$ V = \begin{pmatrix} 1 & 0{,}20 & 0{,}040 \\ 1 & 0{,}40 & 0{,}16 \\ 1 & 0{,}60 & 0{,}36 \end{pmatrix} $$
+                  (Zeiten in s). Das ist die Transponierte einer
+                  Vandermonde-Matrix.</li>
+                <li>$\det V = (t_2 - t_1)(t_3 - t_1)(t_3 - t_2) = 0{,}20 \cdot 0{,}40 \cdot 0{,}20\,\mathrm{s^3} = 0{,}016\,\mathrm{s^3}$.
+                  Sie ist genau dann null, wenn zwei Zeiten gleich sind. Bei
+                  drei verschiedenen Zeiten gibt es also genau eine Parabel durch
+                  die Messpunkte.</li>
+                <li>Dritte Spalte durch die Messwerte ersetzen und nach der
+                  ersten Spalte entwickeln, nachdem man Zeile 1 von den anderen
+                  abgezogen hat:
+                  $$ \det V_3 = \det\begin{pmatrix} 1 & 0{,}20 & 1{,}604 \\ 0 & 0{,}20 & 0{,}211 \\ 0 & 0{,}40 & 0{,}030 \end{pmatrix} = 0{,}20 \cdot 0{,}030 - 0{,}40 \cdot 0{,}211 = -0{,}0784\,\mathrm{m\,s} . $$
+                  Also $k = -0{,}0784/0{,}016\,\mathrm{m/s^2} = -4{,}90\,\mathrm{m/s^2}$ und
+                  $g = -2k = 9{,}80\,\mathrm{m/s^2}$.</li>
+              </ol>
+              <p><strong>Zum Nachdenken:</strong> Mit nur drei Punkten geht jeder
+                Messfehler voll in $g$ ein. Ein Millimeter Fehler in der
+                mittleren Höhe ändert $\det V_3$ um
+                $0{,}40\,\mathrm s \cdot 0{,}001\,\mathrm m = 0{,}0004\,\mathrm{m\,s}$,
+                also $g$ um $2 \cdot 0{,}0004/0{,}016\,\mathrm{m/s^2} = 0{,}05\,\mathrm{m/s^2}$. Mit mehr Messpunkten nimmt man
+                deshalb eine Ausgleichsparabel
+                (<a href="gleichungssysteme.html#ausgleich">Ausgleichsrechnung</a>).</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"x": "Auslenkung", "p": "Impuls", "x_k": "Auslenkung nach k Schritten", "p_k": "Impuls nach k Schritten", "x_k+1": "Auslenkung nach k + 1 Schritten", "p_k+1": "Impuls nach k + 1 Schritten", "m": "Masse", "D": "Federkonstante", "ω": "Kreisfrequenz √(D/m)", "Δt": "Zeitschritt", "t": "Zeit", "M": "Matrix eines Rechenschritts", "M_E": "Matrix des expliziten Euler-Schritts", "M_S": "Matrix des symplektischen Euler-Schritts", "Φ_t": "exakte Zeitentwicklung über die Zeit t", "E": "Energie des Oszillators"}'>
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein Federpendel mit $\omega = \sqrt{D/m}$ hat die exakte
+              Zeitentwicklung im Phasenraum
+              $$ \begin{pmatrix} x(t) \\ p(t) \end{pmatrix} = \Phi_t\begin{pmatrix} x(0) \\ p(0) \end{pmatrix}, \qquad \Phi_t = \begin{pmatrix} \cos\omega t & \frac{\sin\omega t}{m\omega} \\ -m\omega\sin\omega t & \cos\omega t \end{pmatrix} . $$</p>
+            <ol type="a">
+              <li>Berechne $\det\Phi_t$. Was bedeutet das für eine Wolke von
+                Anfangszuständen?</li>
+              <li>Das explizite Euler-Verfahren rechnet
+                $x_{k+1} = x_k + \Delta t\,p_k/m$,
+                $p_{k+1} = p_k - D\,\Delta t\,x_k$. Stelle die Matrix $M_E$ eines
+                Schritts auf und berechne ihre Determinante. Wie wächst die
+                Fläche nach $1000$ Schritten für $\omega = 2\pi\,\mathrm{s^{-1}}$,
+                $\Delta t = 0{,}010\,\mathrm s$?</li>
+              <li>Das symplektische Euler-Verfahren benutzt im zweiten Schritt
+                schon das neue $x$: $p_{k+1} = p_k - D\,\Delta t\,x_{k+1}$.
+                Berechne $\det M_S$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\det\Phi_t = \cos^2\omega t + \frac{m\omega\sin^2\omega t}{m\omega} = 1$.
+                  Die Wolke verformt sich, behält aber ihre Fläche im
+                  Phasenraum: der Satz von Liouville für den Oszillator.</li>
+                <li>$$ M_E = \begin{pmatrix} 1 & \Delta t/m \\ -D\,\Delta t & 1 \end{pmatrix}, \qquad \det M_E = 1 + \frac{D}{m}\Delta t^2 = 1 + \omega^2\Delta t^2 . $$
+                  Mit $\omega\Delta t = 0{,}0628$ ist
+                  $\det M_E = 1{,}00395$, nach 1000 Schritten (10 s) ist die
+                  Fläche auf das $1{,}00395^{1000} = 51$-Fache gewachsen. Beim Oszillator ist
+                  die Fläche der Phasenellipse $2\pi E/\omega$, die Energie ist
+                  also auf das Fünfzigfache gestiegen, die Amplitude auf etwa das
+                  Siebenfache. Das Verfahren erfindet Energie.</li>
+                <li>Einsetzen von $x_{k+1}$:
+                  $p_{k+1} = -D\,\Delta t\,x_k + (1 - \omega^2\Delta t^2)\,p_k$, also
+                  $$ M_S = \begin{pmatrix} 1 & \Delta t/m \\ -D\,\Delta t & 1 - \omega^2\Delta t^2 \end{pmatrix}, \qquad \det M_S = 1 - \omega^2\Delta t^2 + \omega^2\Delta t^2 = 1 . $$
+                  Dieses Verfahren erhält die Phasenraumfläche exakt; die
+                  Energie schwankt nur leicht um den richtigen Wert, statt
+                  wegzulaufen.</li>
+              </ol>
+              <p><strong>Zum Nachdenken:</strong> Deshalb rechnen
+                Planetenbahnen und Molekulardynamik-Simulationen mit
+                symplektischen Verfahren wie dem Leapfrog- oder
+                Verlet-Verfahren: Eine Abweichung der Determinante von $1$ um wenige Promille pro
+                Schritt entscheidet über Millionen Schritte hinweg, ob das simulierte
+                System stabil bleibt
+                (<a href="../mechanik/hamilton.html#liouville">Satz von
+                Liouville</a>).</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

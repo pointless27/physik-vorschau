@@ -108,7 +108,10 @@
         var A = 1 / Math.sqrt(1 - g * g);
         [1, -1].forEach(function (sg) {
           pts = [];
-          for (i = 0; i <= 80; i++) { t = i / 80 * TMAX; pts.push([X(t), Y(sg * A * Math.exp(-g * t))]); }
+          for (i = 0; i <= 80; i++) {                  // nur der Teil im Diagramm
+            t = i / 80 * TMAX;
+            if (A * Math.exp(-g * t) <= 1.08) pts.push([X(t), Y(sg * A * Math.exp(-g * t))]);
+          }
           s("polyline", { "class": "hilfslinie", points: linienzug(pts) }, g0);
         });
       }
@@ -179,8 +182,9 @@
       } else if (g < 1) {
         var wd2 = Math.sqrt(1 - g * g), rest = Math.exp(-2 * Math.PI * g / wd2);
         satz = "Schwingfall: λ₁,₂ = −γ ± i ωd liegen auf dem Halbkreis vom Radius ω₀. Der Imaginärteil ωd = " + zahl(wd2, 2) +
-          " ω₀ ist die Kreisfrequenz der Schwingung. Der Realteil −γ lässt die Ausschläge mit e^(−γt) abklingen (gestrichelte Hüllkurve): Nach jeder Schwingung bleibt das " +
-          zahl(rest, rest < 0.01 ? 4 : 2) + "-Fache übrig.";
+          " ω₀ ist die Kreisfrequenz der Schwingung. Der Realteil −γ lässt die Ausschläge mit e^(−γt) abklingen (gestrichelte Hüllkurve): Nach jeder Schwingung bleibt " +
+          (rest < 1e-4 ? "praktisch nichts übrig (weniger als ein Zehntausendstel)." :
+            "das " + zahl(rest, rest < 0.01 ? 4 : 2) + "-Fache übrig.");
       } else {
         satz = "Kriechfall: zwei reelle Lösungen λ₁ = " + zahl(l1[0], 2) + " ω₀ und λ₂ = " + zahl(l2[0], 2) +
           " ω₀. Der Anteil mit λ₂ ist schnell verschwunden. Übrig bleibt e^(λ₁t), und weil λ₁ näher an null liegt als −ω₀, kriecht der Körper langsamer zurück als im Grenzfall (dünne graue Kurve).";

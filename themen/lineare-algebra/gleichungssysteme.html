@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lineare Gleichungssysteme</title>
+  <meta name="description" content="Lineare Gleichungssysteme: geometrische Deutung, Gauß-Verfahren und Zeilenstufenform, Rang und Lösbarkeit, Lösungsmenge als partikuläre plus homogene Lösung, Inverse, LR-Zerlegung, Pivotsuche und Ausgleichsrechnung, mit Kirchhoff-Netzen, Wärmeleitung und Messdaten.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/gleichungssysteme.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "A": "Koeffizientenmatrix",
+    "B": "Matrix in Zeilenstufenform",
+    "L": "untere Dreiecksmatrix mit Einsen auf der Diagonale",
+    "R": "obere Dreiecksmatrix (Zeilenstufenform)",
+    "P": "Permutationsmatrix (Zeilentausch)",
+    "S": "invertierbare Matrix (Produkt von Elementarmatrizen)",
+    "E_m": "m×m-Einheitsmatrix",
+    "E_n": "n×n-Einheitsmatrix",
+    "E_ij": "Matrix mit einer 1 in Zeile i, Spalte j und sonst Nullen",
+    "K": "Körper der Skalare (meist ℝ oder ℂ)",
+    "E_ii": "Matrix mit einer 1 an der Stelle (i, i)",
+    "E_jj": "Matrix mit einer 1 an der Stelle (j, j)",
+    "E_ji": "Matrix mit einer 1 an der Stelle (j, i)",
+    "E_3": "3×3-Einheitsmatrix",
+    "M_A,b": "Lösungsmenge von A x = b",
+    "M_A,0": "Lösungsmenge des homogenen Systems (Kern von A)",
+    "M_SA,Sb": "Lösungsmenge des umgeformten Systems",
+    "X": "gesuchte inverse Matrix",
+    "v_i": "Vektor",
+    "v_k": "Vektor",
+    "v_n−r": "letzter Basisvektor des Lösungsraums",
+    "I": "Zweigstrom",
+    "a_11": "Koeffizient",
+    "a_12": "Koeffizient",
+    "a_1n": "Koeffizient",
+    "a_m1": "Koeffizient",
+    "a_mn": "Koeffizient",
+    "a_ik": "Koeffizient",
+    "a_kk": "Pivotelement im k-ten Schritt",
+    "a": "Parameter",
+    "b": "Vektor der rechten Seiten",
+    "b_i": "rechte Seite der Gleichung i",
+    "b_1": "rechte Seite der ersten Gleichung",
+    "b_m": "rechte Seite der letzten Gleichung",
+    "x": "Vektor der Unbekannten",
+    "x_j": "Unbekannte",
+    "x_1": "erste Unbekannte",
+    "x_2": "zweite Unbekannte",
+    "x_3": "dritte Unbekannte",
+    "x_4": "vierte Unbekannte",
+    "x_n": "letzte Unbekannte",
+    "x_0": "partikuläre (spezielle) Lösung",
+    "x_h": "Lösung des homogenen Systems",
+    "y": "Unbekannte bzw. Hilfsvektor",
+    "z": "Unbekannte",
+    "v_0": "partikuläre Lösung",
+    "v_1": "Basisvektor des Lösungsraums",
+    "u": "Lösung",
+    "w": "Lösung",
+    "n": "Anzahl der Unbekannten",
+    "m": "Anzahl der Gleichungen",
+    "r": "Rang (Zahl der Stufen)",
+    "k": "Schritt des Verfahrens bzw. Zeilenindex",
+    "i": "Zeilenindex",
+    "j": "Spaltenindex",
+    "l_ik": "Faktor, mit dem Zeile k von Zeile i abgezogen wird",
+    "l_21": "Eliminationsfaktor",
+    "t": "freier Parameter",
+    "α": "Faktor einer Zeilenumformung",
+    "λ": "freier Parameter bzw. Faktor",
+    "μ": "freier Parameter",
+    "I_1": "Strom durch R₁ und die erste Quelle",
+    "I_2": "Strom durch R₂ und die zweite Quelle",
+    "I_3": "Strom durch R₃",
+    "U_1": "Spannung der ersten Quelle",
+    "U_2": "Spannung der zweiten Quelle",
+    "R_1": "Widerstand",
+    "R_2": "Widerstand",
+    "R_3": "Widerstand",
+    "φ": "elektrisches Potential",
+    "ρ": "Ladungsdichte",
+    "ε_0": "elektrische Feldkonstante",
+    "h": "Gitterabstand"
+  }
+  </script>
+</head>
+<body data-thema="gleichungssysteme">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Lineare Gleichungssysteme</h1>
+        <p class="untertitel">Wie man drei Ströme aus drei verketteten
+          Gleichungen bekommt, warum es nie genau zwei Lösungen gibt und was
+          eine Treppe aus Zahlen damit zu tun hat.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Zwei Batterien, drei Widerstände, drei unbekannte Ströme. Die
+            Kirchhoffschen Regeln liefern dafür genau drei Gleichungen: An
+            einem Knoten fließt so viel hinein wie heraus, und auf jedem
+            geschlossenen Weg durch die Schaltung addieren sich die Spannungen
+            zu null. Keine der Gleichungen verrät aber einen Strom für sich,
+            jede verknüpft mehrere. Bei drei Unbekannten kommt man mit
+            Einsetzen und etwas Geduld noch durch. Ein Netz mit zwanzig Maschen
+            braucht ein Verfahren, das immer funktioniert und nebenbei sagt, ob
+            es überhaupt eine Lösung gibt und wie viele.</p>
+
+          <h2 id="geometrie">Jede Gleichung ist eine Gerade</h2>
+
+          <p>Eine lineare Gleichung mit zwei Unbekannten, etwa $x + y = 3$,
+            beschreibt eine Gerade in der Ebene: alle Punkte $(x, y)$, die sie
+            erfüllen. Zwei Gleichungen gemeinsam zu lösen heißt, die Punkte zu
+            suchen, die auf beiden Geraden liegen. Zwei Geraden schneiden sich
+            in einem Punkt, oder sie laufen parallel und treffen sich nie, oder
+            sie liegen aufeinander (Abb. 1). Mit drei Unbekannten werden aus
+            den Geraden Ebenen im Raum, und es bleibt bei denselben Fällen: ein
+            Punkt, gar nichts oder unendlich viele Punkte.</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+<svg class="abb" viewBox="0 0 220 210" role="img" aria-label="Zwei Geraden schneiden sich in genau einem Punkt">
+<defs><marker id="pfeil-abb1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="achse" d="M10 175L210 175" marker-end="url(#pfeil-abb1a)"/>
+<path class="achse" d="M30 195L30 19" marker-end="url(#pfeil-abb1a)"/>
+<text class="klein" x="210" y="190" text-anchor="end" font-style="italic">x</text>
+<text class="klein" x="22" y="23" text-anchor="end" font-style="italic">y</text>
+<line class="kurve blau" x1="14" y1="39" x2="166" y2="191"/>
+<line class="kurve kupfer" x1="22" y1="191" x2="106" y2="23"/>
+<circle class="punkt" cx="70" cy="95" r="4.5"/>
+<text x="110.0" y="204" text-anchor="middle">genau eine Lösung</text>
+</svg>
+<svg class="abb" viewBox="0 0 220 210" role="img" aria-label="Zwei parallele Geraden ohne gemeinsamen Punkt">
+<defs><marker id="pfeil-abb1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="achse" d="M10 175L210 175" marker-end="url(#pfeil-abb1b)"/>
+<path class="achse" d="M30 195L30 19" marker-end="url(#pfeil-abb1b)"/>
+<text class="klein" x="210" y="190" text-anchor="end" font-style="italic">x</text>
+<text class="klein" x="22" y="23" text-anchor="end" font-style="italic">y</text>
+<line class="kurve blau" x1="14" y1="39" x2="166" y2="191"/>
+<line class="kurve kupfer" x1="14" y1="99" x2="106" y2="191"/>
+<text x="110.0" y="204" text-anchor="middle">keine Lösung</text>
+</svg>
+<svg class="abb" viewBox="0 0 220 210" role="img" aria-label="Zwei Geraden, die aufeinander liegen">
+<defs><marker id="pfeil-abb1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="achse" d="M10 175L210 175" marker-end="url(#pfeil-abb1c)"/>
+<path class="achse" d="M30 195L30 19" marker-end="url(#pfeil-abb1c)"/>
+<text class="klein" x="210" y="190" text-anchor="end" font-style="italic">x</text>
+<text class="klein" x="22" y="23" text-anchor="end" font-style="italic">y</text>
+<line class="kurve blau" x1="14" y1="39" x2="166" y2="191"/>
+<line class="hilfslinie kupfer" style="stroke-width:2.5" x1="14" y1="39" x2="166" y2="191"/>
+<text x="110.0" y="204" text-anchor="middle">unendlich viele</text>
+</svg>
+</div>
+<figcaption>Abb. 1: Zwei lineare Gleichungen in zwei Unbekannten.
+              Links schneiden sich die Geraden in genau einem Punkt, in der
+              Mitte sind sie parallel (keine Lösung), rechts liegen sie
+              aufeinander (unendlich viele Lösungen).</figcaption>
+          </figure>
+
+          <p>Genau zwei Lösungen kann es nie geben. Liegen zwei Punkte auf
+            einer Geraden, dann liegt auch jeder Punkt dazwischen und dahinter
+            auf ihr. Für lineare Gleichungen gilt das immer: Mit zwei Lösungen
+            ist jeder Punkt auf ihrer Verbindungslinie ebenfalls eine Lösung.
+            Bei einer quadratischen Gleichung ist das anders, $x^2 = 4$ hat
+            genau die zwei Lösungen $\pm 2$.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \begin{gathered} \begin{aligned} a_{11}x_1 + a_{12}x_2 + \dots + a_{1n}x_n &= b_1 \\ &\;\;\vdots \\ a_{m1}x_1 + a_{m2}x_2 + \dots + a_{mn}x_n &= b_m \end{aligned} \\ \Longleftrightarrow\quad A\,x = b \end{gathered} $$
+              <p><strong>Lineares Gleichungssystem.</strong> Die Zahlen vor den
+                Unbekannten bilden die Matrix $A$, die Unbekannten den Vektor
+                $x$, die rechten Seiten den Vektor $b$. Jede Zeile ist eine
+                Gleichung.</p>
+            </div>
+          </div>
+
+          <h2 id="elimination">Eliminieren, eine Unbekannte nach der anderen</h2>
+
+          <p>Das Standardverfahren trägt den Namen von Carl Friedrich Gauß,
+            chinesische Rechenbücher kannten es schon vor rund 2000 Jahren. Man
+            zieht ein passendes Vielfaches einer Gleichung von einer anderen
+            ab, sodass eine Unbekannte herausfällt. Aus drei Gleichungen mit
+            drei Unbekannten werden so zwei Gleichungen mit zwei Unbekannten,
+            dann eine mit einer. Die letzte löst man direkt und setzt rückwärts
+            ein.</p>
+
+          <p>Warum ändert das Abziehen nichts an den Lösungen? Weil jeder
+            Schritt umkehrbar ist. Wer die abgezogene Gleichung wieder addiert,
+            hat das alte System zurück. Jede Lösung des alten Systems löst also
+            das neue und umgekehrt. Im Bild sieht man das schön: Beim Abziehen
+            dreht sich die zweite Gerade um den Schnittpunkt, ohne ihn zu
+            verlassen, bis sie waagerecht liegt. Dann ist $y$ direkt
+            abzulesen.</p>
+
+          <figure class="interaktiv" data-modell="elimination">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Blau ist Zeile 1, rot Zeile 2. Mit dem Regler ziehst du
+              das $\lambda$-fache von Zeile 1 von Zeile 2 ab; blass bleibt die
+              ursprüngliche Zeile 2 stehen. Bei $\lambda = 2$ ist $x$
+              eliminiert. Vergleiche die drei Fälle: Bei parallelen Geraden
+              läuft die rote Gerade davon und es bleibt ein Widerspruch, bei
+              gleichen Geraden verschwindet die Bedingung ganz.</figcaption>
+          </figure>
+
+          <p>Nach dem Eliminieren hat das System die Form einer Treppe: Jede
+            Zeile beginnt mindestens eine Stelle weiter rechts als die darüber.
+            Diese <strong>Zeilenstufenform</strong> ist das Ziel des Verfahrens,
+            gleich wie groß das System ist. Ganz ohne Tücken ist es nicht. Steht
+            dort, durch das man teilen will, eine Null, tauscht man zwei Zeilen.
+            Steht dort eine sehr kleine Zahl, verstärkt ein Computer mit seinen
+            begrenzten Stellen die Rundungsfehler; deshalb nimmt er als Teiler
+            jeweils die betragsgrößte Zahl der Spalte.</p>
+
+          <h2 id="wie-viele">Wie viele Lösungen?</h2>
+
+          <p>Manchmal verschwindet beim Eliminieren eine ganze Zeile, links
+            steht nur noch $0$. Ist die rechte Seite ebenfalls null, war die
+            Gleichung überflüssig, sie folgte aus den anderen. Im Stromnetz
+            passiert das immer, wenn du für jeden Knoten eine Gleichung
+            aufschreibst: Die letzte Knotenregel ist die Summe der übrigen.
+            Steht rechts keine Null, heißt die Zeile zum Beispiel $0 = 4$. Das
+            System ist widersprüchlich wie die parallelen Geraden und hat keine
+            Lösung.</p>
+
+          <p>Die Zahl der Stufen, die übrig bleiben, heißt
+            <strong>Rang</strong>. Sie zählt die Gleichungen, die wirklich
+            Neues sagen. Bei $n$ Unbekannten und Rang $r$ bleiben $n - r$
+            Unbekannte frei wählbar, und die Lösungsmenge ist eine Gerade, eine
+            Ebene oder ein höherdimensionales Gegenstück. Mehr Gleichungen als
+            Unbekannte heißt also nicht automatisch „keine Lösung“, und mehr
+            Unbekannte als Gleichungen nicht automatisch „unendlich viele“: Es
+            kommt auf den Rang an.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ A\,x = b \text{ lösbar} \iff \operatorname{rk}(A\,|\,b) = \operatorname{rk} A $$
+              <p><strong>Lösbarkeit.</strong> Hängt man die rechte Seite als
+                weitere Spalte an, darf der Rang nicht wachsen; sonst entsteht
+                eine Zeile der Form $0 = $ Zahl.</p>
+            </div>
+            <div class="formel-zeile">
+              $$ \begin{gathered} x = x_0 + x_h \quad\text{mit}\quad A\,x_h = 0 \\ \text{Zahl der freien Parameter} = n - \operatorname{rk} A \end{gathered} $$
+              <p><strong>Bauform der Lösung.</strong> Eine einzige Lösung $x_0$
+                und alle Lösungen mit rechter Seite null ergeben zusammen alle
+                Lösungen.</p>
+            </div>
+          </div>
+
+          <p>Diese Bauform kennst du von linearen Differentialgleichungen:
+            spezielle Lösung plus allgemeine Lösung der homogenen Gleichung.
+            Das ist kein Zufall, beide Male sucht man die Urbilder einer
+            linearen Abbildung (<a href="lineare-abbildungen.html#kern-bild">Kern
+            und Bild</a>). Der Anteil $x_h$ ist das, was die Abbildung
+            verschluckt. Er ist nur dann null, wenn die Matrix nichts
+            verschluckt, und dann ist die Lösung eindeutig.</p>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Stromnetze:</strong> Knoten- und Maschenregel geben
+                ein lineares System für die Zweigströme; eine Knotengleichung
+                ist immer überflüssig
+                (<a href="../elektrodynamik/strom-widerstand.html#kirchhoff">Kirchhoffsche
+                Regeln</a>).</li>
+              <li><strong>Felder auf dem Rechner:</strong> Die
+                Poisson-Gleichung auf einem Gitter wird zu einem System mit
+                einer Unbekannten pro Gitterpunkt, oft Millionen davon
+                (<a href="../elektrodynamik/randwertprobleme.html#problem">Randwertprobleme</a>).</li>
+              <li><strong>Gleichgewicht:</strong> Kräfte und Drehmomente an
+                einem ruhenden Körper geben lineare Gleichungen für die
+                Lagerkräfte. Ist der Rang zu klein, legt die Statik sie gar
+                nicht fest
+                (<a href="../mechanik/kraefte.html">Kräfte</a>).</li>
+              <li><strong>Eigenschwingungen:</strong> Eine Normalschwingung
+                gekoppelter Pendel ist eine Lösung eines homogenen Systems, die
+                nicht null ist. Die gibt es nur bei bestimmten Frequenzen
+                (<a href="../schwingungen-wellen/gekoppelte-schwingungen.html#vertiefung">Gekoppelte
+                Schwingungen</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Merke</span>
+            <ul>
+              <li>Ein lineares Gleichungssystem hat keine, genau eine oder
+                unendlich viele Lösungen.</li>
+              <li>Das Gauß-Verfahren zieht Vielfache von Gleichungen
+                voneinander ab, bis eine Treppe entsteht. Die Lösungen ändern
+                sich dabei nicht.</li>
+              <li>Der Rang zählt die unabhängigen Gleichungen. Unbekannte minus
+                Rang ergibt die Zahl der frei wählbaren Parameter.</li>
+              <li>Alle Lösungen sind eine spezielle Lösung plus die Lösungen
+                des Systems mit rechter Seite null.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>$K$ ist ein Körper, meist $\mathbb R$ oder $\mathbb C$; alles
+            gilt aber wörtlich auch über endlichen Körpern wie $\mathbb F_7$
+            (<a href="algebraische-strukturen.html">Gruppen, Ringe und
+            Körper</a>). Rang, Kern und Bild einer Matrix stehen auf der Seite
+            <a href="lineare-abbildungen.html#rang">Lineare Abbildungen und
+            Matrizen</a>; hier geht es darum, wie man sie ausrechnet.</p>
+
+          <h2 id="begriffe">Begriffe</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (lineares Gleichungssystem)</span>
+            <p>Zu $A \in K^{m \times n}$ und $b \in K^m$ heißt $A\,x = b$ ein
+              <strong>lineares Gleichungssystem</strong> mit $m$ Gleichungen und
+              $n$ Unbekannten $x \in K^n$. Es heißt <strong>homogen</strong>,
+              wenn $b = 0$, sonst <strong>inhomogen</strong>. Die
+              <strong>Lösungsmenge</strong> ist
+              $$ M_{A,b} = \{x \in K^n : A\,x = b\} . $$
+              Die Matrix $(A\,|\,b) \in K^{m \times (n+1)}$ mit $b$ als
+              zusätzlicher Spalte heißt <strong>erweiterte
+              Koeffizientenmatrix</strong>.</p>
+          </div>
+
+          <p>Liest man $A$ als lineare Abbildung $x \mapsto Ax$ von $K^n$ nach
+            $K^m$, so ist $M_{A,b}$ das Urbild von $b$, also die Faser über $b$.
+            Daraus folgt die ganze Struktur der Lösungsmenge.</p>
+
+          <h2 id="struktur">Struktur der Lösungsmenge</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Lösungsstruktur)</span>
+            <ol>
+              <li>$M_{A,0} = \operatorname{Ker} A$ ist ein Untervektorraum der
+                Dimension $n - \operatorname{rk} A$.</li>
+              <li>Ist $v_0$ eine Lösung von $A\,x = b$ (eine
+                <strong>partikuläre Lösung</strong>), so gilt
+                $$ M_{A,b} = v_0 + M_{A,0} = \{v_0 + x_h : A\,x_h = 0\} . $$</li>
+              <li>(Lösbarkeitskriterium) $A\,x = b$ ist genau dann lösbar, wenn
+                $\operatorname{rk}(A\,|\,b) = \operatorname{rk} A$.</li>
+            </ol>
+          </div>
+
+          <p><strong>Beweis.</strong> Teil 1 ist die Dimensionsformel
+            $n = \dim\operatorname{Ker} A + \dim\operatorname{Im} A$ mit
+            $\dim\operatorname{Im} A = \operatorname{rk} A$. Für Teil 2: Ist
+            $Ax = b$, so ist $A(x - v_0) = b - b = 0$, also
+            $x \in v_0 + \operatorname{Ker} A$; umgekehrt ist
+            $A(v_0 + x_h) = b + 0 = b$. Für Teil 3 schreibt man
+            $Ax = x_1 a_1 + \dots + x_n a_n$ mit den Spalten $a_j$ von $A$.
+            Lösbar heißt also: $b$ ist eine Linearkombination der Spalten, $b$
+            liegt im Spaltenraum. Genau dann ändert das Anhängen von $b$ den
+            Spaltenraum nicht und damit auch nicht seine Dimension, den Rang.
+            $\square$</p>
+
+          <p>Folgerungen, die man ständig braucht:</p>
+          <ul>
+            <li>Ein homogenes System mit mehr Unbekannten als Gleichungen
+              ($n \gt m$) hat eine Lösung $x \ne 0$, denn
+              $\dim\operatorname{Ker} A \ge n - m \gt 0$.</li>
+            <li>Hat $Ax = b$ zwei verschiedene Lösungen $u \ne w$, dann liegt
+              $0 \ne u - w$ im Kern, und alle $u + t(w - u)$ mit $t \in K$ sind
+              Lösungen. Über $\mathbb R$ oder $\mathbb C$ sind das unendlich
+              viele, über $\mathbb F_7$ genau $7^{\dim\operatorname{Ker} A}$.</li>
+            <li>Für quadratisches $A$ ($m = n$) sind gleichwertig: $Ax = b$
+              ist für jedes $b$ eindeutig lösbar, $Ax = 0$ hat nur $x = 0$,
+              $\operatorname{rk} A = n$, $A$ ist invertierbar. Dann ist
+              $x = A^{-1}b$.</li>
+          </ul>
+
+          <div class="tabelle-huelle">
+            <table>
+              <thead>
+                <tr><th>Ränge</th><th>Lösungsmenge</th><th>Geometrisch ($K = \mathbb R$)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>$\operatorname{rk}(A\,|\,b) \gt \operatorname{rk} A$</td><td>leer</td><td>kein gemeinsamer Punkt</td></tr>
+                <tr><td>$\operatorname{rk}(A\,|\,b) = \operatorname{rk} A = n$</td><td>genau ein Punkt</td><td>Schnittpunkt</td></tr>
+                <tr><td>$\operatorname{rk}(A\,|\,b) = \operatorname{rk} A = r \lt n$</td><td>$v_0 + $ Unterraum der Dimension $n - r$</td><td>Gerade, Ebene, …</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: überflüssige Knotengleichungen</span>
+            <p>Ein Stromnetz mit $k$ Knoten liefert $k$ Knotengleichungen
+              $\sum I = 0$. Ihre Summe ist $0 = 0$, denn jeder Zweigstrom
+              fließt aus einem Knoten heraus und in einen anderen hinein. Die
+              Knotengleichungen eines zusammenhängenden Netzes haben also
+              höchstens Rang $k - 1$, und man
+              nimmt eine weniger. Mit den Maschengleichungen der unabhängigen
+              Maschen hat das System dann vollen Rang, und die Ströme sind
+              eindeutig (<a href="../elektrodynamik/strom-widerstand.html#kirchhoff">Kirchhoffsche
+              Regeln</a>).</p>
+          </div>
+
+          <h2 id="umformungen">Elementare Zeilenumformungen</h2>
+
+          <p>Das Gauß-Verfahren benutzt drei Arten von Umformungen der Zeilen
+            einer Matrix:</p>
+          <ul>
+            <li>Typ I: Zeile $i$ mit $\alpha \ne 0$ multiplizieren,</li>
+            <li>Typ II: das $\alpha$-fache von Zeile $j$ zu Zeile $i \ne j$
+              addieren,</li>
+            <li>Typ III: Zeile $i$ und Zeile $j$ vertauschen.</li>
+          </ul>
+          <p>Jede davon ist eine Linksmultiplikation mit einer
+            <strong>Elementarmatrix</strong>. Mit $E_{ij}$, der Matrix mit einer
+            $1$ an der Stelle $(i, j)$ und sonst Nullen, sind das
+            $E_m + (\alpha - 1)E_{ii}$, $E_m + \alpha E_{ij}$ und
+            $E_m - E_{ii} - E_{jj} + E_{ij} + E_{ji}$. Alle drei sind
+            invertierbar, die Umkehrung ist wieder eine Umformung desselben
+            Typs (mit $1/\alpha$, mit $-\alpha$, noch einmal tauschen). Das
+            Skript zeigt außerdem, dass sich Typ III aus den anderen beiden
+            zusammensetzen lässt.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Lemma (Umformungen ändern die Lösungen nicht)</span>
+            <p>Ist $S \in \mathrm{GL}_m(K)$ invertierbar, so ist
+              $M_{A,b} = M_{SA,\,Sb}$. Insbesondere darf man auf die erweiterte
+              Matrix $(A\,|\,b)$ beliebige elementare Zeilenumformungen
+              anwenden. Zeilenraum und Rang bleiben dabei gleich.</p>
+          </div>
+
+          <p>Denn aus $Ax = b$ folgt $SAx = Sb$, und aus $SAx = Sb$ folgt durch
+            Multiplikation mit $S^{-1}$ wieder $Ax = b$. Die Zeilen von $SA$
+            sind Linearkombinationen der Zeilen von $A$ und umgekehrt, also
+            erzeugen beide denselben Zeilenraum.</p>
+
+          <h2 id="gauss">Das Gauß-Verfahren</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Gaußsches Eliminationsverfahren)</span>
+            <p>Jede Matrix $A \in K^{m \times n}$ lässt sich durch elementare
+              Zeilenumformungen auf <strong>Zeilenstufenform</strong> $B$
+              bringen: Die ersten $r$ Zeilen beginnen mit einem Eintrag
+              $\ne 0$ (dem <strong>Pivot</strong>), jeder Pivot steht echt
+              rechts vom Pivot der Zeile darüber, unter jedem Pivot stehen
+              Nullen, und die letzten $m - r$ Zeilen sind null. Dann ist
+              $r = \operatorname{rk} A$, und die ersten $r$ Zeilen von $B$ sind
+              eine Basis des Zeilenraums.</p>
+          </div>
+
+          <p><strong>Verfahren</strong> (zugleich der Beweis, durch Induktion
+            über die Zahl der Zeilen):</p>
+          <ol class="herleitung">
+            <li>Suche die erste Spalte, die nicht ganz null ist. Ist $A = 0$,
+              ist man fertig ($r = 0$).</li>
+            <li>Tausche eine Zeile mit einem Eintrag $\ne 0$ in dieser Spalte
+              nach oben. Dieser Eintrag $a_{kk}$ ist der Pivot (auf dem
+              Rechner: der betragsgrößte, siehe unten).</li>
+            <li>Ziehe von jeder Zeile $i$ darunter das $l_{ik}$-fache der
+              Pivotzeile ab, mit
+              $$ l_{ik} = \frac{a_{ik}}{a_{kk}} . $$
+              Unter dem Pivot stehen jetzt Nullen.</li>
+            <li>Wende dasselbe auf die Restmatrix an, die unterhalb und rechts
+              des Pivots steht. Nach höchstens $m$ Runden ist die Treppe
+              fertig.</li>
+          </ol>
+          <p>Die Pivotzeilen sind linear unabhängig: Jede hat in ihrer
+            Pivotspalte einen Eintrag, wo alle späteren null sind. Sie erzeugen
+            den Zeilenraum, der sich nach dem Lemma nicht geändert hat. Also
+            ist $r$ der Zeilenrang, und der ist gleich dem Rang.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 580 270" role="img" aria-label="Schema einer erweiterten Matrix in Zeilenstufenform mit vier Zeilen und sechs Spalten: Pivots in den Spalten 1, 3 und 4, darunter Nullen, eine treppenförmige Linie trennt die Nullen ab. Die Spalten 2, 5 und 6 sind als frei markiert, die letzte Zeile ist eine Nullzeile mit rechter Seite b4.">
+<text x="83" y="48" text-anchor="middle" font-style="italic">x<tspan baseline-shift="sub" font-size="75%">1</tspan></text>
+<text x="129" y="48" text-anchor="middle" font-style="italic">x<tspan baseline-shift="sub" font-size="75%">2</tspan></text>
+<text x="175" y="48" text-anchor="middle" font-style="italic">x<tspan baseline-shift="sub" font-size="75%">3</tspan></text>
+<text x="221" y="48" text-anchor="middle" font-style="italic">x<tspan baseline-shift="sub" font-size="75%">4</tspan></text>
+<text x="267" y="48" text-anchor="middle" font-style="italic">x<tspan baseline-shift="sub" font-size="75%">5</tspan></text>
+<text x="313" y="48" text-anchor="middle" font-style="italic">x<tspan baseline-shift="sub" font-size="75%">6</tspan></text>
+<text x="381" y="48" text-anchor="middle" font-style="italic">b̃</text>
+<circle class="punkt blau" cx="83" cy="82" r="13" style="opacity:.18"/>
+<text class="blau" x="83" y="87" text-anchor="middle" font-weight="bold">≠0</text>
+<text x="129" y="88" text-anchor="middle">∗</text>
+<text x="175" y="88" text-anchor="middle">∗</text>
+<text x="221" y="88" text-anchor="middle">∗</text>
+<text x="267" y="88" text-anchor="middle">∗</text>
+<text x="313" y="88" text-anchor="middle">∗</text>
+<text x="381" y="88" text-anchor="middle">∗</text>
+<text class="klein" x="83" y="126" text-anchor="middle" style="opacity:.6">0</text>
+<text class="klein" x="129" y="126" text-anchor="middle" style="opacity:.6">0</text>
+<circle class="punkt blau" cx="175" cy="122" r="13" style="opacity:.18"/>
+<text class="blau" x="175" y="127" text-anchor="middle" font-weight="bold">≠0</text>
+<text x="221" y="128" text-anchor="middle">∗</text>
+<text x="267" y="128" text-anchor="middle">∗</text>
+<text x="313" y="128" text-anchor="middle">∗</text>
+<text x="381" y="128" text-anchor="middle">∗</text>
+<text class="klein" x="83" y="166" text-anchor="middle" style="opacity:.6">0</text>
+<text class="klein" x="129" y="166" text-anchor="middle" style="opacity:.6">0</text>
+<text class="klein" x="175" y="166" text-anchor="middle" style="opacity:.6">0</text>
+<circle class="punkt blau" cx="221" cy="162" r="13" style="opacity:.18"/>
+<text class="blau" x="221" y="167" text-anchor="middle" font-weight="bold">≠0</text>
+<text x="267" y="168" text-anchor="middle">∗</text>
+<text x="313" y="168" text-anchor="middle">∗</text>
+<text x="381" y="168" text-anchor="middle">∗</text>
+<text class="klein" x="83" y="206" text-anchor="middle" style="opacity:.6">0</text>
+<text class="klein" x="129" y="206" text-anchor="middle" style="opacity:.6">0</text>
+<text class="klein" x="175" y="206" text-anchor="middle" style="opacity:.6">0</text>
+<text class="klein" x="221" y="206" text-anchor="middle" style="opacity:.6">0</text>
+<text class="klein" x="267" y="206" text-anchor="middle" style="opacity:.6">0</text>
+<text class="klein" x="313" y="206" text-anchor="middle" style="opacity:.6">0</text>
+<text class="kupfer" x="381" y="207" text-anchor="middle" font-style="italic">b̃<tspan baseline-shift="sub" font-size="75%">4</tspan></text>
+<path class="kurve duenn" d="M62 62L54 62L54 222L62 222" fill="none"/>
+<path class="kurve duenn" d="M402 62L410 62L410 222L402 222" fill="none"/>
+<line class="kurve duenn" x1="347" y1="66" x2="347" y2="218"/>
+<polyline class="kurve duenn" points="60,102 152,102 152,142 198,142 198,182 336,182" fill="none" style="stroke-dasharray:6 4"/>
+<rect class="flaeche kupfer" x="110" y="64" width="38" height="156" rx="6" style="opacity:.35"/>
+<text class="kupfer klein" x="129" y="242" text-anchor="middle">frei</text>
+<rect class="flaeche kupfer" x="248" y="64" width="38" height="156" rx="6" style="opacity:.35"/>
+<text class="kupfer klein" x="267" y="242" text-anchor="middle">frei</text>
+<rect class="flaeche kupfer" x="294" y="64" width="38" height="156" rx="6" style="opacity:.35"/>
+<text class="kupfer klein" x="313" y="242" text-anchor="middle">frei</text>
+<text class="blau klein" x="83" y="242" text-anchor="middle">Pivot</text>
+<text class="blau klein" x="175" y="242" text-anchor="middle">Pivot</text>
+<text class="blau klein" x="221" y="242" text-anchor="middle">Pivot</text>
+<path class="kurve duenn" d="M38 65L34 65L34 179L38 179" fill="none"/>
+<text class="klein" x="28" y="126" text-anchor="end">r = 3</text>
+<text class="kupfer klein" x="420" y="198">Nullzeile: lösbar</text>
+<text class="kupfer klein" x="420" y="213">nur für b̃₄ = 0</text>
+<text class="klein" x="270.0" y="258" text-anchor="middle">freie Unbekannte: n − r = 6 − 3 = 3 Parameter</text>
+</svg>
+<figcaption>Abb. 2: Zeilenstufenform einer erweiterten Matrix mit
+              vier Gleichungen und sechs Unbekannten. Die blauen Pivots stehen
+              in den Spalten 1, 3 und 4, also ist der Rang $3$. Die Spalten 2,
+              5 und 6 ohne Pivot gehören zu den freien Unbekannten (rot). Die
+              Nullzeile ist nur dann kein Widerspruch, wenn auch ihr Eintrag
+              $\tilde b_4$ rechts null ist.</figcaption>
+          </figure>
+
+          <p>Macht man weiter, teilt jede Pivotzeile durch ihren Pivot und
+            räumt auch <em>über</em> den Pivots die Einträge weg, entsteht die
+            <strong>reduzierte Zeilenstufenform</strong>. Sie ist eindeutig, die
+            gewöhnliche Zeilenstufenform nicht. Zwei weitere Ergebnisse fallen
+            nebenbei ab:</p>
+          <ul>
+            <li>Die Spalten von $A$ (der ursprünglichen Matrix!), in denen
+              $B$ einen Pivot hat, sind eine Basis des Spaltenraums. Denn
+              Zeilenumformungen ändern die linearen Beziehungen zwischen den
+              Spalten nicht: Aus $\sum x_j a_j = 0$ wird $\sum x_j (Sa_j) = 0$
+              und umgekehrt.</li>
+            <li>Um eine Basis von $\operatorname{span}(v_1, \dots, v_k)$ zu
+              finden, schreibt man die $v_i$ als Zeilen in eine Matrix und
+              bringt sie auf Stufenform.</li>
+          </ul>
+
+          <h2 id="loesen">Das Lösungsverfahren</h2>
+
+          <p>Bringe $(A\,|\,b)$ auf reduzierte Zeilenstufenform
+            $(B\,|\,\tilde b)$ mit Pivotspalten $j_1 \lt \dots \lt j_r$. Die
+            übrigen $n - r$ Spalten heißen <strong>frei</strong>.</p>
+          <ol class="herleitung">
+            <li>Lösbarkeit: Ist eines der $\tilde b_{r+1}, \dots, \tilde b_m$
+              nicht null, steht dort $0 = \tilde b_i \ne 0$, und es gibt keine
+              Lösung.</li>
+            <li>Sonst setze die freien Unbekannten gleich Parametern
+              $\lambda_1, \dots, \lambda_{n-r}$.</li>
+            <li>Jede der ersten $r$ Zeilen enthält genau eine Pivotunbekannte
+              $x_{j_i}$ mit Koeffizient $1$. Löse die Zeile nach ihr auf: Sie
+              ist $\tilde b_i$ minus eine Kombination der Parameter.</li>
+            <li>Mit allen Parametern null erhält man eine partikuläre Lösung
+              $v_0$; die Koeffizienten vor $\lambda_1, \dots, \lambda_{n-r}$
+              sind eine Basis $v_1, \dots, v_{n-r}$ von
+              $\operatorname{Ker} A$.</li>
+          </ol>
+
+          <p><strong>Beispiel.</strong> Für drei Gleichungen in vier
+            Unbekannten:</p>
+          $$ \left(\begin{array}{cccc|c} 1 & 2 & 0 & -1 & 1 \\ 2 & 4 & 1 & 1 & 3 \\ 3 & 6 & 1 & 0 & 4 \end{array}\right) \;\longrightarrow\; \left(\begin{array}{cccc|c} 1 & 2 & 0 & -1 & 1 \\ 0 & 0 & 1 & 3 & 1 \\ 0 & 0 & 1 & 3 & 1 \end{array}\right) \;\longrightarrow\; \left(\begin{array}{cccc|c} 1 & 2 & 0 & -1 & 1 \\ 0 & 0 & 1 & 3 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{array}\right) $$
+          <p>(erst Zeile 2 minus $2 \cdot$ Zeile 1 und Zeile 3 minus
+            $3 \cdot$ Zeile 1, dann Zeile 3 minus Zeile 2). Pivots in den
+            Spalten 1 und 3, Rang $2$, die Nullzeile hat rechts eine $0$: lösbar.
+            Mit $x_2 = \lambda$, $x_4 = \mu$ folgt $x_3 = 1 - 3\mu$ und
+            $x_1 = 1 - 2\lambda + \mu$, also</p>
+          $$ x = \begin{pmatrix} 1 \\ 0 \\ 1 \\ 0 \end{pmatrix} + \lambda\begin{pmatrix} -2 \\ 1 \\ 0 \\ 0 \end{pmatrix} + \mu\begin{pmatrix} 1 \\ 0 \\ -3 \\ 1 \end{pmatrix}, \qquad \lambda, \mu \in K . $$
+          <p>Die Lösungsmenge ist eine Ebene im $\mathbb R^4$, die nicht durch
+            den Ursprung geht. Mit der rechten Seite $(1, 3, 5)$ statt
+            $(1, 3, 4)$ steht in der letzten Zeile $0 = 1$: Dann ist
+            $\operatorname{rk}(A\,|\,b) = 3 \gt 2$, und es gibt keine Lösung.
+            Der Grund ist sichtbar: Zeile 3 von $A$ ist die Summe der ersten
+            beiden, also muss auch $b_3 = b_1 + b_2$ sein.</p>
+
+          <h2 id="inverse">Die Inverse mit dem Gauß-Verfahren</h2>
+
+          <p>$AX = E_n$ sind $n$ Gleichungssysteme mit derselben Matrix, eines
+            für jede Spalte von $X$. Man löst sie alle zugleich: Bringe
+            $(A\,|\,E_n)$ auf reduzierte Zeilenstufenform. Ist $A$
+            invertierbar, steht links $E_n$ und rechts $A^{-1}$. Denn das
+            Produkt $S$ der verwendeten Elementarmatrizen erfüllt $SA = E_n$,
+            also $S = A^{-1}$, und rechts steht $S E_n = S$. Bleibt links eine
+            Nullzeile, ist $\operatorname{rk} A \lt n$ und $A$ nicht
+            invertierbar. Ein kleines Beispiel:</p>
+          $$ \left(\begin{array}{cc|cc} 2 & 1 & 1 & 0 \\ 6 & 5 & 0 & 1 \end{array}\right) \to \left(\begin{array}{cc|cc} 2 & 1 & 1 & 0 \\ 0 & 2 & -3 & 1 \end{array}\right) \to \left(\begin{array}{cc|cc} 1 & 0 & \tfrac54 & -\tfrac14 \\ 0 & 1 & -\tfrac32 & \tfrac12 \end{array}\right) . $$
+
+          <h2 id="lr">LR-Zerlegung und Rechenaufwand</h2>
+
+          <p>Kommt das Verfahren ohne Zeilentausch aus, sind alle Schritte vom
+            Typ II mit $i \gt k$, also Multiplikationen mit unteren
+            Dreiecksmatrizen. Ihr Produkt ist wieder eine untere
+            Dreiecksmatrix, und man erhält:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (LR-Zerlegung)</span>
+            <p>Gauß ohne Zeilentausch liefert
+              $$ A = L\,R $$
+              mit der Zeilenstufenform $R$ (obere Dreiecksmatrix) und einer
+              unteren Dreiecksmatrix $L$, die Einsen auf der Diagonale und die
+              Faktoren $l_{ik}$ unter der Diagonale hat. Mit Zeilentausch gilt
+              $PA = LR$ für eine Permutationsmatrix $P$.</p>
+          </div>
+
+          <p>Im Beispiel oben ist $l_{21} = 6/2 = 3$:</p>
+          $$ \begin{pmatrix} 2 & 1 \\ 6 & 5 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} . $$
+          <p>Der Nutzen: Das Zerlegen kostet bei einer $n \times n$-Matrix
+            in führender Ordnung $\tfrac23 n^3$ Rechenoperationen, das anschließende Lösen von
+            $Ly = b$ (vorwärts) und $Rx = y$ (rückwärts) nur etwa $2n^2$. Muss
+            man dasselbe System für viele rechte Seiten lösen, etwa für viele
+            Zeitschritte einer Simulation, zerlegt man einmal. Bei
+            $n = 1000$ sind das rund $7 \cdot 10^8$ Operationen für die
+            Zerlegung und $2 \cdot 10^6$ für jede weitere rechte Seite.</p>
+
+          <p><strong>Pivotsuche.</strong> Mathematisch reicht ein Pivot
+            $\ne 0$. Auf dem Rechner, der jede Zahl auf etwa 16 Stellen rundet,
+            ist ein kleiner Pivot gefährlich: Der Faktor $l_{ik}$ wird groß,
+            und die Rundungsfehler der Pivotzeile werden mit ihm verstärkt.
+            Deshalb wählt man in jeder Runde den betragsgrößten Eintrag der
+            Spalte als Pivot (<strong>Spaltenpivotsuche</strong>); dann ist
+            immer $|l_{ik}| \le 1$. Aufgabe 5 zeigt, wie schlimm es ohne werden
+            kann.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Felder auf dem Gitter</span>
+            <p>Die Poisson-Gleichung
+              $\varphi'' = -\rho/\varepsilon_0$ auf einem Gitter mit Abstand
+              $h$ wird zu
+              $\varphi_{i-1} - 2\varphi_i + \varphi_{i+1} = -h^2\rho_i/\varepsilon_0$,
+              eine Gleichung pro Gitterpunkt. Die Matrix ist
+              <strong>tridiagonal</strong>: Nur die Diagonale und ihre
+              Nachbarn sind besetzt. Gauß erzeugt dann keine neuen Einträge,
+              und das Lösen kostet nur etwa $8n$ statt $\tfrac23 n^3$
+              Operationen (Thomas-Algorithmus). In zwei und drei Dimensionen
+              ist die Matrix noch dünner besetzt, aber nicht mehr tridiagonal;
+              dort nimmt man oft iterative Verfahren
+              (<a href="../elektrodynamik/randwertprobleme.html#problem">Randwertprobleme</a>).</p>
+          </div>
+
+          <h2 id="ausgleich">Mehr Gleichungen als Unbekannte: Ausgleichsrechnung</h2>
+
+          <p>Messdaten liefern meist mehr Gleichungen als Unbekannte, und
+            wegen der Messfehler widersprechen sie sich leicht: Das System
+            $Ax = b$ mit $m \gt n$ ist unlösbar. Man sucht dann das $x$, für
+            das der Fehler $|Ax - b|^2$ am kleinsten ist. Der Vektor $Ax$
+            durchläuft den Spaltenraum von $A$, und der kürzeste Abstand zu $b$
+            ist erreicht, wenn $Ax - b$ auf allen Spalten senkrecht steht,
+            also $A^{\mathsf T}(Ax - b) = 0$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Normalgleichungen)</span>
+            <p>Hat $A \in \mathbb R^{m \times n}$ Rang $n$, so minimiert genau
+              eine Lösung der Normalgleichungen
+              $$ A^{\mathsf T}\!A\,x = A^{\mathsf T}b $$
+              den Fehler $|Ax - b|^2$. Die Matrix $A^{\mathsf T}\!A$ ist
+              $n \times n$ und invertierbar.</p>
+          </div>
+
+          <p>Invertierbar ist sie, weil aus $A^{\mathsf T}\!Ax = 0$ folgt
+            $0 = x^{\mathsf T}\!A^{\mathsf T}\!Ax = |Ax|^2$, also $Ax = 0$ und
+            wegen Rang $n$ auch $x = 0$. Das Senkrechtstehen wird auf der Seite
+            über Skalarprodukte genauer begründet; Beispiel 2 rechnet eine
+            Ausgleichsgerade damit aus. Für große oder fast singuläre Probleme
+            löst man die Normalgleichungen auf dem Rechner nicht direkt, weil
+            $A^{\mathsf T}\!A$ die Rundungsfehler verstärkt.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Ein Netz mit zwei Quellen</h3>
+            <p>Eine Autobatterie mit $U_1 = 12\,\mathrm V$ und eine
+              Flachbatterie mit $U_2 = 4{,}5\,\mathrm V$ sind wie in Abb. 3
+              parallel an einen gemeinsamen Verbraucher $R_3 = 6{,}0\,\Omega$
+              angeschlossen, jede über einen eigenen Widerstand
+              $R_1 = 2{,}0\,\Omega$ bzw. $R_2 = 3{,}0\,\Omega$.</p>
+
+            <figure class="abbildung">
+              <svg class="abb" viewBox="0 0 540 240" role="img" aria-label="Schaltung: Links Quelle U1 mit Widerstand R1, rechts Quelle U2 mit Widerstand R2, beide speisen den mittleren Widerstand R3. Ströme I1 nach rechts, I2 nach links, I3 durch R3 nach unten.">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="kurve duenn" x1="90" y1="50" x2="150" y2="50"/>
+<line class="kurve duenn" x1="210" y1="50" x2="330" y2="50"/>
+<line class="kurve duenn" x1="390" y1="50" x2="450" y2="50"/>
+<rect class="kurve duenn" x="150" y="40" width="60" height="20" fill="none"/>
+<rect class="kurve duenn" x="330" y="40" width="60" height="20" fill="none"/>
+<line class="kurve duenn" x1="90" y1="200" x2="450" y2="200"/>
+<line class="kurve duenn" x1="90" y1="50" x2="90" y2="118"/>
+<line class="kurve duenn" x1="90" y1="132" x2="90" y2="200"/>
+<line class="kurve duenn" x1="72" y1="118" x2="108" y2="118"/>
+<line class="kurve" x1="81" y1="132" x2="99" y2="132" style="stroke-width:4"/>
+<text class="klein" x="66" y="116" text-anchor="end">+</text>
+<text x="68" y="148" text-anchor="end" font-style="normal">U₁ = 12 V</text>
+<line class="kurve duenn" x1="450" y1="50" x2="450" y2="118"/>
+<line class="kurve duenn" x1="450" y1="132" x2="450" y2="200"/>
+<line class="kurve duenn" x1="432" y1="118" x2="468" y2="118"/>
+<line class="kurve" x1="441" y1="132" x2="459" y2="132" style="stroke-width:4"/>
+<text class="klein" x="474" y="116" text-anchor="start">+</text>
+<text x="472" y="148" text-anchor="start" font-style="normal">U₂ = 4,5 V</text>
+<line class="kurve duenn" x1="270" y1="50" x2="270" y2="100"/>
+<line class="kurve duenn" x1="270" y1="160" x2="270" y2="200"/>
+<rect class="kurve duenn" x="260" y="100" width="20" height="60" fill="none"/>
+<text x="288" y="135.0">R₃ = 6,0 Ω</text>
+<text x="180.0" y="32" text-anchor="middle">R₁ = 2,0 Ω</text>
+<text x="360.0" y="32" text-anchor="middle">R₂ = 3,0 Ω</text>
+<circle class="punkt" cx="270" cy="50" r="4"/>
+<circle class="punkt" cx="270" cy="200" r="4"/>
+<path class="kurve blau" d="M222 66L252 66" marker-end="url(#pfeil-abb3)"/>
+<text class="blau" x="237" y="86" text-anchor="middle" font-style="italic">I₁</text>
+<path class="kurve blau" d="M318 66L288 66" marker-end="url(#pfeil-abb3)"/>
+<text class="blau" x="303" y="86" text-anchor="middle" font-style="italic">I₂</text>
+<path class="kurve blau" d="M250 166L250 192" marker-end="url(#pfeil-abb3)"/>
+<text class="blau" x="242" y="186" text-anchor="end" font-style="italic">I₃</text>
+</svg>
+<figcaption>Abb. 3: Zwei Quellen speisen über $R_1$ und $R_2$
+                den gemeinsamen Widerstand $R_3$. Die Pfeile geben die
+                angenommenen Stromrichtungen an; ein negatives Ergebnis heißt,
+                dass der Strom andersherum fließt.</figcaption>
+            </figure>
+
+            <p><strong>Gegeben:</strong> $U_1$, $U_2$, $R_1$, $R_2$, $R_3$.
+              <strong>Gesucht:</strong> die Ströme $I_1$, $I_2$, $I_3$.</p>
+            <ol>
+              <li>Knotenregel am oberen Knoten (hinein gleich hinaus):
+                $I_1 + I_2 - I_3 = 0$. Die Regel am unteren Knoten ist dieselbe
+                Gleichung mit umgekehrtem Vorzeichen und bringt nichts Neues.</li>
+              <li>Maschenregel links (Quelle 1, $R_1$, $R_3$) und rechts
+                (Quelle 2, $R_2$, $R_3$):
+                $$ R_1 I_1 + R_3 I_3 = U_1, \qquad R_2 I_2 + R_3 I_3 = U_2 . $$</li>
+              <li>In Zahlen, Ströme in A, Widerstände in $\Omega$, Spannungen
+                in V, als erweiterte Matrix:
+                $$ \left(\begin{array}{ccc|c} 1 & 1 & -1 & 0 \\ 2 & 0 & 6 & 12 \\ 0 & 3 & 6 & 4{,}5 \end{array}\right) . $$</li>
+              <li>Zeile 2 minus $2 \cdot$ Zeile 1 eliminiert $I_1$:
+                $$ \left(\begin{array}{ccc|c} 1 & 1 & -1 & 0 \\ 0 & -2 & 8 & 12 \\ 0 & 3 & 6 & 4{,}5 \end{array}\right) . $$</li>
+              <li>Zeile 3 plus $\tfrac32 \cdot$ Zeile 2 eliminiert $I_2$:
+                $3 + \tfrac32 \cdot (-2) = 0$, $6 + \tfrac32 \cdot 8 = 18$,
+                $4{,}5 + \tfrac32 \cdot 12 = 22{,}5$:
+                $$ \left(\begin{array}{ccc|c} 1 & 1 & -1 & 0 \\ 0 & -2 & 8 & 12 \\ 0 & 0 & 18 & 22{,}5 \end{array}\right) . $$
+                Drei Pivots, Rang $3$: Die Lösung ist eindeutig.</li>
+              <li>Rückwärts einsetzen:
+                $$ I_3 = \frac{22{,}5\,\mathrm V}{18\,\Omega} = 1{,}25\,\mathrm A, \qquad I_2 = \frac{8 \cdot 1{,}25 - 12}{2}\,\mathrm A = -1{,}00\,\mathrm A, \qquad I_1 = I_3 - I_2 = 2{,}25\,\mathrm A . $$</li>
+              <li>Probe mit den Maschen:
+                $2{,}0\,\Omega \cdot 2{,}25\,\mathrm A + 6{,}0\,\Omega \cdot 1{,}25\,\mathrm A = 4{,}5\,\mathrm V + 7{,}5\,\mathrm V = 12\,\mathrm V$ und
+                $3{,}0\,\Omega \cdot (-1{,}00\,\mathrm A) + 7{,}5\,\mathrm V = 4{,}5\,\mathrm V$.</li>
+            </ol>
+            <p>Einheitencheck: In Schritt 6 ist $\mathrm{V}/\Omega = \mathrm A$;
+              in Zeile 3 hat jeder Eintrag links die Einheit $\Omega$, rechts V,
+              die Unbekannte also A.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong>
+              $I_1 = 2{,}25\,\mathrm A$, $I_2 = -1{,}00\,\mathrm A$,
+              $I_3 = 1{,}25\,\mathrm A$. Am Verbraucher liegen
+              $6{,}0\,\Omega \cdot 1{,}25\,\mathrm A = 7{,}5\,\mathrm V$, mehr
+              als die Flachbatterie hat. Deshalb fließt durch sie ein Strom
+              gegen ihre Richtung: Die Autobatterie lädt die Flachbatterie
+              (die dafür nicht gebaut ist). Der Rang $3$ bestätigt, dass zwei
+              Maschen und ein Knoten genau die richtige Zahl unabhängiger
+              Gleichungen sind.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"F": "Kraft auf die Feder", "F_i": "Kraft bei Messung i", "ℓ": "Länge der Feder", "ℓ_i": "gemessene Länge bei Messung i", "ℓ_0": "ungedehnte Länge", "D": "Federkonstante", "c": "Steigung 1/D", "A": "Matrix des überbestimmten Systems", "b": "Vektor der Messwerte"}'>
+            <h3>Beispiel 2: Die Federkonstante aus vier Messungen</h3>
+            <p>An eine Schraubenfeder werden nacheinander Gewichte mit den
+              Kräften $F = 0{,}50$; $1{,}00$; $1{,}50$; $2{,}00\,\mathrm N$
+              gehängt; die gemessenen Längen sind $12{,}3$; $14{,}8$; $17{,}4$;
+              $19{,}7\,\mathrm{cm}$. Nach dem Hookeschen Gesetz ist
+              $\ell = \ell_0 + F/D$ mit der ungedehnten Länge $\ell_0$ und der
+              Federkonstanten $D$.</p>
+            <p><strong>Gegeben:</strong> vier Messpaare $(F, \ell)$.
+              <strong>Gesucht:</strong> $\ell_0$ und $D$ als beste
+              Ausgleichsgerade.</p>
+            <ol>
+              <li>Unbekannte sind $\ell_0$ und die Steigung
+                $c = 1/D$. Jede Messung gibt eine lineare Gleichung
+                $\ell_0 + c\,F_i = \ell_i$, zusammen vier Gleichungen für zwei
+                Unbekannte (in cm und N):
+                $$ \underbrace{\begin{pmatrix} 1 & 0{,}5 \\ 1 & 1{,}0 \\ 1 & 1{,}5 \\ 1 & 2{,}0 \end{pmatrix}}_{A}\begin{pmatrix} \ell_0 \\ c \end{pmatrix} = \underbrace{\begin{pmatrix} 12{,}3 \\ 14{,}8 \\ 17{,}4 \\ 19{,}7 \end{pmatrix}}_{b} . $$</li>
+              <li>Lösbar? Aus den ersten beiden Gleichungen folgt
+                $c = 2{,}5/0{,}5 = 5{,}0\,\mathrm{cm/N}$, aus der zweiten und
+                dritten $c = 2{,}6/0{,}5 = 5{,}2\,\mathrm{cm/N}$. Widerspruch:
+                $\operatorname{rk}(A\,|\,b) = 3 \gt 2 = \operatorname{rk} A$.
+                Die Messfehler machen das System unlösbar.</li>
+              <li>Normalgleichungen $A^{\mathsf T}\!A\,x = A^{\mathsf T}b$ mit
+                $\sum 1 = 4$, $\sum F_i = 5{,}0$, $\sum F_i^2 = 7{,}5$,
+                $\sum \ell_i = 64{,}2$, $\sum F_i\ell_i = 86{,}45$:
+                $$ \begin{pmatrix} 4 & 5{,}0 \\ 5{,}0 & 7{,}5 \end{pmatrix}\begin{pmatrix} \ell_0 \\ c \end{pmatrix} = \begin{pmatrix} 64{,}2 \\ 86{,}45 \end{pmatrix} . $$</li>
+              <li>Gauß: Zeile 2 minus $1{,}25 \cdot$ Zeile 1 gibt
+                $(7{,}5 - 6{,}25)\,c = 86{,}45 - 80{,}25$, also
+                $1{,}25\,c = 6{,}20$ und
+                $c = 4{,}96\,\mathrm{cm/N}$.</li>
+              <li>Rückwärts: $4\ell_0 = 64{,}2 - 5{,}0 \cdot 4{,}96 = 39{,}4$, also
+                $\ell_0 = 9{,}85\,\mathrm{cm}$.</li>
+              <li>Federkonstante:
+                $$ D = \frac 1c = \frac{1}{4{,}96\,\mathrm{cm/N}} = 0{,}202\,\mathrm{N/cm} = 20{,}2\,\mathrm{N/m} . $$</li>
+            </ol>
+
+            <figure class="abbildung">
+              <svg class="abb" viewBox="0 0 540 300" role="img" aria-label="Diagramm Länge der Feder gegen Kraft: vier Messpunkte und die blaue Ausgleichsgerade, die die Längenachse bei 9,85 Zentimetern schneidet; rote Striche zeigen die zehnfach vergrößerten Abweichungen.">
+<defs><marker id="pfeil-abb4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="achse" d="M70 255L530 255" marker-end="url(#pfeil-abb4)"/>
+<path class="achse" d="M70 255L70 23.8" marker-end="url(#pfeil-abb4)"/>
+<line class="achse" x1="170" y1="255" x2="170" y2="260"/>
+<text class="klein" x="170" y="274" text-anchor="middle">0,5</text>
+<line class="achse" x1="270" y1="255" x2="270" y2="260"/>
+<text class="klein" x="270" y="274" text-anchor="middle">1,0</text>
+<line class="achse" x1="370" y1="255" x2="370" y2="260"/>
+<text class="klein" x="370" y="274" text-anchor="middle">1,5</text>
+<line class="achse" x1="470" y1="255" x2="470" y2="260"/>
+<text class="klein" x="470" y="274" text-anchor="middle">2,0</text>
+<line class="achse" x1="65" y1="221" x2="70" y2="221"/>
+<text class="klein" x="61" y="225" text-anchor="end">10</text>
+<line class="achse" x1="65" y1="187" x2="70" y2="187"/>
+<text class="klein" x="61" y="191" text-anchor="end">12</text>
+<line class="achse" x1="65" y1="153" x2="70" y2="153"/>
+<text class="klein" x="61" y="157" text-anchor="end">14</text>
+<line class="achse" x1="65" y1="119" x2="70" y2="119"/>
+<text class="klein" x="61" y="123" text-anchor="end">16</text>
+<line class="achse" x1="65" y1="85" x2="70" y2="85"/>
+<text class="klein" x="61" y="89" text-anchor="end">18</text>
+<line class="achse" x1="65" y1="51" x2="70" y2="51"/>
+<text class="klein" x="61" y="55" text-anchor="end">20</text>
+<text class="klein" x="530" y="245" text-anchor="end">Kraft F in N</text>
+<text class="klein" x="78" y="27.8">Länge ℓ in cm</text>
+<line class="kurve blau" x1="70" y1="223.6" x2="510" y2="38"/>
+<line class="kurve kupfer" x1="170" y1="181.4" x2="170" y2="186.5" style="stroke-width:3"/>
+<circle class="punkt" cx="170" cy="186.5" r="4.5"/>
+<line class="kurve kupfer" x1="270" y1="139.2" x2="270" y2="140.9" style="stroke-width:3"/>
+<circle class="punkt" cx="270" cy="140.9" r="4.5"/>
+<line class="kurve kupfer" x1="370" y1="97.1" x2="370" y2="78.4" style="stroke-width:3"/>
+<circle class="punkt" cx="370" cy="78.4" r="4.5"/>
+<line class="kurve kupfer" x1="470" y1="54.9" x2="470" y2="66.8" style="stroke-width:3"/>
+<circle class="punkt" cx="470" cy="66.8" r="4.5"/>
+<circle class="punkt blau" cx="70" cy="223.6" r="4"/>
+<text class="blau halo" x="80" y="241.6">ℓ₀ = 9,85 cm</text>
+<text class="blau halo" x="300" y="96.6" text-anchor="end">Steigung 4,96 cm/N</text>
+<text class="kupfer klein halo" x="394" y="115.6">Abweichungen ×10</text>
+</svg>
+<figcaption>Abb. 4: Die vier Messpunkte und die Ausgleichsgerade
+                $\ell = 9{,}85\,\mathrm{cm} + 4{,}96\,\mathrm{cm/N} \cdot F$.
+                Die roten Striche zeigen die Abweichungen, zehnfach vergrößert;
+                die Gerade macht die Summe ihrer Quadrate so klein wie möglich.</figcaption>
+            </figure>
+
+            <p>Einheitencheck: In der ersten Zeile der Normalgleichungen steht
+              $[\ell_0] + \mathrm N \cdot [c] = \mathrm{cm}$, also
+              $[c] = \mathrm{cm/N}$ und $[D] = \mathrm{N/cm}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong>
+              $\ell_0 = 9{,}85\,\mathrm{cm}$, $D = 20{,}2\,\mathrm{N/m}$. Die
+              Abweichungen der Messpunkte von der Geraden sind
+              $-0{,}03$; $-0{,}01$; $+0{,}11$; $-0{,}07\,\mathrm{cm}$, also höchstens
+              etwa ein Millimeter, so genau, wie man mit einem Lineal abliest. Ihre
+              Summe ist null, wie es die erste Normalgleichung verlangt. Eine
+              Schraubenfeder aus dem Praktikum hat typisch einige
+              $10\,\mathrm{N/m}$.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Ein System mit Parametern</h3>
+            <p>Für welche reellen $a$ und $b$ hat das System
+              $$ x + y + z = 1, \qquad x + 2y + 3z = 2, \qquad 2x + 3y + az = b $$
+              keine, genau eine oder unendlich viele Lösungen? Gib die
+              Lösungen jeweils an.</p>
+            <p><strong>Gegeben:</strong> das System mit den Parametern $a$,
+              $b$. <strong>Gesucht:</strong> Fallunterscheidung und
+              Lösungsmengen.</p>
+            <ol>
+              <li>Zeile 2 minus Zeile 1, Zeile 3 minus $2 \cdot$ Zeile 1:
+                $$ \left(\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\ 0 & 1 & 2 & 1 \\ 0 & 1 & a - 2 & b - 2 \end{array}\right) . $$</li>
+              <li>Zeile 3 minus Zeile 2:
+                $$ \left(\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\ 0 & 1 & 2 & 1 \\ 0 & 0 & a - 4 & b - 3 \end{array}\right) . $$
+                Alles hängt am letzten Eintrag links.</li>
+              <li>Fall $a \ne 4$: drei Pivots, Rang $3$, eindeutig lösbar.
+                Rückwärts:
+                $$ z = \frac{b - 3}{a - 4}, \qquad y = 1 - 2z, \qquad x = 1 - y - z = z . $$</li>
+              <li>Fall $a = 4$, $b \ne 3$: Die letzte Zeile heißt
+                $0 = b - 3 \ne 0$. $\operatorname{rk} A = 2$,
+                $\operatorname{rk}(A\,|\,b) = 3$: keine Lösung.</li>
+              <li>Fall $a = 4$, $b = 3$: Nullzeile, Rang $2$, eine freie
+                Unbekannte. Mit $z = t$ ist $y = 1 - 2t$ und $x = t$:
+                $$ \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix} + t\begin{pmatrix} 1 \\ -2 \\ 1 \end{pmatrix}, \qquad t \in \mathbb R . $$</li>
+            </ol>
+            <p>Einheitencheck: Das System hat keine Einheiten; als Kontrolle
+              dient die Probe. Der Kernvektor $(1, -2, 1)$ erfüllt mit $a = 4$
+              alle drei Zeilen: $1 - 2 + 1 = 0$, $1 - 4 + 3 = 0$,
+              $2 - 6 + 4 = 0$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Für $a \ne 4$ gibt
+              es genau eine Lösung, für $a = 4$ ist die dritte Zeile von $A$
+              die Summe der ersten beiden. Dann ist das System nur lösbar, wenn
+              die rechten Seiten dieselbe Beziehung erfüllen, $b = 1 + 2 = 3$,
+              und die drei Ebenen schneiden sich in einer Geraden. Für
+              $a \to 4$ bei festem $b \ne 3$ wird die Lösung beliebig groß:
+              Der Schnittpunkt fast paralleler Ebenen wandert weit weg.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Wenn nicht anders gesagt, sind alle Systeme reell. Für ein Nein
+            genügt ein Gegenbeispiel. Bei den physikalischen Aufgaben darfst du
+            die Zahlen ohne Einheiten in die Matrix schreiben, wenn du am Ende
+            die Einheiten prüfst.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Wahr oder falsch? Begründe kurz.</p>
+            <ol type="a">
+              <li>Ein homogenes System mit 3 Gleichungen und 5 Unbekannten hat
+                eine Lösung $x \ne 0$.</li>
+              <li>Ein inhomogenes System mit 3 Gleichungen und 5 Unbekannten
+                ist immer lösbar.</li>
+              <li>Ein System mit 5 Gleichungen und 3 Unbekannten ist nie
+                lösbar.</li>
+              <li>Hat $Ax = b$ zwei verschiedene Lösungen, dann hat es
+                unendlich viele.</li>
+              <li>Ist $A$ quadratisch und hat $Ax = 0$ nur die Lösung $x = 0$,
+                dann ist $Ax = b$ für jedes $b$ eindeutig lösbar.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Wahr: $\operatorname{rk} A \le 3$, also
+                  $\dim\operatorname{Ker} A = 5 - \operatorname{rk} A \ge 2$.</li>
+                <li>Falsch: $x_1 + \dots + x_5 = 1$ und $x_1 + \dots + x_5 = 2$
+                  (dritte Gleichung beliebig) widersprechen sich.</li>
+                <li>Falsch: $x = 1$, $y = 2$, $z = 3$, $x + y = 3$,
+                  $y + z = 5$ hat die Lösung $(1, 2, 3)$. Überflüssige
+                  Gleichungen schaden nicht, solange sie nicht widersprechen.</li>
+                <li>Wahr über $\mathbb R$: Mit $u \ne w$ ist jedes
+                  $u + t(w - u)$ eine Lösung, denn
+                  $A(u + t(w - u)) = b + t(b - b) = b$.</li>
+                <li>Wahr: Kern null heißt Rang $n$, also ist $A$ invertierbar
+                  und $x = A^{-1}b$ die einzige Lösung.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"a": "Anzahl Propan-Moleküle", "b": "Anzahl Sauerstoff-Moleküle", "c": "Anzahl Kohlendioxid-Moleküle", "d": "Anzahl Wasser-Moleküle"}'>
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Propan verbrennt nach
+              $a\,\mathrm{C_3H_8} + b\,\mathrm{O_2} \to c\,\mathrm{CO_2} + d\,\mathrm{H_2O}$.</p>
+            <ol type="a">
+              <li>Stelle für jedes Element (C, H, O) eine Gleichung auf. Ist das
+                System homogen?</li>
+              <li>Bestimme Rang und Lösungsmenge und die kleinsten ganzzahligen
+                Koeffizienten.</li>
+              <li>Warum ist ein freier Parameter physikalisch richtig?</li>
+              <li>Wie viel Kohlendioxid entsteht aus $1{,}0\,\mathrm{kg}$ Propan?
+                (Molmassen $44{,}1\,\mathrm{g/mol}$ und $44{,}0\,\mathrm{g/mol}$.)</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Kohlenstoff $3a - c = 0$, Wasserstoff $8a - 2d = 0$,
+                  Sauerstoff $2b - 2c - d = 0$. Rechts steht überall null, das
+                  System ist homogen (3 Gleichungen, 4 Unbekannte).</li>
+                <li>Aus der ersten und zweiten Gleichung $c = 3a$, $d = 4a$,
+                  aus der dritten $b = (6a + 4a)/2 = 5a$. Rang $3$, Lösungsraum
+                  $\{a(1, 5, 3, 4)\}$, eindimensional. Kleinste ganze Zahlen:
+                  $\mathrm{C_3H_8} + 5\,\mathrm{O_2} \to 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}$.</li>
+                <li>Die Atombilanz legt nur das Verhältnis fest, nicht wie viel
+                  verbrennt. Ein Molekül oder ein Mol: Die Gleichungen sind
+                  dieselben. Dass der Kern genau eindimensional ist, heißt,
+                  dass es nur eine Reaktion gibt.</li>
+                <li>$1{,}0\,\mathrm{kg}/44{,}1\,\mathrm{g/mol} = 22{,}7\,\mathrm{mol}$
+                  Propan geben $3 \cdot 22{,}7 = 68{,}0\,\mathrm{mol}$
+                  $\mathrm{CO_2}$, also
+                  $68{,}0\,\mathrm{mol} \cdot 44{,}0\,\mathrm{g/mol} = 3{,}0\,\mathrm{kg}$.
+                  Mehr als die Masse des Brennstoffs, denn der Sauerstoff kommt
+                  aus der Luft dazu.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"T_0": "Temperatur am linken Stabende", "T_1": "Temperatur am ersten inneren Gitterpunkt", "T_2": "Temperatur am zweiten inneren Gitterpunkt", "T_3": "Temperatur am dritten inneren Gitterpunkt", "T_4": "Temperatur am rechten Stabende", "T_i": "Temperatur am Gitterpunkt i", "T_i−1": "Temperatur am linken Nachbarpunkt", "T_i+1": "Temperatur am rechten Nachbarpunkt", "T": "Temperaturprofil", "s": "Heizterm pro Gitterpunkt (in K)", "x": "Ort entlang des Stabs", "ℓ": "Länge des Stabs"}'>
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Ein Metallstab wird links auf $T_0 = 100\,°\mathrm C$ und rechts
+              auf $T_4 = 20\,°\mathrm C$ gehalten. Du teilst ihn in vier gleiche
+              Stücke und suchst die stationären Temperaturen $T_1$, $T_2$, $T_3$
+              an den drei inneren Punkten. Auf dem Gitter wird die
+              Wärmeleitungsgleichung zu
+              $T_{i-1} - 2T_i + T_{i+1} = -s$, wobei $s$ eine gleichmäßige
+              Heizung beschreibt (etwa durch elektrischen Strom).</p>
+            <ol type="a">
+              <li>Stelle das System für $T_1, T_2, T_3$ auf. Welche Form hat die
+                Matrix?</li>
+              <li>Löse es für $s = 0$ und für $s = 10\,\mathrm K$ mit dem
+                Gauß-Verfahren.</li>
+              <li>Ohne Gitter ist das Profil bei Heizung eine Parabel,
+                $T(x) = T_0 + (T_4 - T_0)\,x/\ell + 8s\,(x/\ell)(1 - x/\ell)$.
+                Vergleiche an den drei Punkten.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Die bekannten Randwerte kommen nach rechts:
+                  $$ \left(\begin{array}{ccc|c} -2 & 1 & 0 & -100 - s \\ 1 & -2 & 1 & -s \\ 0 & 1 & -2 & -20 - s \end{array}\right) $$
+                  Die Matrix ist tridiagonal.</li>
+                <li>Für $s = 10\,\mathrm K$: Zeile 2 plus $\tfrac12 \cdot$
+                  Zeile 1 gibt $(0, -\tfrac32, 1 \,|\, -65)$. Zeile 3 plus
+                  $\tfrac23 \cdot$ dieser Zeile gibt
+                  $(0, 0, -\tfrac43 \,|\, -30 - \tfrac{130}{3}) = (0, 0, -\tfrac43 \,|\, -\tfrac{220}{3})$,
+                  also $T_3 = 55\,°\mathrm C$. Rückwärts:
+                  $-\tfrac32 T_2 = -65 - 55 = -120$, $T_2 = 80\,°\mathrm C$;
+                  $-2T_1 = -110 - 80$, $T_1 = 95\,°\mathrm C$. Für $s = 0$
+                  genauso: $T_1, T_2, T_3 = 80, 60, 40\,°\mathrm C$, ein
+                  lineares Profil.</li>
+                <li>Mit $x/\ell = \tfrac14, \tfrac12, \tfrac34$ und $8s = 80\,\mathrm K$:
+                  $T = 100 - 20 + 15 = 95$, $100 - 40 + 20 = 80$,
+                  $100 - 60 + 15 = 55\,°\mathrm C$. Genau gleich, weil der
+                  Differenzenquotient für Parabeln exakt ist. Bei anderen
+                  Profilen hätte das Gitter einen kleinen Fehler.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Nimm die Schaltung aus Beispiel 1 mit
+              $R_1 = 2{,}0\,\Omega$, $R_2 = 3{,}0\,\Omega$, $R_3 = 6{,}0\,\Omega$,
+              aber beliebigen Quellenspannungen $U_1$, $U_2$.</p>
+            <ol type="a">
+              <li>Berechne die Inverse der Koeffizientenmatrix
+                $A = \begin{pmatrix} 1 & 1 & -1 \\ 2 & 0 & 6 \\ 0 & 3 & 6 \end{pmatrix}$
+                mit dem Gauß-Verfahren.</li>
+              <li>Gib $I_1$, $I_2$, $I_3$ als Funktion von $U_1$ und $U_2$ an
+                und prüfe mit Beispiel 1.</li>
+              <li>Bei welcher Spannung $U_2$ fließt bei $U_1 = 12\,\mathrm V$
+                kein Strom durch die zweite Quelle?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$(A\,|\,E_3)$: Zeile 2 minus $2 \cdot$ Zeile 1, dann Zeile 3
+                  plus $\tfrac32 \cdot$ Zeile 2 gibt links die Treppe aus
+                  Beispiel 1 mit dem Pivot $18$ unten und rechts
+                  $(-3, \tfrac32, 1)$ in der letzten Zeile. Weiter nach oben
+                  aufräumen und durch die Pivots teilen:
+                  $$ A^{-1} = \frac{1}{36}\begin{pmatrix} 18 & 9 & -6 \\ 12 & -6 & 8 \\ -6 & 3 & 2 \end{pmatrix} . $$
+                  Probe: erste Zeile von $A$ mal erste Spalte von $A^{-1}$ ist
+                  $(18 + 12 + 6)/36 = 1$.</li>
+                <li>Mit $b = (0, U_1, U_2)$ zählen nur die letzten beiden
+                  Spalten:
+                  $$ I_1 = \frac{9U_1 - 6U_2}{36\,\Omega}, \quad I_2 = \frac{-6U_1 + 8U_2}{36\,\Omega}, \quad I_3 = \frac{3U_1 + 2U_2}{36\,\Omega} . $$
+                  Für $12\,\mathrm V$ und $4{,}5\,\mathrm V$:
+                  $I_1 = 81/36 = 2{,}25\,\mathrm A$,
+                  $I_2 = -36/36 = -1{,}00\,\mathrm A$,
+                  $I_3 = 45/36 = 1{,}25\,\mathrm A$.</li>
+                <li>$I_2 = 0$ bei $8U_2 = 6U_1$, also $U_2 = 9{,}0\,\mathrm V$.
+                  Dann ist $I_1 = I_3 = 12\,\mathrm V/8{,}0\,\Omega = 1{,}5\,\mathrm A$,
+                  und am Verbraucher liegen genau $9{,}0\,\mathrm V$: Die
+                  zweite Quelle hält dagegen, ohne Strom zu liefern. So misst
+                  man mit einer Kompensationsschaltung Spannungen stromlos.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein Rechner arbeite mit drei gültigen Ziffern (jedes
+              Zwischenergebnis wird gerundet). Löse
+              $$ 10^{-4}\,x + y = 1, \qquad x + y = 2 . $$</p>
+            <ol type="a">
+              <li>Bestimme die exakte Lösung und runde sie auf drei Ziffern.</li>
+              <li>Löse mit Gauß ohne Zeilentausch, also mit dem Pivot
+                $10^{-4}$, in Drei-Ziffern-Arithmetik.</li>
+              <li>Löse mit Spaltenpivotsuche (erst die Zeilen tauschen).</li>
+              <li>Erkläre den Unterschied.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Subtraktion der Gleichungen gibt
+                  $(1 - 10^{-4})x = 1$, also $x = 1{,}0001\ldots$ und
+                  $y = 2 - x = 0{,}9999\ldots$; gerundet $x = y = 1{,}00$.</li>
+                <li>Faktor $l_{21} = 1/10^{-4} = 10^4$. Zeile 2 minus
+                  $10^4 \cdot$ Zeile 1: $(1 - 10^4)\,y = 2 - 10^4$. Mit drei
+                  Ziffern werden $-9999$ und $-9998$ beide zu
+                  $-1{,}00 \cdot 10^4$, also $y = 1{,}00$. Dann
+                  $10^{-4}x = 1 - 1{,}00 = 0$ und $x = 0$. Völlig falsch.</li>
+                <li>Nach dem Tausch ist der Pivot $1$, der Faktor $10^{-4}$:
+                  $(1 - 10^{-4})\,y = 1 - 2 \cdot 10^{-4}$, gerundet
+                  $1{,}00\,y = 1{,}00$, $y = 1{,}00$, und $x = 2 - y = 1{,}00$.
+                  Richtig.</li>
+                <li>Ohne Tausch geht beim Runden von $1 - 10^4$ die
+                  Information der zweiten Gleichung (die Zahlen 1 und 2)
+                  vollständig verloren: Das neue System kennt nur noch die
+                  erste Gleichung. Der kleine Fehler in $y$ wird dann beim
+                  Rückwärtseinsetzen durch $10^{-4}$ geteilt, also verstärkt.
+                  Mit $|l_{ik}| \le 1$ kann das nicht passieren. Die Matrix
+                  selbst ist harmlos, ihre Determinante ist fast $-1$; schuld
+                  ist allein die Reihenfolge.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"F_A": "Auflagerkraft links", "F_B": "Auflagerkraft in der Mitte", "F_C": "Auflagerkraft rechts", "G": "Gewichtskraft des Balkens", "ℓ": "Abstand zweier Stützen", "t": "freier Parameter"}'>
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein gleichmäßiger Balken mit der Gewichtskraft
+              $G = 600\,\mathrm N$ liegt auf drei Stützen: links
+              ($x = 0$), in der Mitte ($x = \ell$) und rechts ($x = 2\ell$) mit
+              $\ell = 2{,}0\,\mathrm m$. Gesucht sind die nach oben gerichteten
+              Auflagerkräfte $F_A$, $F_B$, $F_C$.</p>
+            <ol type="a">
+              <li>Stelle die Gleichgewichtsbedingungen (Summe der Kräfte,
+                Summe der Drehmomente um die linke Stütze) als lineares System
+                auf.</li>
+              <li>Bestimme Rang und Lösungsmenge. Welche Lösungen sind
+                physikalisch erlaubt, wenn die Stützen nur drücken können?</li>
+              <li>Was ändert sich, wenn du auch die Drehmomente um die mittlere
+                Stütze als dritte Gleichung hinzunimmst?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Das Gewicht greift im Schwerpunkt bei $x = \ell$ an:
+                  $$ F_A + F_B + F_C = G, \qquad \ell F_B + 2\ell F_C = \ell G . $$</li>
+                <li>Zwei Gleichungen, drei Unbekannte, Rang $2$: eine freie
+                  Unbekannte. Mit $F_C = t$ ist $F_B = G - 2t$ und
+                  $F_A = G - F_B - F_C = t$:
+                  $$ (F_A, F_B, F_C) = (0, G, 0) + t\,(1, -2, 1) . $$
+                  Alle Kräfte $\ge 0$ heißt $0 \le t \le G/2 = 300\,\mathrm N$.
+                  Von „alles auf der Mitte“ bis „alles auf den Enden“ ist für
+                  die Statik jede Verteilung möglich.</li>
+                <li>Nichts. Um die Mitte gilt $-\ell F_A + \ell F_C = 0$, das
+                  ist die zweite Gleichung minus $\ell$ mal die erste; der
+                  Rang bleibt $2$. Weitere Drehpunkte liefern immer
+                  nur Kombinationen.</li>
+              </ol>
+              <p><strong>Zum Nachdenken:</strong> In Wirklichkeit trägt jede
+                Stütze eine bestimmte Kraft. Die Statik allein kann sie nicht
+                festlegen, man nennt den Balken <em>statisch unbestimmt</em>.
+                Erst wenn man die Biegung des Balkens mitrechnet (der Balken
+                muss auf allen drei Stützen aufliegen), kommt eine dritte
+                Gleichung dazu. Für einen gleichmäßigen Balken ergibt die
+                Elastizitätstheorie $t = \tfrac{3}{16}G$: $F_A = F_C = 112{,}5\,\mathrm N$
+                und $F_B = 375\,\mathrm N$
+                (<a href="../mechanik/elastizitaet.html">Elastizität</a>).
+                Senkt sich die mittlere Stütze um einen Millimeter, ändert
+                sich das sofort.</p>
+              </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

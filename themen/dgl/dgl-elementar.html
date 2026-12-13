@@ -1,0 +1,1266 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elementare Lösungsmethoden</title>
+  <meta name="description" content="Gewöhnliche Differentialgleichungen erster Ordnung exakt lösen: Richtungsfeld, maximale Lösung und Blow-up, Trennung der Variablen mit Beweis, Variation der Konstanten und Duhamel-Formel, Bernoulli- und Riccati-Gleichung, exakte Gleichungen und integrierender Faktor, mit Fallschirmspringer, ungeheiztem Haus und RC-Glied.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/dgl-elementar.js"></script>
+  <script type="application/json" id="symbole">
+  {
+      "t": "Zeit bzw. unabhängige Variable",
+      "t_0": "Anfangszeitpunkt",
+      "y": "gesuchte Funktion",
+      "y_0": "Anfangswert",
+      "y_p": "bekannte (partikuläre) Lösung",
+      "u": "Lösung bzw. neue Unbekannte nach Substitution",
+      "w": "Differenz zweier Lösungen bzw. Integrationsvariable",
+      "x": "Integrationsvariable bzw. Ort",
+      "s": "Integrationsvariable (Zeit) bzw. Fallweg",
+      "z": "neue Unbekannte nach Substitution",
+      "f": "rechte Seite der Differentialgleichung",
+      "F": "linke Seite der allgemeinen Gleichung bzw. Potential einer exakten Gleichung",
+      "g": "Erdbeschleunigung bzw. Zeitfaktor g(t) bei getrennten Variablen",
+      "h": "Faktor h(y) bei getrennten Variablen bzw. Füllhöhe bzw. Schrittweite",
+      "h_0": "Füllhöhe zu Beginn",
+      "G": "Stammfunktion von g bzw. Gebiet in der Ebene",
+      "H": "Stammfunktion von 1/h",
+      "U": "Umgebung von y₀ bzw. Spannung",
+      "U_0": "Amplitude der Wechselspannung",
+      "U_C": "Spannung am Kondensator",
+      "V": "Bild H(U) bzw. potentielle Energie",
+      "I": "Zeitintervall bzw. Stromstärke",
+      "J": "Existenzintervall der Lösung",
+      "D": "Definitionsbereich der rechten Seite",
+      "d": "Anzahl der Komponenten (Dimension)",
+      "n": "Ordnung bzw. Exponent",
+      "C": "Konstante bzw. Kapazität",
+      "c": "Nullstelle (Gleichgewicht) bzw. Konstante",
+      "L": "Grenzwert bzw. Induktivität",
+      "R": "elektrischer Widerstand",
+      "K": "Kapazität der Population",
+      "a": "Koeffizient vor y bzw. Lochquerschnitt",
+      "b": "Antrieb (inhomogener Teil) bzw. Anteil der Zerfälle",
+      "A": "Stammfunktion von a bzw. Querschnitt",
+      "P": "Koeffizient ohne y′",
+      "Q": "Koeffizient vor y′",
+      "O": "Landau-Symbol (Größenordnung)",
+      "e": "Eulersche Zahl",
+      "π": "Kreiszahl",
+      "m": "Masse bzw. Exponent",
+      "k": "Reibungskonstante bzw. Anstieg der Spannung bzw. ganze Zahl",
+      "l": "Pendellänge",
+      "v": "Geschwindigkeit",
+      "v_0": "Geschwindigkeit zu Beginn",
+      "v_∞": "Endgeschwindigkeit",
+      "v_T": "Endgeschwindigkeit mit offenem Schirm",
+      "t_95": "Zeit bis 95 % der Endgeschwindigkeit",
+      "τ": "Zeitkonstante",
+      "μ": "Wachstumsrate bzw. integrierender Faktor",
+      "α": "Koeffizient bzw. Phase",
+      "β": "Koeffizient",
+      "γ": "Konstante",
+      "ω": "Kreisfrequenz (bei der Temperatur: des Tagesgangs)",
+      "λ_1": "Zerfallskonstante der Mutter",
+      "λ_2": "Zerfallskonstante der Tochter",
+      "N_1": "Zahl der Mutterkerne",
+      "N_2": "Zahl der Tochterkerne",
+      "T": "Temperatur innen bzw. Auslaufzeit",
+      "T_a": "Außentemperatur",
+      "T_p": "eingeschwungene (periodische) Innentemperatur",
+      "t_1": "Zeitpunkt der höchsten Außentemperatur",
+      "φ": "Auslenkwinkel bzw. Phasenverschiebung"
+  }
+  </script>
+</head>
+<body data-thema="dgl-elementar">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Elementare Lösungsmethoden</h1>
+        <p class="untertitel">Wie aus einer Bewegungsgleichung eine Formel
+          wird: Variablen trennen, Konstanten variieren und so lange
+          substituieren, bis die Gleichung in eine lösbare Form passt.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Ein Fallschirmspringer verlässt das Flugzeug. Auf ihn wirken die
+            Gewichtskraft und der Luftwiderstand, der mit dem Quadrat der
+            Geschwindigkeit wächst. Newtons Gesetz liefert sofort
+            $m\dot v = mg - kv^2$. Die Gleichung sagt, wie sich die
+            Geschwindigkeit in jedem Augenblick ändert, aber nicht, wie groß
+            sie nach zehn Sekunden ist. Einfach integrieren geht nicht, denn
+            auf der rechten Seite steht die gesuchte Größe selbst. Eine
+            Gleichung, in der eine unbekannte Funktion zusammen mit ihren
+            Ableitungen vorkommt, heißt <strong>gewöhnliche
+            Differentialgleichung</strong>. Diese Seite zeigt die Handgriffe,
+            mit denen man die einfachsten davon exakt löst (Grundideen:
+            <a href="../rechenmethoden/dgl-physik.html">Differentialgleichungen
+            in der Physik</a>).</p>
+
+          <h2 id="hinsehen">Erst hinsehen, dann rechnen</h2>
+
+          <p>Bevor man rechnet, lohnt ein Blick auf die Gleichung. Teilt man
+            durch die Masse, so steht da
+            $\dot v = g\,(1 - v^2/v_\infty^2)$ mit einer festen
+            Geschwindigkeit $v_\infty$. Für jede Geschwindigkeit sagt die
+            rechte Seite, wie steil die Kurve $v(t)$ an dieser Stelle
+            verläuft. Zeichnet man diese Steigungen als kleine Striche in ein
+            Diagramm, entsteht ein <strong>Richtungsfeld</strong> (Abb. 1).
+            Jede Lösung ist eine Kurve, die überall den Strichen folgt.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 300" role="img" aria-label="Diagramm: Richtungsfeld der Gleichung für den Fall mit Luftwiderstand, Geschwindigkeit über der Zeit. Kleine Striche zeigen die Steigung; drei Lösungskurven, aus der Ruhe, ab 30 Meter pro Sekunde und ab 90 Meter pro Sekunde, nähern sich der waagrechten Linie bei 55 Meter pro Sekunde.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="58" y1="24" x2="58" y2="262"/>
+<text class="klein" x="58" y="278" text-anchor="middle">0</text>
+<line class="gitter" x1="153.9" y1="24" x2="153.9" y2="262"/>
+<text class="klein" x="153.9" y="278" text-anchor="middle">5</text>
+<line class="gitter" x1="249.8" y1="24" x2="249.8" y2="262"/>
+<text class="klein" x="249.8" y="278" text-anchor="middle">10</text>
+<line class="gitter" x1="345.7" y1="24" x2="345.7" y2="262"/>
+<text class="klein" x="345.7" y="278" text-anchor="middle">15</text>
+<line class="gitter" x1="441.6" y1="24" x2="441.6" y2="262"/>
+<text class="klein" x="441.6" y="278" text-anchor="middle">20</text>
+<line class="gitter" x1="58" y1="214.4" x2="480" y2="214.4"/>
+<text class="klein" x="51" y="218.4" text-anchor="end">20</text>
+<line class="gitter" x1="58" y1="166.8" x2="480" y2="166.8"/>
+<text class="klein" x="51" y="170.8" text-anchor="end">40</text>
+<line class="gitter" x1="58" y1="119.2" x2="480" y2="119.2"/>
+<text class="klein" x="51" y="123.2" text-anchor="end">60</text>
+<line class="gitter" x1="58" y1="71.6" x2="480" y2="71.6"/>
+<text class="klein" x="51" y="75.6" text-anchor="end">80</text>
+<line class="gitter" x1="58" y1="24" x2="480" y2="24"/>
+<text class="klein" x="51" y="28" text-anchor="end">100</text>
+<text class="klein" x="51" y="266" text-anchor="end">0</text>
+<line class="kurve schwach" x1="73.7" y1="254.3" x2="80.7" y2="245.9"/>
+<line class="kurve schwach" x1="73.5" y1="230.4" x2="80.8" y2="222.2"/>
+<line class="kurve schwach" x1="73.2" y1="206.3" x2="81.1" y2="198.7"/>
+<line class="kurve schwach" x1="72.7" y1="181.9" x2="81.6" y2="175.5"/>
+<line class="kurve schwach" x1="72.1" y1="157" x2="82.3" y2="152.8"/>
+<line class="kurve schwach" x1="71.7" y1="131.1" x2="82.7" y2="131.1"/>
+<line class="kurve schwach" x1="72.2" y1="104.9" x2="82.1" y2="109.7"/>
+<line class="kurve schwach" x1="73.4" y1="79.5" x2="81" y2="87.5"/>
+<line class="kurve schwach" x1="74.4" y1="55" x2="80" y2="64.4"/>
+<line class="kurve schwach" x1="75.1" y1="30.8" x2="79.3" y2="41"/>
+<line class="kurve schwach" x1="112" y1="254.3" x2="119.1" y2="245.9"/>
+<line class="kurve schwach" x1="111.9" y1="230.4" x2="119.2" y2="222.2"/>
+<line class="kurve schwach" x1="111.6" y1="206.3" x2="119.5" y2="198.7"/>
+<line class="kurve schwach" x1="111.1" y1="181.9" x2="120" y2="175.5"/>
+<line class="kurve schwach" x1="110.4" y1="157" x2="120.6" y2="152.8"/>
+<line class="kurve schwach" x1="110" y1="131.1" x2="121" y2="131.1"/>
+<line class="kurve schwach" x1="110.6" y1="104.9" x2="120.5" y2="109.7"/>
+<line class="kurve schwach" x1="111.7" y1="79.5" x2="119.3" y2="87.5"/>
+<line class="kurve schwach" x1="112.7" y1="55" x2="118.3" y2="64.4"/>
+<line class="kurve schwach" x1="113.4" y1="30.8" x2="117.7" y2="41"/>
+<line class="kurve schwach" x1="150.4" y1="254.3" x2="157.4" y2="245.9"/>
+<line class="kurve schwach" x1="150.3" y1="230.4" x2="157.6" y2="222.2"/>
+<line class="kurve schwach" x1="150" y1="206.3" x2="157.9" y2="198.7"/>
+<line class="kurve schwach" x1="149.5" y1="181.9" x2="158.4" y2="175.5"/>
+<line class="kurve schwach" x1="148.8" y1="157" x2="159" y2="152.8"/>
+<line class="kurve schwach" x1="148.4" y1="131.1" x2="159.4" y2="131.1"/>
+<line class="kurve schwach" x1="149" y1="104.9" x2="158.9" y2="109.7"/>
+<line class="kurve schwach" x1="150.1" y1="79.5" x2="157.7" y2="87.5"/>
+<line class="kurve schwach" x1="151.1" y1="55" x2="156.7" y2="64.4"/>
+<line class="kurve schwach" x1="151.8" y1="30.8" x2="156" y2="41"/>
+<line class="kurve schwach" x1="188.8" y1="254.3" x2="195.8" y2="245.9"/>
+<line class="kurve schwach" x1="188.6" y1="230.4" x2="195.9" y2="222.2"/>
+<line class="kurve schwach" x1="188.3" y1="206.3" x2="196.2" y2="198.7"/>
+<line class="kurve schwach" x1="187.8" y1="181.9" x2="196.7" y2="175.5"/>
+<line class="kurve schwach" x1="187.2" y1="157" x2="197.4" y2="152.8"/>
+<line class="kurve schwach" x1="186.8" y1="131.1" x2="197.8" y2="131.1"/>
+<line class="kurve schwach" x1="187.3" y1="104.9" x2="197.2" y2="109.7"/>
+<line class="kurve schwach" x1="188.5" y1="79.5" x2="196.1" y2="87.5"/>
+<line class="kurve schwach" x1="189.5" y1="55" x2="195.1" y2="64.4"/>
+<line class="kurve schwach" x1="190.2" y1="30.8" x2="194.4" y2="41"/>
+<line class="kurve schwach" x1="227.1" y1="254.3" x2="234.1" y2="245.9"/>
+<line class="kurve schwach" x1="227" y1="230.4" x2="234.3" y2="222.2"/>
+<line class="kurve schwach" x1="226.7" y1="206.3" x2="234.6" y2="198.7"/>
+<line class="kurve schwach" x1="226.2" y1="181.9" x2="235.1" y2="175.5"/>
+<line class="kurve schwach" x1="225.5" y1="157" x2="235.7" y2="152.8"/>
+<line class="kurve schwach" x1="225.1" y1="131.1" x2="236.1" y2="131.1"/>
+<line class="kurve schwach" x1="225.7" y1="104.9" x2="235.6" y2="109.7"/>
+<line class="kurve schwach" x1="226.8" y1="79.5" x2="234.4" y2="87.5"/>
+<line class="kurve schwach" x1="227.8" y1="55" x2="233.4" y2="64.4"/>
+<line class="kurve schwach" x1="228.5" y1="30.8" x2="232.7" y2="41"/>
+<line class="kurve schwach" x1="265.5" y1="254.3" x2="272.5" y2="245.9"/>
+<line class="kurve schwach" x1="265.3" y1="230.4" x2="272.7" y2="222.2"/>
+<line class="kurve schwach" x1="265" y1="206.3" x2="273" y2="198.7"/>
+<line class="kurve schwach" x1="264.5" y1="181.9" x2="273.5" y2="175.5"/>
+<line class="kurve schwach" x1="263.9" y1="157" x2="274.1" y2="152.8"/>
+<line class="kurve schwach" x1="263.5" y1="131.1" x2="274.5" y2="131.1"/>
+<line class="kurve schwach" x1="264" y1="104.9" x2="274" y2="109.7"/>
+<line class="kurve schwach" x1="265.2" y1="79.5" x2="272.8" y2="87.5"/>
+<line class="kurve schwach" x1="266.2" y1="55" x2="271.8" y2="64.4"/>
+<line class="kurve schwach" x1="266.9" y1="30.8" x2="271.1" y2="41"/>
+<line class="kurve schwach" x1="303.9" y1="254.3" x2="310.9" y2="245.9"/>
+<line class="kurve schwach" x1="303.7" y1="230.4" x2="311" y2="222.2"/>
+<line class="kurve schwach" x1="303.4" y1="206.3" x2="311.3" y2="198.7"/>
+<line class="kurve schwach" x1="302.9" y1="181.9" x2="311.8" y2="175.5"/>
+<line class="kurve schwach" x1="302.3" y1="157" x2="312.5" y2="152.8"/>
+<line class="kurve schwach" x1="301.9" y1="131.1" x2="312.9" y2="131.1"/>
+<line class="kurve schwach" x1="302.4" y1="104.9" x2="312.3" y2="109.7"/>
+<line class="kurve schwach" x1="303.6" y1="79.5" x2="311.2" y2="87.5"/>
+<line class="kurve schwach" x1="304.6" y1="55" x2="310.2" y2="64.4"/>
+<line class="kurve schwach" x1="305.3" y1="30.8" x2="309.5" y2="41"/>
+<line class="kurve schwach" x1="342.2" y1="254.3" x2="349.2" y2="245.9"/>
+<line class="kurve schwach" x1="342.1" y1="230.4" x2="349.4" y2="222.2"/>
+<line class="kurve schwach" x1="341.8" y1="206.3" x2="349.7" y2="198.7"/>
+<line class="kurve schwach" x1="341.3" y1="181.9" x2="350.2" y2="175.5"/>
+<line class="kurve schwach" x1="340.6" y1="157" x2="350.8" y2="152.8"/>
+<line class="kurve schwach" x1="340.2" y1="131.1" x2="351.2" y2="131.1"/>
+<line class="kurve schwach" x1="340.8" y1="104.9" x2="350.7" y2="109.7"/>
+<line class="kurve schwach" x1="341.9" y1="79.5" x2="349.5" y2="87.5"/>
+<line class="kurve schwach" x1="342.9" y1="55" x2="348.5" y2="64.4"/>
+<line class="kurve schwach" x1="343.6" y1="30.8" x2="347.8" y2="41"/>
+<line class="kurve schwach" x1="380.6" y1="254.3" x2="387.6" y2="245.9"/>
+<line class="kurve schwach" x1="380.4" y1="230.4" x2="387.7" y2="222.2"/>
+<line class="kurve schwach" x1="380.1" y1="206.3" x2="388" y2="198.7"/>
+<line class="kurve schwach" x1="379.6" y1="181.9" x2="388.5" y2="175.5"/>
+<line class="kurve schwach" x1="379" y1="157" x2="389.2" y2="152.8"/>
+<line class="kurve schwach" x1="378.6" y1="131.1" x2="389.6" y2="131.1"/>
+<line class="kurve schwach" x1="379.1" y1="104.9" x2="389" y2="109.7"/>
+<line class="kurve schwach" x1="380.3" y1="79.5" x2="387.9" y2="87.5"/>
+<line class="kurve schwach" x1="381.3" y1="55" x2="386.9" y2="64.4"/>
+<line class="kurve schwach" x1="382" y1="30.8" x2="386.2" y2="41"/>
+<line class="kurve schwach" x1="418.9" y1="254.3" x2="426" y2="245.9"/>
+<line class="kurve schwach" x1="418.8" y1="230.4" x2="426.1" y2="222.2"/>
+<line class="kurve schwach" x1="418.5" y1="206.3" x2="426.4" y2="198.7"/>
+<line class="kurve schwach" x1="418" y1="181.9" x2="426.9" y2="175.5"/>
+<line class="kurve schwach" x1="417.4" y1="157" x2="427.6" y2="152.8"/>
+<line class="kurve schwach" x1="417" y1="131.1" x2="428" y2="131.1"/>
+<line class="kurve schwach" x1="417.5" y1="104.9" x2="427.4" y2="109.7"/>
+<line class="kurve schwach" x1="418.7" y1="79.5" x2="426.3" y2="87.5"/>
+<line class="kurve schwach" x1="419.7" y1="55" x2="425.3" y2="64.4"/>
+<line class="kurve schwach" x1="420.3" y1="30.8" x2="424.6" y2="41"/>
+<line class="kurve schwach" x1="457.3" y1="254.3" x2="464.3" y2="245.9"/>
+<line class="kurve schwach" x1="457.2" y1="230.4" x2="464.5" y2="222.2"/>
+<line class="kurve schwach" x1="456.9" y1="206.3" x2="464.8" y2="198.7"/>
+<line class="kurve schwach" x1="456.4" y1="181.9" x2="465.3" y2="175.5"/>
+<line class="kurve schwach" x1="455.7" y1="157" x2="465.9" y2="152.8"/>
+<line class="kurve schwach" x1="455.3" y1="131.1" x2="466.3" y2="131.1"/>
+<line class="kurve schwach" x1="455.9" y1="104.9" x2="465.8" y2="109.7"/>
+<line class="kurve schwach" x1="457" y1="79.5" x2="464.6" y2="87.5"/>
+<line class="kurve schwach" x1="458" y1="55" x2="463.6" y2="64.4"/>
+<line class="kurve schwach" x1="458.7" y1="30.8" x2="462.9" y2="41"/>
+<line class="hilfslinie" x1="58" y1="131.1" x2="480" y2="131.1"/>
+<text class="klein halo" x="478" y="125.1" text-anchor="end">v∞ = 55 m/s</text>
+<polyline class="kurve blau" fill="none" points="58,262 79.1,236.6 98.3,215.1 113.6,199.7 129,186.3 136.6,180.3 146.2,173.6 159.7,165.4 171.2,159.5 178.8,156.1 188.4,152.4 199.9,148.5 221,143.1 240.2,139.6 263.2,136.7 290.1,134.5 330.4,132.7 366.8,131.9 414.8,131.4 480,131.2"/>
+<polyline class="kurve" fill="none" points="58,190.6 69.5,181.3 81,173.2 94.4,165.1 109.8,157.5 125.1,151.5 138.6,147.2 157.7,142.6 180.8,138.7 205.7,135.9 223,134.6 247.9,133.3 284.3,132.2 366.8,131.3 480,131.1"/>
+<polyline class="kurve kupfer" fill="none" points="58,47.8 61.8,55.2 65.7,61.8 73.3,73.1 79.1,80.1 84.9,86.2 92.5,93 98.3,97.4 104,101.2 111.7,105.6 121.3,110.1 127.1,112.4 142.4,117.3 161.6,121.6 184.6,125 201.9,126.7 240.2,129 261.3,129.7 338.1,130.8 480,131.1"/>
+<text class="blau halo" x="176.9" y="172.9" text-anchor="start">aus der Ruhe</text>
+<text class="halo" x="84.9" y="188.2" text-anchor="start">ab 30 m/s</text>
+<text class="kupfer halo" x="102.1" y="92" text-anchor="start">Sturzflug, ab 90 m/s</text>
+<line class="achse" x1="58" y1="262" x2="496" y2="262" marker-end="url(#pfeil-abb1)"/>
+<line class="achse" x1="58" y1="262" x2="58" y2="12" marker-end="url(#pfeil-abb1)"/>
+<text class="klein" x="498" y="266">t in s</text>
+<text class="klein" x="66" y="22">v in m/s</text>
+</svg>
+<figcaption>Abb. 1: Richtungsfeld der Fallschirm-Gleichung mit
+              $v_\infty = 55\,\mathrm{m/s}$ und drei Lösungen. Aus der Ruhe
+              (blau) und mit $30\,\mathrm{m/s}$ (schwarz) wird der Springer
+              schneller, aus einem Sturzflug mit $90\,\mathrm{m/s}$ (rot)
+              langsamer. Alle nähern sich der gestrichelten Linie
+              $v = v_\infty$.</figcaption>
+          </figure>
+
+          <p>Ohne Rechnung liest man ab: Bei $v = v_\infty$ ist die
+            Steigung null. Wer mit genau dieser Geschwindigkeit fällt, bleibt
+            dabei; das ist eine konstante Lösung, ein Gleichgewicht. Darunter
+            wird der Springer schneller, darüber langsamer. Alle Lösungen
+            laufen also auf $v_\infty$ zu. Wie schnell das geht,
+            verrät das Bild nicht. Dafür braucht man eine Formel.</p>
+
+          <h2 id="trennen">Die Variablen trennen</h2>
+
+          <p>Der Trick für die Fallschirm-Gleichung funktioniert immer dann, wenn die rechte Seite ein Produkt ist aus
+            einem Faktor $g(t)$, der nur von der Zeit abhängt, und einem
+            Faktor $h(y)$, der nur von der gesuchten Funktion abhängt. Man
+            teilt durch $h(y)$. Links steht dann $y'/h(y)$, und das ist nach
+            der Kettenregel die Zeitableitung von $H(y(t))$, wenn $H$ eine
+            Stammfunktion von $1/h$ ist. Integriert man beide Seiten, bleibt
+            eine Gleichung ganz ohne Ableitungen, die man nur noch nach $y$
+            auflösen muss. Für den Springer kommt ein Tangens hyperbolicus
+            heraus: Nach gut zehn Sekunden hat er $95\,\%$ der
+            Endgeschwindigkeit erreicht (Beispiel 1).</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \int_{y_0}^{y(t)} \frac{\mathrm dx}{h(x)} = \int_{t_0}^{t} g(s)\,\mathrm ds $$
+              <p><strong>Trennung der Variablen.</strong> Für
+                $y' = g(t)\,h(y)$ mit dem Startwert $y(t_0) = y_0$. Man löst
+                die Gleichung danach nach $y(t)$ auf.</p>
+            </div>
+            <div class="formel-zeile">
+              $$ v(t) = v_\infty \tanh\frac{g\,t}{v_\infty} $$
+              <p><strong>Fall mit Luftwiderstand.</strong> So wächst die
+                Geschwindigkeit des Springers aus der Ruhe; für große $t$ geht
+                der Tangens hyperbolicus gegen $1$.</p>
+            </div>
+          </div>
+
+          <p>Der Trick hat zwei Haken. Man darf nur dort durch $h$ teilen, wo
+            $h$ nicht null ist; die Gleichgewichte muss man getrennt
+            dazunehmen. Und das Auflösen kann zeigen, dass eine Lösung nur eine
+            begrenzte Zeit lebt. Die Gleichung $y' = 1 + y^2$ sieht harmlos
+            aus, ihre Lösung mit $y(0) = 0$ ist aber $\tan t$, und die wächst
+            schon bei $t = \pi/2$ über alle Grenzen. Je größer $y$, desto
+            schneller wächst es, und diese Rückkopplung treibt die Lösung in
+            endlicher Zeit ins Unendliche. Eine Lösung gibt man deshalb immer
+            zusammen mit dem Zeitintervall an, auf dem sie existiert. Im
+            Richtungsfeld unten kannst du das selbst ausprobieren.</p>
+
+          <figure class="interaktiv" data-modell="richtungsfeld">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Wähle eine Gleichung und tippe in das Feld: Durch den
+              Punkt wird die Lösung vorwärts und rückwärts gezeichnet, bis sie
+              das Bild verlässt. Bei $y' = 1 - y^2$ laufen die Lösungen zu den
+              Gleichgewichten, bei $y' = 1 + y^2$ verschwinden sie nach oben
+              und unten. Bei $y' = \cos t - y$ schwingen alle Lösungen auf
+              dieselbe Kurve ein. Für $y' = t - y^2$ gibt es keine Formel aus
+              bekannten Funktionen.</figcaption>
+          </figure>
+
+          <h2 id="antrieb">Wenn ein Antrieb dazukommt</h2>
+
+          <p>Die zweite große Familie sind die <strong>linearen</strong>
+            Gleichungen $y' = a(t)\,y + b(t)$. Ein Kondensator an einer
+            veränderlichen Spannung gehorcht so einer Gleichung, ebenso ein
+            radioaktiver Kern, der zerfällt und von seiner Mutter nachgeliefert
+            wird. Ohne den Antrieb
+            $b$ lassen sich die Variablen trennen, und die Lösung ist eine
+            Konstante mal einer Exponentialfunktion. Mit Antrieb macht man aus
+            dieser Konstanten eine Funktion der Zeit und bestimmt sie so, dass
+            die Gleichung stimmt. Das Verfahren heißt <strong>Variation der
+            Konstanten</strong>.</p>
+
+          <p>Das Ergebnis lässt sich gut lesen. Jedes kleine Stück
+            $b(s)\,\mathrm ds$, das der Antrieb zur Zeit $s$ beiträgt,
+            entwickelt sich danach so, wie es die Gleichung ohne Antrieb
+            vorschreibt, beim Kondensator also abklingend. Die Lösung ist die
+            Summe all dieser Antworten plus dem, was vom Anfangswert übrig
+            ist. Dass man die Antworten einfach addieren darf, liegt an der
+            Linearität. Bei der Fallschirm-Gleichung mit ihrem $v^2$ ginge das
+            nicht.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \begin{gathered} y(t) = \mathrm e^{A(t)}\,y_0 + \int_{t_0}^{t} \mathrm e^{A(t) - A(s)}\,b(s)\,\mathrm ds \\ A(t) = \int_{t_0}^{t} a(s)\,\mathrm ds \end{gathered} $$
+              <p><strong>Variation der Konstanten.</strong> Die Lösung von
+                $y' = a(t)\,y + b(t)$ mit $y(t_0) = y_0$: der abklingende
+                oder wachsende Anfangswert plus die Summe der Antworten auf
+                den Antrieb.</p>
+            </div>
+          </div>
+
+          <h2 id="umformen">Umformen, bis es passt</h2>
+
+          <p>Viele Gleichungen gehören zu keiner der beiden Familien, lassen
+            sich aber mit einer neuen Unbekannten hineinbringen. Hängt die
+            rechte Seite nur vom Verhältnis $y/t$ ab, rechnet man mit
+            $u = y/t$ weiter. Bei einer <strong>Bernoulli-Gleichung</strong>
+            kommt zur linearen Gleichung eine Potenz $y^n$ hinzu; eine passende
+            Potenz von $y$ als neue Unbekannte macht sie wieder linear. Das
+            logistische Wachstum ist der bekannteste Fall. Eine weitere Sorte heißt
+            <strong>exakt</strong>: Dort ist die Gleichung die Aussage, dass
+            eine Größe $F(t, y)$ entlang der Lösung konstant bleibt. Die
+            Lösungen sind dann die Höhenlinien von $F$. Der Energiesatz der
+            Mechanik hat genau diese Form.</p>
+
+          <p>Für die meisten Gleichungen gibt es trotzdem keine Formel. Schon
+            $y' = t - y^2$ lässt sich nicht durch Integrale über die üblichen
+            Funktionen lösen; das hat Joseph Liouville 1841 bewiesen. Dann
+            bleiben das Richtungsfeld, Sätze über Existenz und Eindeutigkeit
+            und der Computer.</p>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Fall mit Luftwiderstand:</strong> Die
+                <a href="../mechanik/kraefte.html">Newton-Reibung</a>
+                $\propto v^2$ führt auf eine Gleichung mit getrennten
+                Variablen und den Tangens hyperbolicus (Beispiel 1).</li>
+              <li><strong>Zerfallsketten:</strong> Die Tochter zerfällt und wird
+                von der Mutter nachgeliefert, eine lineare Gleichung mit
+                Antrieb
+                (<a href="../kernphysik/radioaktiver-zerfall.html#zerfallsketten">Zerfallsketten</a>,
+                dort mit dem Technetium-Generator).</li>
+              <li><strong>RC-Glied:</strong> Die Spannung am Kondensator folgt
+                einer beliebigen Eingangsspannung nach der Formel der Variation
+                der Konstanten, ebenso die Temperatur in einem Haus der
+                Außentemperatur
+                (<a href="../elektrodynamik/wechselstrom.html#rc-glied">Laden
+                und Entladen</a>, Beispiel 2, Aufgabe 3).</li>
+              <li><strong>Energiesatz:</strong> Die Bewegungsgleichung in einer
+                Dimension, umgeschrieben auf $v(x)$, ist eine exakte Gleichung
+                mit der Energie als $F$
+                (<a href="../mechanik/energieerhaltung.html">Energieerhaltung</a>,
+                Aufgabe 5).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Merke</span>
+            <ul>
+              <li>Das Richtungsfeld zeigt Gleichgewichte und das Verhalten der
+                Lösungen, bevor man rechnet.</li>
+              <li>Ist die rechte Seite ein Produkt aus einem Faktor in $t$ und
+                einem in $y$, trennt man die Variablen und integriert.</li>
+              <li>Lineare Gleichungen löst die Variation der Konstanten; ihre
+                Lösungen existieren für alle Zeiten.</li>
+              <li>Substitutionen führen weitere Typen auf diese beiden zurück.
+                Nichtlineare Lösungen können in endlicher Zeit unendlich
+                werden.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>Wir schreiben die gesuchte Funktion als $y(t)$ und ihre Ableitung
+            als $y'$. In physikalischen Beispielen steht dafür wie gewohnt ein
+            Punkt, $\dot v = \mathrm dv/\mathrm dt$. $I \subseteq \mathbb R$
+            ist stets ein Intervall mit mehr als einem Punkt.</p>
+
+          <h2 id="begriffe">Begriffe</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>Eine <strong>gewöhnliche Differentialgleichung</strong> der
+              Ordnung $n$ ist eine Gleichung
+              $$ F\bigl(t, y(t), y'(t), \dots, y^{(n)}(t)\bigr) = 0, \qquad t \in I, $$
+              für eine gesuchte Funktion $y: I \to \mathbb R^d$; $n$ ist die
+              höchste vorkommende Ableitung. Sie heißt <strong>explizit</strong>,
+              wenn sie nach der höchsten Ableitung aufgelöst ist,
+              $y^{(n)} = f(t, y, \dots, y^{(n-1)})$, <strong>autonom</strong>,
+              wenn $t$ nicht explizit vorkommt, und <strong>skalar</strong> für
+              $d = 1$; für $d \gt 1$ ist sie ein System.</p>
+          </div>
+
+          <p>Der wichtigste Fall ist die explizite Gleichung erster Ordnung
+            $$ y' = f(t, y), \qquad f: D \to \mathbb R^d, \quad D \subseteq I \times \mathbb R^d . $$
+            Jede explizite Gleichung höherer Ordnung lässt sich auf diese Form
+            bringen, indem man die Ableitungen bis zur Ordnung $n - 1$ als
+            weitere Unbekannte nimmt. Die Bewegungsgleichung
+            $m\ddot x = F(t, x, \dot x)$ wird so zu einem System erster Ordnung
+            für Ort und Geschwindigkeit.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Anfangswertproblem und Lösung)</span>
+            <p>Sei $(t_0, y_0) \in D$. Eine <strong>Lösung</strong> von
+              $y' = f(t, y)$ ist eine stetig differenzierbare Funktion
+              $u: J \to \mathbb R^d$ auf einem Intervall $J \subseteq I$ mit
+              $(t, u(t)) \in D$ und $u'(t) = f(t, u(t))$ für alle $t \in J$.
+              Gilt zusätzlich $t_0 \in J$ und $u(t_0) = y_0$, so löst $u$ das
+              <strong>Anfangswertproblem</strong>
+              $$ y' = f(t, y), \qquad y(t_0) = y_0 . $$
+              Eine Lösung $\tilde u: \tilde J \to \mathbb R^d$ mit
+              $J \subseteq \tilde J$ und $\tilde u|_J = u$ heißt
+              <strong>Fortsetzung</strong> von $u$. $u$ heißt
+              <strong>maximal</strong>, wenn es keine echte Fortsetzung gibt,
+              und <strong>global</strong>, wenn $J = I$.</p>
+          </div>
+
+          <p>Lösungen, von denen eine die Fortsetzung der anderen ist, gelten
+            nicht als verschieden. Mit dem Zornschen Lemma zeigt man, dass sich
+            jede Lösung zu einer maximalen fortsetzen lässt. Ob diese eindeutig
+            ist, sagt erst der <a href="picard-lindeloef.html#maximal">Satz von Picard-Lindelöf</a>.</p>
+
+          <p>Warum die Lösung auf einem eigenen Intervall $J$ lebt, zeigt
+            $y' = 1 + y^2$ mit $y(0) = 0$ auf $I = \mathbb R$. Die Funktion
+            $u(t) = \tan t$ ist eine Lösung auf $(-\pi/2, \pi/2)$, und sie lässt
+            sich nicht fortsetzen, denn $|u(t)| \to \infty$ an beiden Enden. Sie
+            ist maximal, aber nicht global. Ein solches Weglaufen ins
+            Unendliche in endlicher Zeit heißt <strong>Blow-up</strong>.</p>
+
+          <h2 id="autonom">Autonome Gleichungen: das Bild vor der Formel</h2>
+
+          <p>Für eine skalare autonome Gleichung $y' = f(y)$ mit stetig
+            differenzierbarem $f$ lässt sich der Verlauf aller Lösungen ohne
+            Rechnung angeben. Wir benutzen dabei, dass Lösungen eindeutig sind
+            (das garantiert <a href="picard-lindeloef.html#eindeutigkeit">Picard-Lindelöf</a> für $f \in C^1$).</p>
+
+          <ol>
+            <li>Jede Nullstelle $c$ von $f$ liefert eine konstante Lösung
+              $u \equiv c$, ein <strong>Gleichgewicht</strong>.</li>
+            <li>Keine andere Lösung kann ein Gleichgewicht erreichen oder
+              kreuzen, sonst hätte das Anfangswertproblem an dieser Stelle
+              zwei Lösungen. Zwischen zwei benachbarten Nullstellen hat $f$ ein
+              festes Vorzeichen, die Lösung ist dort streng monoton.</li>
+            <li>Eine Lösung, die zwischen zwei Nullstellen startet, bleibt
+              beschränkt, existiert daher für alle Zeiten und konvergiert für
+              $t \to \pm\infty$ gegen eine Nullstelle. Denn aus $u(t) \to L$
+              folgt $u'(t) \to f(L)$, und wäre $f(L) \ne 0$, würde $u$ über
+              alle Grenzen wachsen.</li>
+            <li>Mit $u(t)$ ist auch $u(t - s)$ eine Lösung. Alle Lösungen
+              zwischen zwei Gleichgewichten sind also zeitlich verschobene
+              Kopien voneinander.</li>
+          </ol>
+
+          <p>Für die <strong>logistische Gleichung</strong>
+            $y' = \mu\,y\,(1 - y)$ mit $\mu \gt 0$ sind $0$ und $1$
+            Gleichgewichte. Zwischen ihnen ist $f \gt 0$, jede Lösung mit
+            $0 \lt y_0 \lt 1$ wächst also streng monoton von $0$ (für
+            $t \to -\infty$) nach $1$ (für $t \to \infty$). Am schnellsten wächst
+            sie bei $y = 1/2$, wo $f$ maximal ist. Oberhalb von $1$ fällt sie
+            auf $1$ zurück, unterhalb von $0$ fällt sie und läuft, wie die
+            Rechnung unten zeigt, in endlicher Zeit nach $-\infty$ (Abb. 2).
+            Das Gleichgewicht $1$ mit $f'(1) \lt 0$ zieht Lösungen an,
+            das Gleichgewicht $0$ mit $f'(0) \gt 0$ stößt sie ab.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 300" role="img" aria-label="Diagramm: Lösungen der logistischen Gleichung über der Zeit. Links eine senkrechte Phasenlinie mit Pfeilen. Lösungen zwischen null und eins steigen S-förmig auf eins, eine Lösung oberhalb von eins fällt auf eins, eine Lösung knapp unter null fällt und läuft bei t gleich drei nach minus unendlich.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="147.4" y1="22" x2="147.4" y2="270"/>
+<text class="klein" x="147.4" y="217.4" text-anchor="middle">1</text>
+<line class="gitter" x1="202.9" y1="22" x2="202.9" y2="270"/>
+<text class="klein" x="202.9" y="217.4" text-anchor="middle">2</text>
+<line class="gitter" x1="258.3" y1="22" x2="258.3" y2="270"/>
+<text class="klein" x="258.3" y="217.4" text-anchor="middle">3</text>
+<line class="gitter" x1="313.7" y1="22" x2="313.7" y2="270"/>
+<text class="klein" x="313.7" y="217.4" text-anchor="middle">4</text>
+<line class="gitter" x1="369.1" y1="22" x2="369.1" y2="270"/>
+<text class="klein" x="369.1" y="217.4" text-anchor="middle">5</text>
+<line class="gitter" x1="424.6" y1="22" x2="424.6" y2="270"/>
+<text class="klein" x="424.6" y="217.4" text-anchor="middle">6</text>
+<line class="gitter" x1="480" y1="22" x2="480" y2="270"/>
+<text class="klein" x="480" y="217.4" text-anchor="middle">7</text>
+<line class="gitter" x1="92" y1="258.7" x2="480" y2="258.7"/>
+<text class="klein" x="85" y="262.7" text-anchor="end">−0,5</text>
+<line class="gitter" x1="92" y1="146" x2="480" y2="146"/>
+<text class="klein" x="85" y="150" text-anchor="end">0,5</text>
+<line class="gitter" x1="92" y1="33.3" x2="480" y2="33.3"/>
+<text class="klein" x="85" y="37.3" text-anchor="end">1,5</text>
+<text class="klein" x="85" y="93.6" text-anchor="end">1</text>
+<text class="klein" x="85" y="216.4" text-anchor="end">0</text>
+<line class="hilfslinie" x1="92" y1="89.6" x2="480" y2="89.6"/>
+<line class="achse" x1="36" y1="274" x2="36" y2="18"/>
+<circle class="punkt" cx="36" cy="202.4" r="3.5"/>
+<circle class="punkt" cx="36" cy="89.6" r="3.5"/>
+<g class="pfeil duenn blau"><line x1="36" y1="179.8" x2="36" y2="112.2"/><polygon points="36,112.2 31.5,120.2 40.5,120.2"/></g>
+<g class="pfeil duenn blau"><line x1="36" y1="33.3" x2="36" y2="72.7"/><polygon points="36,72.7 31.5,64.7 40.5,64.7"/></g>
+<g class="pfeil duenn kupfer"><line x1="36" y1="213.6" x2="36" y2="258.7"/><polygon points="36,258.7 31.5,250.7 40.5,250.7"/></g>
+<polyline class="kurve blau" fill="none" points="92,200.1 115.6,199 135,197.6 161.3,194.9 177.9,192.5 191.8,190 215.3,184.5 236.1,178.1 250,173 261.1,168.4 273.5,162.9 290.2,154.9 329,135.3 342.8,128.7 362.2,120.3 380.2,113.6 392.7,109.6 402.4,106.9 424.6,101.8 449.5,97.7 463.4,96 480,94.5"/>
+<polyline class="kurve blau" fill="none" points="92,191.1 108.6,187.7 122.5,184.2 135,180.5 153,174.2 164.1,169.7 182.1,161.7 193.2,156.4 237.5,134.1 262.4,122.7 274.9,117.7 286,113.7 298.5,109.7 312.3,105.9 326.2,102.7 344.2,99.4 359.4,97.2 381.6,94.8 399.6,93.4 426,92 452.3,91.1 480,90.6"/>
+<polyline class="kurve blau" fill="none" points="92,157.3 141.9,132.3 155.7,125.9 173.8,118.4 194.5,111.1 208.4,107.1 223.6,103.4 238.9,100.4 255.5,97.8 274.9,95.5 306.8,93 322,92.2 356.7,91 381.6,90.5 480,89.8"/>
+<polyline class="kurve blau" fill="none" points="92,33.3 98.9,42.7 108.6,52.7 118.3,60.2 126.6,65.2 137.7,70.4 150.2,74.8 162.7,78.1 177.9,81.1 191.8,83.1 209.8,85 241.7,87.1 272.1,88.2 347,89.3 480,89.6"/>
+<polyline class="kurve kupfer" fill="none" points="92,208 112.7,210.7 125.6,213.1 136.8,215.8 144.2,218 153.4,221.3 160.3,224.3 166.3,227.4 172.3,231 179.8,236.4 184.7,240.6 190.7,246.7 195.6,252.6 199.9,258.7 206.4,270"/>
+<line class="hilfslinie kupfer" x1="260.8" y1="22" x2="260.8" y2="270"/>
+<text class="kupfer halo" x="265.8" y="264" text-anchor="start">t = ln 21</text>
+<text class="blau halo" x="147.4" y="65.9" text-anchor="start">y₀ = 1,5</text>
+<text class="blau halo" x="347" y="140.8" text-anchor="start">y₀ = 0,02</text>
+<text class="kupfer halo" x="98.7" y="249.7" text-anchor="start">y₀ = −0,05</text>
+<line class="achse" x1="92" y1="202.4" x2="496" y2="202.4" marker-end="url(#pfeil-abb2)"/>
+<line class="achse" x1="92" y1="270" x2="92" y2="10" marker-end="url(#pfeil-abb2)"/>
+<text class="klein" x="498" y="206.4">t</text>
+<text class="klein" x="100" y="20">y</text>
+</svg>
+<figcaption>Abb. 2: Lösungen der logistischen Gleichung
+              $y' = y(1 - y)$ (also $\mu = 1$). Links die Phasenlinie: Die
+              Pfeile zeigen, in welche Richtung sich $y$ bewegt. Zwischen den
+              Gleichgewichten $0$ und $1$ (gestrichelt) steigen die Lösungen
+              (blau), oberhalb fallen sie. Die rote Lösung mit
+              $y_0 = -0{,}05$ läuft bei $t = \ln 21 \approx 3{,}0$ nach
+              $-\infty$.</figcaption>
+          </figure>
+
+          <h2 id="trennung">Trennung der Variablen</h2>
+
+          <p>Eine Gleichung mit <strong>getrennten Variablen</strong> hat die
+            Form
+            $$ y' = g(t)\,h(y), \qquad y(t_0) = y_0 . $$
+            Ist $h(y(t)) \ne 0$, so folgt $y'(t)/h(y(t)) = g(t)$, und
+            Integrieren mit der Substitution $x = y(s)$ gibt
+            $$ \int_{y_0}^{y(t)} \frac{\mathrm dx}{h(x)} = \int_{t_0}^{t} g(s)\,\mathrm ds . $$
+            Daraus wird ein Satz mit genauen Voraussetzungen.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Trennung der Variablen)</span>
+            <p>Sei $g: I \to \mathbb R$ stetig, $\Omega \subseteq \mathbb R$
+              offen, $h: \Omega \to \mathbb R$ stetig, $t_0 \in I$,
+              $y_0 \in \Omega$ und $h(y_0) \ne 0$. Mit
+              $$ G(t) = \int_{t_0}^{t} g(s)\,\mathrm ds, \qquad H(y) = \int_{y_0}^{y} \frac{\mathrm dx}{h(x)} $$
+              gibt es ein in $I$ offenes Intervall $J \ni t_0$, auf dem das
+              Anfangswertproblem $y' = g(t)\,h(y)$, $y(t_0) = y_0$ genau eine
+              Lösung hat, nämlich $u = H^{-1} \circ G$.</p>
+          </div>
+
+          <ol class="herleitung">
+            <li>$H^{-1} \circ G$ ist sinnvoll. Weil $h$ stetig ist und
+              $h(y_0) \ne 0$, gibt es ein offenes Intervall $U \ni y_0$, auf dem
+              $h$ nicht verschwindet. Dort ist $H' = 1/h \ne 0$, also ist
+              $H: U \to V = H(U)$ streng monoton, bijektiv und $H^{-1}$ stetig
+              differenzierbar. $V$ ist ein offenes Intervall um $H(y_0) = 0$.
+              Wegen $G(t_0) = 0$ und der Stetigkeit von $G$ gibt es ein
+              Intervall $J \ni t_0$ mit $G(J) \subseteq V$.</li>
+            <li>$u = H^{-1} \circ G$ ist eine Lösung. Nach der Regel für die
+              Umkehrfunktion ist
+              $$ u'(t) = \frac{G'(t)}{H'(u(t))} = g(t)\,h(u(t)), $$
+              und $u(t_0) = H^{-1}(0) = y_0$.</li>
+            <li>Jede Lösung $\tilde u$ auf $J$ stimmt mit $u$ überein. Sei
+              $\tilde J$ die Menge der $t \in J$, für die $\tilde u = u$ auf dem
+              Stück zwischen $t_0$ und $t$ gilt. $\tilde J$ enthält $t_0$ und ist
+              abgeschlossen in $J$. Ist $t^* \in \tilde J$, so liegt
+              $\tilde u(t)$ für $t$ nahe $t^*$ in $U$, dort gilt
+              $(H \circ \tilde u)' = g$ und damit $H(\tilde u(t)) = G(t)$, also
+              $\tilde u = u$. $\tilde J$ ist also auch offen und, weil $J$
+              zusammenhängend ist, gleich $J$.</li>
+          </ol>
+
+          <p>In der Praxis rechnet man formal: $\mathrm dy/\mathrm dt = g\,h$
+            wird zu $\mathrm dy/h(y) = g(t)\,\mathrm dt$, beide Seiten
+            werden unbestimmt integriert, die Konstante kommt aus dem
+            Anfangswert. Weil dabei nicht geprüft wird, ob $h \ne 0$ ist, gehört
+            eine <strong>Probe</strong> immer dazu. An Nullstellen von $h$ liegt
+            ein Gleichgewicht, und dort kann die Eindeutigkeit verloren gehen:
+            $y' = \sqrt{|y|}$ hat mit $y(0) = 0$ neben $y \equiv 0$ auch die
+            Lösung $t^2/4$ für $t \ge 0$.</p>
+
+          <p>Für die logistische Gleichung mit $0 \lt y_0 \lt 1$ ergibt die
+            Partialbruchzerlegung
+            $\frac{1}{x(1 - x)} = \frac1x + \frac{1}{1 - x}$
+            $$ \mu t = \Bigl[\ln x - \ln(1 - x)\Bigr]_{y_0}^{y(t)} = \ln\frac{y(t)\,(1 - y_0)}{y_0\,(1 - y(t))}, $$
+            und Auflösen gibt
+            $$ y(t) = \frac{y_0\,\mathrm e^{\mu t}}{1 + y_0\,(\mathrm e^{\mu t} - 1)} . $$
+            Die Probe zeigt, dass die Formel für jedes $y_0$ gilt, solange der
+            Nenner nicht verschwindet. Für $y_0 \lt 0$ wird er null bei
+            $\mathrm e^{\mu t} = 1 - 1/y_0$, also bei
+            $t^* = \frac1\mu \ln(1 - 1/y_0)$: Dort endet die maximale Lösung.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Gefäß leer in endlicher Zeit</span>
+            <p>Fließt Wasser durch ein kleines Loch im Boden eines Gefäßes, ist
+              die Ausflussgeschwindigkeit nach Torricelli $\sqrt{2gh}$, und die
+              Füllhöhe gehorcht $\dot h = -c\sqrt h$ mit einer Konstanten $c$
+              (<a href="../mechanik/stroemende-fluide.html">strömende
+              Fluide</a>). Trennung der Variablen gibt
+              $\sqrt{h} = \sqrt{h_0} - ct/2$: Das Gefäß ist nach der endlichen
+              Zeit $2\sqrt{h_0}/c$ leer (Aufgabe 2). Rückwärts geht die
+              Eindeutigkeit verloren. Ein leeres Gefäß kann seit einer Stunde
+              leer sein oder gerade eben leergelaufen; die rechte Seite
+              $\sqrt h$ ist bei $h = 0$ zu steil, um die Vergangenheit
+              festzulegen.</p>
+          </div>
+
+          <h2 id="linear">Lineare Gleichungen und Variation der Konstanten</h2>
+
+          <p>Seien $a, b: I \to \mathbb R$ stetig. Die Gleichung
+            $$ y' = a(t)\,y + b(t) $$
+            heißt <strong>linear</strong>, für $b = 0$ <strong>homogen</strong>,
+            sonst <strong>inhomogen</strong>. (Das Wort „homogen“ hat hier
+            nichts mit den homogenen Gleichungen $y' = f(y/t)$ weiter unten zu
+            tun.) Sei $A(t) = \int_{t_0}^{t} a(s)\,\mathrm ds$.</p>
+
+          <ol class="herleitung">
+            <li>Homogene Gleichung. Ist $y' = a(t)\,y$, so gilt
+              $$ \bigl(y\,\mathrm e^{-A}\bigr)' = (y' - a\,y)\,\mathrm e^{-A} = 0, $$
+              also $y(t) = C\,\mathrm e^{A(t)}$ mit einer Konstanten $C$. Diese
+              Rechnung erfasst alle Lösungen, auch die Nulllösung.</li>
+            <li>Ansatz: Die Konstante wird zur Funktion,
+              $y(t) = C(t)\,\mathrm e^{A(t)}$.</li>
+            <li>Einsetzen in die inhomogene Gleichung:
+              $$ C'\,\mathrm e^{A} + C\,a\,\mathrm e^{A} = a\,C\,\mathrm e^{A} + b , $$
+              die Terme mit $a$ heben sich weg, und es bleibt
+              $C'(t) = b(t)\,\mathrm e^{-A(t)}$.</li>
+            <li>Integrieren mit $C(t_0) = y(t_0) = y_0$:
+              $$ C(t) = y_0 + \int_{t_0}^{t} b(s)\,\mathrm e^{-A(s)}\,\mathrm ds . $$</li>
+          </ol>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Variation der Konstanten, Duhamel-Formel)</span>
+            <p>Sind $a, b: I \to \mathbb R$ stetig, so hat das Anfangswertproblem
+              $y' = a(t)\,y + b(t)$, $y(t_0) = y_0$ für jedes
+              $(t_0, y_0) \in I \times \mathbb R$ genau eine Lösung. Sie ist
+              global, also auf ganz $I$ definiert, und lautet
+              $$ y(t) = \mathrm e^{A(t)}\,y_0 + \int_{t_0}^{t} \mathrm e^{A(t) - A(s)}\,b(s)\,\mathrm ds . $$</p>
+          </div>
+
+          <p>Die Formel ist auf ganz $I$ definiert, und die Probe bestätigt sie.
+            Eindeutig ist sie, weil die Differenz $w$ zweier Lösungen die
+            homogene Gleichung mit $w(t_0) = 0$ löst; nach Schritt 1 ist dann
+            $w = 0$. Einen Blow-up gibt es bei linearen Gleichungen nicht, ihre
+            rechte Seite wächst höchstens linear in $y$.</p>
+
+          <p>Die Struktur ist dieselbe wie bei
+            <a href="../lineare-algebra/gleichungssysteme.html">linearen
+            Gleichungssystemen</a>: Jede Lösung der inhomogenen Gleichung ist
+            eine feste Lösung (der Integralterm) plus eine Lösung der homogenen
+            Gleichung. Der Faktor $\mathrm e^{A(t) - A(s)}$ ist die Antwort zur
+            Zeit $t$ auf einen kurzen Stoß zur Zeit $s$; die Lösung überlagert
+            diese Antworten mit dem Gewicht $b(s)$. Bei konstantem $a$ ist das
+            die Faltung $\int \mathrm e^{a(t - s)}\,b(s)\,\mathrm ds$. Für
+            Systeme $y' = A(t)\,y + b(t)$ gilt dieselbe Struktur, nur tritt an
+            die Stelle der Exponentialfunktion eine Fundamentalmatrix.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: RC-Glied und Zerfallskette</span>
+            <p>Liegt an einem RC-Glied die Spannung $U(t)$, so gilt für die
+              Kondensatorspannung $\tau\,\dot U_C = U(t) - U_C$ mit
+              $\tau = RC$
+              (<a href="../elektrodynamik/wechselstrom.html#rc-glied">RC-Glied</a>).
+              Hier ist $a = -1/\tau$ und
+              $$ U_C(t) = U_C(0)\,\mathrm e^{-t/\tau} + \frac1\tau \int_0^t \mathrm e^{-(t - s)/\tau}\,U(s)\,\mathrm ds : $$
+              Der Kondensator mittelt die Eingangsspannung über die letzten
+              paar $\tau$. Eine Tochter in einer
+              <a href="../kernphysik/radioaktiver-zerfall.html#zerfallsketten">Zerfallskette</a>
+              gehorcht $\dot N_2 = -\lambda_2 N_2 + \lambda_1 N_1(t)$ mit dem
+              Antrieb durch die Mutter; die Bateman-Lösung dort ist genau die
+              Duhamel-Formel.</p>
+          </div>
+
+          <h2 id="substitution">Substitutionen</h2>
+
+          <p>Die folgenden Typen werden durch eine neue Unbekannte auf
+            getrennte Variablen oder auf eine lineare Gleichung
+            zurückgeführt. Nach der Substitution muss man den Anfangswert
+            mit umrechnen.</p>
+
+          <div class="tabelle-huelle">
+            <table>
+              <thead><tr><th>Typ</th><th>Substitution</th><th>neue Gleichung</th></tr></thead>
+              <tbody>
+                <tr><td>$y' = f(\alpha t + \beta y + \gamma)$</td><td>$u = \alpha t + \beta y + \gamma$</td><td>$u' = \alpha + \beta f(u)$, autonom</td></tr>
+                <tr><td>$y' = f(y/t)$, homogen</td><td>$u = y/t$</td><td>$u' = \bigl(f(u) - u\bigr)/t$, getrennt</td></tr>
+                <tr><td>$y' = a(t)\,y + b(t)\,y^n$, Bernoulli</td><td>$z = y^{1 - n}$</td><td>$z' = (1 - n)\bigl(a\,z + b\bigr)$, linear</td></tr>
+                <tr><td>$y' = a\,y^2 + b\,y + c$, Riccati</td><td>$y = y_p + 1/z$</td><td>$z' = -(2a\,y_p + b)\,z - a$, linear</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Zur zweiten Zeile: Aus $y = t\,u$ folgt $y' = u + t\,u'$, und mit
+            $y' = f(u)$ ergibt sich $t\,u' = f(u) - u$. Zur dritten: Für
+            $y \gt 0$ und $n \ne 0, 1$ ist
+            $z' = (1 - n)\,y^{-n}\,y' = (1 - n)\,(a\,y^{1 - n} + b)$. Bei der
+            <strong>Riccati-Gleichung</strong> (Koeffizienten $a, b, c$
+            Funktionen von $t$) gibt es kein allgemeines Verfahren. Kennt man
+            aber eine Lösung $y_p$, so wird sie mit $y = y_p + 1/z$ linear:
+            Einsetzen gibt
+            $$ y_p' - \frac{z'}{z^2} = a\,y_p^2 + b\,y_p + c + \frac{2a\,y_p + b}{z} + \frac{a}{z^2}, $$
+            und wegen $y_p' = a\,y_p^2 + b\,y_p + c$ bleibt
+            $z' = -(2a\,y_p + b)\,z - a$.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Riccati beim Fallschirm, Airy beim Teilchen im Schwerefeld</span>
+            <p>Die Fallschirm-Gleichung $\dot v = g - (k/m)\,v^2$ ist eine
+              Riccati-Gleichung mit konstanten Koeffizienten. Eine Lösung kennt
+              man, die Endgeschwindigkeit $v_\infty$; mit
+              $v = v_\infty + 1/z$ wird sie linear (Aufgabe 6). Umgekehrt macht
+              $y = w'/w$ aus $y' = t - y^2$ die lineare Gleichung
+              $w'' = t\,w$. Das ist die Airy-Gleichung, die auch die
+              Schrödingergleichung für ein Teilchen in einem linearen Potential
+              beschreibt. Ihre Lösungen sind keine elementaren Funktionen, und
+              auch $y' = t - y^2$ hat nach Liouville keine elementare Lösung.</p>
+          </div>
+
+          <h2 id="exakt">Exakte Gleichungen und integrierender Faktor</h2>
+
+          <p>Seien $P, Q$ stetig differenzierbar auf einem Gebiet
+            $G \subseteq \mathbb R^2$. Wir betrachten die Gleichung
+            $$ P(t, y) + Q(t, y)\,y' = 0 . $$</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition und Satz (exakte Gleichung)</span>
+            <p>Die Gleichung heißt <strong>exakt</strong>, wenn es eine stetig
+              differenzierbare Funktion $F$ auf $G$ gibt mit
+              $\partial_t F = P$ und $\partial_y F = Q$. Dann gilt für jede
+              Lösung
+              $$ \frac{\mathrm d}{\mathrm dt} F\bigl(t, y(t)\bigr) = P + Q\,y' = 0, $$
+              die Lösungen liegen also auf den Höhenlinien
+              $F(t, y) = F(t_0, y_0)$. Notwendig ist
+              $\partial_y P = \partial_t Q$; ist $G$ sternförmig (etwa ein
+              Rechteck), so ist diese Bedingung auch hinreichend.</p>
+          </div>
+
+          <p>Die Bedingung ist notwendig nach dem Satz von Schwarz,
+            $\partial_y \partial_t F = \partial_t \partial_y F$. Dass sie
+            auf sternförmigen Gebieten reicht, ist das
+            <a href="../analysis/mehrfachintegrale.html#kurvenintegrale">Poincaré-Lemma</a>:
+            $(P, Q)$ ist dann ein Gradientenfeld, und $F$ entsteht durch
+            Integrieren, zuerst $P$ nach $t$, dann die fehlende Funktion von
+            $y$ aus $\partial_y F = Q$. Wo $Q \ne 0$ ist, liefert der
+            <a href="../analysis/implizite-funktionen.html">Satz über implizite
+            Funktionen</a> die Lösung lokal als Funktion $y(t)$. Wo $Q = 0$ ist,
+            hat die Höhenlinie eine senkrechte Tangente, und die Lösung endet
+            dort.</p>
+
+          <p>Ist die Gleichung nicht exakt, hilft manchmal ein
+            <strong>integrierender Faktor</strong> $\mu(t, y) \ne 0$, nach dessen
+            Multiplikation $\partial_y(\mu P) = \partial_t(\mu Q)$ gilt. Hängt
+            $\mu$ nur von $t$ ab, so wird daraus
+            $$ \frac{\mu'(t)}{\mu(t)} = \frac{\partial_y P - \partial_t Q}{Q}, $$
+            und das geht genau dann, wenn die rechte Seite nur von $t$
+            abhängt. Getrennte Variablen sind ein Sonderfall: $y' = g(t)\,h(y)$
+            wird mit $\mu = 1/h$ zu $-g(t) + y'/h(y) = 0$, und das ist exakt.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: der Energiesatz</span>
+            <p>Für eine Bewegung $m\ddot x = -V'(x)$ in einer Dimension sei
+              die Geschwindigkeit als Funktion des Ortes gesucht. Mit
+              $\ddot x = \frac{\mathrm dv}{\mathrm dx}\,v$ wird daraus
+              $$ V'(x) + m\,v\,\frac{\mathrm dv}{\mathrm dx} = 0 , $$
+              eine exakte Gleichung mit $F(x, v) = \tfrac12 m v^2 + V(x)$. Die
+              Höhenlinien von $F$ sind die Bahnen im Phasenraum, und
+              $F = \text{const}$ ist der
+              <a href="../mechanik/energieerhaltung.html">Energiesatz</a>. Exakt
+              heißt hier: Die Kraft hat ein Potential.</p>
+          </div>
+
+          <h2 id="grenzen">Grenzen der Methoden</h2>
+
+          <p>Die Verfahren dieser Seite lösen Gleichungen
+            <strong>durch Quadraturen</strong>, also durch Integrieren bekannter
+            Funktionen und Auflösen. Die meisten Gleichungen lassen das nicht
+            zu. Liouville zeigte 1841, dass die Riccati-Gleichung
+            $y' = y^2 + t^m$ nur für $m = -2$ und $m = -4k/(2k \pm 1)$ mit
+            ganzem $k \ge 0$ so lösbar ist, also zum Beispiel für $m = 1$ und
+            $m = 2$ nicht. Das Vorzeichen vor $t^m$ ändert daran nichts. Dann gibt es drei Wege. Qualitative
+            Aussagen wie oben für autonome Gleichungen; Sätze, die Existenz,
+            Eindeutigkeit und Existenzintervall sichern (Satz von
+            Picard-Lindelöf); und numerische Verfahren, vom Euler-Verfahren
+            mit Fehler $O(h)$ bei Schrittweite $h$ bis zum klassischen
+            Runge-Kutta-Verfahren mit Fehler $O(h^4)$
+            (<a href="../rechenmethoden/dgl-physik.html#numerisch">numerisch
+            lösen</a>).</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Freier Fall mit Luftwiderstand</h3>
+            <p>Ein Fallschirmspringer der Masse $m = 80\,\mathrm{kg}$ (mit
+              Ausrüstung) springt aus einem Flugzeug. Die Luft bremst mit
+              $kv^2$; in Bauchlage erreicht er höchstens
+              $v_\infty = 55\,\mathrm{m/s}$. Die anfängliche
+              Vertikalgeschwindigkeit ist null; die Achse zeigt nach unten.</p>
+            <p><strong>Gegeben:</strong> $m = 80\,\mathrm{kg}$,
+              $v_\infty = 55\,\mathrm{m/s}$, $g = 9{,}81\,\mathrm{m/s^2}$,
+              $v(0) = 0$.
+              <strong>Gesucht:</strong> $k$, $v(t)$, die Zeit bis $95\,\%$ von
+              $v_\infty$, der Fallweg bis dahin, Vergleich ohne Luft.</p>
+            <ol>
+              <li>Bewegungsgleichung: $m\dot v = mg - kv^2$. Im Gleichgewicht
+                ist $\dot v = 0$, also
+                $$ k = \frac{mg}{v_\infty^2} = \frac{80\,\mathrm{kg} \cdot 9{,}81\,\mathrm{m/s^2}}{(55\,\mathrm{m/s})^2} = 0{,}259\,\mathrm{kg/m} . $$
+                Damit lautet die Gleichung
+                $\dot v = g\,(1 - v^2/v_\infty^2)$.</li>
+              <li>Die Variablen sind getrennt mit $g(t) = g$ und
+                $h(v) = 1 - v^2/v_\infty^2$; am Start ist $h(0) = 1 \ne 0$.
+                Trennen und integrieren, für $0 \le v \lt v_\infty$:
+                $$ \int_0^{v} \frac{\mathrm dw}{1 - w^2/v_\infty^2} = v_\infty \operatorname{artanh}\frac{v}{v_\infty} = g\,t . $$</li>
+              <li>Auflösen mit der Zeitkonstanten
+                $\tau = v_\infty/g = 55\,\mathrm{m/s} / 9{,}81\,\mathrm{m/s^2} = 5{,}61\,\mathrm s$:
+                $$ v(t) = v_\infty \tanh\frac{t}{\tau} . $$</li>
+              <li>Probe: $\dot v = \frac{v_\infty}{\tau}\bigl(1 - \tanh^2\tfrac t\tau\bigr) = g\,\bigl(1 - v^2/v_\infty^2\bigr)$ und $v(0) = 0$.</li>
+              <li>$95\,\%$ von $v_\infty$:
+                $$ t_{95} = \tau \operatorname{artanh} 0{,}95 = 5{,}61\,\mathrm s \cdot 1{,}832 = 10{,}3\,\mathrm s . $$</li>
+              <li>Fallweg: Wegen $\int \tanh x\,\mathrm dx = \ln\cosh x$ ist
+                $s(t) = v_\infty \tau \ln\cosh(t/\tau)$ und
+                $$ \begin{aligned} s(t_{95}) &= 55\,\mathrm{m/s} \cdot 5{,}61\,\mathrm s \cdot \ln\cosh 1{,}832 \\ &= 359\,\mathrm m . \end{aligned} $$</li>
+              <li>Ohne Luft wäre nach $10{,}3\,\mathrm s$ die Geschwindigkeit
+                $g\,t_{95} = 101\,\mathrm{m/s}$ und der Weg
+                $\tfrac12 g\,t_{95}^2 = 517\,\mathrm m$.</li>
+            </ol>
+            <p>Einheitencheck: $\tau = v_\infty/g$ hat die Einheit
+              $(\mathrm{m/s})/(\mathrm{m/s^2}) = \mathrm s$, das Argument
+              $t/\tau$ des Tangens hyperbolicus ist dimensionslos,
+              $v_\infty\tau$ ist eine Länge.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Nach rund
+              $10\,\mathrm s$ und $360\,\mathrm m$ fällt der Springer fast
+              gleichförmig mit rund $190\,\mathrm{km/h}$. Das passt zur
+              Erfahrung beim Fallschirmspringen. Am Anfang, solange
+              $v \ll v_\infty$, ist $\tanh x \approx x$ und $v \approx g\,t$:
+              Die Luft spielt noch keine Rolle.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Ein Haus ohne Heizung</h3>
+            <p>Über die Feiertage wird um Mitternacht die Heizung eines
+              Hauses abgeschaltet, innen sind es $20\,{}^\circ\mathrm{C}$. Draußen
+              schwankt die Temperatur im Tagesgang um den Mittelwert
+              $\bar T = 12\,{}^\circ\mathrm{C}$ mit $\pm 8\,\mathrm K$, am wärmsten
+              um 15 Uhr. Nach Newtons Abkühlungsgesetz gleicht sich die
+              Innentemperatur mit der Zeitkonstanten $\tau = 20\,\mathrm h$ an
+              die Außentemperatur an.</p>
+            <p><strong>Gegeben:</strong> $\tau = 20\,\mathrm h$,
+              $T_a(t) = \bar T + \Delta T \cos\bigl(\omega (t - t_1)\bigr)$ mit
+              $\bar T = 12\,{}^\circ\mathrm{C}$, $\Delta T = 8\,\mathrm K$,
+              $\omega = 2\pi/24\,\mathrm h$, $t_1 = 15\,\mathrm h$;
+              $T(0) = 20\,{}^\circ\mathrm{C}$ ($t$ in Stunden ab Mitternacht).
+              <strong>Gesucht:</strong> $T(t)$, Schwankung und Verspätung der
+              Innentemperatur, Dauer des Einschwingens.</p>
+            <ol>
+              <li>Gleichung: $\dot T = -\bigl(T - T_a(t)\bigr)/\tau$. Sie ist
+                linear mit $a = -1/\tau$ und dem Antrieb $b(t) = T_a(t)/\tau$.</li>
+              <li>Duhamel-Formel mit $A(t) = -t/\tau$:
+                $$ T(t) = T(0)\,\mathrm e^{-t/\tau} + \frac1\tau \int_0^t \mathrm e^{-(t - s)/\tau}\,T_a(s)\,\mathrm ds . $$</li>
+              <li>Der konstante Teil von $T_a$ gibt
+                $\frac{\bar T}{\tau}\int_0^t \mathrm e^{-(t - s)/\tau}\,\mathrm ds = \bar T\,(1 - \mathrm e^{-t/\tau})$.</li>
+              <li>Für den schwingenden Teil braucht man mit
+                $\tan\varphi = \omega\tau$ die Stammfunktion
+                $$ \begin{aligned} &\int \mathrm e^{s/\tau} \cos(\omega s - \alpha)\,\mathrm ds \\ &\quad = \frac{\tau\,\mathrm e^{s/\tau}}{\sqrt{1 + (\omega\tau)^2}} \cos(\omega s - \alpha - \varphi) , \end{aligned} $$
+                die man durch Ableiten bestätigt.</li>
+              <li>Zusammen:
+                $$ \begin{gathered} T(t) = T_p(t) + \bigl(T(0) - T_p(0)\bigr)\,\mathrm e^{-t/\tau}, \\ T_p(t) = \bar T + \frac{\Delta T \cos\bigl(\omega(t - t_1) - \varphi\bigr)}{\sqrt{1 + (\omega\tau)^2}} . \end{gathered} $$</li>
+              <li>Zahlen: $\omega = 0{,}2618\,\mathrm h^{-1}$,
+                $\omega\tau = 5{,}24$, also
+                $$ \frac{\Delta T}{\sqrt{1 + 5{,}24^2}} = 0{,}188 \cdot 8\,\mathrm K = 1{,}5\,\mathrm K . $$</li>
+              <li>Verspätung: $\varphi = \arctan 5{,}24 = 1{,}38$, also
+                $\varphi/\omega = 5{,}3\,\mathrm h$. Innen ist es gegen
+                20 Uhr am wärmsten.</li>
+              <li>Einschwingen: $T_p(0) = 12{,}8\,{}^\circ\mathrm{C}$, der
+                Überschuss $7{,}2\,\mathrm K$ klingt mit $\mathrm e^{-t/\tau}$ ab
+                und ist nach
+                $\tau \ln(7{,}2/0{,}5) = 53\,\mathrm h$ unter $0{,}5\,\mathrm K$.</li>
+            </ol>
+            <figure class="abbildung">
+              <svg class="abb" viewBox="0 0 520 280" role="img" aria-label="Diagramm: Temperatur über vier Tagen. Die Außentemperatur schwankt zwischen 4 und 20 Grad Celsius mit Maximum am Nachmittag. Die Innentemperatur fällt von 20 Grad zuerst ab und schwankt dann nur noch schwach und verspätet um den Mittelwert von 12 Grad.">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="163.5" y1="20" x2="163.5" y2="246"/>
+<text class="klein" x="163.5" y="262" text-anchor="middle">24</text>
+<line class="gitter" x1="269" y1="20" x2="269" y2="246"/>
+<text class="klein" x="269" y="262" text-anchor="middle">48</text>
+<line class="gitter" x1="374.5" y1="20" x2="374.5" y2="246"/>
+<text class="klein" x="374.5" y="262" text-anchor="middle">72</text>
+<line class="gitter" x1="480" y1="20" x2="480" y2="246"/>
+<text class="klein" x="480" y="262" text-anchor="middle">96</text>
+<line class="gitter" x1="58" y1="225" x2="480" y2="225"/>
+<text class="klein" x="51" y="229" text-anchor="end">4</text>
+<line class="gitter" x1="58" y1="182.9" x2="480" y2="182.9"/>
+<text class="klein" x="51" y="186.9" text-anchor="end">8</text>
+<line class="gitter" x1="58" y1="140.9" x2="480" y2="140.9"/>
+<text class="klein" x="51" y="144.9" text-anchor="end">12</text>
+<line class="gitter" x1="58" y1="98.8" x2="480" y2="98.8"/>
+<text class="klein" x="51" y="102.8" text-anchor="end">16</text>
+<line class="gitter" x1="58" y1="56.8" x2="480" y2="56.8"/>
+<text class="klein" x="51" y="60.8" text-anchor="end">20</text>
+<line class="hilfslinie" x1="58" y1="140.9" x2="480" y2="140.9"/>
+<polyline class="kurve blau" fill="none" points="58,200.3 62.4,213.7 65.7,220.5 67.9,223.4 69,224.3 71.2,225 73.4,224.3 74.5,223.4 76.7,220.5 78.9,216.3 82.2,207.6 85.5,196.3 91,173.1 105.3,103.7 111.8,77.7 114,71 117.3,63.2 120.6,58.4 121.7,57.5 123.9,56.8 126.1,57.5 127.2,58.4 129.4,61.3 132.7,68.1 136,77.7 139.3,89.7 142.6,103.7 156.9,173.1 162.4,196.3 165.7,207.6 169,216.3 172.3,222.1 173.4,223.4 175.6,224.8 176.7,225 178.9,224.3 181.1,222.1 184.4,216.3 187.7,207.6 192.1,192.1 195.4,178.1 209.7,108.7 216.2,81.4 219.5,71 222.8,63.2 226.1,58.4 227.2,57.5 229.4,56.8 231.6,57.5 232.7,58.4 234.9,61.3 238.2,68.1 241.5,77.7 244.8,89.7 248.1,103.7 262.4,173.1 267.9,196.3 271.2,207.6 274.5,216.3 276.7,220.5 278.9,223.4 280,224.3 282.2,225 283.3,224.8 285.5,223.4 286.6,222.1 289.9,216.3 293.2,207.6 297.6,192.1 300.9,178.1 315.2,108.7 319.6,89.7 322.8,77.7 326.1,68.1 329.4,61.3 331.6,58.4 332.7,57.5 334.9,56.8 337.1,57.5 338.2,58.4 341.5,63.2 344.8,71 348.1,81.4 354.7,108.7 366.8,167.9 372.3,192.1 375.6,204.1 378.9,213.7 381.1,218.6 384.4,223.4 385.5,224.3 387.7,225 389.9,224.3 391,223.4 394.3,218.6 396.5,213.7 398.7,207.6 403.1,192.1 406.4,178.1 420.7,108.7 427.2,81.4 430.5,71 433.8,63.2 437.1,58.4 439.3,57 440.4,56.8 442.6,57.5 443.7,58.4 445.9,61.3 449.2,68.1 453.6,81.4 460.2,108.7 474.5,178.1 480,200.3"/>
+<polyline class="kurve kupfer" fill="none" points="58,56.8 70.1,77.3 78.9,91.1 83.3,96.9 86.6,100.6 88.8,102.8 94.3,106.9 96.5,108 99.8,109.1 104.2,109.6 107.5,109.3 110.8,108.5 114,107.3 127.2,100.7 134.9,97.7 137.1,97.2 142.6,96.9 148.1,98.1 151.4,99.6 154.7,101.6 160.2,106.1 167.9,114.1 181.1,129.2 187.7,135.5 191,137.9 194.3,139.8 196.5,140.8 199.8,141.7 205.3,141.8 209.7,140.7 211.9,139.8 215.2,138 219.5,135.1 232.7,124.6 238.2,120.9 241.5,119.1 244.8,117.8 250.3,116.8 253.6,117 256.9,117.8 262.4,120.3 266.8,123.4 271.2,127.1 285.5,141.2 293.2,147.5 296.5,149.5 299.8,151 303.1,151.9 306.4,152.2 309.7,151.9 311.9,151.3 317.4,148.9 322.8,145.2 336,133.7 342.6,128.4 349.2,124.5 352.5,123.3 355.8,122.7 358,122.6 361.3,123 365.7,124.4 369,126.1 373.4,129.1 376.7,131.8 392.1,146.1 397.6,150.4 403.1,153.5 406.4,154.7 410.8,155.3 414.1,155.1 416.3,154.6 420.7,152.9 424,151 429.4,146.9 447,131.3 451.4,128.2 458,125.2 462.4,124.4 465.7,124.5 469,125.2 474.5,127.6 480,131.4"/>
+<text class="blau halo" x="229.4" y="49.8" text-anchor="middle">außen</text>
+<text class="kupfer halo" x="88.8" y="93.8" text-anchor="start">innen</text>
+<line class="achse" x1="58" y1="246" x2="496" y2="246" marker-end="url(#pfeil-abb3)"/>
+<line class="achse" x1="58" y1="246" x2="58" y2="10" marker-end="url(#pfeil-abb3)"/>
+<text class="klein" x="498" y="250">t in h</text>
+<text class="klein" x="66" y="22">T in °C</text>
+</svg>
+<figcaption>Abb. 3: Außentemperatur (blau) und Innentemperatur
+                (rot) in den ersten vier Tagen. Innen fällt die Temperatur
+                zuerst von $20\,{}^\circ\mathrm{C}$ auf den Mittelwert (gestrichelt)
+                und schwankt dann nur noch um $\pm 1{,}5\,\mathrm K$, gut fünf
+                Stunden später als draußen.</figcaption>
+            </figure>
+            <p>Einheitencheck: $\omega\tau = 0{,}2618\,\mathrm h^{-1} \cdot 20\,\mathrm h$
+              ist dimensionslos, ebenso der Dämpfungsfaktor; $\varphi/\omega$
+              hat die Einheit $\mathrm h$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Das Haus mittelt
+              die Außentemperatur über die letzten Stunden, so wie es die
+              Duhamel-Formel beschreibt: Der Tagesgang kommt innen auf ein
+              Fünftel gedämpft und um gut fünf Stunden verspätet an, und der
+              warme Anfangszustand ist nach gut zwei Tagen vergessen. Für
+              $\omega\tau \gg 1$ ist der Dämpfungsfaktor etwa $1/(\omega\tau)$
+              und die Verspätung fast ein Vierteltag. Dieselbe Rechnung
+              beschreibt ein RC-Glied als Tiefpass.</p>
+          </div>
+          <div class="beispiel">
+            <h3>Beispiel 3: Eine homogene Gleichung mit Blow-up</h3>
+            <p>Löse das Anfangswertproblem
+              $$ y' = \frac{y}{t} + \frac{y^2}{t^2}, \qquad y(1) = 1, \qquad t \gt 0, $$
+              und bestimme das maximale Existenzintervall.</p>
+            <p><strong>Gegeben:</strong> die Gleichung und der Anfangswert.
+              <strong>Gesucht:</strong> $y(t)$ und das maximale Intervall.</p>
+            <ol>
+              <li>Die rechte Seite hängt nur von $u = y/t$ ab:
+                $f(u) = u + u^2$. Die Gleichung ist homogen.</li>
+              <li>Substitution $y = t\,u$: Aus $u + t\,u' = u + u^2$ folgt
+                $$ u' = \frac{u^2}{t}, \qquad u(1) = \frac{y(1)}{1} = 1 . $$</li>
+              <li>Getrennte Variablen mit $h(u) = u^2$, $h(1) = 1 \ne 0$:
+                $$ \int_1^{u} \frac{\mathrm dx}{x^2} = 1 - \frac1u = \int_1^t \frac{\mathrm ds}{s} = \ln t . $$</li>
+              <li>Auflösen: $u(t) = \dfrac{1}{1 - \ln t}$, also
+                $$ y(t) = \frac{t}{1 - \ln t} . $$</li>
+              <li>Probe: $y' = \dfrac{(1 - \ln t) + 1}{(1 - \ln t)^2}$, und
+                $\dfrac yt + \dfrac{y^2}{t^2} = \dfrac{1}{1 - \ln t} + \dfrac{1}{(1 - \ln t)^2}$
+                ist dasselbe; $y(1) = 1$.</li>
+              <li>Existenzintervall: Der Nenner verschwindet bei $t = \mathrm e$,
+                dort gilt $y \to +\infty$. Nach links ist die Gleichung nur für
+                $t \gt 0$ erklärt, und $y(t) \to 0$ für $t \to 0$. Das maximale
+                Intervall ist $(0, \mathrm e)$.</li>
+            </ol>
+            <p>Einheitencheck: entfällt, die Gleichung ist dimensionslos. Kontrolle: Die Nulllösung $u \equiv 0$ ist ein Gleichgewicht der
+              Gleichung für $u$; unsere Lösung startet bei $u = 1$ und kreuzt
+              es nicht, $u$ wächst monoton.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> $y = t/(1 - \ln t)$
+              auf $(0, \mathrm e)$. Der Blow-up passt zur rechten Seite: Für
+              großes $u$ ist $u' \approx u^2/t$ wie bei $y' = y^2$, und dort
+              wird die Lösung in endlicher Zeit unendlich.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Gib bei jeder Lösung das Intervall an, auf dem sie existiert, und
+            mache die Probe. Rechne mit $g = 9{,}81\,\mathrm{m/s^2}$.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Bestimme für jede Gleichung Ordnung, ob sie linear und ob sie
+              autonom ist, und welches Verfahren dieser Seite passt.</p>
+            <ol type="a">
+              <li>$m\dot v = mg - kv^2$ (Fall mit Newton-Reibung)</li>
+              <li>$L\dot I + RI = U_0 \cos(\omega t)$ (Spule und Widerstand an
+                Wechselspannung)</li>
+              <li>$y' = 1 + y/t$ für $t \gt 0$</li>
+              <li>$y' = y + t\,y^3$</li>
+              <li>$\ddot\varphi = -\frac{g}{l} \sin\varphi$ (Pendel)</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Erste Ordnung, nichtlinear, autonom. Getrennte Variablen
+                  (es ist auch eine Riccati-Gleichung).</li>
+                <li>Erste Ordnung, linear, inhomogen, nicht autonom.
+                  Variation der Konstanten mit $a = -R/L$ und
+                  $b(t) = (U_0/L)\cos\omega t$.</li>
+                <li>Erste Ordnung, linear, nicht autonom. Sie ist zugleich
+                  homogen im Sinn von $y' = f(y/t)$ mit $f(u) = 1 + u$. Beide
+                  Wege führen auf $y = t\ln t + Ct$.</li>
+                <li>Erste Ordnung, nichtlinear, nicht autonom. Bernoulli mit
+                  $n = 3$; $z = y^{-2}$ gibt die lineare Gleichung
+                  $z' = -2z - 2t$.</li>
+                <li>Zweite Ordnung, nichtlinear, autonom. Keines der Verfahren
+                  passt direkt. Mit $\dot\varphi$ als Funktion von $\varphi$
+                  wird daraus eine exakte Gleichung erster Ordnung, der
+                  Energiesatz. Die verbleibende Gleichung
+                  $\dot\varphi = \pm\sqrt{\dots}$ hat getrennte Variablen, führt
+                  aber auf ein elliptisches Integral.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2: Ein Regenfass läuft leer
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Ein zylindrisches Regenfass mit $60\,\mathrm{cm}$ Durchmesser ist
+              $80\,\mathrm{cm}$ hoch gefüllt. Am Boden wird ein Loch mit
+              $1{,}0\,\mathrm{cm}$ Durchmesser geöffnet. Nach Torricelli strömt
+              das Wasser mit $\sqrt{2gh}$ aus (ohne Reibung und
+              Strahleinschnürung).</p>
+            <ol type="a">
+              <li>Stelle die Gleichung für die Füllhöhe $h(t)$ auf.</li>
+              <li>Löse sie und bestimme, wann das Fass leer ist.</li>
+              <li>Wie hoch steht das Wasser nach der halben Zeit?</li>
+              <li>Ein Fass ist leer. Warum kann man aus der Gleichung nicht
+                schließen, wann es leergelaufen ist?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Querschnitte $A = \pi (0{,}30\,\mathrm m)^2 = 0{,}283\,\mathrm{m^2}$
+                  und $a = \pi (0{,}005\,\mathrm m)^2 = 7{,}85 \cdot 10^{-5}\,\mathrm{m^2}$.
+                  Der Volumenstrom $a\sqrt{2gh}$ senkt den Spiegel:
+                  $$ \begin{gathered} A\,\dot h = -a\sqrt{2gh} \quad\Rightarrow\quad \dot h = -c\sqrt h, \\ c = \frac aA \sqrt{2g} = 1{,}23 \cdot 10^{-3}\,\mathrm{m^{1/2}/s} . \end{gathered} $$</li>
+                <li>Getrennte Variablen: $\int_{h_0}^{h} \mathrm dx/\sqrt x = 2(\sqrt h - \sqrt{h_0}) = -ct$, also
+                  $$ \begin{gathered} h(t) = \Bigl(\sqrt{h_0} - \frac{c\,t}{2}\Bigr)^2, \\ 0 \le t \le T = \frac{2\sqrt{h_0}}{c} . \end{gathered} $$
+                  Mit $h_0 = 0{,}80\,\mathrm m$:
+                  $T = 2 \cdot 0{,}894\,\mathrm{m^{1/2}} / 1{,}23 \cdot 10^{-3}\,\mathrm{m^{1/2}/s} = 1{,}45 \cdot 10^3\,\mathrm s \approx 24\,\mathrm{min}$.
+                  Probe: $\dot h = -c\,(\sqrt{h_0} - ct/2) = -c\sqrt h$.</li>
+                <li>Bei $t = T/2$ ist $\sqrt h = \sqrt{h_0}/2$, also
+                  $h = h_0/4 = 20\,\mathrm{cm}$. Die zweite Hälfte der Zeit
+                  braucht das letzte Viertel des Wassers, weil der Druck nachlässt.</li>
+                <li>$h \equiv 0$ ist ebenfalls eine Lösung. Für jede Zeit $T'$ ist
+                  die Funktion, die bis $T'$ wie oben fällt und danach null
+                  bleibt, eine Lösung mit $h = 0$ am Ende. Rückwärts ist die
+                  Lösung also nicht eindeutig. Der Grund: $\sqrt h$ ist bei
+                  $h = 0$ nicht Lipschitz-stetig, die Tangente ist dort
+                  senkrecht. Den Satz dazu liefert <a href="picard-lindeloef.html#lipschitz-bedingung">Picard-Lindelöf</a>.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3: Ein Kondensator an einer Spannungsrampe
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Ein RC-Glied mit $R = 10\,\mathrm{k\Omega}$ und
+              $C = 4{,}7\,\mu\mathrm F$ ist zu Beginn ungeladen. Ab $t = 0$ steigt
+              die Eingangsspannung gleichmäßig, $U(t) = k\,t$ mit
+              $k = 20\,\mathrm{V/s}$.</p>
+            <ol type="a">
+              <li>Stelle die Gleichung für die Kondensatorspannung $U_C$ auf und
+                löse sie mit der Variation der Konstanten.</li>
+              <li>Zeige: Nach einiger Zeit läuft $U_C$ der Eingangsspannung mit
+                einer festen Verspätung hinterher. Wie groß sind die Verspätung
+                und der Spannungsunterschied?</li>
+              <li>Berechne $U_C$ bei $t = 0{,}10\,\mathrm s$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Maschenregel: $U = RI + U_C$ mit $I = C\dot U_C$, also
+                  $\tau\,\dot U_C = k\,t - U_C$ mit
+                  $\tau = RC = 10^4\,\Omega \cdot 4{,}7 \cdot 10^{-6}\,\mathrm F = 47\,\mathrm{ms}$.
+                  Linear mit $a = -1/\tau$, $b(t) = k\,t/\tau$:
+                  $$ U_C(t) = \frac{k}{\tau} \int_0^t \mathrm e^{-(t - s)/\tau}\,s\,\mathrm ds . $$
+                  Partielle Integration: $\int_0^t s\,\mathrm e^{s/\tau}\,\mathrm ds = \tau t\,\mathrm e^{t/\tau} - \tau^2(\mathrm e^{t/\tau} - 1)$, also
+                  $$ U_C(t) = k\,\bigl(t - \tau + \tau\,\mathrm e^{-t/\tau}\bigr) . $$
+                  Probe: $\tau\dot U_C = k\tau(1 - \mathrm e^{-t/\tau}) = kt - U_C$, $U_C(0) = 0$.</li>
+                <li>Für $t \gg \tau$ ist $U_C \approx k\,(t - \tau) = U(t - \tau)$:
+                  Der Kondensator zeigt die Spannung, die der Eingang vor
+                  $\tau = 47\,\mathrm{ms}$ hatte. Der Unterschied ist
+                  $k\tau = 20\,\mathrm{V/s} \cdot 0{,}047\,\mathrm s = 0{,}94\,\mathrm V$.</li>
+                <li>$t/\tau = 2{,}13$:
+                  $U_C = 20\,\mathrm{V/s}\,(0{,}100 - 0{,}047 + 0{,}047 \cdot 0{,}119)\,\mathrm s = 1{,}17\,\mathrm V$,
+                  bei $U = 2{,}00\,\mathrm V$ am Eingang.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4: Logistisches Wachstum als Bernoulli-Gleichung
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Eine Bakterienkultur wächst nach $y' = \mu\,y\,(1 - y/K)$ mit
+              Wachstumsrate $\mu \gt 0$, Kapazität $K \gt 0$ und $y(0) = y_0 \gt 0$.</p>
+            <ol type="a">
+              <li>Zeige, dass $z = 1/y$ eine lineare Gleichung erfüllt.</li>
+              <li>Löse sie und gib $y(t)$ an.</li>
+              <li>Wie lange dauert es von $y = K/10$ bis $y = K/2$? Werte für
+                $\mu = 1{,}4\,\mathrm h^{-1}$ aus.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Bernoulli mit $n = 2$, $a = \mu$, $b = -\mu/K$. Mit
+                  $z = y^{-1}$: $z' = -y'/y^2 = -\mu/y + \mu/K$, also
+                  $$ z' = -\mu\,z + \frac{\mu}{K} . $$</li>
+                <li>Duhamel mit $z(0) = 1/y_0$:
+                  $z(t) = \mathrm e^{-\mu t}/y_0 + \frac{\mu}{K}\int_0^t \mathrm e^{-\mu(t - s)}\,\mathrm ds = \mathrm e^{-\mu t}/y_0 + (1 - \mathrm e^{-\mu t})/K$, also
+                  $$ y(t) = \frac{K\,y_0}{y_0 + (K - y_0)\,\mathrm e^{-\mu t}} . $$
+                  Für $y_0 \gt 0$ ist der Nenner positiv, die Lösung existiert
+                  für alle $t \ge 0$ und geht gegen $K$. Für $K = 1$ ist es die
+                  Formel aus der Vertiefung.</li>
+                <li>Auflösen nach $t$:
+                  $\mathrm e^{\mu t} = \frac{y\,(K - y_0)}{y_0\,(K - y)}$. Von
+                  $K/10$ (als Startwert) bis $K/2$:
+                  $\mathrm e^{\mu t} = \frac{(1/2)(9/10)}{(1/10)(1/2)} = 9$, also
+                  $t = \ln 9/\mu = 2{,}20/\mu$, unabhängig von $K$. Mit
+                  $\mu = 1{,}4\,\mathrm h^{-1}$: $t = 1{,}57\,\mathrm h$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5: Ein integrierender Faktor
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Gegeben ist
+              $$ \begin{gathered} (2y^2 + 3t) + 2t\,y\,y' = 0, \\ y(1) = 1, \qquad t \gt 0 . \end{gathered} $$</p>
+            <ol type="a">
+              <li>Zeige, dass die Gleichung nicht exakt ist.</li>
+              <li>Finde einen integrierenden Faktor $\mu(t)$.</li>
+              <li>Bestimme $F$, die Lösung und ihr maximales Existenzintervall.
+                Was passiert am rechten Rand?</li>
+            </ol>
+            <p><em>Zum Nachdenken:</em> Warum ist die Bewegungsgleichung eines
+              Teilchens in einem Potential, geschrieben für $v(x)$, immer exakt?</p>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$P = 2y^2 + 3t$, $Q = 2ty$: $\partial_y P = 4y$, aber
+                  $\partial_t Q = 2y$.</li>
+                <li>$\frac{\partial_y P - \partial_t Q}{Q} = \frac{2y}{2ty} = \frac1t$
+                  hängt nur von $t$ ab, also $\mu'/\mu = 1/t$ und $\mu = t$. Die
+                  Gleichung $(2ty^2 + 3t^2) + 2t^2 y\,y' = 0$ ist exakt:
+                  $\partial_y(2ty^2 + 3t^2) = 4ty = \partial_t(2t^2y)$.</li>
+                <li>Aus $\partial_y F = 2t^2y$ folgt $F = t^2y^2 + \varphi(t)$, und
+                  $\partial_t F = 2ty^2 + \varphi'(t) = 2ty^2 + 3t^2$ gibt
+                  $\varphi = t^3$. Also $F = t^2y^2 + t^3$ und $F(1, 1) = 2$:
+                  $$ t^2y^2 + t^3 = 2 \quad\Rightarrow\quad y(t) = \frac{\sqrt{2 - t^3}}{t} $$
+                  (positive Wurzel wegen $y(1) = 1$). Das maximale Intervall ist
+                  $(0, \sqrt[3]{2}) = (0;\ 1{,}26)$. Für $t \to 0$ wächst $y$
+                  über alle Grenzen. Am rechten Rand geht $y \to 0$, und
+                  $y' = -(2y^2 + 3t)/(2ty) \to -\infty$: Dort ist $Q = 0$, die
+                  Höhenlinie $F = 2$ hat eine senkrechte Tangente und lässt sich
+                  nicht mehr als Funktion von $t$ fortsetzen. Probe: Ableiten von
+                  $t^2y^2 + t^3 = 2$ gibt $2ty^2 + 2t^2yy' + 3t^2 = 0$, nach
+                  Division durch $t$ die Ausgangsgleichung.</li>
+              </ol>
+              <p>Zum Nachdenken: Aus $m\ddot x = -V'(x)$ wird
+                $V'(x) + m\,v\,v'(x) = 0$ mit $P = V'(x)$ und $Q = mv$. Es gilt
+                $\partial_v P = 0 = \partial_x Q$, und $F = \tfrac12 mv^2 + V$
+                ist die Energie. Hängt die Kraft auch von $v$ ab (Reibung), ist
+                die Gleichung im Allgemeinen nicht mehr exakt.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6: Der Fallschirm öffnet sich
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Der Springer aus Beispiel 1 fällt mit $v_0 = 55\,\mathrm{m/s}$, als
+              sich der Schirm öffnet. Nimm vereinfachend an, dass sich der Schirm
+              sofort ganz öffnet; danach gilt $\dot v = g\,(1 - v^2/v_T^2)$ mit
+              $v_T = 5{,}0\,\mathrm{m/s}$.</p>
+            <ol type="a">
+              <li>Löse die Gleichung für $v(0) = v_0 \gt v_T$. Benutze
+                $v = v_T + 1/z$ oder trenne die Variablen.</li>
+              <li>Wie groß ist die Verzögerung im ersten Augenblick, in
+                Vielfachen von $g$?</li>
+              <li>Nach welcher Zeit und welchem Weg ist der Springer auf
+                $6{,}0\,\mathrm{m/s}$ abgebremst?</li>
+            </ol>
+            <p><em>Zum Nachdenken:</em> Was sagt das Ergebnis aus b) über echte
+              Fallschirme, und wie müsste man das Modell ändern?</p>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Für $w \gt v_T$ ist
+                  $\int \frac{\mathrm dw}{1 - w^2/v_T^2} = v_T \operatorname{arcoth}\frac{w}{v_T}$.
+                  Mit $\tau' = v_T/g = 0{,}510\,\mathrm s$ ergibt das
+                  $\operatorname{arcoth}(v/v_T) = t/\tau' + c$ mit
+                  $c = \operatorname{arcoth}(v_0/v_T) = \operatorname{artanh}(1/11) = 0{,}0912$:
+                  $$ v(t) = v_T \coth\Bigl(\frac{t}{\tau'} + c\Bigr) . $$
+                  Über Riccati: Mit $v = v_T + 1/z$ wird
+                  $\dot z = \frac{2}{\tau'}\,z + \frac{1}{v_T\tau'}$, also
+                  $z = \bigl(\frac{1}{v_0 - v_T} + \frac{1}{2v_T}\bigr)\mathrm e^{2t/\tau'} - \frac{1}{2v_T}$;
+                  das ist dieselbe Funktion. Probe:
+                  $\dot v = -\frac{v_T}{\tau'}(\coth^2 - 1) = g\,(1 - v^2/v_T^2)$.</li>
+                <li>$\dot v(0) = g\,(1 - 11^2) = -120\,g \approx -1{,}18 \cdot 10^3\,\mathrm{m/s^2}$.</li>
+                <li>$\coth x = 6{,}0/5{,}0 = 1{,}2$ bei $x = \operatorname{artanh}(1/1{,}2) = 1{,}199$:
+                  $$ \begin{aligned} t &= \tau'\,(1{,}199 - 0{,}091) \\ &= 0{,}510\,\mathrm s \cdot 1{,}108 = 0{,}56\,\mathrm s . \end{aligned} $$
+                  Weg: $s = v_T\tau' \ln\frac{\sinh(t/\tau' + c)}{\sinh c} = 2{,}55\,\mathrm m \cdot \ln\frac{\sinh 1{,}199}{\sinh 0{,}0912} = 7{,}1\,\mathrm m$.</li>
+              </ol>
+              <p>Zum Nachdenken: $120\,g$ würde niemand überleben. Echte
+                Schirme öffnen sich über einige Sekunden, die Bremskraft wächst
+                langsam, und die Spitzenverzögerung bleibt bei einigen $g$. Im
+                Modell wird $v_T$ zu einer fallenden Funktion $v_T(t)$:
+                $\dot v = g\,(1 - v^2/v_T(t)^2)$ ist dann immer noch eine
+                Riccati-Gleichung, aber nicht mehr autonom; ohne bekannte
+                Lösung bleibt nur die Numerik.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

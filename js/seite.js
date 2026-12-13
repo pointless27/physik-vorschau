@@ -1690,9 +1690,86 @@ function starteFormeln() {
         ev.stopPropagation();
         kopiere(tex, "LaTeX der Formel kopiert");
       });
-      d.classList.add("mit-kopieren");
-      d.append(knopf);
+      /* Knopf in eine Hülle AUSSERHALB der scrollenden Formel, damit er
+         oben rechts am Rand bleibt statt mitten in der Formel zu stehen */
+      var huelle = el("div", "formel-huelle");
+      d.parentNode.insertBefore(huelle, d);
+      huelle.append(d, knopf);
     });
+  }
+
+  /* --- 5. Lange Formeln einpassen (seit 2026-12-11) ---------------------
+     a) „Als Formel“: Passt die Formel nicht in ihre Spalte, rutscht der
+        Erklärsatz darunter (Klasse .gestapelt), die Formel bekommt die
+        ganze Breite.
+     b) Jede abgesetzte Formel, die dann immer noch zu breit ist, wird bis
+        auf 80 % verkleinert; erst danach bleibt der Scrollbalken.
+     c) Kurze Formeln im Fließtext brechen nicht um (siehe unten).
+     Gemessen wird neu, sobald sich eine Breite ändert (Fenster, Reiter
+     wechseln: ein versteckter Reiter hat die Breite 0). Lange Formeln
+     schreibt man trotzdem mehrzeilig (gathered/aligned, Skill neues-thema);
+     werkzeuge/lange_formeln.py findet die, die noch zu breit sind. */
+
+  function passeFormelnEin(bereich) {
+    /* Einheitlich je Kasten: muss eine Zeile gestapelt werden, dann alle */
+    Array.prototype.forEach.call(bereich.querySelectorAll(".formel-blick"), function (kasten) {
+      var zeilen = kasten.querySelectorAll(".formel-zeile");
+      Array.prototype.forEach.call(zeilen, function (z) {
+        z.classList.remove("gestapelt");
+        var k = z.querySelector(".katex-display .katex");
+        if (k) k.style.fontSize = "";
+      });
+      var zuBreit = Array.prototype.some.call(zeilen, function (z) {
+        var d = z.querySelector(".katex-display");
+        return d && d.clientWidth > 0 && d.scrollWidth > d.clientWidth + 1;
+      });
+      if (zuBreit) Array.prototype.forEach.call(zeilen, function (z) { z.classList.add("gestapelt"); });
+    });
+    Array.prototype.forEach.call(bereich.querySelectorAll(".katex-display"), function (d) {
+      var k = d.querySelector(".katex");
+      if (!k || !d.clientWidth) return;
+      k.style.fontSize = "";
+      var faktor = d.clientWidth / d.scrollWidth;
+      if (faktor < 1) k.style.fontSize = (1.21 * Math.max(0.8, faktor - 0.01)) + "em";
+    });
+    /* c) Formeln im Fließtext: kurze bleiben am Stück (.am-stueck, „$Q = [a,b]$“
+          bricht nicht nach dem Gleichheitszeichen um); lange, die mehr als
+          40 % der Zeile füllen, dürfen wie üblich am Rechenzeichen umbrechen,
+          sonst ragen sie auf dem Handy über den Rand. Erst alle Klassen
+          setzen, dann alle messen (nur eine Layout-Rechnung). */
+    var imText = Array.prototype.filter.call(bereich.querySelectorAll(".katex"), function (k) {
+      return !k.closest(".katex-display");
+    });
+    imText.forEach(function (k) { k.classList.add("am-stueck"); });
+    imText.map(function (k) {
+      var b = k.parentElement;
+      while (b && b !== bereich && b.clientWidth === 0) b = b.parentElement;   /* inline: Breite 0 */
+      return { k: k, w: k.getBoundingClientRect().width, zeile: b ? b.clientWidth : 0 };
+    }).forEach(function (m) {
+      if (m.w > 0 && m.zeile > 0 && m.w > 0.4 * m.zeile) m.k.classList.remove("am-stueck");
+    });
+  }
+
+  function baueFormelEinpassen() {
+    if (!window.ResizeObserver) return;
+    var bereiche = document.querySelectorAll("article.thema section.tab, article.thema .erklaerung");
+    var breiten = new Map();
+    var beobachter = new ResizeObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        var b = Math.round(e.contentRect.width);
+        /* Versteckt (Breite 0): vergessen, damit beim Wiederzeigen neu
+           gemessen wird (z. B. Kästen, die im versteckten Reiter aufgingen) */
+        if (b === 0) { breiten.delete(e.target); return; }
+        if (breiten.get(e.target) === b) return;   /* Höhe egal */
+        breiten.set(e.target, b);
+        passeFormelnEin(e.target);
+      });
+    });
+    Array.prototype.forEach.call(bereiche, function (b) { beobachter.observe(b); });
+    /* Zugeklappte Kästen (Lösungen, Rechenkästen) erst beim Aufklappen messen */
+    document.addEventListener("toggle", function (ev) {
+      if (ev.target.open) passeFormelnEin(ev.target);
+    }, true);
   }
 
   /* ---------------------------------------------------------------------
@@ -1721,7 +1798,7 @@ function starteFormeln() {
     baueFuss();
     if (Seite.baueEffekte) Seite.baueEffekte();
     /* Formeln setzt KaTeX beim Laden – Tooltips und TeX-Knöpfe erst danach */
-    function nachFormeln() { baueFormelTipps(); baueFormelKopieren(); }
+    function nachFormeln() { baueFormelTipps(); baueFormelKopieren(); baueFormelEinpassen(); }
     if (document.readyState === "complete") nachFormeln();
     else window.addEventListener("load", nachFormeln);
   });

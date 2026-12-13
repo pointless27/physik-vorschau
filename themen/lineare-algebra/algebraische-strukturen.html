@@ -1,0 +1,1550 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gruppen, Ringe und Körper</title>
+  <meta name="description" content="Die Rechenregeln hinter der linearen Algebra: Gruppen als Sprache der Symmetrie, Restklassen und Homomorphismen, Ringe, Körper und Polynome, mit Anwendungen von Molekülsymmetrien bis zum Pauli-Prinzip.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/algebraische-strukturen.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "G": "Gruppe",
+    "H": "Untergruppe bzw. zweite Gruppe (Zielgruppe)",
+    "e": "neutrales Element der Gruppe",
+    "e_H": "neutrales Element der Gruppe H",
+    "a": "Gruppenelement bzw. Zahl bzw. Leitkoeffizient",
+    "b": "Gruppenelement bzw. Zahl",
+    "c": "Gruppenelement bzw. Ringelement",
+    "h": "Element der Untergruppe H",
+    "d": "Drehung des Dreiecks um 120°",
+    "s_1": "Spiegelung an der Achse durch Platz 1",
+    "s_2": "Spiegelung an der Achse durch Platz 2",
+    "s_3": "Spiegelung an der Achse durch Platz 3",
+    "s_k": "Spiegelung an der Achse durch Platz k",
+    "s": "zweite Zeitspanne",
+    "S_n": "symmetrische Gruppe: alle Permutationen von n Elementen",
+    "S_3": "symmetrische Gruppe der Permutationen von drei Elementen",
+    "σ": "Permutation",
+    "τ": "Vertauschung zweier Elemente",
+    "χ": "Homomorphismus in die Kreisgruppe (Charakter) bzw. Eichfunktion",
+    "X": "Menge",
+    "R": "Relation bzw. Ring",
+    "K": "Körper",
+    "M_n": "Ring der n×n-Matrizen",
+    "N": "Matrix mit N² = 0",
+    "x": "Element einer Menge bzw. Ort",
+    "y": "Element einer Menge",
+    "z": "Element einer Menge bzw. komplexe Zahl",
+    "m": "Modul (es wird modulo m gerechnet) bzw. Masse",
+    "k": "ganze Zahl bzw. Index",
+    "l": "ganze Zahl",
+    "n": "Anzahl bzw. Grad des Polynoms",
+    "i": "Index",
+    "j": "Index",
+    "r": "Anzahl der Nebenklassen bzw. Rest der Polynomdivision",
+    "p": "Primzahl bzw. Polynom bzw. Impuls",
+    "f": "Abbildung bzw. Polynom",
+    "g": "Polynom (Teiler)",
+    "q": "Quotient der Polynomdivision",
+    "t": "Variable des Polynoms bzw. Zeit",
+    "a_0": "Koeffizient von t⁰",
+    "a_1": "Koeffizient von t¹",
+    "a_i": "Koeffizient von tⁱ",
+    "a_j": "Koeffizient von tʲ",
+    "a_n": "Leitkoeffizient",
+    "b_k": "Koeffizient des zweiten Polynoms",
+    "b_m": "Leitkoeffizient des Teilers",
+    "λ": "Nullstelle eines Polynoms",
+    "λ_1": "erste Nullstelle",
+    "λ_2": "zweite Nullstelle",
+    "λ_k": "k-te Nullstelle",
+    "λ_n": "n-te Nullstelle",
+    "μ": "nichtreelle Nullstelle",
+    "u": "ganze Zahl (Bézout)",
+    "v": "ganze Zahl (Bézout)",
+    "φ": "Drehwinkel",
+    "ϕ": "elektrisches Potential",
+    "A": "Vektorpotential bzw. Operator",
+    "B": "magnetische Flussdichte bzw. Operator",
+    "E": "elektrisches Feld bzw. identische Operation",
+    "P": "Paritätsoperation",
+    "T": "Zeitumkehr",
+    "ψ": "quantenmechanischer Zustand",
+    "α": "Phase bzw. Hückel-Parameter",
+    "ħ": "reduziertes Plancksches Wirkungsquantum",
+    "γ": "Abklingkonstante der Dämpfung",
+    "ω_0": "Eigenkreisfrequenz ohne Dämpfung",
+    "π": "Kreiszahl 3,14…"
+  }
+  </script>
+</head>
+<body data-thema="algebraische-strukturen">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Gruppen, Ringe und Körper</h1>
+        <p class="untertitel">Was Drehungen eines Moleküls, die Stunden auf
+          dem Zifferblatt und das Rechnen mit Brüchen gemeinsam haben, und
+          warum die lineare Algebra genau einen Körper als Boden braucht.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Ein Ammoniak-Molekül sieht von oben aus wie ein gleichseitiges
+            Dreieck: drei Wasserstoffatome an den Ecken, das Stickstoffatom
+            darüber in der Mitte. Dreht man es um 120°, sieht es aus wie vorher.
+            Welche Schwingungen das Molekül ausführen kann und welche davon
+            Licht absorbieren, folgt fast vollständig aus der Liste seiner
+            Symmetrien. Die Sprache, mit der man solche Listen rechnet, heißt
+            <strong>Gruppe</strong>.</p>
+
+          <h2 id="symmetrien">Symmetrien hintereinander ausführen</h2>
+
+          <p>Das Dreieck hat sechs Symmetrien: nichts tun, die Drehungen um
+            120° und 240° und drei Spiegelungen, jede an einer Achse durch
+            eine Ecke. Zwei davon nacheinander ergeben wieder eine Symmetrie,
+            denn das Molekül sieht danach immer noch gleich aus. Also bewirkt
+            jede noch so lange Folge von Drehen und Spiegeln dasselbe wie eine
+            einzige der sechs.</p>
+
+          <p>Dabei zählt die Reihenfolge: Erst drehen, dann spiegeln gibt
+            etwas anderes als umgekehrt (Abb. 1). Beim Anziehen ist es genauso: erst Socken, dann Schuhe.
+            Rückgängig machst du es in umgekehrter Reihenfolge, erst die
+            Schuhe aus, dann die Socken.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 600 270" role="img" aria-label="Zwei Reihen mit je drei Dreiecken. Oben: Startstellung, nach der Drehung d, danach nach der Spiegelung s1. Unten: Startstellung, nach der Spiegelung s1, danach nach der Drehung d. Das rote Atom 1 steht am Ende oben links unten, unten rechts unten.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<polygon class="flaeche" points="70,38 35.4,98 104.6,98"/>
+<polygon class="kurve blau" fill="none" points="70,38 35.4,98 104.6,98"/>
+<circle class="punkt kupfer" cx="70" cy="38" r="9"/>
+<text class="auf-ball klein" x="70" y="42" text-anchor="middle">1</text>
+<circle class="punkt blau" cx="35.4" cy="98" r="9"/>
+<text class="auf-ball klein" x="35.4" y="102" text-anchor="middle">2</text>
+<circle class="punkt blau" cx="104.6" cy="98" r="9"/>
+<text class="auf-ball klein" x="104.6" y="102" text-anchor="middle">3</text>
+<path class="achse" d="M124 82L198 82" marker-end="url(#pfeil-abb1)"/>
+<text x="161" y="74" text-anchor="middle" font-style="italic">d</text>
+<polygon class="flaeche" points="250,38 215.4,98 284.6,98"/>
+<polygon class="kurve blau" fill="none" points="250,38 215.4,98 284.6,98"/>
+<circle class="punkt blau" cx="250" cy="38" r="9"/>
+<text class="auf-ball klein" x="250" y="42" text-anchor="middle">3</text>
+<circle class="punkt kupfer" cx="215.4" cy="98" r="9"/>
+<text class="auf-ball klein" x="215.4" y="102" text-anchor="middle">1</text>
+<circle class="punkt blau" cx="284.6" cy="98" r="9"/>
+<text class="auf-ball klein" x="284.6" y="102" text-anchor="middle">2</text>
+<path class="achse" d="M304 82L378 82" marker-end="url(#pfeil-abb1)"/>
+<text x="341" y="74" text-anchor="middle" font-style="italic">s₁</text>
+<line class="hilfslinie" x1="430" y1="20" x2="430" y2="108"/>
+<polygon class="flaeche" points="430,38 395.4,98 464.6,98"/>
+<polygon class="kurve blau" fill="none" points="430,38 395.4,98 464.6,98"/>
+<circle class="punkt blau" cx="430" cy="38" r="9"/>
+<text class="auf-ball klein" x="430" y="42" text-anchor="middle">3</text>
+<circle class="punkt blau" cx="395.4" cy="98" r="9"/>
+<text class="auf-ball klein" x="395.4" y="102" text-anchor="middle">2</text>
+<circle class="punkt kupfer" cx="464.6" cy="98" r="9"/>
+<text class="auf-ball klein" x="464.6" y="102" text-anchor="middle">1</text>
+<text x="498" y="83" class="kupfer">insgesamt</text>
+<text x="498" y="102" class="kupfer" font-style="italic">s₁ ∘ d = s₂</text>
+<polygon class="flaeche" points="70,163 35.4,223 104.6,223"/>
+<polygon class="kurve blau" fill="none" points="70,163 35.4,223 104.6,223"/>
+<circle class="punkt kupfer" cx="70" cy="163" r="9"/>
+<text class="auf-ball klein" x="70" y="167" text-anchor="middle">1</text>
+<circle class="punkt blau" cx="35.4" cy="223" r="9"/>
+<text class="auf-ball klein" x="35.4" y="227" text-anchor="middle">2</text>
+<circle class="punkt blau" cx="104.6" cy="223" r="9"/>
+<text class="auf-ball klein" x="104.6" y="227" text-anchor="middle">3</text>
+<path class="achse" d="M124 207L198 207" marker-end="url(#pfeil-abb1)"/>
+<text x="161" y="199" text-anchor="middle" font-style="italic">s₁</text>
+<line class="hilfslinie" x1="250" y1="145" x2="250" y2="233"/>
+<polygon class="flaeche" points="250,163 215.4,223 284.6,223"/>
+<polygon class="kurve blau" fill="none" points="250,163 215.4,223 284.6,223"/>
+<circle class="punkt kupfer" cx="250" cy="163" r="9"/>
+<text class="auf-ball klein" x="250" y="167" text-anchor="middle">1</text>
+<circle class="punkt blau" cx="215.4" cy="223" r="9"/>
+<text class="auf-ball klein" x="215.4" y="227" text-anchor="middle">3</text>
+<circle class="punkt blau" cx="284.6" cy="223" r="9"/>
+<text class="auf-ball klein" x="284.6" y="227" text-anchor="middle">2</text>
+<path class="achse" d="M304 207L378 207" marker-end="url(#pfeil-abb1)"/>
+<text x="341" y="199" text-anchor="middle" font-style="italic">d</text>
+<polygon class="flaeche" points="430,163 395.4,223 464.6,223"/>
+<polygon class="kurve blau" fill="none" points="430,163 395.4,223 464.6,223"/>
+<circle class="punkt blau" cx="430" cy="163" r="9"/>
+<text class="auf-ball klein" x="430" y="167" text-anchor="middle">2</text>
+<circle class="punkt kupfer" cx="395.4" cy="223" r="9"/>
+<text class="auf-ball klein" x="395.4" y="227" text-anchor="middle">1</text>
+<circle class="punkt blau" cx="464.6" cy="223" r="9"/>
+<text class="auf-ball klein" x="464.6" y="227" text-anchor="middle">3</text>
+<text x="498" y="208" class="kupfer">insgesamt</text>
+<text x="498" y="227" class="kupfer" font-style="italic">d ∘ s₁ = s₃</text>
+<text class="klein" x="10" y="16">erst d, dann s₁</text>
+<text class="klein" x="10" y="141">erst s₁, dann d</text>
+</svg>
+            <figcaption>Abb. 1: Dasselbe Dreieck, zweimal behandelt. Oben erst
+              Drehung $d$ um 120° gegen den Uhrzeigersinn, dann Spiegelung
+              $s_1$ an der senkrechten Achse. Unten dieselben Schritte in
+              umgekehrter Reihenfolge. Am Ende steht Atom 1 (rot) an
+              verschiedenen Plätzen: Die beiden Verkettungen sind
+              verschieden, beide sind aber wieder eine einzelne Spiegelung.</figcaption>
+          </figure>
+
+          <p>Aus diesem Beispiel zieht die Mathematik vier Regeln. Eine
+            <strong>Gruppe</strong> ist eine Menge mit einer Verknüpfung, die
+            aus zwei Elementen ein drittes macht. Beim Verknüpfen von drei
+            Elementen darf man die Klammern beliebig setzen. Es gibt ein
+            neutrales Element, das nichts ändert, hier „nichts tun“. Und jedes
+            Element hat ein inverses, das es rückgängig macht. Gruppen, in denen die Reihenfolge egal ist, heißen
+            <strong>abelsch</strong> (nach Niels Henrik Abel).</p>
+
+          <p>Im Modell unten verrät die Anzeige, welche einzelne Symmetrie
+            deine ganze Folge von Knöpfen ersetzt.</p>
+
+          <figure class="interaktiv" data-modell="symmetrien">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Ammoniak von oben: drei Wasserstoffatome auf festen
+              Plätzen, die gestrichelten Linien sind die Spiegelachsen. „d“
+              dreht um 120°, „s₁“ bis „s₃“ spiegeln. Die Verkettung wird von
+              rechts nach links gelesen: In $d \circ s_1$ kommt erst $s_1$,
+              dann $d$. Versuche, mit möglichst wenigen Knöpfen zurück zum
+              Anfang zu kommen.</figcaption>
+          </figure>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \begin{gathered} (a \circ b) \circ c = a \circ (b \circ c) \\ e \circ a = a, \qquad a^{-1} \circ a = e \end{gathered} $$
+              <p><strong>Gruppenaxiome.</strong> Klammern sind gleichgültig,
+                das neutrale Element $e$ ändert nichts, und zu jedem $a$ gibt
+                es ein Inverses $a^{-1}$, das es aufhebt.</p>
+            </div>
+            <div class="formel-zeile">
+              $$ (a \circ b)^{-1} = b^{-1} \circ a^{-1} $$
+              <p><strong>Socken-Schuh-Regel.</strong> Wer zwei Schritte
+                rückgängig macht, hebt den letzten zuerst auf.</p>
+            </div>
+          </div>
+
+          <p>Nicht alles, was nach Rechnen aussieht, ist eine Gruppe. In den
+            natürlichen Zahlen fehlt zu 3 die Zahl, die man addieren müsste, um
+            wieder bei null zu sein. Erst mit den negativen Zahlen entsteht
+            eine Gruppe.</p>
+
+          <h2 id="uhr">Rechnen auf dem Zifferblatt</h2>
+
+          <p>Es ist 9 Uhr, in 5 Stunden ist es 2 Uhr. Auf dem Zifferblatt
+            gilt also $9 + 5 = 2$, denn nach 12 fängt die Zählung von vorn an.
+            Zahlen, die sich um ein Vielfaches von 12 unterscheiden, gelten
+            dort als gleich. Die zwölf Stunden bilden so eine abelsche Gruppe,
+            $\mathbb Z/12\mathbb Z$. Solche Gruppen treten auf, wo etwas im
+            Kreis läuft: Drehungen um 60° vertauschen die sechs
+            Kohlenstoffatome eines Benzolrings reihum wie die Stunden einer
+            Uhr mit sechs Ziffern.</p>
+
+          <p>Zwei Gruppen können verschieden aussehen und doch gleich
+            funktionieren. Auf den Skalen eines Rechenschiebers ist der Abstand
+            zur 1 der Logarithmus der Zahl. Legst du zwei Strecken aneinander,
+            addierst du Logarithmen und liest das Produkt ab (Abb. 2). Der
+            Logarithmus übersetzt Multiplizieren in Addieren, ohne
+            Information zu verlieren. Eine
+            Abbildung, die so die Verknüpfungen zweier Gruppen ineinander
+            übersetzt, heißt <strong>Homomorphismus</strong>.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 600 190" role="img" aria-label="Zwei logarithmische Skalen von 1 bis 10 übereinander. Die obere ist so verschoben, dass ihre 1 über der 2 der unteren steht; über der 3 der oberen Skala steht unten die 6. Klammern zeigen: Strecke log 2 plus Strecke log 3 gleich Strecke log 6.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="flaeche" x="30" y="110" width="520" height="30"/>
+<rect class="flaeche kupfer" x="180.5" y="40" width="409.5" height="30"/>
+<line class="achse" x1="40" y1="110" x2="40" y2="122"/>
+<text class="klein" x="40" y="135" text-anchor="middle">1</text>
+<line class="hilfslinie" x1="60.7" y1="110" x2="60.7" y2="115"/>
+<line class="hilfslinie" x1="79.6" y1="110" x2="79.6" y2="115"/>
+<line class="hilfslinie" x1="97" y1="110" x2="97" y2="115"/>
+<line class="hilfslinie" x1="113.1" y1="110" x2="113.1" y2="115"/>
+<line class="hilfslinie" x1="128" y1="110" x2="128" y2="115"/>
+<line class="hilfslinie" x1="142.1" y1="110" x2="142.1" y2="115"/>
+<line class="hilfslinie" x1="155.2" y1="110" x2="155.2" y2="115"/>
+<line class="hilfslinie" x1="167.6" y1="110" x2="167.6" y2="115"/>
+<line class="hilfslinie" x1="179.4" y1="110" x2="179.4" y2="115"/>
+<line class="achse" x1="190.5" y1="110" x2="190.5" y2="122"/>
+<text class="klein" x="190.5" y="135" text-anchor="middle">2</text>
+<line class="hilfslinie" x1="201.1" y1="110" x2="201.1" y2="115"/>
+<line class="hilfslinie" x1="211.2" y1="110" x2="211.2" y2="115"/>
+<line class="hilfslinie" x1="220.9" y1="110" x2="220.9" y2="115"/>
+<line class="hilfslinie" x1="230.1" y1="110" x2="230.1" y2="115"/>
+<line class="hilfslinie" x1="239" y1="110" x2="239" y2="115"/>
+<line class="hilfslinie" x1="247.5" y1="110" x2="247.5" y2="115"/>
+<line class="hilfslinie" x1="255.7" y1="110" x2="255.7" y2="115"/>
+<line class="hilfslinie" x1="263.6" y1="110" x2="263.6" y2="115"/>
+<line class="hilfslinie" x1="271.2" y1="110" x2="271.2" y2="115"/>
+<line class="achse" x1="278.6" y1="110" x2="278.6" y2="122"/>
+<text class="klein" x="278.6" y="135" text-anchor="middle">3</text>
+<line class="hilfslinie" x1="285.7" y1="110" x2="285.7" y2="115"/>
+<line class="hilfslinie" x1="292.6" y1="110" x2="292.6" y2="115"/>
+<line class="hilfslinie" x1="299.3" y1="110" x2="299.3" y2="115"/>
+<line class="hilfslinie" x1="305.7" y1="110" x2="305.7" y2="115"/>
+<line class="hilfslinie" x1="312" y1="110" x2="312" y2="115"/>
+<line class="hilfslinie" x1="318.2" y1="110" x2="318.2" y2="115"/>
+<line class="hilfslinie" x1="324.1" y1="110" x2="324.1" y2="115"/>
+<line class="hilfslinie" x1="329.9" y1="110" x2="329.9" y2="115"/>
+<line class="hilfslinie" x1="335.5" y1="110" x2="335.5" y2="115"/>
+<line class="achse" x1="341" y1="110" x2="341" y2="122"/>
+<text class="klein" x="341" y="135" text-anchor="middle">4</text>
+<line class="hilfslinie" x1="346.4" y1="110" x2="346.4" y2="115"/>
+<line class="hilfslinie" x1="351.6" y1="110" x2="351.6" y2="115"/>
+<line class="hilfslinie" x1="356.7" y1="110" x2="356.7" y2="115"/>
+<line class="hilfslinie" x1="361.7" y1="110" x2="361.7" y2="115"/>
+<line class="hilfslinie" x1="366.6" y1="110" x2="366.6" y2="115"/>
+<line class="hilfslinie" x1="371.4" y1="110" x2="371.4" y2="115"/>
+<line class="hilfslinie" x1="376" y1="110" x2="376" y2="115"/>
+<line class="hilfslinie" x1="380.6" y1="110" x2="380.6" y2="115"/>
+<line class="hilfslinie" x1="385.1" y1="110" x2="385.1" y2="115"/>
+<line class="achse" x1="389.5" y1="110" x2="389.5" y2="122"/>
+<text class="klein" x="389.5" y="135" text-anchor="middle">5</text>
+<line class="hilfslinie" x1="393.8" y1="110" x2="393.8" y2="115"/>
+<line class="hilfslinie" x1="398" y1="110" x2="398" y2="115"/>
+<line class="hilfslinie" x1="402.1" y1="110" x2="402.1" y2="115"/>
+<line class="hilfslinie" x1="406.2" y1="110" x2="406.2" y2="115"/>
+<line class="hilfslinie" x1="410.2" y1="110" x2="410.2" y2="115"/>
+<line class="hilfslinie" x1="414.1" y1="110" x2="414.1" y2="115"/>
+<line class="hilfslinie" x1="417.9" y1="110" x2="417.9" y2="115"/>
+<line class="hilfslinie" x1="421.7" y1="110" x2="421.7" y2="115"/>
+<line class="hilfslinie" x1="425.4" y1="110" x2="425.4" y2="115"/>
+<line class="achse" x1="429.1" y1="110" x2="429.1" y2="122"/>
+<text class="klein" x="429.1" y="135" text-anchor="middle">6</text>
+<line class="hilfslinie" x1="432.7" y1="110" x2="432.7" y2="115"/>
+<line class="hilfslinie" x1="436.2" y1="110" x2="436.2" y2="115"/>
+<line class="hilfslinie" x1="439.7" y1="110" x2="439.7" y2="115"/>
+<line class="hilfslinie" x1="443.1" y1="110" x2="443.1" y2="115"/>
+<line class="hilfslinie" x1="446.5" y1="110" x2="446.5" y2="115"/>
+<line class="hilfslinie" x1="449.8" y1="110" x2="449.8" y2="115"/>
+<line class="hilfslinie" x1="453" y1="110" x2="453" y2="115"/>
+<line class="hilfslinie" x1="456.3" y1="110" x2="456.3" y2="115"/>
+<line class="hilfslinie" x1="459.4" y1="110" x2="459.4" y2="115"/>
+<line class="achse" x1="462.5" y1="110" x2="462.5" y2="122"/>
+<text class="klein" x="462.5" y="135" text-anchor="middle">7</text>
+<line class="hilfslinie" x1="465.6" y1="110" x2="465.6" y2="115"/>
+<line class="hilfslinie" x1="468.7" y1="110" x2="468.7" y2="115"/>
+<line class="hilfslinie" x1="471.7" y1="110" x2="471.7" y2="115"/>
+<line class="hilfslinie" x1="474.6" y1="110" x2="474.6" y2="115"/>
+<line class="hilfslinie" x1="477.5" y1="110" x2="477.5" y2="115"/>
+<line class="hilfslinie" x1="480.4" y1="110" x2="480.4" y2="115"/>
+<line class="hilfslinie" x1="483.2" y1="110" x2="483.2" y2="115"/>
+<line class="hilfslinie" x1="486" y1="110" x2="486" y2="115"/>
+<line class="hilfslinie" x1="488.8" y1="110" x2="488.8" y2="115"/>
+<line class="achse" x1="491.5" y1="110" x2="491.5" y2="122"/>
+<text class="klein" x="491.5" y="135" text-anchor="middle">8</text>
+<line class="hilfslinie" x1="494.2" y1="110" x2="494.2" y2="115"/>
+<line class="hilfslinie" x1="496.9" y1="110" x2="496.9" y2="115"/>
+<line class="hilfslinie" x1="499.5" y1="110" x2="499.5" y2="115"/>
+<line class="hilfslinie" x1="502.1" y1="110" x2="502.1" y2="115"/>
+<line class="hilfslinie" x1="504.7" y1="110" x2="504.7" y2="115"/>
+<line class="hilfslinie" x1="507.2" y1="110" x2="507.2" y2="115"/>
+<line class="hilfslinie" x1="509.8" y1="110" x2="509.8" y2="115"/>
+<line class="hilfslinie" x1="512.2" y1="110" x2="512.2" y2="115"/>
+<line class="hilfslinie" x1="514.7" y1="110" x2="514.7" y2="115"/>
+<line class="achse" x1="517.1" y1="110" x2="517.1" y2="122"/>
+<text class="klein" x="517.1" y="135" text-anchor="middle">9</text>
+<line class="hilfslinie" x1="519.5" y1="110" x2="519.5" y2="115"/>
+<line class="hilfslinie" x1="521.9" y1="110" x2="521.9" y2="115"/>
+<line class="hilfslinie" x1="524.2" y1="110" x2="524.2" y2="115"/>
+<line class="hilfslinie" x1="526.6" y1="110" x2="526.6" y2="115"/>
+<line class="hilfslinie" x1="528.9" y1="110" x2="528.9" y2="115"/>
+<line class="hilfslinie" x1="531.1" y1="110" x2="531.1" y2="115"/>
+<line class="hilfslinie" x1="533.4" y1="110" x2="533.4" y2="115"/>
+<line class="hilfslinie" x1="535.6" y1="110" x2="535.6" y2="115"/>
+<line class="hilfslinie" x1="537.8" y1="110" x2="537.8" y2="115"/>
+<line class="achse" x1="540" y1="110" x2="540" y2="122"/>
+<text class="klein" x="540" y="135" text-anchor="middle">10</text>
+<line class="achse" x1="190.5" y1="70" x2="190.5" y2="58"/>
+<text class="klein" x="190.5" y="54" text-anchor="middle">1</text>
+<line class="hilfslinie" x1="211.2" y1="70" x2="211.2" y2="65"/>
+<line class="hilfslinie" x1="230.1" y1="70" x2="230.1" y2="65"/>
+<line class="hilfslinie" x1="247.5" y1="70" x2="247.5" y2="65"/>
+<line class="hilfslinie" x1="263.6" y1="70" x2="263.6" y2="65"/>
+<line class="hilfslinie" x1="278.6" y1="70" x2="278.6" y2="65"/>
+<line class="hilfslinie" x1="292.6" y1="70" x2="292.6" y2="65"/>
+<line class="hilfslinie" x1="305.7" y1="70" x2="305.7" y2="65"/>
+<line class="hilfslinie" x1="318.2" y1="70" x2="318.2" y2="65"/>
+<line class="hilfslinie" x1="329.9" y1="70" x2="329.9" y2="65"/>
+<line class="achse" x1="341" y1="70" x2="341" y2="58"/>
+<text class="klein" x="341" y="54" text-anchor="middle">2</text>
+<line class="hilfslinie" x1="351.6" y1="70" x2="351.6" y2="65"/>
+<line class="hilfslinie" x1="361.7" y1="70" x2="361.7" y2="65"/>
+<line class="hilfslinie" x1="371.4" y1="70" x2="371.4" y2="65"/>
+<line class="hilfslinie" x1="380.6" y1="70" x2="380.6" y2="65"/>
+<line class="hilfslinie" x1="389.5" y1="70" x2="389.5" y2="65"/>
+<line class="hilfslinie" x1="398" y1="70" x2="398" y2="65"/>
+<line class="hilfslinie" x1="406.2" y1="70" x2="406.2" y2="65"/>
+<line class="hilfslinie" x1="414.1" y1="70" x2="414.1" y2="65"/>
+<line class="hilfslinie" x1="421.7" y1="70" x2="421.7" y2="65"/>
+<line class="achse" x1="429.1" y1="70" x2="429.1" y2="58"/>
+<text class="klein" x="429.1" y="54" text-anchor="middle">3</text>
+<line class="hilfslinie" x1="436.2" y1="70" x2="436.2" y2="65"/>
+<line class="hilfslinie" x1="443.1" y1="70" x2="443.1" y2="65"/>
+<line class="hilfslinie" x1="449.8" y1="70" x2="449.8" y2="65"/>
+<line class="hilfslinie" x1="456.3" y1="70" x2="456.3" y2="65"/>
+<line class="hilfslinie" x1="462.5" y1="70" x2="462.5" y2="65"/>
+<line class="hilfslinie" x1="468.7" y1="70" x2="468.7" y2="65"/>
+<line class="hilfslinie" x1="474.6" y1="70" x2="474.6" y2="65"/>
+<line class="hilfslinie" x1="480.4" y1="70" x2="480.4" y2="65"/>
+<line class="hilfslinie" x1="486" y1="70" x2="486" y2="65"/>
+<line class="achse" x1="491.5" y1="70" x2="491.5" y2="58"/>
+<text class="klein" x="491.5" y="54" text-anchor="middle">4</text>
+<line class="hilfslinie" x1="496.9" y1="70" x2="496.9" y2="65"/>
+<line class="hilfslinie" x1="502.1" y1="70" x2="502.1" y2="65"/>
+<line class="hilfslinie" x1="507.2" y1="70" x2="507.2" y2="65"/>
+<line class="hilfslinie" x1="512.2" y1="70" x2="512.2" y2="65"/>
+<line class="hilfslinie" x1="517.1" y1="70" x2="517.1" y2="65"/>
+<line class="hilfslinie" x1="521.9" y1="70" x2="521.9" y2="65"/>
+<line class="hilfslinie" x1="526.6" y1="70" x2="526.6" y2="65"/>
+<line class="hilfslinie" x1="531.1" y1="70" x2="531.1" y2="65"/>
+<line class="hilfslinie" x1="535.6" y1="70" x2="535.6" y2="65"/>
+<line class="achse" x1="540" y1="70" x2="540" y2="58"/>
+<text class="klein" x="540" y="54" text-anchor="middle">5</text>
+<line class="hilfslinie" x1="544.3" y1="70" x2="544.3" y2="65"/>
+<line class="hilfslinie" x1="548.5" y1="70" x2="548.5" y2="65"/>
+<line class="hilfslinie" x1="552.7" y1="70" x2="552.7" y2="65"/>
+<line class="hilfslinie" x1="556.7" y1="70" x2="556.7" y2="65"/>
+<line class="hilfslinie" x1="560.7" y1="70" x2="560.7" y2="65"/>
+<line class="hilfslinie" x1="564.6" y1="70" x2="564.6" y2="65"/>
+<line class="hilfslinie" x1="568.5" y1="70" x2="568.5" y2="65"/>
+<line class="hilfslinie" x1="572.2" y1="70" x2="572.2" y2="65"/>
+<line class="hilfslinie" x1="575.9" y1="70" x2="575.9" y2="65"/>
+<line class="kurve kupfer" x1="429.1" y1="58" x2="429.1" y2="122"/>
+<line class="kurve duenn" x1="190.5" y1="58" x2="190.5" y2="122"/>
+<path class="kurve duenn " fill="none" d="M40 147L40 152L190.5 152L190.5 147"/>
+<text class="klein " x="115.3" y="166" text-anchor="middle">log 2</text>
+<path class="kurve duenn kupfer" fill="none" d="M190.5 147L190.5 152L429.1 152L429.1 147"/>
+<text class="klein kupfer" x="309.8" y="166" text-anchor="middle">log 3</text>
+<path class="kurve duenn blau" fill="none" d="M40 173L40 178L429.1 178L429.1 173"/>
+<text class="klein blau" x="234.5" y="192" text-anchor="middle">log 2 + log 3 = log 6</text>
+<text class="klein" x="28" y="58" text-anchor="end">Zunge</text>
+</svg>
+            <figcaption>Abb. 2: Prinzip des Rechenschiebers. Die obere Skala
+              ist so verschoben, dass ihre 1 über der 2 der unteren steht.
+              Über der 3 oben liest du unten 6 ab: Die Strecken für 2 und 3
+              ergeben zusammen die Strecke für 6, weil
+              $\log 2 + \log 3 = \log 6$ ist.</figcaption>
+          </figure>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \mathrm e^{x + y} = \mathrm e^{x}\,\mathrm e^{y} $$
+              <p><strong>Ein Homomorphismus.</strong> Die
+                Exponentialfunktion macht aus der Addition reeller Zahlen die
+                Multiplikation positiver Zahlen, der Logarithmus übersetzt
+                zurück.</p>
+            </div>
+          </div>
+
+          <h2 id="ringe-koerper">Zwei Rechenarten: Ringe und Körper</h2>
+
+          <p>Mit ganzen Zahlen kann man addieren, subtrahieren und
+            multiplizieren, aber nicht uneingeschränkt teilen: $1/2$ ist keine
+            ganze Zahl. Eine Menge mit Addition und Multiplikation, die die
+            vertrauten Rechenregeln erfüllt, heißt <strong>Ring</strong>. Kann
+            man zusätzlich durch alles außer null teilen, spricht man von
+            einem <strong>Körper</strong>. Die rationalen, die reellen und die
+            komplexen Zahlen sind Körper.</p>
+
+          <p>Auch die Uhr hat eine Multiplikation, und sie zeigt, warum das
+            Teilen keine Selbstverständlichkeit ist. Auf dem
+            12-Stunden-Zifferblatt ist $3 \cdot 4 = 12 = 0$. Zwei Zahlen, die
+            nicht null sind, haben das Produkt null. Durch 3 kann man dort
+            also nicht teilen, sonst folgte aus $3 \cdot 4 = 3 \cdot 0$, dass
+            $4 = 0$ ist. Zählt die Uhr dagegen nur bis zu einer Primzahl, etwa
+            bis 7, geht jede Division auf: Die sieben Restklassen bilden einen
+            Körper mit nur sieben Elementen. Endliche Körper stecken in jedem
+            QR-Code, dessen Fehlerkorrektur in einem Körper mit 256 Elementen
+            rechnet.</p>
+
+          <p>Für die lineare Algebra ist der Körper der Boden: Wer ein
+            Gleichungssystem löst, teilt Gleichungen durch ihre
+            Koeffizienten.</p>
+
+          <h2 id="polynome">Polynome und ihre Nullstellen</h2>
+
+          <p>Ausdrücke wie $t^3 - 6t^2 + 10t - 4$ heißen Polynome, und man kann
+            sie addieren und multiplizieren wie Zahlen. Sie bilden wieder einen
+            Ring. Die Physik interessiert sich vor allem für ihre Nullstellen:
+            Eigenfrequenzen gekoppelter Pendel und Abklingraten gedämpfter
+            Schwingungen sind welche. Über den reellen Zahlen hat nicht jedes
+            Polynom eine, $t^2 + 1$ etwa bleibt immer positiv. Über den
+            komplexen Zahlen dagegen zerfällt jedes Polynom vollständig in
+            Faktoren der Form $(t - \lambda)$. Das ist der
+            <strong>Fundamentalsatz der Algebra</strong>, und er ist ein Grund,
+            warum Physiker so gern komplex rechnen.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ p(t) = a\,(t - \lambda_1)(t - \lambda_2)\cdots(t - \lambda_n) $$
+              <p><strong>Fundamentalsatz der Algebra.</strong> Jedes Polynom
+                vom Grad $n$ mit komplexen Koeffizienten hat genau $n$
+                Nullstellen $\lambda_k$ in $\mathbb C$, wenn man mehrfache
+                mehrfach zählt.</p>
+            </div>
+          </div>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Symmetrie und Erhaltung:</strong> Aus der Drehsymmetrie
+                folgt die Erhaltung des Drehimpulses
+                (<a href="../mechanik/noether.html#noether-theorem">Noether-Theorem</a>).</li>
+              <li><strong>Kristalle:</strong> Ein Gitter erlaubt nur zwei-, drei-,
+                vier- und sechszählige Drehachsen
+                (<a href="../festkoerper/kristallgitter.html#symmetrie">Kristallgitter</a>).</li>
+              <li><strong>Identische Teilchen:</strong> Vertauscht man zwei
+                Elektronen, wechselt der Zustand sein Vorzeichen (Pauli-Prinzip)
+                (<a href="../quantenphysik/vielteilchen.html#austausch">Vielteilchensysteme</a>).</li>
+              <li><strong>Teilchenphysik:</strong> Symmetriegruppen legen das
+                Standardmodell fest
+                (<a href="../kernphysik/standardmodell.html#wechselwirkungen">Standardmodell</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <p>In einer Gruppe kann man verknüpfen, nichts tun und rückgängig
+              machen; die Reihenfolge kann zählen. Ein Ring hat zusätzlich eine
+              Multiplikation, ein Körper erlaubt außerdem das Teilen.
+              Homomorphismen übersetzen eine Struktur in eine andere. Über den
+              komplexen Zahlen zerfällt jedes Polynom in Linearfaktoren.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>Diese Seite legt die algebraischen Grundbegriffe, auf denen die
+            lineare Algebra aufbaut. Mengen, Abbildungen und die Begriffe
+            injektiv, surjektiv und bijektiv stehen auf der Seite
+            <a href="../analysis/zahlen.html#grundbegriffe">Reelle und komplexe
+            Zahlen</a>, dort auch die Körperaxiome im Einzelnen. Hier geht es
+            um die Strukturen selbst: Äquivalenzrelationen, Gruppen, Ringe,
+            Körper und Polynomringe.</p>
+
+          <h2 id="relationen">Äquivalenzrelationen und Restklassen</h2>
+
+          <p>Oft will man Dinge als gleich behandeln, die es nicht sind: zwei
+            Uhrzeiten, die 12 Stunden auseinanderliegen, oder zwei Potentiale,
+            die dasselbe Feld erzeugen. Eine <strong>Relation</strong> auf einer
+            Menge $X$ ist eine Teilmenge $R \subset X \times X$; man schreibt
+            $x \sim y$ für $(x, y) \in R$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Äquivalenzrelation)</span>
+            <p>Eine Relation $\sim$ auf $X$ heißt
+              <strong>Äquivalenzrelation</strong>, wenn für alle
+              $x, y, z \in X$ gilt:</p>
+            <ol>
+              <li>$x \sim x$ (reflexiv),</li>
+              <li>$x \sim y \Rightarrow y \sim x$ (symmetrisch),</li>
+              <li>$x \sim y$ und $y \sim z \Rightarrow x \sim z$ (transitiv).</li>
+            </ol>
+            <p>Die <strong>Äquivalenzklasse</strong> von $x$ ist
+              $[x] = \{y \in X \mid y \sim x\}$, die Menge aller Klassen heißt
+              $X/{\sim}$.</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Klassen zerlegen die Menge)</span>
+            <p>Für $x, y \in X$ sind äquivalent: $x \sim y$, $[x] = [y]$ und
+              $[x] \cap [y] \ne \emptyset$. Insbesondere zerfällt $X$ in
+              paarweise disjunkte Klassen, und jedes Element liegt in genau
+              einer.</p>
+          </div>
+
+          <p><em>Beweis.</em> Ist $x \sim y$ und $z \in [x]$, so folgt aus
+            $z \sim x$ und $x \sim y$ mit Transitivität $z \sim y$, also
+            $[x] \subset [y]$; mit Symmetrie ebenso umgekehrt. Aus
+            $[x] = [y]$ folgt $[x] \cap [y] = [x] \ni x$ (Reflexivität), also
+            nicht leer. Liegt schließlich $z$ in beiden Klassen, so ist
+            $x \sim z$ und $z \sim y$, also $x \sim y$. Jedes $x$ liegt wegen
+            der Reflexivität in seiner eigenen Klasse $[x]$. $\square$</p>
+
+          <p>Alle drei Forderungen werden gebraucht. „Ist befreundet mit“ ist
+            symmetrisch, aber nicht transitiv. „Liegt auf derselben
+            Ursprungsgeraden wie“ in $\mathbb R^3$ scheitert an der Transitivität
+            ausgerechnet über den Nullpunkt, der auf allen Geraden liegt.
+            Nimmt man ihn heraus, entsteht eine Äquivalenzrelation, deren
+            Klassen die Geraden ohne Nullpunkt sind.</p>
+
+          <p>Das wichtigste Beispiel: Für eine natürliche Zahl $m \ge 1$ sei auf
+            $\mathbb Z$</p>
+          $$ a \equiv b \pmod m \quad :\Longleftrightarrow \quad m \text{ teilt } a - b . $$
+          <p>Die Klassen sind die <strong>Restklassen</strong>
+            $[a] = a + m\mathbb Z$, und es gibt genau $m$ davon,
+            $\mathbb Z/m\mathbb Z = \{[0], [1], \dots, [m-1]\}$, nach dem Rest
+            bei Division durch $m$ (Abb. 3).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 600 200" role="img" aria-label="Zahlenstrahl mit den ganzen Zahlen von minus 5 bis 8; die Punkte sind nach ihrem Rest bei Division durch 3 eingefärbt. Darunter drei Zeilen mit den Restklassen null, eins und zwei.">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path class="achse" d="M10 45L590 45" marker-end="url(#pfeil-abb3)"/>
+<circle class="punkt kupfer" cx="50" cy="45" r="6"/>
+<text class="klein kupfer" x="50" y="67" text-anchor="middle">−5</text>
+<circle class="punkt " cx="90" cy="45" r="5"/>
+<text class="klein " x="90" y="67" text-anchor="middle">−4</text>
+<circle class="punkt blau" cx="130" cy="45" r="6"/>
+<text class="klein blau" x="130" y="67" text-anchor="middle">−3</text>
+<circle class="punkt kupfer" cx="170" cy="45" r="6"/>
+<text class="klein kupfer" x="170" y="67" text-anchor="middle">−2</text>
+<circle class="punkt " cx="210" cy="45" r="5"/>
+<text class="klein " x="210" y="67" text-anchor="middle">−1</text>
+<circle class="punkt blau" cx="250" cy="45" r="6"/>
+<text class="klein blau" x="250" y="67" text-anchor="middle">0</text>
+<circle class="punkt kupfer" cx="290" cy="45" r="6"/>
+<text class="klein kupfer" x="290" y="67" text-anchor="middle">1</text>
+<circle class="punkt " cx="330" cy="45" r="5"/>
+<text class="klein " x="330" y="67" text-anchor="middle">2</text>
+<circle class="punkt blau" cx="370" cy="45" r="6"/>
+<text class="klein blau" x="370" y="67" text-anchor="middle">3</text>
+<circle class="punkt kupfer" cx="410" cy="45" r="6"/>
+<text class="klein kupfer" x="410" y="67" text-anchor="middle">4</text>
+<circle class="punkt " cx="450" cy="45" r="5"/>
+<text class="klein " x="450" y="67" text-anchor="middle">5</text>
+<circle class="punkt blau" cx="490" cy="45" r="6"/>
+<text class="klein blau" x="490" y="67" text-anchor="middle">6</text>
+<circle class="punkt kupfer" cx="530" cy="45" r="6"/>
+<text class="klein kupfer" x="530" y="67" text-anchor="middle">7</text>
+<circle class="punkt " cx="570" cy="45" r="5"/>
+<text class="klein " x="570" y="67" text-anchor="middle">8</text>
+<circle class="punkt blau" cx="60" cy="106" r="6"/>
+<text class="blau" x="78" y="110">[0] = {…, −6, −3, 0, 3, 6, 9, …}</text>
+<text class="klein" x="420" y="110">Rest 0 bei Division durch 3</text>
+<circle class="punkt kupfer" cx="60" cy="136" r="6"/>
+<text class="kupfer" x="78" y="140">[1] = {…, −5, −2, 1, 4, 7, 10, …}</text>
+<text class="klein" x="420" y="140">Rest 1 bei Division durch 3</text>
+<circle class="punkt " cx="60" cy="166" r="5"/>
+<text class="" x="78" y="170">[2] = {…, −4, −1, 2, 5, 8, 11, …}</text>
+<text class="klein" x="420" y="170">Rest 2 bei Division durch 3</text>
+</svg>
+            <figcaption>Abb. 3: Die ganzen Zahlen, zerlegt in die drei
+              Restklassen modulo 3. Jede Zahl liegt in genau einer Klasse;
+              Zahlen derselben Farbe unterscheiden sich um ein Vielfaches
+              von 3.</figcaption>
+          </figure>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: gleich bis auf eine Eichung</span>
+            <p>Die Potentiale $(\phi, \vec A)$ und
+              $(\phi - \partial_t \chi, \vec A + \nabla\chi)$ erzeugen dieselben
+              Felder $\vec E$ und $\vec B$. „Unterscheidet sich durch eine
+              Eichtransformation“ ist eine Äquivalenzrelation, und physikalisch
+              messbar ist nur die Klasse
+              (<a href="../elektrodynamik/eichung.html#eichtransformation">Eichtransformation</a>).
+              Genauso beschreiben in der Quantenmechanik $\psi$ und
+              $\mathrm e^{\mathrm i\alpha}\psi$ denselben Zustand; ein
+              physikalischer Zustand ist eine Klasse von Vektoren
+              (<a href="../quantenphysik/formalismus.html#hilbertraum">Hilbertraum</a>).</p>
+          </div>
+
+          <h2 id="gruppen">Gruppen</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Gruppe)</span>
+            <p>Eine <strong>Gruppe</strong> $(G, \cdot)$ ist eine Menge $G$ mit
+              einer Verknüpfung $G \times G \to G$, $(a, b) \mapsto a \cdot b$,
+              sodass gilt:</p>
+            <ol>
+              <li>$(a \cdot b) \cdot c = a \cdot (b \cdot c)$ für alle $a, b, c$ (assoziativ),</li>
+              <li>es gibt ein $e \in G$ mit $e \cdot a = a \cdot e = a$ für alle $a$ (neutrales Element),</li>
+              <li>zu jedem $a$ gibt es ein $b$ mit $a \cdot b = b \cdot a = e$ (inverses Element).</li>
+            </ol>
+            <p>Gilt außerdem $a \cdot b = b \cdot a$ für alle $a, b$, heißt die
+              Gruppe <strong>abelsch</strong>. Die Anzahl $|G|$ der Elemente
+              heißt <strong>Ordnung</strong> der Gruppe.</p>
+          </div>
+
+          <p>Das neutrale Element ist eindeutig: Sind $e$ und $e'$ beide
+            neutral, so ist $e = e \cdot e' = e'$. Auch das Inverse ist
+            eindeutig. Sind $b$ und $b'$ invers zu $a$, so ist</p>
+          $$ b = e\,b = (b'a)\,b = b'(ab) = b'e = b' , $$
+          <p>und man schreibt $a^{-1}$. Aus den Axiomen folgen die
+            Kürzungsregeln ($ab = ac \Rightarrow b = c$, durch Multiplikation
+            mit $a^{-1}$ von links), $(a^{-1})^{-1} = a$ und
+            $(ab)^{-1} = b^{-1}a^{-1}$, denn
+            $(ab)(b^{-1}a^{-1}) = a\,e\,a^{-1} = e$. Wegen der Assoziativität
+            darf man in längeren Produkten die Klammern ganz weglassen. In
+            abelschen Gruppen schreibt man die Verknüpfung oft als $+$, das
+            neutrale Element als $0$ und das Inverse als $-a$.</p>
+
+          <p>Beispiele, die auf dieser Website immer wieder auftauchen:</p>
+          <ul>
+            <li>$(\mathbb Z, +)$, $(\mathbb R, +)$ und $(\mathbb C, +)$ sind
+              abelsch, ebenso $(\mathbb R \setminus \{0\}, \cdot)$ und die
+              Kreisgruppe $\mathrm U(1) = \{z \in \mathbb C : |z| = 1\}$ mit der
+              Multiplikation.</li>
+            <li>$\mathbb Z/m\mathbb Z$ mit $[a] + [b] := [a + b]$. Diese
+              Festlegung hängt nicht von der Wahl der Vertreter ab: Aus
+              $a' = a + km$ und $b' = b + lm$ folgt
+              $a' + b' = a + b + (k + l)m$.</li>
+            <li>Die <strong>symmetrische Gruppe</strong> $S_n$ aller
+              bijektiven Abbildungen (Permutationen) von $\{1, \dots, n\}$ auf
+              sich, mit der Verkettung $\circ$. Sie hat $n!$ Elemente und ist
+              für $n \ge 3$ nicht abelsch.</li>
+            <li>Die invertierbaren $n \times n$-Matrizen $\mathrm{GL}(n, \mathbb R)$ mit
+              der Matrixmultiplikation und darin die Drehmatrizen $\mathrm{SO}(n)$.</li>
+            <li>Die Symmetriegruppe des gleichseitigen Dreiecks aus dem Reiter
+              Verstehen mit der Drehung $d$ um 120° und den Spiegelungen
+              $s_1, s_2, s_3$. Ihre Verknüpfungstafel (Zeile $a$, Spalte $b$,
+              Eintrag $a \circ b$, also erst $b$, dann $a$):</li>
+          </ul>
+
+          <div class="tabelle-huelle">
+            <table>
+              <thead><tr><th>$\circ$</th><th>$e$</th><th>$d$</th><th>$d^2$</th><th>$s_1$</th><th>$s_2$</th><th>$s_3$</th></tr></thead>
+              <tbody>
+                <tr><th>$e$</th><td>$e$</td><td>$d$</td><td>$d^2$</td><td>$s_1$</td><td>$s_2$</td><td>$s_3$</td></tr>
+                <tr><th>$d$</th><td>$d$</td><td>$d^2$</td><td>$e$</td><td>$s_3$</td><td>$s_1$</td><td>$s_2$</td></tr>
+                <tr><th>$d^2$</th><td>$d^2$</td><td>$e$</td><td>$d$</td><td>$s_2$</td><td>$s_3$</td><td>$s_1$</td></tr>
+                <tr><th>$s_1$</th><td>$s_1$</td><td>$s_2$</td><td>$s_3$</td><td>$e$</td><td>$d$</td><td>$d^2$</td></tr>
+                <tr><th>$s_2$</th><td>$s_2$</td><td>$s_3$</td><td>$s_1$</td><td>$d^2$</td><td>$e$</td><td>$d$</td></tr>
+                <tr><th>$s_3$</th><td>$s_3$</td><td>$s_1$</td><td>$s_2$</td><td>$d$</td><td>$d^2$</td><td>$e$</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>In jeder Zeile und jeder Spalte steht jedes Element genau einmal;
+            das ist die Kürzungsregel. Die Tafel ist nicht symmetrisch zur
+            Diagonale, denn $d \circ s_1 = s_3$, aber $s_1 \circ d = s_2$. Jede
+            Symmetrie vertauscht die drei Ecken, und verschiedene Symmetrien
+            vertauschen sie verschieden. So erhält man alle $3! = 6$
+            Permutationen: Die Gruppe ist im Wesentlichen $S_3$.</p>
+
+          <h2 id="untergruppen">Untergruppen und der Satz von Lagrange</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition und Satz (Untergruppe)</span>
+            <p>Eine Teilmenge $H \subset G$ heißt <strong>Untergruppe</strong>,
+              wenn sie $e$ enthält und mit $a, b$ auch $ab$ und $a^{-1}$
+              enthält. Gleichwertig ist das
+              <strong>Untergruppenkriterium</strong>:</p>
+            $$ H \ne \emptyset \quad\text{und}\quad a, b \in H \;\Rightarrow\; a\,b^{-1} \in H . $$
+            <p>Ist $G$ endlich, genügt schon $H \ne \emptyset$ und
+              $a, b \in H \Rightarrow ab \in H$.</p>
+          </div>
+
+          <p><em>Beweis.</em> Das Kriterium folgt aus der Definition. Umgekehrt:
+            Für ein $a \in H$ ist $e = aa^{-1} \in H$, dann
+            $a^{-1} = e\,a^{-1} \in H$, und für $a, b \in H$ ist
+            $ab = a(b^{-1})^{-1} \in H$. Im endlichen Fall können die Potenzen
+            $a, a^2, a^3, \dots$ nicht alle verschieden sein. Aus $a^i = a^j$
+            mit $i \lt j$ folgt durch Kürzen $a^{j-i} = e$, also liegt $e$ in
+            $H$, und $a^{-1} = a^{j-i-1}$ ebenfalls. $\square$</p>
+
+          <p>Die Endlichkeit ist wesentlich: $\{1, 2, 3, \dots\}$ ist in
+            $(\mathbb Z, +)$ unter der Addition abgeschlossen, enthält aber
+            weder die $0$ noch Inverse. In der Dreiecksgruppe sind $\{e\}$,
+            $\{e, d, d^2\}$, die drei Mengen $\{e, s_k\}$ und die ganze Gruppe
+            Untergruppen. Ihre Ordnungen 1, 3, 2 und 6 teilen alle die 6. Das
+            ist kein Zufall.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz von Lagrange</span>
+            <p>Ist $G$ endlich und $H$ eine Untergruppe, so teilt $|H|$ die
+              Gruppenordnung $|G|$. Insbesondere teilt die Ordnung jedes
+              Elements, die kleinste Zahl $k \ge 1$ mit $a^k = e$, die Zahl
+              $|G|$, und es gilt $a^{|G|} = e$.</p>
+          </div>
+
+          <ol class="herleitung">
+            <li>Definiere auf $G$ die Relation $a \sim b :\Leftrightarrow a^{-1}b \in H$.
+              Sie ist eine Äquivalenzrelation: $a^{-1}a = e \in H$; mit
+              $a^{-1}b \in H$ liegt auch $(a^{-1}b)^{-1} = b^{-1}a$ in $H$; und
+              aus $a^{-1}b, b^{-1}c \in H$ folgt $a^{-1}c \in H$.
+              $$ a \sim b \iff b \in aH = \{ah \mid h \in H\} $$</li>
+            <li>Die Klassen sind die <strong>Nebenklassen</strong> $aH$. Die
+              Abbildung $H \to aH$, $h \mapsto ah$ ist bijektiv (Umkehrung:
+              Multiplikation mit $a^{-1}$), also haben alle Klassen gleich viele
+              Elemente.
+              $$ |aH| = |H| \quad\text{für alle } a \in G $$</li>
+            <li>Nach dem Satz über Äquivalenzklassen zerfällt $G$ disjunkt in
+              diese Klassen. Sind es $r$ Stück, so zählt man ab:
+              $$ |G| = r\,|H| . $$</li>
+            <li>Die Potenzen $\{e, a, \dots, a^{k-1}\}$ eines Elements der
+              Ordnung $k$ bilden eine Untergruppe mit $k$ Elementen; also teilt
+              $k$ die Ordnung $|G|$, und
+              $$ a^{|G|} = \bigl(a^k\bigr)^{|G|/k} = e . $$</li>
+          </ol>
+
+          <p>Eine Gruppe von Primzahlordnung $p$ hat deshalb nur die trivialen
+            Untergruppen, und jedes Element $a \ne e$ erzeugt sie ganz: Sie ist
+            <strong>zyklisch</strong>, im Wesentlichen $\mathbb Z/p\mathbb Z$.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: nur fünf Drehachsen im Kristall</span>
+            <p>Die Drehungen, die ein Kristallgitter in sich überführen, bilden
+              eine Gruppe. Eine Drehung um den Winkel $\varphi$ bildet
+              Gittervektoren auf Gittervektoren ab, in einer Gitterbasis ist
+              ihre Matrix also ganzzahlig, und ihre Spur
+              $1 + 2\cos\varphi$ muss eine ganze Zahl sein. Das lässt nur
+              $\varphi = 360°/n$ mit $n \in \{1, 2, 3, 4, 6\}$ zu. Fünfzählige
+              Achsen gibt es in periodischen Kristallen nicht
+              (<a href="../festkoerper/kristallgitter.html#symmetrie">Kristallgitter</a>).
+              Die endlichen Symmetriegruppen eines Gitterpunkts heißen
+              Punktgruppen; mit dem Satz von Lagrange ordnen sie sich in
+              Ketten von Untergruppen.</p>
+          </div>
+
+          <h2 id="homomorphismen">Homomorphismen</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Homomorphismus)</span>
+            <p>Eine Abbildung $f\colon G \to H$ zwischen Gruppen heißt
+              <strong>Homomorphismus</strong>, wenn
+              $$ f(a \cdot b) = f(a) \cdot f(b) \qquad \text{für alle } a, b \in G . $$
+              Ein bijektiver Homomorphismus heißt
+              <strong>Isomorphismus</strong>; gibt es einen, so heißen $G$ und
+              $H$ isomorph, $G \cong H$. Der <strong>Kern</strong> ist
+              $\ker f = \{a \in G \mid f(a) = e_H\}$.</p>
+          </div>
+
+          <p>Ein Homomorphismus respektiert automatisch auch das neutrale
+            Element und die Inversen. Aus $f(e) = f(e\,e) = f(e)f(e)$ folgt durch
+            Kürzen $f(e) = e$, und aus $f(a)f(a^{-1}) = f(e) = e$ folgt
+            $f(a^{-1}) = f(a)^{-1}$. Der Kern ist eine Untergruppe, und</p>
+          $$ f \text{ injektiv} \iff \ker f = \{e\} , $$
+          <p>denn $f(a) = f(b)$ ist gleichwertig mit $f(a\,b^{-1}) = e$, also
+            mit $a\,b^{-1} \in \ker f$. Wer also prüfen will, ob ein
+            Homomorphismus Information verliert, muss nur nachsehen, was auf
+            das neutrale Element fällt.</p>
+
+          <ul>
+            <li>$\exp\colon (\mathbb R, +) \to (\mathbb R_{\gt 0}, \cdot)$ ist ein
+              Isomorphismus, die Umkehrung ist der Logarithmus (Rechenschieber,
+              Abb. 2).</li>
+            <li>$\varphi \mapsto \mathrm e^{\mathrm i\varphi}$ ist ein
+              surjektiver Homomorphismus $(\mathbb R, +) \to \mathrm U(1)$ mit Kern
+              $2\pi\mathbb Z$: Winkel, die sich um volle Umdrehungen
+              unterscheiden, geben dieselbe Drehung.</li>
+            <li>$a \mapsto [a]$ ist ein surjektiver Homomorphismus
+              $\mathbb Z \to \mathbb Z/m\mathbb Z$ mit Kern $m\mathbb Z$.</li>
+            <li>Die Determinante $\det\colon \mathrm{GL}(n, \mathbb R) \to (\mathbb R \setminus \{0\}, \cdot)$
+              ist wegen $\det(AB) = \det A \det B$ ein Homomorphismus; ihr Kern
+              sind die Matrizen mit Determinante 1
+              (<a href="../rechenmethoden/matrizen.html#determinante">Determinante</a>).</li>
+            <li>Das <strong>Signum</strong> $\mathrm{sgn}\colon S_n \to \{+1, -1\}$
+              ist $+1$ für Permutationen aus einer geraden Zahl von
+              Vertauschungen zweier Elemente und $-1$ sonst. Es ist ein
+              Homomorphismus; dass es wohldefiniert ist, zeigt man bei der
+              Determinante.</li>
+          </ul>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Bosonen und Fermionen</span>
+            <p>Vertauscht man zwei identische Teilchen, beschreibt der neue
+              Zustand dieselbe Physik, kann sich aber um einen Faktor
+              unterscheiden. Für $n$ Teilchen ordnet man so jeder Permutation
+              $\sigma \in S_n$ einen Faktor $\chi(\sigma)$ mit
+              $\chi(\sigma\tau) = \chi(\sigma)\chi(\tau)$ zu, also einen
+              Homomorphismus $S_n \to \mathrm U(1)$. Jede Vertauschung $\tau$ zweier
+              Teilchen ist ihr eigenes Inverses, also $\chi(\tau)^2 = 1$ und
+              $\chi(\tau) = \pm 1$. Zwei Vertauschungen gehen durch Umbenennen
+              der Teilchen auseinander hervor, $\tau' = \sigma\tau\sigma^{-1}$,
+              und weil $\mathrm U(1)$ abelsch ist, folgt $\chi(\tau') = \chi(\tau)$.
+              Da jede Permutation ein Produkt von Vertauschungen ist, bleibt (in drei
+              Raumdimensionen und für eindimensionale Darstellungen) nur
+              $\chi(\sigma) = 1$ für alle $\sigma$ (Bosonen) oder
+              $\chi = \mathrm{sgn}$ (Fermionen). Der zweite Fall ist das Pauli-Prinzip
+              (<a href="../atomphysik/mehrelektronen.html#pauli">Pauli-Prinzip</a>,
+              <a href="../quantenphysik/vielteilchen.html#slater">Slater-Determinante</a>).</p>
+          </div>
+
+          <h2 id="ringe">Ringe</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Ring)</span>
+            <p>Ein <strong>Ring</strong> $(R, +, \cdot)$ ist eine Menge mit zwei
+              Verknüpfungen, sodass $(R, +)$ eine abelsche Gruppe ist (neutrales
+              Element $0$), die Multiplikation assoziativ ist und ein
+              Einselement $1$ hat, und die Distributivgesetze
+              $a(b + c) = ab + ac$ und $(a + b)c = ac + bc$ gelten. Ist
+              $ab = ba$ für alle $a, b$, heißt der Ring
+              <strong>kommutativ</strong>. Ein $a$ mit einem $b$, für das
+              $ab = ba = 1$ gilt, heißt <strong>Einheit</strong>; die Einheiten
+              bilden die Gruppe $R^\times$.</p>
+          </div>
+
+          <p>Aus den Axiomen folgt $0 \cdot a = 0$, denn
+            $0 \cdot a = (0 + 0)\,a = 0 \cdot a + 0 \cdot a$, und Kürzen in
+            $(R, +)$ gibt die Behauptung. Beispiele: $\mathbb Z$ mit
+            $\mathbb Z^\times = \{1, -1\}$; die Polynome (unten); die
+            $n \times n$-Matrizen $M_n(\mathbb R)$, ein nicht kommutativer Ring
+            mit $M_n(\mathbb R)^\times = \mathrm{GL}(n, \mathbb R)$; und
+            $\mathbb Z/m\mathbb Z$ mit $[a][b] := [ab]$. Auch das ist
+            wohldefiniert: Aus $a' = a + km$, $b' = b + lm$ folgt
+            $a'b' = ab + (al + bk + klm)\,m$.</p>
+
+          <p>In $\mathbb Z/m\mathbb Z$ kann ein Produkt null sein, ohne dass ein
+            Faktor null ist. Die Multiplikationstafel von $\mathbb Z/4\mathbb Z$
+            zeigt es:</p>
+
+          <div class="tabelle-huelle">
+            <table>
+              <thead><tr><th>$\cdot$</th><th>$[0]$</th><th>$[1]$</th><th>$[2]$</th><th>$[3]$</th></tr></thead>
+              <tbody>
+                <tr><th>$[0]$</th><td>$[0]$</td><td>$[0]$</td><td>$[0]$</td><td>$[0]$</td></tr>
+                <tr><th>$[1]$</th><td>$[0]$</td><td>$[1]$</td><td>$[2]$</td><td>$[3]$</td></tr>
+                <tr><th>$[2]$</th><td>$[0]$</td><td>$[2]$</td><td>$[0]$</td><td>$[2]$</td></tr>
+                <tr><th>$[3]$</th><td>$[0]$</td><td>$[3]$</td><td>$[2]$</td><td>$[1]$</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Es ist $[2][2] = [0]$; ein Element $a \ne 0$ mit $ab = 0$ für ein
+            $b \ne 0$ heißt <strong>Nullteiler</strong>. Nullteiler sind nie
+            Einheiten: Aus $ab = 0$ und $ca = 1$ folgte
+            $b = (ca)b = c(ab) = 0$. Die Einheiten von $\mathbb Z/4\mathbb Z$
+            sind $[1]$ und $[3]$.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Operatoren, die nicht vertauschen</span>
+            <p>Die Operatoren auf dem Zustandsraum der Quantenmechanik, unter
+              ihnen die Observablen, bilden wie die Matrizen einen nicht
+              kommutativen Ring. Das Maß für die fehlende Kommutativität
+              ist der Kommutator $[A, B] = AB - BA$. Für Ort und Impuls ist
+              $[x, p] = \mathrm i\hbar$, und daraus folgt die
+              Unschärferelation
+              (<a href="../quantenphysik/formalismus.html#kommutatoren">Kommutatoren</a>).
+              Auch Nullteiler treten auf: Die Matrix
+              $N = \bigl(\begin{smallmatrix}0 &amp; 1\\ 0 &amp; 0\end{smallmatrix}\bigr)$
+              hebt in der Basis (oben, unten) einen Spin ½ von unten nach oben
+              und macht aus „oben“ null. Also ist $N \ne 0$, aber $N^2 = 0$:
+              Zweimal anheben geht nicht.</p>
+          </div>
+
+          <h2 id="koerper">Körper und endliche Körper</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Körper)</span>
+            <p>Ein <strong>Körper</strong> ist ein kommutativer Ring mit
+              $1 \ne 0$, in dem jedes Element $a \ne 0$ eine Einheit ist:
+              $K^\times = K \setminus \{0\}$.</p>
+          </div>
+
+          <p>Ein Körper hat keine Nullteiler: Aus $ab = 0$ und $a \ne 0$ folgt
+            $b = a^{-1}ab = 0$. $\mathbb Q$, $\mathbb R$ und $\mathbb C$ sind
+            Körper, $\mathbb Z$ nicht. Die komplexen Zahlen konstruiert man als
+            Paare reeller Zahlen mit
+            $(a, b)(a', b') = (aa' - bb', ab' + a'b)$; mit $\mathrm i = (0, 1)$
+            ist $\mathrm i^2 = -1$ (Einzelheiten und Polarform auf
+            <a href="../analysis/zahlen.html#komplexe-zahlen">Reelle und
+            komplexe Zahlen</a>).</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (endliche Körper)</span>
+            <p>$\mathbb Z/m\mathbb Z$ ist genau dann ein Körper, wenn $m$ eine
+              Primzahl ist. Man schreibt dann $\mathbb F_p = \mathbb Z/p\mathbb Z$.</p>
+          </div>
+
+          <p><em>Beweis.</em> Ist $m = kl$ mit $1 \lt k, l \lt m$, so ist
+            $[k][l] = [0]$ und $[k]$ ein Nullteiler, also $\mathbb Z/m\mathbb Z$
+            kein Körper. Sei $m = p$ prim und $[a] \ne [0]$. Die Abbildung
+            $[x] \mapsto [a][x]$ ist injektiv: Aus $[ax] = [ay]$ folgt
+            $p \mid a(x - y)$, und da $p$ prim ist und $a$ nicht teilt,
+            $p \mid x - y$. Eine injektive Abbildung einer endlichen Menge in
+            sich ist bijektiv, also wird auch $[1]$ getroffen: Es gibt $[x]$
+            mit $[a][x] = [1]$. $\square$</p>
+
+          <p>Der Beweis ist nicht konstruktiv. Das Inverse findet man mit dem
+            erweiterten euklidischen Algorithmus, oder bei kleinen Zahlen durch
+            Probieren: In $\mathbb F_7$ ist $[3]^{-1} = [5]$, weil
+            $3 \cdot 5 = 15 = 2 \cdot 7 + 1$. In $\mathbb F_p$ ist
+            $\underbrace{1 + 1 + \dots + 1}_{p} = 0$; man sagt, der Körper hat
+            die <strong>Charakteristik</strong> $p$. Alle Sätze der linearen
+            Algebra, die nur die Körperaxiome benutzen, gelten auch dort.</p>
+
+          <h2 id="polynomringe">Polynomringe</h2>
+
+          <p>Ein <strong>Polynom</strong> über einem Körper $K$ ist ein
+            Ausdruck $f = a_0 + a_1 t + \dots + a_n t^n$ mit $a_i \in K$. Streng
+            genommen ist es die Folge $(a_0, a_1, \dots)$ seiner Koeffizienten,
+            von denen nur endlich viele ungleich null sind; $t$ ist nur ein
+            Platzhalter. Addiert wird koeffizientenweise, multipliziert durch
+            Ausmultiplizieren:</p>
+          $$ \Bigl(\sum_j a_j t^j\Bigr)\Bigl(\sum_k b_k t^k\Bigr) = \sum_i \Bigl(\sum_{j + k = i} a_j b_k\Bigr) t^i . $$
+          <p>So entsteht der kommutative Ring $K[t]$. Der
+            <strong>Grad</strong> $\deg f$ ist der größte Index mit
+            $a_i \ne 0$ (und $\deg 0 = -\infty$). Weil $K$ nullteilerfrei ist,
+            gilt</p>
+          $$ \deg(f + g) \le \max(\deg f, \deg g), \qquad \deg(fg) = \deg f + \deg g . $$
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Division mit Rest)</span>
+            <p>Zu $f, g \in K[t]$ mit $g \ne 0$ gibt es eindeutig bestimmte
+              $q, r \in K[t]$ mit
+              $$ f = q\,g + r, \qquad \deg r \lt \deg g . $$</p>
+          </div>
+
+          <p><em>Beweisidee.</em> Existenz: Ist $\deg f = n \ge m = \deg g$ mit
+            Leitkoeffizienten $a_n$ und $b_m$, so hat
+            $f - \frac{a_n}{b_m}t^{n-m}g$ kleineren Grad als $f$. Das wiederholt
+            man, bis der Grad unter $m$ fällt; hier wird durch $b_m$ geteilt,
+            also der Körper gebraucht. Eindeutigkeit: Aus
+            $qg + r = q'g + r'$ folgt $(q - q')g = r' - r$. Rechts steht ein
+            Grad kleiner als $m$, links mit der Gradformel mindestens $m$,
+            außer wenn $q = q'$. Zum Beispiel ist in $\mathbb R[t]$</p>
+          $$ 2t^3 - 3t^2 + t + 5 = (2t - 3)(t^2 + 1) + (-t + 8) . $$
+
+          <p>Teilt man durch $t - \lambda$, ist der Rest konstant, und Einsetzen
+            von $t = \lambda$ zeigt, dass er $f(\lambda)$ ist. Daraus folgen der
+            Reihe nach:</p>
+          <ul>
+            <li>Ist $\lambda$ eine <strong>Nullstelle</strong>, so lässt sich
+              ein Linearfaktor abspalten: $f = (t - \lambda)\,g$ mit
+              $\deg g = \deg f - 1$.</li>
+            <li>Ein Polynom $f \ne 0$ vom Grad $n$ hat höchstens $n$
+              Nullstellen (Induktion über $n$).</li>
+            <li>Ist $K$ unendlich, so ist ein Polynom durch seine Werte
+              festgelegt. Über endlichen Körpern nicht: In $\mathbb F_p$ ist
+              $t^p - t \ne 0$, aber nach dem Satz von Lagrange (angewandt auf
+              die Gruppe $\mathbb F_p^\times$ der Ordnung $p - 1$) ist
+              $\lambda^p = \lambda$ für alle $\lambda \in \mathbb F_p$. Polynom
+              und Polynomfunktion sind also verschiedene Dinge.</li>
+          </ul>
+
+          <div class="merkkasten">
+            <span class="titel">Fundamentalsatz der Algebra und reelle Zerlegung</span>
+            <p>Jedes $f \in \mathbb C[t]$ vom Grad $n \ge 1$ hat eine Nullstelle
+              in $\mathbb C$ und zerfällt daher in Linearfaktoren:
+              $$ f = a\,(t - \lambda_1)\cdots(t - \lambda_n) . $$
+              Hat $f$ reelle Koeffizienten, so ist mit $\lambda$ auch
+              $\bar\lambda$ eine Nullstelle derselben Vielfachheit, und $f$
+              zerfällt über $\mathbb R$ in lineare Faktoren und quadratische
+              Faktoren ohne reelle Nullstelle.</p>
+          </div>
+
+          <p>Der Fundamentalsatz wird in der Funktionentheorie bewiesen. Die
+            Aussage über reelle Polynome folgt aus ihm: Sind die Koeffizienten
+            reell, ist $f(\bar\lambda) = \overline{f(\lambda)} = 0$. Je zwei
+            konjugierte Nullstellen ergeben einen reellen quadratischen Faktor,
+            $(t - \mu)(t - \bar\mu) = t^2 - 2\,\mathrm{Re}(\mu)\,t + |\mu|^2$.
+            Ein reelles Polynom ungeraden Grades hat deshalb immer eine reelle
+            Nullstelle: Die nichtreellen treten paarweise auf (Abb. 4).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 420 300" role="img" aria-label="Komplexe Ebene mit fünf Nullstellen eines reellen Polynoms fünften Grades: eine auf der negativen reellen Achse, zwei konjugierte Paare spiegelbildlich zur reellen Achse, alle links der imaginären Achse.">
+<defs><marker id="pfeil-abb4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="flaeche" x="12" y="12" width="288" height="276"/>
+<path class="achse" d="M12 150L408 150" marker-end="url(#pfeil-abb4)"/>
+<path class="achse" d="M300 290L300 10" marker-end="url(#pfeil-abb4)"/>
+<text x="406" y="142" text-anchor="end">Re</text>
+<text x="308" y="24">Im</text>
+<line class="achse" x1="80" y1="146" x2="80" y2="154"/>
+<text class="klein halo" x="80" y="168" text-anchor="middle">−4</text>
+<line class="achse" x1="135" y1="146" x2="135" y2="154"/>
+<text class="klein halo" x="135" y="168" text-anchor="middle">−3</text>
+<line class="achse" x1="190" y1="146" x2="190" y2="154"/>
+<text class="klein halo" x="190" y="168" text-anchor="middle">−2</text>
+<line class="achse" x1="245" y1="146" x2="245" y2="154"/>
+<text class="klein halo" x="245" y="168" text-anchor="middle">−1</text>
+<line class="achse" x1="355" y1="146" x2="355" y2="154"/>
+<text class="klein halo" x="355" y="168" text-anchor="middle">1</text>
+<line class="achse" x1="296" y1="260" x2="304" y2="260"/>
+<text class="klein halo" x="308" y="264">−2i</text>
+<line class="achse" x1="296" y1="205" x2="304" y2="205"/>
+<text class="klein halo" x="308" y="209">−i</text>
+<line class="achse" x1="296" y1="95" x2="304" y2="95"/>
+<text class="klein halo" x="308" y="99">i</text>
+<line class="achse" x1="296" y1="40" x2="304" y2="40"/>
+<text class="klein halo" x="308" y="44">2i</text>
+<line class="hilfslinie blau" x1="245" y1="40" x2="245" y2="260"/>
+<circle class="punkt blau" cx="245" cy="40" r="5"/>
+<text class="blau halo" x="236" y="45" text-anchor="end" font-style="italic">λ₁</text>
+<circle class="punkt blau" cx="245" cy="260" r="5"/>
+<text class="blau halo" x="236" y="265" text-anchor="end" font-style="italic"><tspan text-decoration="overline">λ</tspan>₁</text>
+<line class="hilfslinie blau" x1="278" y1="84" x2="278" y2="216"/>
+<circle class="punkt blau" cx="278" cy="84" r="5"/>
+<text class="blau halo" x="269" y="89" text-anchor="end" font-style="italic">λ₂</text>
+<circle class="punkt blau" cx="278" cy="216" r="5"/>
+<text class="blau halo" x="269" y="221" text-anchor="end" font-style="italic"><tspan text-decoration="overline">λ</tspan>₂</text>
+<circle class="punkt kupfer" cx="179" cy="150" r="5"/>
+<text class="kupfer halo" x="179" y="139" text-anchor="middle" font-style="italic">λ₀</text>
+<text class="klein" x="20" y="280">Re λ &lt; 0: abklingend</text>
+</svg>
+            <figcaption>Abb. 4: Die fünf Nullstellen eines Polynoms fünften
+              Grades mit reellen Koeffizienten in der komplexen Ebene. Eine
+              liegt auf der reellen Achse (rot), die anderen bilden zwei Paare
+              $\lambda$, $\bar\lambda$, spiegelbildlich zur reellen Achse
+              (blau). Alle haben negativen Realteil: Als charakteristisches
+              Polynom einer Bewegungsgleichung beschreibt es einen
+              abklingenden Vorgang.</figcaption>
+          </figure>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: charakteristische Polynome</span>
+            <p>Der Ansatz $x(t) = \mathrm e^{\lambda t}$ macht aus der
+              Bewegungsgleichung $\ddot x + 2\gamma\dot x + \omega_0^2 x = 0$ des
+              gedämpften Oszillators die Gleichung
+              $\lambda^2 + 2\gamma\lambda + \omega_0^2 = 0$. Im Schwingfall $\gamma \lt \omega_0$ sind ihre Nullstellen
+              $\lambda = -\gamma \pm \mathrm i\sqrt{\omega_0^2 - \gamma^2}$
+              konjugiert, weil die Koeffizienten reell sind. Der Realteil gibt
+              das Abklingen, der Imaginärteil die Frequenz
+              (<a href="../rechenmethoden/dgl-physik.html#daempfung">Dämpfung</a>).
+              Bei gekoppelten Schwingungen hat das Polynom höheren Grad, und
+              der Fundamentalsatz garantiert so viele Eigenschwingungen, wie es
+              Freiheitsgrade gibt
+              (<a href="../schwingungen-wellen/gekoppelte-schwingungen.html">gekoppelte Schwingungen</a>).</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Merke</span>
+            <p>Gruppe: assoziativ, neutrales Element, Inverse. Ring: abelsche
+              Gruppe bezüglich $+$ und eine assoziative, distributive
+              Multiplikation mit Eins. Körper: kommutativer Ring, in dem jedes
+              Element außer $0$ invertierbar ist. $\mathbb Z/m\mathbb Z$ ist für
+              jedes $m$ ein Ring und genau für Primzahlen ein Körper.
+              Homomorphismen erhalten die Struktur, ihr Kern misst den
+              Informationsverlust. In einer endlichen Gruppe teilt die Ordnung
+              jeder Untergruppe die Gruppenordnung.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Die Symmetriegruppe des Ammoniak-Moleküls</h3>
+            <p>Das Ammoniak-Molekül NH₃ ist eine flache Pyramide. Seine
+              Symmetrien sind die Drehungen um die Achse durch das
+              Stickstoffatom und die Spiegelungen an den drei Ebenen, die diese
+              Achse und je ein Wasserstoffatom enthalten. Eine Spiegelung an der
+              Ebene der drei H-Atome gibt es nicht, denn das N-Atom liegt
+              außerhalb.</p>
+            <p><strong>Gegeben:</strong> die Plätze 1, 2, 3 der
+              Wasserstoffatome (gegen den Uhrzeigersinn, von oben gesehen), die
+              Drehung $d$ um 120° und die Spiegelungen $s_k$ an der Ebene durch
+              Platz $k$. <strong>Gesucht:</strong> die Gruppe als Permutationen,
+              einige Verknüpfungen, die Inversen und alle Untergruppen.</p>
+            <ol>
+              <li>Jede Symmetrie bewegt die Atome von Platz zu Platz. Schreibe
+                $\sigma = (\sigma(1), \sigma(2), \sigma(3))$ für die Symmetrie,
+                die das Atom von Platz $i$ auf Platz $\sigma(i)$ bringt. Dann ist
+                $d = (2, 3, 1)$, $d^2 = (3, 1, 2)$, $s_1 = (1, 3, 2)$,
+                $s_2 = (3, 2, 1)$, $s_3 = (2, 1, 3)$ und $e = (1, 2, 3)$.</li>
+              <li>Verknüpfen: $(d \circ s_1)(i) = d(s_1(i))$. Für $i = 1, 2, 3$
+                ergibt sich $s_1$: $1 \mapsto 1 \mapsto 2$,
+                $2 \mapsto 3 \mapsto 1$, $3 \mapsto 2 \mapsto 3$, also
+                $d \circ s_1 = (2, 1, 3) = s_3$. Umgekehrt
+                $(s_1 \circ d)$: $1 \mapsto 2 \mapsto 3$,
+                $2 \mapsto 3 \mapsto 2$, $3 \mapsto 1 \mapsto 1$, also
+                $s_1 \circ d = (3, 2, 1) = s_2$. Die Gruppe ist nicht
+                abelsch.</li>
+              <li>Inverse: Jede Spiegelung ist ihr eigenes Inverses,
+                $s_k \circ s_k = e$. Für die Drehung ist
+                $d \circ d^2 = (2, 3, 1) \circ (3, 1, 2)$:
+                $1 \mapsto 3 \mapsto 1$, also $e$, und $d^{-1} = d^2$
+                (Drehung um 240°, gleich −120°).</li>
+              <li>Ordnungen der Elemente: $e$ hat Ordnung 1, die $s_k$ Ordnung 2,
+                $d$ und $d^2$ Ordnung 3. Jede teilt 6, wie Lagrange verlangt.</li>
+              <li>Untergruppen: Ihre Ordnung muss 1, 2, 3 oder 6 sein. Ordnung 2
+                verlangt $e$ und ein Element der Ordnung 2: $\{e, s_1\}$,
+                $\{e, s_2\}$, $\{e, s_3\}$. Ordnung 3 verlangt Elemente der
+                Ordnung 3: $\{e, d, d^2\}$. Dazu $\{e\}$ und die ganze Gruppe,
+                insgesamt sechs Untergruppen.</li>
+            </ol>
+            <p>Einheitencheck: Hier gibt es keine Einheiten. Als Kontrolle dient,
+              dass jede Verknüpfung wieder eine der sechs Permutationen ergibt.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Gruppe hat sechs
+              Elemente, und da sie alle $3! = 6$ Vertauschungen der drei
+              H-Atome verwirklicht, ist sie isomorph zu $S_3$. In der Chemie
+              heißt sie $\mathrm C_{3v}$. Die Drehungen allein bilden die abelsche
+              Untergruppe $\{e, d, d^2\} \cong \mathbb Z/3\mathbb Z$; dass sie
+              genau die Hälfte der Gruppe ist, passt zu Lagrange
+              ($6 = 2 \cdot 3$).</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"m": "Masse jedes Körpers", "k": "Federkonstante jeder Feder", "ω": "Kreisfrequenz einer Eigenschwingung", "ω_0": "Kreisfrequenz √(k/m)", "x": "dimensionslose Größe ω²/ω₀²", "p": "charakteristisches Polynom", "q": "Quotient der Polynomdivision", "f": "Frequenz einer Eigenschwingung"}'>
+            <h3>Beispiel 2: Eigenfrequenzen dreier gekoppelter Wagen</h3>
+            <p>Drei gleiche Wagen der Masse $m$ sind in einer Reihe durch Federn
+              miteinander und mit zwei Wänden verbunden, vier gleiche Federn
+              der Konstante $k$ insgesamt. Der Ansatz einer gemeinsamen
+              Schwingung mit Kreisfrequenz $\omega$ führt
+              (<a href="../schwingungen-wellen/gekoppelte-schwingungen.html">gekoppelte Schwingungen</a>)
+              mit $x = \omega^2/\omega_0^2$ und $\omega_0^2 = k/m$ auf die
+              Bedingung</p>
+            $$ p(x) = x^3 - 6x^2 + 10x - 4 = 0 . $$
+            <p><strong>Gegeben:</strong> $m = 0{,}25\,\mathrm{kg}$,
+              $k = 100\,\mathrm{N/m}$. <strong>Gesucht:</strong> die drei
+              Eigenkreisfrequenzen und Frequenzen.</p>
+            <ol>
+              <li>Ganzzahlige Nullstellen müssen das Absolutglied $4$ teilen.
+                Probieren: $p(1) = 1 - 6 + 10 - 4 = 1$,
+                $p(2) = 8 - 24 + 20 - 4 = 0$. Also ist $x_1 = 2$ eine
+                Nullstelle.</li>
+              <li>Linearfaktor abspalten, Polynomdivision durch $x - 2$:
+                $x^3 - 6x^2 + 10x - 4 = (x - 2)\,q(x)$. Erster Schritt
+                $x^2(x - 2) = x^3 - 2x^2$, Rest $-4x^2 + 10x - 4$; zweiter
+                Schritt $-4x(x - 2) = -4x^2 + 8x$, Rest $2x - 4 = 2(x - 2)$.
+                Also $q(x) = x^2 - 4x + 2$, Rest $0$.</li>
+              <li>Quadratische Formel: $x = 2 \mp \sqrt{4 - 2} = 2 \mp \sqrt 2$,
+                also $x_2 = 0{,}5858$, $x_3 = 3{,}4142$. Alle drei Nullstellen
+                sind reell und positiv.</li>
+              <li>$\omega_0 = \sqrt{k/m} = \sqrt{100\,\mathrm{N/m} / 0{,}25\,\mathrm{kg}} = \sqrt{400\,\mathrm{s^{-2}}} = 20{,}0\,\mathrm{s^{-1}}$.</li>
+              <li>$\omega = \omega_0\sqrt x$:
+                $\omega_\text{a} = 20{,}0\,\mathrm{s^{-1}} \cdot \sqrt{0{,}5858} = 15{,}3\,\mathrm{s^{-1}}$,
+                $\omega_\text{b} = 20{,}0\,\mathrm{s^{-1}} \cdot \sqrt 2 = 28{,}3\,\mathrm{s^{-1}}$,
+                $\omega_\text{c} = 20{,}0\,\mathrm{s^{-1}} \cdot \sqrt{3{,}4142} = 37{,}0\,\mathrm{s^{-1}}$.</li>
+              <li>Frequenzen $f = \omega/(2\pi)$: $2{,}44\,\mathrm{Hz}$,
+                $4{,}50\,\mathrm{Hz}$ und $5{,}88\,\mathrm{Hz}$.</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm{N/(m\,kg)} = \mathrm{kg\,m\,s^{-2}/(m\,kg)} = \mathrm{s^{-2}}$,
+              die Wurzel gibt $\mathrm{s^{-1}}$; $x$ ist dimensionslos.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Probe: Die Summe der
+              Nullstellen ist $2 + 0{,}5858 + 3{,}4142 = 6$, ihr Produkt
+              $2 \cdot (4 - 2) = 4$, genau wie es die Koeffizienten von $p$
+              verlangen. Ein einzelner Wagen zwischen zwei Federn hätte
+              $\omega = \sqrt 2\,\omega_0 = 28{,}3\,\mathrm{s^{-1}}$; das ist
+              die mittlere Eigenschwingung, bei der der mittlere Wagen ruht und
+              die äußeren gegeneinander schwingen. Die langsamste Schwingung
+              (alle gleichsinnig) liegt darunter, die schnellste (abwechselnd)
+              darüber.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"r": "Drehung des Rings um 60°", "χ": "Homomorphismus ℤ/6ℤ → U(1) (Charakter)", "ω_m": "sechste Einheitswurzel e^(2πim/6)", "ω_6−m": "sechste Einheitswurzel mit Nummer 6 − m", "m": "Nummer der Einheitswurzel bzw. des Zustands", "n": "Nummer des Kohlenstoffatoms", "c_n": "Koeffizient des Orbitals am Atom n", "E_m": "Energie des Zustands m", "α": "Energie eines Elektrons an einem einzelnen Atom (Hückel-Parameter)", "β": "Kopplung zwischen Nachbaratomen (Hückel-Parameter)", "λ": "Wellenlänge", "h": "Plancksches Wirkungsquantum", "c": "Lichtgeschwindigkeit"}'>
+            <h3>Beispiel 3: Der Benzolring und die Gruppe ℤ/6ℤ</h3>
+            <p>Die sechs Kohlenstoffatome des Benzols sitzen auf einem
+              regelmäßigen Sechseck. Die Drehung $r$ um 60° bringt Atom $n$ auf
+              Platz $n + 1$, und $r^6 = e$. Die Drehungen
+              $\{e, r, \dots, r^5\}$ bilden also eine zu $\mathbb Z/6\mathbb Z$
+              isomorphe Gruppe. Im einfachsten Modell der
+              <a href="../atomphysik/molekuelbindung.html#lcao">Molekülorbitale</a>
+              (Hückel-Modell) hat ein Elektron am einzelnen Atom die Energie
+              $\alpha$, und zwischen Nachbarn koppelt es mit $\beta \lt 0$.</p>
+            <p><strong>Gegeben:</strong> die Symmetrie $\mathbb Z/6\mathbb Z$.
+              <strong>Gesucht:</strong> alle Homomorphismen
+              $\chi\colon \mathbb Z/6\mathbb Z \to \mathrm U(1)$, die zugehörigen
+              Orbitale und Energien, und eine Abschätzung von $\beta$ aus der
+              UV-Absorption von Benzol bei $\lambda \approx 255\,\mathrm{nm}$.</p>
+            <ol>
+              <li>Ein Homomorphismus ist durch das Bild des Erzeugers festgelegt:
+                $\chi([n]) = \chi([1])^n$. Wegen $6\,[1] = [0]$ muss
+                $\chi([1])^6 = \chi([0]) = 1$ gelten.</li>
+              <li>Die Lösungen von $z^6 = 1$ in $\mathbb C$ sind die sechsten
+                Einheitswurzeln $\omega_m = \mathrm e^{2\pi\mathrm i m/6}$,
+                $m = 0, 1, \dots, 5$. Jede gibt einen Homomorphismus
+                $\chi_m([n]) = \omega_m^{\,n}$; das ist wohldefiniert, weil
+                $\omega_m^{\,6} = 1$. Es gibt also genau sechs.</li>
+              <li>Weil die Kopplung den Ring respektiert, ist das Orbital mit den
+                Koeffizienten $c_n = \omega_m^{\,n}/\sqrt 6$ ein Eigenzustand:
+                Die Nachbarn tragen $\omega_m^{\,n+1} + \omega_m^{\,n-1} = (\omega_m + \omega_m^{-1})\,\omega_m^{\,n}$
+                bei. Die Energie ist
+                $E_m = \alpha + \beta(\omega_m + \bar\omega_m) = \alpha + 2\beta\cos(2\pi m/6)$.</li>
+              <li>Einsetzen: $m = 0$: $\alpha + 2\beta$; $m = 1, 5$:
+                $\alpha + \beta$; $m = 2, 4$: $\alpha - \beta$; $m = 3$:
+                $\alpha - 2\beta$. Wegen $\beta \lt 0$ liegt $m = 0$ am
+                tiefsten.</li>
+              <li>Die sechs π-Elektronen besetzen paarweise $m = 0$ und
+                $m = 1, 5$. Die Lücke zum ersten leeren Niveau ist
+                $(\alpha - \beta) - (\alpha + \beta) = 2|\beta|$.</li>
+              <li>Abschätzung: $hc/\lambda = 1239{,}8\,\mathrm{eV\,nm} / 255\,\mathrm{nm} = 4{,}86\,\mathrm{eV} = 2|\beta|$,
+                also $|\beta| \approx 2{,}4\,\mathrm{eV}$.</li>
+            </ol>
+            <p>Einheitencheck: $\alpha$, $\beta$ und $E_m$ sind Energien in
+              $\mathrm{eV}$; $\omega_m$ ist dimensionslos.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die sechs
+              Homomorphismen nach $\mathrm U(1)$ liefern die sechs Orbitale, ohne dass
+              man eine $6 \times 6$-Matrix diagonalisieren muss. Je zwei
+              Zustände ($m$ und $6 - m$) haben dieselbe Energie, weil
+              $\omega_{6-m} = \bar\omega_m$ ist: Sie laufen in entgegengesetzter
+              Richtung um den Ring. Eine Lücke von knapp $5\,\mathrm{eV}$ liegt
+              im Ultravioletten; Benzol ist deshalb farblos. Dieselbe Rechnung
+              mit $\mathbb Z/N\mathbb Z$ für großes $N$ führt zu den
+              Bloch-Wellen eines Kristalls.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>$[a]$ bezeichnet die Restklasse von $a$; aus dem Zusammenhang geht
+            hervor, modulo welcher Zahl. Verknüpfungen von Abbildungen werden
+            von rechts nach links gelesen.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Welche der folgenden Mengen sind mit der angegebenen Verknüpfung
+              eine Gruppe? Begründe jeweils kurz.</p>
+            <ol type="a">
+              <li>$\{0, 1, 2, \dots\}$ mit $+$</li>
+              <li>$\mathbb Z$ mit $\cdot$</li>
+              <li>die ungeraden ganzen Zahlen mit $+$</li>
+              <li>$\{1, \mathrm i, -1, -\mathrm i\}$ mit der Multiplikation
+                komplexer Zahlen</li>
+              <li>die Drehungen eines quadratischen Moleküls (etwa des
+                Komplexions $[\mathrm{PtCl_4}]^{2-}$) um Vielfache von 90° um die
+                Achse senkrecht zur Ebene, mit der Hintereinanderausführung.
+                Vergleiche mit (d).</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Keine Gruppe: Die $0$ ist neutral, aber zu $3$ gibt es kein
+                  $b \ge 0$ mit $3 + b = 0$.</li>
+                <li>Keine Gruppe: Neutral ist $1$, aber $2 \cdot b = 1$ hat in
+                  $\mathbb Z$ keine Lösung.</li>
+                <li>Keine Gruppe: $1 + 1 = 2$ ist gerade, die Verknüpfung führt
+                  aus der Menge heraus; außerdem fehlt das neutrale Element
+                  $0$.</li>
+                <li>Gruppe: Wegen $\mathrm i^2 = -1$ ist $\mathrm i^k$ wieder in
+                  der Menge, neutral ist $1$, Inverse: $\mathrm i^{-1} = -\mathrm i$,
+                  $(-1)^{-1} = -1$. Assoziativ und kommutativ, weil die
+                  Multiplikation in $\mathbb C$ es ist. Abelsch, Ordnung 4.</li>
+                <li>Gruppe mit vier Elementen: Drehungen um 0°, 90°, 180°,
+                  270°; zwei Drehungen ergeben die Drehung um die Summe der
+                  Winkel (modulo 360°), die Drehung um $-90° = 270°$ ist invers
+                  zu der um 90°. Die Abbildung „Drehung um $k \cdot 90°$“
+                  $\mapsto \mathrm i^k$ ist ein Isomorphismus zur Gruppe aus (d),
+                  denn $\mathrm i = \mathrm e^{\mathrm i\pi/2}$ ist selbst eine
+                  Vierteldrehung der komplexen Ebene. Beide sind isomorph zu
+                  $\mathbb Z/4\mathbb Z$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <ol type="a">
+              <li>Ein Experiment startet um 9 Uhr und läuft 30 Stunden. Um
+                wie viel Uhr (auf einem 12-Stunden-Zifferblatt) endet es?
+                Rechne in $\mathbb Z/12\mathbb Z$.</li>
+              <li>Heute ist Mittwoch. Welcher Wochentag ist in 100 Tagen?</li>
+              <li>Bestimme das Inverse von $[3]$ in $\mathbb F_7$ und löse
+                $[3]\,x + [4] = [2]$ in $\mathbb F_7$.</li>
+              <li>Zeige: $[4]\,x = [2]$ hat in $\mathbb Z/12\mathbb Z$ keine
+                Lösung, $[4]\,x = [8]$ dagegen mehrere. Was sagt das über das
+                Teilen durch $[4]$?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$9 + 30 = 39 = 3 \cdot 12 + 3$, also $[39] = [3]$: Das
+                  Experiment endet um 3 Uhr, nämlich am nächsten Tag um 15 Uhr.</li>
+                <li>$100 = 14 \cdot 7 + 2$, also zwei Wochentage weiter:
+                  Freitag.</li>
+                <li>$3 \cdot 5 = 15 = 2 \cdot 7 + 1$, also $[3]^{-1} = [5]$.
+                  Dann $[3]x = [2] - [4] = [-2] = [5]$ und
+                  $x = [5][5] = [25] = [4]$. Probe: $3 \cdot 4 + 4 = 16 = 2 \cdot 7 + 2$.</li>
+                <li>Die Vielfachen $4x$ für $x = 0, \dots, 11$ liefern modulo 12
+                  nur $0, 4, 8$. Also hat $[4]x = [2]$ keine Lösung, und
+                  $[4]x = [8]$ wird von $x = [2], [5], [8], [11]$ gelöst. Ein
+                  Teilen durch $[4]$ ist nicht möglich: $[4]$ ist keine Einheit,
+                  sondern ein Nullteiler ($[4][3] = [0]$).</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"P": "Paritätsoperation (Raumspiegelung r → −r)", "T": "Zeitumkehr (t → −t)", "E": "identische Operation", "χ": "Homomorphismus in die Gruppe {+1, −1}", "x": "Ort", "p": "Impuls"}'>
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>In der Mechanik gibt es die Paritätsoperation $P$ (Spiegelung
+              aller Orte am Ursprung) und die Zeitumkehr $T$ (Ablauf rückwärts).
+              Zusammen mit der identischen Operation $E$ und dem Produkt $PT$
+              bilden sie eine Gruppe $G = \{E, P, T, PT\}$, in der $P$ und $T$
+              vertauschen und $P^2 = T^2 = E$ ist.</p>
+            <ol type="a">
+              <li>Stelle die Verknüpfungstafel auf. Ist $G$ abelsch?</li>
+              <li>Ist $G$ isomorph zu $\mathbb Z/4\mathbb Z$?</li>
+              <li>Unter $P$ wechselt der Ort $x$ sein Vorzeichen, unter $T$
+                nicht; der Impuls $p = m\dot x$ wechselt unter beiden das
+                Vorzeichen. Zeige, dass „Vorzeichen, das $x$ bekommt“ und
+                „Vorzeichen, das $p$ bekommt“ Homomorphismen
+                $G \to \{+1, -1\}$ sind, und bestimme ihre Kerne.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Mit $P^2 = T^2 = E$ und $PT = TP$: $P \cdot PT = P^2T = T$,
+                  $T \cdot PT = PT^2 = P$, $(PT)^2 = P^2T^2 = E$. Die Tafel:
+                  <div class="tabelle-huelle">
+                    <table>
+                      <thead><tr><th></th><th>$E$</th><th>$P$</th><th>$T$</th><th>$PT$</th></tr></thead>
+                      <tbody>
+                        <tr><th>$E$</th><td>$E$</td><td>$P$</td><td>$T$</td><td>$PT$</td></tr>
+                        <tr><th>$P$</th><td>$P$</td><td>$E$</td><td>$PT$</td><td>$T$</td></tr>
+                        <tr><th>$T$</th><td>$T$</td><td>$PT$</td><td>$E$</td><td>$P$</td></tr>
+                        <tr><th>$PT$</th><td>$PT$</td><td>$T$</td><td>$P$</td><td>$E$</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  Sie ist symmetrisch zur Diagonale, $G$ ist abelsch.</li>
+                <li>Nein. In $\mathbb Z/4\mathbb Z$ hat $[1]$ die Ordnung 4, in
+                  $G$ ist das Quadrat jedes Elements $E$, alle Elemente außer $E$
+                  haben Ordnung 2. Ein Isomorphismus erhält Ordnungen. $G$ ist
+                  die Kleinsche Vierergruppe $\mathbb Z/2\mathbb Z \times \mathbb Z/2\mathbb Z$.</li>
+                <li>Für $x$: $\chi_x(E) = 1$, $\chi_x(P) = -1$, $\chi_x(T) = 1$,
+                  $\chi_x(PT) = -1$. Für $p$: $\chi_p(E) = 1$, $\chi_p(P) = -1$,
+                  $\chi_p(T) = -1$, $\chi_p(PT) = 1$. Homomorphie heißt
+                  $\chi(ab) = \chi(a)\chi(b)$; da jedes Element von der Form
+                  $P^iT^j$ ist und $\chi(P^iT^j) = \chi(P)^i\chi(T)^j$ gilt, genügt
+                  es, das für die Erzeuger festzulegen, und beide Tabellen
+                  folgen genau dieser Regel (z. B.
+                  $\chi_p(PT) = (-1)(-1) = 1$). Kerne:
+                  $\ker\chi_x = \{E, T\}$, $\ker\chi_p = \{E, PT\}$, beide
+                  Untergruppen der Ordnung 2, wie es Lagrange erlaubt.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"x": "Messgröße", "t": "Zeit in Sekunden", "λ": "Nullstelle des charakteristischen Polynoms", "p": "charakteristisches Polynom", "q": "Quotient der Polynomdivision", "C_1": "Konstante", "C_2": "Konstante", "C_3": "Konstante"}'>
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Eine Messgröße $x(t)$ ($t$ in Sekunden) in einem geregelten
+              Aufbau gehorcht der Gleichung
+              $x^{(3)} + 3\ddot x + 7\dot x + 5x = 0$ (dabei ist $x^{(3)}$ die
+              dritte Ableitung nach $t$). Der Ansatz
+              $x = \mathrm e^{\lambda t}$ führt auf
+              $p(\lambda) = \lambda^3 + 3\lambda^2 + 7\lambda + 5 = 0$.</p>
+            <ol type="a">
+              <li>Finde eine ganzzahlige Nullstelle und spalte den Linearfaktor
+                durch Polynomdivision ab.</li>
+              <li>Bestimme die übrigen Nullstellen und prüfe, dass sie
+                zueinander konjugiert sind.</li>
+              <li>Gib die allgemeine reelle Lösung an. Klingt die Größe ab? Mit
+                welcher Periode schwingt sie?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Kandidaten sind die Teiler von 5. Alle Koeffizienten sind
+                  positiv, also kommen nur negative in Frage:
+                  $p(-1) = -1 + 3 - 7 + 5 = 0$. Division durch $\lambda + 1$:
+                  $\lambda^2(\lambda + 1) = \lambda^3 + \lambda^2$, Rest
+                  $2\lambda^2 + 7\lambda + 5$; $2\lambda(\lambda + 1) = 2\lambda^2 + 2\lambda$,
+                  Rest $5\lambda + 5 = 5(\lambda + 1)$. Also
+                  $p(\lambda) = (\lambda + 1)(\lambda^2 + 2\lambda + 5)$.</li>
+                <li>$\lambda^2 + 2\lambda + 5 = 0$ gibt
+                  $\lambda = -1 \pm \sqrt{1 - 5} = -1 \pm 2\mathrm i$. Die
+                  Koeffizienten sind reell, die beiden Nullstellen konjugiert.
+                  Probe mit Vieta: Summe der drei Nullstellen
+                  $-1 - 1 - 1 = -3$ (Koeffizient $3$ mit umgekehrtem Vorzeichen),
+                  Produkt $(-1)(1 + 4) = -5$.</li>
+                <li>Real- und Imaginärteil von $\mathrm e^{(-1 + 2\mathrm i)t}$
+                  sind Lösungen:
+                  $x(t) = C_1\mathrm e^{-t} + \mathrm e^{-t}\bigl(C_2\cos 2t + C_3\sin 2t\bigr)$.
+                  Alle Realteile sind $-1\,\mathrm{s^{-1}}$: Die Größe klingt mit
+                  der Zeitkonstante $1\,\mathrm s$ ab. Der schwingende Anteil hat
+                  die Kreisfrequenz $2\,\mathrm{s^{-1}}$, die Periode
+                  $2\pi/2\,\mathrm s = \pi\,\mathrm s \approx 3{,}14\,\mathrm s$.
+                  Nach einer Periode ist er auf $\mathrm e^{-\pi} \approx 4\,\%$
+                  geschrumpft.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"U": "Phasenfaktor der Zeitentwicklung", "E": "Energie des Zustands", "E_1": "Energie des ersten Zustands", "E_2": "Energie des zweiten Zustands", "t": "Zeit", "T": "Periode", "ψ": "Zustand", "ψ_1": "erster stationärer Zustand", "ψ_2": "zweiter stationärer Zustand", "c_1": "Koeffizient", "c_2": "Koeffizient", "h": "Plancksches Wirkungsquantum", "ħ": "reduziertes Plancksches Wirkungsquantum h/2π"}'>
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein stationärer Zustand der Energie $E$ entwickelt sich in der Zeit
+              mit dem Phasenfaktor $U(t) = \mathrm e^{-\mathrm iEt/\hbar}$
+              (<a href="../quantenphysik/schroedingergleichung.html#stationaer">stationäre Zustände</a>).</p>
+            <ol type="a">
+              <li>Zeige, dass $t \mapsto U(t)$ ein Homomorphismus
+                $(\mathbb R, +) \to \mathrm U(1)$ ist. Was bedeutet das physikalisch?</li>
+              <li>Bestimme den Kern für $E \ne 0$ und berechne die kleinste
+                positive Zeit darin für $E = 2{,}0\,\mathrm{eV}$.</li>
+              <li>Der Zustand $\psi = c_1\psi_1 + c_2\psi_2$ ist eine Überlagerung
+                zweier stationärer Zustände mit $E_1 \ne E_2$. Nach welcher Zeit
+                $T$ beschreibt er wieder denselben physikalischen Zustand? Nutze,
+                dass Vektoren, die sich nur um einen Phasenfaktor unterscheiden,
+                denselben Zustand beschreiben. Zahlenwert für
+                $E_2 - E_1 = 10{,}2\,\mathrm{eV}$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$|U(t)| = 1$, also $U(t) \in \mathrm U(1)$, und
+                  $U(t + s) = \mathrm e^{-\mathrm iE(t+s)/\hbar} = \mathrm e^{-\mathrm iEt/\hbar}\,\mathrm e^{-\mathrm iEs/\hbar} = U(t)\,U(s)$.
+                  Physikalisch: Erst $t$ und dann $s$ warten ist dasselbe wie
+                  $t + s$ warten. Die Zeitentwicklung ist eine Darstellung der
+                  Gruppe der Zeitverschiebungen.</li>
+                <li>$U(t) = 1 \iff Et/\hbar \in 2\pi\mathbb Z \iff t \in \frac{2\pi\hbar}{E}\mathbb Z = \frac{h}{E}\mathbb Z$.
+                  Die kleinste positive Zeit ist
+                  $h/E = 4{,}136\cdot 10^{-15}\,\mathrm{eV\,s} / 2{,}0\,\mathrm{eV} = 2{,}07\cdot 10^{-15}\,\mathrm s$.
+                  Der Phasenfaktor allein ist aber nicht messbar; ein einzelner
+                  stationärer Zustand sieht zu allen Zeiten gleich aus.</li>
+                <li>$\psi(t) = \mathrm e^{-\mathrm iE_1t/\hbar}\bigl(c_1\psi_1 + c_2\,\mathrm e^{-\mathrm i(E_2 - E_1)t/\hbar}\psi_2\bigr)$.
+                  Der Vorfaktor ist eine globale Phase. Bis auf sie ist
+                  $\psi(t)$ gleich $\psi(0)$, wenn
+                  $\mathrm e^{-\mathrm i(E_2 - E_1)t/\hbar} = 1$ ist, also nach
+                  dem Kern des Homomorphismus zur Energiedifferenz. Kleinste
+                  Zeit:
+                  $T = h/(E_2 - E_1) = 4{,}136\cdot 10^{-15}\,\mathrm{eV\,s}/10{,}2\,\mathrm{eV} = 4{,}05\cdot 10^{-16}\,\mathrm s$.
+                  Das ist die Schwingungsdauer des Lichts, das beim Übergang
+                  ausgesandt wird (Lyman-α des Wasserstoffs, $122\,\mathrm{nm}$).</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <ol type="a">
+              <li>Zeige: $[a]$ ist genau dann eine Einheit in
+                $\mathbb Z/m\mathbb Z$, wenn $\mathrm{ggT}(a, m) = 1$ ist.
+                Hinweis: Zu teilerfremden $a, m$ gibt es ganze Zahlen $u, v$ mit
+                $ua + vm = 1$ (Lemma von Bézout).</li>
+              <li>Bestimme die Einheitengruppe
+                $(\mathbb Z/12\mathbb Z)^\times$ und ihre Verknüpfungstafel. Zu
+                welcher Gruppe aus Aufgabe 3 ist sie isomorph?</li>
+              <li>Folgere aus dem Satz von Lagrange: Für eine Primzahl $p$ und
+                $a$, das nicht durch $p$ teilbar ist, gilt
+                $a^{p-1} \equiv 1 \pmod p$. Prüfe das für $a = 2$, $p = 11$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Ist $\mathrm{ggT}(a, m) = 1$ und $ua + vm = 1$, so ist
+                  $[u][a] = [1 - vm] = [1]$, also $[a]$ eine Einheit. Ist dagegen
+                  $d = \mathrm{ggT}(a, m) \gt 1$, so ist $[m/d] \ne [0]$ und
+                  $[a][m/d] = [(a/d)\,m] = [0]$; $[a]$ ist ein Nullteiler (oder
+                  selbst null) und damit keine Einheit.</li>
+                <li>Zu 12 teilerfremd sind $1, 5, 7, 11$. Wegen
+                  $5^2 = 25$, $7^2 = 49$, $11^2 = 121$, alle $\equiv 1 \pmod{12}$,
+                  ist jedes Element sein eigenes Inverses; außerdem
+                  $5 \cdot 7 = 35 \equiv 11$, $5 \cdot 11 = 55 \equiv 7$,
+                  $7 \cdot 11 = 77 \equiv 5$. Die Tafel hat genau die Gestalt der
+                  Tafel von $\{E, P, T, PT\}$ mit $[1] \leftrightarrow E$,
+                  $[5] \leftrightarrow P$, $[7] \leftrightarrow T$,
+                  $[11] \leftrightarrow PT$: Es ist wieder die Kleinsche
+                  Vierergruppe.</li>
+                <li>$\mathbb F_p^\times$ hat $p - 1$ Elemente. Nach Lagrange gilt
+                  für jedes Element $[a]^{p-1} = [1]$, also
+                  $a^{p-1} \equiv 1 \pmod p$ (kleiner Satz von Fermat). Probe:
+                  $2^{10} = 1024 = 93 \cdot 11 + 1$.</li>
+              </ol>
+              <p><strong>Zum Nachdenken:</strong> Für große Primzahlen ist das
+                Potenzieren modulo $p$ schnell, das Umkehren aber schwer. Auf
+                dieser Einbahnstraße beruhen Verfahren, mit denen sich zwei
+                Rechner im Internet auf einen geheimen Schlüssel einigen.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

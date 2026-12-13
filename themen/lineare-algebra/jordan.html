@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Die Jordansche Normalform</title>
+  <meta name="description" content="Die Jordansche Normalform anschaulich und exakt: was eine Matrix ohne genug Eigenvektoren tut, Hauptvektoren und Ketten, Haupträume, Jordan-Blöcke, Abzählen über Kerndimensionen, Minimalpolynom, Matrixexponential mit dem Faktor t, mit aperiodischem Grenzfall, Resonanz und Zerfallsketten.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/jordan.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "A": "quadratische Matrix",
+    "S": "Matrix aus Haupt- und Eigenvektoren (Basiswechsel)",
+    "E": "Einheitsmatrix",
+    "E_2": "2×2-Einheitsmatrix",
+    "E_k": "k×k-Einheitsmatrix",
+    "F": "lineare Abbildung V → V (Endomorphismus)",
+    "G": "diagonalisierbarer Teil bzw. nilpotente Abbildung auf einem Hauptraum",
+    "H": "nilpotenter Teil der Jordan-Zerlegung",
+    "H_i": "i-ter Hauptraum",
+    "N": "nilpotente Matrix (Verschiebematrix)",
+    "N_k": "k×k-Verschiebematrix",
+    "J": "Jordan-Block",
+    "J_1": "erster Jordan-Block",
+    "J_k": "k-ter Jordan-Block",
+    "J_m": "m-ter Jordan-Block",
+    "J_ε": "gestörter Jordan-Block",
+    "P_i": "Projektion auf den i-ten Hauptraum",
+    "P_1": "Projektion auf den ersten Hauptraum",
+    "P_j": "Projektion auf den j-ten Hauptraum",
+    "P_m": "Projektion auf den letzten Hauptraum",
+    "V": "Vektorraum",
+    "K": "Körper der Skalare (meist ℝ oder ℂ)",
+    "v": "Eigenvektor",
+    "v_1": "Eigenvektor (Anfang der Kette)",
+    "v_2": "Hauptvektor bzw. zweiter Eigenvektor",
+    "v_k": "letzter Vektor der Kette",
+    "v_j": "j-ter Vektor der Kette",
+    "w": "Hauptvektor",
+    "a": "Startvektor einer Kette",
+    "x": "Vektor (Zustand des Systems)",
+    "x_0": "Anfangszustand",
+    "λ": "Eigenwert",
+    "λ_i": "i-ter Eigenwert",
+    "λ_1": "erster Eigenwert",
+    "λ_m": "m-ter Eigenwert",
+    "μ": "Eigenwert",
+    "ε": "kleine Störung",
+    "r_i": "algebraische Vielfachheit von λᵢ",
+    "d": "Länge des größten Jordan-Blocks",
+    "d_i": "Länge des größten Jordan-Blocks zu λᵢ",
+    "p_F": "charakteristisches Polynom von F",
+    "p_A": "charakteristisches Polynom von A",
+    "M_F": "Minimalpolynom von F",
+    "q_i": "Produkt der übrigen Linearfaktoren-Potenzen",
+    "q_1": "Produkt der Linearfaktoren-Potenzen ohne die zu λ₁",
+    "q_j": "Produkt der Linearfaktoren-Potenzen ohne die zu λⱼ",
+    "q_m": "Produkt der Linearfaktoren-Potenzen ohne die zu λₘ",
+    "a_i": "Polynom aus der Bézout-Gleichung",
+    "b_k": "Anzahl der Jordan-Blöcke der Länge mindestens k",
+    "b_k+1": "Anzahl der Jordan-Blöcke der Länge mindestens k + 1",
+    "b_1": "Anzahl aller Jordan-Blöcke zu λ",
+    "n": "Größe der Matrix (Dimension)",
+    "k": "Länge eines Blocks bzw. Exponent",
+    "j": "Index bzw. Exponent",
+    "i": "Index bzw. imaginäre Einheit",
+    "t": "Zeit bzw. Unbestimmte des Polynoms",
+    "e": "Eulersche Zahl",
+    "γ": "Abklingkonstante",
+    "ω": "Kreisfrequenz",
+    "ω_0": "Eigenkreisfrequenz ohne Dämpfung",
+    "c_0": "Koeffizient",
+    "c_1": "Konstante bzw. Koeffizient",
+    "c_2": "Konstante bzw. Koeffizient",
+    "c_k": "Koeffizient",
+    "π": "Kreiszahl",
+    "α": "Realteil eines komplexen Eigenwerts",
+    "β": "Imaginärteil eines komplexen Eigenwerts",
+    "C": "reeller 2×2-Block eines komplexen Eigenwertpaars",
+    "δ": "relative Abweichung von der Grenzdämpfung"
+  }
+  </script>
+</head>
+<body data-thema="jordan">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Die Jordansche Normalform</h1>
+        <p class="untertitel">Was eine Matrix tut, wenn ihr Eigenvektoren
+          fehlen: Aus fehlenden Richtungen werden Ketten, und in der Lösung
+          einer Bewegungsgleichung taucht ein Faktor $t$ auf, beim
+          aperiodischen Grenzfall genauso wie bei der Resonanz.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Der Zeiger eines Messgeräts soll nach einem Sprung der Messgröße
+            schnell auf dem neuen Wert stehen. Ist er zu schwach gedämpft,
+            schwingt er über den Wert hinaus und pendelt sich erst langsam ein;
+            ist er zu stark gedämpft, kriecht er heran. Am schnellsten ohne
+            Überschwingen geht es genau dazwischen, im
+            <strong>aperiodischen Grenzfall</strong> (Abb. 1). Dort hat die
+            Bewegung eine merkwürdige Form: Die Abweichung vom Zielwert ist
+            $(1 + \gamma t)\,\mathrm e^{-\gamma t}$, also eine Exponentialfunktion
+            mal einem Faktor, der mit der Zeit wächst. Mit den Methoden der
+            Seite <a href="eigenwerte.html">Eigenwerte und
+            Diagonalisierung</a> bekommt man immer nur reine
+            Exponentialfunktionen. Der Faktor $t$ zeigt an, dass der zugehörigen
+            Matrix ein Eigenvektor fehlt. Was man dann tun kann, sagt die
+            Jordansche Normalform.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 290" role="img" aria-label="Diagramm: Abweichung eines Zeigers vom Zielwert über der Zeit für drei Dämpfungen. Die schwach gedämpfte Kurve schwingt unter null und wieder zurück, die stark gedämpfte fällt langsam ab, die Kurve des Grenzfalls fällt am schnellsten ohne Überschwingen auf null.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb1-blau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb1-kupfer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="110.6" y1="260" x2="110.6" y2="30"/>
+<text class="klein" x="110.6" y="207" text-anchor="middle">1</text>
+<line class="gitter" x1="161.2" y1="260" x2="161.2" y2="30"/>
+<text class="klein" x="161.2" y="207" text-anchor="middle">2</text>
+<line class="gitter" x1="211.9" y1="260" x2="211.9" y2="30"/>
+<text class="klein" x="211.9" y="207" text-anchor="middle">3</text>
+<line class="gitter" x1="262.5" y1="260" x2="262.5" y2="30"/>
+<text class="klein" x="262.5" y="207" text-anchor="middle">4</text>
+<line class="gitter" x1="313.1" y1="260" x2="313.1" y2="30"/>
+<text class="klein" x="313.1" y="207" text-anchor="middle">5</text>
+<line class="gitter" x1="363.8" y1="260" x2="363.8" y2="30"/>
+<text class="klein" x="363.8" y="207" text-anchor="middle">6</text>
+<line class="gitter" x1="414.4" y1="260" x2="414.4" y2="30"/>
+<text class="klein" x="414.4" y="207" text-anchor="middle">7</text>
+<line class="gitter" x1="465" y1="260" x2="465" y2="30"/>
+<text class="klein" x="465" y="207" text-anchor="middle">8</text>
+<line class="gitter" x1="60" y1="252.3" x2="465" y2="252.3"/>
+<text class="klein" x="52" y="256.3" text-anchor="end">−0,4</text>
+<line class="gitter" x1="60" y1="114.3" x2="465" y2="114.3"/>
+<text class="klein" x="52" y="118.3" text-anchor="end">0,5</text>
+<line class="gitter" x1="60" y1="37.7" x2="465" y2="37.7"/>
+<text class="klein" x="52" y="41.7" text-anchor="end">1</text>
+<text class="klein" x="52" y="195" text-anchor="end">0</text>
+<line class="achse" x1="60" y1="191" x2="479" y2="191" marker-end="url(#pfeil-abb1)"/>
+<line class="achse" x1="60" y1="260" x2="60" y2="16" marker-end="url(#pfeil-abb1)"/>
+<text class="klein" x="483" y="195">ω₀t</text>
+<text class="klein" x="68" y="26">u / u₀</text>
+<polyline class="kurve schwach" fill="none" points="60,37.7 63.4,38 66.8,39 70.1,40.6 73.5,42.9 76.9,45.7 80.2,49 88.7,59.5 97.1,72.7 105.6,88 119.1,115.3 134.2,147.9 149.4,179.5 161.2,201.8 168,213.3 178.1,228.3 183.2,234.8 188.2,240.5 195,246.9 200.1,250.9 205.1,254 210.2,256.4 213.6,257.6 218.6,258.7 222,259.1 228.8,258.9 233.8,258 240.6,255.8 245.6,253.6 252.4,249.8 260.8,244 272.6,234.4 282.8,225.2 311.4,198.1 328.3,184 340.1,175.8 350.2,170.1 360.4,165.7 368.8,163.1 377.2,161.5 387.4,160.7 395.8,161 407.6,162.7 416.1,164.7 429.6,169 439.7,172.8 465,183.4"/>
+<polyline class="kurve blau" fill="none" points="60,37.7 64,38.1 70.1,40 78.2,44.1 84.3,47.7 104.5,61 126.8,75.1 143,84.6 167.3,97.4 183.5,105.1 207.8,115.5 224,121.7 240.2,127.4 254.4,132 274.6,138 294.9,143.4 317.2,148.7 345.5,154.6 369.8,159 408.3,164.9 434.6,168.3 465,171.6"/>
+<polyline class="kurve kupfer" fill="none" points="60,37.7 64,38.1 66.1,38.7 72.2,41.4 76.2,44 82.3,48.8 90.4,56.4 98.5,64.8 126.8,96 136.9,106.5 151.1,120 159.2,127.1 167.3,133.6 179.5,142.4 193.7,151.2 201.8,155.6 211.9,160.5 228.1,167.1 248.3,173.5 262.5,177 284.8,181.2 307,184.2 337.4,186.9 373.9,188.8 418.4,190 465,190.5"/>
+<text class="klein halo" x="219.5" y="246.2" text-anchor="middle">schwach gedämpft</text>
+<text class="blau halo" x="323.2" y="135.8" text-anchor="start">stark gedämpft, γ = 2ω₀</text>
+<text class="kupfer halo" x="227.1" y="161.9" text-anchor="start">Grenzfall</text>
+</svg>
+<figcaption>Abb. 1: Abweichung eines Zeigers vom Zielwert, wenn er
+              aus der Ruhe losläuft, für drei Dämpfungen. Schwach gedämpft
+              (grau) schwingt er über, stark gedämpft (blau) kriecht er heran.
+              Im Grenzfall $\gamma = \omega_0$ (rot) ist er am schnellsten in Ruhe, und die Kurve
+              ist $(1 + \omega_0 t)\,\mathrm e^{-\omega_0 t}$.</figcaption>
+          </figure>
+
+          <h2 id="fehlen">Wenn Eigenvektoren fehlen</h2>
+
+          <p>Diagonalisieren heißt, ein Koordinatensystem aus Eigenvektoren zu
+            finden. Das gelingt nicht immer. Schiebst du einen Stapel Karten
+            schräg, so bleibt nur die waagrechte Richtung, wie sie war; jede
+            andere Richtung wird gekippt. Diese Scherung hat den Eigenwert $1$
+            doppelt, aber nur eine einzige Eigenrichtung. Für ein
+            Koordinatensystem der Ebene braucht man zwei.</p>
+
+          <p>Wohin verschwindet die zweite Richtung? Ändert man die Matrix ein
+            wenig, sodass die beiden Eigenwerte um $\varepsilon$ auseinander
+            liegen, gibt es wieder zwei Eigenrichtungen. Je kleiner
+            $\varepsilon$ wird, desto enger liegen sie beieinander, und bei
+            $\varepsilon = 0$ fallen sie zusammen. Ein Vektor, der quer dazu
+            liegt, lässt sich dann nur noch aus zwei riesigen, fast
+            entgegengesetzten Stücken zusammensetzen. Probier es aus.</p>
+
+          <figure class="interaktiv" data-modell="verschmelzen">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Die Matrix hat die Eigenwerte $1$ und $1 + \varepsilon$,
+              ihre Eigenrichtungen sind blau und rot. Der schwarze Startvektor
+              $x_0$ wird aus Stücken längs dieser Richtungen zusammengesetzt
+              (dünne Pfeile). Schiebe $\varepsilon$ gegen null: Die Stücke
+              wachsen über das Bild hinaus und heben sich fast auf. Bei
+              $\varepsilon = 0$ bleibt eine Eigenrichtung übrig.</figcaption>
+          </figure>
+
+          <p>Genau dieser Grenzübergang erzeugt den Faktor $t$. Jedes der
+            beiden riesigen Stücke entwickelt sich mit seiner eigenen
+            Exponentialfunktion, $\mathrm e^{\lambda t}$ und
+            $\mathrm e^{(\lambda + \varepsilon) t}$. Ihre Differenz geteilt durch
+            $\varepsilon$ ist ein Differenzenquotient, und für
+            $\varepsilon \to 0$ wird daraus die Ableitung von
+            $\mathrm e^{\lambda t}$ nach $\lambda$, nämlich
+            $t\,\mathrm e^{\lambda t}$.</p>
+
+          <h2 id="ketten">Ketten statt Eigenvektoren</h2>
+
+          <p>An die Stelle der fehlenden Eigenvektoren treten
+            <strong>Hauptvektoren</strong>. Ein Eigenvektor $v$ wird von
+            $A - \lambda E$ auf null geschickt. Ein Hauptvektor $w$ wird von
+            $A - \lambda E$ auf den Eigenvektor $v$ geschickt, erst ein zweiter
+            Schritt führt auf null. So entsteht eine Kette wie eine Reihe
+            Dominosteine: Jeder Stoß mit $A - \lambda E$ wirft einen Vektor der
+            Kette auf seinen Vorgänger, und der erste fällt auf null. In der
+            Basis aus einer solchen Kette ist die Matrix fast diagonal. Auf der
+            Diagonale steht $\lambda$, direkt darüber stehen Einsen, die den
+            Stoß zum Vorgänger festhalten. Diese Form heißt
+            <strong>Jordan-Block</strong>.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ (A - \lambda E)\,w = v, \qquad (A - \lambda E)\,v = 0 $$
+              <p><strong>Kette aus Hauptvektor und Eigenvektor.</strong> Ein
+                Schritt mit $A - \lambda E$ führt vom Hauptvektor $w$ zum
+                Eigenvektor $v$, der nächste auf null.</p>
+            </div>
+            <div class="formel-zeile">
+              $$ J = \begin{pmatrix} \lambda & 1 & & \\ & \lambda & \ddots & \\ & & \ddots & 1 \\ & & & \lambda \end{pmatrix} $$
+              <p><strong>Jordan-Block.</strong> So sieht die Matrix in der Basis
+                einer Kette aus: der Eigenwert auf der Diagonale, Einsen direkt
+                darüber, sonst Nullen.</p>
+            </div>
+          </div>
+
+          <h2 id="normalform">Jede Matrix hat eine Jordanform</h2>
+
+          <p>Der Hauptsatz dieser Seite sagt: Rechnet man mit komplexen
+            Zahlen, so findet man für jede quadratische Matrix eine Basis aus
+            solchen Ketten. In dieser Basis besteht die Matrix aus
+            Jordan-Blöcken entlang der Diagonale und sonst aus Nullen. Die
+            Blöcke sind bis auf ihre Reihenfolge eindeutig. Zu einem Eigenwert
+            gibt es so viele Blöcke, wie es unabhängige Eigenvektoren gibt,
+            denn jede Kette beginnt mit genau einem. Zusammen sind die Blöcke so
+            groß, wie oft der Eigenwert als Nullstelle des charakteristischen
+            Polynoms vorkommt. Eine diagonalisierbare Matrix ist der
+            Sonderfall, in dem alle Blöcke die Größe $1$ haben.</p>
+
+          <p>Damit hat man einen vollständigen Steckbrief: Zwei Matrizen
+            beschreiben genau dann dieselbe Abbildung in anderen Koordinaten,
+            wenn sie dieselben Jordan-Blöcke haben.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ S^{-1} A S = \begin{pmatrix} J_1 & & \\ & \ddots & \\ & & J_m \end{pmatrix} $$
+              <p><strong>Jordansche Normalform.</strong> In den Spalten von $S$
+                stehen die Ketten aus Eigen- und Hauptvektoren; die Matrix
+                zerfällt in Jordan-Blöcke.</p>
+            </div>
+          </div>
+
+          <h2 id="zeit">Woher das t kommt</h2>
+
+          <p>Ein Jordan-Block ist die Summe aus $\lambda$ mal der
+            Einheitsmatrix und einem Teil $N$ mit den Einsen. Dieser Teil
+            verschiebt nur entlang der Kette, und nach so vielen Schritten,
+            wie die Kette lang ist, bleibt nichts mehr übrig. Deshalb bricht die
+            Exponentialreihe für $N$ nach wenigen Gliedern ab, und
+            $\mathrm e^{Jt}$ ist $\mathrm e^{\lambda t}$ mal einem Polynom in
+            $t$. Das einfachste Beispiel kennst du aus der Mechanik: Ein freies
+            Teilchen mit $\ddot x = 0$ hat als System für Ort und
+            Geschwindigkeit einen Jordan-Block zum Eigenwert $0$. Die Lösung
+            $x_0 + v_0 t$ ist genau dieses Polynom, mit
+            $\mathrm e^{0 \cdot t} = 1$ davor.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \exp\left[\begin{pmatrix} \lambda & 1 \\ 0 & \lambda \end{pmatrix} t\right] = \mathrm e^{\lambda t} \begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix} $$
+              <p><strong>Exponential eines Jordan-Blocks.</strong> Neben der
+                Exponentialfunktion steht ein Faktor $t$; bei längeren Ketten
+                kommen $t^2$, $t^3$ und so weiter hinzu.</p>
+            </div>
+          </div>
+
+          <p>Eine Grenze hat das Ganze. Jordan-Blöcke sind empfindlich: Ändert
+            man eine Matrix um einen winzigen Betrag, trennen sich die
+            gleichen Eigenwerte fast immer, und die Matrix wird
+            diagonalisierbar. In Messdaten oder bei Rechnungen mit Rundung
+            sieht man echte Jordan-Blöcke deshalb kaum. In der Physik treten sie
+            trotzdem auf, wenn ein Parameter genau eingestellt ist: beim
+            Grenzfall der Dämpfung, bei Resonanz ohne Dämpfung oder bei zwei
+            gleich schnellen Zerfällen hintereinander.</p>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Aperiodischer Grenzfall:</strong> Bei
+                $\gamma = \omega_0$ ist die Matrix des gedämpften Oszillators
+                ein Jordan-Block, daher die Lösung
+                $(c_1 + c_2 t)\,\mathrm e^{-\gamma t}$
+                (<a href="../schwingungen-wellen/erzwungene-schwingung.html#gedaempft">gedämpfte
+                Schwingung</a>, Beispiel 1).</li>
+              <li><strong>Resonanz:</strong> Treibt man einen ungedämpften
+                Oszillator mit seiner Eigenfrequenz an, wächst die Amplitude
+                linear mit $t$
+                (<a href="../schwingungen-wellen/erzwungene-schwingung.html#resonanz">Amplitudenresonanz</a>,
+                Aufgabe 4).</li>
+              <li><strong>Zerfallsketten:</strong> Zerfallen Mutter und Tochter
+                gleich schnell, steht in der Lösung $t\,\mathrm e^{-\lambda t}$
+                (<a href="../kernphysik/radioaktiver-zerfall.html#zerfallsketten">Zerfallsketten</a>,
+                Beispiel 3).</li>
+              <li><strong>Stabilität:</strong> Ein Gleichgewicht mit Eigenwerten
+                auf der imaginären Achse ist nur stabil, wenn dort keine
+                Jordan-Blöcke der Länge $2$ oder mehr sitzen
+                (<a href="../mechanik/hamilton.html#fixpunkte">Fixpunkte</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Merke</span>
+            <ul>
+              <li>Hat eine Matrix zu wenige Eigenvektoren, ergänzt man sie zu
+                Ketten aus Hauptvektoren: $A - \lambda E$ führt jeden Vektor der
+                Kette zu seinem Vorgänger.</li>
+              <li>In einer Basis aus Ketten besteht jede komplexe Matrix aus
+                Jordan-Blöcken, eindeutig bis auf die Reihenfolge.</li>
+              <li>Ein Block der Länge $k$ bringt in Lösungen von
+                $\dot x = Ax$ die Faktoren $t, \dots, t^{k-1}$ vor
+                $\mathrm e^{\lambda t}$.</li>
+              <li>Jordan-Blöcke entstehen, wenn Eigenwerte und Eigenrichtungen
+                zusammenfallen, in der Physik bei genau eingestellten
+                Parametern.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>$K$ ist ein Körper, $V$ ein $K$-Vektorraum der Dimension
+            $1 \le n \lt \infty$ und $F: V \to V$ linear. Wir setzen voraus,
+            dass das charakteristische Polynom in Linearfaktoren zerfällt,
+            $$ p_F(t) = (t - \lambda_1)^{r_1} \cdots (t - \lambda_m)^{r_m} $$
+            mit paarweise verschiedenen $\lambda_i$. Über $K = \mathbb C$ ist
+            das nach dem Fundamentalsatz der Algebra immer der Fall. Nach dem
+            Satz über die
+            <a href="eigenwerte.html#diagonalisieren">Vielfachheiten</a> ist
+            $F$ genau dann diagonalisierbar, wenn zusätzlich jeder Eigenraum
+            die Dimension $r_i$ hat. Diese Seite behandelt den allgemeinen
+            Fall.</p>
+
+          <h2 id="nilpotent">Nilpotente Abbildungen</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>$F$ heißt <strong>nilpotent</strong>, wenn $F^k = 0$ für ein
+              $k \ge 1$.</p>
+          </div>
+
+          <p>Ist $F$ nilpotent und $F(v) = \lambda v$ mit $v \ne 0$, so ist
+            $0 = F^k(v) = \lambda^k v$, also $\lambda = 0$. Über $\mathbb C$
+            folgt daraus $p_F(t) = t^n$; das gilt aber über jedem Körper, wie
+            man durch Induktion mit einer Blockdreiecksform zeigt. Nach
+            <a href="eigenwerte.html#cayley-hamilton">Cayley-Hamilton</a> ist
+            dann sogar $F^n = 0$. Das Standardbeispiel ist die
+            <strong>Verschiebematrix</strong>
+            $$ N_k = \begin{pmatrix} 0 & 1 & & \\ & 0 & \ddots & \\ & & \ddots & 1 \\ & & & 0 \end{pmatrix} \in K^{k \times k}, $$
+            also $N_k e_1 = 0$ und $N_k e_j = e_{j-1}$.
+            Sie schiebt jeden Basisvektor um eine Stelle nach vorn; nach $k$
+            Schritten ist alles verschwunden, $N_k^k = 0$, aber
+            $N_k^{k-1} \ne 0$. Ein Jordan-Block ist $J = \lambda E_k + N_k$.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: die Ableitung als Verschiebung</span>
+            <p>Auf dem Raum der Polynome $c_0 + c_1 t + c_2 \tfrac{t^2}{2}$
+              wirkt die Ableitung $\tfrac{\mathrm d}{\mathrm dt}$ in der Basis
+              $(1, t, \tfrac{t^2}{2})$ genau wie $N_3$: Sie macht aus
+              $\tfrac{t^2}{2}$ ein $t$, aus $t$ eine $1$ und aus $1$ eine $0$.
+              Ort, Geschwindigkeit und Beschleunigung einer
+              <a href="../mechanik/bewegung-1d.html">gleichmäßig beschleunigten
+              Bewegung</a> bilden so eine Kette der Länge $3$ (Aufgabe 2).</p>
+          </div>
+
+          <h2 id="hauptraeume">Haupträume</h2>
+
+          <p>Für einen Eigenwert $\lambda$ wird die Folge der Kerne
+            $$ \operatorname{Ker}(F - \lambda\,\mathrm{id}) \subseteq \operatorname{Ker}(F - \lambda\,\mathrm{id})^2 \subseteq \cdots $$
+            immer größer, bis sie in endlicher Dimension stehen bleibt. Der
+            erste Raum ist der Eigenraum, die späteren enthalten die
+            Hauptvektoren.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition und Satz (Hauptraumzerlegung)</span>
+            <p>Der <strong>Hauptraum</strong> (verallgemeinerte Eigenraum) zu
+              $\lambda_i$ ist
+              $$ H_i = \operatorname{Ker}(F - \lambda_i\,\mathrm{id})^{r_i} . $$
+              Es gilt $V = H_1 \oplus \dots \oplus H_m$, jedes $H_i$ ist
+              $F$-invariant, $\dim H_i = r_i$, und auf $H_i$ ist
+              $F - \lambda_i\,\mathrm{id}$ nilpotent.</p>
+          </div>
+
+          <p>Der Beweis kommt mit Polynomen aus.
+            Setze $q_i(t) = p_F(t) / (t - \lambda_i)^{r_i}$, das Produkt der
+            übrigen Faktoren.</p>
+          <ol class="herleitung">
+            <li>Die Polynome $q_1, \dots, q_m$ haben keine gemeinsame
+              Nullstelle, sind also teilerfremd. Nach dem Lemma von Bézout
+              (euklidischer Algorithmus) gibt es Polynome $a_i$ mit
+              $$ a_1(t)\,q_1(t) + \dots + a_m(t)\,q_m(t) = 1 . $$</li>
+            <li>Setze $F$ ein und nenne $P_i = a_i(F)\,q_i(F)$. Dann ist
+              $$ P_1 + \dots + P_m = \mathrm{id}_V , $$
+              jeder Vektor zerfällt also in Stücke $v = P_1 v + \dots + P_m v$.</li>
+            <li>Jedes Stück liegt im passenden Hauptraum, denn mit
+              <a href="eigenwerte.html#cayley-hamilton">Cayley-Hamilton</a> gilt
+              $$ (F - \lambda_i\,\mathrm{id})^{r_i} P_i = a_i(F)\, p_F(F) = 0 . $$</li>
+            <li>Für $j \ne i$ enthält $q_j$ den Faktor $(t - \lambda_i)^{r_i}$,
+              also ist $P_j = 0$ auf $H_i$, und aus Schritt 2 wird dort
+              $P_i = \mathrm{id}$. Damit ist die Zerlegung eindeutig, die
+              Summe direkt, und die $P_i$ sind die Projektionen auf die
+              Haupträume. Als Polynome in $F$ vertauschen sie mit $F$, also
+              ist jedes $H_i$ invariant.</li>
+          </ol>
+
+          <p>Auf $H_i$ hat $F$ nur den Eigenwert $\lambda_i$; das
+            charakteristische Polynom von $F|_{H_i}$ ist deshalb eine Potenz
+            von $t - \lambda_i$, und weil die Grade sich zu $n$ addieren, ist
+            $\dim H_i = r_i$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Jordan-Chevalley-Zerlegung)</span>
+            <p>Zerfällt $p_F$ in Linearfaktoren, so gibt es genau ein Paar
+              $G, H \in \operatorname{End}(V)$ mit
+              $$ \begin{gathered} F = G + H, \qquad G H = H G, \\ G \text{ diagonalisierbar}, \qquad H \text{ nilpotent} . \end{gathered} $$
+              Es ist $G = \lambda_1 P_1 + \dots + \lambda_m P_m$ und
+              $H = F - G$.</p>
+          </div>
+
+          <p>Existenz: $G$ ist auf jedem $H_i$ das $\lambda_i$-Fache der
+            Identität, also diagonalisierbar. $H$ ist auf $H_i$ gleich
+            $F - \lambda_i\,\mathrm{id}$ und dort nilpotent. Beide sind
+            Polynome in $F$ und vertauschen. Die Eindeutigkeit beweisen wir
+            hier nicht.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Abklingen mal Polynom</span>
+            <p>Weil $G$ und $H$ vertauschen, gilt
+              $\mathrm e^{Ft} = \mathrm e^{Gt}\,\mathrm e^{Ht}$. Der erste Faktor
+              enthält die Exponentialfunktionen $\mathrm e^{\lambda_i t}$, also
+              Abklingen und Schwingen; der zweite ist ein Polynom in $t$, weil
+              die Reihe für nilpotentes $H$ abbricht. Jede Lösung eines
+              linearen Systems mit konstanten Koeffizienten ist deshalb eine
+              Summe von Termen $t^j\,\mathrm e^{\lambda_i t}$ (Beispiel 2).</p>
+          </div>
+
+          <h2 id="ketten-zaehlen">Ketten und ihre Längen</h2>
+
+          <p>Es bleibt, eine nilpotente Abbildung $G$ auf einem Hauptraum zu
+            verstehen; dort ist $G = F - \lambda\,\mathrm{id}$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition und Satz (Ketten)</span>
+            <p>Für $a \in V$ heißt
+              $\operatorname{span}(a, G a, G^2 a, \dots)$ der von $a$ erzeugte
+              <strong>zyklische Unterraum</strong>. Ist $G^{k}a = 0$, aber
+              $G^{k-1}a \ne 0$, so sind
+              $$ v_1 = G^{k-1}a, \quad v_2 = G^{k-2}a, \quad \dots, \quad v_k = a $$
+              linear unabhängig, und $G$ hat in dieser Basis die Matrix $N_k$.
+              Jeder Raum mit nilpotentem $G$ ist eine direkte Summe solcher
+              zyklischen Unterräume, und die Anzahl und die Längen der Ketten
+              sind eindeutig.</p>
+          </div>
+
+          <p>Die Unabhängigkeit sieht man so: Aus
+            $c_1 v_1 + \dots + c_k v_k = 0$ folgt nach Anwenden von $G^{k-1}$
+            nur noch $c_k G^{k-1}a = 0$, also $c_k = 0$; dann $G^{k-2}$
+            anwenden, und so weiter. Die Matrix liest man aus
+            $G v_1 = 0$ und $G v_j = v_{j-1}$ ab. Mit $v_1$ als Eigenvektor
+            und $v_2, \dots, v_k$ als Hauptvektoren ist das die Kette von der
+            Seite „Verstehen“.</p>
+
+          <p>Wie viele Ketten welcher Länge es gibt, sagen die Dimensionen der
+            Kerne. Ordnet man die Vektoren aller Ketten in einem
+            Punktdiagramm an (Abb. 2), so liegt $\operatorname{Ker} G^k$
+            genau in den untersten $k$ Zeilen. Jede Kette der Länge mindestens
+            $k$ trägt zur $k$-ten Zeile genau einen Punkt bei.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 270" role="img" aria-label="Punktdiagramm: drei Spalten von Punkten mit drei, zwei und einem Punkt. Pfeile G führen in jeder Spalte von oben nach unten, die untersten Punkte gehen auf null. Rechts stehen die Kerndimensionen drei, fünf und sechs.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2-blau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2-kupfer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="70" y1="220" x2="470" y2="220"/>
+<line class="gitter" x1="70" y1="160" x2="470" y2="160"/>
+<circle class="punkt blau" cx="110" cy="190" r="7"/>
+<circle class="punkt kupfer" cx="110" cy="130" r="7"/>
+<line class="achse" x1="110" y1="140" x2="110" y2="179" marker-end="url(#pfeil-abb2)"/>
+<circle class="punkt kupfer" cx="110" cy="70" r="7"/>
+<line class="achse" x1="110" y1="80" x2="110" y2="119" marker-end="url(#pfeil-abb2)"/>
+<line class="achse" x1="110" y1="200" x2="110" y2="238" marker-end="url(#pfeil-abb2)"/>
+<text class="klein" x="110" y="254" text-anchor="middle">0</text>
+<circle class="punkt blau" cx="190" cy="190" r="7"/>
+<circle class="punkt kupfer" cx="190" cy="130" r="7"/>
+<line class="achse" x1="190" y1="140" x2="190" y2="179" marker-end="url(#pfeil-abb2)"/>
+<line class="achse" x1="190" y1="200" x2="190" y2="238" marker-end="url(#pfeil-abb2)"/>
+<text class="klein" x="190" y="254" text-anchor="middle">0</text>
+<circle class="punkt blau" cx="270" cy="190" r="7"/>
+<line class="achse" x1="270" y1="200" x2="270" y2="238" marker-end="url(#pfeil-abb2)"/>
+<text class="klein" x="270" y="254" text-anchor="middle">0</text>
+<text class="klein" x="94" y="104" text-anchor="end">G</text>
+<text class="klein" x="94" y="164" text-anchor="end">G</text>
+<text class="klein" x="94" y="218" text-anchor="end">G</text>
+<text class="klein halo" x="123" y="74">a</text>
+<text class="klein halo" x="123" y="134">Ga</text>
+<text class="klein halo" x="123" y="194">G²a</text>
+<text class="klein" x="190" y="40" text-anchor="middle">Länge 2</text>
+<text class="klein" x="110" y="40" text-anchor="middle">Länge 3</text>
+<text class="klein" x="270" y="40" text-anchor="middle">Länge 1</text>
+<text class="blau" x="320" y="194">Eigenvektoren: dim Ker G = 3</text>
+<text class="klein" x="320" y="134">dim Ker G² = 5</text>
+<text class="klein" x="320" y="74">dim Ker G³ = 6</text>
+</svg>
+<figcaption>Abb. 2: Drei Ketten der Längen $3$, $2$ und $1$ für eine
+              nilpotente Abbildung $G$ auf einem sechsdimensionalen Raum. Jede
+              Spalte ist eine Kette, $G$ schiebt jeden Punkt eine Zeile nach
+              unten, die unterste Zeile (Eigenvektoren) geht auf null. Die
+              untersten $k$ Zeilen spannen $\operatorname{Ker} G^k$ auf, mit
+              den Dimensionen $3$, $5$, $6$.</figcaption>
+          </figure>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Blöcke abzählen)</span>
+            <p>Die Anzahl $b_k$ der Jordan-Blöcke zum Eigenwert $\lambda$ mit
+              Länge mindestens $k$ ist
+              $$ \begin{aligned} b_k = {} & \dim \operatorname{Ker}(F - \lambda\,\mathrm{id})^k \\ & - \dim \operatorname{Ker}(F - \lambda\,\mathrm{id})^{k-1} , \end{aligned} $$
+              die Anzahl der Blöcke mit Länge genau $k$ ist $b_k - b_{k+1}$.
+              Insbesondere ist die Zahl aller Blöcke zu $\lambda$ die
+              geometrische Vielfachheit $b_1 = \dim \operatorname{Eig}(F, \lambda)$.</p>
+          </div>
+
+          <p>Da die rechte Seite nur von $F$ abhängt und nicht von der
+            gewählten Basis, folgt daraus auch die Eindeutigkeit der
+            Blocklängen.</p>
+
+          <h2 id="satz">Der Satz über die Normalform</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Jordansche Normalform)</span>
+            <p>Zerfällt $p_F$ in Linearfaktoren, so gibt es eine Basis von $V$,
+              in der $F$ die Matrix
+              $$ \begin{gathered} \begin{pmatrix} J_1 & & \\ & \ddots & \\ & & J_k \end{pmatrix}, \\ J_j = \begin{pmatrix} \mu_j & 1 & & \\ & \mu_j & \ddots & \\ & & \ddots & 1 \\ & & & \mu_j \end{pmatrix} \end{gathered} $$
+              hat, mit Eigenwerten $\mu_j \in \{\lambda_1, \dots, \lambda_m\}$.
+              Die Blöcke sind bis auf die Reihenfolge eindeutig bestimmt. In
+              Matrixform: Zu jedem $A \in \mathbb C^{n \times n}$ gibt es ein
+              invertierbares $S$, sodass $S^{-1}AS$ diese Gestalt hat.</p>
+          </div>
+
+          <p>Beweis aus den Bausteinen: Die Hauptraumzerlegung zerlegt $V$ in
+            invariante Teile, auf jedem $H_i$ ist
+            $G_i = (F - \lambda_i\,\mathrm{id})|_{H_i}$ nilpotent, $H_i$
+            zerfällt in Ketten für $G_i$, und auf jeder Kette ist
+            $F = \lambda_i\,\mathrm{id} + G_i$ ein Jordan-Block. Die
+            Eindeutigkeit folgt aus der Abzählformel.</p>
+
+          <p>Folgerungen:</p>
+          <ul>
+            <li>Zu $\lambda_i$ gehören $\dim \operatorname{Eig}(F, \lambda_i)$
+              Blöcke mit zusammen $r_i$ Zeilen.</li>
+            <li>Zwei Matrizen über $\mathbb C$ sind genau dann ähnlich, wenn sie
+              dieselbe Jordanform haben. Das charakteristische Polynom und die
+              Dimensionen der Eigenräume reichen ab $n = 4$ nicht mehr aus
+              (Aufgabe 1).</li>
+            <li>Ist $d_i$ die Länge des größten Blocks zu $\lambda_i$, so ist das
+              <a href="eigenwerte.html#cayley-hamilton">Minimalpolynom</a>
+              $$ M_F(t) = (t - \lambda_1)^{d_1} \cdots (t - \lambda_m)^{d_m} , $$
+              denn $(J - \lambda E)^d = N^d$ verschwindet genau ab $d$ gleich
+              der Blocklänge. Insbesondere ist $F$ genau dann diagonalisierbar,
+              wenn $M_F$ nur einfache Nullstellen hat.</li>
+          </ul>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: wo Jordan-Blöcke nicht vorkommen</span>
+            <p>Hermitesche Matrizen, also alle Observablen der Quantenmechanik,
+              haben nur Blöcke der Länge $1$; das garantiert der
+              <a href="spektralsatz.html#spektralsatz">Spektralsatz</a>.
+              Jordan-Blöcke tauchen erst in Systemen mit Gewinn und Verlust auf,
+              etwa bei gekoppelten Lichtleitern, von denen einer verstärkt und
+              einer dämpft. Dort heißen die Parameterwerte, an denen zwei
+              Eigenwerte samt Eigenvektoren zusammenfallen,
+              <em>Exceptional Points</em>.</p>
+          </div>
+
+          <h2 id="verfahren">Die Normalform ausrechnen</h2>
+
+          <p>Für eine konkrete Matrix $A$ geht man so vor (Beispiel 2,
+            Aufgabe 3):</p>
+          <ol class="herleitung">
+            <li>Charakteristisches Polynom aufstellen und in Linearfaktoren
+              zerlegen; das liefert die $\lambda_i$ und ihre Vielfachheiten
+              $r_i$.
+              $$ \begin{aligned} p_A(t) &= \det(tE - A) \\ &= (t - \lambda_1)^{r_1} \cdots (t - \lambda_m)^{r_m} \end{aligned} $$</li>
+            <li>Für jeden Eigenwert die Kerndimensionen von
+              $(A - \lambda_i E)^k$ für $k = 1, 2, \dots$ bestimmen, bis $r_i$
+              erreicht ist. Mit der Abzählformel ergeben sich die Blocklängen,
+              damit steht die Normalform schon fest.
+              $$ \dim \operatorname{Ker}(A - \lambda_i E)^k = n - \operatorname{rk}(A - \lambda_i E)^k $$</li>
+            <li>Für die Basis: Ist $d$ die größte Blocklänge, wähle Vektoren
+              $a$ in $\operatorname{Ker}(A - \lambda_i E)^d$, die nicht in
+              $\operatorname{Ker}(A - \lambda_i E)^{d-1}$ liegen (so viele,
+              wie es Blöcke der Länge $d$ gibt), und bilde ihre Ketten
+              $$ (A - \lambda_i E)^{d-1}a, \; \dots, \; (A - \lambda_i E)a, \; a . $$</li>
+            <li>Ergänze mit kürzeren Ketten, deren Startvektoren unabhängig von
+              allem schon Gewählten sind, bis der Hauptraum gefüllt ist. Die
+              Ketten aller Eigenwerte nebeneinander als Spalten ergeben $S$,
+              und zur Probe rechnet man $AS = SJ$ nach.</li>
+          </ol>
+
+          <h2 id="exponential">Potenzen und Exponential eines Jordan-Blocks</h2>
+
+          <p>Weil $\lambda E_k$ mit $N_k$ vertauscht, gilt der binomische
+            Lehrsatz, und weil $N_k^k = 0$, bricht jede Reihe nach $k$ Gliedern
+            ab.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Funktionen eines Jordan-Blocks)</span>
+            <p>Für $J = \lambda E_k + N_k$ gilt
+              $$ J^n = \sum_{j=0}^{k-1} \binom{n}{j} \lambda^{n-j} N_k^j, \qquad \mathrm e^{Jt} = \mathrm e^{\lambda t} \sum_{j=0}^{k-1} \frac{t^j}{j!}\, N_k^j . $$
+              Ausgeschrieben für $k = 3$:
+              $$ \mathrm e^{Jt} = \mathrm e^{\lambda t} \begin{pmatrix} 1 & t & t^2/2 \\ 0 & 1 & t \\ 0 & 0 & 1 \end{pmatrix} . $$</p>
+          </div>
+
+          <p>Für $\dot x = Ax$ mit $A = SJS^{-1}$ ist die Lösung
+            $x(t) = S\,\mathrm e^{Jt} S^{-1} x_0$. Daraus folgt sofort ein
+            Kriterium für Stabilität.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Folgerung (Stabilität)</span>
+            <p>Alle Lösungen von $\dot x = Ax$ bleiben genau dann beschränkt,
+              wenn alle Eigenwerte $\operatorname{Re}\lambda \le 0$ haben und
+              die Eigenwerte mit $\operatorname{Re}\lambda = 0$ nur Blöcke der
+              Länge $1$ haben. Alle Lösungen gehen genau dann gegen null, wenn
+              alle $\operatorname{Re}\lambda \lt 0$.</p>
+          </div>
+
+          <p>Bei $\operatorname{Re}\lambda \lt 0$ gewinnt die Exponentialfunktion
+            gegen jedes Polynom. Bei $\operatorname{Re}\lambda = 0$ ist
+            $|\mathrm e^{\lambda t}| = 1$, und schon ein Faktor $t$ lässt die
+            Lösung über alle Grenzen wachsen.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Grenzfall und Resonanz</span>
+            <p>Beim gedämpften Oszillator mit $\gamma = \omega_0$ hat die Matrix
+              den Block zu $-\gamma$ der Länge $2$, also
+              $x(t) = (c_1 + c_2 t)\,\mathrm e^{-\gamma t}$; die Lösung geht
+              trotzdem gegen null. Beim ungedämpften Oszillator, der mit seiner
+              Eigenfrequenz angetrieben wird, liegen die Eigenwerte
+              $\pm\mathrm i\omega$ auf der imaginären Achse, und zwar mit
+              Blöcken der Länge $2$: Die Amplitude wächst wie
+              $t$ (Aufgabe 4). In der Himmelsmechanik heißen solche mit der Zeit
+              wachsenden Glieder Säkularterme.</p>
+          </div>
+
+          <h2 id="empfindlich">Empfindlichkeit gegen Störungen</h2>
+
+          <p>Setzt man in die linke untere Ecke eines $k \times k$-Jordan-Blocks
+            eine kleine Zahl $\varepsilon$, so wird das charakteristische
+            Polynom (Entwicklung nach der ersten Spalte)
+            $$ \det(tE - J_\varepsilon) = (t - \lambda)^k - \varepsilon , $$
+            und die Eigenwerte sind
+            $\lambda + \varepsilon^{1/k}\,\mathrm e^{2\pi\mathrm i j/k}$ mit
+            $j = 0, \dots, k - 1$. Sie verschieben sich also nicht um
+            $\varepsilon$, sondern um $\varepsilon^{1/k}$: Bei $k = 10$ und
+            $\varepsilon = 10^{-10}$ sind das $0{,}1$. Die Jordanform hängt
+            nicht stetig von der Matrix ab, und fast jede Matrix ist
+            diagonalisierbar. Numerische Programme berechnen deshalb nie die
+            Jordanform, sondern stabile Zerlegungen mit orthonormalen Basen
+            wie die Schur-Zerlegung.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: knapp neben dem Grenzfall</span>
+            <p>Ist die Dämpfung um den Bruchteil $\delta$ stärker als im
+              Grenzfall, $\gamma = (1 + \delta)\,\omega_0$, so spalten die
+              Eigenwerte in $-\gamma \pm \omega_0\sqrt{2\delta + \delta^2}$ auf.
+              Ein Prozent mehr Dämpfung trennt sie um rund $\pm 14\,\%$ von
+              $\omega_0$, genau die Wurzel-Empfindlichkeit eines Blocks der
+              Länge $2$ (Aufgabe 6).</p>
+          </div>
+
+          <h2 id="reell">Reelle Matrizen</h2>
+
+          <p>Zerfällt das Polynom über $\mathbb R$ nicht, rechnet man komplex;
+            die Eigenwerte kommen dann in Paaren $\alpha \pm \mathrm i\beta$
+            mit gleichen Blocklängen. Wer reell bleiben will, fasst jedes Paar
+            zu einem $2 \times 2$-Block
+            $$ C = \begin{pmatrix} \alpha & -\beta \\ \beta & \alpha \end{pmatrix} $$
+            zusammen (Drehstreckung) und setzt statt der Einsen
+            $E_2$-Blöcke darüber. Das ist die <strong>reelle
+            Jordanform</strong>; ihre Exponentialfunktion enthält Terme wie
+            $t^j\,\mathrm e^{\alpha t}\cos(\beta t)$.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"u": "Abweichung des Zeigers vom Zielwert", "u_0": "Abweichung zu Beginn", "y": "Zustandsvektor (u, u̇)", "A": "Systemmatrix", "f_0": "Eigenfrequenz ohne Dämpfung", "v": "Eigenvektor", "w": "Hauptvektor", "J": "Jordan-Block", "S": "Matrix aus v und w", "s": "dimensionslose Zeit ω₀t", "λ_1": "langsamer Eigenwert im Kriechfall", "λ_2": "schneller Eigenwert im Kriechfall", "c_1": "Anteil des langsamen Eigenwerts", "c_2": "Anteil des schnellen Eigenwerts"}'>
+            <h3>Beispiel 1: Ein Zeiger im aperiodischen Grenzfall</h3>
+            <p>Das Messwerk eines Zeigerinstruments hat ohne Dämpfung die
+              Eigenfrequenz $f_0 = 2{,}0\,\mathrm{Hz}$ und ist genau auf den
+              Grenzfall $\gamma = \omega_0$ gedämpft. Nach einem Sprung der
+              Messgröße startet der Zeiger in Ruhe mit der Abweichung $u_0$
+              vom neuen Wert; es gilt
+              $\ddot u + 2\gamma\dot u + \omega_0^2 u = 0$.</p>
+            <p><strong>Gegeben:</strong> $f_0 = 2{,}0\,\mathrm{Hz}$,
+              $\gamma = \omega_0$, $u(0) = u_0$, $\dot u(0) = 0$.
+              <strong>Gesucht:</strong> Jordanform der Systemmatrix, $u(t)$,
+              Zeit bis die Abweichung unter $1\,\%$ von $u_0$ fällt, Vergleich
+              mit doppelter Dämpfung.</p>
+            <ol>
+              <li>Als System erster Ordnung für $y = (u, \dot u)$:
+                $$ \begin{gathered} \dot y = A y, \qquad A = \begin{pmatrix} 0 & 1 \\ -\omega_0^2 & -2\omega_0 \end{pmatrix}, \\ \omega_0 = 2\pi f_0 = 12{,}57\,\mathrm{s^{-1}} . \end{gathered} $$
+                Beide Einträge der zweiten Zeile haben die Einheit
+                $\mathrm{s^{-2}}$ bzw. $\mathrm{s^{-1}}$, passend zu
+                $\ddot u$ aus $u$ und $\dot u$.</li>
+              <li>Charakteristisches Polynom:
+                $$ \det(tE - A) = t(t + 2\omega_0) + \omega_0^2 = (t + \omega_0)^2 . $$
+                Der Eigenwert $-\omega_0$ ist doppelt; Kontrolle: Spur
+                $-2\omega_0$, Determinante $\omega_0^2$.</li>
+              <li>Eigenraum: Die Matrix
+                $$ A + \omega_0 E = \begin{pmatrix} \omega_0 & 1 \\ -\omega_0^2 & -\omega_0 \end{pmatrix} $$
+                hat Rang $1$, also nur eine Eigenrichtung
+                $v = (1, -\omega_0)$. $A$ ist nicht diagonalisierbar, die
+                Jordanform ist ein Block der Länge $2$.</li>
+              <li>Hauptvektor: Gesucht ist $w$ mit $(A + \omega_0 E)w = v$. Mit
+                $w = (0, 1)$ ist $(A + \omega_0 E)w = (1, -\omega_0) = v$.
+                Also
+                $$ \begin{gathered} S = \begin{pmatrix} 1 & 0 \\ -\omega_0 & 1 \end{pmatrix}, \\ S^{-1}AS = J = \begin{pmatrix} -\omega_0 & 1 \\ 0 & -\omega_0 \end{pmatrix} . \end{gathered} $$</li>
+              <li>Exponential mit $S^{-1} = \begin{pmatrix} 1 & 0 \\ \omega_0 & 1 \end{pmatrix}$:
+                $$ \begin{aligned} \mathrm e^{At} &= S\, \mathrm e^{-\omega_0 t}\begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix} S^{-1} \\ &= \mathrm e^{-\omega_0 t} \begin{pmatrix} 1 + \omega_0 t & t \\ -\omega_0^2 t & 1 - \omega_0 t \end{pmatrix} . \end{aligned} $$</li>
+              <li>Mit $y(0) = (u_0, 0)$ bleibt die erste Spalte:
+                $$ u(t) = u_0\,(1 + \omega_0 t)\,\mathrm e^{-\omega_0 t} . $$</li>
+              <li>Unter $1\,\%$: Mit $s = \omega_0 t$ ist
+                $(1 + s)\,\mathrm e^{-s} = 0{,}01$ zu lösen; numerisch
+                $s = 6{,}64$, also
+                $$ t = \frac{6{,}64}{12{,}57\,\mathrm{s^{-1}}} = 0{,}53\,\mathrm s . $$</li>
+              <li>Vergleich mit $\gamma = 2\omega_0$: Die Eigenwerte
+                $\omega_0(-2 \pm \sqrt 3)$, also
+                $\lambda_1 = -0{,}268\,\omega_0$ und
+                $\lambda_2 = -3{,}73\,\omega_0$, sind verschieden, die
+                Matrix ist diagonalisierbar, und
+                $u = c_1 \mathrm e^{\lambda_1 t} + c_2 \mathrm e^{\lambda_2 t}$ mit
+                $c_1 + c_2 = u_0$ und $c_1\lambda_1 + c_2\lambda_2 = 0$ gibt
+                $c_1 = 1{,}077\,u_0$, $c_2 = -0{,}077\,u_0$. Der langsame Teil
+                mit $\lambda_1$ bestimmt das Ende:
+                Unter $1\,\%$ fällt $u$ erst nach $1{,}39\,\mathrm s$.</li>
+            </ol>
+            <p>Einheitencheck: $\omega_0 t$ ist dimensionslos, in
+              $\mathrm e^{At}$ hat der Eintrag rechts oben die Einheit
+              $\mathrm s$ und links unten $\mathrm{s^{-1}}$, passend zu
+              $u = \dots + t\,\dot u_0$ und $\dot u = -\omega_0^2 t\,u_0 + \dots$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Im Grenzfall ist
+              die Systemmatrix ein Jordan-Block, daher der Faktor
+              $1 + \omega_0 t$. Der Zeiger steht nach rund einer halben Sekunde
+              auf $1\,\%$ genau, etwa so lange wie gut eine Periode
+              $1/f_0 = 0{,}5\,\mathrm s$ des ungedämpften Messwerks. Mit
+              doppelter Dämpfung dauert es gut zweieinhalbmal so lange. Deshalb
+              stellt man Messwerke auf den Grenzfall oder knapp darunter ein.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"A": "gegebene Matrix", "S": "Matrix aus Kette und Eigenvektor", "J": "Jordanform von A", "v_1": "Eigenvektor zu 2", "v_2": "Hauptvektor zu 2", "v_3": "Eigenvektor zu −1", "P": "Projektion auf den Hauptraum zu 2", "Q": "Projektion auf den Eigenraum zu −1", "N": "nilpotenter Teil", "G": "diagonalisierbarer Teil", "t": "Unbestimmte des Polynoms", "n": "Exponent", "E": "Einheitsmatrix"}'>
+            <h3>Beispiel 2: Normalform, Zerlegung und Potenzen</h3>
+            <p>Bestimme die Jordanform und alle Potenzen von
+              $$ A = \begin{pmatrix} 6 & -3 & -4 \\ 3 & -1 & -3 \\ 4 & -3 & -2 \end{pmatrix} . $$</p>
+            <p><strong>Gegeben:</strong> $A$.
+              <strong>Gesucht:</strong> $J = S^{-1}AS$, die Zerlegung
+              $A = G + N$ mit diagonalisierbarem $G$ und nilpotentem $N$,
+              eine Formel für $A^n$.</p>
+            <ol>
+              <li>Charakteristisches Polynom (Entwicklung und Ausmultiplizieren):
+                $$ \begin{aligned} \det(tE - A) &= t^3 - 3t^2 + 4 \\ &= (t - 2)^2(t + 1) . \end{aligned} $$
+                Probe: Spur $6 - 1 - 2 = 3 = 2 + 2 - 1$, Determinante
+                $\det A = -4 = 2 \cdot 2 \cdot (-1)$.</li>
+              <li>Eigenwert $2$:
+                $$ A - 2E = \begin{pmatrix} 4 & -3 & -4 \\ 3 & -3 & -3 \\ 4 & -3 & -4 \end{pmatrix} $$
+                hat Rang $2$ (erste und dritte Zeile gleich), also ist der
+                Eigenraum eine Gerade, $v_1 = (1, 0, 1)$. Die algebraische
+                Vielfachheit ist $2$, die geometrische $1$: ein Block der
+                Länge $2$.</li>
+              <li>Hauptvektor: $(A - 2E)v_2 = v_1$ wird von $v_2 = (1, 1, 0)$
+                gelöst, denn $(4 - 3,\; 3 - 3,\; 4 - 3) = (1, 0, 1)$.</li>
+              <li>Eigenwert $-1$: $A + E$ hat den Kern
+                $\operatorname{span}\{(1, 1, 1)\}$, also $v_3 = (1, 1, 1)$;
+                Probe $Av_3 = (-1, -1, -1)$.</li>
+              <li>Normalform:
+                $$ \begin{gathered} S = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}, \\ S^{-1} = \begin{pmatrix} 1 & -1 & 0 \\ 1 & 0 & -1 \\ -1 & 1 & 1 \end{pmatrix}, \\ J = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & -1 \end{pmatrix} . \end{gathered} $$</li>
+              <li>Projektionen auf die Haupträume: $P = S\operatorname{diag}(1, 1, 0)S^{-1}$
+                und $Q = S\operatorname{diag}(0, 0, 1)S^{-1}$:
+                $$ \begin{gathered} P = \begin{pmatrix} 2 & -1 & -1 \\ 1 & 0 & -1 \\ 1 & -1 & 0 \end{pmatrix}, \\ Q = \begin{pmatrix} -1 & 1 & 1 \\ -1 & 1 & 1 \\ -1 & 1 & 1 \end{pmatrix}, \qquad P + Q = E . \end{gathered} $$</li>
+              <li>Jordan-Chevalley: $G = 2P - Q$ ist diagonalisierbar, der Rest
+                $$ N = A - G = \begin{pmatrix} 1 & 0 & -1 \\ 0 & 0 & 0 \\ 1 & 0 & -1 \end{pmatrix} $$
+                erfüllt $N^2 = 0$ und $NP = PN = N$, $NQ = 0$.</li>
+              <li>Potenzen: Da $G$ und $N$ vertauschen und $N^2 = 0$, bleiben im
+                binomischen Lehrsatz zwei Glieder,
+                $A^n = G^n + n\,G^{n-1}N$. Mit $G^n = 2^n P + (-1)^n Q$ und
+                $G^{n-1}N = 2^{n-1}N$:
+                $$ A^n = 2^n P + n\, 2^{n-1} N + (-1)^n Q . $$</li>
+              <li>Probe für $n = 5$:
+                $$ \begin{aligned} A^5 &= 32P + 80N - Q \\ &= \begin{pmatrix} 145 & -33 & -113 \\ 33 & -1 & -33 \\ 113 & -33 & -81 \end{pmatrix} , \end{aligned} $$
+                dasselbe wie direktes Ausmultiplizieren.</li>
+            </ol>
+            <p>Einheitencheck: entfällt, alle Einträge sind reine Zahlen.
+              Probe für $n = 1$: $2P + N - Q = A$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> $A$ ist zu
+              $J$ ähnlich, mit einem Block der Länge $2$ zu $2$ und einem der
+              Länge $1$ zu $-1$. Die Potenzen wachsen wie $n\,2^{n-1}$, also
+              etwas schneller als $2^n$. Den zusätzlichen Faktor $n$ bringt
+              der Jordan-Block, genau wie den Faktor $t$ im Exponential.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"N_M": "Zahl der Mutterkerne", "N_T": "Zahl der Tochterkerne", "N_0": "Zahl der Mutterkerne zu Beginn", "λ": "Zerfallskonstante (beide gleich)", "λ_M": "Zerfallskonstante der Mutter", "λ_T": "Zerfallskonstante der Tochter", "T_1/2": "Halbwertszeit", "τ": "mittlere Lebensdauer", "A": "Systemmatrix", "A_T": "Aktivität der Tochter", "N": "nilpotenter Teil der Systemmatrix", "t": "Zeit", "t_max": "Zeitpunkt des Maximums"}'>
+            <h3>Beispiel 3: Eine Zerfallskette mit gleichen Halbwertszeiten</h3>
+            <p>Ein Mutternuklid zerfällt in ein Tochternuklid, das selbst in
+              einen stabilen Kern zerfällt. Als Gedankenexperiment sollen beide
+              dieselbe Halbwertszeit $T_{1/2} = 8{,}0\,\mathrm d$ haben. Zu
+              Beginn sind $N_0 = 1{,}0 \cdot 10^{12}$ Mutterkerne da und keine
+              Töchter.</p>
+            <p><strong>Gegeben:</strong> $T_{1/2} = 8{,}0\,\mathrm d$,
+              $N_0 = 1{,}0 \cdot 10^{12}$.
+              <strong>Gesucht:</strong> Jordanform der Systemmatrix,
+              $N_T(t)$, Zeitpunkt und Größe des Maximums, Aktivität der
+              Tochter dort.</p>
+            <ol>
+              <li>Zerfallsgleichungen mit $\lambda = \ln 2 / T_{1/2}$:
+                $$ \dot N_M = -\lambda N_M, \qquad \dot N_T = \lambda N_M - \lambda N_T . $$
+                Als Matrix für $(N_M, N_T)$:
+                $$ \begin{gathered} A = \begin{pmatrix} -\lambda & 0 \\ \lambda & -\lambda \end{pmatrix} = -\lambda E + N, \\ N = \begin{pmatrix} 0 & 0 \\ \lambda & 0 \end{pmatrix} . \end{gathered} $$</li>
+              <li>$A$ ist eine Dreiecksmatrix mit dem doppelten Eigenwert
+                $-\lambda$; $A + \lambda E = N$ hat Rang $1$. Nur $(0, 1)$ ist
+                Eigenvektor (reine Tochter), also ein Jordan-Block der Länge
+                $2$.</li>
+              <li>Wegen $N^2 = 0$ bricht die Exponentialreihe ab:
+                $$ \mathrm e^{At} = \mathrm e^{-\lambda t}(E + Nt) = \mathrm e^{-\lambda t} \begin{pmatrix} 1 & 0 \\ \lambda t & 1 \end{pmatrix} . $$</li>
+              <li>Mit dem Anfangswert $(N_0, 0)$:
+                $$ N_M(t) = N_0\,\mathrm e^{-\lambda t}, \qquad N_T(t) = N_0\,\lambda t\,\mathrm e^{-\lambda t} . $$</li>
+              <li>Maximum: $\dot N_T = N_0\lambda\,\mathrm e^{-\lambda t}(1 - \lambda t) = 0$
+                bei
+                $$ t_\text{max} = \frac{1}{\lambda} = \frac{T_{1/2}}{\ln 2} = \frac{8{,}0\,\mathrm d}{0{,}693} = 11{,}5\,\mathrm d , $$
+                also genau nach einer mittleren Lebensdauer $\tau$.</li>
+              <li>Dort ist $N_T = N_0 / \mathrm e = 3{,}7 \cdot 10^{11}$.</li>
+              <li>Aktivität der Tochter mit
+                $\lambda = 0{,}693 / (8{,}0 \cdot 86\,400\,\mathrm s) = 1{,}00 \cdot 10^{-6}\,\mathrm{s^{-1}}$:
+                $$ \begin{aligned} A_T = \lambda N_T &= 1{,}00 \cdot 10^{-6}\,\mathrm{s^{-1}} \cdot 3{,}68 \cdot 10^{11} \\ &= 3{,}7 \cdot 10^{5}\,\mathrm{Bq} . \end{aligned} $$</li>
+            </ol>
+            <figure class="abbildung">
+              <svg class="abb" viewBox="0 0 520 280" role="img" aria-label="Diagramm: Anzahl der Mutterkerne fällt exponentiell von eins ab, die Zahl der Tochterkerne steigt von null auf ein Maximum von etwa 0,37 bei t gleich tau und fällt dann ab. Gestrichelt eine etwas frühere und niedrigere Tochterkurve.">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb3-blau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb3-kupfer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="146" y1="245" x2="146" y2="30"/>
+<text class="klein" x="146" y="262" text-anchor="middle">τ</text>
+<line class="gitter" x1="232" y1="245" x2="232" y2="30"/>
+<text class="klein" x="232" y="262" text-anchor="middle">2τ</text>
+<line class="gitter" x1="318" y1="245" x2="318" y2="30"/>
+<text class="klein" x="318" y="262" text-anchor="middle">3τ</text>
+<line class="gitter" x1="404" y1="245" x2="404" y2="30"/>
+<text class="klein" x="404" y="262" text-anchor="middle">4τ</text>
+<line class="gitter" x1="490" y1="245" x2="490" y2="30"/>
+<text class="klein" x="490" y="262" text-anchor="middle">5τ</text>
+<line class="gitter" x1="60" y1="193.8" x2="490" y2="193.8"/>
+<text class="klein" x="52" y="197.8" text-anchor="end">0,25</text>
+<line class="gitter" x1="60" y1="142.6" x2="490" y2="142.6"/>
+<text class="klein" x="52" y="146.6" text-anchor="end">0,5</text>
+<line class="gitter" x1="60" y1="91.4" x2="490" y2="91.4"/>
+<text class="klein" x="52" y="95.4" text-anchor="end">0,75</text>
+<line class="gitter" x1="60" y1="40.2" x2="490" y2="40.2"/>
+<text class="klein" x="52" y="44.2" text-anchor="end">1</text>
+<text class="klein" x="52" y="249" text-anchor="end">0</text>
+<line class="achse" x1="60" y1="245" x2="504" y2="245" marker-end="url(#pfeil-abb3)"/>
+<line class="achse" x1="60" y1="245" x2="60" y2="16" marker-end="url(#pfeil-abb3)"/>
+<text class="klein" x="502" y="237" text-anchor="end">t</text>
+<text class="klein" x="68" y="26">N / N₀</text>
+<polyline class="hilfslinie kupfer" fill="none" points="60,245 62.1,240 68.6,226.9 75,216.2 81.5,207.5 85.8,202.7 90.1,198.7 94.4,195.2 98.7,192.4 103,190.1 109.4,187.4 120.2,184.9 128.8,184.3 135.2,184.5 143.9,185.4 154.6,187.3 161.1,188.8 182.6,194.8 221.2,206.8 247,214.2 279.3,222 298.6,225.8 318,229.2 337.4,232 358.9,234.6 397.5,238.1 425.5,239.9 459.9,241.5 490,242.5"/>
+<polyline class="kurve blau" fill="none" points="60,40.2 68.6,59.7 75,73.1 83.7,89.5 92.2,104.3 100.8,117.7 109.4,129.8 122.3,145.8 130.9,155.3 137.4,161.8 148.1,171.5 158.9,180.2 173.9,190.6 184.7,197 197.6,203.7 214.8,211.2 223.4,214.4 234.1,218 251.3,222.9 272.9,227.8 285.8,230.2 305.1,233.2 339.5,237.1 380.4,240.1 427.7,242.2 490,243.6"/>
+<polyline class="kurve kupfer" fill="none" points="60,245 62.1,240 68.6,226.5 75,214.9 79.3,208.2 85.8,199.5 92.2,192.2 96.5,188.1 100.8,184.5 107.3,180 109.4,178.7 118.1,174.6 122.3,173.1 130.9,171 135.2,170.3 143.9,169.7 158.9,170.4 169.7,172 182.6,174.8 191.2,177 210.5,182.7 264.2,199.8 290,207.3 311.5,212.9 330.9,217.4 350.2,221.4 384.6,227.3 419.1,231.9 451.3,235.2 490,238.1"/>
+<line class="hilfslinie" x1="146" y1="245" x2="146" y2="169.7"/>
+<line class="hilfslinie" x1="60" y1="169.7" x2="146" y2="169.7"/>
+<circle class="punkt kupfer" cx="146" cy="169.7" r="4"/>
+<text class="kupfer halo" x="154" y="159.7">N₀ / e</text>
+<text class="blau halo" x="107.3" y="97.6">Mutter</text>
+<text class="kupfer halo" x="283.6" y="185.6">Tochter</text>
+</svg>
+<figcaption>Abb. 3: Mutter (blau) und Tochter (rot) bei gleicher
+                Halbwertszeit, Zeit in Einheiten von $\tau = 1/\lambda$. Die
+                Tochter erreicht ihr Maximum $N_0/\mathrm e$ bei $t = \tau$.
+                Gestrichelt: die Tochter, wenn sie $1{,}5$-mal so schnell
+                zerfällt; die Kurve geht für gleiche Konstanten stetig in die
+                rote über.</figcaption>
+            </figure>
+            <p>Einheitencheck: $\lambda t$ ist dimensionslos, $N_T$ ist eine
+              Anzahl, $\lambda N_T$ hat die Einheit
+              $\mathrm{s^{-1}} = \mathrm{Bq}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Bateman-Formel
+              $N_T = N_0 \frac{\lambda_M}{\lambda_T - \lambda_M}\bigl(\mathrm e^{-\lambda_M t} - \mathrm e^{-\lambda_T t}\bigr)$
+              versagt bei $\lambda_T = \lambda_M$, weil der Nenner null wird.
+              Der Grenzwert ist ein Differenzenquotient und gibt genau
+              $N_0 \lambda t\,\mathrm e^{-\lambda t}$, wie die Jordanform es
+              liefert. Auch der Zeitpunkt passt: Die allgemeine Formel
+              $t_\text{max} = \ln(\lambda_T/\lambda_M)/(\lambda_T - \lambda_M)$
+              geht für $\lambda_T \to \lambda_M$ gegen $1/\lambda$.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Alle Matrizen sind reell oder komplex mit zerfallendem
+            charakteristischen Polynom. Prüfe Ergebnisse mit Spur,
+            Determinante und der Probe $AS = SJ$.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Eine $4 \times 4$-Matrix $A$ hat das charakteristische Polynom
+              $(t - 2)^4$.</p>
+            <ol type="a">
+              <li>Gib alle möglichen Jordanformen an (bis auf die Reihenfolge der
+                Blöcke).</li>
+              <li>Bestimme für jede die Dimension des Eigenraums und das
+                Minimalpolynom.</li>
+              <li>Welche Formen lassen sich durch das Minimalpolynom allein
+                nicht unterscheiden, und was hilft dann?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Die Blocklängen sind die Zerlegungen von $4$ in Summanden:
+                  $4$, $3 + 1$, $2 + 2$, $2 + 1 + 1$, $1 + 1 + 1 + 1$. Das sind
+                  fünf Formen.</li>
+                <li>Die Zahl der Blöcke ist $\dim \operatorname{Eig}$, der größte
+                  Block bestimmt den Exponenten im Minimalpolynom:
+                  <div class="tabelle-huelle">
+                    <table>
+                      <thead><tr><th>Blöcke</th><th>$\dim \operatorname{Eig}(A, 2)$</th><th>Minimalpolynom</th></tr></thead>
+                      <tbody>
+                        <tr><td>$4$</td><td>$1$</td><td>$(t - 2)^4$</td></tr>
+                        <tr><td>$3 + 1$</td><td>$2$</td><td>$(t - 2)^3$</td></tr>
+                        <tr><td>$2 + 2$</td><td>$2$</td><td>$(t - 2)^2$</td></tr>
+                        <tr><td>$2 + 1 + 1$</td><td>$3$</td><td>$(t - 2)^2$</td></tr>
+                        <tr><td>$1 + 1 + 1 + 1$</td><td>$4$</td><td>$t - 2$</td></tr>
+                      </tbody>
+                    </table>
+                  </div></li>
+                <li>$2 + 2$ und $2 + 1 + 1$ haben dasselbe Minimalpolynom. Die
+                  Dimension des Eigenraums trennt sie ($2$ gegen $3$). Umgekehrt
+                  haben $3 + 1$ und $2 + 2$ gleich große Eigenräume, aber
+                  verschiedene Minimalpolynome. Für $4 \times 4$ reichen beide
+                  Angaben zusammen; die letzte Form ist die einzige
+                  diagonalisierbare, nämlich $A = 2E$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"x": "Ort", "v": "Geschwindigkeit", "a": "Beschleunigung", "x_0": "Anfangsort", "v_0": "Anfangsgeschwindigkeit", "y": "Zustandsvektor (x, v, a)", "N": "Systemmatrix", "t": "Zeit"}'>
+            <h3>Aufgabe 2: Der senkrechte Wurf als Jordan-Block
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Ein Körper bewegt sich mit konstanter Beschleunigung $a$. Fasse
+              Ort, Geschwindigkeit und Beschleunigung zu $y = (x, v, a)$
+              zusammen.</p>
+            <ol type="a">
+              <li>Schreibe die Bewegung als $\dot y = Ny$ und zeige, dass $N$
+                nilpotent ist. Welche Jordanform hat $N$?</li>
+              <li>Berechne $\mathrm e^{Nt}$ und daraus $x(t)$.</li>
+              <li>Ein Ball wird mit $v_0 = 12\,\mathrm{m/s}$ senkrecht nach oben
+                geworfen ($x$-Achse nach oben, $a = -9{,}81\,\mathrm{m/s^2}$).
+                Wo ist er nach $2{,}0\,\mathrm s$ und wie schnell?</li>
+              <li>Welche Bewegungen gehören zu den Eigenvektoren von $N$?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\dot x = v$, $\dot v = a$, $\dot a = 0$, also
+                  $$ N = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix} . $$
+                  $N^2$ hat nur rechts oben eine $1$, $N^3 = 0$. $N$ ist schon ein
+                  Jordan-Block der Länge $3$ zum Eigenwert $0$.</li>
+                <li>Die Reihe bricht nach drei Gliedern ab:
+                  $$ \mathrm e^{Nt} = E + Nt + \frac{N^2 t^2}{2} = \begin{pmatrix} 1 & t & t^2/2 \\ 0 & 1 & t \\ 0 & 0 & 1 \end{pmatrix} , $$
+                  die erste Zeile gibt $x(t) = x_0 + v_0 t + \tfrac12 a t^2$.</li>
+                <li>Mit $x_0 = 0$:
+                  $x = 12\,\mathrm{m/s} \cdot 2{,}0\,\mathrm s - \tfrac12 \cdot 9{,}81\,\mathrm{m/s^2} \cdot (2{,}0\,\mathrm s)^2 = 24\,\mathrm m - 19{,}6\,\mathrm m = 4{,}4\,\mathrm m$
+                  und $v = 12\,\mathrm{m/s} - 19{,}6\,\mathrm{m/s} = -7{,}6\,\mathrm{m/s}$.
+                  Der Ball ist schon auf dem Rückweg, noch $4{,}4\,\mathrm m$
+                  über dem Abwurfpunkt.</li>
+                <li>Der Eigenraum zu $0$ ist $\operatorname{span}\{(1, 0, 0)\}$:
+                  ein ruhender Körper ohne Beschleunigung. Nur dieser Zustand
+                  ändert sich nicht. Der Hauptvektor $(0, 1, 0)$ ist die
+                  gleichförmige Bewegung, $(0, 0, 1)$ die beschleunigte; $N$
+                  schiebt jeweils eine Stufe nach unten.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"A": "gegebene Matrix", "S": "Matrix aus Kette und Eigenvektor", "J": "Jordanform", "v": "Eigenvektor am Anfang der Kette", "w": "Hauptvektor", "u": "zweiter Eigenvektor", "n": "Exponent", "t": "Unbestimmte des Polynoms"}'>
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Gegeben ist
+              $$ A = \begin{pmatrix} 2 & 1 & 1 \\ -1 & 4 & 1 \\ 0 & 0 & 3 \end{pmatrix} . $$</p>
+            <ol type="a">
+              <li>Bestimme das charakteristische Polynom und die Dimension des
+                Eigenraums. Welche Jordanform hat $A$, und wie lautet das
+                Minimalpolynom?</li>
+              <li>Gib ein $S$ mit $S^{-1}AS = J$ an.</li>
+              <li>Berechne $A^5$ ohne fünfmal zu multiplizieren.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Entwicklung nach der dritten Zeile:
+                  $\det(tE - A) = (t - 3)\bigl[(t - 2)(t - 4) + 1\bigr] = (t - 3)^3$.
+                  Die Matrix
+                  $$ A - 3E = \begin{pmatrix} -1 & 1 & 1 \\ -1 & 1 & 1 \\ 0 & 0 & 0 \end{pmatrix} $$
+                  hat Rang $1$, der Eigenraum
+                  $\{x \mid -x_1 + x_2 + x_3 = 0\}$ hat Dimension $2$. Also zwei
+                  Blöcke mit zusammen drei Zeilen: Längen $2$ und $1$. Man
+                  rechnet $(A - 3E)^2 = 0$ nach, das Minimalpolynom ist
+                  $(t - 3)^2$.</li>
+                <li>Startvektor außerhalb des Eigenraums, etwa $w = (1, 0, 0)$.
+                  Dann $v = (A - 3E)w = (-1, -1, 0)$, ein Eigenvektor. Dazu ein
+                  zweiter Eigenvektor, der von $v$ unabhängig ist, etwa
+                  $u = (1, 0, 1)$:
+                  $$ \begin{gathered} S = \begin{pmatrix} -1 & 1 & 1 \\ -1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad \det S = 1, \\ S^{-1}AS = \begin{pmatrix} 3 & 1 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 3 \end{pmatrix} . \end{gathered} $$</li>
+                <li>$A = 3E + (A - 3E)$, beide Teile vertauschen, und
+                  $(A - 3E)^2 = 0$. Binomisch:
+                  $$ \begin{aligned} A^5 &= 3^5 E + 5 \cdot 3^4 (A - 3E) \\ &= 243E + 405(A - 3E) \\ &= \begin{pmatrix} -162 & 405 & 405 \\ -405 & 648 & 405 \\ 0 & 0 & 243 \end{pmatrix} . \end{aligned} $$
+                  Probe: Spur $-162 + 648 + 243 = 729 = 3 \cdot 243$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"x": "Auslenkung", "u": "Hilfsgröße des Antriebs, u = cos ωt", "y": "Zustandsvektor (x, ẋ, u, u̇)", "A": "Systemmatrix", "ω": "Eigen- und Antriebskreisfrequenz", "f": "Antriebsstärke (Kraft durch Masse)", "t": "Zeit bzw. Unbestimmte des Polynoms", "x_p": "partikuläre Lösung", "z_1": "erste Zeile von A − iωE", "z_2": "zweite Zeile von A − iωE", "z_3": "dritte Zeile von A − iωE", "z_4": "vierte Zeile von A − iωE"}'>
+            <h3>Aufgabe 4: Resonanz ohne Dämpfung
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Ein ungedämpfter Oszillator wird genau mit seiner Eigenfrequenz
+              angetrieben: $\ddot x + \omega^2 x = f\cos(\omega t)$. Den Antrieb
+              $u = \cos(\omega t)$ erzeugt man selbst als Lösung von
+              $\ddot u = -\omega^2 u$ mit $u(0) = 1$, $\dot u(0) = 0$.</p>
+            <ol type="a">
+              <li>Schreibe das Ganze als $\dot y = Ay$ für
+                $y = (x, \dot x, u, \dot u)$ und zeige
+                $p_A(t) = (t^2 + \omega^2)^2$.</li>
+              <li>Zeige, dass $A - \mathrm i\omega E$ für $f \ne 0$ den Rang $3$
+                hat. Was folgt für die Jordanform und für die Lösungen?</li>
+              <li>Prüfe, dass $x_p = \frac{f}{2\omega}\,t\sin(\omega t)$ die
+                Gleichung löst. Wie groß ist die Amplitude nach
+                $60\,\mathrm s$ für $f = 0{,}20\,\mathrm{m/s^2}$ und
+                $\omega = 3{,}0\,\mathrm{s^{-1}}$?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$$ A = \begin{pmatrix} 0 & 1 & 0 & 0 \\ -\omega^2 & 0 & f & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & -\omega^2 & 0 \end{pmatrix} . $$
+                  Das ist eine Block-Dreiecksmatrix mit zwei gleichen
+                  Diagonalblöcken $\begin{pmatrix} 0 & 1 \\ -\omega^2 & 0 \end{pmatrix}$,
+                  je mit dem Polynom $t^2 + \omega^2$. Also
+                  $p_A = (t^2 + \omega^2)^2$, Eigenwerte $\pm\mathrm i\omega$
+                  je doppelt.</li>
+                <li>Die Zeilen von $A - \mathrm i\omega E$ sind
+                  $z_1 = (-\mathrm i\omega, 1, 0, 0)$,
+                  $z_2 = (-\omega^2, -\mathrm i\omega, f, 0)$,
+                  $z_3 = (0, 0, -\mathrm i\omega, 1)$ und
+                  $z_4 = (0, 0, -\omega^2, -\mathrm i\omega) = -\mathrm i\omega\, z_3$.
+                  Es ist $z_2 + \mathrm i\omega\, z_1 = (0, 0, f, 0)$, und das
+                  ist für $f \ne 0$ kein Vielfaches von $z_3$. Also sind
+                  $z_1, z_2, z_3$ unabhängig, der Rang ist $3$, der
+                  Eigenraum eindimensional. Zu $\mathrm i\omega$ gehört also
+                  ein Block der Länge $2$, ebenso zu $-\mathrm i\omega$. Die
+                  Lösungen enthalten $t\,\mathrm e^{\pm\mathrm i\omega t}$,
+                  reell $t\cos(\omega t)$ und $t\sin(\omega t)$: Die Amplitude
+                  wächst linear. Ohne Antrieb ($f = 0$) wäre der Rang $2$ und
+                  $A$ diagonalisierbar.</li>
+                <li>$\dot x_p = \frac{f}{2\omega}(\sin\omega t + \omega t\cos\omega t)$,
+                  $\ddot x_p = \frac{f}{2\omega}(2\omega\cos\omega t - \omega^2 t\sin\omega t) = f\cos\omega t - \omega^2 x_p$. Die Amplitude ist
+                  $$ \frac{f t}{2\omega} = \frac{0{,}20\,\mathrm{m/s^2} \cdot 60\,\mathrm s}{2 \cdot 3{,}0\,\mathrm{s^{-1}}} = 2{,}0\,\mathrm m . $$
+                  Ohne jede Dämpfung wächst sie unbegrenzt; in Wirklichkeit
+                  begrenzt sie die Dämpfung auf $f/(2\gamma\omega)$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"M": "Minimalpolynom", "b": "Folge der Blockzahlen (b₁, b₂, …)", "b_2": "Anzahl der Blöcke der Länge mindestens 2", "b_3": "Anzahl der Blöcke der Länge mindestens 3", "b_4": "Anzahl der Blöcke der Länge mindestens 4", "b_5": "Anzahl der Blöcke der Länge mindestens 5"}'>
+            <h3>Aufgabe 5: Blöcke aus Kerndimensionen
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Eine $7 \times 7$-Matrix $A$ hat nur den Eigenwert $\lambda$, und
+              für $k = 1, 2, 3, 4$ ist
+              $\dim \operatorname{Ker}(A - \lambda E)^k = 3, 5, 6, 7$.</p>
+            <ol type="a">
+              <li>Bestimme die Jordanform und das Minimalpolynom.</li>
+              <li>Welche Ränge haben $(A - \lambda E)^k$ für $k = 1, \dots, 4$?
+                Welche höchste Potenz von $t$ steht in $\mathrm e^{At}$?</li>
+              <li>Zeige: Die Blockformen $3 + 3 + 1$ und $3 + 2 + 2$ haben
+                dasselbe charakteristische Polynom, dasselbe Minimalpolynom und
+                gleich große Eigenräume. Wodurch unterscheiden sie sich?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$b_1 = 3$, $b_2 = 5 - 3 = 2$, $b_3 = 6 - 5 = 1$,
+                  $b_4 = 7 - 6 = 1$, $b_5 = 0$. Blöcke genau der Länge $k$:
+                  $b_1 - b_2 = 1$ (Länge $1$), $b_2 - b_3 = 1$ (Länge $2$),
+                  $b_3 - b_4 = 0$, $b_4 - b_5 = 1$ (Länge $4$). Also
+                  $4 + 2 + 1 = 7$, Minimalpolynom $(t - \lambda)^4$.</li>
+                <li>Rang $= 7 - \dim\operatorname{Ker}$: $4, 2, 1, 0$. Der längste
+                  Block hat Länge $4$, also steht bis zu
+                  $t^3\,\mathrm e^{\lambda t}$ in $\mathrm e^{At}$.</li>
+                <li>Beide haben $(t - \lambda)^7$, drei Blöcke und als größten
+                  Block die Länge $3$, also $\dim \operatorname{Eig} = 3$ und
+                  $M = (t - \lambda)^3$. Die Kerndimensionen unterscheiden sie:
+                  Bei $3 + 3 + 1$ ist $b = (3, 2, 2)$, also
+                  $\dim\operatorname{Ker}(A - \lambda E)^k = 3, 5, 7$; bei
+                  $3 + 2 + 2$ ist $b = (3, 3, 1)$, also $3, 6, 7$. Der Rang von
+                  $(A - \lambda E)^2$ ist einmal $2$ und einmal $1$, die
+                  Matrizen sind nicht ähnlich.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"J_ε": "gestörter 2×2-Jordan-Block", "ε": "kleine Störung", "λ": "Eigenwert des ungestörten Blocks", "k": "Länge des Blocks", "γ": "Abklingkonstante", "ω_0": "Eigenkreisfrequenz ohne Dämpfung", "δ": "relative Abweichung von der Grenzdämpfung", "t": "Unbestimmte des Polynoms"}'>
+            <h3>Aufgabe 6: Wie empfindlich ein Jordan-Block ist
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <ol type="a">
+              <li>Berechne die Eigenwerte von
+                $J_\varepsilon = \begin{pmatrix} \lambda & 1 \\ \varepsilon & \lambda \end{pmatrix}$
+                für kleines $\varepsilon \gt 0$. Wie stark verschieben sie
+                sich, verglichen mit der Größe der Störung?</li>
+              <li>Für den $k \times k$-Block mit $\varepsilon$ links unten gilt
+                $\det(tE - J_\varepsilon) = (t - \lambda)^k - \varepsilon$. Um
+                wie viel verschieben sich die Eigenwerte bei $k = 10$ und
+                $\varepsilon = 10^{-10}$?</li>
+              <li>Ein gedämpfter Oszillator hat die Systemmatrix
+                $\begin{pmatrix} 0 & 1 \\ -\omega_0^2 & -2\gamma \end{pmatrix}$
+                und $\gamma = (1 + \delta)\,\omega_0$. Berechne die Eigenwerte
+                und vergleiche für $\delta = 0{,}01$ ihre Aufspaltung mit der
+                Änderung von $\gamma$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\det(tE - J_\varepsilon) = (t - \lambda)^2 - \varepsilon$,
+                  also $t = \lambda \pm \sqrt\varepsilon$. Bei
+                  $\varepsilon = 10^{-6}$ verschieben sie sich um $10^{-3}$, also
+                  tausendmal mehr als die Störung. Der Block zerfällt in zwei
+                  verschiedene Eigenwerte und wird diagonalisierbar.</li>
+                <li>$(t - \lambda)^{10} = 10^{-10}$ hat die Lösungen
+                  $t = \lambda + 0{,}1\,\mathrm e^{2\pi\mathrm i j/10}$: zehn
+                  Eigenwerte auf einem Kreis vom Radius $0{,}1$ um $\lambda$.
+                  Eine Störung in der zehnten Nachkommastelle verschiebt die
+                  Eigenwerte in der ersten.</li>
+                <li>$\det(tE - A) = t^2 + 2\gamma t + \omega_0^2$, also
+                  $t = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2} = -\gamma \pm \omega_0\sqrt{2\delta + \delta^2}$.
+                  Für $\delta = 0{,}01$:
+                  $\sqrt{0{,}0201} = 0{,}142$, die Eigenwerte liegen bei
+                  $-1{,}01\,\omega_0 \pm 0{,}142\,\omega_0$. $\gamma$ hat sich um
+                  $0{,}01\,\omega_0$ geändert, die Aufspaltung ist
+                  $0{,}28\,\omega_0$, also fast dreißigmal so groß.
+                  <strong>Zum Nachdenken:</strong> Genau am Grenzfall ist die
+                  Ableitung der Eigenwerte nach $\gamma$ unendlich. Für $\delta
+                  \lt 0$ wird die Wurzel imaginär, die Eigenwerte werden
+                  komplex, und der Oszillator schwingt.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

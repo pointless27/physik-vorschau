@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lineare Systeme und Matrixexponential</title>
+  <meta name="description" content="Lineare Differentialgleichungssysteme y′ = Ay + b: Superposition, Fundamentalsystem, Wronski-Determinante und Satz von Liouville, Variation der Konstanten, Matrixexponential e^{tA}, Eigenvektoren und Jordan-Ketten, mit E×B-Drift und Wärmeaustausch.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/lineare-systeme.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "t": "Zeit",
+    "y": "Zustandsvektor (gesuchte Lösung)",
+    "y_0": "Anfangszustand",
+    "t_0": "Anfangszeit",
+    "A": "Koeffizientenmatrix des Systems",
+    "b": "Antrieb (Inhomogenität)",
+    "d": "Zahl der Unbekannten (Dimension)",
+    "k": "Summationsindex",
+    "e": "Eulersche Zahl",
+    "E": "Einheitsmatrix",
+    "v": "Eigenvektor",
+    "v_j": "j-ter Eigenvektor",
+    "λ": "Eigenwert",
+    "λ_j": "j-ter Eigenwert",
+    "λ_i": "i-ter Eigenwert",
+    "λ_1": "erster Eigenwert",
+    "λ_d": "d-ter Eigenwert",
+    "c_j": "Koeffizient des Starts in der Eigenbasis",
+    "j": "Index",
+    "x": "Ort",
+    "i": "imaginäre Einheit bzw. Index",
+    "I": "Zeitintervall",
+    "J": "kompaktes Teilintervall",
+    "C_J": "Schranke für ‖A(t)‖ auf J",
+    "z": "zweiter Zustand im Lipschitz-Vergleich",
+    "u": "Lösung",
+    "μ": "Koeffizient bzw. größter Realteil der Eigenwerte",
+    "e_j": "j-ter Standardbasisvektor",
+    "u_j": "Lösung mit Start e_j",
+    "C": "Raum der stetig differenzierbaren Funktionen",
+    "z_1": "erste Lösung des Fundamentalsystems",
+    "z_d": "d-te Lösung des Fundamentalsystems",
+    "z_j": "j-te Lösung des Fundamentalsystems",
+    "z_k": "k-te Lösung des Fundamentalsystems",
+    "Z": "Fundamentalmatrix",
+    "V": "invertierbare Matrix (Eigen- oder Jordanbasis)",
+    "τ": "Zeitpunkt",
+    "ω": "Wronski-Determinante det Z",
+    "B": "Hilfsmatrix (Z⁻¹AZ bzw. A − σE)",
+    "b_kj": "Eintrag der Matrix B",
+    "b_jj": "Diagonaleintrag der Matrix B",
+    "u_p": "partikuläre Lösung",
+    "c": "zeitabhängiger Koeffizientenvektor",
+    "s": "Integrationsvariable (Zeit)",
+    "D": "Diagonalmatrix der Eigenwerte",
+    "α": "Realteil eines Eigenwerts",
+    "β": "Imaginärteil eines Eigenwerts",
+    "a": "Realteil des Eigenvektors",
+    "N": "nilpotenter Anteil eines Jordan-Blocks",
+    "p": "Größe des Jordan-Blocks",
+    "v_1": "Eigenvektor (Anfang der Jordan-Kette)",
+    "v_2": "zweiter Kettenvektor (Hauptvektor)",
+    "v_3": "dritter Kettenvektor",
+    "v_j+1": "nächster Kettenvektor",
+    "v_p": "letzter Kettenvektor",
+    "v_p−1": "vorletzter Kettenvektor",
+    "p_i": "vektorwertiges Polynom",
+    "σ": "halbe Spur von A",
+    "δ": "σ² − det A",
+    "ε": "beliebig kleine positive Zahl",
+    "π": "Kreiszahl",
+    "g": "beliebige Funktion einer Variablen"
+  }
+  </script>
+</head>
+<body data-thema="lineare-systeme">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Lineare Systeme und Matrixexponential</h1>
+        <p class="untertitel">Wenn mehrere Größen einander beeinflussen,
+          entsteht ein System von Differentialgleichungen. Ist es linear, löst
+          es eine einzige Formel: die Exponentialfunktion einer Matrix.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Zwei gleiche Pendel hängen nebeneinander, verbunden durch eine
+            weiche Feder. Stößt du eines an, schwingt es zuerst allein. Nach und
+            nach kommt das zweite in Gang, bis das erste still steht, und dann
+            wandert die Bewegung wieder zurück. Keines der beiden Pendel lässt
+            sich für sich allein berechnen: In der Gleichung für das erste steht
+            die Auslenkung des zweiten und umgekehrt. Die beiden Gleichungen
+            sind <strong>gekoppelt</strong>. So sieht die Physik meistens aus.
+            Die Ströme in einem Netzwerk hängen voneinander ab, die Atome eines
+            Moleküls ziehen aneinander, und in der Quantenmechanik gehen
+            Zustände ineinander über. Sind die Gleichungen linear, haben sie
+            alle dieselbe Form $y' = Ay$: Der Zustand $y$ ist eine Liste von
+            Zahlen, $A$ eine Matrix. Diese Seite zeigt, wie man solche Systeme
+            auf einen Schlag löst.</p>
+
+          <h2 id="ueberlagern">Linear heißt: Lösungen darf man mischen</h2>
+
+          <p>Sind zwei Bewegungen Lösungen eines linearen Systems, so ist auch
+            ihre Summe eine Lösung, und jedes Vielfache. Das ist das
+            <strong>Superpositionsprinzip</strong>. Es spart enorm viel Arbeit.
+            Hat das System $d$ Unbekannte, genügen $d$ voneinander
+            unabhängige Lösungen, ein <strong>Fundamentalsystem</strong>. Jede
+            andere Lösung ist eine Mischung daraus, und die Mischungsanteile
+            liest man aus dem Startzustand ab.</p>
+
+          <p>Bei den Pendeln gibt es zwei besonders einfache Bewegungen: Beide
+            schwingen im Gleichtakt, dann ist die Feder nie gespannt; oder sie
+            schwingen gegeneinander, dann zieht die Feder mit und die Frequenz
+            ist etwas höher. Jede dieser Bewegungen ist eine reine Schwingung.
+            Stößt du nur ein Pendel an, mischst du beide zu gleichen Teilen. Weil
+            ihre Frequenzen fast gleich sind, laufen sie langsam auseinander und
+            wieder zusammen, und genau das sieht man als Hin- und Herwandern der
+            Energie (<a href="../schwingungen-wellen/gekoppelte-schwingungen.html#matrixmethode">Gekoppelte
+            Schwingungen</a>).</p>
+
+          <h2 id="exponential">Die Exponentialfunktion einer Matrix</h2>
+
+          <p>Für eine einzelne Gleichung $y' = ay$ ist die Lösung
+            $\mathrm e^{at}y_0$: In jedem gleich langen Zeitstück wächst oder
+            schrumpft $y$ um denselben Faktor. Für ein System schreibt man
+            dieselbe Formel hin, nur steht im Exponenten eine Matrix. Was das
+            heißen soll, sagt die Reihe der Exponentialfunktion: Man setzt die
+            Matrix wie eine Zahl ein, mit Matrixpotenzen statt Zahlpotenzen.
+            Die Reihe konvergiert für jede Matrix. Das Ergebnis $\mathrm e^{tA}$
+            ist wieder eine Matrix, und sie leistet genau das Gewünschte: Sie
+            bringt den Anfangszustand in den Zustand zur Zeit $t$.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ y(t) = \mathrm e^{tA}\,y_0, \qquad \mathrm e^{tA} = \sum_{k=0}^{\infty} \frac{t^k A^k}{k!} $$
+              <p><strong>Matrixexponential.</strong> Die Lösung von
+                $y' = Ay$ mit Start $y_0$. Die Matrix $\mathrm e^{tA}$ fasst die
+                ganze Zeitentwicklung zusammen.</p>
+            </div>
+          </div>
+
+          <h2 id="eigen">Eigenvektoren entkoppeln das System</h2>
+
+          <p>Die Reihe direkt auszurechnen ist mühsam. Leichter geht es mit
+            <a href="../lineare-algebra/eigenwerte.html">Eigenvektoren</a>.
+            Zeigt der Anfangszustand in die Richtung eines Eigenvektors $v$, so
+            wirkt $A$ auf ihn wie eine bloße Zahl $\lambda$. Der Zustand behält
+            dann seine Richtung und wird nur mit $\mathrm e^{\lambda t}$
+            gestreckt. Zerlegt man einen beliebigen Start in Eigenvektoren, so
+            entwickelt sich jeder Anteil für sich: Das gekoppelte System zerfällt
+            in lauter einfache Gleichungen. Bei den Pendeln sind Gleichtakt und
+            Gegentakt genau diese Eigenrichtungen.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ y(t) = \sum_{j=1}^{d} c_j\,\mathrm e^{\lambda_j t}\,v_j $$
+              <p><strong>Lösung über Eigenvektoren.</strong> Jeder Anteil
+                $c_j v_j$ des Starts wächst oder schrumpft mit seinem eigenen
+                Faktor $\mathrm e^{\lambda_j t}$.</p>
+            </div>
+          </div>
+
+          <p>Der Realteil von $\lambda$ entscheidet, ob ein Anteil wächst oder
+            abklingt, der Imaginärteil, wie schnell er dabei schwingt. Hat eine
+            Matrix zu wenige Eigenvektoren, so tritt neben
+            $\mathrm e^{\lambda t}$ ein Faktor $t$ auf
+            (<a href="../lineare-algebra/jordan.html#zeit">Jordansche
+            Normalform</a>).</p>
+
+          <p>Wie $\mathrm e^{tA}$ als Abbildung wirkt, siehst du an vielen
+            Startpunkten zugleich. Die Zeitentwicklung ist linear, also wird ein
+            Kreis von Anfangszuständen zu einer Ellipse.</p>
+
+          <figure class="interaktiv" data-modell="matrixfluss">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Ein Kreis von Anfangszuständen (Ort $x$, Geschwindigkeit
+              $v$) und sein Bild unter $\mathrm e^{tA}$ (rot). Die blauen Linien
+              sind die Bahnen von acht Punkten. Ziehe am Regler für $t$ und
+              vergleiche die vier Systeme: Beim Pendel ohne Reibung dreht sich der
+              Kreis nur, mit Reibung schrumpft er spiralförmig, beim umgedrehten
+              Pendel wird er längs der Eigenrichtungen (gestrichelt) gestreckt und
+              gestaucht, beim freien Teilchen geschert. Achte auf die
+              Fläche.</figcaption>
+          </figure>
+
+          <h2 id="flaeche">Was mit Flächen passiert</h2>
+
+          <p>Im Modell ändert sich die Fläche der roten Ellipse auf eine sehr
+            einfache Weise. Sie wächst oder schrumpft mit dem Faktor
+            $\mathrm e^{t \operatorname{Sp} A}$, wobei $\operatorname{Sp} A$ die
+            Spur der Matrix ist, die Summe ihrer Diagonaleinträge. Ohne Reibung
+            ist die Spur null, und die Fläche bleibt erhalten, wie sehr die
+            Ellipse auch verzerrt wird. Mit Reibung schrumpft sie, alle Zustände
+            drängen zusammen. Das ist der <strong>Satz von Liouville</strong>,
+            der in der statistischen Physik eine Hauptrolle spielt.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \det \mathrm e^{tA} = \mathrm e^{t \operatorname{Sp} A} $$
+              <p><strong>Satz von Liouville.</strong> Flächen und Volumina von
+                Zuständen ändern sich mit der Spur von $A$ als Rate. Spur null
+                heißt: Das Volumen bleibt.</p>
+            </div>
+          </div>
+
+          <p>Wird das System zusätzlich von außen angetrieben,
+            $y' = Ay + b(t)$, so kommt zur freien Entwicklung eine Antwort auf
+            den Antrieb hinzu. Man denkt sich den Antrieb in kleine Stöße
+            zerlegt. Jeder Stoß entwickelt sich ab seinem Zeitpunkt frei weiter,
+            und die Lösung ist die Summe all dieser Antworten, wie bei einer
+            einzelnen Gleichung
+            (<a href="dgl-elementar.html#linear">Variation der
+            Konstanten</a>).</p>
+
+          <div class="alltag" data-symbole='{"H": "Hamiltonoperator", "ħ": "reduziertes Plancksches Wirkungsquantum"}'>
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Gekoppelte Schwingungen:</strong> Normalschwingungen
+                sind die Eigenvektoren, ihre Frequenzen stecken in den
+                Eigenwerten
+                (<a href="../schwingungen-wellen/gekoppelte-schwingungen.html#matrixmethode">Matrixmethode</a>).</li>
+              <li><strong>Quantenmechanik:</strong> Die Zeitentwicklung eines
+                Zustands ist ein Matrixexponential,
+                $\mathrm e^{-\mathrm i H t/\hbar}$
+                (<a href="../quantenphysik/formalismus.html#zeitentwicklung">Zeitentwicklung</a>).</li>
+              <li><strong>Phasenraum:</strong> Der Satz von Liouville sagt, dass
+                ohne Reibung das Phasenraumvolumen erhalten bleibt
+                (<a href="../mechanik/hamilton.html#liouville">Hamilton-Mechanik</a>).</li>
+              <li><strong>Ladungen in Feldern:</strong> Die Lorentzkraft ist
+                linear in der Geschwindigkeit; mit einem elektrischen Feld
+                dazu entsteht die Driftbewegung aus Beispiel 1
+                (<a href="../elektrodynamik/magnetfeld.html">Magnetfelder und
+                Lorentzkraft</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Merke</span>
+            <ul>
+              <li>Lösungen eines linearen Systems darf man addieren und
+                vervielfachen; $d$ unabhängige Lösungen erzeugen alle.</li>
+              <li>Die Lösung von $y' = Ay$ ist das Matrixexponential, angewandt
+                auf den Startzustand.</li>
+              <li>In Eigenvektoren zerlegt, entkoppelt das System: Realteile der
+                Eigenwerte geben Wachstum oder Abklingen, Imaginärteile
+                Schwingungen.</li>
+              <li>Volumina von Zuständen ändern sich mit der Spur von $A$ als
+                Rate; ein Antrieb von außen fügt eine Summe von Antworten
+                hinzu.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>Auf dieser Seite ist $I \subseteq \mathbb R$ ein Intervall,
+            $A: I \to \mathbb R^{d \times d}$ und $b: I \to \mathbb R^d$ sind
+            stetig, und $E$ ist die Einheitsmatrix. Alles gilt wörtlich auch
+            über $\mathbb C$.</p>
+
+          <h2 id="system">Lineare Systeme</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition und Satz (globale Existenz)</span>
+            <p>Die Gleichung
+              $$ y'(t) = A(t)\,y(t) + b(t) $$
+              heißt <strong>lineares System</strong>, für $b = 0$
+              <strong>homogen</strong>, sonst inhomogen. Für jedes
+              $(t_0, y_0) \in I \times \mathbb R^d$ hat sie genau eine Lösung mit
+              $y(t_0) = y_0$, und diese ist auf ganz $I$ definiert.</p>
+          </div>
+
+          <p>Auf jedem kompakten Teilintervall $J \subseteq I$ ist
+            $|A(t)y - A(t)z| \le \|A(t)\|\,|y - z| \le C_J\,|y - z|$ mit
+            $C_J = \max_J \|A(t)\|$ (Operatornorm). Die rechte Seite ist also
+            global Lipschitz auf $J \times \mathbb R^d$, und der globale
+            <a href="picard-lindeloef.html#eindeutigkeit">Satz von
+            Picard-Lindelöf</a> gibt eine Lösung auf $J$. Weil die Lösungen
+            auf wachsenden $J$ übereinstimmen, setzen sie sich zur Lösung auf
+            $I$ zusammen. Lineare Systeme kennen also keinen Blow-up. Das Wort
+            „homogen“ hat hier nichts mit den homogenen Gleichungen
+            $y' = g(y/t)$ zu tun.</p>
+
+          <h2 id="superposition">Superposition und Fundamentalsystem</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Superpositionsprinzip)</span>
+            <p>Die Lösungen des homogenen Systems $y' = A(t)\,y$ bilden einen
+              $d$-dimensionalen Untervektorraum $\mathcal L$ von
+              $C^1(I, \mathbb R^d)$.</p>
+          </div>
+
+          <p>Beweis. Mit $u$ und $v$ löst auch $\lambda u + \mu v$ die Gleichung,
+            weil Ableiten und Multiplizieren mit $A$ linear sind; die
+            Nullfunktion ist eine Lösung. Für eine Basis wähle $t_0 \in I$ und
+            sei $u_j$ die Lösung mit $u_j(t_0) = e_j$ (Standardbasis). Aus
+            $\sum \lambda_j u_j = 0$ folgt bei $t_0$, dass alle $\lambda_j = 0$
+            sind. Ist $u$ eine beliebige Lösung mit
+            $u(t_0) = \sum \lambda_j e_j$, so löst $\sum \lambda_j u_j$ dasselbe
+            Anfangswertproblem und ist nach der Eindeutigkeit gleich $u$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>Eine Basis $z_1, \dots, z_d$ von $\mathcal L$ heißt
+              <strong>Fundamentalsystem</strong>, die Matrix
+              $Z(t) = \bigl(z_1(t), \dots, z_d(t)\bigr)$ mit diesen Spalten
+              <strong>Fundamentalmatrix</strong>. Sie erfüllt
+              $Z'(t) = A(t)\,Z(t)$.</p>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Lemma (ein Zeitpunkt genügt)</span>
+            <p>Für Lösungen $z_1, \dots, z_d$ von $y' = Ay$ sind gleichwertig:
+              (a) sie sind als Funktionen linear unabhängig; (b) für jedes
+              $t \in I$ sind die Vektoren $z_1(t), \dots, z_d(t)$ linear
+              unabhängig; (c) für ein $t \in I$ sind sie es. Ist $Z$ eine
+              Fundamentalmatrix und $V$ invertierbar, so ist auch $ZV$ eine.</p>
+          </div>
+
+          <p>Der Kern ist (a) ⇒ (b): Wäre $\sum \lambda_j z_j(\tau) = 0$ mit
+            nicht allen $\lambda_j = 0$, so wäre $\sum \lambda_j z_j$ eine
+            Lösung mit Wert $0$ bei $\tau$, nach der Eindeutigkeit also die
+            Nullfunktion, im Widerspruch zu (a). Für Funktionen, die
+            <em>keine</em> Lösungen eines gemeinsamen Systems sind, gilt das
+            nicht: $(t, t^2)$ und $(1, t)$ sind als Funktionen unabhängig, aber
+            für jedes feste $t$ ist der erste Vektor das $t$-fache des
+            zweiten. Die Lösung mit
+            $y(t_0) = y_0$ lautet mit einer Fundamentalmatrix
+            $$ y(t) = Z(t)\,Z(t_0)^{-1}\,y_0 . $$</p>
+
+          <h2 id="wronski">Wronski-Determinante und der Satz von Liouville</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Liouville)</span>
+            <p>Sind $z_1, \dots, z_d$ Lösungen von $y' = A(t)\,y$ und ist
+              $\omega(t) = \det Z(t)$ ihre <strong>Wronski-Determinante</strong>,
+              so gilt
+              $$ \begin{gathered} \omega'(t) = \operatorname{Sp} A(t)\;\omega(t), \\ \omega(t) = \omega(t_0)\exp\Bigl(\int_{t_0}^{t} \operatorname{Sp} A(s)\,\mathrm ds\Bigr) . \end{gathered} $$</p>
+          </div>
+
+          <ol class="herleitung">
+            <li>Ist $\omega(t_0) = 0$, so sind die $z_j$ nach dem Lemma abhängig,
+              $\omega \equiv 0$, und es ist nichts zu zeigen. Sonst ist $Z(t)$
+              überall invertierbar; setze $B = Z^{-1}AZ$. Dann ist
+              $Z' = AZ = ZB$, spaltenweise
+              $$ z_j' = \sum_{k} b_{kj}\,z_k . $$</li>
+            <li>Die Determinante ist in jeder Spalte linear; nach der Produktregel
+              $$ \omega' = \sum_{j=1}^{d} \det\bigl(z_1, \dots, z_j', \dots, z_d\bigr) . $$</li>
+            <li>Einsetzen: In der $j$-ten Determinante überlebt von
+              $\sum_k b_{kj} z_k$ nur der Term $k = j$, alle anderen enthalten eine
+              Spalte doppelt. Also
+              $$ \omega' = \sum_j b_{jj}\,\omega = \operatorname{Sp} B\;\omega . $$</li>
+            <li>$B$ ist zu $A$ ähnlich, also $\operatorname{Sp} B = \operatorname{Sp} A$.
+              Die Exponentialform folgt aus der skalaren Gleichung
+              $\omega' = \operatorname{Sp} A\,\omega$.</li>
+          </ol>
+
+          <p>Insbesondere ist die Wronski-Determinante von Lösungen entweder
+            überall null oder nirgends. Für konstantes $A$ und $Z = \mathrm e^{tA}$
+            (siehe unten) folgt $\det \mathrm e^{tA} = \mathrm e^{t \operatorname{Sp} A}$.</p>
+
+          <div class="alltag" data-symbole='{"q": "Ort (kanonische Koordinate)", "p": "Impuls", "H": "Hamiltonfunktion", "γ": "Reibungskonstante"}'>
+            <span class="titel">In der Physik: Phasenraumvolumen</span>
+            <p>Die kanonischen Gleichungen
+              $\dot q = \partial H/\partial p$, $\dot p = -\partial H/\partial q$
+              haben für eine quadratische Hamiltonfunktion die Form
+              $\dot y = Ay$ mit $\operatorname{Sp} A = 0$, denn die Diagonaleinträge
+              $\partial^2 H/\partial q\,\partial p$ und
+              $-\partial^2 H/\partial p\,\partial q$ heben sich weg. Jedes
+              Phasenraumvolumen bleibt erhalten
+              (<a href="../mechanik/hamilton.html#liouville">Satz von Liouville
+              der Mechanik</a>). Mit Reibung $\dot p = \dots - \gamma p$ ist die
+              Spur $-\gamma$, und Volumina schrumpfen wie
+              $\mathrm e^{-\gamma t}$ (Aufgabe 2).</p>
+          </div>
+
+          <h2 id="inhomogen">Inhomogene Systeme</h2>
+
+          <p>Die Differenz zweier Lösungen des inhomogenen Systems löst das
+            homogene. Ist also $u_p$ irgendeine Lösung von $y' = Ay + b$, so sind
+            alle Lösungen $u_p + Zc$ mit $c \in \mathbb R^d$. Eine $u_p$ findet man
+            mit der Variation der Konstanten.</p>
+
+          <ol class="herleitung">
+            <li>Ansatz mit einem zeitabhängigen Vektor statt der Konstanten:
+              $u_p(t) = Z(t)\,c(t)$.</li>
+            <li>Ableiten und $Z' = AZ$ benutzen:
+              $$ u_p' = Z'c + Zc' = A u_p + Zc' . $$</li>
+            <li>Also löst $u_p$ das System genau dann, wenn $Zc' = b$, das heißt
+              $c'(t) = Z(t)^{-1}\,b(t)$, denn $Z(t)$ ist nach dem Lemma
+              invertierbar.</li>
+            <li>Integrieren mit $c(t_0) = 0$:
+              $$ u_p(t) = Z(t) \int_{t_0}^{t} Z(s)^{-1}\,b(s)\,\mathrm ds . $$</li>
+          </ol>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Duhamel-Formel für Systeme)</span>
+            <p>Ist $Z$ eine Fundamentalmatrix von $y' = A(t)\,y$, so ist die
+              Lösung von $y' = A(t)\,y + b(t)$, $y(t_0) = y_0$,
+              $$ y(t) = Z(t)\,Z(t_0)^{-1}\,y_0 + Z(t)\int_{t_0}^{t} Z(s)^{-1}\,b(s)\,\mathrm ds . $$</p>
+          </div>
+
+          <p>Mit der Übergangsmatrix $\Phi(t, s) = Z(t)\,Z(s)^{-1}$, die einen
+            Zustand von der Zeit $s$ zur Zeit $t$ bringt, liest sich das wie im
+            skalaren Fall: $y(t) = \Phi(t, t_0)\,y_0 + \int_{t_0}^{t} \Phi(t, s)\,b(s)\,\mathrm ds$.
+            Der Stoß $b(s)\,\mathrm ds$ zur Zeit $s$ wird bis $t$ frei
+            weiterentwickelt.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Antwortfunktion</span>
+            <p>$\Phi(t, s)$ ist die Antwort des Systems auf einen kurzen Stoß zur
+              Zeit $s$, in der Physik die <strong>Greensche Funktion</strong>
+              oder Antwortfunktion. Die Duhamel-Formel sagt: Die Antwort auf
+              einen beliebigen Antrieb ist die Überlagerung der Antworten auf
+              lauter Stöße. So rechnet man die Polarisation eines Mediums im
+              Lichtfeld oder den Strom in einer Schaltung bei beliebiger
+              Spannung.</p>
+          </div>
+
+          <h2 id="matrixexponential">Das Matrixexponential</h2>
+
+          <p>Ist $A$ konstant, so gibt es eine Fundamentalmatrix in
+            geschlossener Form.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition und Satz</span>
+            <p>Für $A \in \mathbb C^{d \times d}$ konvergiert die Reihe
+              $$ \mathrm e^{A} = \sum_{k=0}^{\infty} \frac{A^k}{k!} $$
+              absolut. $Z(t) = \mathrm e^{tA}$ ist die Fundamentalmatrix von
+              $y' = Ay$ mit $Z(0) = E$, und die Lösung mit $y(t_0) = y_0$ ist
+              $$ y(t) = \mathrm e^{(t - t_0)A}\,y_0 + \int_{t_0}^{t} \mathrm e^{(t - s)A}\,b(s)\,\mathrm ds . $$</p>
+          </div>
+
+          <p>Konvergenz: Mit der Operatornorm ist $\|A^k\| \le \|A\|^k$, also wird
+            die Reihe von $\sum \|A\|^k/k! = \mathrm e^{\|A\|}$ majorisiert. Die
+            Reihe für $\mathrm e^{tA}$ ist eine Potenzreihe in $t$ mit unendlichem
+            Konvergenzradius, man darf gliedweise ableiten:
+            $$ \frac{\mathrm d}{\mathrm dt}\,\mathrm e^{tA} = \sum_{k=1}^{\infty} \frac{k\,t^{k-1}A^k}{k!} = A\sum_{k=1}^{\infty} \frac{t^{k-1}A^{k-1}}{(k - 1)!} = A\,\mathrm e^{tA} . $$
+            Die Picard-Iteration für $y' = Ay$ liefert genau die Teilsummen
+            dieser Reihe (<a href="picard-lindeloef.html#picard-iteration">Picard-Iteration</a>).</p>
+
+          <div class="merkkasten">
+            <span class="titel">Lemma (Rechenregeln)</span>
+            <p>Für $A, B \in \mathbb C^{d \times d}$ und $s, t \in \mathbb C$ gilt:</p>
+            <ol type="a">
+              <li>$AB = BA \;\Rightarrow\; \mathrm e^{A + B} = \mathrm e^{A}\,\mathrm e^{B}$,</li>
+              <li>$\mathrm e^{(s + t)A} = \mathrm e^{sA}\,\mathrm e^{tA}$ und $\bigl(\mathrm e^{A}\bigr)^{-1} = \mathrm e^{-A}$,</li>
+              <li>$\mathrm e^{V A V^{-1}} = V\,\mathrm e^{A}\,V^{-1}$ für invertierbares $V$,</li>
+              <li>$\mathrm e^{\operatorname{diag}(\lambda_1, \dots, \lambda_d)} = \operatorname{diag}\bigl(\mathrm e^{\lambda_1}, \dots, \mathrm e^{\lambda_d}\bigr)$.</li>
+            </ol>
+          </div>
+
+          <p>Regel (a) beweist man wie für Zahlen, mit dem binomischen Satz, der
+            nur für vertauschbare Matrizen gilt. Ohne $AB = BA$ ist sie im
+            Allgemeinen falsch (Aufgabe 4). Regel (c) folgt aus
+            $(VAV^{-1})^k = VA^kV^{-1}$.</p>
+
+          <div class="alltag" data-symbole='{"Ω": "antisymmetrische Matrix", "r": "Ortsvektor", "ω": "Winkelgeschwindigkeit", "H": "Hamiltonoperator", "ħ": "reduziertes Plancksches Wirkungsquantum"}'>
+            <span class="titel">In der Physik: Drehungen und Zeitentwicklung</span>
+            <p>Ist $\Omega$ antisymmetrisch, so ist $\mathrm e^{t\Omega}$ eine
+              Drehung: $r' = \Omega r = \vec\omega \times r$ beschreibt einen
+              starren Körper, der sich mit $\vec\omega$ dreht (Aufgabe 3). In der
+              Quantenmechanik ist der Hamiltonoperator $H$ hermitesch und
+              $\mathrm e^{-\mathrm i Ht/\hbar}$ unitär, die Norm des Zustands
+              bleibt erhalten. Dass $\mathrm e^{A + B} \ne \mathrm e^{A}\mathrm e^{B}$
+              für nicht vertauschbare Operatoren, ist der Grund, warum man
+              kinetische und potentielle Energie in der Zeitentwicklung nicht
+              einfach trennen darf.</p>
+          </div>
+
+          <h2 id="berechnen">Das Matrixexponential berechnen</h2>
+
+          <p>Ist $A$ diagonalisierbar, $A = VDV^{-1}$ mit
+            $D = \operatorname{diag}(\lambda_1, \dots, \lambda_d)$ und den
+            Eigenvektoren $v_j$ als Spalten von $V$, so ist nach (c) und (d)
+            $\mathrm e^{tA} = V\,\mathrm e^{tD}\,V^{-1}$. Dann ist
+            $\mathrm e^{tA}V = V\mathrm e^{tD}$ eine Fundamentalmatrix mit den
+            Spalten $\mathrm e^{\lambda_j t}v_j$
+            (<a href="../lineare-algebra/eigenwerte.html#exponential">Eigenwerte
+            und Matrixexponential</a>).</p>
+
+          <p><strong>Reelle Lösungen.</strong> Ist $A$ reell und
+            $\lambda = \alpha + \mathrm i\beta$ ein Eigenwert mit $\beta \ne 0$ und
+            Eigenvektor $v = a + \mathrm ib$, so ist $\bar\lambda$ Eigenwert zu
+            $\bar v$. Statt der beiden komplexen Lösungen nimmt man
+            $$ \begin{aligned} \operatorname{Re}\bigl(\mathrm e^{\lambda t}v\bigr) &= \mathrm e^{\alpha t}\bigl(a\cos\beta t - b\sin\beta t\bigr), \\ \operatorname{Im}\bigl(\mathrm e^{\lambda t}v\bigr) &= \mathrm e^{\alpha t}\bigl(a\sin\beta t + b\cos\beta t\bigr) . \end{aligned} $$</p>
+
+          <p><strong>Jordan-Ketten.</strong> Ohne genug Eigenvektoren hilft die
+            <a href="../lineare-algebra/jordan.html#exponential">Jordansche
+            Normalform</a>. Ein Jordan-Block der Größe $p$ ist $\lambda E + N$
+            mit nilpotentem $N$, $N^p = 0$. Weil $\lambda E$ mit allem vertauscht,
+            bricht die Reihe ab:
+            $$ \begin{aligned} &\mathrm e^{t(\lambda E + N)} \\ &\quad = \mathrm e^{\lambda t}\Bigl(E + tN + \frac{t^2}{2}N^2 + \dots + \frac{t^{p-1}}{(p - 1)!}N^{p-1}\Bigr) . \end{aligned} $$</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Fundamentalsystem aus Jordan-Ketten)</span>
+            <p>Ist $v_1, \dots, v_p$ eine Jordan-Kette zum Eigenwert $\lambda$,
+              also $(A - \lambda E)v_1 = 0$ und $(A - \lambda E)v_{j+1} = v_j$, so
+              sind
+              $$ \begin{gathered} \mathrm e^{\lambda t}v_1, \quad \mathrm e^{\lambda t}(t v_1 + v_2), \quad \mathrm e^{\lambda t}\Bigl(\tfrac{t^2}{2}v_1 + t v_2 + v_3\Bigr), \\ \dots, \quad \mathrm e^{\lambda t}\Bigl(\tfrac{t^{p-1}}{(p-1)!}v_1 + \dots + t v_{p-1} + v_p\Bigr) \end{gathered} $$
+              Lösungen von $y' = Ay$. Die Ketten aller Jordan-Blöcke zusammen
+              ergeben ein Fundamentalsystem. Jede Lösung hat die Form
+              $\sum_i \mathrm e^{\lambda_i t} p_i(t)$ mit vektorwertigen Polynomen
+              $p_i$, deren Grad kleiner ist als der größte Jordan-Block zu
+              $\lambda_i$.</p>
+          </div>
+
+          <p><strong>Zwei mal zwei.</strong> Für $d = 2$ gibt es eine
+            geschlossene Formel. Sei $\sigma = \tfrac12 \operatorname{Sp} A$,
+            $B = A - \sigma E$ und $\delta = \sigma^2 - \det A$. Nach Cayley-Hamilton ist
+            $B^2 = \delta E$, und die Reihe für $\mathrm e^{tB}$ zerfällt in gerade
+            und ungerade Potenzen:
+            $$ \mathrm e^{tA} = \mathrm e^{\sigma t}\Bigl(\cosh(\sqrt\delta\,t)\,E + \frac{\sinh(\sqrt\delta\,t)}{\sqrt\delta}\,B\Bigr) \quad (\delta \gt 0) . $$
+            Für $\delta \lt 0$ ersetzt man $\cosh, \sinh$ durch $\cos, \sin$ mit
+            $\sqrt{-\delta}$, für $\delta = 0$ ist
+            $\mathrm e^{tA} = \mathrm e^{\sigma t}(E + tB)$. Die Eigenwerte sind
+            $\sigma \pm \sqrt\delta$.</p>
+
+          <h2 id="wachstum">Wachstum der Lösungen</h2>
+
+          <p>Ist $\mu = \max_j \operatorname{Re}\lambda_j$ der größte Realteil der
+            Eigenwerte, so folgt aus der Jordan-Form: Für jedes $\varepsilon \gt 0$
+            gibt es ein $C$ mit $\|\mathrm e^{tA}\| \le C\,\mathrm e^{(\mu + \varepsilon)t}$
+            für $t \ge 0$; gehören zu den Eigenwerten mit Realteil $\mu$ nur
+            Blöcke der Größe $1$, geht es sogar mit $\varepsilon = 0$. Ist also
+            $\mu \lt 0$, so klingen alle Lösungen exponentiell ab. Ist $\mu = 0$,
+            entscheidet die Blockgröße: $y'' = 0$ hat die wachsende Lösung $t$.
+            Wie sich das auf nichtlineare Systeme überträgt, ist das Thema
+            „Stabilität und Phasenporträts“.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"m": "Masse des Protons", "e": "Elementarladung", "B": "magnetische Flussdichte", "v": "Geschwindigkeit", "v_x": "Geschwindigkeit in x-Richtung", "v_y": "Geschwindigkeit in y-Richtung", "ω": "Zyklotron-Kreisfrequenz eB/m", "a": "Beschleunigung durch das elektrische Feld", "b": "Antrieb (0, a)", "T": "Umlaufzeit", "v_D": "Driftgeschwindigkeit", "y": "Ort in y-Richtung", "y_max": "größte Auslenkung in y"}'>
+            <h3>Beispiel 1: Gekreuzte Felder und die Drift</h3>
+            <p>Ein Proton ruht zur Zeit $t = 0$ im Ursprung. Ein Magnetfeld
+              $B = 0{,}50\,\mathrm T$ zeigt in $z$-Richtung, ein elektrisches Feld
+              $\mathcal E = 1{,}0\,\mathrm{kV/m}$ in $y$-Richtung. Wie bewegt es
+              sich?</p>
+            <p><strong>Gegeben:</strong> $m = 1{,}673 \cdot 10^{-27}\,\mathrm{kg}$,
+              $e = 1{,}602 \cdot 10^{-19}\,\mathrm C$, $B$, $\mathcal E$,
+              $v(0) = 0$.
+              <strong>Gesucht:</strong> $v(t)$ und Bahn in der $xy$-Ebene, mittlere
+              Driftgeschwindigkeit, größte Geschwindigkeit, Ausdehnung der
+              Bahn.</p>
+            <ol>
+              <li>Bewegungsgleichung $m\dot{\vec v} = e(\vec{\mathcal E} + \vec v \times \vec B)$
+                mit $\vec v \times \vec B = (v_y B, -v_x B, 0)$:
+                $$ \begin{gathered} \dot v = A v + b, \\ A = \omega\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \qquad b = \begin{pmatrix} 0 \\ a \end{pmatrix} \end{gathered} $$
+                mit $\omega = eB/m$ und $a = e\mathcal E/m$.</li>
+              <li>Zahlen:
+                $$ \begin{aligned} \omega &= \frac{1{,}602 \cdot 10^{-19}\,\mathrm C \cdot 0{,}50\,\mathrm T}{1{,}673 \cdot 10^{-27}\,\mathrm{kg}} \\ &= 4{,}79 \cdot 10^{7}\,\mathrm{s^{-1}}, \\ a &= \frac{1{,}602 \cdot 10^{-19}\,\mathrm C \cdot 1{,}0 \cdot 10^{3}\,\mathrm{V/m}}{1{,}673 \cdot 10^{-27}\,\mathrm{kg}} \\ &= 9{,}58 \cdot 10^{10}\,\mathrm{m/s^2} . \end{aligned} $$</li>
+              <li>Matrixexponential: $A^2 = -\omega^2 E$, die Reihe zerfällt in die
+                Reihen von Kosinus und Sinus:
+                $$ \mathrm e^{tA} = \begin{pmatrix} \cos\omega t & \sin\omega t \\ -\sin\omega t & \cos\omega t \end{pmatrix} . $$</li>
+              <li>Duhamel mit konstantem $b$: Wegen
+                $\frac{\mathrm d}{\mathrm ds}\bigl(-A^{-1}\mathrm e^{(t-s)A}\bigr) = \mathrm e^{(t-s)A}$
+                ist
+                $$ v(t) = \int_0^t \mathrm e^{(t - s)A}\,b\,\mathrm ds = A^{-1}\bigl(\mathrm e^{tA} - E\bigr)\,b . $$</li>
+              <li>Mit $A^{-1} = \frac1\omega\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$
+                ist $A^{-1}b = (-a/\omega, 0)$ und
+                $$ v(t) = \frac{a}{\omega}\begin{pmatrix} 1 - \cos\omega t \\ \sin\omega t \end{pmatrix} . $$</li>
+              <li>Drift: Über eine Umlaufzeit $T = 2\pi/\omega = 131\,\mathrm{ns}$
+                gemittelt bleibt $v_\text{D} = a/\omega = \mathcal E/B$ in
+                $x$-Richtung:
+                $$ v_\text{D} = \frac{1{,}0 \cdot 10^{3}\,\mathrm{V/m}}{0{,}50\,\mathrm T} = 2{,}0 \cdot 10^{3}\,\mathrm{m/s} . $$
+                Die größte Geschwindigkeit ist $2v_\text{D} = 4{,}0\,\mathrm{km/s}$.</li>
+              <li>Bahn: Integrieren gibt die Zykloide
+                $x = \frac{a}{\omega^2}(\omega t - \sin\omega t)$,
+                $y = \frac{a}{\omega^2}(1 - \cos\omega t)$ (Abb. 1). Sie reicht bis
+                $y_\text{max} = 2a/\omega^2 = 84\,\mu\mathrm m$ und kommt pro Umlauf
+                $v_\text{D}T = 0{,}26\,\mathrm{mm}$ voran.</li>
+            </ol>
+            <figure class="abbildung">
+              <svg class="abb" viewBox="0 0 520 180" role="img" aria-label="Diagramm: Bahn des Protons in gekreuzten Feldern. Eine Zykloide mit Bögen von 84 Mikrometer Höhe, die alle 262 Mikrometer den Boden berühren und nach rechts weiterlaufen. Pfeile zeigen das elektrische Feld nach oben und die Driftrichtung nach rechts; das Magnetfeld zeigt aus der Bildebene.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="130.4" y1="48" x2="130.4" y2="128.4"/>
+<text class="klein" x="130.4" y="143.4" text-anchor="middle">100</text>
+<line class="gitter" x1="210.7" y1="48" x2="210.7" y2="128.4"/>
+<text class="klein" x="210.7" y="143.4" text-anchor="middle">200</text>
+<line class="gitter" x1="291.1" y1="48" x2="291.1" y2="128.4"/>
+<text class="klein" x="291.1" y="143.4" text-anchor="middle">300</text>
+<line class="gitter" x1="371.4" y1="48" x2="371.4" y2="128.4"/>
+<text class="klein" x="371.4" y="143.4" text-anchor="middle">400</text>
+<line class="gitter" x1="451.8" y1="48" x2="451.8" y2="128.4"/>
+<text class="klein" x="451.8" y="143.4" text-anchor="middle">500</text>
+<line class="hilfslinie" x1="50" y1="60.9" x2="500" y2="60.9"/>
+<text class="klein" x="44" y="64.9" text-anchor="end">84</text>
+<text class="klein" x="44" y="132.4" text-anchor="end">0</text>
+<line class="achse" x1="50" y1="128.4" x2="512" y2="128.4" marker-end="url(#pfeil-abb1)"/>
+<line class="achse" x1="50" y1="128.4" x2="50" y2="34" marker-end="url(#pfeil-abb1)"/>
+<polyline class="kurve kupfer" fill="none" points="50,128.4 50.9,123.3 53.2,117.1 57.2,109.6 60.9,104.2 65,99.2 71.9,92.1 78.7,86.4 88.2,79.8 95,75.9 104.4,71.4 111.1,68.8 119.3,66.2 127.8,64.1 139.1,62.2 148,61.4 154.5,61.2 162.2,61.4 172.4,62.3 181.2,63.7 189.7,65.7 200.3,69 208,72.1 214.3,75.1 222.2,79.5 231.8,86.1 238.6,91.8 244.4,97.6 249.7,103.9 253.8,109.9 257.3,116.4 259.3,121.3 260.3,124.7 260.8,128.4 261.8,123.1 263,119.6 265.4,114.3 270.2,106.4 276.1,98.9 283.1,91.8 291.5,84.9 299.5,79.5 309.4,74.1 318,70.3 328.4,66.7 340.5,63.7 351.8,62 362.1,61.3 373.6,61.4 382.6,62.2 393.9,64.1 408.2,68 420.5,72.9 426.7,75.9 433.5,79.8 445.4,88.3 449.8,92.1 456.7,99.2 460.3,103.6 464.1,109.1 466.7,113.5 469.6,119.8 471.3,125.4 471.7,128.4"/>
+<circle class="punkt kupfer" cx="50" cy="128.4" r="3"/>
+<circle class="punkt kupfer" cx="260.8" cy="128.4" r="3"/>
+<circle class="punkt kupfer" cx="471.7" cy="128.4" r="3"/>
+<text class="klein" x="514" y="132.4">x in µm</text>
+<text class="klein" x="58" y="44">y in µm</text>
+<line class="achse" x1="260.8" y1="102.6" x2="260.8" y2="70.5" marker-end="url(#pfeil-abb1)"/>
+<text class="klein" x="266.8" y="86.6">E</text>
+<text class="klein" x="154.5" y="48" text-anchor="middle">B aus der Ebene ⊙</text>
+<line class="achse" x1="291.1" y1="44" x2="371.4" y2="44" marker-end="url(#pfeil-abb1)"/>
+<text class="klein" x="331.2" y="38" text-anchor="middle">Drift E/B</text>
+</svg>
+<figcaption>Abb. 1: Bahn des Protons in gekreuzten Feldern
+                (gleicher Maßstab in $x$ und $y$). Das elektrische Feld beschleunigt
+                es nach oben, das Magnetfeld biegt die Bahn um. In den Spitzen ist
+                es kurz in Ruhe. Im Mittel driftet es mit
+                $\mathcal E/B$ senkrecht zu beiden Feldern.</figcaption>
+            </figure>
+            <p>Einheitencheck: $eB/m$ hat
+              $\mathrm{C \cdot T/kg} = \mathrm{C \cdot kg/(C\,s\,kg)} = \mathrm{s^{-1}}$;
+              $\mathcal E/B$ hat $\frac{\mathrm{V/m}}{\mathrm{V\,s/m^2}} = \mathrm{m/s}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Das Proton läuft auf
+              einer Zykloide mit $2{,}0\,\mathrm{km/s}$ im Mittel in
+              $x$-Richtung, also in Richtung $\vec{\mathcal E} \times \vec B$. Die
+              Drift $\mathcal E/B$ hängt weder von Masse noch Ladung ab; ein
+              Elektron driftet genauso schnell in dieselbe Richtung, nur auf viel
+              kleineren Schleifen. Diese Drift treibt Plasmen in
+              Fusionsanlagen und in der Magnetosphäre.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"C_1": "Wärmekapazität des Aluminiumblocks", "C_2": "Wärmekapazität des Eisenblocks", "G": "Wärmeleitwert der Kontaktfläche", "T": "Temperaturvektor", "T_1": "Temperatur des Aluminiums", "T_2": "Temperatur des Eisens", "λ_1": "Eigenwert 0", "λ_2": "Abklingrate", "v_1": "Eigenvektor zu 0", "v_2": "Eigenvektor zu λ₂", "x": "erste Komponente", "y": "zweite Komponente", "τ": "Zeitkonstante"}'>
+            <h3>Beispiel 2: Zwei Metallblöcke gleichen sich an</h3>
+            <p>Ein Aluminiumblock ($C_1 = 900\,\mathrm{J/K}$) mit
+              $80\,{}^\circ\mathrm C$ wird gegen einen Eisenblock
+              ($C_2 = 450\,\mathrm{J/K}$) mit $20\,{}^\circ\mathrm C$ gepresst. Über
+              die Kontaktfläche fließt der Wärmestrom $G(T_1 - T_2)$ mit
+              $G = 3{,}0\,\mathrm{W/K}$; nach außen geht keine Wärme verloren.</p>
+            <p><strong>Gegeben:</strong> $C_1$, $C_2$, $G$, $T_1(0)$, $T_2(0)$.
+              <strong>Gesucht:</strong> $T_1(t)$, $T_2(t)$ und die Zeit, bis sich
+              die Temperaturen um weniger als $1\,\mathrm K$ unterscheiden.</p>
+            <ol>
+              <li>Energiebilanz:
+                $C_1\dot T_1 = -G(T_1 - T_2)$, $C_2\dot T_2 = G(T_1 - T_2)$, also
+                $$ \begin{aligned} \dot T &= AT, \\ A &= \begin{pmatrix} -G/C_1 & G/C_1 \\ G/C_2 & -G/C_2 \end{pmatrix} \\ &= \begin{pmatrix} -\tfrac{1}{300} & \tfrac{1}{300} \\ \tfrac{1}{150} & -\tfrac{1}{150} \end{pmatrix}\,\mathrm{s^{-1}} . \end{aligned} $$</li>
+              <li>Eigenwerte: $\det A = 0$, also $\lambda_1 = 0$, und
+                $\lambda_2 = \operatorname{Sp} A = -\bigl(\tfrac{1}{300} + \tfrac{1}{150}\bigr)\,\mathrm{s^{-1}} = -0{,}010\,\mathrm{s^{-1}}$.</li>
+              <li>Eigenvektoren: zu $0$ ist $v_1 = (1, 1)$ (gleiche Temperaturen
+                bleiben gleich); zu $\lambda_2$ aus
+                $\tfrac{2}{300}x + \tfrac{1}{300}y = 0$ der Vektor $v_2 = (1, -2)$.</li>
+              <li>Start zerlegen:
+                $(80, 20)\,{}^\circ\mathrm C = 60\,{}^\circ\mathrm C \cdot (1, 1) + 20\,\mathrm K \cdot (1, -2)$.</li>
+              <li>Lösung mit $\tau = 1/|\lambda_2| = 100\,\mathrm s$:
+                $$ \begin{aligned} T_1 &= 60\,{}^\circ\mathrm C + 20\,\mathrm K\,\mathrm e^{-t/\tau}, \\ T_2 &= 60\,{}^\circ\mathrm C - 40\,\mathrm K\,\mathrm e^{-t/\tau} . \end{aligned} $$</li>
+              <li>Differenz $T_1 - T_2 = 60\,\mathrm K\,\mathrm e^{-t/\tau}$; sie ist
+                $1\,\mathrm K$ bei
+                $t = \tau \ln 60 = 100\,\mathrm s \cdot 4{,}09 = 409\,\mathrm s \approx 6{,}8\,\mathrm{min}$.</li>
+            </ol>
+            <figure class="abbildung">
+              <svg class="abb" viewBox="0 0 520 280" role="img" aria-label="Diagramm: Temperaturen der beiden Blöcke über der Zeit bis 600 Sekunden. Aluminium fällt von 80 auf 60 Grad Celsius, Eisen steigt von 20 auf 60 Grad Celsius, beide nähern sich exponentiell der gestrichelten Linie bei 60 Grad.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="128.3" y1="22" x2="128.3" y2="246"/>
+<text class="klein" x="128.3" y="262" text-anchor="middle">100</text>
+<line class="gitter" x1="198.7" y1="22" x2="198.7" y2="246"/>
+<text class="klein" x="198.7" y="262" text-anchor="middle">200</text>
+<line class="gitter" x1="269" y1="22" x2="269" y2="246"/>
+<text class="klein" x="269" y="262" text-anchor="middle">300</text>
+<line class="gitter" x1="339.3" y1="22" x2="339.3" y2="246"/>
+<text class="klein" x="339.3" y="262" text-anchor="middle">400</text>
+<line class="gitter" x1="409.7" y1="22" x2="409.7" y2="246"/>
+<text class="klein" x="409.7" y="262" text-anchor="middle">500</text>
+<line class="gitter" x1="480" y1="22" x2="480" y2="246"/>
+<text class="klein" x="480" y="262" text-anchor="middle">600</text>
+<line class="gitter" x1="58" y1="218" x2="480" y2="218"/>
+<text class="klein" x="51" y="222" text-anchor="end">20</text>
+<line class="gitter" x1="58" y1="162" x2="480" y2="162"/>
+<text class="klein" x="51" y="166" text-anchor="end">40</text>
+<line class="gitter" x1="58" y1="106" x2="480" y2="106"/>
+<text class="klein" x="51" y="110" text-anchor="end">60</text>
+<line class="gitter" x1="58" y1="50" x2="480" y2="50"/>
+<text class="klein" x="51" y="54" text-anchor="end">80</text>
+<line class="hilfslinie" x1="58" y1="106" x2="480" y2="106"/>
+<polyline class="kurve kupfer" fill="none" points="58,50 62.2,53.3 72.1,60.2 86.1,68.5 100.2,75.3 110,79.3 125.5,84.6 143.8,89.5 162.1,93.3 183.2,96.6 211.3,99.7 236.6,101.6 260.6,102.9 287.3,103.9 361.8,105.3 480,105.9"/>
+<polyline class="kurve blau" fill="none" points="58,218 67.8,203.4 77.7,190.6 83.3,184.1 88.9,178.1 98.8,168.7 110,159.4 121.3,151.5 126.9,148 142.4,139.7 152.2,135.3 159.3,132.5 173.3,127.7 186,124.1 207.1,119.4 219.8,117.2 236.6,114.8 263.4,112 291.5,110 336.5,108.1 368.9,107.3 420.9,106.6 480,106.3"/>
+<text class="kupfer halo" x="86.1" y="58.5" text-anchor="start">Aluminium</text>
+<text class="blau halo" x="107.2" y="179.6" text-anchor="start">Eisen</text>
+<text class="klein halo" x="478" y="100" text-anchor="end">60 °C</text>
+<line class="achse" x1="58" y1="246" x2="496" y2="246" marker-end="url(#pfeil-abb2)"/>
+<line class="achse" x1="58" y1="246" x2="58" y2="10" marker-end="url(#pfeil-abb2)"/>
+<text class="klein" x="498" y="250">t in s</text>
+<text class="klein" x="66" y="20">T in °C</text>
+</svg>
+<figcaption>Abb. 2: Temperaturen von Aluminium (rot) und Eisen
+                (blau). Beide laufen mit derselben Zeitkonstante $100\,\mathrm s$ auf
+                $60\,{}^\circ\mathrm C$ zu (gestrichelt). Das Eisen ändert seine
+                Temperatur doppelt so stark, weil es die halbe Wärmekapazität
+                hat.</figcaption>
+            </figure>
+            <p>Einheitencheck: $G/C$ hat $\frac{\mathrm{W/K}}{\mathrm{J/K}} = \mathrm{s^{-1}}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Endtemperatur
+              $60\,{}^\circ\mathrm C$ ist das mit den Wärmekapazitäten gewichtete
+              Mittel, $(900 \cdot 80 + 450 \cdot 20)/1350 = 60$. Der Eigenwert $0$
+              gehört zur Erhaltungsgröße: In $v_2$ ist
+              $C_1 \cdot 1 + C_2 \cdot (-2) = 0$, dieser Anteil verschiebt nur
+              Energie und ändert die Gesamtenergie nicht. Die Spur
+              $-0{,}010\,\mathrm{s^{-1}}$ ist die Summe der Eigenwerte, wie es sein
+              muss.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"y_1": "erste Komponente der Lösung", "y_2": "zweite Komponente der Lösung"}'>
+            <h3>Beispiel 3: Ein Jordan-Block mit passendem Antrieb</h3>
+            <p>Löse $y' = Ay + b(t)$ mit
+              $$ \begin{gathered} A = \begin{pmatrix} -3 & 1 \\ -1 & -1 \end{pmatrix}, \qquad b(t) = \mathrm e^{-2t}\begin{pmatrix} 1 \\ 0 \end{pmatrix}, \\ y(0) = 0 . \end{gathered} $$</p>
+            <p><strong>Gegeben:</strong> $A$, $b$, $y(0)$.
+              <strong>Gesucht:</strong> Eigenwerte, Jordan-Kette,
+              $\mathrm e^{tA}$, Lösung, Kontrolle mit Liouville.</p>
+            <ol>
+              <li>$\operatorname{Sp} A = -4$, $\det A = 3 + 1 = 4$, also
+                $\lambda^2 + 4\lambda + 4 = (\lambda + 2)^2$: doppelter Eigenwert
+                $-2$.</li>
+              <li>$N = A + 2E = \begin{pmatrix} -1 & 1 \\ -1 & 1 \end{pmatrix}$ hat
+                Rang $1$, also nur einen Eigenvektor $v_1 = (1, 1)$, und
+                $N^2 = 0$. Hauptvektor aus $Nv_2 = v_1$: $v_2 = (0, 1)$.</li>
+              <li>Matrixexponential (Reihe bricht ab):
+                $$ \mathrm e^{tA} = \mathrm e^{-2t}(E + tN) = \mathrm e^{-2t}\begin{pmatrix} 1 - t & t \\ -t & 1 + t \end{pmatrix} . $$</li>
+              <li>Liouville: $\det \mathrm e^{tA} = \mathrm e^{-4t}\bigl((1 - t)(1 + t) + t^2\bigr) = \mathrm e^{-4t} = \mathrm e^{t \operatorname{Sp} A}$.</li>
+              <li>Duhamel: $\mathrm e^{(t-s)A}b(s) = \mathrm e^{-2t}\,(E + (t - s)N)(1, 0)$
+                $= \mathrm e^{-2t}\bigl(1 - (t - s), -(t - s)\bigr)$. Der Antrieb hat
+                denselben Exponenten wie das System, der Faktor $\mathrm e^{2s}$
+                hebt sich weg.</li>
+              <li>Integrieren über $s$ von $0$ bis $t$ mit
+                $\int_0^t (t - s)\,\mathrm ds = t^2/2$:
+                $$ y(t) = \mathrm e^{-2t}\begin{pmatrix} t - t^2/2 \\ -t^2/2 \end{pmatrix} . $$</li>
+              <li>Probe in der zweiten Zeile:
+                $y_2' = \mathrm e^{-2t}(t^2 - t)$ und
+                $-y_1 - y_2 = \mathrm e^{-2t}(-t + t^2/2 + t^2/2) = \mathrm e^{-2t}(t^2 - t)$.</li>
+            </ol>
+            <p>Einheitencheck: entfällt, rein mathematisches Beispiel.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Der Jordan-Block allein
+              bringt den Faktor $t$, der Antrieb mit dem Eigenwert im Exponenten
+              einen weiteren: Es entsteht $t^2\mathrm e^{-2t}$. Das ist dieselbe
+              Resonanz wie beim angetriebenen Oszillator, nur ohne Schwingung.
+              Für große $t$ gewinnt trotzdem $\mathrm e^{-2t}$, die Lösung klingt
+              ab.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Gib bei Fundamentalsystemen immer an, wie du die Unabhängigkeit
+            geprüft hast. Matrizen sind reell, Zahlenwerte auf zwei bis drei
+            Stellen.</p>
+
+          <div class="aufgabe" data-symbole='{"z_1": "erste Lösung", "z_2": "zweite Lösung", "c_1": "Koeffizient von z₁", "c_2": "Koeffizient von z₂"}'>
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Gegeben ist $y' = Ay$ mit
+              $A = \begin{pmatrix} 1 & 1 \\ 2 & 0 \end{pmatrix}$ und die Funktionen
+              $z_1(t) = \mathrm e^{2t}(1, 1)$, $z_2(t) = \mathrm e^{-t}(1, -2)$.</p>
+            <ol type="a">
+              <li>Zeige, dass $z_1$ und $z_2$ Lösungen sind.</li>
+              <li>Berechne die Wronski-Determinante $\omega(t)$ und bestätige den
+                Satz von Liouville.</li>
+              <li>Löse das Anfangswertproblem $y(0) = (2, -1)$.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$A(1, 1) = (2, 2) = 2\,(1, 1)$ und
+                  $A(1, -2) = (-1, 2) = -1 \cdot (1, -2)$: Beides sind
+                  Eigenvektoren, also $z_j' = \lambda_j z_j = Az_j$.</li>
+                <li>$\omega(t) = \det\begin{pmatrix} \mathrm e^{2t} & \mathrm e^{-t} \\ \mathrm e^{2t} & -2\mathrm e^{-t} \end{pmatrix} = -3\,\mathrm e^{t}$.
+                  Liouville: $\omega(0)\,\mathrm e^{t \operatorname{Sp} A} = -3\,\mathrm e^{t}$
+                  mit $\operatorname{Sp} A = 1$. Da $\omega \ne 0$, ist
+                  $(z_1, z_2)$ ein Fundamentalsystem.</li>
+                <li>$c_1 + c_2 = 2$, $c_1 - 2c_2 = -1$ gibt $c_1 = c_2 = 1$:
+                  $y(t) = \bigl(\mathrm e^{2t} + \mathrm e^{-t}, \mathrm e^{2t} - 2\mathrm e^{-t}\bigr)$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"x": "Auslenkung", "v": "Geschwindigkeit", "ω_0": "Eigenkreisfrequenz", "γ": "Dämpfungskonstante", "F": "Fläche der Zustände", "F_0": "Anfangsfläche"}'>
+            <h3>Aufgabe 2: Reibung verdichtet den Phasenraum
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Viele gleiche Federpendel mit
+              $\ddot x = -\omega_0^2 x - \gamma\dot x$ starten mit leicht
+              verschiedenen Orten und Geschwindigkeiten; ihre Startpunkte füllen in
+              der $(x, v)$-Ebene eine Fläche $F_0$.</p>
+            <ol type="a">
+              <li>Schreibe das System als $\dot y = Ay$ und gib
+                $\operatorname{Sp} A$ an.</li>
+              <li>Nach welcher Zeit hat sich die Fläche halbiert, wenn
+                $\gamma = 0{,}10\,\mathrm{s^{-1}}$ ist? Hängt das von $\omega_0$
+                ab?</li>
+              <li>Was passiert ohne Reibung?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$y = (x, v)$, $A = \begin{pmatrix} 0 & 1 \\ -\omega_0^2 & -\gamma \end{pmatrix}$,
+                  $\operatorname{Sp} A = -\gamma$.</li>
+                <li>Die Fläche ist $F(t) = |\det \mathrm e^{tA}|\,F_0 = \mathrm e^{-\gamma t}F_0$
+                  (Liouville). Halbiert nach
+                  $t = \ln 2/\gamma = 0{,}693/0{,}10\,\mathrm{s^{-1}} = 6{,}9\,\mathrm s$,
+                  unabhängig von $\omega_0$ und davon, ob die Pendel schwingen oder
+                  kriechen.</li>
+                <li>Mit $\gamma = 0$ ist die Spur null, die Fläche bleibt
+                  erhalten. Sie wird nur gedreht und verformt (im Modell auf der
+                  Seite Verstehen zu sehen).</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"ω": "Winkelgeschwindigkeit", "n": "Einheitsvektor der Drehachse", "r": "Ortsvektor", "K": "Matrix von r ↦ n × r", "e_x": "Einheitsvektor in x-Richtung", "e_y": "Einheitsvektor in y-Richtung", "e_z": "Einheitsvektor in z-Richtung", "m": "Summationsindex"}'>
+            <h3>Aufgabe 3: Drehungen als Exponential
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Ein starrer Körper dreht sich mit der Winkelgeschwindigkeit
+              $\vec\omega = \omega\,\hat n$, $|\hat n| = 1$. Jeder Punkt erfüllt
+              $\dot{\vec r} = \vec\omega \times \vec r = \omega K\vec r$, wobei $K$
+              die Matrix von $\vec r \mapsto \hat n \times \vec r$ ist.</p>
+            <ol type="a">
+              <li>Zeige $K^3 = -K$. (Tipp: $K^2\vec r = \hat n(\hat n \cdot \vec r) - \vec r$.)</li>
+              <li>Folgere die Formel von Rodrigues
+                $$ \mathrm e^{t\omega K} = E + \sin(\omega t)\,K + \bigl(1 - \cos\omega t\bigr)K^2 . $$</li>
+              <li>Für $\hat n = (1, 1, 1)/\sqrt3$ und $\omega t = 2\pi/3$: Wohin
+                gehen $\hat e_x$, $\hat e_y$, $\hat e_z$?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Nach der Graßmann-Identität ist
+                  $\hat n \times (\hat n \times \vec r) = \hat n(\hat n \cdot \vec r) - \vec r$.
+                  Nochmals $\hat n \times$ angewandt: $\hat n \times \hat n = 0$, also
+                  $K^3\vec r = -\hat n \times \vec r = -K\vec r$.</li>
+                <li>Aus $K^3 = -K$ folgt $K^{2m+1} = (-1)^m K$ und
+                  $K^{2m} = (-1)^{m-1}K^2$ für $m \ge 1$. In der Reihe:
+                  $\sum_m (-1)^m \frac{(\omega t)^{2m+1}}{(2m+1)!}K = \sin(\omega t)\,K$ und
+                  $\sum_{m \ge 1} (-1)^{m-1}\frac{(\omega t)^{2m}}{(2m)!}K^2 = (1 - \cos\omega t)K^2$.</li>
+                <li>$K\hat e_x = \hat n \times \hat e_x = (0, 1, -1)/\sqrt3$,
+                  $K^2\hat e_x = \hat n/\sqrt3 - \hat e_x = (-2, 1, 1)/3$. Mit
+                  $\sin = \sqrt3/2$, $1 - \cos = 3/2$:
+                  $\hat e_x + \tfrac12(0, 1, -1) + \tfrac12(-2, 1, 1) = (0, 1, 0)$.
+                  Also $\hat e_x \to \hat e_y$, ebenso $\hat e_y \to \hat e_z$ und
+                  $\hat e_z \to \hat e_x$: Eine Drittel-Drehung um die
+                  Raumdiagonale vertauscht die Achsen zyklisch.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"B": "zweite Matrix"}'>
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Sei $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ und
+              $B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$.</p>
+            <ol type="a">
+              <li>Berechne $\mathrm e^{A}$, $\mathrm e^{B}$ und ihr Produkt.</li>
+              <li>Berechne $\mathrm e^{A + B}$ mit der Formel für
+                $2 \times 2$-Matrizen und vergleiche.</li>
+              <li>Prüfe $\det$ aller drei Matrizen mit dem Satz von Liouville.</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$A^2 = B^2 = 0$: $\mathrm e^{A} = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$,
+                  $\mathrm e^{B} = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$,
+                  $\mathrm e^{A}\mathrm e^{B} = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$.</li>
+                <li>$A + B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$: $\sigma = 0$,
+                  $\delta = 0 - (-1) = 1$, also
+                  $\mathrm e^{A + B} = \cosh 1\,E + \sinh 1\,(A + B) = \begin{pmatrix} 1{,}543 & 1{,}175 \\ 1{,}175 & 1{,}543 \end{pmatrix}$.
+                  Das ist nicht $\mathrm e^{A}\mathrm e^{B}$, schon die
+                  Diagonalen unterscheiden sich. Der Grund:
+                  $AB - BA = \operatorname{diag}(1, -1) \ne 0$.</li>
+                <li>Alle Spuren sind null, also alle Determinanten $1$:
+                  $2 - 1 = 1$ und $\cosh^2 1 - \sinh^2 1 = 1$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"v": "mittlere Geschwindigkeit der Elektronen", "v_x": "Geschwindigkeit in x-Richtung", "v_y": "Geschwindigkeit in y-Richtung", "e": "Elementarladung", "m_e": "Elektronenmasse", "τ": "Stoßzeit", "B": "magnetische Flussdichte", "ω_c": "Zyklotron-Kreisfrequenz eB/m*", "v_s": "stationäre Geschwindigkeit", "μ": "Beweglichkeit eτ/m*", "θ": "Hall-Winkel", "m": "effektive Masse (m*)"}'>
+            <h3>Aufgabe 5: Der Hall-Winkel
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Im <a href="../festkoerper/elektronengas.html#drude">Drude-Modell</a>
+              gilt für die mittlere Geschwindigkeit der Elektronen (Ladung $-e$,
+              effektive Masse $m^*$, Stoßzeit $\tau$) im Feld
+              $\vec{\mathcal E} = (\mathcal E, 0, 0)$ und
+              $\vec B = (0, 0, B)$:
+              $$ \dot{\vec v} = -\frac{\vec v}{\tau} - \frac{e}{m^*}\bigl(\vec{\mathcal E} + \vec v \times \vec B\bigr) . $$
+              Zahlen für GaAs: $m^* = 0{,}067\,m_e$, $\tau = 0{,}30\,\mathrm{ps}$,
+              $B = 1{,}0\,\mathrm T$, $\mathcal E = 100\,\mathrm{V/m}$.</p>
+            <ol type="a">
+              <li>Schreibe die Gleichung für $(v_x, v_y)$ als $\dot v = Av + b$ mit
+                $\omega_c = eB/m^*$ und bestimme die Eigenwerte von $A$.</li>
+              <li>Bestimme die stationäre Geschwindigkeit $v_s = -A^{-1}b$, ihren
+                Betrag und den Winkel $\theta$ zwischen $-\vec{\mathcal E}$ und
+                $v_s$ (Hall-Winkel). Zeige $\tan\theta = \omega_c\tau$.</li>
+              <li>Wie sieht $v(t)$ für $v(0) = 0$ aus, und wie viele Umläufe
+                macht die Abweichung, während sie auf $1/\mathrm e$ abklingt?</li>
+            </ol>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\vec v \times \vec B = (v_y B, -v_x B)$, also
+                  $$ A = \begin{pmatrix} -1/\tau & -\omega_c \\ \omega_c & -1/\tau \end{pmatrix}, \quad b = \begin{pmatrix} -e\mathcal E/m^* \\ 0 \end{pmatrix} . $$
+                  $\omega_c = \frac{1{,}602 \cdot 10^{-19} \cdot 1{,}0}{0{,}067 \cdot 9{,}109 \cdot 10^{-31}}\,\mathrm{s^{-1}} = 2{,}63 \cdot 10^{12}\,\mathrm{s^{-1}}$.
+                  Eigenwerte $-1/\tau \pm \mathrm i\omega_c$.</li>
+                <li>$A^{-1} = \frac{1}{1/\tau^2 + \omega_c^2}\begin{pmatrix} -1/\tau & \omega_c \\ -\omega_c & -1/\tau \end{pmatrix}$,
+                  also mit der Beweglichkeit $\mu = e\tau/m^*$
+                  $$ v_s = -\frac{\mu\mathcal E}{1 + (\omega_c\tau)^2}\begin{pmatrix} 1 \\ \omega_c\tau \end{pmatrix} . $$
+                  Hier $\mu = 0{,}79\,\mathrm{m^2/(V\,s)}$ und
+                  $\omega_c\tau = \mu B = 0{,}79$. Betrag
+                  $|v_s| = \mu\mathcal E/\sqrt{1 + (\omega_c\tau)^2} = 62\,\mathrm{m/s}$,
+                  Hall-Winkel $\tan\theta = \omega_c\tau$, $\theta = 38^\circ$.</li>
+                <li>$v(t) = v_s - \mathrm e^{tA}v_s$ mit
+                  $\mathrm e^{tA} = \mathrm e^{-t/\tau}\begin{pmatrix} \cos\omega_c t & -\sin\omega_c t \\ \sin\omega_c t & \cos\omega_c t \end{pmatrix}$:
+                  Die Geschwindigkeit läuft auf einer gedämpften Spirale nach
+                  $v_s$. Während der Zeit $\tau$ dreht sie sich um
+                  $\omega_c\tau = 0{,}79$ rad, also $0{,}13$ Umläufe.</li>
+              </ol>
+              <p>Zum Nachdenken: In Kupfer ist $\mu \approx 4 \cdot 10^{-3}\,\mathrm{m^2/(V\,s)}$
+                und der Hall-Winkel bei $1\,\mathrm T$ nur $0{,}23^\circ$. Erst in
+                sehr reinen Halbleitern bei tiefer Temperatur wird
+                $\omega_c\tau \gg 1$, und die Elektronen laufen viele Kreise
+                zwischen zwei Stößen.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"y_1": "erste Komponente", "y_2": "zweite Komponente"}'>
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Sei $A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 1 & 2 \end{pmatrix}$.</p>
+            <ol type="a">
+              <li>Bestimme die Eigenwerte, die Dimension des Eigenraums und die
+                Größen der Jordan-Blöcke.</li>
+              <li>Berechne $\mathrm e^{tA}$ und prüfe $\det \mathrm e^{tA}$.</li>
+              <li>Löse $y' = Ay$, $y(0) = (0, 1, 0)$.</li>
+            </ol>
+            <p><em>Zum Nachdenken:</em> Warum kommt in keiner Lösung $t^2\mathrm e^{2t}$ vor?</p>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\det(A - \lambda E) = (2 - \lambda)^3$ (Entwicklung nach der
+                  zweiten Zeile): einziger Eigenwert $2$. $N = A - 2E$ hat nur in
+                  der zweiten Spalte Einträge $(1, 0, 1)$, also Rang $1$; der
+                  Eigenraum $\ker N$ hat Dimension $2$. Zwei Blöcke, Größen $2$ und
+                  $1$.</li>
+                <li>$N^2 = 0$ (die zweite Zeile von $N$ ist null), also
+                  $$ \mathrm e^{tA} = \mathrm e^{2t}(E + tN) = \mathrm e^{2t}\begin{pmatrix} 1 & t & 0 \\ 0 & 1 & 0 \\ 0 & t & 1 \end{pmatrix} . $$
+                  $\det = \mathrm e^{6t} = \mathrm e^{t \operatorname{Sp} A}$ mit
+                  $\operatorname{Sp} A = 6$.</li>
+                <li>$y(t) = \mathrm e^{tA}(0, 1, 0) = \mathrm e^{2t}(t, 1, t)$. Probe:
+                  $y_1' = \mathrm e^{2t}(2t + 1) = 2y_1 + y_2$.</li>
+              </ol>
+              <p>Zum Nachdenken: Der größte Jordan-Block hat Größe $2$, also
+                $N^2 = 0$, und die Polynome vor $\mathrm e^{2t}$ haben höchstens
+                Grad $1$. Die algebraische Vielfachheit $3$ allein erzwingt kein
+                $t^2$.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

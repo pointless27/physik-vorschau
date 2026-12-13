@@ -95,6 +95,139 @@ var FORMELSAMMLUNG = {
    "ω": "Kreisfrequenz"
   }
  },
+ "algebraische-strukturen": {
+  "kaesten": [
+   {
+    "html": "<p>Eine Relation $\\sim$ auf $X$ heißt\n<strong>Äquivalenzrelation</strong>, wenn für alle\n$x, y, z \\in X$ gilt:</p>\n<ol>\n<li>$x \\sim x$ (reflexiv),</li>\n<li>$x \\sim y \\Rightarrow y \\sim x$ (symmetrisch),</li>\n<li>$x \\sim y$ und $y \\sim z \\Rightarrow x \\sim z$ (transitiv).</li>\n</ol>\n<p>Die <strong>Äquivalenzklasse</strong> von $x$ ist\n$[x] = \\{y \\in X \\mid y \\sim x\\}$, die Menge aller Klassen heißt\n$X/{\\sim}$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Äquivalenzrelation)"
+   },
+   {
+    "html": "<p>Für $x, y \\in X$ sind äquivalent: $x \\sim y$, $[x] = [y]$ und\n$[x] \\cap [y] \\ne \\emptyset$. Insbesondere zerfällt $X$ in\npaarweise disjunkte Klassen, und jedes Element liegt in genau\neiner.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Klassen zerlegen die Menge)"
+   },
+   {
+    "html": "<p>Eine <strong>Gruppe</strong> $(G, \\cdot)$ ist eine Menge $G$ mit\neiner Verknüpfung $G \\times G \\to G$, $(a, b) \\mapsto a \\cdot b$,\nsodass gilt:</p>\n<ol>\n<li>$(a \\cdot b) \\cdot c = a \\cdot (b \\cdot c)$ für alle $a, b, c$ (assoziativ),</li>\n<li>es gibt ein $e \\in G$ mit $e \\cdot a = a \\cdot e = a$ für alle $a$ (neutrales Element),</li>\n<li>zu jedem $a$ gibt es ein $b$ mit $a \\cdot b = b \\cdot a = e$ (inverses Element).</li>\n</ol>\n<p>Gilt außerdem $a \\cdot b = b \\cdot a$ für alle $a, b$, heißt die\nGruppe <strong>abelsch</strong>. Die Anzahl $|G|$ der Elemente\nheißt <strong>Ordnung</strong> der Gruppe.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Gruppe)"
+   },
+   {
+    "html": "<p>Eine Teilmenge $H \\subset G$ heißt <strong>Untergruppe</strong>,\nwenn sie $e$ enthält und mit $a, b$ auch $ab$ und $a^{-1}$\nenthält. Gleichwertig ist das\n<strong>Untergruppenkriterium</strong>:</p>\n$$ H \\ne \\emptyset \\quad\\text{und}\\quad a, b \\in H \\;\\Rightarrow\\; a\\,b^{-1} \\in H . $$\n<p>Ist $G$ endlich, genügt schon $H \\ne \\emptyset$ und\n$a, b \\in H \\Rightarrow ab \\in H$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition und Satz (Untergruppe)"
+   },
+   {
+    "html": "<p>Ist $G$ endlich und $H$ eine Untergruppe, so teilt $|H|$ die\nGruppenordnung $|G|$. Insbesondere teilt die Ordnung jedes\nElements, die kleinste Zahl $k \\ge 1$ mit $a^k = e$, die Zahl\n$|G|$, und es gilt $a^{|G|} = e$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz von Lagrange"
+   },
+   {
+    "html": "<p>Eine Abbildung $f\\colon G \\to H$ zwischen Gruppen heißt\n<strong>Homomorphismus</strong>, wenn\n$$ f(a \\cdot b) = f(a) \\cdot f(b) \\qquad \\text{für alle } a, b \\in G . $$\nEin bijektiver Homomorphismus heißt\n<strong>Isomorphismus</strong>; gibt es einen, so heißen $G$ und\n$H$ isomorph, $G \\cong H$. Der <strong>Kern</strong> ist\n$\\ker f = \\{a \\in G \\mid f(a) = e_H\\}$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Homomorphismus)"
+   },
+   {
+    "html": "<p>Ein <strong>Ring</strong> $(R, +, \\cdot)$ ist eine Menge mit zwei\nVerknüpfungen, sodass $(R, +)$ eine abelsche Gruppe ist (neutrales\nElement $0$), die Multiplikation assoziativ ist und ein\nEinselement $1$ hat, und die Distributivgesetze\n$a(b + c) = ab + ac$ und $(a + b)c = ac + bc$ gelten. Ist\n$ab = ba$ für alle $a, b$, heißt der Ring\n<strong>kommutativ</strong>. Ein $a$ mit einem $b$, für das\n$ab = ba = 1$ gilt, heißt <strong>Einheit</strong>; die Einheiten\nbilden die Gruppe $R^\\times$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Ring)"
+   },
+   {
+    "html": "<p>Ein <strong>Körper</strong> ist ein kommutativer Ring mit\n$1 \\ne 0$, in dem jedes Element $a \\ne 0$ eine Einheit ist:\n$K^\\times = K \\setminus \\{0\\}$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Körper)"
+   },
+   {
+    "html": "<p>$\\mathbb Z/m\\mathbb Z$ ist genau dann ein Körper, wenn $m$ eine\nPrimzahl ist. Man schreibt dann $\\mathbb F_p = \\mathbb Z/p\\mathbb Z$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (endliche Körper)"
+   },
+   {
+    "html": "<p>Zu $f, g \\in K[t]$ mit $g \\ne 0$ gibt es eindeutig bestimmte\n$q, r \\in K[t]$ mit\n$$ f = q\\,g + r, \\qquad \\deg r \\lt \\deg g . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Division mit Rest)"
+   },
+   {
+    "html": "<p>Jedes $f \\in \\mathbb C[t]$ vom Grad $n \\ge 1$ hat eine Nullstelle\nin $\\mathbb C$ und zerfällt daher in Linearfaktoren:\n$$ f = a\\,(t - \\lambda_1)\\cdots(t - \\lambda_n) . $$\nHat $f$ reelle Koeffizienten, so ist mit $\\lambda$ auch\n$\\bar\\lambda$ eine Nullstelle derselben Vielfachheit, und $f$\nzerfällt über $\\mathbb R$ in lineare Faktoren und quadratische\nFaktoren ohne reelle Nullstelle.</p>",
+    "tab": "vertiefung",
+    "titel": "Fundamentalsatz der Algebra und reelle Zerlegung"
+   },
+   {
+    "html": "<p>Gruppe: assoziativ, neutrales Element, Inverse. Ring: abelsche\nGruppe bezüglich $+$ und eine assoziative, distributive\nMultiplikation mit Eins. Körper: kommutativer Ring, in dem jedes\nElement außer $0$ invertierbar ist. $\\mathbb Z/m\\mathbb Z$ ist für\njedes $m$ ein Ring und genau für Primzahlen ein Körper.\nHomomorphismen erhalten die Struktur, ihr Kern misst den\nInformationsverlust. In einer endlichen Gruppe teilt die Ordnung\njeder Untergruppe die Gruppenordnung.</p>",
+    "tab": "vertiefung",
+    "titel": "Merke"
+   }
+  ],
+  "symbole": {
+   "A": "Vektorpotential bzw. Operator",
+   "B": "magnetische Flussdichte bzw. Operator",
+   "E": "elektrisches Feld bzw. identische Operation",
+   "G": "Gruppe",
+   "H": "Untergruppe bzw. zweite Gruppe (Zielgruppe)",
+   "K": "Körper",
+   "M_n": "Ring der n×n-Matrizen",
+   "N": "Matrix mit N² = 0",
+   "P": "Paritätsoperation",
+   "R": "Relation bzw. Ring",
+   "S_3": "symmetrische Gruppe der Permutationen von drei Elementen",
+   "S_n": "symmetrische Gruppe: alle Permutationen von n Elementen",
+   "T": "Zeitumkehr",
+   "X": "Menge",
+   "a": "Gruppenelement bzw. Zahl bzw. Leitkoeffizient",
+   "a_0": "Koeffizient von t⁰",
+   "a_1": "Koeffizient von t¹",
+   "a_i": "Koeffizient von tⁱ",
+   "a_j": "Koeffizient von tʲ",
+   "a_n": "Leitkoeffizient",
+   "b": "Gruppenelement bzw. Zahl",
+   "b_k": "Koeffizient des zweiten Polynoms",
+   "b_m": "Leitkoeffizient des Teilers",
+   "c": "Gruppenelement bzw. Ringelement",
+   "d": "Drehung des Dreiecks um 120°",
+   "e": "neutrales Element der Gruppe",
+   "e_H": "neutrales Element der Gruppe H",
+   "f": "Abbildung bzw. Polynom",
+   "g": "Polynom (Teiler)",
+   "h": "Element der Untergruppe H",
+   "i": "Index",
+   "j": "Index",
+   "k": "ganze Zahl bzw. Index",
+   "l": "ganze Zahl",
+   "m": "Modul (es wird modulo m gerechnet) bzw. Masse",
+   "n": "Anzahl bzw. Grad des Polynoms",
+   "p": "Primzahl bzw. Polynom bzw. Impuls",
+   "q": "Quotient der Polynomdivision",
+   "r": "Anzahl der Nebenklassen bzw. Rest der Polynomdivision",
+   "s": "zweite Zeitspanne",
+   "s_1": "Spiegelung an der Achse durch Platz 1",
+   "s_2": "Spiegelung an der Achse durch Platz 2",
+   "s_3": "Spiegelung an der Achse durch Platz 3",
+   "s_k": "Spiegelung an der Achse durch Platz k",
+   "t": "Variable des Polynoms bzw. Zeit",
+   "u": "ganze Zahl (Bézout)",
+   "v": "ganze Zahl (Bézout)",
+   "x": "Element einer Menge bzw. Ort",
+   "y": "Element einer Menge",
+   "z": "Element einer Menge bzw. komplexe Zahl",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "α": "Phase bzw. Hückel-Parameter",
+   "γ": "Abklingkonstante der Dämpfung",
+   "λ": "Nullstelle eines Polynoms",
+   "λ_1": "erste Nullstelle",
+   "λ_2": "zweite Nullstelle",
+   "λ_k": "k-te Nullstelle",
+   "λ_n": "n-te Nullstelle",
+   "μ": "nichtreelle Nullstelle",
+   "π": "Kreiszahl 3,14…",
+   "σ": "Permutation",
+   "τ": "Vertauschung zweier Elemente",
+   "φ": "Drehwinkel",
+   "χ": "Homomorphismus in die Kreisgruppe (Charakter) bzw. Eichfunktion",
+   "ψ": "quantenmechanischer Zustand",
+   "ω_0": "Eigenkreisfrequenz ohne Dämpfung",
+   "ϕ": "elektrisches Potential"
+  }
+ },
  "alkaliatome": {
   "kaesten": [
    {
@@ -1002,10 +1135,220 @@ var FORMELSAMMLUNG = {
    "φ": "Azimutwinkel um die Senkrechte"
   }
  },
+ "determinanten": {
+  "kaesten": [
+   {
+    "html": "<ul>\n<li>Die Determinante einer Matrix ist das Volumen des Spats aus\nihren Spalten, mit Vorzeichen für die Händigkeit. Sie ist auch\nder Faktor, um den die Abbildung Volumina streckt.</li>\n<li>Sie ist in jeder Spalte linear, verschwindet bei zwei gleichen\nSpalten und ist für die Einheitsmatrix eins. Diese Regeln legen\nsie eindeutig fest.</li>\n<li>Determinante null heißt: Spalten abhängig, Matrix nicht\numkehrbar, $Ax = 0$ hat Lösungen außer der Null.</li>\n<li>Ausrechnen mit dem Gauß-Verfahren: Dreiecksform, Produkt der\nDiagonale, ein Minus je Zeilentausch.</li>\n</ul>",
+    "tab": "verstehen",
+    "titel": "Merke"
+   },
+   {
+    "html": "<p>Ein <strong>Fehlstand</strong> von $\\sigma$ ist ein Paar $i \\lt j$\nmit $\\sigma(i) \\gt \\sigma(j)$. Bei $m$ Fehlständen ist\n$\\operatorname{sgn}(\\sigma) = (-1)^m$. Es gilt\n$$ \\operatorname{sgn}(\\sigma) = \\prod_{1 \\le i \\lt j \\le n} \\frac{\\sigma(j) - \\sigma(i)}{j - i}, \\qquad \\operatorname{sgn}(\\sigma\\tau) = \\operatorname{sgn}(\\sigma)\\operatorname{sgn}(\\tau) . $$\nJede Transposition hat Signum $-1$. Ist $\\sigma$ ein Produkt von\n$m$ Transpositionen, so ist $\\operatorname{sgn}\\sigma = (-1)^m$;\ndie Zerlegung ist nicht eindeutig, ihre Parität schon.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition und Satz (Signum)"
+   },
+   {
+    "html": "<p>Sei $\\dim V = n$. Eine Abbildung $\\omega: V^n \\to K$ heißt\n<strong>multilinear</strong>, wenn sie in jedem Argument linear ist,\nund <strong>alternierend</strong>, wenn\n$\\omega(a_1, \\dots, a_n) = 0$ ist, sobald zwei Argumente gleich\nsind. Eine multilineare, alternierende Abbildung heißt\n<strong>Determinantenfunktion</strong>.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Determinantenfunktion)"
+   },
+   {
+    "html": "<p>Jede Determinantenfunktion auf $K^n$ ist\n$\\omega = \\omega(e_1, \\dots, e_n) \\cdot \\det$ mit\n$$ \\det A = \\det(a_1, \\dots, a_n) = \\sum_{\\sigma \\in S_n} \\operatorname{sgn}(\\sigma)\\, a_{\\sigma(1)1} \\cdots a_{\\sigma(n)n} . $$\nUmgekehrt ist $\\det$ eine Determinantenfunktion mit\n$\\det E_n = 1$, und sie ist die einzige mit dieser Normierung.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Existenz und Eindeutigkeit, Leibniz-Formel)"
+   },
+   {
+    "html": "<ol>\n<li>$\\det(\\alpha A) = \\alpha^n \\det A$.</li>\n<li>$\\det(AB) = \\det A \\cdot \\det B$ (Produktsatz).</li>\n<li>$A$ ist genau dann invertierbar, wenn $\\det A \\ne 0$; dann\nist $\\det(A^{-1}) = 1/\\det A$.</li>\n<li>$\\det(A^{\\mathsf T}) = \\det A$. Alles über Spalten gilt\ndaher auch für Zeilen.</li>\n<li>Für eine obere oder untere Dreiecksmatrix ist\n$\\det A = a_{11} a_{22} \\cdots a_{nn}$.</li>\n<li>Für eine Blockdreiecksmatrix mit quadratischen Blöcken\n$A_1$, $A_2$ gilt\n$\\det\\begin{pmatrix} A_1 & C \\\\ 0 & A_2 \\end{pmatrix} = \\det A_1 \\cdot \\det A_2$.</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Satz (Eigenschaften der Determinante)"
+   },
+   {
+    "html": "<p>$A'_{ij} \\in K^{(n-1) \\times (n-1)}$ entsteht aus $A$ durch\nStreichen von Zeile $i$ und Spalte $j$. Der\n<strong>Cofaktor</strong> ist\n$\\alpha_{ij} = (-1)^{i+j}\\det A'_{ij}$, und die\n<strong>Adjunkte</strong> ist die transponierte Cofaktormatrix,\n$A^{\\mathrm{ad}} = (\\alpha_{ji})_{ij}$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Cofaktor, Adjunkte)"
+   },
+   {
+    "html": "<p>$A\\,A^{\\mathrm{ad}} = A^{\\mathrm{ad}}A = \\det(A)\\,E_n$. Die\nDiagonale dieser Gleichung ist die Entwicklung nach Zeile $i$\nbzw. Spalte $j$:\n$$ \\det A = \\sum_{j=1}^n (-1)^{i+j} a_{ij} \\det A'_{ij} = \\sum_{i=1}^n (-1)^{i+j} a_{ij} \\det A'_{ij} . $$\nFür invertierbares $A$ folgt\n$A^{-1} = \\frac{1}{\\det A}\\,A^{\\mathrm{ad}}$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Adjunkte und Laplace-Entwicklung)"
+   },
+   {
+    "html": "<p>Ist $\\det A \\ne 0$, so hat $Ax = b$ die eindeutige Lösung\n$$ x_i = \\frac{\\det(a_1, \\dots, a_{i-1},\\, b,\\, a_{i+1}, \\dots, a_n)}{\\det A}, \\qquad i = 1, \\dots, n , $$\ndas heißt, im Zähler ist die Spalte $i$ durch $b$ ersetzt.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Cramersche Regel)"
+   },
+   {
+    "html": "$$ \\det\\begin{pmatrix} 1 & 1 & \\cdots & 1 \\\\ \\alpha_1 & \\alpha_2 & \\cdots & \\alpha_n \\\\ \\vdots & \\vdots & & \\vdots \\\\ \\alpha_1^{n-1} & \\alpha_2^{n-1} & \\cdots & \\alpha_n^{n-1} \\end{pmatrix} = \\prod_{1 \\le i \\lt j \\le n} (\\alpha_j - \\alpha_i) $$",
+    "tab": "vertiefung",
+    "titel": "Satz (Vandermonde)"
+   }
+  ],
+  "symbole": {
+   "A": "quadratische Matrix (A′ mit Index: Streichmatrix, Aᵃᵈ: Adjunkte)",
+   "A_1": "quadratischer Diagonalblock",
+   "A_2": "quadratischer Diagonalblock",
+   "A_n": "alternierende Gruppe (gerade Permutationen)",
+   "B": "quadratische Matrix",
+   "C": "Matrixblock",
+   "E_2": "2×2-Einheitsmatrix",
+   "E_3": "3×3-Einheitsmatrix",
+   "E_n": "n×n-Einheitsmatrix",
+   "F": "lineare Abbildung (Endomorphismus)",
+   "K": "Körper der Skalare (meist ℝ oder ℂ)",
+   "Q": "orthogonale Matrix",
+   "S_3": "Permutationen von drei Elementen",
+   "S_n": "symmetrische Gruppe (alle Permutationen von n Elementen)",
+   "T": "Basiswechselmatrix",
+   "V": "Vektorraum bzw. Volumen",
+   "X": "Basis",
+   "a": "Vektor (Kante) bzw. Matrixeintrag",
+   "a_1": "erste Spalte",
+   "a_11": "Eintrag oben links",
+   "a_i": "i-te Spalte",
+   "a_ij": "Eintrag in Zeile i, Spalte j",
+   "a_j": "j-te Spalte",
+   "a_n": "n-te Spalte",
+   "a_nn": "letzter Diagonaleintrag",
+   "a_σ(1)1": "Eintrag der ersten Spalte in Zeile σ(1)",
+   "a_σ(2)2": "Eintrag der zweiten Spalte in Zeile σ(2)",
+   "a_σ(n)n": "Eintrag der n-ten Spalte in Zeile σ(n)",
+   "b": "Vektor (Kante) bzw. rechte Seite",
+   "c": "Vektor (Kante) bzw. Matrixeintrag",
+   "d": "Matrixeintrag",
+   "e_1": "erster Standardbasisvektor",
+   "e_i": "i-ter Standardbasisvektor",
+   "e_i1": "Standardbasisvektor (vom ersten Argument gewählt)",
+   "e_in": "Standardbasisvektor (vom n-ten Argument gewählt)",
+   "e_n": "n-ter Standardbasisvektor",
+   "e_σ(1)": "Standardbasisvektor Nummer σ(1)",
+   "e_σ(n)": "Standardbasisvektor Nummer σ(n)",
+   "i": "Zeilenindex",
+   "j": "Spaltenindex",
+   "k": "Index",
+   "m": "Zahl der Fehlstände bzw. Transpositionen",
+   "n": "Größe der Matrix",
+   "p": "Impuls im Phasenraum",
+   "q": "Ort im Phasenraum",
+   "r": "Radius",
+   "x": "Lösungsvektor",
+   "x_i": "i-te Unbekannte",
+   "α": "Skalar",
+   "α_i": "Stützstelle",
+   "α_ij": "Cofaktor (−1)^(i+j) det A′_ij",
+   "α_j": "Stützstelle",
+   "α_n": "Stützstelle",
+   "δ_ik": "Kronecker-Delta",
+   "λ": "Skalar",
+   "π": "Kreiszahl",
+   "σ": "Permutation",
+   "τ": "Permutation bzw. Transposition",
+   "φ": "Polarwinkel",
+   "ψ": "Mehrteilchen-Wellenfunktion",
+   "ω": "Determinantenfunktion"
+  }
+ },
+ "dgl-elementar": {
+  "kaesten": [
+   {
+    "html": "<ul>\n<li>Das Richtungsfeld zeigt Gleichgewichte und das Verhalten der\nLösungen, bevor man rechnet.</li>\n<li>Ist die rechte Seite ein Produkt aus einem Faktor in $t$ und\neinem in $y$, trennt man die Variablen und integriert.</li>\n<li>Lineare Gleichungen löst die Variation der Konstanten; ihre\nLösungen existieren für alle Zeiten.</li>\n<li>Substitutionen führen weitere Typen auf diese beiden zurück.\nNichtlineare Lösungen können in endlicher Zeit unendlich\nwerden.</li>\n</ul>",
+    "tab": "verstehen",
+    "titel": "Merke"
+   },
+   {
+    "html": "<p>Eine <strong>gewöhnliche Differentialgleichung</strong> der\nOrdnung $n$ ist eine Gleichung\n$$ F\\bigl(t, y(t), y'(t), \\dots, y^{(n)}(t)\\bigr) = 0, \\qquad t \\in I, $$\nfür eine gesuchte Funktion $y: I \\to \\mathbb R^d$; $n$ ist die\nhöchste vorkommende Ableitung. Sie heißt <strong>explizit</strong>,\nwenn sie nach der höchsten Ableitung aufgelöst ist,\n$y^{(n)} = f(t, y, \\dots, y^{(n-1)})$, <strong>autonom</strong>,\nwenn $t$ nicht explizit vorkommt, und <strong>skalar</strong> für\n$d = 1$; für $d \\gt 1$ ist sie ein System.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Sei $(t_0, y_0) \\in D$. Eine <strong>Lösung</strong> von\n$y' = f(t, y)$ ist eine stetig differenzierbare Funktion\n$u: J \\to \\mathbb R^d$ auf einem Intervall $J \\subseteq I$ mit\n$(t, u(t)) \\in D$ und $u'(t) = f(t, u(t))$ für alle $t \\in J$.\nGilt zusätzlich $t_0 \\in J$ und $u(t_0) = y_0$, so löst $u$ das\n<strong>Anfangswertproblem</strong>\n$$ y' = f(t, y), \\qquad y(t_0) = y_0 . $$\nEine Lösung $\\tilde u: \\tilde J \\to \\mathbb R^d$ mit\n$J \\subseteq \\tilde J$ und $\\tilde u|_J = u$ heißt\n<strong>Fortsetzung</strong> von $u$. $u$ heißt\n<strong>maximal</strong>, wenn es keine echte Fortsetzung gibt,\nund <strong>global</strong>, wenn $J = I$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Anfangswertproblem und Lösung)"
+   },
+   {
+    "html": "<p>Sei $g: I \\to \\mathbb R$ stetig, $\\Omega \\subseteq \\mathbb R$\noffen, $h: \\Omega \\to \\mathbb R$ stetig, $t_0 \\in I$,\n$y_0 \\in \\Omega$ und $h(y_0) \\ne 0$. Mit\n$$ G(t) = \\int_{t_0}^{t} g(s)\\,\\mathrm ds, \\qquad H(y) = \\int_{y_0}^{y} \\frac{\\mathrm dx}{h(x)} $$\ngibt es ein in $I$ offenes Intervall $J \\ni t_0$, auf dem das\nAnfangswertproblem $y' = g(t)\\,h(y)$, $y(t_0) = y_0$ genau eine\nLösung hat, nämlich $u = H^{-1} \\circ G$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Trennung der Variablen)"
+   },
+   {
+    "html": "<p>Sind $a, b: I \\to \\mathbb R$ stetig, so hat das Anfangswertproblem\n$y' = a(t)\\,y + b(t)$, $y(t_0) = y_0$ für jedes\n$(t_0, y_0) \\in I \\times \\mathbb R$ genau eine Lösung. Sie ist\nglobal, also auf ganz $I$ definiert, und lautet\n$$ y(t) = \\mathrm e^{A(t)}\\,y_0 + \\int_{t_0}^{t} \\mathrm e^{A(t) - A(s)}\\,b(s)\\,\\mathrm ds . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Variation der Konstanten, Duhamel-Formel)"
+   },
+   {
+    "html": "<p>Die Gleichung heißt <strong>exakt</strong>, wenn es eine stetig\ndifferenzierbare Funktion $F$ auf $G$ gibt mit\n$\\partial_t F = P$ und $\\partial_y F = Q$. Dann gilt für jede\nLösung\n$$ \\frac{\\mathrm d}{\\mathrm dt} F\\bigl(t, y(t)\\bigr) = P + Q\\,y' = 0, $$\ndie Lösungen liegen also auf den Höhenlinien\n$F(t, y) = F(t_0, y_0)$. Notwendig ist\n$\\partial_y P = \\partial_t Q$; ist $G$ sternförmig (etwa ein\nRechteck), so ist diese Bedingung auch hinreichend.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition und Satz (exakte Gleichung)"
+   }
+  ],
+  "symbole": {
+   "A": "Stammfunktion von a bzw. Querschnitt",
+   "C": "Konstante bzw. Kapazität",
+   "D": "Definitionsbereich der rechten Seite",
+   "F": "linke Seite der allgemeinen Gleichung bzw. Potential einer exakten Gleichung",
+   "G": "Stammfunktion von g bzw. Gebiet in der Ebene",
+   "H": "Stammfunktion von 1/h",
+   "I": "Zeitintervall bzw. Stromstärke",
+   "J": "Existenzintervall der Lösung",
+   "K": "Kapazität der Population",
+   "L": "Grenzwert bzw. Induktivität",
+   "N_1": "Zahl der Mutterkerne",
+   "N_2": "Zahl der Tochterkerne",
+   "O": "Landau-Symbol (Größenordnung)",
+   "P": "Koeffizient ohne y′",
+   "Q": "Koeffizient vor y′",
+   "R": "elektrischer Widerstand",
+   "T": "Temperatur innen bzw. Auslaufzeit",
+   "T_a": "Außentemperatur",
+   "T_p": "eingeschwungene (periodische) Innentemperatur",
+   "U": "Umgebung von y₀ bzw. Spannung",
+   "U_0": "Amplitude der Wechselspannung",
+   "U_C": "Spannung am Kondensator",
+   "V": "Bild H(U) bzw. potentielle Energie",
+   "a": "Koeffizient vor y bzw. Lochquerschnitt",
+   "b": "Antrieb (inhomogener Teil) bzw. Anteil der Zerfälle",
+   "c": "Nullstelle (Gleichgewicht) bzw. Konstante",
+   "d": "Anzahl der Komponenten (Dimension)",
+   "e": "Eulersche Zahl",
+   "f": "rechte Seite der Differentialgleichung",
+   "g": "Erdbeschleunigung bzw. Zeitfaktor g(t) bei getrennten Variablen",
+   "h": "Faktor h(y) bei getrennten Variablen bzw. Füllhöhe bzw. Schrittweite",
+   "h_0": "Füllhöhe zu Beginn",
+   "k": "Reibungskonstante bzw. Anstieg der Spannung bzw. ganze Zahl",
+   "l": "Pendellänge",
+   "m": "Masse bzw. Exponent",
+   "n": "Ordnung bzw. Exponent",
+   "s": "Integrationsvariable (Zeit) bzw. Fallweg",
+   "t": "Zeit bzw. unabhängige Variable",
+   "t_0": "Anfangszeitpunkt",
+   "t_1": "Zeitpunkt der höchsten Außentemperatur",
+   "t_95": "Zeit bis 95 % der Endgeschwindigkeit",
+   "u": "Lösung bzw. neue Unbekannte nach Substitution",
+   "v": "Geschwindigkeit",
+   "v_0": "Geschwindigkeit zu Beginn",
+   "v_T": "Endgeschwindigkeit mit offenem Schirm",
+   "v_∞": "Endgeschwindigkeit",
+   "w": "Differenz zweier Lösungen bzw. Integrationsvariable",
+   "x": "Integrationsvariable bzw. Ort",
+   "y": "gesuchte Funktion",
+   "y_0": "Anfangswert",
+   "y_p": "bekannte (partikuläre) Lösung",
+   "z": "neue Unbekannte nach Substitution",
+   "α": "Koeffizient bzw. Phase",
+   "β": "Koeffizient",
+   "γ": "Konstante",
+   "λ_1": "Zerfallskonstante der Mutter",
+   "λ_2": "Zerfallskonstante der Tochter",
+   "μ": "Wachstumsrate bzw. integrierender Faktor",
+   "π": "Kreiszahl",
+   "τ": "Zeitkonstante",
+   "φ": "Auslenkwinkel bzw. Phasenverschiebung",
+   "ω": "Kreisfrequenz (bei der Temperatur: des Tagesgangs)"
+  }
+ },
  "dgl-physik": {
   "kaesten": [
    {
-    "html": "$$ \\frac{\\mathrm{d}N}{\\mathrm{d}t} = -\\lambda N \\quad\\Longrightarrow\\quad N(t) = N_0\\,\\mathrm{e}^{-\\lambda t} $$\n$$ x(t) = x_\\text{h}(t) + x_\\text{p}(t) $$\n$$ \\ddot x + 2\\gamma\\dot x + \\omega_0^2\\, x = 0, \\qquad \\lambda_{1,2} = -\\gamma \\pm \\sqrt{\\gamma^2 - \\omega_0^2} $$\n$$ \\text{Schwingfall:} \\quad x(t) = A\\,\\mathrm{e}^{-\\gamma t}\\cos(\\omega_\\text{d} t + \\varphi), \\qquad \\omega_\\text{d} = \\sqrt{\\omega_0^2 - \\gamma^2} $$\n$$ A(\\Omega) = \\frac{F_0/m}{\\sqrt{\\left(\\omega_0^2 - \\Omega^2\\right)^2 + 4\\gamma^2\\Omega^2}} $$",
+    "html": "$$ \\frac{\\mathrm{d}N}{\\mathrm{d}t} = -\\lambda N \\quad\\Longrightarrow\\quad N(t) = N_0\\,\\mathrm{e}^{-\\lambda t} $$\n$$ x(t) = x_\\text{h}(t) + x_\\text{p}(t) $$\n$$ \\ddot x + 2\\gamma\\dot x + \\omega_0^2\\, x = 0, \\qquad \\lambda_{1,2} = -\\gamma \\pm \\sqrt{\\gamma^2 - \\omega_0^2} $$\n$$ \\begin{gathered} \\text{Schwingfall:} \\quad x(t) = A\\,\\mathrm{e}^{-\\gamma t}\\cos(\\omega_\\text{d} t + \\varphi) \\\\ \\omega_\\text{d} = \\sqrt{\\omega_0^2 - \\gamma^2} \\end{gathered} $$\n$$ A(\\Omega) = \\frac{F_0/m}{\\sqrt{\\left(\\omega_0^2 - \\Omega^2\\right)^2 + 4\\gamma^2\\Omega^2}} $$",
     "tab": "verstehen",
     "titel": "Die wichtigsten Lösungen"
    }
@@ -1070,7 +1413,7 @@ var FORMELSAMMLUNG = {
  "differentialoperatoren": {
   "kaesten": [
    {
-    "html": "$$ \\operatorname{grad} f = \\nabla f = \\frac{\\partial f}{\\partial x}\\,\\hat e_x + \\frac{\\partial f}{\\partial y}\\,\\hat e_y + \\frac{\\partial f}{\\partial z}\\,\\hat e_z, \\qquad \\vec F = -\\nabla V $$\n$$ \\operatorname{div}\\vec F = \\nabla\\cdot\\vec F = \\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y} + \\frac{\\partial F_z}{\\partial z} $$\n$$ \\operatorname{rot}\\vec F = \\nabla\\times\\vec F = \\begin{pmatrix} \\partial F_z/\\partial y - \\partial F_y/\\partial z \\\\ \\partial F_x/\\partial z - \\partial F_z/\\partial x \\\\ \\partial F_y/\\partial x - \\partial F_x/\\partial y \\end{pmatrix} $$\n$$ \\Delta f = \\nabla\\cdot\\nabla f = \\frac{\\partial^2 f}{\\partial x^2} + \\frac{\\partial^2 f}{\\partial y^2} + \\frac{\\partial^2 f}{\\partial z^2} $$\n$$ \\nabla\\times(\\nabla f) = \\vec 0, \\qquad \\nabla\\cdot(\\nabla\\times\\vec F) = 0 $$",
+    "html": "$$ \\begin{gathered} \\operatorname{grad} f = \\nabla f = \\frac{\\partial f}{\\partial x}\\,\\hat e_x + \\frac{\\partial f}{\\partial y}\\,\\hat e_y + \\frac{\\partial f}{\\partial z}\\,\\hat e_z \\\\ \\vec F = -\\nabla V \\end{gathered} $$\n$$ \\operatorname{div}\\vec F = \\nabla\\cdot\\vec F = \\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y} + \\frac{\\partial F_z}{\\partial z} $$\n$$ \\operatorname{rot}\\vec F = \\nabla\\times\\vec F = \\begin{pmatrix} \\partial F_z/\\partial y - \\partial F_y/\\partial z \\\\ \\partial F_x/\\partial z - \\partial F_z/\\partial x \\\\ \\partial F_y/\\partial x - \\partial F_x/\\partial y \\end{pmatrix} $$\n$$ \\Delta f = \\nabla\\cdot\\nabla f = \\frac{\\partial^2 f}{\\partial x^2} + \\frac{\\partial^2 f}{\\partial y^2} + \\frac{\\partial^2 f}{\\partial z^2} $$\n$$ \\nabla\\times(\\nabla f) = \\vec 0, \\qquad \\nabla\\cdot(\\nabla\\times\\vec F) = 0 $$",
     "tab": "verstehen",
     "titel": "Gradient, Divergenz, Rotation"
    }
@@ -1142,7 +1485,7 @@ var FORMELSAMMLUNG = {
    "I_0": "Amplitude des Antennenstroms",
    "P": "abgestrahlte Leistung",
    "Q": "Ladung",
-   "R": "Abstand |r − r′| oder Strahlungswiderstand",
+   "R": "Abstand |r − r′|",
    "R_S": "Strahlungswiderstand",
    "S": "Poynting-Vektor (Energiestromdichte)",
    "T": "Periodendauer",
@@ -1169,8 +1512,6 @@ var FORMELSAMMLUNG = {
    "t′": "Zeit am Quellort",
    "v": "Phasengeschwindigkeit im Medium",
    "x": "Ortskoordinate",
-   "y": "Ortskoordinate",
-   "z": "Ortskoordinate (Antennenachse)",
    "Ψ": "Feldlinienfunktion: ihre Höhenlinien sind die E-Feldlinien",
    "Ω_k": "Raumwinkel im k-Raum",
    "δ": "Delta-Funktion",
@@ -1273,7 +1614,7 @@ var FORMELSAMMLUNG = {
  "dispersion": {
   "kaesten": [
    {
-    "html": "<p>$$ v_\\text{gr} = \\frac{c_0}{n_\\text{gr}}, \\qquad n_\\text{gr} = n + \\omega\\,\\frac{\\mathrm{d}n}{\\mathrm{d}\\omega} = n - \\lambda_0\\,\\frac{\\mathrm{d}n}{\\mathrm{d}\\lambda_0} $$\nOhne Dispersion ist $n_\\text{gr} = n$ und $v_\\text{gr} = v_\\text{ph}$. Die Vorlesung schreibt dasselbe als\n$v_\\text{gr} = v_\\text{ph} - \\lambda_0\\,\\mathrm{d}v_\\text{ph}/\\mathrm{d}\\lambda_0$.</p>",
+    "html": "<p>$$ v_\\text{gr} = \\frac{c_0}{n_\\text{gr}}, \\qquad n_\\text{gr} = n + \\omega\\,\\frac{\\mathrm{d}n}{\\mathrm{d}\\omega} = n - \\lambda_0\\,\\frac{\\mathrm{d}n}{\\mathrm{d}\\lambda_0} $$\nOhne Dispersion ist $n_\\text{gr} = n$ und $v_\\text{gr} = v_\\text{ph}$. Die Vorlesung schreibt\n$v_\\text{gr} = v_\\text{ph} - \\lambda\\,\\mathrm{d}v_\\text{ph}/\\mathrm{d}\\lambda$; das gilt exakt mit der Wellenlänge im Medium $\\lambda = \\lambda_0/n$.</p>",
     "tab": "vertiefung",
     "titel": "Gruppengeschwindigkeit und Gruppenindex"
    },
@@ -1342,6 +1683,7 @@ var FORMELSAMMLUNG = {
    "τ": "mittlere Stoßzeit",
    "τ_0": "Dauer des Pulses am Anfang (Halbwertsbreite)",
    "χ": "elektrische Suszeptibilität (χ′ Realteil, χ″ Imaginärteil)",
+   "χ_0": "konstante Suszeptibilität eines Mediums ohne Dispersion",
    "ω": "Kreisfrequenz des Lichts",
    "ω_0": "Resonanzfrequenz des gebundenen Elektrons",
    "ω_p": "Plasmafrequenz (beim gebundenen Elektron Stärke der Resonanz)"
@@ -1583,7 +1925,7 @@ var FORMELSAMMLUNG = {
    "a_l": "longitudinaler Anteil eines Vektorfeldes",
    "a_t": "transversaler Anteil eines Vektorfeldes",
    "c": "Lichtgeschwindigkeit, 2,998·10⁸ m/s",
-   "e": "Eulersche Zahl",
+   "e": "Einheitsvektor (ê_x, ê_z)",
    "f": "Frequenz",
    "j": "Stromdichte",
    "j_l": "longitudinaler Anteil der Stromdichte",
@@ -1612,6 +1954,152 @@ var FORMELSAMMLUNG = {
    "χ_0": "Amplitude der Eichfunktion",
    "ω": "Kreisfrequenz",
    "□": "d'Alembert-Operator Δ − (1/c²) ∂²/∂t²"
+  }
+ },
+ "eigenwerte": {
+  "kaesten": [
+   {
+    "html": "<ul>\n<li>Ein Eigenvektor ist eine Richtung, die die Matrix nur streckt\noder umklappt; der Streckfaktor ist der Eigenwert.</li>\n<li>Die Eigenwerte sind die Nullstellen von $\\det(\\lambda E - A)$,\ndie Eigenvektoren die Lösungen von $(A - \\lambda E)v = 0$.</li>\n<li>Gibt es genug Eigenvektoren für eine Basis, wird die Matrix in\ndieser Basis diagonal und gekoppelte Gleichungen entkoppeln.</li>\n<li>Drehungen haben komplexe Eigenwerte, Scherungen zu wenige\nEigenvektoren; symmetrische Matrizen lassen sich immer\ndiagonalisieren.</li>\n</ul>",
+    "tab": "verstehen",
+    "titel": "Merke"
+   },
+   {
+    "html": "<p>$A, B \\in K^{n \\times n}$ heißen <strong>ähnlich</strong>, wenn\nes eine invertierbare Matrix $S$ gibt mit $B = S^{-1}AS$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Ähnlichkeit)"
+   },
+   {
+    "html": "<p>$\\lambda \\in K$ heißt <strong>Eigenwert</strong> von $F$, wenn\nes ein $v \\in V$, $v \\ne 0$, gibt mit $F(v) = \\lambda v$; jedes\nsolche $v$ heißt <strong>Eigenvektor</strong> zu $\\lambda$. Der\n<strong>Eigenraum</strong>\n$$ \\operatorname{Eig}(F, \\lambda) = \\{ v \\in V \\mid F(v) = \\lambda v \\} = \\operatorname{Ker}(F - \\lambda\\,\\mathrm{id}_V) $$\nist ein Untervektorraum. $F$ heißt\n<strong>diagonalisierbar</strong>, wenn $V$ eine Basis aus\nEigenvektoren von $F$ hat.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Sind $v_1, \\dots, v_m$ Eigenvektoren zu paarweise verschiedenen\nEigenwerten $\\lambda_1, \\dots, \\lambda_m$, so sind sie linear\nunabhängig. Insbesondere hat $F$ höchstens $n$ verschiedene\nEigenwerte, und hat $F$ genau $n$ verschiedene, so ist $F$\ndiagonalisierbar.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Eigenvektoren zu verschiedenen Eigenwerten)"
+   },
+   {
+    "html": "<p>$\\lambda$ ist genau dann Eigenwert von $A$, wenn\n$\\det(\\lambda E_n - A) = 0$. Das <strong>charakteristische\nPolynom</strong> und die <strong>Spur</strong> sind\n$$ p_A(t) = \\det(t E_n - A), \\qquad \\operatorname{tr} A = \\sum_{i=1}^n a_{ii} . $$\nEs gilt\n$$ p_A(t) = t^n - \\operatorname{tr}(A)\\, t^{n-1} + \\dots + (-1)^n \\det A . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz und Definition"
+   },
+   {
+    "html": "<p>Es ist $\\operatorname{tr}(AB) = \\operatorname{tr}(BA)$. Ähnliche\nMatrizen haben dasselbe charakteristische Polynom, also dieselben\nEigenwerte, dieselbe Spur und dieselbe Determinante. Zerfällt\n$p_A(t) = (t - \\lambda_1) \\cdots (t - \\lambda_n)$ in\nLinearfaktoren (Eigenwerte mehrfach gezählt), so ist\n$$ \\operatorname{tr} A = \\lambda_1 + \\dots + \\lambda_n, \\qquad \\det A = \\lambda_1 \\cdots \\lambda_n . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Invarianz)"
+   },
+   {
+    "html": "<p>Sei $S = (v_1, \\dots, v_n)$ mit Spalten $v_i \\in K^n$. Dann\ngilt $S^{-1}AS = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$\ngenau dann, wenn $S$ invertierbar ist und $Av_i = \\lambda_i v_i$\nfür alle $i$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Diagonalisierung)"
+   },
+   {
+    "html": "<p>Für jeden Eigenwert gilt $1 \\le s \\le r$. Folgende Aussagen sind\näquivalent:</p>\n<ol type=\"a\">\n<li>$F$ ist diagonalisierbar.</li>\n<li>$p_F$ zerfällt über $K$ in Linearfaktoren, und für jeden\nEigenwert ist die geometrische gleich der algebraischen\nVielfachheit.</li>\n<li>$V$ ist die direkte Summe der Eigenräume,\n$V = \\operatorname{Eig}(F, \\lambda_1) \\oplus \\dots \\oplus \\operatorname{Eig}(F, \\lambda_m)$\nüber die verschiedenen Eigenwerte.</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Satz (Vielfachheiten und Diagonalisierbarkeit)"
+   },
+   {
+    "html": "<p>Ist $A = SDS^{-1}$ mit $D = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$, so ist\n$$ A^k = S D^k S^{-1}, \\qquad \\mathrm e^{At} = \\sum_{k=0}^\\infty \\frac{(At)^k}{k!} = S \\operatorname{diag}\\left(\\mathrm e^{\\lambda_1 t}, \\dots, \\mathrm e^{\\lambda_n t}\\right) S^{-1} . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Funktionen diagonalisierbarer Matrizen)"
+   },
+   {
+    "html": "<p>Die Lösung von $\\dot x = Ax$ ist\n$x(t) = \\mathrm e^{At} x_0 = \\sum_i c_i\\, \\mathrm e^{\\lambda_i t} v_i$.\nBei $\\ddot x = -Kx$ macht der Ansatz $x = v\\cos(\\omega t)$ daraus\n$Kv = \\omega^2 v$: Die Eigenwerte von $K$ sind die Quadrate der\nNormalfrequenzen.</p>",
+    "tab": "vertiefung",
+    "titel": "Ergebnis"
+   },
+   {
+    "html": "<p>$F$ und $G$ seien diagonalisierbar. Es gibt genau dann eine\ngemeinsame Basis aus Eigenvektoren von $F$ und $G$, wenn\n$F \\circ G = G \\circ F$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (simultane Diagonalisierung)"
+   },
+   {
+    "html": "<p>Jeder Endomorphismus ist Nullstelle seines charakteristischen\nPolynoms: $p_F(F) = 0$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Cayley-Hamilton)"
+   },
+   {
+    "html": "<p>Es gibt genau ein normiertes Polynom $M_F$ kleinsten Grades mit\n$M_F(F) = 0$, das <strong>Minimalpolynom</strong>. Es teilt $p_F$\nund hat dieselben Nullstellen. $F$ ist genau dann\ndiagonalisierbar, wenn $M_F$ über $K$ in paarweise verschiedene\nLinearfaktoren zerfällt.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Minimalpolynom, ohne Beweis)"
+   }
+  ],
+  "symbole": {
+   "A": "quadratische Matrix",
+   "B": "quadratische Matrix",
+   "D": "Diagonalmatrix der Eigenwerte",
+   "E": "Einheitsmatrix",
+   "E_2": "2×2-Einheitsmatrix",
+   "E_n": "n×n-Einheitsmatrix",
+   "F": "lineare Abbildung V → V (Endomorphismus)",
+   "G": "lineare Abbildung V → V",
+   "H": "Hamilton-Operator bzw. -Matrix",
+   "J": "Jordan-Block",
+   "K": "Körper der Skalare (meist ℝ oder ℂ)",
+   "K_ij": "Kopplungsmatrix (Federkonstanten durch Massen)",
+   "L": "Bahndrehimpuls",
+   "L_x": "x-Komponente des Bahndrehimpulses",
+   "L_z": "z-Komponente des Bahndrehimpulses",
+   "M": "Minimalpolynom",
+   "M_F": "Minimalpolynom von F",
+   "M_J": "Minimalpolynom des Jordan-Blocks",
+   "S": "Matrix aus Eigenvektoren (Basiswechsel)",
+   "V": "Vektorraum",
+   "W": "Untervektorraum",
+   "a_11": "Diagonaleintrag oben links",
+   "a_ii": "Diagonaleintrag von A",
+   "a_ij": "Eintrag von A in Zeile i, Spalte j",
+   "a_nn": "letzter Diagonaleintrag",
+   "b_ji": "Eintrag von B",
+   "c_0": "absoluter Koeffizient des Polynoms",
+   "c_1": "Koeffizient",
+   "c_2": "Koeffizient",
+   "c_i": "Koeffizient",
+   "c_k": "Koeffizient",
+   "c_m": "Koeffizient",
+   "c_n−1": "Koeffizient vor tⁿ⁻¹",
+   "e": "Eulersche Zahl",
+   "g": "Restfaktor mit g(λ) ≠ 0",
+   "i": "Index bzw. imaginäre Einheit",
+   "j": "Index",
+   "k": "Exponent bzw. Index",
+   "l": "Drehimpulsquantenzahl",
+   "m": "Anzahl bzw. Masse",
+   "n": "Größe der Matrix (Dimension)",
+   "p": "Polynom",
+   "p_A": "charakteristisches Polynom von A",
+   "p_F": "charakteristisches Polynom von F",
+   "r": "algebraische Vielfachheit",
+   "s": "geometrische Vielfachheit",
+   "t": "Unbestimmte des Polynoms bzw. Zeit",
+   "v": "Eigenvektor",
+   "v_1": "erster Eigenvektor",
+   "v_2": "zweiter Eigenvektor",
+   "v_i": "i-ter Eigenvektor",
+   "v_m": "m-ter Eigenvektor",
+   "v_n": "n-ter Eigenvektor",
+   "x": "Vektor (Zustand des Systems)",
+   "x_0": "Anfangszustand",
+   "x_1": "Auslenkung des ersten Pendels bzw. Körpers",
+   "x_2": "Auslenkung des zweiten Pendels bzw. Körpers",
+   "y": "Koordinaten in der Eigenbasis",
+   "y_i": "i-te Koordinate in der Eigenbasis",
+   "α": "Drehwinkel",
+   "γ": "Abklingkonstante",
+   "λ": "Eigenwert",
+   "λ_1": "erster Eigenwert",
+   "λ_2": "zweiter Eigenwert",
+   "λ_i": "i-ter Eigenwert",
+   "λ_k": "k-ter Eigenwert",
+   "λ_m": "m-ter Eigenwert",
+   "λ_n": "n-ter Eigenwert",
+   "μ": "Eigenwert",
+   "π": "Kreiszahl",
+   "σ_x": "erste Pauli-Matrix",
+   "σ_y": "zweite Pauli-Matrix",
+   "σ_z": "dritte Pauli-Matrix",
+   "ω": "Kreisfrequenz",
+   "ω_0": "Eigenkreisfrequenz ohne Dämpfung"
   }
  },
  "elastizitaet": {
@@ -1805,6 +2293,7 @@ var FORMELSAMMLUNG = {
    "E_oy": "komplexe Amplitude der y-Komponente",
    "E_x": "x-Komponente der elektrischen Feldstärke",
    "E_y": "y-Komponente der elektrischen Feldstärke",
+   "H": "magnetische Feldstärke",
    "I": "Intensität (zeitlicher Mittelwert von S)",
    "P": "Leistung",
    "S": "Poynting-Vektor (Energiestromdichte)",
@@ -1818,7 +2307,6 @@ var FORMELSAMMLUNG = {
    "k": "Wellenzahl, Betrag des Wellenvektors",
    "k_0": "Wellenzahl in der Mitte des Wellenpakets",
    "n": "Brechungsindex",
-   "q": "Ladung",
    "r": "Abstand von der Quelle, Ortsvektor",
    "t": "Zeit",
    "v": "Phasengeschwindigkeit im Medium",
@@ -1828,7 +2316,7 @@ var FORMELSAMMLUNG = {
    "x": "Ortskoordinate",
    "y": "Ortskoordinate",
    "z": "Ausbreitungsrichtung",
-   "Δk": "Breite des Wellenpakets im k-Raum",
+   "Φ": "Phase k·r − ωt der ebenen Welle",
    "α": "Winkel der Schwingungsrichtung zur x-Achse",
    "γ": "Phasenwinkel der zirkularen Anteile",
    "δ": "Phasenverschiebung zwischen E_x und E_y",
@@ -1839,7 +2327,7 @@ var FORMELSAMMLUNG = {
    "μ_r": "relative Permeabilität",
    "ν": "Frequenz",
    "π": "Kreiszahl",
-   "φ": "Phase der Welle",
+   "φ": "Anfangsphase der Feldkomponenten (Polarisation)",
    "ψ": "Feldkomponente (allgemeine Welle)",
    "ω": "Kreisfrequenz",
    "ω_0": "Kreisfrequenz in der Mitte des Wellenpakets",
@@ -1938,6 +2426,7 @@ var FORMELSAMMLUNG = {
    "Z": "Zustandssumme",
    "Z_GK": "großkanonische Zustandssumme",
    "a": "äußerer Parameter",
+   "e": "Eulersche Zahl",
    "f": "Anzahl der Freiheitsgrade pro Teilchen",
    "g": "Fallbeschleunigung",
    "h": "Plancksches Wirkungsquantum",
@@ -1982,7 +2471,9 @@ var FORMELSAMMLUNG = {
    "c": "Koeffizient",
    "c_1": "Koeffizient des Kosinus-Anteils",
    "c_2": "Koeffizient des Sinus-Anteils",
+   "e": "Eulersche Zahl",
    "f": "Frequenz",
+   "i": "imaginäre Einheit",
    "k": "Federkonstante",
    "m": "Masse",
    "t": "Zeit",
@@ -2029,7 +2520,7 @@ var FORMELSAMMLUNG = {
     "titel": "Satz (Lagrange-Multiplikatoren)"
    },
    {
-    "html": "<p>Für symmetrisches $A \\in \\mathbb R^{d \\times d}$ ist\n$$ \\lambda_1 = \\max_{\\|x\\| = 1} x^{\\mathsf T}Ax, \\qquad \\lambda_d = \\min_{\\|x\\| = 1} x^{\\mathsf T}Ax $$\nder größte bzw. kleinste Eigenwert, und jeder Punkt, an dem das\nMaximum angenommen wird, ist ein Eigenvektor. Maximiert man\nzusätzlich unter der Nebenbedingung $x \\perp x_1$ (zweite\nNebenbedingung), erhält man den zweitgrößten Eigenwert, und so\nfort: Daraus folgt der Spektralsatz, nach dem $A$ eine\nOrthonormalbasis aus Eigenvektoren mit reellen Eigenwerten\nhat.</p>",
+    "html": "<p>Für symmetrisches $A \\in \\mathbb R^{d \\times d}$ ist\n$$ \\lambda_1 = \\max_{\\|x\\| = 1} x^{\\mathsf T}Ax, \\qquad \\lambda_d = \\min_{\\|x\\| = 1} x^{\\mathsf T}Ax $$\nder größte bzw. kleinste Eigenwert, und jeder Punkt, an dem das\nMaximum angenommen wird, ist ein Eigenvektor. Maximiert man\nzusätzlich unter der Nebenbedingung $x \\perp x_1$ (zweite\nNebenbedingung), erhält man den zweitgrößten Eigenwert, und so\nfort: Daraus folgt der\n<a href=\"lineare-algebra/spektralsatz.html#rayleigh\">Spektralsatz</a>, nach dem $A$ eine\nOrthonormalbasis aus Eigenvektoren mit reellen Eigenwerten\nhat.</p>",
     "tab": "vertiefung",
     "titel": "Satz (Eigenwerte als Extrema)"
    }
@@ -2462,6 +2953,115 @@ var FORMELSAMMLUNG = {
    "ω_n": "Kreisfrequenz der n-ten Mode"
   }
  },
+ "gleichungssysteme": {
+  "kaesten": [
+   {
+    "html": "<p>Zu $A \\in K^{m \\times n}$ und $b \\in K^m$ heißt $A\\,x = b$ ein\n<strong>lineares Gleichungssystem</strong> mit $m$ Gleichungen und\n$n$ Unbekannten $x \\in K^n$. Es heißt <strong>homogen</strong>,\nwenn $b = 0$, sonst <strong>inhomogen</strong>. Die\n<strong>Lösungsmenge</strong> ist\n$$ M_{A,b} = \\{x \\in K^n : A\\,x = b\\} . $$\nDie Matrix $(A\\,|\\,b) \\in K^{m \\times (n+1)}$ mit $b$ als\nzusätzlicher Spalte heißt <strong>erweiterte\nKoeffizientenmatrix</strong>.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (lineares Gleichungssystem)"
+   },
+   {
+    "html": "<ol>\n<li>$M_{A,0} = \\operatorname{Ker} A$ ist ein Untervektorraum der\nDimension $n - \\operatorname{rk} A$.</li>\n<li>Ist $v_0$ eine Lösung von $A\\,x = b$ (eine\n<strong>partikuläre Lösung</strong>), so gilt\n$$ M_{A,b} = v_0 + M_{A,0} = \\{v_0 + x_h : A\\,x_h = 0\\} . $$</li>\n<li>(Lösbarkeitskriterium) $A\\,x = b$ ist genau dann lösbar, wenn\n$\\operatorname{rk}(A\\,|\\,b) = \\operatorname{rk} A$.</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Satz (Lösungsstruktur)"
+   },
+   {
+    "html": "<p>Ist $S \\in \\mathrm{GL}_m(K)$ invertierbar, so ist\n$M_{A,b} = M_{SA,\\,Sb}$. Insbesondere darf man auf die erweiterte\nMatrix $(A\\,|\\,b)$ beliebige elementare Zeilenumformungen\nanwenden. Zeilenraum und Rang bleiben dabei gleich.</p>",
+    "tab": "vertiefung",
+    "titel": "Lemma (Umformungen ändern die Lösungen nicht)"
+   },
+   {
+    "html": "<p>Jede Matrix $A \\in K^{m \\times n}$ lässt sich durch elementare\nZeilenumformungen auf <strong>Zeilenstufenform</strong> $B$\nbringen: Die ersten $r$ Zeilen beginnen mit einem Eintrag\n$\\ne 0$ (dem <strong>Pivot</strong>), jeder Pivot steht echt\nrechts vom Pivot der Zeile darüber, unter jedem Pivot stehen\nNullen, und die letzten $m - r$ Zeilen sind null. Dann ist\n$r = \\operatorname{rk} A$, und die ersten $r$ Zeilen von $B$ sind\neine Basis des Zeilenraums.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Gaußsches Eliminationsverfahren)"
+   },
+   {
+    "html": "<p>Gauß ohne Zeilentausch liefert\n$$ A = L\\,R $$\nmit der Zeilenstufenform $R$ (obere Dreiecksmatrix) und einer\nunteren Dreiecksmatrix $L$, die Einsen auf der Diagonale und die\nFaktoren $l_{ik}$ unter der Diagonale hat. Mit Zeilentausch gilt\n$PA = LR$ für eine Permutationsmatrix $P$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (LR-Zerlegung)"
+   },
+   {
+    "html": "<p>Hat $A \\in \\mathbb R^{m \\times n}$ Rang $n$, so minimiert genau\neine Lösung der Normalgleichungen\n$$ A^{\\mathsf T}\\!A\\,x = A^{\\mathsf T}b $$\nden Fehler $|Ax - b|^2$. Die Matrix $A^{\\mathsf T}\\!A$ ist\n$n \\times n$ und invertierbar.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Normalgleichungen)"
+   }
+  ],
+  "symbole": {
+   "A": "Koeffizientenmatrix",
+   "B": "Matrix in Zeilenstufenform",
+   "E_3": "3×3-Einheitsmatrix",
+   "E_ii": "Matrix mit einer 1 an der Stelle (i, i)",
+   "E_ij": "Matrix mit einer 1 in Zeile i, Spalte j und sonst Nullen",
+   "E_ji": "Matrix mit einer 1 an der Stelle (j, i)",
+   "E_jj": "Matrix mit einer 1 an der Stelle (j, j)",
+   "E_m": "m×m-Einheitsmatrix",
+   "E_n": "n×n-Einheitsmatrix",
+   "I": "Zweigstrom",
+   "I_1": "Strom durch R₁ und die erste Quelle",
+   "I_2": "Strom durch R₂ und die zweite Quelle",
+   "I_3": "Strom durch R₃",
+   "K": "Körper der Skalare (meist ℝ oder ℂ)",
+   "L": "untere Dreiecksmatrix mit Einsen auf der Diagonale",
+   "M_A,0": "Lösungsmenge des homogenen Systems (Kern von A)",
+   "M_A,b": "Lösungsmenge von A x = b",
+   "M_SA,Sb": "Lösungsmenge des umgeformten Systems",
+   "P": "Permutationsmatrix (Zeilentausch)",
+   "R": "obere Dreiecksmatrix (Zeilenstufenform)",
+   "R_1": "Widerstand",
+   "R_2": "Widerstand",
+   "R_3": "Widerstand",
+   "S": "invertierbare Matrix (Produkt von Elementarmatrizen)",
+   "U_1": "Spannung der ersten Quelle",
+   "U_2": "Spannung der zweiten Quelle",
+   "X": "gesuchte inverse Matrix",
+   "a": "Parameter",
+   "a_11": "Koeffizient",
+   "a_12": "Koeffizient",
+   "a_1n": "Koeffizient",
+   "a_ik": "Koeffizient",
+   "a_kk": "Pivotelement im k-ten Schritt",
+   "a_m1": "Koeffizient",
+   "a_mn": "Koeffizient",
+   "b": "Vektor der rechten Seiten",
+   "b_1": "rechte Seite der ersten Gleichung",
+   "b_i": "rechte Seite der Gleichung i",
+   "b_m": "rechte Seite der letzten Gleichung",
+   "h": "Gitterabstand",
+   "i": "Zeilenindex",
+   "j": "Spaltenindex",
+   "k": "Schritt des Verfahrens bzw. Zeilenindex",
+   "l_21": "Eliminationsfaktor",
+   "l_ik": "Faktor, mit dem Zeile k von Zeile i abgezogen wird",
+   "m": "Anzahl der Gleichungen",
+   "n": "Anzahl der Unbekannten",
+   "r": "Rang (Zahl der Stufen)",
+   "t": "freier Parameter",
+   "u": "Lösung",
+   "v_0": "partikuläre Lösung",
+   "v_1": "Basisvektor des Lösungsraums",
+   "v_i": "Vektor",
+   "v_k": "Vektor",
+   "v_n−r": "letzter Basisvektor des Lösungsraums",
+   "w": "Lösung",
+   "x": "Vektor der Unbekannten",
+   "x_0": "partikuläre (spezielle) Lösung",
+   "x_1": "erste Unbekannte",
+   "x_2": "zweite Unbekannte",
+   "x_3": "dritte Unbekannte",
+   "x_4": "vierte Unbekannte",
+   "x_h": "Lösung des homogenen Systems",
+   "x_j": "Unbekannte",
+   "x_n": "letzte Unbekannte",
+   "y": "Unbekannte bzw. Hilfsvektor",
+   "z": "Unbekannte",
+   "α": "Faktor einer Zeilenumformung",
+   "ε_0": "elektrische Feldkonstante",
+   "λ": "freier Parameter bzw. Faktor",
+   "μ": "freier Parameter",
+   "ρ": "Ladungsdichte",
+   "φ": "elektrisches Potential"
+  }
+ },
  "gravitation": {
   "kaesten": [
    {
@@ -2659,11 +3259,13 @@ var FORMELSAMMLUNG = {
    "c_1": "komplexe Konstante",
    "c_2": "komplexe Konstante, konjugiert zu c_1",
    "d": "Abstand des Schwerpunkts von der Drehachse",
+   "e": "Eulersche Zahl",
    "f": "Frequenz",
    "f_1": "Frequenz der ersten Schwingung",
    "f_2": "Frequenz der zweiten Schwingung",
    "f_S": "Schwebungsfrequenz",
    "g": "Fallbeschleunigung",
+   "i": "imaginäre Einheit",
    "k": "Federkonstante",
    "m": "Masse",
    "r": "Abstand",
@@ -2787,7 +3389,6 @@ var FORMELSAMMLUNG = {
    "u_λ": "spektrale Energiedichte pro Wellenlängenintervall",
    "u_ν": "spektrale Energiedichte pro Frequenzintervall",
    "x": "dimensionslose Frequenz, x = hν/(k_B T)",
-   "ħ": "reduziertes Wirkungsquantum, ħ = h/2π",
    "α": "Absorptionsgrad: absorbierter Anteil der auftreffenden Strahlung",
    "β": "Abkürzung β = 1/(k_B T)",
    "ε": "Emissionsgrad: Ausstrahlung im Verhältnis zum schwarzen Körper",
@@ -2854,6 +3455,121 @@ var FORMELSAMMLUNG = {
    "π": "Kreiszahl",
    "ρ": "Dichte",
    "ϑ": "Celsius-Temperatur"
+  }
+ },
+ "implizite-funktionen": {
+  "kaesten": [
+   {
+    "html": "<p>Seien $G \\subseteq \\mathbb R^d$ und $H \\subseteq \\mathbb R^p$ offen.\nEine Abbildung $f\\colon G \\to H$ heißt\n<strong>Diffeomorphismus</strong>, wenn sie bijektiv und stetig\ndifferenzierbar ist und auch $f^{-1}\\colon H \\to G$ stetig\ndifferenzierbar ist.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Ist $f\\colon G \\to H$ ein Diffeomorphismus, so ist $d = p$, die\nJacobi-Matrix $Df(x)$ ist für alle $x \\in G$ invertierbar, und\n$$ D\\bigl(f^{-1}\\bigr)\\bigl(f(x)\\bigr) = \\bigl(Df(x)\\bigr)^{-1} . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Ableitung eines Diffeomorphismus)"
+   },
+   {
+    "html": "<p>Sei $G \\subseteq \\mathbb R^d$ offen, $f \\in C^1(G; \\mathbb R^d)$,\n$x_0 \\in G$ und $Df(x_0)$ invertierbar. Dann gibt es offene\nUmgebungen $U$ von $x_0$ und $V$ von $y_0 = f(x_0)$, so dass\n$f|_U\\colon U \\to V$ ein Diffeomorphismus ist. Insbesondere gilt\n$D(f|_U^{-1})(y) = \\bigl(Df(f|_U^{-1}(y))\\bigr)^{-1}$ für alle\n$y \\in V$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Umkehrsatz)"
+   },
+   {
+    "html": "<ol type=\"a\">\n<li>Ist $Df(x)$ für alle $x \\in G$ invertierbar, so ist $f(G)$\noffen.</li>\n<li>Ist $f$ außerdem injektiv, so ist $f\\colon G \\to f(G)$ ein\nDiffeomorphismus.</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Folgerungen"
+   },
+   {
+    "html": "<p>Sei $G \\subseteq \\mathbb R^k \\times \\mathbb R^p$ offen,\n$f \\in C^1(G; \\mathbb R^p)$, $(a, b) \\in G$ mit $f(a, b) = 0$ und\n$\\det D_y f(a, b) \\ne 0$. Dann gibt es offene Umgebungen\n$U \\subseteq \\mathbb R^k$ von $a$ und $V \\subseteq \\mathbb R^p$ von\n$b$ mit $U \\times V \\subseteq G$ und genau eine Funktion\n$g\\colon U \\to V$ mit</p>\n$$ f(x, y) = 0 \\iff y = g(x) \\qquad \\text{für alle } x \\in U,\\ y \\in V . $$\n<p>Es ist $g(a) = b$, $g$ ist stetig differenzierbar, und</p>\n$$ Dg(x) = -\\bigl(D_y f(x, g(x))\\bigr)^{-1} D_x f(x, g(x)) . $$",
+    "tab": "vertiefung",
+    "titel": "Satz (über implizite Funktionen)"
+   },
+   {
+    "html": "<p>Ist $f \\in C^1(G; \\mathbb R)$, $G \\subseteq \\mathbb R^2$, und\n$\\nabla f(x_0) \\ne 0$, so ist die Höhenlinie durch $x_0$ nahe $x_0$\neine glatte Kurve, und $\\nabla f(x_0)$ steht senkrecht auf ihr.</p>",
+    "tab": "vertiefung",
+    "titel": "Höhenlinien"
+   },
+   {
+    "html": "<p>Sei $k \\le d$. Eine nichtleere Menge $M \\subseteq \\mathbb R^d$ heißt\n<strong>$k$-dimensionale Untermannigfaltigkeit</strong>, wenn es zu\njedem $a \\in M$ eine offene Umgebung $U$ von $a$, eine offene Menge\n$V \\subseteq \\mathbb R^d$ und einen Diffeomorphismus\n$\\chi\\colon U \\to V$ gibt mit\n$$ \\chi(M \\cap U) = V \\cap \\bigl(\\mathbb R^k \\times \\{0\\}\\bigr) . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Untermannigfaltigkeit)"
+   },
+   {
+    "html": "<p>Sei $d \\gt m$, $f \\in C^1(G; \\mathbb R^m)$ und $c \\in f(G)$ ein\nregulärer Wert. Dann ist $M = f^{-1}(\\{c\\})$ eine\n$(d - m)$-dimensionale Untermannigfaltigkeit des $\\mathbb R^d$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (vom regulären Wert)"
+   },
+   {
+    "html": "<p>Ist $c$ regulärer Wert von $f \\in C^1(G; \\mathbb R^m)$ und\n$M = f^{-1}(\\{c\\})$, so gilt für $x_0 \\in M$</p>\n$$ T_{x_0}M = \\ker Df(x_0), \\qquad N_{x_0}M = \\operatorname{span}\\{\\nabla f_1(x_0), \\dots, \\nabla f_m(x_0)\\} . $$",
+    "tab": "vertiefung",
+    "titel": "Satz (Tangential- und Normalenraum)"
+   }
+  ],
+  "symbole": {
+   "A": "Matrix",
+   "B": "Matrix",
+   "C": "C¹: stetig differenzierbare Funktionen",
+   "D": "Ableitung (Jacobi-Matrix)",
+   "F": "Hilfsabbildung (x, f(x, y)) bzw. Zustandsfunktion",
+   "G": "offene Definitionsmenge",
+   "H": "Bildmenge bzw. Hamilton-Funktion",
+   "I": "Einheitsmatrix",
+   "I_d": "Einheitsmatrix der Größe d",
+   "I_k": "Einheitsmatrix der Größe k",
+   "K": "abgeschlossene Kugel",
+   "L": "Lagrange-Funktion",
+   "M": "Untermannigfaltigkeit bzw. Lösungsmenge",
+   "N": "Niveaumenge bzw. Normalenraum",
+   "Q": "Quadrik",
+   "S": "Sphäre",
+   "T": "Tangentialraum bzw. Temperatur",
+   "U": "Umgebung im Urbild bzw. der freien Variablen",
+   "V": "Umgebung im Bild bzw. Volumen bzw. potentielle Energie",
+   "W": "offene Umgebung",
+   "a": "freier Teil des bekannten Lösungspunkts",
+   "b": "aufgelöster Teil des bekannten Lösungspunkts",
+   "c": "vorgegebener Wert (Höhe der Niveaumenge)",
+   "c_0": "konstanter Koeffizient des Polynoms",
+   "d": "Zahl der Variablen",
+   "e": "Exzentrizität bzw. Eulersche Zahl",
+   "f": "Funktion, deren Gleichung aufgelöst bzw. die umgekehrt wird",
+   "f_j": "j-te Komponente von f",
+   "g": "aufgelöste (implizit definierte) Funktion",
+   "h": "kleine Verschiebung",
+   "j": "Index",
+   "k": "Zahl der freien Variablen",
+   "m": "Zahl der Gleichungen bzw. Masse",
+   "n": "Grad des Polynoms bzw. Summationsindex",
+   "o": "Landau-Symbol: geht schneller gegen null als",
+   "p": "Zahl der Gleichungen bzw. Impuls",
+   "q": "generalisierte Koordinaten",
+   "r": "Abstand vom Ursprung (Polar- und Kugelkoordinate)",
+   "s": "Zahl der Zwangsbedingungen",
+   "t": "Kurvenparameter bzw. Zeit",
+   "t_0": "einfache Nullstelle",
+   "u": "erste Koordinate im Bild von F",
+   "v": "Tangentialvektor bzw. Geschwindigkeit",
+   "w": "zweite Koordinate im Bild von F",
+   "x": "freie Variable bzw. Punkt im Rᵈ",
+   "x_0": "betrachteter Punkt",
+   "x_1": "erster Punkt",
+   "x_2": "zweiter Punkt",
+   "y": "aufzulösende Variable bzw. Bildpunkt",
+   "y_0": "Bildpunkt f(x₀)",
+   "y_1": "erster Bildpunkt",
+   "y_2": "zweiter Bildpunkt",
+   "z": "dritte Koordinate",
+   "Φ": "Polarkoordinaten-Abbildung",
+   "γ": "Kurve in der Niveaumenge",
+   "ε": "kleiner Abstand",
+   "θ": "Polarwinkel der Kugelkoordinaten (von der z-Achse)",
+   "λ": "Vielfaches (Lagrange-Multiplikator)",
+   "π": "Kreiszahl 3,14…",
+   "ρ": "Radius der Kugel im Beweis",
+   "φ": "Polarwinkel",
+   "χ": "Diffeomorphismus, der M glattzieht",
+   "ψ": "Fixpunktabbildung im Beweis",
+   "ℓ": "Länge des Pendels"
   }
  },
  "impuls-schwerpunkt": {
@@ -3176,6 +3892,7 @@ var FORMELSAMMLUNG = {
    "c": "Lichtgeschwindigkeit im Vakuum",
    "d": "Dicke der Schicht bzw. Abstand der Spiegel",
    "e": "Einheitsvektor der Polarisationsrichtung",
+   "i": "imaginäre Einheit",
    "k": "Wellenvektor bzw. Wellenzahl 2π/λ",
    "l": "Armlänge des Interferometers",
    "m": "Ordnung, ganze Zahl",
@@ -3272,6 +3989,126 @@ var FORMELSAMMLUNG = {
    "τ_int": "integrierte Autokorrelationszeit",
    "χ": "magnetische Suszeptibilität pro Spin",
    "ϑ": "Kippwinkel der Spins gegen die z-Richtung"
+  }
+ },
+ "jordan": {
+  "kaesten": [
+   {
+    "html": "<ul>\n<li>Hat eine Matrix zu wenige Eigenvektoren, ergänzt man sie zu\nKetten aus Hauptvektoren: $A - \\lambda E$ führt jeden Vektor der\nKette zu seinem Vorgänger.</li>\n<li>In einer Basis aus Ketten besteht jede komplexe Matrix aus\nJordan-Blöcken, eindeutig bis auf die Reihenfolge.</li>\n<li>Ein Block der Länge $k$ bringt in Lösungen von\n$\\dot x = Ax$ die Faktoren $t, \\dots, t^{k-1}$ vor\n$\\mathrm e^{\\lambda t}$.</li>\n<li>Jordan-Blöcke entstehen, wenn Eigenwerte und Eigenrichtungen\nzusammenfallen, in der Physik bei genau eingestellten\nParametern.</li>\n</ul>",
+    "tab": "verstehen",
+    "titel": "Merke"
+   },
+   {
+    "html": "<p>$F$ heißt <strong>nilpotent</strong>, wenn $F^k = 0$ für ein\n$k \\ge 1$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Der <strong>Hauptraum</strong> (verallgemeinerte Eigenraum) zu\n$\\lambda_i$ ist\n$$ H_i = \\operatorname{Ker}(F - \\lambda_i\\,\\mathrm{id})^{r_i} . $$\nEs gilt $V = H_1 \\oplus \\dots \\oplus H_m$, jedes $H_i$ ist\n$F$-invariant, $\\dim H_i = r_i$, und auf $H_i$ ist\n$F - \\lambda_i\\,\\mathrm{id}$ nilpotent.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition und Satz (Hauptraumzerlegung)"
+   },
+   {
+    "html": "<p>Zerfällt $p_F$ in Linearfaktoren, so gibt es genau ein Paar\n$G, H \\in \\operatorname{End}(V)$ mit\n$$ \\begin{gathered} F = G + H, \\qquad G H = H G, \\\\ G \\text{ diagonalisierbar}, \\qquad H \\text{ nilpotent} . \\end{gathered} $$\nEs ist $G = \\lambda_1 P_1 + \\dots + \\lambda_m P_m$ und\n$H = F - G$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Jordan-Chevalley-Zerlegung)"
+   },
+   {
+    "html": "<p>Für $a \\in V$ heißt\n$\\operatorname{span}(a, G a, G^2 a, \\dots)$ der von $a$ erzeugte\n<strong>zyklische Unterraum</strong>. Ist $G^{k}a = 0$, aber\n$G^{k-1}a \\ne 0$, so sind\n$$ v_1 = G^{k-1}a, \\quad v_2 = G^{k-2}a, \\quad \\dots, \\quad v_k = a $$\nlinear unabhängig, und $G$ hat in dieser Basis die Matrix $N_k$.\nJeder Raum mit nilpotentem $G$ ist eine direkte Summe solcher\nzyklischen Unterräume, und die Anzahl und die Längen der Ketten\nsind eindeutig.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition und Satz (Ketten)"
+   },
+   {
+    "html": "<p>Die Anzahl $b_k$ der Jordan-Blöcke zum Eigenwert $\\lambda$ mit\nLänge mindestens $k$ ist\n$$ \\begin{aligned} b_k = {} & \\dim \\operatorname{Ker}(F - \\lambda\\,\\mathrm{id})^k \\\\ & - \\dim \\operatorname{Ker}(F - \\lambda\\,\\mathrm{id})^{k-1} , \\end{aligned} $$\ndie Anzahl der Blöcke mit Länge genau $k$ ist $b_k - b_{k+1}$.\nInsbesondere ist die Zahl aller Blöcke zu $\\lambda$ die\ngeometrische Vielfachheit $b_1 = \\dim \\operatorname{Eig}(F, \\lambda)$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Blöcke abzählen)"
+   },
+   {
+    "html": "<p>Zerfällt $p_F$ in Linearfaktoren, so gibt es eine Basis von $V$,\nin der $F$ die Matrix\n$$ \\begin{gathered} \\begin{pmatrix} J_1 & & \\\\ & \\ddots & \\\\ & & J_k \\end{pmatrix}, \\\\ J_j = \\begin{pmatrix} \\mu_j & 1 & & \\\\ & \\mu_j & \\ddots & \\\\ & & \\ddots & 1 \\\\ & & & \\mu_j \\end{pmatrix} \\end{gathered} $$\nhat, mit Eigenwerten $\\mu_j \\in \\{\\lambda_1, \\dots, \\lambda_m\\}$.\nDie Blöcke sind bis auf die Reihenfolge eindeutig bestimmt. In\nMatrixform: Zu jedem $A \\in \\mathbb C^{n \\times n}$ gibt es ein\ninvertierbares $S$, sodass $S^{-1}AS$ diese Gestalt hat.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Jordansche Normalform)"
+   },
+   {
+    "html": "<p>Für $J = \\lambda E_k + N_k$ gilt\n$$ J^n = \\sum_{j=0}^{k-1} \\binom{n}{j} \\lambda^{n-j} N_k^j, \\qquad \\mathrm e^{Jt} = \\mathrm e^{\\lambda t} \\sum_{j=0}^{k-1} \\frac{t^j}{j!}\\, N_k^j . $$\nAusgeschrieben für $k = 3$:\n$$ \\mathrm e^{Jt} = \\mathrm e^{\\lambda t} \\begin{pmatrix} 1 & t & t^2/2 \\\\ 0 & 1 & t \\\\ 0 & 0 & 1 \\end{pmatrix} . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Funktionen eines Jordan-Blocks)"
+   },
+   {
+    "html": "<p>Alle Lösungen von $\\dot x = Ax$ bleiben genau dann beschränkt,\nwenn alle Eigenwerte $\\operatorname{Re}\\lambda \\le 0$ haben und\ndie Eigenwerte mit $\\operatorname{Re}\\lambda = 0$ nur Blöcke der\nLänge $1$ haben. Alle Lösungen gehen genau dann gegen null, wenn\nalle $\\operatorname{Re}\\lambda \\lt 0$.</p>",
+    "tab": "vertiefung",
+    "titel": "Folgerung (Stabilität)"
+   }
+  ],
+  "symbole": {
+   "A": "quadratische Matrix",
+   "C": "reeller 2×2-Block eines komplexen Eigenwertpaars",
+   "E": "Einheitsmatrix",
+   "E_2": "2×2-Einheitsmatrix",
+   "E_k": "k×k-Einheitsmatrix",
+   "F": "lineare Abbildung V → V (Endomorphismus)",
+   "G": "diagonalisierbarer Teil bzw. nilpotente Abbildung auf einem Hauptraum",
+   "H": "nilpotenter Teil der Jordan-Zerlegung",
+   "H_i": "i-ter Hauptraum",
+   "J": "Jordan-Block",
+   "J_1": "erster Jordan-Block",
+   "J_k": "k-ter Jordan-Block",
+   "J_m": "m-ter Jordan-Block",
+   "J_ε": "gestörter Jordan-Block",
+   "K": "Körper der Skalare (meist ℝ oder ℂ)",
+   "M_F": "Minimalpolynom von F",
+   "N": "nilpotente Matrix (Verschiebematrix)",
+   "N_k": "k×k-Verschiebematrix",
+   "P_1": "Projektion auf den ersten Hauptraum",
+   "P_i": "Projektion auf den i-ten Hauptraum",
+   "P_j": "Projektion auf den j-ten Hauptraum",
+   "P_m": "Projektion auf den letzten Hauptraum",
+   "S": "Matrix aus Haupt- und Eigenvektoren (Basiswechsel)",
+   "V": "Vektorraum",
+   "a": "Startvektor einer Kette",
+   "a_i": "Polynom aus der Bézout-Gleichung",
+   "b_1": "Anzahl aller Jordan-Blöcke zu λ",
+   "b_k": "Anzahl der Jordan-Blöcke der Länge mindestens k",
+   "b_k+1": "Anzahl der Jordan-Blöcke der Länge mindestens k + 1",
+   "c_0": "Koeffizient",
+   "c_1": "Konstante bzw. Koeffizient",
+   "c_2": "Konstante bzw. Koeffizient",
+   "c_k": "Koeffizient",
+   "d": "Länge des größten Jordan-Blocks",
+   "d_i": "Länge des größten Jordan-Blocks zu λᵢ",
+   "e": "Eulersche Zahl",
+   "i": "Index bzw. imaginäre Einheit",
+   "j": "Index bzw. Exponent",
+   "k": "Länge eines Blocks bzw. Exponent",
+   "n": "Größe der Matrix (Dimension)",
+   "p_A": "charakteristisches Polynom von A",
+   "p_F": "charakteristisches Polynom von F",
+   "q_1": "Produkt der Linearfaktoren-Potenzen ohne die zu λ₁",
+   "q_i": "Produkt der übrigen Linearfaktoren-Potenzen",
+   "q_j": "Produkt der Linearfaktoren-Potenzen ohne die zu λⱼ",
+   "q_m": "Produkt der Linearfaktoren-Potenzen ohne die zu λₘ",
+   "r_i": "algebraische Vielfachheit von λᵢ",
+   "t": "Zeit bzw. Unbestimmte des Polynoms",
+   "v": "Eigenvektor",
+   "v_1": "Eigenvektor (Anfang der Kette)",
+   "v_2": "Hauptvektor bzw. zweiter Eigenvektor",
+   "v_j": "j-ter Vektor der Kette",
+   "v_k": "letzter Vektor der Kette",
+   "w": "Hauptvektor",
+   "x": "Vektor (Zustand des Systems)",
+   "x_0": "Anfangszustand",
+   "α": "Realteil eines komplexen Eigenwerts",
+   "β": "Imaginärteil eines komplexen Eigenwerts",
+   "γ": "Abklingkonstante",
+   "δ": "relative Abweichung von der Grenzdämpfung",
+   "ε": "kleine Störung",
+   "λ": "Eigenwert",
+   "λ_1": "erster Eigenwert",
+   "λ_i": "i-ter Eigenwert",
+   "λ_m": "m-ter Eigenwert",
+   "μ": "Eigenwert",
+   "π": "Kreiszahl",
+   "ω": "Kreisfrequenz",
+   "ω_0": "Eigenkreisfrequenz ohne Dämpfung"
   }
  },
  "kepler": {
@@ -3534,7 +4371,7 @@ var FORMELSAMMLUNG = {
  "koordinatensysteme": {
   "kaesten": [
    {
-    "html": "$$ \\text{Zylinder:} \\quad x = \\rho\\cos\\varphi, \\qquad y = \\rho\\sin\\varphi, \\qquad z = z $$\n$$ \\text{Kugel:} \\quad x = r\\sin\\vartheta\\cos\\varphi, \\qquad y = r\\sin\\vartheta\\sin\\varphi, \\qquad z = r\\cos\\vartheta $$\n$$ \\text{polar:} \\quad \\vec v = \\dot r\\,\\hat e_r + r\\dot\\varphi\\,\\hat e_\\varphi, \\qquad \\vec a = \\left(\\ddot r - r\\dot\\varphi^2\\right)\\hat e_r + \\left(r\\ddot\\varphi + 2\\dot r\\dot\\varphi\\right)\\hat e_\\varphi $$\n$$ h_i = \\left|\\frac{\\partial\\vec r}{\\partial u_i}\\right|, \\qquad (\\mathrm{d}s)^2 = h_1^2\\,(\\mathrm{d}u_1)^2 + h_2^2\\,(\\mathrm{d}u_2)^2 + h_3^2\\,(\\mathrm{d}u_3)^2 $$\n$$ \\mathrm{d}V_\\text{Zyl} = \\rho\\,\\mathrm{d}\\rho\\,\\mathrm{d}\\varphi\\,\\mathrm{d}z, \\qquad \\mathrm{d}V_\\text{Kugel} = r^2\\sin\\vartheta\\,\\mathrm{d}r\\,\\mathrm{d}\\vartheta\\,\\mathrm{d}\\varphi $$",
+    "html": "$$ \\text{Zylinder:} \\quad x = \\rho\\cos\\varphi, \\quad y = \\rho\\sin\\varphi, \\quad z = z $$\n$$ \\begin{gathered} \\text{Kugel:} \\quad x = r\\sin\\vartheta\\cos\\varphi, \\quad y = r\\sin\\vartheta\\sin\\varphi \\\\ z = r\\cos\\vartheta \\end{gathered} $$\n$$ \\begin{gathered} \\text{polar:} \\quad \\vec v = \\dot r\\,\\hat e_r + r\\dot\\varphi\\,\\hat e_\\varphi \\\\ \\vec a = \\left(\\ddot r - r\\dot\\varphi^2\\right)\\hat e_r + \\left(r\\ddot\\varphi + 2\\dot r\\dot\\varphi\\right)\\hat e_\\varphi \\end{gathered} $$\n$$ \\begin{gathered} h_i = \\left|\\frac{\\partial\\vec r}{\\partial u_i}\\right| \\\\ (\\mathrm{d}s)^2 = h_1^2\\,(\\mathrm{d}u_1)^2 + h_2^2\\,(\\mathrm{d}u_2)^2 + h_3^2\\,(\\mathrm{d}u_3)^2 \\end{gathered} $$\n$$ \\begin{gathered} \\mathrm{d}V_\\text{Zyl} = \\rho\\,\\mathrm{d}\\rho\\,\\mathrm{d}\\varphi\\,\\mathrm{d}z \\\\ \\mathrm{d}V_\\text{Kugel} = r^2\\sin\\vartheta\\,\\mathrm{d}r\\,\\mathrm{d}\\vartheta\\,\\mathrm{d}\\varphi \\end{gathered} $$",
     "tab": "verstehen",
     "titel": "Krummlinige Koordinaten"
    }
@@ -3903,7 +4740,7 @@ var FORMELSAMMLUNG = {
  "kurvenintegrale": {
   "kaesten": [
    {
-    "html": "$$ \\int_C f\\,\\mathrm{d}s = \\int_{t_1}^{t_2} f\\big(\\vec r(t)\\big)\\,|\\dot{\\vec r}(t)|\\,\\mathrm{d}t $$\n$$ W = \\int_C \\vec F\\cdot\\mathrm{d}\\vec r = \\int_{t_1}^{t_2} \\vec F\\big(\\vec r(t)\\big)\\cdot\\dot{\\vec r}(t)\\,\\mathrm{d}t $$\n$$ \\vec F = -\\nabla V: \\qquad \\int_C \\vec F\\cdot\\mathrm{d}\\vec r = V(P_1) - V(P_2) $$\n$$ \\Phi = \\int_S \\vec F\\cdot\\mathrm{d}\\vec A = \\int_S \\vec F\\cdot\\hat n\\,\\mathrm{d}A, \\qquad M = \\int_K \\rho_m\\,\\mathrm{d}V $$",
+    "html": "$$ \\int_C f\\,\\mathrm{d}s = \\int_{t_1}^{t_2} f\\big(\\vec r(t)\\big)\\,|\\dot{\\vec r}(t)|\\,\\mathrm{d}t $$\n$$ W = \\int_C \\vec F\\cdot\\mathrm{d}\\vec r = \\int_{t_1}^{t_2} \\vec F\\big(\\vec r(t)\\big)\\cdot\\dot{\\vec r}(t)\\,\\mathrm{d}t $$\n$$ \\vec F = -\\nabla V: \\qquad \\int_C \\vec F\\cdot\\mathrm{d}\\vec r = V(P_1) - V(P_2) $$\n$$ \\begin{gathered} \\Phi = \\int_S \\vec F\\cdot\\mathrm{d}\\vec A = \\int_S \\vec F\\cdot\\hat n\\,\\mathrm{d}A \\\\ M = \\int_K \\rho_m\\,\\mathrm{d}V \\end{gathered} $$",
     "tab": "verstehen",
     "titel": "Kurven-, Flächen- und Volumenintegrale"
    },
@@ -4162,6 +4999,293 @@ var FORMELSAMMLUNG = {
    "ρ": "Abstand von der Strahlachse",
    "σ": "Wirkungsquerschnitt der stimulierten Emission",
    "τ": "Lebensdauer des oberen Laserniveaus"
+  }
+ },
+ "lineare-abbildungen": {
+  "kaesten": [
+   {
+    "html": "<p>Eine Abbildung $f: V \\to W$ heißt <strong>linear</strong>\n(oder <strong>Homomorphismus</strong>), wenn für alle\n$u, v \\in V$ und $\\lambda \\in K$ gilt</p>\n$$ f(u + v) = f(u) + f(v), \\qquad f(\\lambda v) = \\lambda f(v) . $$\n<p>Gleichwertig: $f(\\lambda u + \\mu v) = \\lambda f(u) + \\mu f(v)$.\nEine bijektive lineare Abbildung heißt\n<strong>Isomorphismus</strong>, eine lineare Abbildung $V \\to V$\n<strong>Endomorphismus</strong>, ein bijektiver Endomorphismus\n<strong>Automorphismus</strong>.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (lineare Abbildung)"
+   },
+   {
+    "html": "<p>Sei $(v_1, \\dots, v_n)$ eine Basis von $V$ und\n$w_1, \\dots, w_n \\in W$ beliebig. Dann gibt es genau eine lineare\nAbbildung $f: V \\to W$ mit $f(v_i) = w_i$ für alle $i$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Basisbilder)"
+   },
+   {
+    "html": "<p>Für lineares $f: V \\to W$ ist\n$\\operatorname{Im} f = f(V)$ das <strong>Bild</strong>,\n$\\operatorname{Ker} f = \\{v \\in V : f(v) = 0\\}$ der\n<strong>Kern</strong> und $f^{-1}(w) = \\{v : f(v) = w\\}$ die\n<strong>Faser</strong> über $w \\in W$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Bild, Kern, Faser)"
+   },
+   {
+    "html": "<p>Ist $V$ endlichdimensional und $f: V \\to W$ linear, so gilt</p>\n$$ \\dim V = \\dim \\operatorname{Ker} f + \\dim \\operatorname{Im} f . $$",
+    "tab": "vertiefung",
+    "titel": "Satz (Dimensionsformel, Rangsatz)"
+   },
+   {
+    "html": "<p>Seien $X = (v_1, \\dots, v_n)$ eine Basis von $V$ und\n$Y = (w_1, \\dots, w_m)$ eine Basis von $W$. Die Matrix von\n$f: V \\to W$ bezüglich $X$ und $Y$ ist die $m \\times n$-Matrix</p>\n$$ A_{f,X,Y} = \\bigl( f(v_1)_Y \\;\\; f(v_2)_Y \\;\\; \\cdots \\;\\; f(v_n)_Y \\bigr), \\qquad \\text{d. h.}\\quad f(v_j) = \\sum_{i=1}^m a_{ij}\\,w_i . $$\n<p>Die $j$-te Spalte enthält die Koordinaten des Bildes des\n$j$-ten Basisvektors. Dann gilt für alle $v \\in V$:</p>\n$$ f(v)_Y = A_{f,X,Y}\\; v_X . $$",
+    "tab": "vertiefung",
+    "titel": "Definition (darstellende Matrix)"
+   },
+   {
+    "html": "<p>Seien $f: U \\to V$ und $g: V \\to W$ linear, mit Basen $X$, $Y$, $Z$\nvon $U$, $V$, $W$. Dann gilt</p>\n$$ A_{g \\circ f, X, Z} = A_{g, Y, Z}\\; A_{f, X, Y} . $$",
+    "tab": "vertiefung",
+    "titel": "Satz (Komposition)"
+   },
+   {
+    "html": "<p>Für jede Matrix $A \\in K^{m \\times n}$ haben die Zeilen und die\nSpalten gleich viele unabhängige Vektoren:\n$\\operatorname{rk} A = \\operatorname{rk} A^\\mathsf T$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Zeilenrang gleich Spaltenrang)"
+   },
+   {
+    "html": "<p>Für $A \\in K^{n \\times n}$ sind gleichwertig:</p>\n<ol type=\"a\">\n<li>$A$ ist invertierbar: Es gibt $B$ mit $AB = BA = E_n$.</li>\n<li>Es gibt $B$ mit $AB = E_n$.</li>\n<li>Es gibt $B$ mit $BA = E_n$.</li>\n<li>$\\operatorname{rk} A = n$, d. h. $x \\mapsto Ax$ hat Kern $\\{0\\}$.</li>\n</ol>\n<p>Die invertierbaren Matrizen bilden die Gruppe\n$\\mathrm{GL}_n(K)$, und es gilt\n$(AB)^{-1} = B^{-1}A^{-1}$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (invertierbare Matrizen)"
+   },
+   {
+    "html": "<p>Sind $X, X'$ Basen von $V$ und $Y, Y'$ Basen von $W$, so gilt für\nlineares $f: V \\to W$</p>\n$$ A_{f,X',Y'} = \\bigl(A_{\\mathrm{id},Y',Y}\\bigr)^{-1}\\, A_{f,X,Y}\\, A_{\\mathrm{id},X',X} . $$\n<p>Für einen Endomorphismus mit $Y = X$, $Y' = X'$ und $T = A_{\\mathrm{id},X',X}$:</p>\n$$ A_{f,X',X'} = T^{-1}\\, A_{f,X,X}\\, T . $$",
+    "tab": "vertiefung",
+    "titel": "Satz (Basiswechsel)"
+   },
+   {
+    "html": "<p>Der <strong>Dualraum</strong> von $V$ ist\n$V^* = \\mathrm{Hom}_K(V, K)$, seine Elemente heißen\n<strong>Linearformen</strong>. Zu einer Basis\n$(v_1, \\dots, v_n)$ von $V$ ist die <strong>duale Basis</strong>\n$(v_1^*, \\dots, v_n^*)$ erklärt durch</p>\n$$ v_i^*(v_j) = \\delta_{ij} . $$\n<p>Sie ist eine Basis von $V^*$, also $\\dim V^* = \\dim V$. Die\nLinearform $v_i^*$ liest die $i$-te Koordinate ab:\n$v_i^*\\bigl(\\sum_j a_j v_j\\bigr) = a_i$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Dualraum, duale Basis)"
+   }
+  ],
+  "symbole": {
+   "A": "Matrix",
+   "A_D,X,X": "Matrix der Ableitung bezüglich (cos ωt, sin ωt)",
+   "A_f": "Matrix der Abbildung f",
+   "A_f,X,X": "Matrix von f bezüglich der Basis X",
+   "A_f,X,Y": "Matrix von f bezüglich der Basen X und Y",
+   "A_f,X′,X′": "Matrix von f bezüglich der neuen Basis X′",
+   "A_f,X′,Y′": "Matrix von f bezüglich der neuen Basen X′ und Y′",
+   "A_g": "Matrix der Abbildung g",
+   "A_g,Y,Z": "Matrix von g bezüglich Y und Z",
+   "A_g∘f": "Matrix der Hintereinanderausführung",
+   "A_g∘f,X,Z": "Matrix von g∘f bezüglich X und Z",
+   "A_id,X′,X": "Basiswechselmatrix von X′ nach X",
+   "A_id,Y′,Y": "Basiswechselmatrix von Y′ nach Y",
+   "B": "Matrix",
+   "C": "Produktmatrix",
+   "D": "Ableitungsoperator",
+   "E_2": "2×2-Einheitsmatrix",
+   "E_n": "n×n-Einheitsmatrix",
+   "E_r": "r×r-Einheitsmatrix",
+   "F": "äußere Kraft",
+   "H": "Hamiltonoperator",
+   "I": "Trägheitstensor",
+   "I_1": "Hauptträgheitsmoment",
+   "I_2": "Hauptträgheitsmoment",
+   "I_3": "Hauptträgheitsmoment",
+   "I_k": "Hauptträgheitsmoment",
+   "K": "Körper der Skalare (meist ℝ oder ℂ)",
+   "L": "Drehimpuls bzw. Differentialoperator",
+   "L_k": "Drehimpuls-Komponente entlang einer Hauptachse",
+   "S_k": "Spinoperator",
+   "S_x": "Spinoperator x-Komponente",
+   "S_y": "Spinoperator y-Komponente",
+   "S_z": "Spinoperator z-Komponente",
+   "T": "Basiswechselmatrix (Spalten = neue Basisvektoren in alten Koordinaten)",
+   "U": "Vektorraum",
+   "V": "Vektorraum (Ausgangsraum)",
+   "W": "Vektorraum (Zielraum)",
+   "X": "Basis von V",
+   "Y": "Basis von W",
+   "Z": "Basis von U bzw. des dritten Raums",
+   "a": "fester Vektor bzw. Koordinate",
+   "a_1": "erste Koordinate",
+   "a_i": "Koordinate",
+   "a_ij": "Eintrag der Matrix A in Zeile i, Spalte j",
+   "a_j": "Koordinate",
+   "a_ji": "Eintrag der Matrix A in Zeile j, Spalte i",
+   "a_n": "n-te Koordinate",
+   "b": "Vektor",
+   "b_j": "Koeffizient",
+   "b_jk": "Eintrag der Matrix B",
+   "c_i": "Koeffizient",
+   "c_ik": "Eintrag der Produktmatrix",
+   "e_1": "erster Standardbasisvektor",
+   "e_2": "zweiter Standardbasisvektor",
+   "e_n": "n-ter Standardbasisvektor",
+   "e_x": "Einheitsvektor in x-Richtung",
+   "e_z": "Einheitsvektor in z-Richtung",
+   "f": "lineare Abbildung",
+   "g": "lineare Abbildung",
+   "i": "Index bzw. imaginäre Einheit",
+   "j": "Index",
+   "k": "Vektor im Kern bzw. Dimension des Kerns",
+   "m": "Zeilenzahl bzw. Dimension von W; in der DGL die Masse",
+   "n": "Spaltenzahl bzw. Dimension von V",
+   "r": "Rang",
+   "s": "Messwert",
+   "t": "Zeit bzw. Variable",
+   "u": "Vektor",
+   "u_1": "Basisvektor des Kerns",
+   "u_X": "Koordinatenvektor von u bezüglich X",
+   "u_i": "Basisvektor des Kerns",
+   "u_k": "Basisvektor des Kerns",
+   "v": "Vektor",
+   "v_0": "spezielles Urbild (partikuläre Lösung)",
+   "v_1": "Basisvektor",
+   "v_2": "Basisvektor",
+   "v_X": "Koordinatenvektor von v bezüglich X",
+   "v_X′": "Koordinatenvektor von v bezüglich X′",
+   "v_i": "Basisvektor",
+   "v_j": "Basisvektor",
+   "v_n": "Basisvektor",
+   "v_r": "Basisvektor",
+   "w": "Vektor im Zielraum",
+   "w_1": "Bildvektor",
+   "w_2": "Bildvektor",
+   "w_i": "Basisvektor von W",
+   "w_m": "Basisvektor von W",
+   "w_n": "Bildvektor",
+   "x": "Vektor bzw. Auslenkung",
+   "y": "Vektor bzw. Koordinate",
+   "z": "komplexe Zahl bzw. Koordinate",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "α": "Drehwinkel",
+   "β": "Koeffizient",
+   "γ": "Dämpfungskonstante",
+   "δ_ij": "Kronecker-Delta (1 für i = j, sonst 0)",
+   "λ": "Skalar",
+   "λ_i": "Koeffizient",
+   "λ_j": "Koeffizient",
+   "μ": "Skalar",
+   "π": "Kreiszahl",
+   "σ_k": "Pauli-Matrix",
+   "σ_x": "Pauli-Matrix x",
+   "σ_y": "Pauli-Matrix y",
+   "σ_z": "Pauli-Matrix z",
+   "φ": "Linearform",
+   "χ": "Spinzustand",
+   "ψ": "Wellenfunktion",
+   "ψ_1": "Wellenfunktion",
+   "ψ_2": "Wellenfunktion",
+   "ω": "Winkelgeschwindigkeit bzw. Kreisfrequenz",
+   "ω_0": "Eigenkreisfrequenz",
+   "ω_k": "Komponente der Winkelgeschwindigkeit entlang einer Hauptachse"
+  }
+ },
+ "lineare-systeme": {
+  "kaesten": [
+   {
+    "html": "<ul>\n<li>Lösungen eines linearen Systems darf man addieren und\nvervielfachen; $d$ unabhängige Lösungen erzeugen alle.</li>\n<li>Die Lösung von $y' = Ay$ ist das Matrixexponential, angewandt\nauf den Startzustand.</li>\n<li>In Eigenvektoren zerlegt, entkoppelt das System: Realteile der\nEigenwerte geben Wachstum oder Abklingen, Imaginärteile\nSchwingungen.</li>\n<li>Volumina von Zuständen ändern sich mit der Spur von $A$ als\nRate; ein Antrieb von außen fügt eine Summe von Antworten\nhinzu.</li>\n</ul>",
+    "tab": "verstehen",
+    "titel": "Merke"
+   },
+   {
+    "html": "<p>Die Gleichung\n$$ y'(t) = A(t)\\,y(t) + b(t) $$\nheißt <strong>lineares System</strong>, für $b = 0$\n<strong>homogen</strong>, sonst inhomogen. Für jedes\n$(t_0, y_0) \\in I \\times \\mathbb R^d$ hat sie genau eine Lösung mit\n$y(t_0) = y_0$, und diese ist auf ganz $I$ definiert.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition und Satz (globale Existenz)"
+   },
+   {
+    "html": "<p>Die Lösungen des homogenen Systems $y' = A(t)\\,y$ bilden einen\n$d$-dimensionalen Untervektorraum $\\mathcal L$ von\n$C^1(I, \\mathbb R^d)$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Superpositionsprinzip)"
+   },
+   {
+    "html": "<p>Eine Basis $z_1, \\dots, z_d$ von $\\mathcal L$ heißt\n<strong>Fundamentalsystem</strong>, die Matrix\n$Z(t) = \\bigl(z_1(t), \\dots, z_d(t)\\bigr)$ mit diesen Spalten\n<strong>Fundamentalmatrix</strong>. Sie erfüllt\n$Z'(t) = A(t)\\,Z(t)$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Für Lösungen $z_1, \\dots, z_d$ von $y' = Ay$ sind gleichwertig:\n(a) sie sind als Funktionen linear unabhängig; (b) für jedes\n$t \\in I$ sind die Vektoren $z_1(t), \\dots, z_d(t)$ linear\nunabhängig; (c) für ein $t \\in I$ sind sie es. Ist $Z$ eine\nFundamentalmatrix und $V$ invertierbar, so ist auch $ZV$ eine.</p>",
+    "tab": "vertiefung",
+    "titel": "Lemma (ein Zeitpunkt genügt)"
+   },
+   {
+    "html": "<p>Sind $z_1, \\dots, z_d$ Lösungen von $y' = A(t)\\,y$ und ist\n$\\omega(t) = \\det Z(t)$ ihre <strong>Wronski-Determinante</strong>,\nso gilt\n$$ \\begin{gathered} \\omega'(t) = \\operatorname{Sp} A(t)\\;\\omega(t), \\\\ \\omega(t) = \\omega(t_0)\\exp\\Bigl(\\int_{t_0}^{t} \\operatorname{Sp} A(s)\\,\\mathrm ds\\Bigr) . \\end{gathered} $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Liouville)"
+   },
+   {
+    "html": "<p>Ist $Z$ eine Fundamentalmatrix von $y' = A(t)\\,y$, so ist die\nLösung von $y' = A(t)\\,y + b(t)$, $y(t_0) = y_0$,\n$$ y(t) = Z(t)\\,Z(t_0)^{-1}\\,y_0 + Z(t)\\int_{t_0}^{t} Z(s)^{-1}\\,b(s)\\,\\mathrm ds . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Duhamel-Formel für Systeme)"
+   },
+   {
+    "html": "<p>Für $A \\in \\mathbb C^{d \\times d}$ konvergiert die Reihe\n$$ \\mathrm e^{A} = \\sum_{k=0}^{\\infty} \\frac{A^k}{k!} $$\nabsolut. $Z(t) = \\mathrm e^{tA}$ ist die Fundamentalmatrix von\n$y' = Ay$ mit $Z(0) = E$, und die Lösung mit $y(t_0) = y_0$ ist\n$$ y(t) = \\mathrm e^{(t - t_0)A}\\,y_0 + \\int_{t_0}^{t} \\mathrm e^{(t - s)A}\\,b(s)\\,\\mathrm ds . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Definition und Satz"
+   },
+   {
+    "html": "<p>Für $A, B \\in \\mathbb C^{d \\times d}$ und $s, t \\in \\mathbb C$ gilt:</p>\n<ol type=\"a\">\n<li>$AB = BA \\;\\Rightarrow\\; \\mathrm e^{A + B} = \\mathrm e^{A}\\,\\mathrm e^{B}$,</li>\n<li>$\\mathrm e^{(s + t)A} = \\mathrm e^{sA}\\,\\mathrm e^{tA}$ und $\\bigl(\\mathrm e^{A}\\bigr)^{-1} = \\mathrm e^{-A}$,</li>\n<li>$\\mathrm e^{V A V^{-1}} = V\\,\\mathrm e^{A}\\,V^{-1}$ für invertierbares $V$,</li>\n<li>$\\mathrm e^{\\operatorname{diag}(\\lambda_1, \\dots, \\lambda_d)} = \\operatorname{diag}\\bigl(\\mathrm e^{\\lambda_1}, \\dots, \\mathrm e^{\\lambda_d}\\bigr)$.</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Lemma (Rechenregeln)"
+   },
+   {
+    "html": "<p>Ist $v_1, \\dots, v_p$ eine Jordan-Kette zum Eigenwert $\\lambda$,\nalso $(A - \\lambda E)v_1 = 0$ und $(A - \\lambda E)v_{j+1} = v_j$, so\nsind\n$$ \\begin{gathered} \\mathrm e^{\\lambda t}v_1, \\quad \\mathrm e^{\\lambda t}(t v_1 + v_2), \\quad \\mathrm e^{\\lambda t}\\Bigl(\\tfrac{t^2}{2}v_1 + t v_2 + v_3\\Bigr), \\\\ \\dots, \\quad \\mathrm e^{\\lambda t}\\Bigl(\\tfrac{t^{p-1}}{(p-1)!}v_1 + \\dots + t v_{p-1} + v_p\\Bigr) \\end{gathered} $$\nLösungen von $y' = Ay$. Die Ketten aller Jordan-Blöcke zusammen\nergeben ein Fundamentalsystem. Jede Lösung hat die Form\n$\\sum_i \\mathrm e^{\\lambda_i t} p_i(t)$ mit vektorwertigen Polynomen\n$p_i$, deren Grad kleiner ist als der größte Jordan-Block zu\n$\\lambda_i$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Fundamentalsystem aus Jordan-Ketten)"
+   }
+  ],
+  "symbole": {
+   "A": "Koeffizientenmatrix des Systems",
+   "B": "Hilfsmatrix (Z⁻¹AZ bzw. A − σE)",
+   "C": "Raum der stetig differenzierbaren Funktionen",
+   "C_J": "Schranke für ‖A(t)‖ auf J",
+   "D": "Diagonalmatrix der Eigenwerte",
+   "E": "Einheitsmatrix",
+   "I": "Zeitintervall",
+   "J": "kompaktes Teilintervall",
+   "N": "nilpotenter Anteil eines Jordan-Blocks",
+   "V": "invertierbare Matrix (Eigen- oder Jordanbasis)",
+   "Z": "Fundamentalmatrix",
+   "a": "Realteil des Eigenvektors",
+   "b": "Antrieb (Inhomogenität)",
+   "b_jj": "Diagonaleintrag der Matrix B",
+   "b_kj": "Eintrag der Matrix B",
+   "c": "zeitabhängiger Koeffizientenvektor",
+   "c_j": "Koeffizient des Starts in der Eigenbasis",
+   "d": "Zahl der Unbekannten (Dimension)",
+   "e": "Eulersche Zahl",
+   "e_j": "j-ter Standardbasisvektor",
+   "g": "beliebige Funktion einer Variablen",
+   "i": "imaginäre Einheit bzw. Index",
+   "j": "Index",
+   "k": "Summationsindex",
+   "p": "Größe des Jordan-Blocks",
+   "p_i": "vektorwertiges Polynom",
+   "s": "Integrationsvariable (Zeit)",
+   "t": "Zeit",
+   "t_0": "Anfangszeit",
+   "u": "Lösung",
+   "u_j": "Lösung mit Start e_j",
+   "u_p": "partikuläre Lösung",
+   "v": "Eigenvektor",
+   "v_1": "Eigenvektor (Anfang der Jordan-Kette)",
+   "v_2": "zweiter Kettenvektor (Hauptvektor)",
+   "v_3": "dritter Kettenvektor",
+   "v_j": "j-ter Eigenvektor",
+   "v_j+1": "nächster Kettenvektor",
+   "v_p": "letzter Kettenvektor",
+   "v_p−1": "vorletzter Kettenvektor",
+   "x": "Ort",
+   "y": "Zustandsvektor (gesuchte Lösung)",
+   "y_0": "Anfangszustand",
+   "z": "zweiter Zustand im Lipschitz-Vergleich",
+   "z_1": "erste Lösung des Fundamentalsystems",
+   "z_d": "d-te Lösung des Fundamentalsystems",
+   "z_j": "j-te Lösung des Fundamentalsystems",
+   "z_k": "k-te Lösung des Fundamentalsystems",
+   "α": "Realteil eines Eigenwerts",
+   "β": "Imaginärteil eines Eigenwerts",
+   "δ": "σ² − det A",
+   "ε": "beliebig kleine positive Zahl",
+   "λ": "Eigenwert",
+   "λ_1": "erster Eigenwert",
+   "λ_d": "d-ter Eigenwert",
+   "λ_i": "i-ter Eigenwert",
+   "λ_j": "j-ter Eigenwert",
+   "μ": "Koeffizient bzw. größter Realteil der Eigenwerte",
+   "π": "Kreiszahl",
+   "σ": "halbe Spur von A",
+   "τ": "Zeitpunkt",
+   "ω": "Wronski-Determinante det Z"
   }
  },
  "linsen": {
@@ -4700,7 +5824,7 @@ var FORMELSAMMLUNG = {
  "matrizen": {
   "kaesten": [
    {
-    "html": "$$ (AB)_{ij} = \\sum_{k=1}^{m} A_{ik}\\,B_{kj} $$\n$$ \\det M = \\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc, \\qquad \\det A = \\sum_{j=1}^{n} (-1)^{i+j}\\, a_{ij}\\,\\det A_{ij} $$\n$$ \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}, \\qquad (AB)^{-1} = B^{-1}A^{-1} $$\n$$ O^T O = \\mathbf 1, \\qquad D(\\varphi) = \\begin{pmatrix} \\cos\\varphi & -\\sin\\varphi \\\\ \\sin\\varphi & \\cos\\varphi \\end{pmatrix} $$",
+    "html": "$$ (AB)_{ij} = \\sum_{k=1}^{m} a_{ik}\\,b_{kj} $$\n$$ \\begin{gathered} \\det M = \\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc \\\\ \\det A = \\sum_{j=1}^{n} (-1)^{i+j}\\, a_{ij}\\,\\det A_{ij} \\end{gathered} $$\n$$ \\begin{gathered} \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix} \\\\ (AB)^{-1} = B^{-1}A^{-1} \\end{gathered} $$\n$$ O^T O = \\mathbf 1, \\qquad D(\\varphi) = \\begin{pmatrix} \\cos\\varphi & -\\sin\\varphi \\\\ \\sin\\varphi & \\cos\\varphi \\end{pmatrix} $$",
     "tab": "verstehen",
     "titel": "Rechnen mit Matrizen"
    }
@@ -4708,9 +5832,7 @@ var FORMELSAMMLUNG = {
   "symbole": {
    "A": "Matrix A",
    "A_ij": "Streichmatrix: A ohne Zeile i und Spalte j",
-   "A_ik": "Element von A in Zeile i und Spalte k",
    "B": "Matrix B",
-   "B_kj": "Element von B in Zeile k und Spalte j",
    "C": "Matrix C = AB",
    "D": "Drehmatrix",
    "D_z": "Drehmatrix für eine Drehung um die z-Achse",
@@ -4743,10 +5865,12 @@ var FORMELSAMMLUNG = {
    "a_32": "Element in Zeile 3, Spalte 2",
    "a_33": "Element in Zeile 3, Spalte 3",
    "a_ij": "Element von A in Zeile i und Spalte j",
+   "a_ik": "Element von A in Zeile i und Spalte k",
    "a_x": "x-Komponente von a",
    "a_y": "y-Komponente von a",
    "a_z": "z-Komponente von a",
    "b": "Eintrag oben rechts (bzw. Vektor b)",
+   "b_kj": "Element von B in Zeile k und Spalte j",
    "b_x": "x-Komponente von b",
    "b_y": "y-Komponente von b",
    "b_z": "z-Komponente von b",
@@ -5057,6 +6181,137 @@ var FORMELSAMMLUNG = {
    "ψ_α": "Einteilchenzustand α",
    "ψ_β": "Einteilchenzustand β",
    "ψ_ν": "Einteilchenzustand ν"
+  }
+ },
+ "mehrfachintegrale": {
+  "kaesten": [
+   {
+    "html": "<p>Sei $X \\subset \\mathbb R^k$ offen und\n$f\\colon X\\times[a, b]\\to\\mathbb R$ stetig. Dann ist\n$g(x) = \\int_a^b f(x, y)\\,\\mathrm dy$ stetig auf $X$.</p>\n<p>Ist $k = 1$ und existiert die partielle Ableitung $\\partial_x f$\nund ist sie stetig auf $X\\times[a, b]$, dann ist $g$ stetig\ndifferenzierbar mit</p>\n$$ g'(x) = \\int_a^b \\partial_x f(x, y)\\,\\mathrm dy . $$",
+    "tab": "vertiefung",
+    "titel": "Satz (Parameterintegrale)"
+   },
+   {
+    "html": "$$ \\frac{\\mathrm d}{\\mathrm dx}\\int_{u(x)}^{v(x)} f(x, y)\\,\\mathrm dy = f\\bigl(x, v(x)\\bigr)\\,v'(x) - f\\bigl(x, u(x)\\bigr)\\,u'(x) + \\int_{u(x)}^{v(x)} \\partial_x f(x, y)\\,\\mathrm dy $$\n<p>für stetiges $f$ mit stetigem $\\partial_x f$ und stetig\ndifferenzierbare Grenzen $u$, $v$.</p>",
+    "tab": "vertiefung",
+    "titel": "Leibniz-Regel"
+   },
+   {
+    "html": "<p>Für stetiges $f\\colon [a, b]\\times[c, d]\\to\\mathbb R$ gilt</p>\n$$ \\int_a^b\\Bigl(\\int_c^d f(x, y)\\,\\mathrm dy\\Bigr)\\mathrm dx = \\int_c^d\\Bigl(\\int_a^b f(x, y)\\,\\mathrm dx\\Bigr)\\mathrm dy . $$",
+    "tab": "vertiefung",
+    "titel": "Satz von Fubini (stetige Funktionen)"
+   },
+   {
+    "html": "<p>Sind $g_1 \\le g_2$ stetig auf $[a, b]$ und ist\n$D = \\{(x, y) : a \\le x \\le b,\\ g_1(x) \\le y \\le g_2(x)\\}$, so gilt\nfür stetiges $f$ auf $D$</p>\n$$ \\int_D f\\,\\mathrm d^2 x = \\int_a^b\\Bigl(\\int_{g_1(x)}^{g_2(x)} f(x, y)\\,\\mathrm dy\\Bigr)\\mathrm dx . $$\n<p>Mit vertauschten Rollen von $x$ und $y$ gilt dasselbe.</p>",
+    "tab": "vertiefung",
+    "titel": "Integral über einen Normalbereich"
+   },
+   {
+    "html": "<p>Im allgemeineren Lebesgue-Integral gilt: Ist\n$\\int |f|\\,\\mathrm d^n x \\lt \\infty$, so darf man in jeder\nReihenfolge integrieren. Für $f \\ge 0$ stimmen die iterierten\nIntegrale immer überein, notfalls sind beide unendlich.</p>",
+    "tab": "vertiefung",
+    "titel": "Fubini–Tonelli (Ausblick)"
+   },
+   {
+    "html": "<p>Seien $U, V \\subset \\mathbb R^n$ offen und $\\Phi\\colon U\\to V$\nein <a href=\"analysis/implizite-funktionen.html#diffeomorphismus\">Diffeomorphismus</a>.\nFür jede kompakte Menge $K \\subset U$, deren Rand eine Nullmenge\nist, und jede stetige Funktion $f$ auf $\\Phi(K)$ gilt</p>\n$$ \\int_{\\Phi(K)} f(x)\\,\\mathrm d^n x = \\int_K f\\bigl(\\Phi(u)\\bigr)\\,\\bigl|\\det D\\Phi(u)\\bigr|\\,\\mathrm d^n u . $$\n<p>Es genügt, dass $\\Phi$ außerhalb einer Nullmenge ein\nDiffeomorphismus ist.</p>",
+    "tab": "vertiefung",
+    "titel": "Transformationsformel"
+   },
+   {
+    "html": "$$ \\mathrm d^2 x = r\\,\\mathrm dr\\,\\mathrm d\\varphi, \\qquad \\mathrm d^3 x = \\rho\\,\\mathrm d\\rho\\,\\mathrm d\\varphi\\,\\mathrm dz, \\qquad \\mathrm d^3 x = r^2\\sin\\vartheta\\,\\mathrm dr\\,\\mathrm d\\vartheta\\,\\mathrm d\\varphi $$\n<p>mit $r, \\rho \\ge 0$, $0 \\le \\vartheta \\le \\pi$ und\n$0 \\le \\varphi \\lt 2\\pi$. Misst man den Winkel wie in der Geographie\nvom Äquator aus, steht $\\cos$ statt $\\sin$; wegen des Betrags spielt\ndas Vorzeichen der Determinante keine Rolle.</p>",
+    "tab": "vertiefung",
+    "titel": "Volumenelemente"
+   },
+   {
+    "html": "$$ \\int_{-\\infty}^{\\infty}\\mathrm e^{-x^2}\\,\\mathrm dx = \\sqrt\\pi, \\qquad \\int_{-\\infty}^{\\infty}\\mathrm e^{-a x^2}\\,\\mathrm dx = \\sqrt{\\frac\\pi a}\\quad (a \\gt 0) $$\n<p>Die zweite Form folgt mit der Substitution $x = t/\\sqrt a$.</p>",
+    "tab": "vertiefung",
+    "titel": "Gauß-Integral"
+   },
+   {
+    "html": "$$ V_n(R) = \\frac{\\pi^{n/2}}{\\Gamma\\bigl(\\frac n2 + 1\\bigr)}\\,R^n $$\n<p>Für $n = 2$ ist das $\\pi R^2$, für $n = 3$ wegen\n$\\Gamma(\\frac52) = \\frac34\\sqrt\\pi$ das bekannte\n$\\frac43\\pi R^3$.</p>",
+    "tab": "vertiefung",
+    "titel": "Volumen der n-dimensionalen Kugel"
+   },
+   {
+    "html": "<p>Ist $G \\subset \\mathbb R^n$ sternförmig bezüglich $x_0$ (jede\nStrecke von $x_0$ zu einem Punkt von $G$ liegt in $G$) und erfüllt\ndas stetig differenzierbare Feld $F$ die Bedingung\n$\\partial_j F_k = \\partial_k F_j$, so hat $F$ das Potential</p>\n$$ \\phi(x) = \\int_0^1 \\bigl\\langle F\\bigl(x_0 + t(x - x_0)\\bigr),\\, x - x_0\\bigr\\rangle\\,\\mathrm dt . $$",
+    "tab": "vertiefung",
+    "titel": "Poincaré-Lemma"
+   }
+  ],
+  "symbole": {
+   "A": "Schnittfläche bzw. lineare Abbildung",
+   "C_1": "Volumen der Einheitskugel in 1 Dimension (Länge 2)",
+   "C_2": "Fläche des Einheitskreises",
+   "C_20": "Volumen der Einheitskugel in 20 Dimensionen",
+   "C_3": "Volumen der Einheitskugel im Raum",
+   "C_4": "Volumen der Einheitskugel in 4 Dimensionen",
+   "C_5": "Volumen der Einheitskugel in 5 Dimensionen",
+   "C_n": "Volumen der n-dimensionalen Einheitskugel",
+   "D": "Integrationsgebiet bzw. Ableitung (Jacobi-Matrix)",
+   "E": "Energie",
+   "F": "Hilfsfunktion im Beweis bzw. Kraftfeld",
+   "F_j": "j-te Komponente des Feldes",
+   "F_k": "k-te Komponente des Feldes",
+   "G": "Gauß-Integral bzw. Gebiet",
+   "G_R": "Gauß-Integral von −R bis R",
+   "I": "Trägheitsmoment bzw. Integral als Funktion des Parameters",
+   "K": "kompakte Menge bzw. Kreisscheibe",
+   "K_R": "Kreisscheibe vom Radius R",
+   "M": "Masse",
+   "N": "Teilchenzahl",
+   "Q": "Rechteck bzw. Quader",
+   "Q_R": "Quadrat der Seitenlänge 2R",
+   "R": "Radius bzw. Grenze",
+   "S": "Entropie",
+   "T": "Temperatur",
+   "U": "offene Menge der neuen Koordinaten",
+   "V": "offene Bildmenge bzw. Volumen",
+   "V_n": "Volumen der n-dimensionalen Kugel",
+   "W": "kleiner Würfel bzw. Quader",
+   "W_k": "k-ter Würfel der Zerlegung",
+   "X": "offene Menge der Parameter",
+   "a": "Intervallgrenze bzw. Parameter der Gauß-Funktion",
+   "a_0": "Bohrscher Radius",
+   "b": "Intervallgrenze",
+   "c": "Intervallgrenze",
+   "d": "Intervallgrenze",
+   "e": "Eulersche Zahl",
+   "f": "Integrand (Funktion mehrerer Variablen)",
+   "g": "Parameterintegral bzw. Randfunktion eines Normalbereichs",
+   "g_1": "untere Randfunktion des Normalbereichs",
+   "g_2": "obere Randfunktion des Normalbereichs",
+   "h": "Parameterintegral mit variablen Grenzen bzw. Höhe",
+   "j": "Index",
+   "k": "Index bzw. Zahl der Parameter",
+   "k_B": "Boltzmann-Konstante",
+   "m": "Teilchenmasse",
+   "n": "Dimension bzw. Feinheit der Zerlegung",
+   "o": "Landau-Symbol: geht schneller gegen null als",
+   "p": "Impuls",
+   "r": "Abstand vom Ursprung (Polar- und Kugelkoordinate)",
+   "t": "Hilfsvariable",
+   "u": "neue Koordinaten bzw. untere Grenze",
+   "u_k": "Mittelpunkt des k-ten Würfels",
+   "v": "obere Grenze bzw. Geschwindigkeit",
+   "vol": "Volumen (n-dimensionaler Inhalt)",
+   "x": "erste kartesische Koordinate bzw. Punkt im Rⁿ",
+   "x_0": "fester Punkt",
+   "y": "zweite kartesische Koordinate bzw. Integrationsvariable",
+   "z": "dritte kartesische Koordinate",
+   "Γ": "Gamma-Funktion",
+   "Φ": "Koordinatenabbildung",
+   "Ω": "Zahl der Zustände (Phasenraumvolumen)",
+   "γ": "Kurve",
+   "δ": "kleiner Abstand",
+   "ε": "kleine Zahl",
+   "λ": "Streckfaktor einer Achse",
+   "ξ": "Zwischenstelle (Mittelwertsatz)",
+   "π": "Kreiszahl 3,14…",
+   "ρ": "Abstand von der z-Achse (Zylinderkoordinate)",
+   "ρ_m": "Massendichte",
+   "σ": "Flächendichte",
+   "φ": "Azimutwinkel",
+   "ψ": "Wellenfunktion",
+   "ϑ": "Polarwinkel der Kugelkoordinaten (von der z-Achse)",
+   "ϕ": "Potential des Feldes F"
   }
  },
  "metrische-raeume": {
@@ -5383,7 +6638,7 @@ var FORMELSAMMLUNG = {
     "titel": "Dipol im Feld"
    },
    {
-    "html": "$$ \\varphi(\\vec r) = \\frac{1}{\\varepsilon_0}\\sum_{l=0}^{\\infty}\\sum_{m=-l}^{l}\\frac{q_{lm}}{2l+1}\\,\\frac{Y_{lm}(\\vartheta, \\phi)}{r^{l+1}}, \\qquad\nq_{lm} = \\int \\rho(\\vec r')\\,\\frac{r'^{\\,l}}{\\sqrt{2l+1}}\\,Y_{lm}^{*}(\\vartheta', \\phi')\\,\\mathrm{d}V' $$\n<p>Außerhalb der Ladungen. Zu jedem $l$ gibt es $2l + 1$ Momente.</p>",
+    "html": "$$ \\varphi(\\vec r) = \\frac{1}{\\varepsilon_0}\\sum_{l=0}^{\\infty}\\sum_{m=-l}^{l}\\frac{q_{lm}}{\\sqrt{2l+1}}\\,\\frac{Y_{lm}(\\vartheta, \\phi)}{r^{l+1}}, \\qquad\nq_{lm} = \\int \\rho(\\vec r')\\,\\frac{r'^{\\,l}}{\\sqrt{2l+1}}\\,Y_{lm}^{*}(\\vartheta', \\phi')\\,\\mathrm{d}V' $$\n<p>Außerhalb der Ladungen. Zu jedem $l$ gibt es $2l + 1$ Momente.</p>",
     "tab": "vertiefung",
     "titel": "sphärische Multipole"
    }
@@ -5650,7 +6905,7 @@ var FORMELSAMMLUNG = {
  "operatoren-krummlinig": {
   "kaesten": [
    {
-    "html": "$$ \\nabla f = \\sum_i \\frac{1}{h_i}\\,\\frac{\\partial f}{\\partial u_i}\\,\\hat e_{u_i} $$\n$$ \\nabla\\cdot\\vec F = \\frac{1}{h_1 h_2 h_3}\\left[\\frac{\\partial}{\\partial u_1}\\big(h_2 h_3 F_1\\big) + \\frac{\\partial}{\\partial u_2}\\big(h_1 h_3 F_2\\big) + \\frac{\\partial}{\\partial u_3}\\big(h_1 h_2 F_3\\big)\\right] $$\n$$ \\nabla\\times\\vec F = \\frac{1}{h_1 h_2 h_3}\\begin{vmatrix} h_1\\hat e_{u_1} & h_2\\hat e_{u_2} & h_3\\hat e_{u_3} \\\\[2pt] \\dfrac{\\partial}{\\partial u_1} & \\dfrac{\\partial}{\\partial u_2} & \\dfrac{\\partial}{\\partial u_3} \\\\[6pt] h_1 F_1 & h_2 F_2 & h_3 F_3 \\end{vmatrix} $$\n$$ \\text{Kugel:} \\quad \\Delta f = \\frac{1}{r^2}\\,\\frac{\\partial}{\\partial r}\\Big(r^2\\,\\frac{\\partial f}{\\partial r}\\Big) + \\frac{1}{r^2\\sin\\vartheta}\\,\\frac{\\partial}{\\partial\\vartheta}\\Big(\\sin\\vartheta\\,\\frac{\\partial f}{\\partial\\vartheta}\\Big) + \\frac{1}{r^2\\sin^2\\vartheta}\\,\\frac{\\partial^2 f}{\\partial\\varphi^2} $$",
+    "html": "$$ \\nabla f = \\sum_i \\frac{1}{h_i}\\,\\frac{\\partial f}{\\partial u_i}\\,\\hat e_{u_i} $$\n$$ \\begin{aligned} \\nabla\\cdot\\vec F = \\frac{1}{h_1 h_2 h_3}\\biggl[&\\frac{\\partial}{\\partial u_1}\\big(h_2 h_3 F_1\\big) \\\\ &+ \\frac{\\partial}{\\partial u_2}\\big(h_1 h_3 F_2\\big) \\\\ &+ \\frac{\\partial}{\\partial u_3}\\big(h_1 h_2 F_3\\big)\\biggr] \\end{aligned} $$\n$$ \\nabla\\times\\vec F = \\frac{1}{h_1 h_2 h_3}\\begin{vmatrix} h_1\\hat e_{u_1} & h_2\\hat e_{u_2} & h_3\\hat e_{u_3} \\\\[2pt] \\dfrac{\\partial}{\\partial u_1} & \\dfrac{\\partial}{\\partial u_2} & \\dfrac{\\partial}{\\partial u_3} \\\\[6pt] h_1 F_1 & h_2 F_2 & h_3 F_3 \\end{vmatrix} $$\n$$ \\begin{aligned} \\text{Kugel:} \\quad \\Delta f = {}&\\frac{1}{r^2}\\,\\frac{\\partial}{\\partial r}\\Big(r^2\\,\\frac{\\partial f}{\\partial r}\\Big) \\\\ &+ \\frac{1}{r^2\\sin\\vartheta}\\,\\frac{\\partial}{\\partial\\vartheta}\\Big(\\sin\\vartheta\\,\\frac{\\partial f}{\\partial\\vartheta}\\Big) \\\\ &+ \\frac{1}{r^2\\sin^2\\vartheta}\\,\\frac{\\partial^2 f}{\\partial\\varphi^2} \\end{aligned} $$",
     "tab": "verstehen",
     "titel": "Operatoren mit Skalenfaktoren"
    }
@@ -5809,6 +7064,7 @@ var FORMELSAMMLUNG = {
    "U": "innere Energie",
    "V": "Volumen",
    "b": "Eigenvolumen pro mol",
+   "e": "Eulersche Zahl",
    "g": "Fallbeschleunigung",
    "m": "Masse",
    "p": "Druck",
@@ -5951,6 +7207,109 @@ var FORMELSAMMLUNG = {
    "φ": "Streuwinkel des Photons",
    "ω": "Kreisfrequenz, ω = 2πν",
    "ϑ": "Winkel des gestoßenen Elektrons zur Einfallsrichtung"
+  }
+ },
+ "picard-lindeloef": {
+  "kaesten": [
+   {
+    "html": "<p>Eine stetige Funktion $u: J \\to \\mathbb R^d$ auf einem Intervall\n$J \\ni t_0$ mit $(t, u(t)) \\in D$ löst das Anfangswertproblem genau\ndann, wenn\n$$ u(t) = y_0 + \\int_{t_0}^{t} f\\bigl(s, u(s)\\bigr)\\,\\mathrm ds \\qquad \\text{für alle } t \\in J . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Lemma"
+   },
+   {
+    "html": "<p>Ist $f$ stetig, so hat das Anfangswertproblem mindestens eine\nLösung auf einem Intervall um $t_0$. Genauer: Liegt der Zylinder\n$K = [t_0 - T_0, t_0 + T_0] \\times \\overline{B_r(y_0)}$ in $D$ und\nist $M = \\max_K |f|$, so gibt es eine Lösung auf\n$[t_0 - T, t_0 + T]$ mit\n$$ T = \\min\\Bigl\\{T_0, \\frac rM\\Bigr\\} . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Peano)"
+   },
+   {
+    "html": "<p>$f$ erfüllt eine <strong>globale Lipschitz-Bedingung</strong>\n(bezüglich $y$) auf $D$, wenn es ein $L \\ge 0$ gibt mit\n$$ \\begin{gathered} |f(t, y_1) - f(t, y_2)| \\le L\\,|y_1 - y_2| \\\\ \\text{für alle } (t, y_1), (t, y_2) \\in D . \\end{gathered} $$\n$f$ heißt <strong>lokal Lipschitz</strong>, wenn jeder Punkt von\n$D$ eine Umgebung hat, auf der eine solche Bedingung mit einer\neigenen Konstanten gilt.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Seien $u, v: [t_0, T] \\to \\mathbb R$ stetig, $v \\ge 0$ und\n$a \\in \\mathbb R$. Gilt\n$$ u(t) \\le a + \\int_{t_0}^{t} v(s)\\,u(s)\\,\\mathrm ds \\qquad \\text{für alle } t, $$\nso folgt\n$$ u(t) \\le a \\exp\\Bigl(\\int_{t_0}^{t} v(s)\\,\\mathrm ds\\Bigr) . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Lemma (Gronwall)"
+   },
+   {
+    "html": "<p>Ist $f$ lokal Lipschitz auf $D$ und sind $u_1, u_2: J \\to \\mathbb R^d$\nzwei Lösungen des Anfangswertproblems auf demselben Intervall\n$J \\ni t_0$, so ist $u_1 = u_2$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Eindeutigkeit)"
+   },
+   {
+    "html": "<p>Ist $f$ stetig und lokal Lipschitz auf $D$, so hat das\nAnfangswertproblem für jedes $(t_0, y_0) \\in D$ eine Lösung auf\ndem Intervall aus dem Satz von Peano, und je zwei Lösungen stimmen\nauf ihrem gemeinsamen Intervall überein.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Picard-Lindelöf, lokale Fassung)"
+   },
+   {
+    "html": "<p>Sei $f: I \\times \\mathbb R^d \\to \\mathbb R^d$ stetig mit einer\nglobalen Lipschitz-Bedingung. Dann hat das Anfangswertproblem für\njedes $t_0 \\in I$ und $y_0 \\in \\mathbb R^d$ genau eine Lösung, und\ndiese ist auf ganz $I$ definiert.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Picard-Lindelöf, globale Fassung)"
+   },
+   {
+    "html": "<p>Sei $f$ stetig und lokal Lipschitz auf $D$. Dann hat das\nAnfangswertproblem genau eine maximale Lösung\n$u: (t_-, t_+) \\to \\mathbb R^d$, und ihr Graph verlässt für\n$t \\to t_+$ jede kompakte Menge $K \\subseteq D$: Es gibt ein\n$t_K \\lt t_+$ mit $(t, u(t)) \\notin K$ für $t \\gt t_K$. Für\n$t \\to t_-$ gilt dasselbe. Ist $D = I \\times \\mathbb R^d$ und\n$t_+ \\lt \\sup I$, so folgt $|u(t)| \\to \\infty$ für $t \\to t_+$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Fortsetzungssatz)"
+   },
+   {
+    "html": "<p>Sei $f: [t_0, T] \\times \\mathbb R^d \\to \\mathbb R^d$ stetig und\nglobal Lipschitz mit Konstante $L$.</p>\n<ol type=\"a\">\n<li>Lösen $u$ und $v$ die Gleichung $y' = f(t, y)$ mit den\nAnfangswerten $y_0$ und $y_1$, so gilt\n$$ \\|u - v\\|_\\infty \\le \\mathrm e^{L(T - t_0)}\\,|y_0 - y_1| . $$</li>\n<li>Ist $g$ eine zweite rechte Seite mit\n$\\|f - g\\|_\\infty \\lt \\infty$ und lösen $u' = f(t, u)$,\n$v' = g(t, v)$ dasselbe Anfangswertproblem, so gilt\n$$ \\|u - v\\|_\\infty \\le (T - t_0)\\,\\mathrm e^{L(T - t_0)}\\,\\|f - g\\|_\\infty . $$</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Satz (stetige Abhängigkeit)"
+   }
+  ],
+  "symbole": {
+   "A": "Matrix der linearen Gleichung",
+   "B_r": "abgeschlossene Kugel vom Radius r um y₀",
+   "B_δ": "Kugel vom Radius δ um y₁",
+   "C": "Raum der stetigen Funktionen",
+   "D": "offener Definitionsbereich von f in (t, y)",
+   "F": "rechte Seite der Gleichung n-ter Ordnung",
+   "I": "Zeitintervall, auf dem f erklärt ist",
+   "J": "Teilintervall, auf dem eine Lösung lebt",
+   "K": "kompakter Zylinder bzw. kompakte Menge in D",
+   "L": "Lipschitz-Konstante",
+   "M": "Schranke für |f|",
+   "P": "Zerlegung (Peano) bzw. Picard-Operator",
+   "T": "Endzeit bzw. halbe Länge des Existenzintervalls",
+   "T_0": "halbe Länge des Zylinders in der Zeit",
+   "X": "Raum der stetigen Funktionen auf J",
+   "a": "Konstante (Gronwall) bzw. Abzweigzeit",
+   "b": "Wachstumskoeffizient",
+   "e": "Eulersche Zahl",
+   "f": "rechte Seite der Differentialgleichung y′ = f(t, y)",
+   "g": "zweite rechte Seite zum Vergleich",
+   "n": "Nummer des Iterationsschritts bzw. Ordnung der Gleichung",
+   "r": "Radius des Zylinders im Zustandsraum",
+   "s": "Integrationsvariable (Zeit)",
+   "t": "Zeit (unabhängige Variable)",
+   "t_+": "rechtes Ende des maximalen Existenzintervalls",
+   "t_0": "Anfangszeit",
+   "t_1": "Zeit eines Punktes in D",
+   "t_K": "Zeit, ab der der Graph K verlassen hat",
+   "t_−": "linkes Ende des maximalen Existenzintervalls",
+   "u": "Lösung bzw. stetige Funktion auf J",
+   "u_0": "Startfunktion der Iteration",
+   "u_1": "erste Lösung bzw. erste Näherung",
+   "u_2": "zweite Lösung bzw. zweite Näherung",
+   "u_3": "dritte Picard-Näherung",
+   "u_4": "vierte Picard-Näherung",
+   "u_P": "Euler-Polygonzug zur Zerlegung P",
+   "u_n": "n-te Picard-Näherung",
+   "v": "zweite Lösung bzw. Gewichtsfunktion im Gronwall-Lemma",
+   "v_2": "zweite Komponente des Zustandsvektors",
+   "v_n": "letzte Komponente des Zustandsvektors",
+   "w": "zweite stetige Funktion im Operator-Vergleich",
+   "y": "gesuchte Funktion bzw. Zustand",
+   "y_0": "Anfangswert y(t₀)",
+   "y_1": "zweiter Zustand bzw. zweiter Anfangswert",
+   "y_2": "zweiter Zustand im Vergleich",
+   "y_a": "Lösung, die bei t = a abzweigt",
+   "y_j": "Anfangswert der j-ten Ableitung",
+   "y_n": "n-te Picard-Näherung",
+   "α": "Gewicht der Norm, α = 1/(L+1)",
+   "δ": "kleiner Radius",
+   "π": "Kreiszahl",
+   "τ": "Zeitpunkt, an dem zwei Lösungen übereinstimmen"
   }
  },
  "polarisation": {
@@ -6292,6 +7651,7 @@ var FORMELSAMMLUNG = {
    "Z_GK": "großkanonische Zustandssumme",
    "a": "Strahlungskonstante der Energiedichte",
    "c": "Lichtgeschwindigkeit",
+   "e": "Eulersche Zahl",
    "f": "Fermi-Integral",
    "g": "Bose-Integral",
    "j": "Energiestromdichte",
@@ -6308,6 +7668,8 @@ var FORMELSAMMLUNG = {
    "v": "Geschwindigkeit",
    "x": "dimensionslose Variable",
    "z": "Fugazität e^(βμ)",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "β": "inverse Temperatur 1/(k_B T)",
    "ε": "Einteilchenenergie",
    "ε_F": "Fermi-Energie",
    "ε_k": "Energie des Einteilchenzustands k",
@@ -6585,7 +7947,7 @@ var FORMELSAMMLUNG = {
    "T_s": "Transmissionsgrad für s-Polarisation",
    "V": "potentielle Energie (Vergleich mit der Mechanik)",
    "a": "Höhe des Startpunkts über der Grenzfläche",
-   "b": "Tiefe des Zielpunkts unter der Grenzfläche",
+   "b": "Abstand des Zielpunkts von der Grenzfläche",
    "c": "Lichtgeschwindigkeit im Vakuum",
    "d": "waagerechter Abstand von Start- und Zielpunkt",
    "e": "Eulersche Zahl",
@@ -7086,6 +8448,129 @@ var FORMELSAMMLUNG = {
    "ω": "Kreisfrequenz"
   }
  },
+ "skalarprodukte": {
+  "kaesten": [
+   {
+    "html": "<p>Ein <strong>Skalarprodukt</strong> auf $V$ ist eine Abbildung\n$\\langle\\cdot,\\cdot\\rangle\\colon V \\times V \\to K$ mit</p>\n<ol type=\"i\">\n<li>$\\langle \\lambda u + \\mu v, w \\rangle = \\lambda \\langle u, w \\rangle + \\mu \\langle v, w \\rangle$\n(linear im ersten Argument),</li>\n<li>$\\langle v, w \\rangle = \\overline{\\langle w, v \\rangle}$\n(symmetrisch für $K = \\mathbb R$, hermitesch für $K = \\mathbb C$),</li>\n<li>$\\langle v, v \\rangle \\gt 0$ für $v \\ne 0$ (positiv definit).</li>\n</ol>\n<p>$(V, \\langle\\cdot,\\cdot\\rangle)$ heißt <strong>euklidischer</strong>\nRaum für $K = \\mathbb R$ und <strong>unitärer</strong> Raum für\n$K = \\mathbb C$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Für alle $v, w \\in V$ gilt\n$$ |\\langle v, w \\rangle|^2 \\le \\langle v, v \\rangle\\,\\langle w, w \\rangle , $$\nmit Gleichheit genau dann, wenn $v$ und $w$ linear abhängig\nsind.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Cauchy-Schwarz-Ungleichung)"
+   },
+   {
+    "html": "<p>$\\|v\\| = \\sqrt{\\langle v, v\\rangle}$ ist eine Norm, und es gilt\n$|\\langle v, w\\rangle| \\le \\|v\\|\\,\\|w\\|$. Im reellen Fall ist der\n<strong>Winkel</strong> $\\varphi \\in [0, \\pi]$ zwischen\n$v, w \\ne 0$ durch\n$$ \\cos\\varphi = \\frac{\\langle v, w \\rangle}{\\|v\\|\\,\\|w\\|} $$\ndefiniert. Das Skalarprodukt ist durch die Norm bestimmt\n(Polarisationsformel, reell):\n$$ \\langle v, w \\rangle = \\tfrac14\\left(\\|v + w\\|^2 - \\|v - w\\|^2\\right) . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Folgerung (Norm, Winkel, Polarisation)"
+   },
+   {
+    "html": "<p>$v$ und $w$ heißen <strong>orthogonal</strong>, $v \\perp w$, wenn\n$\\langle v, w \\rangle = 0$. Für $A \\subseteq V$ ist\n$A^\\perp = \\{ v \\in V \\mid \\langle v, a \\rangle = 0 \\text{ für alle } a \\in A \\}$\ndas <strong>orthogonale Komplement</strong>; es ist ein\nUntervektorraum. Eine Familie $(e_i)$ mit\n$\\langle e_i, e_j \\rangle = \\delta_{ij}$ heißt\n<strong>Orthonormalsystem</strong>, und ist sie eine Basis,\n<strong>Orthonormalbasis</strong> (ONB).</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Jedes Orthonormalsystem ist linear unabhängig. Ist\n$(e_1, \\dots, e_n)$ eine ONB, so gilt für alle $x, y \\in V$\n$$ \\begin{gathered} x = \\sum_{i=1}^n \\langle x, e_i \\rangle\\, e_i, \\qquad \\|x\\|^2 = \\sum_{i=1}^n |\\langle x, e_i \\rangle|^2, \\\\ \\langle x, y \\rangle = \\sum_{i=1}^n \\langle x, e_i \\rangle\\,\\overline{\\langle y, e_i \\rangle} . \\end{gathered} $$\nFür ein Orthonormalsystem $(e_1, \\dots, e_m)$, das keine Basis\nist, gilt die <strong>Besselsche Ungleichung</strong>\n$\\sum_{i=1}^m |\\langle x, e_i \\rangle|^2 \\le \\|x\\|^2$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Entwicklung, Parseval, Bessel)"
+   },
+   {
+    "html": "<p>$W \\subseteq V$ sei ein Untervektorraum mit ONB\n$(e_1, \\dots, e_m)$. Die Abbildung\n$$ P_W(v) = \\sum_{k=1}^m \\langle v, e_k \\rangle\\, e_k $$\nist linear, $P_W$ ist auf $W$ die Identität, und\n$v - P_W(v) \\perp W$. Diese Eigenschaften legen $P_W$ eindeutig\nfest. $P_W(v)$ ist der Punkt von $W$ mit dem kleinsten Abstand zu\n$v$:\n$$ \\|v - w\\| \\ge \\|v - P_W(v)\\| \\quad\\text{für alle } w \\in W . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Projektion und Bestapproximation)"
+   },
+   {
+    "html": "<p>Aus linear unabhängigen $v_1, v_2, \\dots$ erhält man ein\nOrthonormalsystem $e_1, e_2, \\dots$ mit\n$\\operatorname{span}(e_1, \\dots, e_k) = \\operatorname{span}(v_1, \\dots, v_k)$\nfür jedes $k$, nämlich\n$$ w_k = v_k - \\sum_{i=1}^{k-1} \\langle v_k, e_i \\rangle\\, e_i, \\qquad e_k = \\frac{w_k}{\\|w_k\\|} . $$\nInsbesondere hat jeder endlichdimensionale euklidische oder\nunitäre Raum eine ONB, und für jeden Untervektorraum gilt\n$V = W \\oplus W^\\perp$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Gram-Schmidt)"
+   },
+   {
+    "html": "<p>Ist $\\dim V \\lt \\infty$, so gibt es zu jeder linearen Abbildung\n$\\ell\\colon V \\to K$ genau ein $y \\in V$ mit\n$\\ell(x) = \\langle x, y \\rangle$ für alle $x$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Darstellungssatz von Riesz, endlichdimensional)"
+   },
+   {
+    "html": "<p>$V$ sei endlichdimensional. $F\\colon V \\to V$ heißt\n<strong>orthogonal</strong> ($K = \\mathbb R$) bzw.\n<strong>unitär</strong> ($K = \\mathbb C$), wenn\n$\\langle F v, F w \\rangle = \\langle v, w \\rangle$ für alle $v, w$.\nDas gilt genau dann, wenn $\\|Fv\\| = \\|v\\|$ für alle $v$\n(Isometrie). Dann ist $F$ invertierbar, $F^{-1}$ ist wieder\northogonal bzw. unitär, und jeder Eigenwert hat $|\\lambda| = 1$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition und Satz"
+   },
+   {
+    "html": "<p>Für $Q \\in \\mathbb R^{n \\times n}$ bzw. $U \\in \\mathbb C^{n \\times n}$\nsind äquivalent: Die Abbildung $x \\mapsto Qx$ ist orthogonal; die\nSpalten bilden eine ONB; die Zeilen bilden eine ONB;\n$Q^{\\mathsf T} Q = E$. Im Komplexen entsprechend mit\n$U^\\dagger = \\overline{U}^{\\mathsf T}$ und $U^\\dagger U = E$. Die\nGruppen\n$$ \\begin{gathered} \\mathrm O(n) = \\{ Q \\mid Q^{\\mathsf T}Q = E \\}, \\\\ \\mathrm{SO}(n) = \\{ Q \\in \\mathrm O(n) \\mid \\det Q = 1 \\}, \\\\ \\mathrm U(n) = \\{ U \\mid U^\\dagger U = E \\}, \\\\ \\mathrm{SU}(n) = \\{ U \\in \\mathrm U(n) \\mid \\det U = 1 \\} \\end{gathered} $$\nheißen orthogonale, spezielle orthogonale, unitäre und spezielle\nunitäre Gruppe. Es gilt $\\det Q = \\pm 1$ und $|\\det U| = 1$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Matrizen)"
+   },
+   {
+    "html": "<p>Jedes $Q \\in \\mathrm{SO}(3)$ ist eine Drehung um eine Achse\n$\\mathbb R n$ mit $Qn = n$ um einen Winkel $\\alpha$ mit\n$$ \\operatorname{tr} Q = 1 + 2\\cos\\alpha . $$\nJedes $Q \\in \\mathrm O(3)$ mit $\\det Q = -1$ ist $-1$ mal einer\nDrehung (Drehspiegelung).</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Drehungen im Raum)"
+   }
+  ],
+  "symbole": {
+   "A": "Matrix",
+   "C": "Raum der stetigen Funktionen",
+   "E": "Einheitsmatrix",
+   "F": "lineare Abbildung V → V",
+   "K": "Körper der Skalare (ℝ oder ℂ)",
+   "L": "Länge der Saite",
+   "M": "positiv definite Matrix (z. B. Massenmatrix)",
+   "N": "Anzahl der Sinusformen in der Näherung",
+   "P_W": "orthogonale Projektion auf W",
+   "Q": "orthogonale Matrix",
+   "U": "unitäre Matrix",
+   "V": "Vektorraum",
+   "W": "Untervektorraum",
+   "X": "Orthonormalbasis",
+   "a": "Vektor",
+   "b": "Vektor",
+   "c_i": "Koordinate bezüglich der Orthonormalbasis",
+   "c_j": "Koeffizient",
+   "e": "Eulersche Zahl",
+   "e_1": "erster Vektor einer Orthonormalbasis",
+   "e_2": "zweiter Vektor einer Orthonormalbasis",
+   "e_i": "i-ter Vektor einer Orthonormalbasis",
+   "e_j": "j-ter Vektor einer Orthonormalbasis",
+   "e_k": "k-ter Vektor einer Orthonormalbasis",
+   "e_k−1": "(k−1)-ter Vektor der Orthonormalbasis",
+   "e_m": "letzter Vektor der Orthonormalbasis von W",
+   "e_n": "letzter Vektor der Orthonormalbasis",
+   "f": "Funktion",
+   "g": "Funktion",
+   "i": "Index bzw. imaginäre Einheit",
+   "j": "Index",
+   "k": "Index",
+   "m": "Dimension von W",
+   "n": "Dimension bzw. Nummer der Schwingungsform",
+   "r": "Korrelationskoeffizient",
+   "t": "Parameter bzw. Ort auf der Saite",
+   "u": "Vektor",
+   "v": "Vektor",
+   "v_1": "erster Vektor der Ausgangsbasis",
+   "v_2": "zweiter Vektor der Ausgangsbasis",
+   "v_k": "k-ter Vektor der Ausgangsbasis",
+   "w": "Vektor",
+   "w_2": "zweiter orthogonalisierter Vektor",
+   "w_k": "k-ter orthogonalisierter Vektor (noch nicht normiert)",
+   "x": "Vektor",
+   "x_1": "erste Koordinate von x",
+   "x_2": "zweite Koordinate von x",
+   "x_i": "i-te Koordinate von x",
+   "x_n": "letzte Koordinate von x",
+   "y": "Vektor",
+   "y_1": "erste Koordinate von y",
+   "y_2": "zweite Koordinate von y",
+   "y_i": "i-te Koordinate von y",
+   "y_n": "letzte Koordinate von y",
+   "z": "Vektor bzw. komplexe Zahl",
+   "α": "Drehwinkel",
+   "δ_ij": "Kronecker-Delta (1 für i = j, sonst 0)",
+   "λ": "Eigenwert bzw. Zahl",
+   "μ": "Zahl",
+   "π": "Kreiszahl",
+   "φ": "Winkel zwischen zwei Vektoren",
+   "ϑ": "Winkel zur Achse"
+  }
+ },
  "spaltung-fusion": {
   "kaesten": [
    {
@@ -7167,6 +8652,131 @@ var FORMELSAMMLUNG = {
    "σ_γ": "Wirkungsquerschnitt für Neutroneneinfang",
    "τ": "Generationszeit; beim Plasma: Energieeinschlusszeit",
    "τ_E": "Energieeinschlusszeit des Plasmas"
+  }
+ },
+ "spektralsatz": {
+  "kaesten": [
+   {
+    "html": "<p>Zu jeder linearen Abbildung $F \\colon V \\to V$ gibt es genau eine\nlineare Abbildung $F^\\dagger \\colon V \\to V$, die\n<strong>adjungierte Abbildung</strong>, mit\n$$ \\langle F v, w \\rangle = \\langle v, F^\\dagger w \\rangle \\qquad \\text{für alle } v, w \\in V . $$\nIst $A$ die Matrix von $F$ bezüglich einer Orthonormalbasis, so\nist $A^\\dagger$ die Matrix von $F^\\dagger$. Es gelten\n$(F + G)^\\dagger = F^\\dagger + G^\\dagger$,\n$(\\lambda F)^\\dagger = \\overline\\lambda\\,F^\\dagger$,\n$(F G)^\\dagger = G^\\dagger F^\\dagger$ und\n$(F^\\dagger)^\\dagger = F$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz und Definition"
+   },
+   {
+    "html": "<p>$F$ heißt <strong>selbstadjungiert</strong>, wenn\n$F^\\dagger = F$, also\n$\\langle F v, w \\rangle = \\langle v, F w \\rangle$ für alle\n$v, w$. Bezüglich einer Orthonormalbasis ist das gleichwertig\ndazu, dass die Matrix <strong>symmetrisch</strong>\n($A^{\\mathsf T} = A$, reell) bzw. <strong>hermitesch</strong>\n($A^\\dagger = A$, komplex) ist. Für selbstadjungiertes $F$ gilt:</p>\n<ol type=\"i\">\n<li>Alle Eigenwerte sind reell.</li>\n<li>Eigenvektoren zu verschiedenen Eigenwerten stehen\nsenkrecht.</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Definition und Satz"
+   },
+   {
+    "html": "<p>Ist $F$ selbstadjungiert und $W \\subseteq V$ ein\n$F$-invarianter Unterraum ($F(W) \\subseteq W$), so ist auch das\northogonale Komplement $W^\\perp$ invariant.</p>",
+    "tab": "vertiefung",
+    "titel": "Lemma"
+   },
+   {
+    "html": "<p>Ist $F$ selbstadjungiert auf einem endlichdimensionalen\neuklidischen oder unitären Raum $V$, so besitzt $V$ eine\nOrthonormalbasis aus Eigenvektoren von $F$. In Matrizen: Zu jeder\nsymmetrischen Matrix $A \\in \\mathbb R^{n \\times n}$ gibt es eine\northogonale Matrix $S$, zu jeder hermiteschen Matrix\n$A \\in \\mathbb C^{n \\times n}$ eine unitäre Matrix $S$ mit\n$$ \\begin{gathered} S^{-1} A\\, S = S^\\dagger A\\, S = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n), \\\\ \\lambda_i \\in \\mathbb R . \\end{gathered} $$\nDie Spalten von $S$ bilden eine Orthonormalbasis aus\nEigenvektoren.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Spektralsatz)"
+   },
+   {
+    "html": "<p>Für selbstadjungiertes $A$ gilt\n$$ \\begin{gathered} A = \\sum_{j=1}^m \\lambda_j P_j, \\qquad \\sum_{j=1}^m P_j = E, \\\\ P_j P_k = \\delta_{jk} P_j . \\end{gathered} $$\nFür jede Funktion $f$, die auf den Eigenwerten definiert ist,\nsetzt man $f(A) = \\sum_j f(\\lambda_j) P_j$. Für Polynome und\nPotenzreihen stimmt das mit dem Einsetzen von $A$ überein, etwa\n$A^k = \\sum_j \\lambda_j^k P_j$ und\n$e^{A} = \\sum_j e^{\\lambda_j} P_j$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Spektralzerlegung)"
+   },
+   {
+    "html": "<p>Eine Matrix $A \\in \\mathbb C^{n \\times n}$ heißt\n<strong>normal</strong>, wenn $A A^\\dagger = A^\\dagger A$. Es\ngilt: $A$ ist genau dann unitär diagonalisierbar (es gibt eine\nOrthonormalbasis aus Eigenvektoren), wenn $A$ normal ist.\nHermitesche ($A^\\dagger = A$, Eigenwerte reell),\nantihermitesche ($A^\\dagger = -A$, Eigenwerte rein imaginär)\nund unitäre Matrizen ($A^\\dagger = A^{-1}$, Eigenwerte vom\nBetrag $1$) sind normal.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (normale Matrizen)"
+   },
+   {
+    "html": "<p>Ist $S$ orthogonal mit $S^{\\mathsf T} A S = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$,\nso gilt in den Koordinaten $y = S^{\\mathsf T} x$\n$$ q(x) = \\lambda_1 y_1^2 + \\dots + \\lambda_n y_n^2 . $$\nDie Spalten von $S$ heißen <strong>Hauptachsen</strong> von $q$.\nFür $n = 2$ und $q(x) = 1$ entsteht</p>\n<ul>\n<li>eine Ellipse mit den Halbachsen $1/\\sqrt{\\lambda_1}$ und\n$1/\\sqrt{\\lambda_2}$, wenn beide Eigenwerte positiv sind,</li>\n<li>eine Hyperbel, wenn die Eigenwerte verschiedene Vorzeichen\nhaben,</li>\n<li>ein Paar paralleler Geraden, wenn ein Eigenwert null und der\nandere positiv ist, sonst die leere Menge.</li>\n</ul>",
+    "tab": "vertiefung",
+    "titel": "Satz (Hauptachsentransformation)"
+   },
+   {
+    "html": "<p>Die symmetrische Matrix $A$ heißt <strong>positiv definit</strong>,\nwenn $x^{\\mathsf T}Ax \\gt 0$ für alle $x \\ne 0$, positiv\nsemidefinit bei $\\ge 0$, negativ (semi)definit entsprechend und\nsonst <strong>indefinit</strong>. Es gilt:</p>\n<ol type=\"i\">\n<li>$A$ ist genau dann positiv definit, wenn alle Eigenwerte\npositiv sind.</li>\n<li>(Hauptminorenkriterium) $A$ ist genau dann positiv\ndefinit, wenn alle Determinanten $\\Delta_k$ der linken oberen\n$k \\times k$-Teilmatrizen positiv sind, $k = 1, \\dots, n$.</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Definition und Satz (Definitheit)"
+   },
+   {
+    "html": "<p>Für jede invertierbare Matrix $T$ hat $T^{\\mathsf T} A\\,T$\nebenso viele positive, negative und verschwindende Eigenwerte\nwie $A$. Diese Anzahlen, die <strong>Signatur</strong>, hängen\nalso nur von der quadratischen Form ab, nicht von der Basis.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Trägheitssatz von Sylvester)"
+   },
+   {
+    "html": "<p>Für selbstadjungiertes $A$ mit den Eigenwerten\n$\\lambda_\\text{min} = \\lambda_1 \\le \\dots \\le \\lambda_n = \\lambda_\\text{max}$\nund $x \\ne 0$ gilt\n$$ \\lambda_\\text{min} \\le R(x) = \\frac{\\langle A x, x \\rangle}{\\langle x, x \\rangle} \\le \\lambda_\\text{max} , $$\nmit Gleichheit genau dann, wenn $x$ Eigenvektor zu\n$\\lambda_\\text{min}$ bzw. $\\lambda_\\text{max}$ ist.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Rayleigh-Quotient)"
+   },
+   {
+    "html": "<p>Zwei selbstadjungierte Abbildungen $A$ und $B$ besitzen genau\ndann eine gemeinsame Orthonormalbasis aus Eigenvektoren, wenn\nsie vertauschen, $AB = BA$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (simultane Diagonalisierung)"
+   }
+  ],
+  "symbole": {
+   "A": "Matrix (meist symmetrisch bzw. hermitesch)",
+   "B": "Matrix",
+   "D": "Diagonalmatrix der Eigenwerte",
+   "E": "Einheitsmatrix",
+   "F": "lineare Abbildung V → V",
+   "G": "lineare Abbildung V → V",
+   "H": "Hamilton-Operator (Energie)",
+   "I": "Trägheitstensor (3×3-Matrix)",
+   "K": "Körper der Skalare (ℝ oder ℂ)",
+   "L": "Drehimpuls",
+   "M": "Massenmatrix",
+   "P": "orthogonale Projektion",
+   "P_j": "orthogonale Projektion auf den j-ten Eigenraum",
+   "R": "Rayleigh-Quotient",
+   "S": "orthogonale bzw. unitäre Matrix aus Eigenvektoren",
+   "T": "invertierbare Matrix (Koordinatenwechsel)",
+   "V": "Vektorraum mit Skalarprodukt bzw. potentielle Energie",
+   "W": "Untervektorraum",
+   "a": "Matrixeintrag",
+   "b": "Matrixeintrag",
+   "c": "Matrixeintrag bzw. Lichtgeschwindigkeit",
+   "c_i": "Koordinate bezüglich der Eigenbasis",
+   "e": "Eulersche Zahl",
+   "e_1": "erster Vektor der Orthonormalbasis",
+   "e_2": "zweiter Vektor der Orthonormalbasis",
+   "e_i": "i-ter Vektor der Orthonormalbasis",
+   "e_j": "j-ter Vektor der Orthonormalbasis",
+   "e_n": "letzter Vektor der Orthonormalbasis",
+   "f": "Funktion",
+   "i": "Index bzw. imaginäre Einheit",
+   "j": "Index",
+   "k": "Index bzw. Anzahl",
+   "k_11": "Federkonstante der Mulde in x-Richtung",
+   "k_12": "Kopplungsterm der Mulde",
+   "k_22": "Federkonstante der Mulde in y-Richtung",
+   "m": "Anzahl verschiedener Eigenwerte",
+   "n": "Dimension",
+   "q": "quadratische Form",
+   "t": "Zeit bzw. Variable des charakteristischen Polynoms",
+   "u": "Vektor",
+   "v": "Vektor bzw. Eigenvektor",
+   "w": "Vektor bzw. Eigenvektor",
+   "x": "Vektor",
+   "y": "Vektor (Koordinaten im Hauptachsensystem)",
+   "y_1": "erste Hauptachsen-Koordinate",
+   "y_2": "zweite Hauptachsen-Koordinate",
+   "y_n": "letzte Hauptachsen-Koordinate",
+   "z": "Ortskoordinate",
+   "ħ": "reduzierte Planck-Konstante",
+   "δ_jk": "Kronecker-Delta (1 für j = k, sonst 0)",
+   "θ": "Drehwinkel der Hauptachsen",
+   "λ": "Eigenwert",
+   "λ_1": "erster (kleinster) Eigenwert",
+   "λ_2": "zweiter Eigenwert",
+   "λ_i": "i-ter Eigenwert",
+   "λ_j": "j-ter Eigenwert",
+   "λ_max": "größter Eigenwert",
+   "λ_min": "kleinster Eigenwert",
+   "λ_n": "letzter (größter) Eigenwert",
+   "μ": "Eigenwert bzw. Zahl",
+   "π": "Kreiszahl",
+   "φ": "Quantenzustand",
+   "ψ": "Quantenzustand",
+   "ω": "Winkelgeschwindigkeit"
   }
  },
  "spintronik": {
@@ -8258,7 +9868,7 @@ var FORMELSAMMLUNG = {
  "vektoren": {
   "kaesten": [
    {
-    "html": "$$ |\\vec a| = \\sqrt{a_x^2 + a_y^2 + a_z^2} $$\n$$ \\vec a \\cdot \\vec b = a_x b_x + a_y b_y + a_z b_z = |\\vec a|\\,|\\vec b|\\,\\cos\\alpha $$\n$$ \\vec a\\times\\vec b = \\begin{pmatrix} a_y b_z - a_z b_y \\\\ a_z b_x - a_x b_z \\\\ a_x b_y - a_y b_x \\end{pmatrix}, \\qquad |\\vec a\\times\\vec b| = |\\vec a|\\,|\\vec b|\\,\\sin\\alpha $$\n$$ V = (\\vec a\\times\\vec b)\\cdot\\vec c, \\qquad \\vec a\\times(\\vec b\\times\\vec c) = \\vec b\\,(\\vec a\\cdot\\vec c) - \\vec c\\,(\\vec a\\cdot\\vec b) $$",
+    "html": "$$ |\\vec a| = \\sqrt{a_x^2 + a_y^2 + a_z^2} $$\n$$ \\vec a \\cdot \\vec b = a_x b_x + a_y b_y + a_z b_z = |\\vec a|\\,|\\vec b|\\,\\cos\\alpha $$\n$$ \\begin{gathered} \\vec a\\times\\vec b = \\begin{pmatrix} a_y b_z - a_z b_y \\\\ a_z b_x - a_x b_z \\\\ a_x b_y - a_y b_x \\end{pmatrix} \\\\ |\\vec a\\times\\vec b| = |\\vec a|\\,|\\vec b|\\,\\sin\\alpha \\end{gathered} $$\n$$ \\begin{gathered} V = (\\vec a\\times\\vec b)\\cdot\\vec c \\\\ \\vec a\\times(\\vec b\\times\\vec c) = \\vec b\\,(\\vec a\\cdot\\vec c) - \\vec c\\,(\\vec a\\cdot\\vec b) \\end{gathered} $$",
     "tab": "verstehen",
     "titel": "Rechnen mit Vektoren"
    }
@@ -8304,6 +9914,154 @@ var FORMELSAMMLUNG = {
    "α": "Winkel zwischen den beiden Vektoren",
    "δ_ij": "Kronecker-Delta: 1 für i = j, sonst 0",
    "λ": "reelle Zahl, mit der der Vektor multipliziert wird"
+  }
+ },
+ "vektorraeume": {
+  "kaesten": [
+   {
+    "html": "<p>Ein <strong>$K$-Vektorraum</strong> ist eine Menge $V$ mit einer\nAddition $V \\times V \\to V$ und einer Skalarmultiplikation\n$K \\times V \\to V$, $(\\lambda, v) \\mapsto \\lambda v$, sodass für\nalle $u, v, w \\in V$ und $\\lambda, \\mu \\in K$ gilt:</p>\n<ol>\n<li>$(V, +)$ ist eine abelsche Gruppe mit neutralem Element\n$0$ (Nullvektor),</li>\n<li>$(\\lambda + \\mu)\\,v = \\lambda v + \\mu v$ und\n$\\lambda(v + w) = \\lambda v + \\lambda w$ (Distributivgesetze),</li>\n<li>$(\\lambda\\mu)\\,v = \\lambda(\\mu v)$,</li>\n<li>$1\\,v = v$.</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Definition (Vektorraum)"
+   },
+   {
+    "html": "<p>Eine Teilmenge $W \\subset V$ heißt\n<strong>Untervektorraum</strong>, wenn $W \\ne \\emptyset$ ist und\nmit $v, w \\in W$ und $\\lambda \\in K$ auch $v + w$ und\n$\\lambda v$ in $W$ liegen. Dann ist $W$ selbst ein\nVektorraum.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Untervektorraum)"
+   },
+   {
+    "html": "<p>Für $v_1, \\dots, v_n \\in V$ heißt\n$\\lambda_1v_1 + \\dots + \\lambda_nv_n$ eine\n<strong>Linearkombination</strong>. Die Menge aller\nLinearkombinationen\n$$ \\mathrm{span}(v_1, \\dots, v_n) = \\Bigl\\{\\sum_{i=1}^n \\lambda_i v_i \\;\\Big|\\; \\lambda_i \\in K\\Bigr\\} $$\nist der kleinste Untervektorraum, der alle $v_i$ enthält. Für eine\nunendliche Menge $M$ nimmt man alle <em>endlichen</em>\nLinearkombinationen; $\\mathrm{span}(\\emptyset) = \\{0\\}$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Linearkombination, Aufspann)"
+   },
+   {
+    "html": "<p>Die Vektoren $v_1, \\dots, v_n$ heißen <strong>linear\nunabhängig</strong>, wenn aus\n$$ \\lambda_1 v_1 + \\dots + \\lambda_n v_n = 0 $$\nfolgt $\\lambda_1 = \\dots = \\lambda_n = 0$. Sonst heißen sie linear\nabhängig. Eine unendliche Familie heißt linear unabhängig, wenn\njede endliche Teilfamilie es ist.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (linear unabhängig)"
+   },
+   {
+    "html": "<p>(a) $v_1, \\dots, v_n$ sind genau dann linear unabhängig, wenn\njeder Vektor in ihrem Aufspann nur <em>eine</em> Darstellung als\nLinearkombination hat. (b) Sie sind genau dann linear abhängig,\nwenn einer von ihnen eine Linearkombination der übrigen ist.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (zwei Kennzeichnungen)"
+   },
+   {
+    "html": "<p>Eine Familie $(v_i)$ heißt <strong>Erzeugendensystem</strong>\nvon $V$, wenn $\\mathrm{span}(v_i) = V$, und\n<strong>Basis</strong>, wenn sie zusätzlich linear unabhängig ist.\nNach dem Satz oben ist $(v_1, \\dots, v_n)$ genau dann eine Basis,\nwenn sich jedes $v \\in V$ eindeutig als\n$v = \\sum\\lambda_i v_i$ schreiben lässt. Die $\\lambda_i$ heißen\n<strong>Koordinaten</strong> von $v$ bezüglich der Basis.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Basis)"
+   },
+   {
+    "html": "<p>Ist $(v_1, \\dots, v_n)$ eine Basis und\n$w = \\lambda_1 v_1 + \\dots + \\lambda_n v_n$ mit $\\lambda_j \\ne 0$,\nso ist auch die Familie, in der $v_j$ durch $w$ ersetzt ist, eine\nBasis.</p>",
+    "tab": "vertiefung",
+    "titel": "Austauschlemma"
+   },
+   {
+    "html": "<p>Ist $(v_1, \\dots, v_n)$ eine Basis und sind $w_1, \\dots, w_m$\nlinear unabhängig, so ist $m \\le n$, und nach Umnummerieren der\n$v_i$ ist $(w_1, \\dots, w_m, v_{m+1}, \\dots, v_n)$ eine Basis.\nInsbesondere haben alle Basen eines endlich erzeugten Vektorraums\ndieselbe Länge, die <strong>Dimension</strong> $\\dim_K V$. Hat\n$V$ keine endliche Basis, setzt man $\\dim V = \\infty$.</p>",
+    "tab": "vertiefung",
+    "titel": "Austauschsatz und Dimension"
+   },
+   {
+    "html": "<p>Für endlichdimensionale Untervektorräume $W_1, W_2$ gilt\n$$ \\dim(W_1 + W_2) = \\dim W_1 + \\dim W_2 - \\dim(W_1 \\cap W_2) . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Dimensionsformel"
+   },
+   {
+    "html": "<p>$V$ heißt <strong>direkte Summe</strong> von $W_1$ und $W_2$,\n$V = W_1 \\oplus W_2$, wenn $V = W_1 + W_2$ und\n$W_1 \\cap W_2 = \\{0\\}$. Gleichwertig: Jedes $v \\in V$ schreibt\nsich <em>eindeutig</em> als $v = w_1 + w_2$ mit $w_i \\in W_i$.\nBei endlicher Dimension ist das auch gleichwertig mit\n$V = W_1 + W_2$ und $\\dim V = \\dim W_1 + \\dim W_2$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition und Satz (direkte Summe)"
+   },
+   {
+    "html": "<p>Ein Vektorraum erlaubt Addition und Skalarmultiplikation mit den\nüblichen Regeln; Unterräume enthalten die Null und sind\nabgeschlossen. Eine Basis ist ein linear unabhängiges\nErzeugendensystem, die Koordinaten bezüglich ihr sind eindeutig.\nAlle Basen sind gleich lang (Austauschsatz), das ist die\nDimension. $\\dim(W_1 + W_2) = \\dim W_1 + \\dim W_2 - \\dim(W_1 \\cap W_2)$;\ndie Summe ist direkt, wenn der Durchschnitt nur die Null ist.</p>",
+    "tab": "vertiefung",
+    "titel": "Merke"
+   }
+  ],
+  "symbole": {
+   "A": "Matrix",
+   "B": "Koordinate zur Basisfunktion sin ωt",
+   "E_x": "x-Komponente des elektrischen Feldes",
+   "E_y": "y-Komponente des elektrischen Feldes",
+   "G": "Raum der geraden Funktionen",
+   "K": "Körper der Skalare (meist ℝ oder ℂ)",
+   "L": "Länge des Basisvektors b₂ bzw. Länge der Saite",
+   "M": "Menge von Vektoren",
+   "U": "Unterraum bzw. Raum der ungeraden Funktionen",
+   "V": "Vektorraum",
+   "W": "Untervektorraum",
+   "W_1": "erster Unterraum",
+   "W_2": "zweiter Unterraum",
+   "W_i": "i-ter Unterraum",
+   "W_j": "j-ter Unterraum",
+   "X": "Menge (Definitionsbereich der Funktionen)",
+   "a_1": "Koeffizient der Geradengleichung bzw. Gittervektor",
+   "a_2": "Koeffizient der Geradengleichung bzw. Gittervektor",
+   "b": "rechte Seite der Geradengleichung",
+   "b_1": "erster Basisvektor",
+   "b_2": "zweiter Basisvektor",
+   "b_n": "n-ter Basisvektor",
+   "c_1": "Koeffizient",
+   "d": "höchster Grad",
+   "e": "Einheitsvektor",
+   "e_1": "erster Einheitsvektor",
+   "e_k": "k-ter Einheitsvektor",
+   "e_n": "n-ter Einheitsvektor",
+   "f": "Funktion",
+   "g": "Funktion",
+   "i": "Index",
+   "j": "Index",
+   "k": "Index",
+   "l": "Dimension des Durchschnitts",
+   "m": "Anzahl unabhängiger Vektoren",
+   "n": "Dimension bzw. Anzahl",
+   "n_i": "Koordinate bezüglich der Gitterbasis",
+   "r": "Anzahl ergänzter Vektoren",
+   "s": "Anzahl ergänzter Vektoren",
+   "t": "Zeit bzw. Variable der Polynome",
+   "u": "Vektor",
+   "u_1": "erster Basisvektor des Durchschnitts",
+   "u_i": "Basisvektor des Durchschnitts",
+   "u_l": "letzter Basisvektor des Durchschnitts",
+   "v": "Vektor",
+   "v_1": "erster Vektor",
+   "v_i": "i-ter Vektor",
+   "v_j": "j-ter Vektor",
+   "v_m+1": "Basisvektor mit Nummer m + 1",
+   "v_n": "n-ter Vektor",
+   "v_r": "letzter ergänzter Basisvektor von W₁",
+   "w": "Vektor",
+   "w_1": "erster unabhängiger Vektor",
+   "w_2": "zweiter Vektor",
+   "w_i": "Vektor aus Wᵢ",
+   "w_k": "k-ter Vektor",
+   "w_k+1": "Vektor mit Nummer k + 1",
+   "w_m": "m-ter Vektor",
+   "w_n": "n-ter Vektor",
+   "w_n+1": "Vektor mit Nummer n + 1",
+   "w_s": "letzter ergänzter Basisvektor von W₂",
+   "x": "Vektor bzw. Auslenkung bzw. Ortskoordinate",
+   "x_1": "erste Koordinate bzw. erste Lösung",
+   "x_2": "zweite Koordinate bzw. zweite Lösung",
+   "x_3": "dritte Koordinate",
+   "y": "Vektor bzw. Koordinate",
+   "α": "Koeffizient",
+   "α_i": "Koeffizient",
+   "β": "Koeffizient",
+   "β_j": "Koeffizient",
+   "γ": "Koeffizient bzw. Abklingkonstante",
+   "γ_k": "Koeffizient",
+   "λ": "Skalar (Zahl aus K)",
+   "λ_0": "Koeffizient",
+   "λ_1": "erste Koordinate",
+   "λ_2": "zweite Koordinate",
+   "λ_3": "dritte Koordinate",
+   "λ_i": "i-te Koordinate bzw. Koeffizient",
+   "λ_j": "Koeffizient ungleich null",
+   "λ_n": "n-te Koordinate",
+   "μ": "Skalar",
+   "μ_1": "Koeffizient",
+   "μ_i": "Koeffizient",
+   "μ_n": "Koeffizient",
+   "π": "Kreiszahl 3,14…",
+   "ω": "Kreisfrequenz",
+   "ω_0": "Eigenkreisfrequenz"
   }
  },
  "vielteilchen": {
