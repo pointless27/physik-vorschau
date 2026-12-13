@@ -49,7 +49,7 @@ function starteFormeln() {
      Dateien ERZEUGT mit python -X utf8 _social-media/werkzeuge/marke.py */
   (function () {
     var bilder = [
-      ["icon", "bilder/favicon.svg", "image/svg+xml", "any"],
+      ["icon", "bilder/favicon-192.png", "image/png", "192x192"],
       ["icon", "bilder/favicon-32.png", "image/png", "32x32"],
       ["apple-touch-icon", "bilder/apple-touch-icon.png", "image/png", "180x180"]
     ];
