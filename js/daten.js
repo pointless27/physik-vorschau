@@ -26,7 +26,7 @@ var SITE = {
          lila Hinweis, Link auf <datei>#<ziel> (Fachgebiet aufgeklappt) */
       einstieg: { text: "Neu hier? Fang bei der Mechanik an, darauf baut fast alles auf.", ziel: "mechanik" },
       /* Satz über der Fachgebiet-Liste der Bereichsseite (2026-11-29) */
-      reihenfolge: "Die Reihenfolge folgt ungefähr dem Studium. Von oben nach unten lesen geht also gut, muss aber nicht sein."
+      reihenfolge: "Die Reihenfolge baut ungefähr aufeinander auf. Von oben nach unten lesen geht also gut, muss aber nicht sein."
     },
     {
       id: "methoden",
@@ -46,8 +46,8 @@ var SITE = {
       name: "Mathematik",
       datei: "themen/mathematik.html",
       untertitel: "Analysis, Lineare Algebra, DGL",
-      kartentext: "Die Mathematik des Physikstudiums mit Definitionen und Herleitungen, und an jeder Stelle die Physik, in der du sie wirklich brauchst.",
-      beschreibung: "Die Mathe-Module des Studiums: Analysis, Lineare Algebra, gewöhnliche und partielle Differentialgleichungen und Funktionentheorie. Jedes Thema zeigt, wo es in der Physik angewendet wird.",
+      kartentext: "Die Mathematik, die die Physik braucht, mit Definitionen und Herleitungen, und an jeder Stelle die Physik, in der du sie wirklich brauchst.",
+      beschreibung: "Die Mathematik der Physik: Analysis, Lineare Algebra, gewöhnliche und partielle Differentialgleichungen und Funktionentheorie. Jedes Thema zeigt, wo es in der Physik angewendet wird.",
       reiter: ["verstehen", "vertiefung", "beispiele", "aufgaben"],
       seitenart: "Vier Reiter: anschaulich für Neugierige, dazu Definitionen, Herleitungen, Beispielrechnungen und Aufgaben für Fortgeschrittene.",
       weiter: "Zur Mathematik →",
@@ -129,12 +129,7 @@ var SITE = {
     },
 
 
-    /* =====================================================================
-       ZWEIG 2: PHYSIK
-       Experiment und Theorie werden NICHT getrennt: ein Thema = eine Seite.
-       Kapitel mit art: "theorie" enthalten Stoff, den es nur in der
-       Theorie-Vorlesung gibt (z. B. Lagrange-Formalismus).
-       ===================================================================== */
+    
     {
       id: "mechanik",
       zweig: "physik",
@@ -615,13 +610,13 @@ var SITE = {
           name: "Lineare Differentialgleichungen",
           themen: [
             { id: "lineare-systeme", titel: "Lineare Systeme und Matrixexponential", datei: "themen/dgl/lineare-systeme.html", status: "online", braucht: ["picard-lindeloef", "eigenwerte", "jordan"], stichworte: ["lineares System", "homogen", "inhomogen", "Superpositionsprinzip", "Lösungsraum", "Fundamentalsystem", "Fundamentalmatrix", "Wronski-Determinante", "Satz von Liouville", "Spur", "Variation der Konstanten", "Duhamel-Formel", "Übergangsmatrix", "Greensche Funktion", "Matrixexponential", "Exponentialreihe", "Eigenvektor", "Eigenwert", "Jordan-Kette", "Hauptvektor", "nilpotent", "Cayley-Hamilton", "Rodrigues-Formel", "Drehung", "gekoppelte Pendel", "Phasenraumvolumen", "E×B-Drift", "Zykloide", "Wärmeaustausch", "Hall-Winkel", "Drude-Modell"] },
-            { id: "dgl-hoeherer-ordnung", titel: "Lineare Differentialgleichungen höherer Ordnung", datei: "themen/dgl/dgl-hoeherer-ordnung.html", status: "geplant" }
+            { id: "dgl-hoeherer-ordnung", titel: "Lineare Differentialgleichungen höherer Ordnung", datei: "themen/dgl/dgl-hoeherer-ordnung.html", status: "online", braucht: ["lineare-systeme"], stichworte: ["Ordnung", "Begleitmatrix", "Fundamentalsystem", "Wronski-Determinante", "Formel von Abel", "konstante Koeffizienten", "Exponentialansatz", "charakteristisches Polynom", "mehrfache Nullstelle", "komplexe Nullstelle", "Verschiebungsregel", "gedämpfter Oszillator", "Schwingfall", "Kriechfall", "aperiodischer Grenzfall", "Dämpfungsgrad", "inhomogen", "partikuläre Lösung", "Variation der Konstanten", "Impulsantwort", "Ansatz vom Typ der rechten Seite", "Resonanz", "Resonanzkurve", "Schwebung", "Euler-Gleichung", "Reduktion der Ordnung", "d'Alembert", "Stoßdämpfer", "Schwingkreis", "Türschließer", "Fußgängerbrücke"] }
           ]
         },
         {
           name: "Qualitative Theorie",
           themen: [
-            { id: "stabilitaet", titel: "Stabilität und Phasenporträts", datei: "themen/dgl/stabilitaet.html", status: "geplant" }
+            { id: "stabilitaet", titel: "Stabilität und Phasenporträts", datei: "themen/dgl/stabilitaet.html", status: "online", braucht: ["lineare-systeme", "picard-lindeloef"], stichworte: ["Stabilität", "stabil", "instabil", "attraktiv", "asymptotisch stabil", "Gleichgewicht", "kritischer Punkt", "Phasenraum", "Phasenporträt", "Knoten", "Sattel", "Strudel", "Spirale", "Zentrum", "Spur-Determinanten-Diagramm", "Spektralschranke", "Linearisierung", "Jacobi-Matrix", "Prinzip der linearisierten Stabilität", "hyperbolisch", "Hartman-Grobman", "Ljapunow-Funktion", "Lyapunov", "Instabilitätssatz", "LaSalle", "Energie", "Separatrix", "Grenzzyklus", "Poincaré-Bendixson", "Van-der-Pol-Oszillator", "Bifurkation", "Pendel", "Tennisschläger-Effekt", "Eulersche Gleichungen", "Perle auf drehendem Ring", "Doppelmulde", "Lotka-Volterra"] }
           ]
         }
       ]
@@ -636,14 +631,14 @@ var SITE = {
         {
           name: "Grundlagen",
           themen: [
-            { id: "pdgl-grundlagen", titel: "Was ist eine partielle Differentialgleichung?", datei: "themen/pdgl/pdgl-grundlagen.html", status: "geplant" },
-            { id: "charakteristiken", titel: "Gleichungen erster Ordnung und Charakteristiken", datei: "themen/pdgl/charakteristiken.html", status: "geplant" }
+            { id: "pdgl-grundlagen", titel: "Was ist eine partielle Differentialgleichung?", datei: "themen/pdgl/pdgl-grundlagen.html", status: "online", braucht: ["dgl-elementar", "mehrdim-ableitung"], stichworte: ["partielle Differentialgleichung", "PDGL", "PDE", "partielle Ableitung", "Ordnung", "linear", "semilinear", "quasilinear", "nichtlinear", "Superpositionsprinzip", "Typ", "elliptisch", "parabolisch", "hyperbolisch", "Normalform", "Charakteristik", "Anfangsbedingung", "Randbedingung", "Dirichlet-Randbedingung", "Neumann-Randbedingung", "Robin-Randbedingung", "Cauchy-Problem", "gut gestellt", "schlecht gestellt", "Hadamard", "Differenzenquotient", "Gitter", "Wärmeleitungsgleichung", "Laplace-Gleichung", "Poisson-Gleichung", "Wellengleichung", "Tricomi-Gleichung", "Überschall", "Machlinien", "Energiemethode"] },
+            { id: "charakteristiken", titel: "Gleichungen erster Ordnung und Charakteristiken", datei: "themen/pdgl/charakteristiken.html", status: "online", braucht: ["pdgl-grundlagen", "picard-lindeloef"], stichworte: ["Charakteristik", "Charakteristikenmethode", "charakteristisches System", "Transportgleichung", "Advektion", "erste Ordnung", "lineare PDGL", "quasilinear", "Anfangskurve", "nichtcharakteristisch", "Cauchy-Problem", "Burgers-Gleichung", "Aufsteilen", "Brechzeit", "Wellenbrechen", "Stoß", "Stoßwelle", "Erhaltungsform", "Erhaltungssatz", "Flussfunktion", "schwache Lösung", "Rankine-Hugoniot", "Lax-Bedingung", "Entropiebedingung", "Verdünnungswelle", "Verkehrsfluss", "Stau", "Stauende", "Greenshields", "Lighthill-Whitham-Richards", "Ampel", "Liouville-Gleichung", "Hamilton-Jacobi-Gleichung", "Eikonalgleichung", "Kaustik", "nichtlineare Akustik", "Schadstofftransport", "Godunov"] }
           ]
         },
         {
           name: "Die drei klassischen Gleichungen",
           themen: [
-            { id: "pdgl-wellen", titel: "Die Wellengleichung", datei: "themen/pdgl/pdgl-wellen.html", status: "geplant" },
+            { id: "pdgl-wellen", titel: "Die Wellengleichung", datei: "themen/pdgl/pdgl-wellen.html", status: "online", braucht: ["pdgl-grundlagen", "wellen"], stichworte: ["Wellengleichung", "d'Alembert", "Formel von d'Alembert", "Saite", "gezupfte Saite", "Helmholtz-Bewegung", "Abhängigkeitsgebiet", "Einflussbereich", "endliche Ausbreitungsgeschwindigkeit", "Lichtkegel", "Energieerhaltung", "Eindeutigkeit", "Spiegelungsmethode", "festes Ende", "freies Ende", "Reflexion", "Duhamel-Prinzip", "Greensche Funktion", "Resonanz", "Kugelwelle", "Kugelmittel", "Kirchhoff-Formel", "Huygenssches Prinzip", "Abstiegsmethode", "N-Welle", "retardierte Potentiale", "Courant-Bedingung", "CFL-Bedingung", "von-Neumann-Stabilität", "Wäscheleine", "Ballon", "Knall"] },
             { id: "pdgl-waerme", titel: "Die Wärmeleitungsgleichung", datei: "themen/pdgl/pdgl-waerme.html", status: "geplant" },
             { id: "pdgl-laplace", titel: "Laplace- und Poisson-Gleichung", datei: "themen/pdgl/pdgl-laplace.html", status: "geplant" }
           ]
@@ -729,7 +724,7 @@ var SITE = {
       id: "alltag",
       zweig: "alltagsphysik",
       name: "Physik im Alltag",
-      beschreibung: "Himmelsfarben, Strom aus der Steckdose, Mikrowelle und GPS: Die Physik aus dem Studium steckt in vielen Dingen, die wir täglich erleben.",
+      beschreibung: "Himmelsfarben, Strom aus der Steckdose, Mikrowelle und GPS: Die Physik aus den Lehrbüchern steckt in vielen Dingen, die wir täglich erleben.",
       kapitel: [
         {
           name: "Bewegung und Schwerkraft",

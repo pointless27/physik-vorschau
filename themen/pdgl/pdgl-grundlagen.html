@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Was ist eine partielle Differentialgleichung?</title>
+  <meta name="description" content="Partielle Differentialgleichungen: Ordnung und Linearität, Superposition, die drei Typen elliptisch, parabolisch und hyperbolisch, Anfangs- und Randbedingungen (Dirichlet, Neumann, Robin), gut gestellte Probleme nach Hadamard und Differenzenquotienten, mit Wärmeleitung, Überschallströmung und Potentialen.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "u": "gesuchte Funktion (z. B. Temperatur oder Auslenkung)",
+    "t": "Zeit",
+    "x": "Ort bzw. erste Koordinate",
+    "y": "zweite Koordinate",
+    "z": "dritte Koordinate",
+    "D": "Temperaturleitfähigkeit (Diffusionskonstante)",
+    "c": "Ausbreitungsgeschwindigkeit der Welle",
+    "ρ": "Ladungsdichte",
+    "ε_0": "elektrische Feldkonstante",
+    "φ": "elektrostatisches Potential bzw. Geschwindigkeitspotential",
+    "F": "Funktion, die die Gleichung beschreibt",
+    "k": "Ordnung der Gleichung bzw. Wellenzahl",
+    "α": "Multiindex (welche Ableitungen wie oft)",
+    "a_α": "Koeffizientenfunktion vor der Ableitung ∂^α u",
+    "L": "linearer Differentialoperator bzw. Länge",
+    "f": "rechte Seite (Quelle)",
+    "a": "Koeffizient vor ∂²u/∂x²",
+    "b": "halber Koeffizient vor ∂²u/∂x∂y",
+    "ξ": "neue erste Koordinate",
+    "η": "neue zweite Koordinate",
+    "J": "Jacobi-Matrix des Koordinatenwechsels",
+    "A": "Koeffizientenmatrix bzw. Amplitude",
+    "n": "Index der Fourier-Mode bzw. äußere Normale",
+    "ψ": "Wellenfunktion",
+    "ħ": "reduziertes Plancksches Wirkungsquantum",
+    "m": "Masse",
+    "V": "Potential (potentielle Energie)",
+    "i": "imaginäre Einheit",
+    "g": "vorgegebene Randwerte",
+    "h": "Wärmeübergangskoeffizient bzw. Gitterabstand",
+    "λ": "Wärmeleitfähigkeit",
+    "u_U": "Umgebungstemperatur",
+    "u_0": "Anfangsprofil",
+    "u_1": "Anfangsgeschwindigkeit",
+    "M": "Machzahl v/c",
+    "μ": "Machwinkel",
+    "v": "Fluggeschwindigkeit",
+    "τ": "Abklingzeit",
+    "e": "Eulersche Zahl",
+    "π": "Kreiszahl",
+    "E": "Energie bzw. Norm der Abweichung",
+    "w": "Differenz zweier Lösungen",
+    "S": "Phase (Eikonal)",
+    "N": "Brechzahl",
+    "C": "Raum der stetig differenzierbaren Funktionen",
+    "G": "nach links laufende Form",
+    "O": "Landau-Symbol (Größenordnung des Fehlers)",
+    "X": "Faktor, der nur von x abhängt",
+    "Y": "Faktor, der nur von y abhängt",
+    "j": "Zählindex (Gitterpunkt, Ordnung)",
+    "p": "Druck",
+    "β": "Koeffizient der Robin-Bedingung",
+    "ε": "Größe einer kleinen Abweichung",
+    "ω": "Kreisfrequenz des Antriebs"
+  }
+  </script>
+</head>
+<body data-thema="pdgl-grundlagen">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Was ist eine partielle Differentialgleichung?</h1>
+        <p class="untertitel">Temperatur, Schalldruck, Potential und
+          Wellenfunktion hängen von Ort und Zeit zugleich ab. Ihre Gleichungen
+          verknüpfen Ableitungen in mehreren Richtungen, und erst Anfangs- und
+          Randbedingungen machen aus ihnen ein lösbares Problem.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Leg einen Metallstab mit einem Ende auf die heiße Herdplatte. Nach
+            einer Weile ist das andere Ende warm, aber nicht so warm wie das erste.
+            Eine einzige Temperatur reicht zur Beschreibung nicht mehr: Jede
+            Stelle des Stabs hat ihre eigene, und alle ändern sich mit der Zeit.
+            Gesucht ist eine Funktion $u(x, t)$ von zwei Variablen. Gewöhnliche
+            Differentialgleichungen, die eine Größe nur über der Zeit verfolgen,
+            reichen dafür nicht.</p>
+
+          <h2 id="partiell">Ableitungen in mehreren Richtungen</h2>
+
+          <p>Eine Funktion von Ort und Zeit kann man in zwei Richtungen ableiten.
+            Hält man den Ort fest, misst die
+            <a href="../rechenmethoden/differentialoperatoren.html#partielle-ableitungen">partielle
+            Ableitung</a> nach der Zeit, wie schnell es an dieser Stelle wärmer
+            wird. Hält man die Zeit fest, misst die Ableitung nach dem Ort, wie
+            steil das Temperaturprofil gerade ist. Eine
+            <strong>partielle Differentialgleichung</strong> verknüpft solche
+            Ableitungen miteinander.</p>
+
+          <p>Für den Stab lautet die Verknüpfung so: Eine Stelle wird wärmer,
+            wenn ihre Nachbarn im Mittel wärmer sind als sie selbst. Genau das
+            misst die zweite Ableitung nach dem Ort, die Krümmung des Profils.
+            Eine Delle im Profil füllt sich auf, ein Buckel sinkt ein. Bei einer
+            gespannten Saite ist es fast dasselbe, nur bestimmt die Krümmung
+            dort die Beschleunigung statt der Geschwindigkeit. Diese kleine
+            Änderung macht aus dem Ausgleichen ein Schwingen.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \frac{\partial u}{\partial t} = D\,\frac{\partial^2 u}{\partial x^2} $$
+              <p><strong>Wärmeleitungsgleichung.</strong> Die Temperatur steigt
+                dort, wo das Profil nach oben gekrümmt ist. $D$ sagt, wie schnell
+                das Material Unterschiede ausgleicht.</p>
+            </div>
+            <div class="formel-zeile">
+              $$ \frac{\partial^2 u}{\partial t^2} = c^2\,\frac{\partial^2 u}{\partial x^2} $$
+              <p><strong>Wellengleichung.</strong> Bei der Saite bestimmt die
+                Krümmung die Beschleunigung. Störungen laufen mit der
+                Geschwindigkeit $c$ davon.</p>
+            </div>
+          </div>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 250" role="img" aria-label="Temperaturprofile eines Stabs zu fünf Zeitpunkten. Zu Beginn ist nur das mittlere Drittel heiß, das Profil ist ein Rechteck. Kurz danach sind die Kanten abgerundet, später bleibt ein flacher, runder Buckel, der immer weiter absinkt. Die Enden bleiben kalt.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="achse" x1="50" y1="205" x2="508" y2="205" marker-end="url(#pfeil-abb1)"/>
+<line class="achse" x1="50" y1="205" x2="50" y2="15" marker-end="url(#pfeil-abb1)"/>
+<text class="klein" x="504" y="223" text-anchor="end">x</text>
+<text class="klein" x="58" y="24">u</text>
+<text class="klein" x="50" y="223" text-anchor="middle">0</text>
+<text class="klein" x="490" y="223" text-anchor="middle">L</text>
+<polyline class="kurve kupfer" fill="none" points="50,205 204,205 204,45.9 336,45.9 336,205 490,205"/>
+<polyline class="kurve blau" fill="none" points="50,205 102.8,204.8 113.8,204.4 122.6,203.7 131.4,202.4 142.4,199.4 149,196.5 153.4,194.1 157.8,191.1 164.4,185.5 171,178.5 177.6,170.1 184.2,160.4 195.2,141.7 217.2,101.5 221.6,94.1 228.2,84 234.8,75.3 239.2,70.3 243.6,66 248,62.3 252.4,59.4 256.8,57.2 261.2,55.6 265.6,54.6 270,54.3 274.4,54.6 278.8,55.6 283.2,57.2 287.6,59.4 292,62.3 296.4,66 300.8,70.3 305.2,75.3 311.8,84 320.6,97.8 327.2,109.3 344.8,141.7 355.8,160.4 362.4,170.1 369,178.5 375.6,185.5 382.2,191.1 386.6,194.1 391,196.5 397.6,199.4 408.6,202.4 417.4,203.7 426.2,204.4 437.2,204.8 490,205"/>
+<polyline class="kurve blau" fill="none" points="50,205 65.4,203.5 78.6,201.8 91.8,199.5 98.4,198 109.4,194.9 116,192.6 122.6,189.9 133.6,184.6 140.2,180.9 146.8,176.7 153.4,172.2 162.2,165.5 177.6,152.5 210.6,122.2 221.6,113 230.4,106.4 241.4,99.7 250.2,95.7 254.6,94.2 261.2,92.6 267.8,91.9 272.2,91.9 278.8,92.6 287.6,94.9 294.2,97.5 298.6,99.7 309.6,106.4 318.4,113 329.4,122.2 362.4,152.5 377.8,165.5 384.4,170.6 393.2,176.7 399.8,180.9 406.4,184.6 415.2,188.9 424,192.6 430.6,194.9 441.6,198 448.2,199.5 461.4,201.8 474.6,203.5 490,205"/>
+<polyline class="kurve blau" fill="none" points="50,205 85.2,191.2 111.6,180.4 171,155.4 182,151.1 204,143.3 223.8,137.7 241.4,134.2 256.8,132.4 270,131.9 283.2,132.4 298.6,134.2 316.2,137.7 336,143.3 358,151.1 369,155.4 428.4,180.4 454.8,191.2 490,205"/>
+<polyline class="kurve blau" fill="none" points="50,205 94,192.1 120.4,184.9 144.6,178.9 175.4,172.4 197.4,168.7 219.4,165.9 243.6,163.9 263.4,163.2 285.4,163.4 307.4,164.7 329.4,166.9 342.6,168.7 364.6,172.4 386.6,176.9 419.6,184.9 446,192.1 490,205"/>
+<text class="klein kupfer halo" x="195.6" y="49.9" text-anchor="end">t = 0</text>
+<text class="klein blau halo" x="270" y="69.3" text-anchor="middle">0,003</text>
+<text class="klein blau halo" x="270" y="86.9" text-anchor="middle">0,01</text>
+<text class="klein blau halo" x="270" y="126.9" text-anchor="middle">0,03</text>
+<text class="klein blau halo" x="270" y="158.2" text-anchor="middle">0,08</text>
+<text class="klein" x="410.8" y="85.7" text-anchor="middle">Zeit in Einheiten L²/D</text>
+</svg>
+<figcaption>Abb. 1: Ein Stab, dessen Mitte zu Beginn heiß ist und
+              dessen Enden kalt gehalten werden. Die Kurven zeigen das
+              Temperaturprofil zu fünf Zeitpunkten. Die scharfen Kanten
+              verschwinden sofort, später sinkt nur noch ein runder Buckel
+              ab.</figcaption>
+          </figure>
+
+          <h2 id="bedingungen">Was zur Gleichung dazugehört</h2>
+
+          <p>Die Gleichung allein legt die Temperatur nicht fest. Sie sagt nur,
+            wie sich ein Profil weiterentwickelt. Man muss also angeben, wie das
+            Profil am Anfang aussieht (<strong>Anfangsbedingung</strong>) und was
+            an den Enden des Stabs passiert (<strong>Randbedingungen</strong>).
+            Steckt das Ende in Eiswasser, ist dort die Temperatur vorgegeben. Ist
+            es mit Styropor umwickelt, fließt keine Wärme hinaus; dann ist die
+            Steigung des Profils am Ende null. Statt ein paar Zahlen wie bei
+            gewöhnlichen Gleichungen braucht man hier ganze Funktionen.</p>
+
+          <p>Ohne diese Angaben gibt es unüberschaubar viele Lösungen. Jede Form,
+            die starr mit der Geschwindigkeit $c$ nach rechts läuft, löst die
+            Wellengleichung, egal ob Sinus, Glocke oder Rechteck.</p>
+
+          <h2 id="linear">Linear heißt: Lösungen lassen sich addieren</h2>
+
+          <p>Die Wärmeleitungs- und die Wellengleichung sind
+            <strong>linear</strong>. Die gesuchte Funktion und ihre Ableitungen
+            kommen nur einfach vor, nicht im Quadrat und nicht miteinander
+            multipliziert. Daraus folgt das <strong>Superpositionsprinzip</strong>:
+            Die Summe zweier Lösungen ist wieder eine Lösung (ohne Quellterm). Man zerlegt einen
+            schwierigen Anfangszustand in einfache Bausteine, etwa in
+            Sinuswellen, löst für jeden Baustein getrennt und addiert. Bei
+            brechenden Wasserwellen oder turbulenten Strömungen geht das nicht,
+            ihre Gleichungen sind nichtlinear.</p>
+
+          <h2 id="typen">Drei Familien</h2>
+
+          <p>Die meisten Gleichungen zweiter Ordnung der Physik verhalten sich
+            wie einer von drei Vertretern. Bei der <strong>Wellengleichung</strong>
+            (hyperbolisch) laufen Signale mit fester Geschwindigkeit, und ein
+            Knick in der Anfangsform bleibt ein Knick. Bei der
+            <strong>Wärmeleitungsgleichung</strong> (parabolisch) wird alles
+            sofort glatt, wie in Abb. 1, und die Zeit hat eine Richtung: Aus
+            einem ausgeglichenen Profil lässt sich das scharfe Anfangsprofil
+            nicht zurückgewinnen. Die <strong>Laplace-Gleichung</strong>
+            (elliptisch) beschreibt Gleichgewichte ohne Zeit, etwa das Potential
+            zwischen geladenen Leitern. Dort hängt jeder Punkt vom ganzen Rand
+            ab, und der Wert in einem Punkt ist der Mittelwert über jeden Kreis um ihn herum, der ganz im Gebiet liegt.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \Delta\varphi = \frac{\partial^2\varphi}{\partial x^2} + \frac{\partial^2\varphi}{\partial y^2} + \frac{\partial^2\varphi}{\partial z^2} = -\frac{\rho}{\varepsilon_0} $$
+              <p><strong>Poisson-Gleichung.</strong> Das elektrische Potential
+                im Gleichgewicht. Ohne Ladungen ($\rho = 0$) heißt sie
+                Laplace-Gleichung.</p>
+            </div>
+          </div>
+
+          <p>Die Namen stammen von den Kegelschnitten, weil die Koeffizienten
+            der Gleichung wie die einer Hyperbel, Parabel oder Ellipse aussehen.
+            Der Typ kann sich aber von Ort zu Ort ändern. Strömt Luft um einen
+            Flügel, ist die Gleichung für das Strömungspotential dort elliptisch, wo die
+            Strömung langsamer als der Schall ist, und hyperbolisch, wo sie
+            schneller ist. Im zweiten Gebiet entstehen Verdichtungsstöße.</p>
+
+          <h2 id="gut-gestellt">Wann ein Problem vernünftig ist</h2>
+
+          <p>Der französische Mathematiker Jacques Hadamard hat 1902 formuliert,
+            was man von einem physikalischen Modell erwarten darf: Es soll
+            eine Lösung geben, nur eine, und sie soll sich bei kleinen
+            Änderungen der Daten nur wenig ändern. Der dritte Punkt zählt, weil
+            jede Messung ungenau ist: Würde ein Messfehler von einem Tausendstel
+            Grad die Vorhersage völlig verändern, wäre sie wertlos. Ein Problem mit allen drei Eigenschaften heißt
+            <strong>gut gestellt</strong>.</p>
+
+          <p>Welche Bedingungen gut passen, hängt vom Typ ab. Die Wärmeleitung
+            vorwärts in der Zeit ist gut gestellt, rückwärts nicht: Winzige
+            Unebenheiten im heutigen Profil würden beim Zurückrechnen riesig.
+            Beim Potential gibt man Randwerte rundherum vor. Gibt man stattdessen
+            Wert und Steigung an einer einzigen Linie vor, wie man es bei der
+            Wellengleichung tut, explodieren kleine Fehler.</p>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Wärme und Diffusion:</strong> Temperatur und
+                Teilchendichte gleichen sich nach der Wärmeleitungsgleichung aus
+                (<a href="../thermodynamik/transportphaenomene.html">Transportphänomene</a>).</li>
+              <li><strong>Wellen:</strong> Saiten, Schall und Licht gehorchen der
+                Wellengleichung
+                (<a href="../schwingungen-wellen/wellen.html#wellengleichung">Wellen</a>,
+                <a href="pdgl-wellen.html">Die Wellengleichung</a>).</li>
+              <li><strong>Elektrostatik:</strong> Das Potential zwischen Leitern
+                folgt aus der Poisson-Gleichung mit Randwerten
+                (<a href="../elektrodynamik/randwertprobleme.html">Randwertprobleme</a>).</li>
+              <li><strong>Quantenmechanik:</strong> Die Schrödingergleichung ist
+                eine lineare partielle Differentialgleichung für die
+                Wellenfunktion
+                (<a href="../quantenphysik/schroedingergleichung.html">Schrödingergleichung</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <ul>
+              <li>Eine partielle Differentialgleichung verknüpft Ableitungen einer
+                Funktion mehrerer Variablen, meist nach Ort und Zeit.</li>
+              <li>Erst Anfangs- und Randbedingungen legen die Lösung fest. Sie
+                sind Funktionen, keine einzelnen Zahlen.</li>
+              <li>Bei linearen Gleichungen ist die Summe von Lösungen wieder eine
+                Lösung.</li>
+              <li>Wellen-, Wärmeleitungs- und Laplace-Gleichung stehen für drei
+                Typen mit ganz verschiedenem Verhalten: Signale laufen, Profile
+                glätten sich, Gleichgewichte hängen vom ganzen Rand ab.</li>
+              <li>Ein gutes Modell ist gut gestellt: Lösung existiert, ist
+                eindeutig und hängt stetig von den Daten ab.</li>
+            </ul>
+          </div>
+
+          <div class="verstaendnis">
+            <span class="titel">Verständnisfragen</span>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
+            <details class="frage">
+              <summary>Du kennst die Temperatur an jeder Stelle eines Stabs zu Beginn ganz genau. Reicht das, um vorherzusagen, wie sich die Temperatur weiter entwickelt?</summary>
+              <p>Nein. Es fehlt, was an den Enden passiert. Steckt ein Ende in Eiswasser, bleibt dort die Temperatur fest; ist es mit Styropor umwickelt, fließt dort keine Wärme hinaus. Mit demselben Anfangsprofil entwickelt sich der Stab in beiden Fällen anders, erst Anfangs- und Randbedingungen zusammen legen die Lösung fest.</p>
+            </details>
+            <details class="frage">
+              <summary>Eine Saite wird mit einem scharfen Knick losgelassen, ein Stab hat zu Beginn eine scharfe Temperaturkante. Bleiben Knick und Kante mit der Zeit erhalten?</summary>
+              <p>Bei der (idealen) Saite ja, beim Stab nein. Die Wellengleichung lässt Formen mit fester Geschwindigkeit laufen, ein Knick wandert als Knick weiter. Die Wärmeleitungsgleichung gleicht dagegen sofort aus: Jede Delle füllt sich auf, jeder Buckel sinkt ein, und scharfe Kanten verschwinden als Erstes.</p>
+            </details>
+            <details class="frage">
+              <summary>Aus dem heutigen, schon recht ausgeglichenen Temperaturprofil eines Stabs willst du berechnen, wie es vor einer Stunde aussah. Geht das zuverlässig?</summary>
+              <p>Nein. Rückwärts in der Zeit ist die Wärmeleitung nicht gut gestellt. Winzige Unebenheiten im heutigen Profil, etwa Messfehler, würden beim Zurückrechnen riesig, und das Ergebnis hätte mit dem wahren früheren Profil nichts mehr zu tun. Vorwärts gerechnet glätten sich solche Fehler dagegen.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="begriffe">Begriffe</h2>
+
+          <p>Sei $\Omega \subseteq \mathbb R^n$ offen. Partielle Ableitungen
+            schreiben wir $\partial_x u = \frac{\partial u}{\partial x}$ oder
+            kurz $u_x$, höhere mit einem Multiindex
+            $\alpha = (\alpha_1, \dots, \alpha_n) \in \mathbb N_0^n$ als
+            $\partial^\alpha u = \partial_1^{\alpha_1}\cdots\partial_n^{\alpha_n}u$
+            der Ordnung $|\alpha| = \alpha_1 + \dots + \alpha_n$. Die Variable
+            $t$ zählt einfach als eine der Koordinaten.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>Eine <strong>partielle Differentialgleichung</strong> der Ordnung
+              $k$ ist eine Gleichung
+              $$ \begin{gathered} F\bigl(x, u(x), Du(x), \dots, D^ku(x)\bigr) = 0, \\ x \in \Omega, \end{gathered} $$
+              in der $D^ju$ für alle partiellen Ableitungen der Ordnung $j$ steht
+              und $F$ wirklich von $D^ku$ abhängt. Eine
+              <strong>klassische Lösung</strong> ist eine Funktion
+              $u \in C^k(\Omega)$, die sie in jedem Punkt erfüllt.</p>
+          </div>
+
+          <p>Nach der Art, wie $u$ vorkommt, unterscheidet man:</p>
+          <ul>
+            <li><strong>linear:</strong>
+              $\sum_{|\alpha| \le k} a_\alpha(x)\,\partial^\alpha u = f(x)$;
+              homogen, wenn $f = 0$;</li>
+            <li><strong>semilinear:</strong> die Ableitungen höchster Ordnung
+              stehen linear mit Koeffizienten $a_\alpha(x)$ da, der Rest darf
+              beliebig von $u$ und niedrigeren Ableitungen abhängen;</li>
+            <li><strong>quasilinear:</strong> die höchsten Ableitungen stehen
+              linear da, ihre Koeffizienten dürfen aber von $u$ und niedrigeren
+              Ableitungen abhängen;</li>
+            <li><strong>voll nichtlinear:</strong> alles andere.</li>
+          </ul>
+
+          <div class="tabelle-huelle">
+            <table>
+              <thead><tr><th>Name</th><th>Gleichung</th><th>Ordnung</th><th>Art</th></tr></thead>
+              <tbody>
+                <tr><td>Transport</td><td>$u_t + c\,u_x = 0$</td><td>1</td><td>linear</td></tr>
+                <tr><td>Wärmeleitung</td><td>$u_t = D\,\Delta u$</td><td>2</td><td>linear</td></tr>
+                <tr><td>Welle</td><td>$u_{tt} = c^2\,\Delta u$</td><td>2</td><td>linear</td></tr>
+                <tr><td>Poisson</td><td>$\Delta\varphi = -\rho/\varepsilon_0$</td><td>2</td><td>linear, inhomogen</td></tr>
+                <tr><td>Schrödinger</td><td>$\mathrm i\hbar\,\psi_t = -\frac{\hbar^2}{2m}\Delta\psi + V\psi$</td><td>2</td><td>linear</td></tr>
+                <tr><td>Burgers</td><td>$u_t + u\,u_x = 0$</td><td>1</td><td>quasilinear</td></tr>
+                <tr><td>Korteweg-de Vries</td><td>$u_t + 6u\,u_x + u_{xxx} = 0$</td><td>3</td><td>semilinear</td></tr>
+                <tr><td>Eikonal</td><td>$|\nabla S|^2 = N(x)^2$</td><td>1</td><td>voll nichtlinear</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Für eine lineare Gleichung schreibt man kurz $Lu = f$ mit dem
+            linearen Differentialoperator $L = \sum_\alpha a_\alpha\partial^\alpha$.
+            Weil $L(\lambda u + \mu v) = \lambda Lu + \mu Lv$ ist, folgt sofort:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Superpositionsprinzip</span>
+            <p>Lösen $u_1, \dots, u_m$ die homogene Gleichung $Lu = 0$, so auch
+              jede Linearkombination $\sum_j c_j u_j$. Löst $u_p$ die inhomogene
+              Gleichung $Lu = f$, so sind alle Lösungen von der Form $u_p + u_h$
+              mit $Lu_h = 0$.</p>
+          </div>
+
+          <p>Unendliche Summen brauchen zusätzlich Konvergenz, auch der
+            Ableitungen. Das ist die Grundlage der Fourier-Methoden
+            (Separation der Variablen).</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Superposition und ihre Grenze</span>
+            <p>Die Maxwell-Gleichungen im Vakuum sind linear, deshalb gehen zwei
+              Lichtstrahlen ungestört durcheinander hindurch. Die
+              Euler-Gleichung der Strömungsmechanik
+              $\partial_t\vec v + (\vec v\cdot\nabla)\vec v = -\nabla p/\rho$
+              ist dagegen quasilinear: Der Term $(\vec v\cdot\nabla)\vec v$
+              koppelt verschiedene Wellenlängen, und so entsteht aus einer
+              Sinuswelle Schritt für Schritt eine steile Front
+              (<a href="charakteristiken.html">Charakteristiken</a>).</p>
+          </div>
+
+          <h2 id="typen-zweiter-ordnung">Typen der Gleichungen zweiter Ordnung</h2>
+
+          <p>Betrachte in zwei Variablen die Gleichung</p>
+          $$ a\,u_{xx} + 2b\,u_{xy} + c\,u_{yy} + (\text{Terme mit } u_x, u_y, u) = 0 $$
+          <p>mit Koeffizienten $a, b, c$, die von $(x, y)$ abhängen dürfen. Den
+            Hauptteil fasst die symmetrische Matrix
+            $A = \begin{pmatrix} a & b \\ b & c \end{pmatrix}$ zusammen.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Typ)</span>
+            <p>Die Gleichung heißt im Punkt $(x, y)$</p>
+            <ul>
+              <li><strong>hyperbolisch</strong>, wenn $b^2 - ac \gt 0$,</li>
+              <li><strong>parabolisch</strong>, wenn $b^2 - ac = 0$ (und $A \ne 0$),</li>
+              <li><strong>elliptisch</strong>, wenn $b^2 - ac \lt 0$.</li>
+            </ul>
+            <p>Wegen $b^2 - ac = -\det A$ heißt das: $A$ hat zwei Eigenwerte
+              verschiedenen Vorzeichens, einen Eigenwert null oder zwei gleichen
+              Vorzeichens.</p>
+          </div>
+
+          <p>Die Einteilung wäre wertlos, wenn sie von der Wahl der Koordinaten
+            abhinge. Das tut sie nicht.</p>
+
+          <ol class="herleitung">
+            <li>Führe neue Koordinaten $\xi = \xi(x, y)$, $\eta = \eta(x, y)$ mit
+              Jacobi-Matrix
+              $J = \begin{pmatrix} \xi_x & \xi_y \\ \eta_x & \eta_y \end{pmatrix}$,
+              $\det J \ne 0$, ein und schreibe $u(x, y) = w(\xi, \eta)$.</li>
+            <li>Nach der Kettenregel ist $u_x = w_\xi\xi_x + w_\eta\eta_x$; beim
+              zweiten Ableiten entstehen Terme mit zweiten Ableitungen von $w$
+              und solche mit nur ersten. Für den Hauptteil zählen allein die
+              ersten:
+              $$ u_{xx} = w_{\xi\xi}\xi_x^2 + 2w_{\xi\eta}\xi_x\eta_x + w_{\eta\eta}\eta_x^2 + \dots $$
+              und entsprechend für $u_{xy}$ und $u_{yy}$.</li>
+            <li>Sammelt man die Koeffizienten von $w_{\xi\xi}$, $w_{\xi\eta}$,
+              $w_{\eta\eta}$, ergibt sich die neue Koeffizientenmatrix
+              $$ \tilde A = J\,A\,J^{\mathsf T} . $$</li>
+            <li>Mit dem Determinantenproduktsatz folgt
+              $$ \tilde b^2 - \tilde a\tilde c = -\det\tilde A = (\det J)^2\,(b^2 - ac) . $$
+              Das Vorzeichen bleibt also erhalten.</li>
+          </ol>
+
+          <p>Weil $\tilde A = JAJ^{\mathsf T}$ eine Kongruenztransformation ist,
+            kann man $A$ in einem Punkt auf Diagonalgestalt mit Einträgen
+            $\pm 1$ oder $0$ bringen (Trägheitssatz von Sylvester). So entstehen
+            die <strong>Normalformen</strong></p>
+          $$ \begin{gathered} w_{\xi\xi} - w_{\eta\eta} + \dots = 0, \\ w_{\xi\xi} + \dots = 0, \\ w_{\xi\xi} + w_{\eta\eta} + \dots = 0, \end{gathered} $$
+          <p>also Wellen-, Wärmeleitungs- und Laplace-Gleichung bis auf Terme
+            niedrigerer Ordnung. Im hyperbolischen Fall gibt es zusätzlich zwei
+            reelle Scharen von <strong>Charakteristiken</strong>: Kurven
+            $\varphi(x, y) = \text{konst}$ mit
+            $a\varphi_x^2 + 2b\varphi_x\varphi_y + c\varphi_y^2 = 0$. Längs
+            einer solchen Kurve $y(x)$ gilt $a\,y'^2 - 2b\,y' + c = 0$. Wählt man
+            sie als neue Koordinatenlinien, wird die Gleichung zu
+            $w_{\xi\eta} + \dots = 0$. Für die Wellengleichung
+            $u_{tt} - c^2u_{xx} = 0$ sind das die Geraden $x \pm ct = \text{konst}$
+            (Aufgabe 4).</p>
+
+          <p>In $n$ Variablen,
+            $\sum_{i,j} a_{ij}(x)\,\partial_i\partial_j u + \dots = 0$, entscheiden
+            die Vorzeichen der Eigenwerte der symmetrischen Matrix $(a_{ij})$:
+            alle gleich, elliptisch; einer anders als die übrigen
+            $n - 1$, hyperbolisch. Parabolisch nennt man Gleichungen der Form
+            $u_t = (\text{elliptischer Operator in } x)\,u$; ihre Matrix in
+            $(x, t)$ hat einen Eigenwert null. Die Schrödingergleichung sieht
+            formal so aus, verhält sich wegen des Faktors $\mathrm i$ aber
+            anders: Sie glättet nicht und ist zeitlich umkehrbar.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Unter- und Überschall</span>
+            <p>Für kleine Störungen einer Parallelströmung mit Machzahl $M$ gilt
+              für das Geschwindigkeitspotential
+              $$ (1 - M^2)\,\varphi_{xx} + \varphi_{yy} = 0 . $$
+              Hier ist $b^2 - ac = M^2 - 1$: elliptisch für $M \lt 1$,
+              hyperbolisch für $M \gt 1$. Die Charakteristiken sind die
+              Machlinien unter dem Winkel $\mu$ mit $\sin\mu = 1/M$ (Beispiel 1,
+              <a href="../schwingungen-wellen/schall.html#machkegel">Machkegel</a>).</p>
+          </div>
+
+          <h2 id="randbedingungen">Anfangs- und Randbedingungen</h2>
+
+          <p>Sei $\Omega$ ein Gebiet mit Rand $\partial\Omega$ und äußerer
+            Einheitsnormale $\vec n$, $\partial_n u = \nabla u\cdot\vec n$ die
+            Ableitung nach außen. Die drei üblichen Randbedingungen sind</p>
+          <ul>
+            <li><strong>Dirichlet:</strong> $u = g$ auf $\partial\Omega$
+              (Temperatur am Rand vorgegeben, Leiter auf festem Potential);</li>
+            <li><strong>Neumann:</strong> $\partial_n u = g$ (Wärmestrom
+              vorgegeben, $g = 0$: isoliert);</li>
+            <li><strong>Robin:</strong> $\partial_n u + \beta u = g$, etwa
+              Newtons Abkühlungsgesetz
+              $-\lambda\,\partial_n u = h\,(u - u_U)$ für Wärmeübergang an
+              die Umgebung.</li>
+          </ul>
+          <p>Bei zeitabhängigen Gleichungen kommen Anfangsbedingungen hinzu: bei
+            erster Ordnung in $t$ das Profil $u(x, 0) = u_0(x)$, bei zweiter
+            Ordnung zusätzlich die Anfangsgeschwindigkeit
+            $u_t(x, 0) = u_1(x)$. Abb. 2 zeigt, welche Daten zu welchem Typ
+            gehören.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 640 230" role="img" aria-label="Drei Skizzen. Links Welle und Mitte Wärmeleitung: ein nach oben offenes Rechteck in der x-t-Ebene, unten rot das Anfangsprofil, an beiden Seiten rot die Randwerte. Bei der Welle stehen unten Profil und Geschwindigkeit. Rechts Laplace: ein geschlossenes rundes Gebiet in der x-y-Ebene mit roten Randwerten auf dem ganzen Rand.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="flaeche" x="60" y="50" width="130" height="120"/>
+<line class="kurve kupfer" x1="60" y1="170" x2="190" y2="170"/>
+<line class="kurve kupfer" x1="60" y1="170" x2="60" y2="50"/>
+<line class="kurve kupfer" x1="190" y1="170" x2="190" y2="50"/>
+<line class="hilfslinie" x1="60" y1="50" x2="190" y2="50"/>
+<line class="kurve blau" x1="125" y1="140" x2="125" y2="68" marker-end="url(#pfeil-abb2)"/>
+<text class="halo" x="125" y="40" text-anchor="middle">Welle</text>
+<text class="klein kupfer" x="125" y="188" text-anchor="middle">u und ∂u/∂t bei t = 0</text>
+<text class="klein kupfer" x="54" y="110" text-anchor="end">Rand</text>
+<text class="klein kupfer" x="196" y="110" text-anchor="start">Rand</text>
+<text class="klein" x="196" y="174" text-anchor="start">x</text>
+<text class="klein" x="64" y="64">t</text>
+<text class="klein blau halo" x="131" y="102" text-anchor="start">Zukunft</text>
+<rect class="flaeche" x="285" y="50" width="130" height="120"/>
+<line class="kurve kupfer" x1="285" y1="170" x2="415" y2="170"/>
+<line class="kurve kupfer" x1="285" y1="170" x2="285" y2="50"/>
+<line class="kurve kupfer" x1="415" y1="170" x2="415" y2="50"/>
+<line class="hilfslinie" x1="285" y1="50" x2="415" y2="50"/>
+<line class="kurve blau" x1="350" y1="140" x2="350" y2="68" marker-end="url(#pfeil-abb2)"/>
+<text class="halo" x="350" y="40" text-anchor="middle">Wärmeleitung</text>
+<text class="klein kupfer" x="350" y="188" text-anchor="middle">u bei t = 0</text>
+<text class="klein kupfer" x="279" y="110" text-anchor="end">Rand</text>
+<text class="klein kupfer" x="421" y="110" text-anchor="start">Rand</text>
+<text class="klein" x="421" y="174" text-anchor="start">x</text>
+<text class="klein" x="289" y="64">t</text>
+<text class="klein blau halo" x="356" y="102" text-anchor="start">Zukunft</text>
+<polygon class="flaeche" points="613.1,114 614.2,116.8 615.5,122.6 615.6,128.6 615.1,131.6 614.2,134.5 611.4,140.1 609.5,142.6 604.7,147.2 598.8,150.9 592.2,153.6 588.7,154.6 581.7,155.9 571.4,156.5 553.4,155.6 545.3,155.5 524.6,156.5 514.3,155.9 507.3,154.6 500.4,152.4 497.2,150.9 491.3,147.2 488.8,145 484.6,140.1 483,137.3 480.9,131.6 480.4,128.6 480.5,122.6 481,119.7 482.9,114 485.6,108.7 492.4,99.4 511.5,77.7 517.8,71.8 525.4,66.5 528.3,65 534.4,62.6 541.1,61 544.5,60.6 551.5,60.6 554.9,61 561.6,62.6 567.7,65 570.6,66.5 575.8,69.9 580.4,73.7 584.5,77.7 603.6,99.4 608.8,106.2 613.1,114"/>
+<polyline class="kurve kupfer" fill="none" points="613.1,114 614.2,116.8 615.5,122.6 615.6,128.6 615.1,131.6 614.2,134.5 611.4,140.1 609.5,142.6 604.7,147.2 598.8,150.9 592.2,153.6 588.7,154.6 581.7,155.9 571.4,156.5 553.4,155.6 545.3,155.5 524.6,156.5 514.3,155.9 507.3,154.6 500.4,152.4 497.2,150.9 491.3,147.2 488.8,145 484.6,140.1 483,137.3 480.9,131.6 480.4,128.6 480.5,122.6 481,119.7 482.9,114 485.6,108.7 492.4,99.4 511.5,77.7 517.8,71.8 525.4,66.5 528.3,65 534.4,62.6 541.1,61 544.5,60.6 551.5,60.6 554.9,61 561.6,62.6 567.7,65 570.6,66.5 575.8,69.9 580.4,73.7 584.5,77.7 603.6,99.4 608.8,106.2 613.1,114"/>
+<text class="halo" x="548" y="40" text-anchor="middle">Laplace</text>
+<text x="548" y="118" text-anchor="middle">Ω</text>
+<text class="klein kupfer" x="548" y="188" text-anchor="middle">u auf dem ganzen Rand</text>
+</svg>
+<figcaption>Abb. 2: Wo Daten vorgegeben werden (rot). Links
+              hyperbolisch und Mitte parabolisch: in der $x$-$t$-Ebene das
+              Anfangsprofil unten (bei der Welle dazu die
+              Anfangsgeschwindigkeit) und Randwerte an beiden Seiten; nach oben
+              bleibt das Gebiet offen, die Zukunft wird berechnet. Rechts
+              elliptisch: Randwerte auf dem ganzen geschlossenen Rand.</figcaption>
+          </figure>
+
+          <h2 id="hadamard">Gut gestellte Probleme</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Hadamard)</span>
+            <p>Ein Problem aus Gleichung und Zusatzbedingungen heißt
+              <strong>gut gestellt</strong>, wenn</p>
+            <ol type="a">
+              <li>es zu jeden zulässigen Daten eine Lösung gibt,</li>
+              <li>diese eindeutig ist und</li>
+              <li>sie stetig von den Daten abhängt (in passend gewählten
+                Normen).</li>
+            </ol>
+            <p>Andernfalls heißt es <strong>schlecht gestellt</strong>.</p>
+          </div>
+
+          <p>Dass (c) nicht selbstverständlich ist, zeigt Hadamards Beispiel: die
+            Laplace-Gleichung mit Daten auf einer Linie, wie man sie bei einer
+            Wellengleichung geben würde.</p>
+
+          <ol class="herleitung">
+            <li>Gesucht ist $u$ mit $u_{xx} + u_{yy} = 0$ für $y \gt 0$ und
+              $u(x, 0) = 0$, $u_y(x, 0) = \frac{1}{n}\sin(nx)$.</li>
+            <li>Der Ansatz $u = X(x)\,Y(y)$ mit $X = \sin(nx)$ gibt
+              $Y'' = n^2Y$, $Y(0) = 0$, $Y'(0) = 1/n$, also
+              $$ u_n(x, y) = \frac{1}{n^2}\sin(nx)\sinh(ny) . $$</li>
+            <li>Für $n \to \infty$ gehen die Daten gleichmäßig gegen $0$
+              (Betrag höchstens $1/n$). Zu den Daten $0$ gehört die Lösung
+              $u = 0$.</li>
+            <li>Aber schon bei $y = 1$ ist
+              $\max_x|u_n(x, 1)| = \sinh(n)/n^2 \to \infty$. Beliebig kleine
+              Änderungen der Daten ändern die Lösung beliebig stark.</li>
+          </ol>
+
+          <p>Die Lösung ist hier eindeutig (Satz von Holmgren), aber (c)
+            scheitert. Für Daten, die nicht analytisch sind, gibt es sogar
+            gar keine Lösung, dann scheitert auch (a). Dieselbe Erscheinung zeigt die Wärmeleitung rückwärts in
+            der Zeit: Die Mode $\mathrm e^{-Dn^2t}\sin(nx)$ wird beim
+            Zurückrechnen mit $\mathrm e^{+Dn^2|t|}$ verstärkt (Aufgabe 5).
+            Schlecht gestellte Probleme sind trotzdem wichtig, etwa in der
+            Bildrekonstruktion oder der Geophysik. Man löst sie mit
+            Regularisierung: Man nimmt Vorwissen hinzu, zum Beispiel dass die
+            Lösung glatt ist.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: welche Daten ein Feld festlegen</span>
+            <p>Für das Potential in einem ladungsfreien Raumgebiet genügen die
+              Werte auf dem Rand (Dirichlet) oder die Normalableitung, also die
+              Flächenladung auf den Leitern (Neumann, bis auf eine Konstante).
+              Beides zugleich vorzugeben ist zu viel und im Allgemeinen
+              widersprüchlich (<a href="../elektrodynamik/randwertprobleme.html#eindeutigkeit">Eindeutigkeitssatz</a>).
+              Die Wellengleichung braucht dagegen gerade Wert und Zeitableitung
+              zur Anfangszeit, wie die Newtonsche Mechanik Ort und
+              Geschwindigkeit.</p>
+          </div>
+
+          <h2 id="numerik">Auf dem Rechner: das Gitter</h2>
+
+          <p>Fast alle partiellen Differentialgleichungen der Praxis löst man
+            numerisch. Die einfachste Idee ersetzt Ableitungen durch
+            Differenzenquotienten auf einem Gitter $x_j = jh$. Für die zweite
+            Ableitung zeigt die Taylorentwicklung von $u(x \pm h)$:</p>
+          $$ \begin{aligned} &\frac{u(x + h) - 2u(x) + u(x - h)}{h^2} \\ &\quad = u''(x) + \frac{h^2}{12}\,u^{(4)}(x) + O(h^4) . \end{aligned} $$
+          <p>Der Fehler fällt also mit $h^2$: halber Gitterabstand, ein Viertel
+            des Fehlers. In zwei Dimensionen wird daraus der Fünf-Punkte-Stern
+            für $\Delta u$, und die Poisson-Gleichung zu einem großen linearen
+            Gleichungssystem. Bei zeitabhängigen Gleichungen kommt eine
+            Bedingung an den Zeitschritt hinzu, sonst wachsen Rundungsfehler
+            exponentiell (<a href="pdgl-wellen.html#numerik">Courant-Bedingung</a>).
+            Auch das ist eine Form von „gut gestellt“: Das diskrete Problem muss
+            stabil sein.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"T": "Temperatur der Luft", "κ": "Adiabatenexponent", "R_s": "spezifische Gaskonstante der Luft", "H": "Flughöhe", "c_yy": "Koeffizient vor φ_yy", "a": "Koeffizient vor φ_xx", "t": "Zeit zwischen Überflug und Knall"}'>
+            <h3>Beispiel 1: Überschallflug und Machlinien</h3>
+            <p>Ein Flugzeug fliegt in $10\,\mathrm{km}$ Höhe mit $M = 1{,}5$.
+              Die Luft dort hat $T = 223\,\mathrm K$, also
+              $c = \sqrt{\kappa R_\text{s}T} = 299{,}3\,\mathrm{m/s}$
+              ($\kappa = 1{,}4$, $R_\text{s} = 287\,\mathrm{J/(kg\,K)}$). Für das
+              Störpotential gilt im Bezugssystem des Flugzeugs (stationäre Strömung)
+              $(1 - M^2)\varphi_{xx} + \varphi_{yy} = 0$.</p>
+            <p><strong>Gegeben:</strong> $M$, $c$, Flughöhe $H = 10\,\mathrm{km}$.
+              <strong>Gesucht:</strong> Typ der Gleichung bei $M = 1{,}5$ und
+              bei $M = 0{,}8$, Neigung der Charakteristiken, Zeit zwischen
+              Überflug und Knall am Boden (Luft als homogen genähert).</p>
+            <ol>
+              <li>Koeffizienten: $a = 1 - M^2$, $b = 0$, $c_{yy} = 1$. Damit
+                $b^2 - a\,c_{yy} = M^2 - 1$. Für $M = 1{,}5$ ist das
+                $1{,}25 \gt 0$: hyperbolisch. Für $M = 0{,}8$ ist es
+                $-0{,}36 \lt 0$: elliptisch.</li>
+              <li>Charakteristiken $y(x)$ aus
+                $a\,y'^2 - 2b\,y' + c_{yy} = 0$:
+                $$ \begin{gathered} y'^2 = \frac{1}{M^2 - 1}, \\ y' = \pm\frac{1}{\sqrt{M^2 - 1}} = \pm 0{,}894 . \end{gathered} $$</li>
+              <li>Winkel zur Flugrichtung: $\tan\mu = 1/\sqrt{M^2 - 1}$, also
+                $\sin\mu = 1/M$ und $\mu = 41{,}8^\circ$. Das ist der halbe
+                Öffnungswinkel des Machkegels.</li>
+              <li>Die Machlinie vom Flugzeug zum Boden trifft diesen
+                $H/\tan\mu = H\sqrt{M^2 - 1} = 11{,}2\,\mathrm{km}$ hinter dem
+                Punkt unter dem Flugzeug.</li>
+              <li>Fluggeschwindigkeit $v = Mc = 449\,\mathrm{m/s}$. Der Knall
+                kommt also
+                $$ t = \frac{H\sqrt{M^2 - 1}}{v} = \frac{11{,}2\,\mathrm{km}}{449\,\mathrm{m/s}} = 24{,}9\,\mathrm s $$
+                nach dem Überflug an.</li>
+            </ol>
+            <p>Einheitencheck: $\sqrt{\mathrm{J/(kg\,K)}\cdot\mathrm K} = \sqrt{\mathrm{m^2/s^2}} = \mathrm{m/s}$;
+              $\mathrm m/(\mathrm{m/s}) = \mathrm s$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Bei Überschall gibt
+              es zwei reelle Scharen von Charakteristiken, längs derer sich
+              Störungen ausbreiten; außerhalb des Kegels merkt man vom Flugzeug
+              nichts. Bei $M = 0{,}8$ gibt es keine reellen Charakteristiken, die
+              Störung ist überall sofort zu spüren, wie beim Potential. Eine
+              knappe halbe Minute Verzögerung passt zur Erfahrung, dass man
+              Überschallflugzeuge erst hört, wenn sie schon weit weg sind. Weil
+              die Luft nach unten wärmer wird, krümmen sich die Machlinien in
+              Wirklichkeit etwas.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Wie schnell ein Kupferstab ausgleicht</h3>
+            <p>Ein Kupferstab der Länge $L = 0{,}50\,\mathrm m$ ist am Mantel
+              isoliert, seine Enden werden auf $20\,{}^\circ\mathrm{C}$ gehalten.
+              Die Abweichung von $20\,{}^\circ\mathrm{C}$ ist zu Beginn
+              $$ u(x, 0) = 30\,\mathrm K\cdot\sin\frac{\pi x}{L} + 10\,\mathrm K\cdot\sin\frac{3\pi x}{L} . $$
+              Temperaturleitfähigkeit $D = 1{,}11 \cdot 10^{-4}\,\mathrm{m^2/s}$.</p>
+            <p><strong>Gegeben:</strong> $L$, $D$, $u(x, 0)$, Randwerte
+              $u(0, t) = u(L, t) = 0$.
+              <strong>Gesucht:</strong> $u(x, t)$, die Abklingzeiten beider
+              Anteile und die Amplituden nach $60\,\mathrm s$.</p>
+            <ol>
+              <li>Probe für eine Mode $u_k = \mathrm e^{-Dk^2t}\sin(kx)$:
+                $\partial_t u_k = -Dk^2u_k$ und
+                $D\,\partial_x^2u_k = D\cdot(-k^2)u_k$. Beide Seiten stimmen.
+                Mit $k = \pi/L$ und $k = 3\pi/L$ verschwindet sie bei $x = 0$ und
+                $x = L$, erfüllt also die Randbedingungen.</li>
+              <li>Superposition:
+                $$ \begin{aligned} u(x, t) &= 30\,\mathrm K\,\mathrm e^{-t/\tau_1}\sin\frac{\pi x}{L} \\ &\quad + 10\,\mathrm K\,\mathrm e^{-t/\tau_3}\sin\frac{3\pi x}{L} \end{aligned} $$
+                mit $\tau_n = L^2/(n^2\pi^2D)$.</li>
+              <li>$\tau_1 = \dfrac{(0{,}50\,\mathrm m)^2}{\pi^2\cdot 1{,}11 \cdot 10^{-4}\,\mathrm{m^2/s}} = 228\,\mathrm s$,
+                $\tau_3 = \tau_1/9 = 25{,}4\,\mathrm s$.</li>
+              <li>Nach $60\,\mathrm s$:
+                $30\,\mathrm K\cdot\mathrm e^{-60/228} = 23{,}1\,\mathrm K$ und
+                $10\,\mathrm K\cdot\mathrm e^{-60/25{,}4} = 0{,}94\,\mathrm K$.</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm{m^2}/(\mathrm{m^2/s}) = \mathrm s$, die
+              Exponenten sind dimensionslos.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die feinere Mode
+              klingt neunmal schneller ab, weil die Krümmung mit $k^2$ wächst.
+              Nach einer Minute ist vom Anteil mit drei Halbwellen kaum etwas
+              übrig, das Profil ist fast ein reiner Sinusbogen. Das ist die
+              Glättung aus Abb. 1 in Zahlen. Ein Edelstahlstab
+              ($D \approx 4 \cdot 10^{-6}\,\mathrm{m^2/s}$) bräuchte für die
+              Grundmode $\tau_1 \approx 1{,}8\,\mathrm h$.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Ein Potential, das man nicht fortsetzen kann</h3>
+            <p>In einem ladungsfreien Gebiet ($y \gt 0$) misst jemand längs der
+              Linie $y = 0$ das Potential $\varphi = 0$ und die Feldkomponente
+              $-\varphi_y$. Die Messung der Feldkomponente hat einen kleinen,
+              welligen Fehler $\frac{1}{n}\sin(nx)$ (in passenden Einheiten).
+              Er soll das Potential bei $y = 1$ aus diesen Daten berechnen.</p>
+            <p><strong>Gegeben:</strong> $\varphi(x, 0) = 0$, Fehler der
+              Ableitung $\frac1n\sin(nx)$.
+              <strong>Gesucht:</strong> Wie groß wird der Fehler bei $y = 1$
+              für $n = 10$ und $n = 20$?</p>
+            <ol>
+              <li>Der Fehler selbst löst die Laplace-Gleichung mit diesen Daten;
+                nach Hadamards Beispiel ist er
+                $u_n(x, y) = \frac{1}{n^2}\sin(nx)\sinh(ny)$.</li>
+              <li>$n = 10$: Messfehler höchstens $0{,}1$, Fehler bei $y = 1$
+                $\sinh(10)/100 = 110$.</li>
+              <li>$n = 20$: Messfehler höchstens $0{,}05$, Fehler bei $y = 1$
+                $\sinh(20)/400 = 6{,}1 \cdot 10^5$.</li>
+            </ol>
+            <p>Einheitencheck: Alle Größen sind hier in denselben Einheiten
+              gemessen, $\sinh$ und $\sin$ haben dimensionslose Argumente.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Je kleiner und
+              feinwelliger der Messfehler, desto schlimmer seine Folgen. Das ist
+              kein Rechenfehler, sondern eine Eigenschaft elliptischer
+              Gleichungen: Daten auf einer offenen Linie legen die Lösung
+              nicht stabil fest. Stabil wird es erst mit Randwerten auf einem
+              geschlossenen Rand. Physikalisch: Aus dem Feld auf einer einzigen
+              Fläche lassen sich die Ladungen dahinter nur sehr unzuverlässig
+              erschließen.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Alle Funktionen sind so oft differenzierbar wie nötig. Indizes an
+            $u$ bedeuten partielle Ableitungen.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Bestimme Ordnung und Art (linear homogen, linear inhomogen,
+              semilinear, quasilinear, voll nichtlinear):</p>
+            <ol type="a">
+              <li>$u_t + u\,u_x = 0$</li>
+              <li>$u_{tt} - c^2u_{xx} = \sin(\omega t)$</li>
+              <li>$\mathrm i\hbar\,\psi_t = -\frac{\hbar^2}{2m}\psi_{xx} + V(x)\,\psi$</li>
+              <li>$S_x^2 + S_y^2 = N(x, y)^2$</li>
+              <li>$u_t + 6u\,u_x + u_{xxx} = 0$</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Die Ordnung ist die höchste vorkommende Ableitung. Für die Art schaust du dir zuerst nur die Ableitungen höchster Ordnung an: Stehen sie linear da, und hängen ihre Vorfaktoren nur von den Variablen oder auch von $u$ ab? Erst danach prüfst du die übrigen Terme und ob ein Term ganz ohne $u$ übrig bleibt.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Ordnung 1, quasilinear: Der Koeffizient $u$ vor der höchsten
+                  Ableitung $u_x$ hängt von $u$ ab (Burgers-Gleichung).</li>
+                <li>Ordnung 2, linear inhomogen.</li>
+                <li>Ordnung 2, linear homogen (Schrödingergleichung).</li>
+                <li>Ordnung 1, voll nichtlinear: Die höchsten Ableitungen
+                  stehen im Quadrat (Eikonalgleichung der Strahlenoptik).</li>
+                <li>Ordnung 3, semilinear: Der Hauptteil $u_{xxx}$ ist linear
+                  mit konstantem Koeffizienten, nichtlinear ist nur der Term
+                  erster Ordnung $u\,u_x$ (Korteweg-de-Vries-Gleichung für
+                  Flachwasserwellen).</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Bestimme den Typ:</p>
+            <ol type="a">
+              <li>$u_{xx} + 4u_{xy} + 3u_{yy} = 0$</li>
+              <li>$u_{xx} + 2u_{xy} + u_{yy} + u_x = 0$</li>
+              <li>$u_{xx} + u_{xy} + u_{yy} = 0$</li>
+              <li>$y\,u_{xx} + u_{yy} = 0$ (Tricomi-Gleichung)</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Lies $a$, $b$, $c$ aus $a\,u_{xx} + 2b\,u_{xy} + c\,u_{yy}$ ab; achte darauf, dass vor $u_{xy}$ der Faktor $2b$ steht. Dann entscheidet das Vorzeichen von $b^2 - ac$. Terme niedrigerer Ordnung spielen für den Typ keine Rolle. Bei (d) hängen die Koeffizienten vom Ort ab, also auch der Typ.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$a = 1$, $b = 2$, $c = 3$: $b^2 - ac = 1 \gt 0$,
+                  hyperbolisch.</li>
+                <li>$a = b = c = 1$: $b^2 - ac = 0$, parabolisch. Der Term
+                  $u_x$ ändert am Typ nichts.</li>
+                <li>$b = \tfrac12$: $b^2 - ac = \tfrac14 - 1 \lt 0$,
+                  elliptisch.</li>
+                <li>$a = y$, $b = 0$, $c = 1$: $b^2 - ac = -y$. Elliptisch für
+                  $y \gt 0$, hyperbolisch für $y \lt 0$, parabolisch auf der
+                  Linie $y = 0$. Sie ist das einfachste Modell für den Übergang
+                  von Unter- zu Überschall.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"T": "Temperatur", "T_0": "Temperatur am linken Ende", "T_U": "Lufttemperatur", "B": "Steigung des Profils", "Bi": "Biot-Zahl hL/λ"}'>
+            <h3>Aufgabe 3: Ein Aluminiumstab zwischen Topf und Luft
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Ein Aluminiumstab ($\lambda = 237\,\mathrm{W/(m\,K)}$,
+              $L = 0{,}20\,\mathrm m$) ist am Mantel isoliert. Sein linkes Ende
+              steckt in kochendem Wasser ($T_0 = 100\,{}^\circ\mathrm{C}$), sein
+              rechtes gibt Wärme an Luft mit $T_U = 20\,{}^\circ\mathrm{C}$ ab
+              ($h = 25\,\mathrm{W/(m^2\,K)}$).</p>
+            <ol type="a">
+              <li>Formuliere die Randbedingungen und nenne ihren Typ.</li>
+              <li>Bestimme das stationäre Profil $T(x)$ und die Temperatur am
+                rechten Ende.</li>
+              <li>Was ändert sich, wenn das rechte Ende isoliert ist?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a): Am rechten Ende muss der Wärmestrom, der im Stab ankommt, gleich dem Strom an die Luft sein, und der ist proportional zur Temperaturdifferenz zur Luft. Für (b): Stationär und ohne Verluste am Mantel bleibt vom Profil nur eine sehr einfache Funktion übrig; ihre zwei Konstanten legen die Randbedingungen fest. Für (c): Welche Steigung hat das Profil an einem isolierten Ende?</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Links Dirichlet: $T(0) = T_0$. Rechts Robin:
+                  $-\lambda\,T'(L) = h\,\bigl(T(L) - T_U\bigr)$ (der Wärmestrom in
+                  $+x$-Richtung ist $-\lambda T'$).</li>
+                <li>Stationär heißt $T_t = 0$, also $T'' = 0$ und
+                  $T = T_0 + Bx$. Einsetzen:
+                  $-\lambda B = h\,(T_0 - T_U + BL)$, also
+                  $$ B = -\frac{h\,(T_0 - T_U)}{\lambda\,(1 + \mathrm{Bi})}, \qquad \mathrm{Bi} = \frac{hL}{\lambda} = 0{,}021 . $$
+                  Zahlen: $B = -8{,}26\,\mathrm{K/m}$ und
+                  $T(L) = 100\,{}^\circ\mathrm{C} - 1{,}65\,\mathrm K = 98{,}3\,{}^\circ\mathrm{C}$.
+                  Weil die Biot-Zahl klein ist, leitet der Stab viel besser, als
+                  die Luft abnimmt; fast der ganze Temperaturabfall liegt
+                  zwischen Stabende und Luft.</li>
+                <li>Dann ist rechts Neumann, $T'(L) = 0$, und das stationäre
+                  Profil ist konstant $100\,{}^\circ\mathrm{C}$. Ein echter Stab
+                  verliert zusätzlich Wärme über den Mantel; dann ist das Modell
+                  nicht mehr eindimensional.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4: Die Wellengleichung in Charakteristiken
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Gegeben ist $u_{tt} - c^2u_{xx} = 0$ mit $c \gt 0$.</p>
+            <ol type="a">
+              <li>Zeige, dass die Gleichung hyperbolisch ist, und bestimme die
+                Charakteristiken.</li>
+              <li>Schreibe sie in den Koordinaten $\xi = x - ct$,
+                $\eta = x + ct$.</li>
+              <li>Folgere die allgemeine Lösung.</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a): $t$ übernimmt die Rolle von $y$. Vorsicht beim Ablesen: Der Koeffizient vor $u_{tt}$ heißt in der Typformel auch $c$, ist aber nicht die Geschwindigkeit $c$. Für (b): Kettenregel, $u_x = u_\xi + u_\eta$ und entsprechend für $u_t$; dann ein zweites Mal ableiten. Für (c): Integriere die neue Gleichung nacheinander nach beiden Variablen, die Integrationskonstanten werden dabei zu Funktionen.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Mit $(x, t)$ als Variablen: $a = -c^2$, $b = 0$, Koeffizient
+                  von $u_{tt}$ gleich $1$, also $b^2 - a\cdot 1 = c^2 \gt 0$.
+                  Charakteristiken $t(x)$: $-c^2\,t'^2 + 1 = 0$, also
+                  $t' = \pm 1/c$, die Geraden $x \mp ct = \text{konst}$.</li>
+                <li>$u(x, t) = w(\xi, \eta)$: $u_x = w_\xi + w_\eta$,
+                  $u_t = c\,(w_\eta - w_\xi)$, also
+                  $u_{xx} = w_{\xi\xi} + 2w_{\xi\eta} + w_{\eta\eta}$ und
+                  $u_{tt} = c^2\,(w_{\xi\xi} - 2w_{\xi\eta} + w_{\eta\eta})$.
+                  Damit $u_{tt} - c^2u_{xx} = -4c^2\,w_{\xi\eta} = 0$.</li>
+                <li>$w_{\xi\eta} = 0$ heißt: $w_\xi$ hängt nicht von $\eta$ ab,
+                  $w_\xi = F'(\xi)$. Integrieren gibt
+                  $w = F(\xi) + G(\eta)$, also
+                  $u = F(x - ct) + G(x + ct)$: eine nach rechts und eine nach
+                  links laufende Form (<a href="pdgl-wellen.html#dalembert">Formel
+                  von d'Alembert</a>).</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5: Zurück in die Vergangenheit rechnen
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Auf $0 \lt x \lt \pi$ mit $u(0, t) = u(\pi, t) = 0$ gelte
+              $u_t = u_{xx}$ (dimensionslos). Zur Zeit $t = 0$ wird das Profil
+              $u(x, 0) = \frac1n\sin(nx)$ gemessen.</p>
+            <ol type="a">
+              <li>Bestimme die Lösung für $t \gt 0$ und für $t \lt 0$.</li>
+              <li>Wie groß ist das Profil bei $t = -0{,}1$ für $n = 10$?</li>
+              <li>Warum ist das Rückwärtsproblem schlecht gestellt, das
+                Vorwärtsproblem aber nicht?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a): Setze $u = A(t)\sin(nx)$ an, die Sinusform erfüllt die Randbedingungen und behält ihre Gestalt; übrig bleibt eine gewöhnliche Gleichung für $A(t)$, die auch für $t \lt 0$ gilt. Für (c): Vergleiche, wie die Größe des gemessenen Profils und die des Profils bei $t \lt 0$ von $n$ abhängen, wenn $n$ groß wird.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$u(x, t) = \frac1n\,\mathrm e^{-n^2t}\sin(nx)$ für alle $t$
+                  (Probe wie in Beispiel 2).</li>
+                <li>$\frac{1}{10}\,\mathrm e^{100\cdot 0{,}1} = \mathrm e^{10}/10 = 2{,}2 \cdot 10^3$.</li>
+                <li>Rückwärts wird jede Mode mit $\mathrm e^{n^2|t|}$ verstärkt;
+                  beliebig kleine Daten (große $n$) erzeugen beliebig große
+                  Lösungen, Bedingung (c) verletzt. Für die meisten Daten gibt es
+                  sogar gar keine Lösung, weil die Reihe
+                  $\sum b_n\mathrm e^{n^2|t|}\sin(nx)$ nicht konvergiert
+                  (Bedingung a). Vorwärts wird jede Mode gedämpft: Aus
+                  $|u(x, 0)| \le \varepsilon$ folgt
+                  $|u(x, t)| \le \varepsilon$ für alle $t \gt 0$
+                  (Maximumprinzip). Physikalisch: Wärmeleitung vergisst feine
+                  Einzelheiten, und Vergessenes lässt sich nicht
+                  zurückholen.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"g_0": "Randwert links", "g_L": "Randwert rechts", "u_1": "erste Lösung", "u_2": "zweite Lösung", "β": "Koeffizient der Robin-Bedingung"}'>
+            <h3>Aufgabe 6: Eindeutigkeit mit der Energiemethode
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Seien $u_1$, $u_2$ zwei Lösungen von $u_t = D\,u_{xx}$ auf
+              $0 \lt x \lt L$, $t \gt 0$, mit denselben Randwerten
+              $u(0, t) = g_0(t)$, $u(L, t) = g_L(t)$. Setze $w = u_1 - u_2$ und
+              $E(t) = \frac12\int_0^L w(x, t)^2\,\mathrm dx$.</p>
+            <ol type="a">
+              <li>Zeige $E'(t) = -D\int_0^L w_x^2\,\mathrm dx \le 0$.</li>
+              <li>Folgere: Bei gleichen Anfangswerten ist $u_1 = u_2$.</li>
+              <li>Folgere stetige Abhängigkeit:
+                $\|u_1(\cdot, t) - u_2(\cdot, t)\| \le \|u_1(\cdot, 0) - u_2(\cdot, 0)\|$
+                in der Norm $\|f\| = \bigl(\int_0^L f^2\,\mathrm dx\bigr)^{1/2}$.</li>
+              <li>Wo bricht das Argument für $u_t = -D\,u_{xx}$ zusammen?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a): Leite $E$ unter dem Integral nach $t$ ab, ersetze $w_t$ mit der Gleichung und integriere partiell; am Rand ist $w$ null. Für (b): Welche Eigenschaften von $E(t)$ folgen aus dem Vorzeichen von $E'$ und aus der Definition von $E$, und was bedeutet das bei gleichen Anfangswerten? Für (c): Wie hängt $E$ mit der Norm von $w$ zusammen? Für (d): Welches Vorzeichen steht jetzt in (a) vor dem Integral?</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$w$ löst die Gleichung mit Randwerten $0$.
+                  $E' = \int_0^L w\,w_t\,\mathrm dx = D\int_0^L w\,w_{xx}\,\mathrm dx$.
+                  Partielle Integration:
+                  $D\,[w\,w_x]_0^L - D\int_0^L w_x^2\,\mathrm dx$, und der
+                  Randterm ist null, weil $w(0) = w(L) = 0$.</li>
+                <li>$E(0) = 0$, $E \ge 0$ und $E$ fällt, also $E(t) = 0$ für alle
+                  $t$. Weil $w$ stetig ist, folgt $w = 0$.</li>
+                <li>$\|w(\cdot, t)\| = \sqrt{2E(t)} \le \sqrt{2E(0)} = \|w(\cdot, 0)\|$.</li>
+                <li>Dann ist $E' = +D\int w_x^2 \ge 0$: Die Abweichung darf
+                  wachsen, und nichts begrenzt ihr Wachstum (Aufgabe 5). Die
+                  Eindeutigkeit gilt sogar dort noch (für das Rückwärtsproblem
+                  zeigt man sie mit einem feineren Argument), die stetige
+                  Abhängigkeit nicht. Dieselbe Rechnung mit Neumann-
+                  oder Robin-Rändern (mit $\beta \ge 0$) geht genauso.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

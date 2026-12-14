@@ -243,7 +243,9 @@
       Object.keys(gruppen).forEach(function (c) {
         var sichtbar = gruppen[c].eintraege.some(function (e) { return !e.el.hidden; });
         gruppen[c].el.hidden = !sichtbar;
-        abcLinks[c].classList.toggle("leer", !sichtbar);
+        /* Begriffe, die mit einer Ziffer beginnen („21-cm-Linie“), stehen
+           in der Gruppe „#“, die keinen Buchstaben im ABC hat */
+        if (abcLinks[c]) abcLinks[c].classList.toggle("leer", !sichtbar);
       });
       zeilen.forEach(function (r) {
         var ja = !q || (zq && (r.x.z === zq || r.x.z.indexOf(zq + "_") === 0)) ||

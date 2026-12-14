@@ -187,7 +187,7 @@
       kopf.append(nr(nummer), el("span", "skript-kapitel-name", kap.name));
       if (kap.art === "theorie") {
         var notiz = el("span", "skript-art", "Theorie");
-        notiz.title = "Stoff aus der Theorie-Vorlesung";
+        notiz.title = "Stoff der theoretischen Physik";
         kopf.append(notiz);
       }
       kopf.append(el("span", "skript-punkte"), el("span", "skript-zahl", String(kap.themen.length)));
@@ -342,7 +342,7 @@
       seitenartElement(zweig));
     ziel.append(krume, kopf);
     var hinweis = el("p", "bereich-hinweis", (theorie
-      ? "Kapitel mit der Notiz „Theorie“ gibt es nur in der Theorie-Vorlesung. " : "") +
+      ? "Kapitel mit der Notiz „Theorie“ gehören zur theoretischen Physik. " : "") +
       "Als „geplant“ markierte Themen kommen nach und nach dazu.");
 
     if (gebiete.length > 1) {
@@ -429,7 +429,7 @@
       var kt = el("h4", "kapitel-titel", kap.name);
       if (kap.art === "theorie") {
         var notiz = el("span", "kapitel-art", "Theorie");
-        notiz.title = "Stoff aus der Theorie-Vorlesung";
+        notiz.title = "Stoff der theoretischen Physik";
         kt.append(notiz);
       }
       gruppe.append(kt);

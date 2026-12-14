@@ -1521,8 +1521,7 @@
             var t = e.treffer[0]; return t && t.fern && t.r > 5.5;
           }, o);
           if (p) { var q = zuPx(p[0], p[1]); setzeSchild(SCH.rueck, q[0], q[1]); }
-          /* die Unterseite liegt hinter dem durchscheinenden Außenrand der
-             vorderen Scheibe: darum auch den zweiten Treffer prüfen */
+          
           p = suche(kam, aspekt, [0, -nS * 0.6], [0, -0.98], 90, function (e) {
             return e.treffer.some(function (t) { return t.fern && t.oben !== (Z.hoehe > 0) && t.r > 4.5; });
           }, { scheibe: true, max: 2 });

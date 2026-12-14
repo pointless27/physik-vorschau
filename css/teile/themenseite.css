@@ -202,6 +202,7 @@
    Achtung: Die Maske schneidet alles ab, was über den Kasten hinausragt
    (Formel-Tooltips hängen am body, sind also nicht betroffen). */
 .merkkasten,
+.merkkasten + .verstaendnis,
 .alltag,
 .formel-blick {
   --riss-oben: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 10' preserveAspectRatio='none'%3E%3Cpath d='M0 6 3 4 7 7 11 3 14 5 19 2 23 6 26 4 31 7 34 3 39 5 42 2 47 6 50 5 54 8 58 3 62 5 66 2 70 6 73 4 78 7 81 4 85 6 90 2 93 5 98 3 101 7 106 4 109 6 113 2 117 5 121 3 125 7 129 4 133 6 137 3 141 5 144 6 144 10 0 10Z' fill='%23000'/%3E%3C/svg%3E");
@@ -314,6 +315,60 @@
    (Klasse setzt js/seite.js, „Lange Formeln einpassen“) */
 .formel-zeile.gestapelt { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
 
+/* Ruhigeres Bild (2026-12-13, Wunsch des Betreibers: „zu viele Designs auf
+   einer Seite“). Nur noch EIN Kasten aus gerissenem Papier, der
+   Merkkasten am Ende. „Als Formel“ und „Aus dem Alltag“ bleiben an ihrer
+   Stelle im Text, aber ohne Risskante: Variante B (Wahl des Betreibers
+   2026-12-13) mit leichter Tönung (Alltag lila, Formel grau), runden
+   Ecken, ohne Linie links. Vor „Als Formel“ ein kleines kursives ƒ; beim
+   Alltag bewusst KEIN Zeichen (kein Emoji, Wunsch des Betreibers).
+   Die Verständnisfragen hängen unten am Merkkasten, beide zusammen sind
+   ein Abschluss-Block mit einer gemeinsamen Risskante. */
+.alltag,
+.formel-blick {
+  -webkit-mask: none;
+          mask: none;
+  border-radius: var(--radius-m);
+  padding: 1rem 1.3rem;
+  margin: 1.8rem 0;
+}
+.alltag { background: color-mix(in srgb, var(--akzent-lila) 9%, transparent); }
+.formel-blick { background: color-mix(in srgb, var(--text) 5%, transparent); }
+.formel-blick .titel::before {
+  content: "ƒ";
+  font-family: var(--schrift-text);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-right: 0.4em;
+}
+.formel-blick .formel-zeile:first-of-type { padding-top: 0.35rem; }
+.formel-blick > :last-child { padding-bottom: 0; }
+
+.merkkasten:has(+ .verstaendnis) {
+  margin-bottom: 0;
+  padding-bottom: 1.1rem;
+  -webkit-mask: var(--riss-oben) top left / 16rem 0.9rem repeat-x,
+                linear-gradient(#000 0 0) bottom / 100% calc(100% - 0.875rem) no-repeat;
+          mask: var(--riss-oben) top left / 16rem 0.9rem repeat-x,
+                linear-gradient(#000 0 0) bottom / 100% calc(100% - 0.875rem) no-repeat;
+}
+.merkkasten + .verstaendnis {
+  background: color-mix(in srgb, var(--akzent) 5%, var(--flaeche));
+  margin-top: 0;
+  padding-top: 0;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 0.875rem) no-repeat,
+                var(--riss-unten) bottom left / 19rem 0.9rem repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - 0.875rem) no-repeat,
+                var(--riss-unten) bottom left / 19rem 0.9rem repeat-x;
+}
+.merkkasten + .verstaendnis > .titel {
+  padding-top: 1.1rem;
+  border-top: 1px dashed color-mix(in srgb, var(--akzent) 35%, transparent);
+}
+.merkkasten + .verstaendnis details.frage:last-child { padding-bottom: 0; }
+
 /* Kurze Formel im Fließtext nicht umbrechen („$Q = [a,b]$“ bleibt eine Zeile;
    Klasse setzt js/seite.js „Lange Formeln einpassen“, seit 2026-12-11) */
 .thema .katex.am-stueck { white-space: nowrap; }
@@ -399,6 +454,89 @@ details.loesung summary::before {
 }
 details.loesung[open] summary::before { transform: rotate(90deg); }
 details.loesung[open] summary { margin-bottom: 0.75rem; }
+
+/* Tipp vor der Lösung (2026-12-13): <details class="tipp"> direkt vor
+   <details class="loesung">. Lila wie alle kleinen Hinweise; die
+   gestrichelte Trennlinie wandert vom Lösungs- auf den Tipp-Knopf, damit
+   beide als ein Block unter dem Aufgabentext stehen. */
+details.tipp {
+  margin-top: 1.1rem;
+  border-top: 1px dashed var(--rand-stark);
+  padding-top: 0.9rem;
+}
+details.tipp + details.loesung { margin-top: 0.55rem; border-top: none; padding-top: 0; }
+details.tipp summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--akzent-lila);
+  list-style: none;
+  user-select: none;
+}
+details.tipp summary::-webkit-details-marker { display: none; }
+details.tipp summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+details.tipp[open] summary::before { transform: rotate(90deg); }
+details.tipp[open] summary { margin-bottom: 0.5rem; }
+details.tipp > :not(summary) {
+  margin-left: 0.2rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid color-mix(in srgb, var(--akzent-lila) 55%, transparent);
+}
+details.tipp > :last-child { margin-bottom: 0; }
+
+/* Verständnisfragen am Ende des Reiters „Verstehen“ (2026-12-13):
+   <div class="verstaendnis"> mit Titel und zwei bis drei
+   <details class="frage">; die Frage steht im <summary>, die Antwort
+   klappt darunter auf. Flach: dünner Rahmen, Fragen durch gestrichelte
+   Linien getrennt, keine Risskante (die gehört den Merk-Kästen). */
+.verstaendnis {
+  margin: 2rem 0 0.5rem;
+  padding: 1.1rem 1.3rem 0.4rem;
+  border: 1px solid var(--rand);
+  border-left: 3px solid var(--akzent);
+  border-radius: var(--radius-m);
+  background: var(--flaeche);
+}
+.verstaendnis .titel {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--akzent);
+}
+.verstaendnis .verstaendnis-hinweis {
+  margin: 0.25rem 0 0.4rem;
+  font-size: 0.9rem;
+  color: var(--text-schwach);
+}
+details.frage { border-top: 1px dashed var(--rand-stark); padding: 0.75rem 0; }
+.verstaendnis-hinweis + details.frage { border-top: none; }
+details.frage summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+details.frage summary::-webkit-details-marker { display: none; }
+details.frage summary::before {
+  content: "▸";
+  flex: none;
+  color: var(--akzent);
+  transition: transform 0.2s ease;
+}
+details.frage[open] summary::before { transform: rotate(90deg); }
+details.frage summary:hover { color: var(--akzent); }
+details.frage > :not(summary) { margin: 0.6rem 0 0 1.25rem; }
+details.frage > :last-child { margin-bottom: 0; }
 
 /* Rechenkasten auf Erklärseiten (Zweig „Entdecken“): zugeklappt, für
    Neugierige – der Text drumherum muss ohne ihn verständlich sein */
@@ -891,7 +1029,7 @@ h3:hover > .abschnitt-link,
   }
   .tabs > section.tab + section.tab { break-before: page; }
   h2, h3 { break-after: avoid; }
-  .beispiel, .aufgabe, figure, .merkkasten, .formel-blick { break-inside: avoid; box-shadow: none; }
+  .beispiel, .aufgabe, figure, .merkkasten, .formel-blick, details.frage { break-inside: avoid; box-shadow: none; }
   .aufgabe.ist-geloest { border-left-width: 1px; padding-left: 1.5rem; }
   .katex-display { overflow: visible; }
   figure.interaktiv { border: 1px dashed var(--rand-stark); padding: 0.6rem 0.9rem; }

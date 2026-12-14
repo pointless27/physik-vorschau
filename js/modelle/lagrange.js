@@ -18,15 +18,7 @@
       regler = I.regler, knopf = I.knopf, werteLeiste = I.werteLeiste,
       abspieler = I.abspieler, geruest = I.geruest, aufKreis = I.aufKreis;
 
-  /* =======================================================================
-     MODELL: WIRKUNGS-LABOR – Hamiltonsches Prinzip                (lagrange)
-     Ball (m = 1 kg) senkrecht hochgeworfen, z(0) = z(T) = 0 mit T = 2 s.
-     Echte Bahn z(t) = ½ g t (T − t). Probebahn = echte Bahn + η(t) mit
-       η(t) = a1·sin(πt/T) + a2·sin(2πt/T),  η(0) = η(T) = 0.
-     Wirkung S = ∫ (½ m ż² − m g z) dt, hier numerisch (Simpson). Weil V
-     linear in z ist, gilt exakt S[Probe] − S[echt] = ½ m ∫ η̇² dt
-       = m π² (a1² + 4 a2²) / (4T)  ≥ 0  (Kontrolle im Prüfskript).
-     ======================================================================= */
+  
   function wirkungslabor(fig) {
     var T = 2, M = 1, ZMAX = 8;
     var z = { a1: 1.5, a2: 0, f: 0.5 };

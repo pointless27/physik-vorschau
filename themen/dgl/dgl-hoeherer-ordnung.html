@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lineare Differentialgleichungen höherer Ordnung</title>
+  <meta name="description" content="Lineare Differentialgleichungen n-ter Ordnung: Umschreiben als System, Exponentialansatz und charakteristisches Polynom, mehrfache und komplexe Nullstellen, gedämpfter Oszillator, Variation der Konstanten, Ansatz vom Typ der rechten Seite, Resonanz und Euler-Gleichung.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/dgl-hoeherer-ordnung.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "t": "Zeit",
+    "y": "gesuchte Funktion (z. B. Auslenkung)",
+    "y_h": "Lösung der homogenen Gleichung",
+    "y_p": "partikuläre Lösung (eine Lösung mit Antrieb)",
+    "y_1": "erste Lösung des Fundamentalsystems",
+    "y_2": "zweite Lösung des Fundamentalsystems",
+    "y_n": "n-te Lösung des Fundamentalsystems",
+    "n": "Ordnung der Gleichung",
+    "a_0": "Koeffizient vor y",
+    "a_1": "Koeffizient vor y′",
+    "a_j": "Koeffizient vor der j-ten Ableitung",
+    "a_n−1": "Koeffizient vor der (n−1)-ten Ableitung",
+    "a": "Koeffizient der Euler-Gleichung",
+    "b": "Dämpfungskonstante bzw. Koeffizient",
+    "m": "Masse",
+    "k": "Federkonstante",
+    "F": "äußere Kraft",
+    "f": "Antrieb (rechte Seite)",
+    "λ": "Nullstelle des charakteristischen Polynoms (Exponent im Ansatz)",
+    "λ_1": "erste Nullstelle",
+    "N": "Zahl der Massenpunkte",
+    "λ_i": "i-te Nullstelle",
+    "P": "charakteristisches Polynom",
+    "Q": "Restpolynom bzw. Polynom im Ansatz",
+    "R": "Polynom mit R(0) ≠ 0",
+    "D": "Ableitungsoperator d/dt",
+    "e": "Eulersche Zahl",
+    "i": "imaginäre Einheit",
+    "j": "Index bzw. Exponent",
+    "r": "Vielfachheit einer Nullstelle",
+    "r_i": "Vielfachheit der i-ten Nullstelle",
+    "q": "Polynom im Antrieb",
+    "u": "Hilfsfunktion",
+    "v": "Zustandsvektor (y, y′, …)",
+    "v_1": "Hilfsfunktion der Reduktion",
+    "A": "Begleitmatrix bzw. Amplitude",
+    "E": "Einheitsmatrix",
+    "α": "Realteil einer Nullstelle",
+    "β": "Imaginärteil einer Nullstelle",
+    "γ": "Abklingkonstante b/(2m)",
+    "ω": "Kreisfrequenz des Antriebs",
+    "ω_0": "Eigenkreisfrequenz ohne Dämpfung",
+    "ω_d": "Kreisfrequenz der gedämpften Schwingung",
+    "ω_Res": "Kreisfrequenz der Amplitudenresonanz",
+    "ζ": "Dämpfungsgrad γ/ω₀",
+    "K": "Amplitude des Antriebs (pro Masse)",
+    "μ": "Exponent im Antrieb",
+    "w": "Wronski-Determinante",
+    "W": "Wronski-Matrix",
+    "c": "Konstante",
+    "c_1": "erste Konstante",
+    "c_2": "zweite Konstante",
+    "c_j": "j-te Konstante",
+    "s": "Integrationsvariable bzw. neue Variable ln t",
+    "g": "Impulsantwort (Greensche Funktion)",
+    "p": "Exponent im Ansatz tᵖ",
+    "φ": "Phase",
+    "π": "Kreiszahl",
+    "I": "Zeitintervall",
+    "t_0": "Anfangszeit"
+  }
+  </script>
+</head>
+<body data-thema="dgl-hoeherer-ordnung">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Lineare Differentialgleichungen höherer Ordnung</h1>
+        <p class="untertitel">Newtons Gesetz enthält die zweite Ableitung,
+          Biegebalken die vierte. Mit konstanten Koeffizienten verwandelt ein
+          einziger Ansatz jede solche Gleichung in ein Polynom, und dessen
+          Nullstellen erzählen, wie das System schwingt, kriecht oder
+          aufschaukelt.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Ein Auto fährt über eine Bodenwelle. Die Karosserie sitzt auf
+            Federn, und jede Feder hat einen Stoßdämpfer neben sich. Die Feder
+            drückt mit einer Kraft zurück, die mit der Einfederung $y$ wächst,
+            der Dämpfer bremst umso stärker, je schneller sich die Karosserie
+            bewegt. Newtons Gesetz sagt, wie sich daraus die Beschleunigung
+            ergibt:
+            $$ m\ddot y = -k y - b\dot y + F(t) . $$
+            In dieser Gleichung steht die <em>zweite</em> Ableitung, weil
+            Kräfte Beschleunigungen machen und die Beschleunigung die Ableitung
+            der Geschwindigkeit ist. Mit den Methoden für Gleichungen erster
+            Ordnung kommst du hier nicht weit. Die Gleichung ist aber linear,
+            und ihre Koeffizienten $m$, $k$, $b$ hängen nicht von der Zeit ab.
+            Für genau diese Sorte Gleichung gibt es ein Verfahren, das immer
+            funktioniert.</p>
+
+          <h2 id="anfangswerte">Zwei Anfangswerte statt einem</h2>
+
+          <p>Wie sich die Karosserie bewegt, hängt davon ab, wo sie startet und
+            wie schnell. Ort und Geschwindigkeit zusammen legen die Zukunft fest,
+            einer allein reicht nicht. Allgemein braucht eine Gleichung $n$-ter
+            Ordnung $n$ Startwerte: die Funktion selbst und ihre ersten $n - 1$
+            Ableitungen. Der Grund ist schlicht. Fasst man Ort und
+            Geschwindigkeit zu einem Zustand zusammen, wird aus der einen
+            Gleichung zweiter Ordnung ein
+            <a href="lineare-systeme.html">System</a> aus zwei Gleichungen
+            erster Ordnung. Alles, was für Systeme gilt, gilt damit auch hier:
+            Die Lösung existiert, sie ist eindeutig, und die Lösungen ohne
+            Antrieb bilden einen Raum der Dimension $n$. Hat man $n$
+            unabhängige Lösungen gefunden, hat man alle.</p>
+
+          <h2 id="ansatz-exp">Der Exponentialansatz</h2>
+
+          <p>Welche Funktion hat eine Ableitung, die so aussieht wie sie selbst?
+            Die Exponentialfunktion: Leitest du $\mathrm e^{\lambda t}$ ab, kommt
+            nur der Faktor $\lambda$ heraus, bei jeder weiteren Ableitung noch
+            einmal. Setzt du sie in die Gleichung ein, bleibt
+            $\mathrm e^{\lambda t}$ mal einem Polynom in $\lambda$ stehen. Die
+            Differentialgleichung ist zu einer Gleichung für eine Zahl
+            geworden.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ P(\lambda) = \lambda^n + a_{n-1}\lambda^{n-1} + \dots + a_1\lambda + a_0 = 0 $$
+              <p><strong>Charakteristisches Polynom.</strong> Jede Nullstelle
+                $\lambda$ liefert eine Lösung $\mathrm e^{\lambda t}$ der
+                Gleichung $y^{(n)} + a_{n-1}y^{(n-1)} + \dots + a_0 y = 0$.</p>
+            </div>
+          </div>
+
+          <p>Ein Polynom vom Grad $n$ hat $n$ Nullstellen, wenn man sie richtig
+            zählt, also genau so viele, wie man Lösungen braucht. Zwei Dinge
+            können dabei passieren. Eine Nullstelle kann komplex sein; dann
+            steckt in $\mathrm e^{\lambda t}$ ein Kosinus und ein Sinus, und die
+            Lösung schwingt. Und eine Nullstelle kann doppelt vorkommen; dann
+            fehlt eine Lösung, und an ihre Stelle tritt
+            $t\,\mathrm e^{\lambda t}$. Der Trick hat eine klare Grenze: Er
+            braucht konstante Koeffizienten. Hängen sie von der Variablen ab, wie in der
+            radialen Schrödingergleichung des Wasserstoffatoms, ist die
+            Exponentialfunktion keine Lösung mehr, und jede Gleichung braucht
+            ihre eigene Idee.</p>
+
+          <h2 id="nullstellen">Wo die Nullstellen liegen</h2>
+
+          <p>Beim gedämpften Oszillator hat das Polynom Grad zwei, die
+            Nullstellen sind mit der Mitternachtsformel sofort da. Ihr Realteil
+            sagt, wie schnell die Bewegung abklingt, ihr Imaginärteil, wie
+            schnell sie dabei schwingt. Bei schwacher Dämpfung sind sie komplex,
+            und die Karosserie wippt ein paarmal nach. Bei starker Dämpfung sind
+            beide reell und negativ, sie kriecht ohne Schwingung zurück, aber
+            langsam. Dazwischen liegt der aperiodische Grenzfall mit einer
+            doppelten Nullstelle: schnellstmöglich zur Ruhe, ohne
+            überzuschwingen.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \begin{gathered} \ddot y + 2\gamma\dot y + \omega_0^2 y = 0, \\ \lambda_{1,2} = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2} \end{gathered} $$
+              <p><strong>Gedämpfter Oszillator.</strong> Mit
+                $\gamma = b/(2m)$ und $\omega_0^2 = k/m$ entscheidet das
+                Vorzeichen unter der Wurzel zwischen Schwingen und Kriechen.</p>
+            </div>
+          </div>
+
+          <p>Im Modell kannst du die Dämpfung verändern und zusehen, wie die
+            beiden Nullstellen wandern und was die Lösung dabei tut.</p>
+
+          <figure class="interaktiv" data-modell="wurzelbild">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Links die zwei Nullstellen (rot) von
+              $\lambda^2 + 2\gamma\lambda + \omega_0^2$ in der komplexen Ebene,
+              rechts die Lösung mit $y(0) = 1$ und $\dot y(0) = 0$. Bei schwacher
+              Dämpfung wandern die Nullstellen auf dem gestrichelten Kreis nach
+              links, bei $\gamma = \omega_0$ treffen sie sich auf der reellen
+              Achse und laufen dann auseinander. Stelle eine negative Dämpfung
+              ein: Sobald die Nullstellen im getönten rechten Streifen liegen,
+              wächst die Schwingung.</figcaption>
+          </figure>
+
+          <h2 id="antrieb">Mit Antrieb</h2>
+
+          <p>Jetzt rollt das Auto über ein Waschbrett, und die Federung wird
+            periodisch angestoßen. Die Lösung setzt sich aus zwei Teilen
+            zusammen: aus irgendeiner Lösung mit Antrieb und aus einer Lösung
+            ohne Antrieb, die die Anfangswerte richtig macht. Der zweite Teil ist
+            das freie Nachschwingen, und mit Dämpfung stirbt er weg. Übrig bleibt
+            eine Bewegung im Takt des Antriebs. Sie zu finden ist oft leicht, denn
+            die Antwort hat meist dieselbe Gestalt wie der Antrieb: Auf einen
+            Kosinus antwortet das System mit einem verschobenen Kosinus derselben
+            Frequenz, auf ein Polynom mit einem Polynom.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ y = y_\text{h} + y_\text{p} $$
+              <p><strong>Lösung mit Antrieb.</strong> Alle Lösungen der
+                Gleichung mit Antrieb sind eine einzige Lösung $y_\text{p}$ plus
+                alle Lösungen $y_\text{h}$ der Gleichung ohne Antrieb.</p>
+            </div>
+          </div>
+
+          <p>Diese Faustregel versagt an genau einer Stelle: wenn der Antrieb selbst
+            schon eine freie Lösung ist. Das passiert, wenn du ein ungedämpftes
+            System genau mit seiner Eigenfrequenz anstößt. Jeder Stoß kommt dann
+            im richtigen Moment und legt etwas Energie dazu. Die Amplitude wächst
+            Schwingung für Schwingung um denselben Betrag, also linear mit der
+            Zeit, und in der Lösung taucht wieder ein Faktor $t$ auf. Das ist
+            <strong>Resonanz</strong>. Liegt die Antriebsfrequenz nur etwas
+            daneben, geraten Stoß und Schwingung nach einer Weile aus dem Takt,
+            und die Amplitude schwillt wieder ab (Abb. 1).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 222" role="img" aria-label="Zwei Diagramme der Auslenkung über der Zeit bis t gleich 63. Links bei 0,9-facher Eigenfrequenz schwillt die Schwingung bis etwa 10 an und wieder ab. Rechts bei genau der Eigenfrequenz wächst sie zwischen zwei gestrichelten Geraden linear bis über 30.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="107.6" y1="28" x2="107.6" y2="200"/>
+<text class="klein" x="107.6" y="216" text-anchor="middle">20</text>
+<line class="gitter" x1="169.2" y1="28" x2="169.2" y2="200"/>
+<text class="klein" x="169.2" y="216" text-anchor="middle">40</text>
+<line class="gitter" x1="230.8" y1="28" x2="230.8" y2="200"/>
+<text class="klein" x="230.8" y="216" text-anchor="middle">60</text>
+<line class="gitter" x1="46" y1="192.2" x2="240" y2="192.2"/>
+<text class="klein" x="39" y="196.2" text-anchor="end">−30</text>
+<line class="gitter" x1="46" y1="153.1" x2="240" y2="153.1"/>
+<text class="klein" x="39" y="157.1" text-anchor="end">−15</text>
+<line class="gitter" x1="46" y1="74.9" x2="240" y2="74.9"/>
+<text class="klein" x="39" y="78.9" text-anchor="end">15</text>
+<line class="gitter" x1="46" y1="35.8" x2="240" y2="35.8"/>
+<text class="klein" x="39" y="39.8" text-anchor="end">30</text>
+<polyline class="kurve blau" fill="none" points="46,114 48.1,113.5 51.3,111.6 53.5,111.5 55.1,112.6 56,113.7 60.2,120 61.4,120.8 62.7,120.7 63.5,120 64.9,117.7 69.9,104.7 70.8,103.4 72.1,102.9 73.2,103.9 74.5,106.6 79.6,125.6 80.9,128.4 82,129.1 82.9,128.4 83.4,127.5 84.7,123.6 89.8,99.3 91.1,96.1 91.8,95.4 92.2,95.4 93.5,97.3 94.8,101.9 99.9,130.9 101.1,134.6 101.7,135.5 102.3,135.7 103.6,133.6 105,127.7 110.1,94.9 111.3,90.9 111.8,90.1 112.5,89.9 113.3,90.9 113.8,92.4 115.5,100.7 118.9,126.5 120.2,134.3 121.5,139 122.4,140 123,139.6 123.9,137.5 125.2,131.2 130.3,93.2 131.7,87.8 132.7,86.9 133.6,88.2 134.9,93.3 140,132.3 141.4,139.3 142.6,141.4 143.4,140.9 144.6,137.3 146.4,126 150.2,95.6 151.5,89.3 152.4,87.2 152.8,86.9 153.9,88.1 155.2,93.3 160.3,131.2 161.6,137.5 162.1,138.9 163,140 164,139 165.4,133.6 170.5,97.6 171.8,92 173,89.9 173.7,90.1 174.2,90.9 175.5,95.5 180.6,128.3 181.9,133.6 182.4,134.8 183.2,135.7 183.9,135.4 184.3,134.8 185.6,130.9 190.7,101.9 192.1,97 193.3,95.4 194.1,95.7 195.3,98.1 197.1,105.3 200.9,124.1 202.2,127.7 203.5,129.1 204.6,128.4 205.9,125.6 210.6,107.8 211.9,104.5 213.4,102.9 214.7,103.4 215.6,104.7 220.3,117.1 221.6,119.5 222.8,120.7 224.1,120.8 225.3,120 230,113 232,111.5 234.2,111.6 237.4,113.5 238.4,113.9 240,114"/>
+<line class="achse" x1="46" y1="114" x2="256" y2="114" marker-end="url(#pfeil-abb1)"/>
+<line class="achse" x1="46" y1="200" x2="46" y2="16" marker-end="url(#pfeil-abb1)"/>
+<text class="klein" x="254" y="106" text-anchor="end">t</text>
+<text class="klein" x="54" y="24">y</text>
+<text class="klein" x="143" y="16" text-anchor="middle">ω = 0,9 ω₀</text>
+<line class="gitter" x1="361.6" y1="28" x2="361.6" y2="200"/>
+<text class="klein" x="361.6" y="216" text-anchor="middle">20</text>
+<line class="gitter" x1="423.2" y1="28" x2="423.2" y2="200"/>
+<text class="klein" x="423.2" y="216" text-anchor="middle">40</text>
+<line class="gitter" x1="484.8" y1="28" x2="484.8" y2="200"/>
+<text class="klein" x="484.8" y="216" text-anchor="middle">60</text>
+<line class="gitter" x1="300" y1="192.2" x2="494" y2="192.2"/>
+<line class="gitter" x1="300" y1="153.1" x2="494" y2="153.1"/>
+<line class="gitter" x1="300" y1="74.9" x2="494" y2="74.9"/>
+<line class="gitter" x1="300" y1="35.8" x2="494" y2="35.8"/>
+<polyline class="hilfslinie" fill="none" points="300,114 348.5,93.5 397,73 445.5,52.4 494,31.9"/>
+<polyline class="hilfslinie" fill="none" points="300,114 348.5,134.5 397,155 445.5,175.6 494,196.1"/>
+<polyline class="kurve blau" fill="none" points="300,114 302.1,113.5 305.4,111.7 307,111.7 309.1,113.2 312.5,118.3 313.8,119.7 314.9,120.3 315.9,120.1 317.1,118.9 318,117.3 322.6,105.6 323.9,103.9 325.1,103.8 326.3,105.3 327.7,109 331.9,125 333.2,127.8 334.3,128.4 335.6,126.8 336.9,122.8 341.6,99.6 342.9,96.2 343.8,95.5 344.4,95.9 345.3,97.8 346.6,103.1 351.3,131.9 352.6,135.9 353,136.4 353.7,136.5 355,133.6 356.3,127 361,92.6 362.3,88 363.2,87.4 363.8,88.1 364.7,91.1 366,98.9 370.7,138.9 372,144.1 372.8,144.7 373.5,143.8 374.4,140.2 375.7,131.1 378.6,100.9 380.4,85.5 381.5,80.5 382,79.4 382.5,79.2 383.2,80.4 383.7,82.4 385,91.4 388.3,129 390.1,146.1 391.4,152.3 392.1,152.9 392.9,151.4 393.4,149.1 394.7,138.9 398,97.1 399.8,78.3 401.1,71.6 401.8,71 402.6,72.8 403.1,75.5 404.4,86.8 407.7,132.9 409.5,153.4 410.3,158.6 410.8,160.5 411.4,161.1 412.3,159 413.6,149.2 417.8,87.4 419.2,70.9 420,65.4 420.5,63.4 421.1,62.8 422,65.3 423.3,76.1 427.1,137.2 428.9,160.9 429.7,166.7 430.2,168.7 430.8,169.3 431.7,166.4 433,154.6 438.1,69.2 439,59.9 439.8,55.5 440.3,54.6 441,55.9 441.4,57.9 442.7,70.8 447.4,156.8 448.7,172.1 449.5,176.6 450,177.5 450.7,176 451.1,173.8 452.4,159.8 457.1,68 458.4,51.9 459.2,47.2 459.7,46.5 460.4,48.1 460.8,50.6 462.1,65.7 467.2,169.4 468.5,183.1 469,185.3 469.4,185.6 470.1,183.7 470.5,181 471.8,164.7 476.9,55 477.8,43.8 478.6,38.9 479.1,38.3 479.8,40.5 480.2,43.4 481.5,60.9 486.6,176.6 487.5,188.2 488.3,193.2 488.8,193.8 489.5,191.3 489.9,188.2 491.2,169.5 494,100.3"/>
+<line class="achse" x1="300" y1="114" x2="510" y2="114" marker-end="url(#pfeil-abb1)"/>
+<line class="achse" x1="300" y1="200" x2="300" y2="16" marker-end="url(#pfeil-abb1)"/>
+<text class="klein" x="508" y="106" text-anchor="end">t</text>
+<text class="klein" x="308" y="24">y</text>
+<text class="klein" x="397" y="16" text-anchor="middle">ω = ω₀</text>
+</svg>
+<figcaption>Abb. 1: Ungedämpfter Oszillator mit
+              $\omega_0 = 1$, aus der Ruhe angetrieben mit $\cos\omega t$. Links
+              ist $\omega = 0{,}9\,\omega_0$: Die Amplitude schwillt an und wieder
+              ab (Schwebung) und bleibt unter $11$. Rechts ist
+              $\omega = \omega_0$: Die Amplitude wächst ohne Grenze wie $t/2$
+              (gestrichelt).</figcaption>
+          </figure>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \ddot y + \omega_0^2 y = \cos\omega_0 t \;\Rightarrow\; y_\text{p} = \frac{t}{2\omega_0}\sin\omega_0 t $$
+              <p><strong>Resonanz ohne Dämpfung.</strong> Trifft der Antrieb
+                die Eigenfrequenz, wächst die Amplitude proportional zur
+                Zeit.</p>
+            </div>
+          </div>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Gedämpfte Schwingungen:</strong> Schwingfall,
+                Kriechfall und Grenzfall sind die drei Lagen der Nullstellen
+                (<a href="../schwingungen-wellen/erzwungene-schwingung.html#gedaempft">Die
+                gedämpfte Schwingung</a>).</li>
+              <li><strong>Resonanz:</strong> Die Resonanzkurve ist der Betrag
+                der partikulären Lösung über der Antriebsfrequenz
+                (<a href="../schwingungen-wellen/erzwungene-schwingung.html#resonanz">Amplitudenresonanz</a>).</li>
+              <li><strong>Schwingkreise:</strong> Spule, Widerstand und
+                Kondensator in Reihe gehorchen derselben Gleichung wie Masse,
+                Dämpfer und Feder
+                (<a href="../elektrodynamik/wechselstrom.html#schwingkreis">Der
+                elektromagnetische Schwingkreis</a>, Beispiel 2).</li>
+              <li><strong>Potentiale in Kugelkoordinaten:</strong> Der radiale
+                Teil der Laplace-Gleichung ist eine Euler-Gleichung mit den
+                Lösungen $r^{\ell}$ und $r^{-\ell-1}$
+                (<a href="../elektrodynamik/randwertprobleme.html#kugelkoordinaten">Separation
+                in Kugelkoordinaten</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Merke</span>
+            <ul>
+              <li>Eine lineare Gleichung $n$-ter Ordnung braucht $n$
+                Anfangswerte und hat $n$ unabhängige Lösungen ohne Antrieb.</li>
+              <li>Bei konstanten Koeffizienten führt der Ansatz
+                $\mathrm e^{\lambda t}$ auf ein Polynom. Komplexe Nullstellen
+                bedeuten Schwingungen, doppelte einen zusätzlichen Faktor $t$.</li>
+              <li>Mit Antrieb kommt zu den freien Lösungen eine Antwort hinzu, die
+                meist so aussieht wie der Antrieb selbst.</li>
+              <li>Ist der Antrieb selbst eine freie Lösung, gibt es Resonanz: Die
+                Antwort wächst mit einem Faktor $t$.</li>
+            </ul>
+          </div>
+
+          <div class="verstaendnis">
+            <span class="titel">Verständnisfragen</span>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
+            <details class="frage">
+              <summary>Du weißt von einer Masse an einer Feder nur, wo sie im Startaugenblick steht. Reicht das, um ihre weitere Bewegung vorherzusagen?</summary>
+              <p>Nein. Die Bewegungsgleichung ist zweiter Ordnung und braucht zwei Startwerte, Ort und Geschwindigkeit. Vom selben Ort aus bewegt sich die Masse ganz anders, je nachdem ob sie ruht oder gerade mit Schwung durchläuft.</p>
+            </details>
+            <details class="frage">
+              <summary>Ein Stoßdämpfer ist viel stärker eingestellt als nötig. Kommt die Karosserie nach einer Bodenwelle dann besonders schnell zur Ruhe?</summary>
+              <p>Nein. Bei sehr starker Dämpfung sind beide Nullstellen reell und negativ, und eine davon liegt nahe bei null: Die Karosserie kriecht ohne Schwingung, aber langsam zurück. Am schnellsten ohne Überschwingen geht es im aperiodischen Grenzfall mit der doppelten Nullstelle.</p>
+            </details>
+            <details class="frage">
+              <summary>Eine Masse an einer Feder ohne Reibung ruht zu Beginn und wird dann periodisch angetrieben, mit einer Frequenz knapp neben ihrer Eigenfrequenz. Wächst ihre Amplitude dann ebenso ohne Grenze wie bei genau der Eigenfrequenz?</summary>
+              <p>Nein. Antrieb und Schwingung geraten nach einer Weile aus dem Takt, der Antrieb bremst dann, statt zu schieben, und die Amplitude schwillt wieder ab (Schwebung). Sie bleibt begrenzt, wenn auch groß. Nur genau bei der Eigenfrequenz wächst sie proportional zur Zeit.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <p>Auf dieser Seite ist $I \subseteq \mathbb R$ ein Intervall, die
+            Koeffizienten $a_0, \dots, a_{n-1}$ und der Antrieb $f$ sind stetig
+            auf $I$, und $D = \frac{\mathrm d}{\mathrm dt}$ ist der
+            Ableitungsoperator. Alles gilt reell wie komplex.</p>
+
+          <h2 id="system">Die Gleichung n-ter Ordnung als System</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition und Satz</span>
+            <p>Die Gleichung
+              $$ \begin{aligned} &y^{(n)} + a_{n-1}(t)\,y^{(n-1)} + \dots \\ &\quad + a_1(t)\,y' + a_0(t)\,y = f(t) \end{aligned} $$
+              heißt <strong>lineare Differentialgleichung $n$-ter Ordnung</strong>.
+              Mit $v = (y, y', \dots, y^{(n-1)})^{\mathsf T}$ ist sie
+              gleichwertig zum System $v' = A(t)\,v + (0, \dots, 0, f)^{\mathsf T}$
+              mit der <strong>Begleitmatrix</strong>
+              $$ A(t) = \begin{pmatrix} 0 & 1 & & \\ & \ddots & \ddots & \\ & & 0 & 1 \\ -a_0 & -a_1 & \cdots & -a_{n-1} \end{pmatrix} . $$
+              Zu jedem $t_0 \in I$ und beliebigen Werten
+              $y(t_0), y'(t_0), \dots, y^{(n-1)}(t_0)$ gibt es genau eine Lösung,
+              und sie lebt auf ganz $I$. Die Lösungen der homogenen Gleichung
+              ($f = 0$) bilden einen $n$-dimensionalen Vektorraum.</p>
+          </div>
+
+          <p>Die ersten $n - 1$ Zeilen des Systems sagen nur
+            $v_j' = v_{j+1}$, also dass die Komponenten die Ableitungen von $y$
+            sind; die letzte Zeile ist die Gleichung selbst. Existenz,
+            Eindeutigkeit und Dimension kommen damit direkt aus der Theorie der
+            <a href="lineare-systeme.html#superposition">linearen Systeme</a>.
+            Umgekehrt liefern die ersten Komponenten eines Fundamentalsystems
+            des Systems ein Fundamentalsystem $y_1, \dots, y_n$ der Gleichung.
+            Ob $n$ Lösungen unabhängig sind, prüft die
+            <strong>Wronski-Determinante</strong>
+            $$ w(t) = \det W(t), \qquad W = \begin{pmatrix} y_1 & \cdots & y_n \\ y_1' & \cdots & y_n' \\ \vdots & & \vdots \\ y_1^{(n-1)} & \cdots & y_n^{(n-1)} \end{pmatrix} . $$
+            Die Spur der Begleitmatrix ist $-a_{n-1}$, also gibt der
+            <a href="lineare-systeme.html#wronski">Satz von Liouville</a> die
+            <strong>Formel von Abel</strong>
+            $$ w(t) = w(t_0)\,\exp\Bigl(-\int_{t_0}^{t} a_{n-1}(s)\,\mathrm ds\Bigr) . $$
+            Insbesondere ist $w$ entweder überall null oder nirgends.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Ort und Geschwindigkeit</span>
+            <p>Für $N$ Massenpunkte ist $m_i\ddot{\vec r}_i = \vec F_i$ ein
+              System zweiter Ordnung in $3N$ Koordinaten. Als System erster
+              Ordnung lebt es in einem Raum der Dimension $6N$, dem
+              <a href="../mechanik/hamilton.html#phasenraum">Phasenraum</a>, und
+              braucht $6N$ Anfangswerte: Orte und Geschwindigkeiten. Dass beides
+              nötig und hinreichend ist, ist der Inhalt des
+              <a href="picard-lindeloef.html">Satzes von Picard-Lindelöf</a> für
+              diese Umschreibung.</p>
+          </div>
+
+          <h2 id="konstant">Konstante Koeffizienten</h2>
+
+          <p>Sind alle $a_j$ konstant, schreibt man die homogene Gleichung kurz
+            $P(D)\,y = 0$ mit dem <strong>charakteristischen Polynom</strong>
+            $P(\lambda) = \lambda^n + a_{n-1}\lambda^{n-1} + \dots + a_0$. Es ist
+            gleich $\det(\lambda E - A)$, dem charakteristischen Polynom der Begleitmatrix;
+            seine Nullstellen heißen deshalb auch hier Eigenwerte. Nach dem
+            Fundamentalsatz der Algebra zerfällt es über $\mathbb C$ in
+            $P(\lambda) = \prod_i (\lambda - \lambda_i)^{r_i}$ mit
+            verschiedenen $\lambda_i$ und Vielfachheiten $r_i$, $\sum r_i = n$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Fundamentalsystem bei konstanten Koeffizienten)</span>
+            <p>Ist $\lambda_i$ eine Nullstelle von $P$ mit Vielfachheit $r_i$,
+              so sind
+              $$ \mathrm e^{\lambda_i t},\; t\,\mathrm e^{\lambda_i t},\; \dots,\; t^{r_i - 1}\mathrm e^{\lambda_i t} $$
+              Lösungen von $P(D)\,y = 0$. Zusammen für alle Nullstellen bilden
+              diese $n$ Funktionen ein Fundamentalsystem.</p>
+          </div>
+
+          <ol class="herleitung">
+            <li>Für jede glatte Funktion $u$ gilt die
+              <strong>Verschiebungsregel</strong>
+              $(D - \lambda)\bigl(\mathrm e^{\lambda t}u\bigr) = \mathrm e^{\lambda t}u'$,
+              denn der Term $\lambda\,\mathrm e^{\lambda t}u$ aus der Produktregel
+              hebt sich weg. Wiederholt:
+              $$ (D - \lambda)^r\bigl(\mathrm e^{\lambda t}u\bigr) = \mathrm e^{\lambda t}u^{(r)} . $$</li>
+            <li>Für $u = t^j$ mit $j \lt r$ ist $u^{(r)} = 0$, also wird
+              $t^j\mathrm e^{\lambda t}$ von $(D - \lambda)^r$ vernichtet.</li>
+            <li>Weil die Koeffizienten konstant sind, vertauschen die Faktoren
+              $(D - \lambda_k)$ untereinander. Man schreibt
+              $P(D) = Q(D)\,(D - \lambda_i)^{r_i}$ und wendet zuerst den
+              hinteren Faktor an:
+              $$ P(D)\bigl(t^j\mathrm e^{\lambda_i t}\bigr) = Q(D)\,0 = 0 $$ für $j = 0, \dots, r_i - 1$.</li>
+            <li>Die $n$ Funktionen $t^j\mathrm e^{\lambda_i t}$ sind linear
+              unabhängig: Aus $\sum_i q_i(t)\,\mathrm e^{\lambda_i t} = 0$ mit
+              Polynomen $q_i$ folgt $q_i = 0$ (Induktion über die Zahl der
+              Nullstellen: durch $\mathrm e^{\lambda_1 t}$ teilen und so oft
+              ableiten, bis $q_1$ verschwindet; dabei behalten die anderen
+              Polynome ihren Grad). $n$ unabhängige Lösungen im
+              $n$-dimensionalen Lösungsraum sind eine Basis.</li>
+          </ol>
+
+          <p>Die Begleitmatrix hat zu jedem Eigenwert nur einen
+            Eigenvektor, nämlich $(1, \lambda, \dots, \lambda^{n-1})$. Zu
+            einer $r$-fachen Nullstelle gehört deshalb immer ein einziger
+            <a href="../lineare-algebra/jordan.html#zeit">Jordan-Block</a> der
+            Größe $r$, und die Potenzen $t, \dots, t^{r-1}$ treten
+            tatsächlich alle auf. Bei Systemen muss das nicht so sein.</p>
+
+          <p><strong>Reelle Lösungen.</strong> Sind die $a_j$ reell, kommen
+            komplexe Nullstellen in Paaren $\alpha \pm \mathrm i\beta$. Real- und
+            Imaginärteil von $t^j\mathrm e^{(\alpha + \mathrm i\beta)t}$ sind dann
+            selbst Lösungen, und man ersetzt das Paar durch
+            $t^j\mathrm e^{\alpha t}\cos\beta t$ und $t^j\mathrm e^{\alpha t}\sin\beta t$.
+            So hat zum Beispiel $y'''' + 2y'' + y = 0$ das Polynom
+            $(\lambda^2 + 1)^2$ mit den doppelten Nullstellen $\pm\mathrm i$ und das
+            reelle Fundamentalsystem $\cos t$, $\sin t$, $t\cos t$, $t\sin t$.</p>
+
+          <h2 id="oszillator">Der gedämpfte Oszillator</h2>
+
+          <p>Für $\ddot y + 2\gamma\dot y + \omega_0^2 y = 0$ mit
+            $\gamma \ge 0$, $\omega_0 \gt 0$ ist
+            $P(\lambda) = \lambda^2 + 2\gamma\lambda + \omega_0^2$ mit den
+            Nullstellen $\lambda_{1,2} = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}$.
+            Mit dem Dämpfungsgrad $\zeta = \gamma/\omega_0$ gibt es drei
+            Fälle.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Die drei Fälle</span>
+            <ul>
+              <li><strong>Schwingfall</strong> $\zeta \lt 1$: Nullstellen
+                $-\gamma \pm \mathrm i\omega_\text{d}$ mit
+                $\omega_\text{d} = \sqrt{\omega_0^2 - \gamma^2}$,
+                $$ y = \mathrm e^{-\gamma t}\bigl(c_1\cos\omega_\text{d}t + c_2\sin\omega_\text{d}t\bigr) . $$</li>
+              <li><strong>Aperiodischer Grenzfall</strong> $\zeta = 1$: doppelte
+                Nullstelle $-\gamma$,
+                $$ y = (c_1 + c_2 t)\,\mathrm e^{-\gamma t} . $$</li>
+              <li><strong>Kriechfall</strong> $\zeta \gt 1$: zwei reelle
+                negative Nullstellen,
+                $$ y = c_1\mathrm e^{\lambda_1 t} + c_2\mathrm e^{\lambda_2 t} . $$</li>
+            </ul>
+          </div>
+
+          <p>Im Kriechfall sind beide Nullstellen negativ, weil ihr Produkt
+            $\omega_0^2 \gt 0$ und ihre Summe $-2\gamma \lt 0$ ist. Die langsame
+            Nullstelle $\lambda_1 = -\gamma + \sqrt{\gamma^2 - \omega_0^2}$ rückt
+            für wachsende Dämpfung gegen null, $\lambda_1 \approx -\omega_0^2/(2\gamma)$:
+            Zu viel Dämpfung macht das Zurückkehren langsam. Am schnellsten
+            klingt die langsamste Komponente im Grenzfall ab, wo der größte
+            Realteil mit $-\omega_0$ am kleinsten ist. Ohne Dämpfung
+            ($\gamma = 0$) liegen die Nullstellen bei $\pm\mathrm i\omega_0$ auf
+            der imaginären Achse, und die Schwingung hält ewig. Für $\gamma \lt 0$
+            (Anfachung, etwa durch eine Verstärkerschaltung) wandern sie in die
+            rechte Halbebene, und die Lösungen wachsen. Wie das zur
+            <a href="stabilitaet.html#linear">Stabilität</a> einer Ruhelage
+            gehört, zeigt die nächste Seite.</p>
+
+          <h2 id="inhomogen">Inhomogene Gleichungen</h2>
+
+          <p>Die Differenz zweier Lösungen der inhomogenen Gleichung löst die
+            homogene. Kennt man also eine einzige Lösung $y_\text{p}$, so sind
+            alle Lösungen $y = y_\text{p} + c_1y_1 + \dots + c_ny_n$. Eine
+            $y_\text{p}$ liefert immer die Variation der Konstanten. Für $n = 2$
+            sieht sie so aus.</p>
+
+          <ol class="herleitung">
+            <li>Ansatz mit variablen Konstanten
+              $y_\text{p} = c_1(t)\,y_1 + c_2(t)\,y_2$ und der Zusatzbedingung
+              $c_1'y_1 + c_2'y_2 = 0$. Dann ist
+              $y_\text{p}' = c_1y_1' + c_2y_2'$, ohne Ableitungen der $c_j$.</li>
+            <li>Noch einmal ableiten und einsetzen. Weil $y_1$ und $y_2$ die
+              homogene Gleichung lösen, bleibt nur
+              $$ c_1'y_1' + c_2'y_2' = f . $$</li>
+            <li>Die beiden Bedingungen sind ein lineares Gleichungssystem mit
+              der Wronski-Matrix:
+              $W\,(c_1', c_2')^{\mathsf T} = (0, f)^{\mathsf T}$. Mit der Cramerschen
+              Regel und $w = y_1y_2' - y_2y_1' \ne 0$:
+              $$ c_1' = -\frac{y_2 f}{w}, \qquad c_2' = \frac{y_1 f}{w} . $$</li>
+          </ol>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Variation der Konstanten, Ordnung 2)</span>
+            <p>Ist $y_1, y_2$ ein Fundamentalsystem von
+              $y'' + a_1y' + a_0y = 0$ mit Wronski-Determinante $w$, so löst
+              $$ y_\text{p}(t) = -y_1(t)\int_{t_0}^{t}\frac{y_2 f}{w}\,\mathrm ds + y_2(t)\int_{t_0}^{t}\frac{y_1 f}{w}\,\mathrm ds $$
+              die Gleichung $y'' + a_1y' + a_0y = f$ mit
+              $y_\text{p}(t_0) = y_\text{p}'(t_0) = 0$.</p>
+          </div>
+
+          <p>Bei konstanten Koeffizienten lassen sich beide Integrale zu einem
+            zusammenfassen. Ist $g$ die Lösung der homogenen Gleichung mit
+            $g(0) = 0$, $g'(0) = 1$, so gilt
+            $$ y_\text{p}(t) = \int_{t_0}^{t} g(t - s)\,f(s)\,\mathrm ds . $$
+            Das ist die Duhamel-Formel aus der
+            <a href="lineare-systeme.html#inhomogen">Theorie der Systeme</a>,
+            angewandt auf die Begleitmatrix: $g$ ist die Antwort auf einen
+            einzelnen kurzen Stoß, der die Geschwindigkeit um $1$ ändert, und die
+            Lösung ist die Summe der Antworten auf alle Stöße, aus denen der
+            Antrieb besteht.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Impulsantwort</span>
+            <p>Für den ungedämpften Oszillator ist
+              $g(t) = \sin(\omega_0 t)/\omega_0$, also
+              $y_\text{p}(t) = \frac{1}{\omega_0}\int_{0}^{t}\sin\bigl(\omega_0(t - s)\bigr)\,f(s)\,\mathrm ds$
+              für $\ddot y + \omega_0^2 y = f$. In der Elektrotechnik heißt $g$
+              Impulsantwort, in der Feldtheorie retardierte
+              <a href="../elektrodynamik/randwertprobleme.html#greensche-funktion">Greensche
+              Funktion</a>. Wer die Antwort auf einen Hammerschlag kennt, kennt die
+              Antwort auf jeden Antrieb.</p>
+          </div>
+
+          <h2 id="ansatz">Ansatz vom Typ der rechten Seite</h2>
+
+          <p>Für die häufigsten Antriebe geht es ohne Integrale. Die
+            Verschiebungsregel aus dem Beweis oben verallgemeinert sich zu
+            $P(D)\bigl(\mathrm e^{\mu t}u\bigr) = \mathrm e^{\mu t}\,P(D + \mu)\,u$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Ansatz vom Typ der rechten Seite)</span>
+            <p>Sei $f(t) = q(t)\,\mathrm e^{\mu t}$ mit einem Polynom $q$ vom Grad
+              $m$ und $\mu \in \mathbb C$. Ist $\mu$ eine $r$-fache Nullstelle von
+              $P$ ($r = 0$, wenn $\mu$ keine Nullstelle ist), so hat
+              $P(D)\,y = f$ eine Lösung der Form
+              $$ y_\text{p}(t) = t^r\,Q(t)\,\mathrm e^{\mu t} $$
+              mit einem Polynom $Q$ vom Grad $m$.</p>
+          </div>
+
+          <ol class="herleitung">
+            <li>Ansatz $y = \mathrm e^{\mu t}u$: Die Gleichung wird
+              $P(D + \mu)\,u = q$, eine Gleichung für das Polynom $u$.</li>
+            <li>$\mu$ ist $r$-fache Nullstelle von $P$, also ist $0$ eine $r$-fache
+              Nullstelle von $\lambda \mapsto P(\lambda + \mu)$:
+              $$ P(D + \mu) = R(D)\,D^r, \qquad R(0) \ne 0 . $$</li>
+            <li>$R(D)$ bildet Polynome vom Grad $\le m$ bijektiv auf sich ab: In
+              der Basis $1, t, \dots, t^m$ ist es eine Dreiecksmatrix mit
+              $R(0)$ auf der Diagonale. Es gibt also ein Polynom $\tilde u$ vom
+              Grad $m$ mit $R(D)\,\tilde u = q$.</li>
+            <li>Gesucht ist noch $u$ mit $D^r u = \tilde u$: $r$-mal integrieren.
+              Die Integrationskonstanten darf man null setzen, denn sie geben
+              nur homogene Lösungen. So ist $u = t^r Q$ mit
+              $\deg Q = m$.</li>
+          </ol>
+
+          <p>Für reelle Antriebe mit $\cos\omega t$ oder $\sin\omega t$ rechnet
+            man mit $\mu = \mathrm i\omega$ und nimmt am Ende den Real- bzw.
+            Imaginärteil; das spart die Hälfte der Arbeit. Reell lautet der
+            Ansatz $t^r\mathrm e^{\alpha t}\bigl(Q_1(t)\cos\beta t + Q_2(t)\sin\beta t\bigr)$
+            für $\mu = \alpha + \mathrm i\beta$, mit beiden Polynomen vom Grad
+            $m$, auch wenn rechts nur ein Kosinus steht. Steht rechts eine
+            Summe, löst man jeden Summanden einzeln und addiert.</p>
+
+          <h2 id="resonanz">Resonanz</h2>
+
+          <p>Für $\ddot y + 2\gamma\dot y + \omega_0^2 y = K\cos\omega t$ mit
+            $\gamma \gt 0$ ist $\mathrm i\omega$ keine Nullstelle, und der
+            komplexe Ansatz $\hat y\,\mathrm e^{\mathrm i\omega t}$ gibt
+            $P(\mathrm i\omega)\,\hat y = K$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Stationäre Lösung</span>
+            <p>$$ \begin{gathered} y_\text{p}(t) = \operatorname{Re}\frac{K\,\mathrm e^{\mathrm i\omega t}}{\omega_0^2 - \omega^2 + 2\mathrm i\gamma\omega} \\ = A(\omega)\cos(\omega t - \varphi), \\ A(\omega) = \frac{K}{\sqrt{(\omega_0^2 - \omega^2)^2 + 4\gamma^2\omega^2}}, \\ \tan\varphi = \frac{2\gamma\omega}{\omega_0^2 - \omega^2} . \end{gathered} $$
+              Für $\gamma \lt \omega_0/\sqrt 2$ ist $A$ maximal bei
+              $\omega_\text{Res} = \sqrt{\omega_0^2 - 2\gamma^2}$.</p>
+          </div>
+
+          <p>Die allgemeine Lösung ist $y_\text{p}$ plus eine homogene Lösung,
+            die mit $\mathrm e^{-\gamma t}$ abklingt: Nach einigen Zeiten
+            $1/\gamma$ ist das Einschwingen vorbei, und es bleibt $y_\text{p}$,
+            unabhängig von den Anfangswerten. Das Maximum der Amplitude findet man
+            über das Minimum von $(\omega_0^2 - \omega^2)^2 + 4\gamma^2\omega^2$
+            als Funktion von $\omega^2$. Ohne Dämpfung und mit
+            $\omega = \omega_0$ ist $\mu = \mathrm i\omega_0$ eine einfache
+            Nullstelle, $r = 1$, und der Ansatz
+            $t\,\hat y\,\mathrm e^{\mathrm i\omega_0 t}$ gibt
+            $\hat y = K/(2\mathrm i\omega_0)$, also
+            $y_\text{p} = \frac{K t}{2\omega_0}\sin\omega_0 t$. Die Amplitude wächst
+            linear und unbegrenzt; in jedem echten System begrenzt sie die
+            Dämpfung oder eine Nichtlinearität.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Resonanzkurven</span>
+            <p>$A(\omega)$ ist die Resonanzkurve, $\varphi$ die
+              Phasenverschiebung, die bei $\omega = \omega_0$ genau
+              $\pi/2$ beträgt. Die Güte $\omega_0/(2\gamma)$ misst Höhe und
+              Schärfe des Maximums
+              (<a href="../schwingungen-wellen/erzwungene-schwingung.html#resonanz">Amplitudenresonanz</a>).
+              Dieselbe Formel beschreibt einen Schwingkreis (Beispiel 2) und, mit
+              Dämpfung durch Abstrahlung, die Streuung von Licht an gebundenen
+              Elektronen.</p>
+          </div>
+
+          <h2 id="euler">Eulersche Gleichungen</h2>
+
+          <p>Eine wichtige Klasse mit nicht konstanten Koeffizienten lässt sich
+            auf konstante zurückführen: die <strong>Euler-Gleichung</strong>
+            $t^2y'' + a\,t\,y' + b\,y = 0$ für $t \gt 0$ mit Konstanten $a$, $b$.
+            Jeder Term ist unter $t \mapsto ct$ gleich gebaut, also probiert man
+            Potenzen statt Exponentialfunktionen.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Euler-Gleichung)</span>
+            <p>Mit $t = \mathrm e^{s}$ und $u(s) = y(\mathrm e^{s})$ wird
+              $t^2y'' + a\,t\,y' + b\,y = 0$ zu
+              $u'' + (a - 1)\,u' + b\,u = 0$. Der Ansatz $y = t^p$ führt auf
+              $$ p(p - 1) + a\,p + b = 0 . $$
+              Zwei verschiedene Nullstellen geben $t^{p_1}$, $t^{p_2}$; eine
+              doppelte $t^p$ und $t^p\ln t$; komplexe $p = \alpha \pm \mathrm i\beta$
+              geben $t^\alpha\cos(\beta\ln t)$ und $t^\alpha\sin(\beta\ln t)$.</p>
+          </div>
+
+          <p>Die Umrechnung folgt aus der Kettenregel: $t\,y' = \dot u$ und
+            $t^2 y'' = \ddot u - \dot u$, wobei der Punkt hier die Ableitung nach
+            $s$ ist. Aus $\mathrm e^{ps}$ wird $t^p$, aus $s\,\mathrm e^{ps}$
+            wird $t^p\ln t$.</p>
+
+          <div class="alltag">
+            <span class="titel">In der Physik: Laplace-Gleichung</span>
+            <p>Der radiale Teil der Laplace-Gleichung ist eine Euler-Gleichung. In
+              Kugelkoordinaten gibt sie $r^{\ell}$ und $r^{-\ell-1}$
+              (<a href="../elektrodynamik/randwertprobleme.html#kugelkoordinaten">Separation
+              in Kugelkoordinaten</a>), in Polarkoordinaten $r^{m}$, $r^{-m}$ und
+              für $m = 0$ die Lösungen $1$ und $\ln r$, das Potential eines
+              geladenen Drahts (Aufgabe 4).</p>
+          </div>
+
+          <h2 id="reduktion">Reduktion der Ordnung</h2>
+
+          <p>Kennt man von $y'' + a_1(t)\,y' + a_0(t)\,y = 0$ eine Lösung
+            $y_1 \ne 0$, findet man eine zweite mit dem Ansatz $y = y_1v_1$
+            (nach d'Alembert). Einsetzen gibt
+            $y_1v_1'' + (2y_1' + a_1y_1)\,v_1' = 0$, eine Gleichung erster
+            Ordnung für $v_1'$. Kürzer kommt man mit der Formel von Abel ans
+            Ziel: Es ist $(y_2/y_1)' = w/y_1^2$, also
+            $$ y_2(t) = y_1(t)\int\frac{\exp\bigl(-\int a_1\,\mathrm dt\bigr)}{y_1(t)^2}\,\mathrm dt . $$
+            Beim aperiodischen Grenzfall mit $y_1 = \mathrm e^{-\gamma t}$ und
+            $a_1 = 2\gamma$ ist der Integrand $1$, und es kommt wieder
+            $y_2 = t\,\mathrm e^{-\gamma t}$ heraus.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"y": "Einfederung der Karosserie (nach oben positiv)", "b_krit": "Dämpfungskonstante im Grenzfall", "T_d": "Periodendauer der gedämpften Schwingung", "t_1": "Zeitpunkt des ersten Überschwingens"}'>
+            <h3>Beispiel 1: Wie stark muss ein Stoßdämpfer sein?</h3>
+            <p>Auf einem Rad eines Autos lastet die Masse $m = 300\,\mathrm{kg}$,
+              die Feder hat $k = 30\,\mathrm{kN/m}$, der Stoßdämpfer
+              $b = 2400\,\mathrm{N\,s/m}$. Jemand drückt die Karosserie um
+              $5{,}0\,\mathrm{cm}$ nach unten und lässt sie los. Die $y$-Achse
+              zeigt nach oben, $y = 0$ ist die Ruhelage.</p>
+            <p><strong>Gegeben:</strong> $m$, $k$, $b$, $y(0) = -5{,}0\,\mathrm{cm}$,
+              $\dot y(0) = 0$.
+              <strong>Gesucht:</strong> Bewegung $y(t)$, wie weit sie
+              überschwingt, und die Dämpfung für den aperiodischen Grenzfall.</p>
+            <ol>
+              <li>Bewegungsgleichung $m\ddot y = -ky - b\dot y$, durch $m$
+                geteilt:
+                $$ \ddot y + 2\gamma\dot y + \omega_0^2 y = 0 $$
+                mit
+                $$ \begin{aligned} \omega_0 &= \sqrt{\frac{k}{m}} = \sqrt{\frac{3{,}0 \cdot 10^{4}\,\mathrm{N/m}}{300\,\mathrm{kg}}} = 10{,}0\,\mathrm{s^{-1}}, \\ \gamma &= \frac{b}{2m} = \frac{2400\,\mathrm{N\,s/m}}{600\,\mathrm{kg}} = 4{,}0\,\mathrm{s^{-1}} . \end{aligned} $$</li>
+              <li>Dämpfungsgrad $\zeta = \gamma/\omega_0 = 0{,}40 \lt 1$:
+                Schwingfall mit
+                $$ \omega_\text{d} = \sqrt{\omega_0^2 - \gamma^2} = \sqrt{100 - 16}\,\mathrm{s^{-1}} = 9{,}17\,\mathrm{s^{-1}} . $$</li>
+              <li>Ansatz $y = \mathrm e^{-\gamma t}(c_1\cos\omega_\text{d}t + c_2\sin\omega_\text{d}t)$.
+                Aus $y(0)$ folgt $c_1 = -5{,}0\,\mathrm{cm}$, aus
+                $\dot y(0) = -\gamma c_1 + \omega_\text{d}c_2 = 0$ folgt
+                $$ c_2 = \frac{\gamma}{\omega_\text{d}}\,c_1 = \frac{4{,}0}{9{,}17} \cdot (-5{,}0\,\mathrm{cm}) = -2{,}2\,\mathrm{cm} . $$</li>
+              <li>Extrema: $\dot y = -\mathrm e^{-\gamma t}\,\frac{\omega_0^2}{\omega_\text{d}}\,c_1\sin\omega_\text{d}t$
+                verschwindet bei $t = j\pi/\omega_\text{d}$. Das erste Überschwingen
+                ist bei
+                $t_1 = \pi/\omega_\text{d} = 0{,}34\,\mathrm s$, dort ist
+                $\cos = -1$, $\sin = 0$:
+                $$ \begin{aligned} y(t_1) &= 5{,}0\,\mathrm{cm} \cdot \mathrm e^{-\gamma\pi/\omega_\text{d}} \\ &= 5{,}0\,\mathrm{cm} \cdot \mathrm e^{-1{,}37} = 1{,}3\,\mathrm{cm} . \end{aligned} $$</li>
+              <li>Nach einer ganzen Periode
+                $T_\text{d} = 2\pi/\omega_\text{d} = 0{,}69\,\mathrm s$ ist der
+                Betrag der Auslenkung auf $5{,}0\,\mathrm{cm} \cdot \mathrm e^{-2{,}74} = 0{,}32\,\mathrm{cm}$
+                gefallen.</li>
+              <li>Grenzfall $\gamma = \omega_0$:
+                $$ \begin{aligned} b_\text{krit} &= 2m\omega_0 = 2\sqrt{mk} \\ &= 2\sqrt{300\,\mathrm{kg} \cdot 3{,}0 \cdot 10^{4}\,\mathrm{N/m}} \\ &= 6{,}0 \cdot 10^{3}\,\mathrm{N\,s/m} . \end{aligned} $$
+                Dann ist $y = -5{,}0\,\mathrm{cm}\,(1 + \omega_0 t)\,\mathrm e^{-\omega_0 t}$
+                ohne Überschwingen (Abb. 2).</li>
+            </ol>
+            <figure class="abbildung">
+              <svg class="abb" viewBox="0 0 520 262" role="img" aria-label="Diagramm: Einfederung in Zentimetern über der Zeit bis 1,6 Sekunden. Die blaue Kurve startet bei minus 5, schwingt nach 0,34 Sekunden auf plus 1,3 über und ist nach etwa einer Sekunde nahe null. Die rote Kurve des Grenzfalls steigt ohne Überschwingen von minus 5 auf null.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="110.2" y1="24" x2="110.2" y2="244"/>
+<text class="klein" x="110.2" y="260" text-anchor="middle">0,2</text>
+<line class="gitter" x1="162.5" y1="24" x2="162.5" y2="244"/>
+<text class="klein" x="162.5" y="260" text-anchor="middle">0,4</text>
+<line class="gitter" x1="214.8" y1="24" x2="214.8" y2="244"/>
+<text class="klein" x="214.8" y="260" text-anchor="middle">0,6</text>
+<line class="gitter" x1="267" y1="24" x2="267" y2="244"/>
+<text class="klein" x="267" y="260" text-anchor="middle">0,8</text>
+<line class="gitter" x1="319.2" y1="24" x2="319.2" y2="244"/>
+<text class="klein" x="319.2" y="260" text-anchor="middle">1,0</text>
+<line class="gitter" x1="371.5" y1="24" x2="371.5" y2="244"/>
+<text class="klein" x="371.5" y="260" text-anchor="middle">1,2</text>
+<line class="gitter" x1="423.8" y1="24" x2="423.8" y2="244"/>
+<text class="klein" x="423.8" y="260" text-anchor="middle">1,4</text>
+<line class="gitter" x1="476" y1="24" x2="476" y2="244"/>
+<text class="klein" x="476" y="260" text-anchor="middle">1,6</text>
+<line class="gitter" x1="58" y1="229.3" x2="476" y2="229.3"/>
+<text class="klein" x="51" y="233.3" text-anchor="end">−5</text>
+<line class="gitter" x1="58" y1="200" x2="476" y2="200"/>
+<text class="klein" x="51" y="204" text-anchor="end">−4</text>
+<line class="gitter" x1="58" y1="170.7" x2="476" y2="170.7"/>
+<text class="klein" x="51" y="174.7" text-anchor="end">−3</text>
+<line class="gitter" x1="58" y1="141.3" x2="476" y2="141.3"/>
+<text class="klein" x="51" y="145.3" text-anchor="end">−2</text>
+<line class="gitter" x1="58" y1="112" x2="476" y2="112"/>
+<text class="klein" x="51" y="116" text-anchor="end">−1</text>
+<line class="gitter" x1="58" y1="53.3" x2="476" y2="53.3"/>
+<text class="klein" x="51" y="57.3" text-anchor="end">1</text>
+<line class="hilfslinie" x1="58" y1="45.4" x2="147.6" y2="45.4"/>
+<polyline class="kurve kupfer" fill="none" points="58,229.3 60.1,228.9 63.2,226.8 66.9,222.6 69.5,218.7 75.8,207.5 91.4,175.6 100.8,157.8 110.2,142.2 114.4,136.1 121.7,126.6 128.5,119.1 133.2,114.6 142.6,107 147.9,103.5 155.2,99.4 161.5,96.5 168.2,93.9 181.3,90.1 192.3,87.9 199.6,86.8 219.5,84.8 243.5,83.6 271.7,83 315.6,82.7 476,82.7"/>
+<polyline class="kurve blau" fill="none" points="58,229.3 59.6,229.1 61.7,228 64.3,225.4 66.4,222.5 71.1,213.5 75.8,201.9 82.6,181.6 102.9,114.4 110.2,93.4 117,76.9 121.7,67.5 126.4,59.8 128.5,57 131.7,53.3 135.3,50 139.5,47.3 142.6,46.1 145.8,45.5 150,45.6 154.7,46.7 159.9,49 168.8,54.9 193.8,75.7 202.7,81.9 209.5,85.7 216.8,88.8 222.6,90.5 229.4,91.7 234.1,92.1 239.8,92.1 249.8,91.2 293.1,82.7 305.1,81.2 317.2,80.4 340.2,80.5 380.4,82.6 400.8,83.2 423.7,83.3 476,82.6"/>
+<text class="klein halo" x="152.1" y="40.1" text-anchor="start">1,3 cm</text>
+<text class="kupfer halo" x="220" y="158.9" text-anchor="start">Grenzfall</text>
+<text class="blau halo" x="246.1" y="68" text-anchor="start">ζ = 0,4</text>
+<line class="achse" x1="58" y1="82.7" x2="492" y2="82.7" marker-end="url(#pfeil-abb2)"/>
+<line class="achse" x1="58" y1="244" x2="58" y2="12" marker-end="url(#pfeil-abb2)"/>
+<text class="klein" x="490" y="74.7" text-anchor="end">t in s</text>
+<text class="klein" x="66" y="20">y in cm</text>
+</svg>
+<figcaption>Abb. 2: Einfederung der Karosserie nach dem Loslassen.
+                Mit dem eingebauten Dämpfer (blau, $\zeta = 0{,}4$) schwingt sie
+                einmal um $1{,}3\,\mathrm{cm}$ über und ist nach etwa einer
+                Sekunde in Ruhe. Im Grenzfall (rot, $\zeta = 1$) kriecht sie ohne
+                Überschwingen zurück, wird dafür aber härter an die Straße
+                gekoppelt.</figcaption>
+            </figure>
+            <p>Einheitencheck: $\sqrt{(\mathrm N/\mathrm m)/\mathrm{kg}} = \sqrt{\mathrm{kg\,s^{-2}}/\mathrm{kg}} = \mathrm s^{-1}$,
+              $(\mathrm{N\,s/m})/\mathrm{kg} = \mathrm s^{-1}$, und
+              $\sqrt{\mathrm{kg} \cdot \mathrm{N/m}} = \mathrm{N\,s/m}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Karosserie
+              schwingt mit $\omega_\text{d}/(2\pi) = 1{,}5\,\mathrm{Hz}$ und einem Überschwingen von gut
+              einem Viertel der Anfangsauslenkung, nach einer Periode ist fast
+              nichts mehr zu sehen. Typische Pkw-Fahrwerke liegen bei
+              Eigenfrequenzen um $1\,\mathrm{Hz}$ bis $1{,}5\,\mathrm{Hz}$ und
+              Dämpfungsgraden um $0{,}2$ bis $0{,}4$.Den Grenzfall baut man
+              nicht ein: Ein so harter Dämpfer gibt jeden Stoß der Straße fast
+              ungefiltert an die Insassen weiter.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"L": "Induktivität", "R": "Widerstand", "C": "Kapazität", "Q": "Ladung auf dem Kondensator", "U_0": "Amplitude der Spannung", "I": "Strom", "Î": "Amplitude des Stroms", "Z": "Betrag der Impedanz", "ω": "Kreisfrequenz der Spannungsquelle", "Δω": "Breite der Resonanzkurve", "τ": "Abklingzeit 1/γ", "f_0": "Eigenfrequenz", "G": "Güte"}'>
+            <h3>Beispiel 2: Ein Schwingkreis wird angetrieben</h3>
+            <p>Eine Spule $L = 10\,\mathrm{mH}$, ein Widerstand
+              $R = 20\,\Omega$ und ein Kondensator $C = 1{,}0\,\mu\mathrm F$ liegen
+              in Reihe an einer Wechselspannung
+              $U_0\cos\omega t$ mit $U_0 = 1{,}0\,\mathrm V$.</p>
+            <p><strong>Gegeben:</strong> $L$, $R$, $C$, $U_0$.
+              <strong>Gesucht:</strong> Stromamplitude in der Resonanz und bei
+              $\omega = 0{,}9\,\omega_0$, Breite der Resonanz, Dauer des
+              Einschwingens.</p>
+            <ol>
+              <li>Maschenregel mit $I = \dot Q$:
+                $L\ddot Q + R\dot Q + Q/C = U_0\cos\omega t$, also
+                $$ \ddot Q + 2\gamma\dot Q + \omega_0^2 Q = \frac{U_0}{L}\cos\omega t $$
+                mit
+                $$ \begin{aligned} \omega_0 &= \frac{1}{\sqrt{LC}} = \frac{1}{\sqrt{10^{-2}\,\mathrm H \cdot 10^{-6}\,\mathrm F}} \\ &= 1{,}0 \cdot 10^{4}\,\mathrm{s^{-1}}, \\ \gamma &= \frac{R}{2L} = \frac{20\,\Omega}{0{,}020\,\mathrm H} = 1{,}0 \cdot 10^{3}\,\mathrm{s^{-1}} . \end{aligned} $$</li>
+              <li>Komplexer Ansatz $Q = \operatorname{Re}\bigl(\hat Q\,\mathrm e^{\mathrm i\omega t}\bigr)$:
+                $\hat Q = \frac{U_0/L}{\omega_0^2 - \omega^2 + 2\mathrm i\gamma\omega}$.
+                Der Strom hat die Amplitude $\hat I = \omega|\hat Q|$; mit
+                $L\omega_0^2 = 1/C$ und $2\gamma L = R$ wird daraus
+                $$ \hat I = \frac{U_0}{\sqrt{R^2 + \bigl(\omega L - \frac{1}{\omega C}\bigr)^2}} . $$</li>
+              <li>Resonanz $\omega = \omega_0$: Die Klammer verschwindet,
+                $$ \hat I = \frac{U_0}{R} = \frac{1{,}0\,\mathrm V}{20\,\Omega} = 50\,\mathrm{mA} . $$</li>
+              <li>Bei $\omega = 9{,}0 \cdot 10^{3}\,\mathrm{s^{-1}}$ ist
+                $\omega L = 90\,\Omega$ und $1/(\omega C) = 111\,\Omega$:
+                $$ \hat I = \frac{1{,}0\,\mathrm V}{\sqrt{(20\,\Omega)^2 + (21\,\Omega)^2}} = \frac{1{,}0\,\mathrm V}{29\,\Omega} = 34\,\mathrm{mA} . $$</li>
+              <li>Breite: $\hat I$ fällt auf $1/\sqrt2$ des Maximums, wenn
+                $|\omega L - 1/(\omega C)| = R$. Die beiden Lösungen liegen
+                $\Delta\omega = R/L = 2{,}0 \cdot 10^{3}\,\mathrm{s^{-1}}$
+                auseinander; die Güte ist
+                $G = \omega_0/\Delta\omega = 5{,}0$.</li>
+              <li>Einschwingen: Der homogene Anteil klingt mit
+                $\mathrm e^{-\gamma t}$ ab, $\tau = 1/\gamma = 1{,}0\,\mathrm{ms}$.
+                Nach $5\tau = 5\,\mathrm{ms}$ ist er auf
+                $\mathrm e^{-5} = 0{,}7\,\%$ gefallen.</li>
+            </ol>
+            <figure class="abbildung">
+              <svg class="abb" viewBox="0 0 520 262" role="img" aria-label="Diagramm: Stromamplitude in Milliampere über der Kreisfrequenz von 5000 bis 15000 pro Sekunde. Die blaue Kurve für 20 Ohm hat ein schmales Maximum von 50 Milliampere bei 10000 pro Sekunde, die rote für 50 Ohm ein niedrigeres, breiteres Maximum von 20 Milliampere. Eine gestrichelte Linie liegt bei 35 Milliampere.">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="gitter" x1="99.8" y1="24" x2="99.8" y2="244"/>
+<text class="klein" x="99.8" y="260" text-anchor="middle">6</text>
+<line class="gitter" x1="183.4" y1="24" x2="183.4" y2="244"/>
+<text class="klein" x="183.4" y="260" text-anchor="middle">8</text>
+<line class="gitter" x1="267" y1="24" x2="267" y2="244"/>
+<text class="klein" x="267" y="260" text-anchor="middle">10</text>
+<line class="gitter" x1="350.6" y1="24" x2="350.6" y2="244"/>
+<text class="klein" x="350.6" y="260" text-anchor="middle">12</text>
+<line class="gitter" x1="434.2" y1="24" x2="434.2" y2="244"/>
+<text class="klein" x="434.2" y="260" text-anchor="middle">14</text>
+<line class="gitter" x1="58" y1="204" x2="476" y2="204"/>
+<text class="klein" x="51" y="208" text-anchor="end">10</text>
+<line class="gitter" x1="58" y1="164" x2="476" y2="164"/>
+<text class="klein" x="51" y="168" text-anchor="end">20</text>
+<line class="gitter" x1="58" y1="124" x2="476" y2="124"/>
+<text class="klein" x="51" y="128" text-anchor="end">30</text>
+<line class="gitter" x1="58" y1="84" x2="476" y2="84"/>
+<text class="klein" x="51" y="88" text-anchor="end">40</text>
+<line class="gitter" x1="58" y1="44" x2="476" y2="44"/>
+<text class="klein" x="51" y="48" text-anchor="end">50</text>
+<line class="hilfslinie" x1="58" y1="102.6" x2="476" y2="102.6"/>
+<polyline class="kurve kupfer" fill="none" points="58,218.7 78.9,214.7 96.3,210.9 120,205 140.2,199.2 167.4,190.3 207.1,176 219.6,171.9 228.7,169.3 237,167.3 245.4,165.7 260.7,164.1 270.5,164 278.1,164.4 284.4,165 297.7,167 315.8,170.8 372.9,184.9 402.8,191.3 439.8,197.8 476,202.8"/>
+<polyline class="kurve blau" fill="none" points="58,217.6 76.8,213.4 99.1,207.4 113,202.9 129.8,196.5 144.4,189.7 156.9,182.7 165.3,177.3 177.1,168.3 184.8,161.5 193.2,153 200.1,144.9 207.8,134.8 214.8,124.3 222.4,111.5 230.1,97.3 244,69.9 251,57.7 256.5,50.1 259.3,47.3 262.8,45 266.3,44 269.1,44.2 272.6,45.7 276.1,48.4 279.5,52.2 282.3,55.8 287.2,63.1 303.2,90.3 311.6,103.7 322,118.5 329,127.1 336.7,135.5 345,143.5 355.5,152.1 368,160.7 379.2,167.1 391,172.9 405.6,178.9 421.7,184.4 440.5,189.7 462.8,194.8 476,197.3"/>
+<text class="blau halo" x="313" y="60" text-anchor="start">R = 20 Ω</text>
+<text class="kupfer halo" x="333.9" y="208" text-anchor="start">R = 50 Ω</text>
+<line class="achse" x1="58" y1="244" x2="492" y2="244" marker-end="url(#pfeil-abb3)"/>
+<line class="achse" x1="58" y1="244" x2="58" y2="12" marker-end="url(#pfeil-abb3)"/>
+<text class="klein" x="490" y="236" text-anchor="end">ω in 1000 s⁻¹</text>
+<text class="klein" x="66" y="20">Î in mA</text>
+</svg>
+<figcaption>Abb. 3: Amplitude des Stroms über der Kreisfrequenz
+                der Quelle, für $R = 20\,\Omega$ (blau) und $R = 50\,\Omega$ (rot).
+                Die gestrichelte Linie markiert $50\,\mathrm{mA}/\sqrt2$; dort
+                ist die blaue Kurve $2000\,\mathrm{s^{-1}}$ breit. Der größere
+                Widerstand macht das Maximum niedriger und breiter.</figcaption>
+            </figure>
+            <p>Einheitencheck: $1/\sqrt{\mathrm{H\,F}} = 1/\sqrt{\Omega\,\mathrm s \cdot \mathrm s/\Omega} = \mathrm s^{-1}$,
+              $\Omega/\mathrm H = \Omega/(\Omega\,\mathrm s) = \mathrm s^{-1}$,
+              $\omega L$ in $\mathrm{s^{-1}\,\Omega\,s} = \Omega$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> In der Resonanz bei
+              $f_0 = \omega_0/(2\pi) = 1{,}6\,\mathrm{kHz}$ heben sich die
+              Blindwiderstände von Spule und Kondensator auf, und nur $R$
+              begrenzt den Strom auf $50\,\mathrm{mA}$. Schon $10\,\%$ neben der
+              Resonanz sind es nur noch $34\,\mathrm{mA}$. Das ist das Prinzip
+              jedes Radioempfängers: Der Kreis wählt aus allen Frequenzen ein
+              schmales Band aus. Nach wenigen Millisekunden ist von den
+              Anfangswerten nichts mehr zu merken.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Doppelte Resonanz bei dritter Ordnung</h3>
+            <p>Löse $y''' - 3y' + 2y = 9\,\mathrm e^{t}$ mit
+              $y(0) = y'(0) = y''(0) = 0$.</p>
+            <p><strong>Gegeben:</strong> die Gleichung und drei Anfangswerte.
+              <strong>Gesucht:</strong> die Lösung des Anfangswertproblems.</p>
+            <ol>
+              <li>Charakteristisches Polynom $P(\lambda) = \lambda^3 - 3\lambda + 2$.
+                Die Nullstelle $\lambda = 1$ rät man ($1 - 3 + 2 = 0$),
+                Polynomdivision gibt
+                $$ P(\lambda) = (\lambda - 1)^2(\lambda + 2) . $$</li>
+              <li>Fundamentalsystem: $\mathrm e^{t}$, $t\,\mathrm e^{t}$,
+                $\mathrm e^{-2t}$.</li>
+              <li>Antrieb $9\,\mathrm e^{t}$: $\mu = 1$ ist doppelte Nullstelle,
+                $r = 2$, $m = 0$. Ansatz $y_\text{p} = c\,t^2\mathrm e^{t}$.</li>
+              <li>Verschiebungsregel: $P(D)(\mathrm e^{t}u) = \mathrm e^{t}P(D + 1)\,u$
+                mit $P(\lambda + 1) = \lambda^2(\lambda + 3)$. Für $u = c\,t^2$:
+                $$ (D^3 + 3D^2)(c\,t^2) = 0 + 6c = 9 \;\Rightarrow\; c = \tfrac32 . $$</li>
+              <li>Allgemeine Lösung
+                $y = \bigl(c_1 + c_2 t + \tfrac32 t^2\bigr)\mathrm e^{t} + c_3\mathrm e^{-2t}$.
+                Die Anfangswerte geben
+                $$ \begin{aligned} y(0) &= c_1 + c_3 = 0, \\ y'(0) &= c_1 + c_2 - 2c_3 = 0, \\ y''(0) &= c_1 + 2c_2 + 3 + 4c_3 = 0 . \end{aligned} $$</li>
+              <li>Aus der ersten $c_1 = -c_3$, dann $c_2 = 3c_3$ und
+                $-c_3 + 6c_3 + 3 + 4c_3 = 0$, also $c_3 = -\tfrac13$,
+                $c_1 = \tfrac13$, $c_2 = -1$.</li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong>
+              $$ y(t) = \Bigl(\tfrac32 t^2 - t + \tfrac13\Bigr)\mathrm e^{t} - \tfrac13\mathrm e^{-2t} . $$
+              Probe bei $t = 0$: $\tfrac13 - \tfrac13 = 0$. Einheitencheck:
+              entfällt, die Gleichung ist dimensionslos. Der Faktor $t^2$ ist
+              die Spur der doppelten Resonanz: Ein Ansatz $c\,\mathrm e^{t}$ oder
+              $c\,t\,\mathrm e^{t}$ wäre selbst homogene Lösung und gäbe links
+              null. Für große $t$ wächst die Lösung wie
+              $\tfrac32 t^2\mathrm e^{t}$, schneller als jede freie Lösung.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Gib bei Fundamentalsystemen an, woher die Unabhängigkeit kommt.
+            Reibungskräfte sind proportional zur Geschwindigkeit, Zahlenwerte auf
+            zwei bis drei Stellen.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Gegeben ist $y''' - y'' + y' - y = 0$.</p>
+            <ol type="a">
+              <li>Schreibe die Gleichung als System $v' = Av$ und gib die
+                Begleitmatrix an.</li>
+              <li>Bestimme ein reelles Fundamentalsystem.</li>
+              <li>Löse das Anfangswertproblem $y(0) = 0$, $y'(0) = 0$,
+                $y''(0) = 2$.</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Mit $v = (y, y', y'')$ sagen die ersten beiden Zeilen der Matrix nur, dass jede Komponente die Ableitung der vorigen ist; die letzte Zeile kommt aus der Gleichung. Für (b): Fasse im charakteristischen Polynom je zwei Glieder zusammen und klammere aus. Komplexe Nullstellen ersetzt du durch Kosinus und Sinus. Für (c): Drei Startwerte geben drei lineare Gleichungen für die Konstanten.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$v = (y, y', y'')$,
+                  $A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & -1 & 1 \end{pmatrix}$
+                  (letzte Zeile $-a_0, -a_1, -a_2$ mit $a_0 = -1$, $a_1 = 1$,
+                  $a_2 = -1$).</li>
+                <li>$P(\lambda) = \lambda^3 - \lambda^2 + \lambda - 1 = \lambda^2(\lambda - 1) + (\lambda - 1) = (\lambda - 1)(\lambda^2 + 1)$.
+                  Nullstellen $1$, $\pm\mathrm i$, alle einfach. Reelles
+                  Fundamentalsystem $\mathrm e^{t}$, $\cos t$, $\sin t$.</li>
+                <li>$y = c_1\mathrm e^{t} + c_2\cos t + c_3\sin t$:
+                  $c_1 + c_2 = 0$, $c_1 + c_3 = 0$, $c_1 - c_2 = 2$. Also
+                  $c_1 = 1$, $c_2 = c_3 = -1$ und
+                  $y = \mathrm e^{t} - \cos t - \sin t$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"x": "dimensionslose Zeit ω₀t", "J": "Trägheitsmoment der Tür", "κ": "Rückstellmoment der Feder pro Winkel", "β": "Dämpfungskonstante des Türschließers", "β_krit": "Dämpfung im Grenzfall", "φ": "Öffnungswinkel der Tür", "φ_0": "Anfangswinkel"}'>
+            <h3>Aufgabe 2: Der Türschließer
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Eine schwere Tür mit Trägheitsmoment $J = 12\,\mathrm{kg\,m^2}$
+              hängt an einem Türschließer. Seine Feder zieht mit
+              $\kappa = 3{,}0\,\mathrm{N\,m/rad}$ zurück, ein Öldämpfer bremst mit
+              $\beta\dot\varphi$. Es gilt
+              $J\ddot\varphi + \beta\dot\varphi + \kappa\varphi = 0$, wobei
+              $\varphi = 0$ „geschlossen“ heißt.</p>
+            <ol type="a">
+              <li>Welches $\beta$ gibt den aperiodischen Grenzfall?</li>
+              <li>Die Tür wird bei $\varphi_0 = 90^\circ$ losgelassen. Nach welcher
+                Zeit ist sie im Grenzfall bis auf $5^\circ$ zu?</li>
+              <li>Warum stellt man nicht die halbe Dämpfung ein, damit die Tür
+                schneller schließt?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Teile durch $J$ und vergleiche mit $\ddot y + 2\gamma\dot y + \omega_0^2 y = 0$; der Grenzfall ist $\gamma = \omega_0$. Für (b): Im Grenzfall ist die Lösung $(c_1 + c_2 t)\,\mathrm e^{-\omega_0 t}$, und die Tür startet in Ruhe. Die Gleichung für die Zeit lässt sich nicht nach $t$ auflösen; löse sie numerisch oder durch Probieren. Für (c): Überlege, was eine schwächer gedämpfte Tür bei $\varphi = 0$ tut.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\omega_0 = \sqrt{\kappa/J} = \sqrt{3{,}0/12}\,\mathrm{s^{-1}} = 0{,}50\,\mathrm{s^{-1}}$;
+                  Grenzfall bei $\beta/(2J) = \omega_0$, also
+                  $\beta_\text{krit} = 2\sqrt{J\kappa} = 2\sqrt{36}\,\mathrm{N\,m\,s} = 12\,\mathrm{N\,m\,s}$.</li>
+                <li>$\varphi = \varphi_0(1 + \omega_0 t)\,\mathrm e^{-\omega_0 t}$
+                  (erfüllt $\dot\varphi(0) = 0$). Gesucht
+                  $(1 + x)\,\mathrm e^{-x} = 5/90 = 0{,}056$ mit $x = \omega_0 t$.
+                  Numerisch (z. B. Newton-Verfahren) $x = 4{,}6$, also
+                  $t = 9{,}2\,\mathrm s$.</li>
+                <li>Mit $\beta = 6{,}0\,\mathrm{N\,m\,s}$ ist $\gamma = 0{,}25\,\mathrm{s^{-1}}$,
+                  $\omega_\text{d} = 0{,}43\,\mathrm{s^{-1}}$: Schwingfall. Die Tür
+                  erreicht $\varphi = 0$ schon nach $4{,}8\,\mathrm s$, aber mit
+                  Restgeschwindigkeit, und würde ohne Rahmen um $15^\circ$ auf die
+                  andere Seite schwingen. Sie knallt also in den Rahmen. Der
+                  Grenzfall ist der schnellste Fall, der das sicher
+                  verhindert.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Eine Gleichung vierter Ordnung $P(D)\,y = f$ hat das
+              charakteristische Polynom $P(\lambda) = (\lambda - 2)^2(\lambda^2 + 9)$.</p>
+            <ol type="a">
+              <li>Gib das reelle Fundamentalsystem an.</li>
+              <li>Welchen Ansatz für $y_\text{p}$ machst du (nur die Form, ohne
+                die Konstanten zu bestimmen) bei
+                (i) $f = \mathrm e^{2t}$, (ii) $f = t\,\mathrm e^{-2t}$,
+                (iii) $f = \cos 3t$, (iv) $f = \mathrm e^{2t}\cos 3t$?</li>
+              <li>Bestimme die Konstante im Fall (i).</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Eine Nullstelle der Vielfachheit $k$ liefert $\mathrm e^{\lambda t}$ mal $1, t, \dots, t^{k-1}$; die Nullstellen von $\lambda^2 + 9$ geben Kosinus und Sinus. Für (b): Prüfe jedes Mal, ob die Zahl im Exponenten des Antriebs (bei $\cos 3t$ also $3\mathrm i$) eine Nullstelle von $P$ ist und wie oft. Für (c): Beim Einsetzen hilft $(D - 2)^2\bigl(g(t)\,\mathrm e^{2t}\bigr) = g''(t)\,\mathrm e^{2t}$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\mathrm e^{2t}$, $t\,\mathrm e^{2t}$, $\cos 3t$, $\sin 3t$.</li>
+                <li>(i) $\mu = 2$ ist doppelte Nullstelle: $c\,t^2\mathrm e^{2t}$.
+                  (ii) $\mu = -2$ ist keine Nullstelle, Polynom vom Grad 1:
+                  $(c_1 + c_2t)\,\mathrm e^{-2t}$.
+                  (iii) $\mu = 3\mathrm i$ ist einfache Nullstelle:
+                  $t\,(c_1\cos 3t + c_2\sin 3t)$.
+                  (iv) $\mu = 2 + 3\mathrm i$ ist keine Nullstelle:
+                  $\mathrm e^{2t}(c_1\cos 3t + c_2\sin 3t)$.</li>
+                <li>$P(\lambda + 2) = \lambda^2\bigl((\lambda + 2)^2 + 9\bigr)$, also
+                  $P(D)(c\,t^2\mathrm e^{2t}) = \mathrm e^{2t}\bigl((D + 2)^2 + 9\bigr)D^2(c\,t^2) = \mathrm e^{2t}(4 + 9)\cdot 2c$,
+                  denn $D^2(c\,t^2) = 2c$ ist konstant und wird von $D$
+                  vernichtet. Aus $26c = 1$ folgt $c = 1/26$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"r": "Abstand von der Achse", "R": "radialer Anteil des Potentials", "E_r": "radiale Feldstärke", "x": "Koordinate in Feldrichtung", "θ": "Polarwinkel", "Φ": "elektrisches Potential", "E_0": "Feldstärke des äußeren Feldes", "a": "Radius des Zylinders", "p": "Exponent im Ansatz rᵖ", "c_1": "erste Konstante", "c_2": "zweite Konstante"}'>
+            <h3>Aufgabe 4: Ein leitender Zylinder im Feld
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Sucht man Lösungen der Laplace-Gleichung in Polarkoordinaten der
+              Form $\Phi = R(r)\cos\theta$, so muss
+              $r^2R'' + rR' - R = 0$ gelten.</p>
+            <ol type="a">
+              <li>Finde zwei unabhängige Lösungen mit dem Ansatz $R = r^p$.</li>
+              <li>Ein langer, geerdeter Metallzylinder mit Radius $a$ steht quer
+                in einem homogenen Feld $E_0$ in $x$-Richtung, weit weg gilt
+                also $\Phi \to -E_0 r\cos\theta$. Bestimme $R$ aus $R(a) = 0$.</li>
+              <li>Wie stark ist das Feld an der Oberfläche bei $\theta = 0$?</li>
+              <li>Welche Lösungen hat die Gleichung $r^2R'' + rR' = 0$ (ohne
+                Winkelabhängigkeit), und was beschreiben sie?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a): Einsetzen von $r^p$ gibt eine quadratische Gleichung für $p$. Für (b): Die Bedingung weit weg legt den mit $r$ wachsenden Anteil fest, $R(a) = 0$ dann den anderen. Für (c): Das Feld an der Oberfläche ist $E_r = -\partial\Phi/\partial r$ bei $r = a$. Für (d): Mit $u = R'$ wird daraus eine Gleichung erster Ordnung mit getrennten Variablen.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Euler-Gleichung mit den Koeffizienten $1$ und $-1$:
+                  $p(p - 1) + p - 1 = p^2 - 1 = 0$, also $R = r$ und $R = 1/r$.
+                  Wronski: $r \cdot (-1/r^2) - (1/r)\cdot 1 = -2/r \ne 0$.</li>
+                <li>$R = c_1 r + c_2/r$ mit $c_1 = -E_0$ (Verhalten weit weg) und
+                  $R(a) = -E_0a + c_2/a = 0$, also $c_2 = E_0a^2$:
+                  $$ \Phi = -E_0\Bigl(r - \frac{a^2}{r}\Bigr)\cos\theta . $$</li>
+                <li>$E_r = -\partial\Phi/\partial r = E_0(1 + a^2/r^2)\cos\theta$, an
+                  der Oberfläche bei $\theta = 0$ also $2E_0$: Der Zylinder
+                  verdoppelt das Feld an seinen Flanken, unabhängig von seinem
+                  Radius.</li>
+                <li>Hier ist $p^2 = 0$ eine doppelte Nullstelle, die Lösungen sind
+                  $1$ und $\ln r$. $\Phi = c_1 + c_2\ln r$ ist das Potential eines
+                  geladenen Drahts bzw. eines Koaxialkabels.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"y": "Auslenkung der Brücke", "a": "Amplitude der Anregung (Beschleunigung)", "f_0": "Eigenfrequenz der Brücke", "ζ": "Dämpfungsgrad"}'>
+            <h3>Aufgabe 5: Gleichschritt auf der Brücke
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Eine leichte Fußgängerbrücke schwingt seitlich mit
+              $f_0 = 1{,}0\,\mathrm{Hz}$. Eine Gruppe, die im Gleichschritt
+              läuft, regt sie aus der Ruhe mit
+              $\ddot y + \omega_0^2 y = a\cos\omega t$ an, mit
+              $a = 0{,}010\,\mathrm{m/s^2}$. Dämpfung zunächst vernachlässigt.</p>
+            <ol type="a">
+              <li>Löse das Anfangswertproblem $y(0) = \dot y(0) = 0$ für
+                $\omega \ne \omega_0$.</li>
+              <li>Bestimme den Grenzwert für $\omega \to \omega_0$ und vergleiche
+                mit dem Ansatz vom Typ der rechten Seite.</li>
+              <li>Nach welcher Zeit erreicht die Amplitude bei
+                $\omega = \omega_0$ den Wert $10\,\mathrm{cm}$?</li>
+              <li>Mit Dämpfungsgrad $\zeta = 0{,}5\,\%$: Welche Amplitude stellt
+                sich in der Resonanz am Ende ein?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a): Ansatz vom Typ der rechten Seite $y_\text{p} = C\cos\omega t$, dazu die freie Lösung mit Kosinus und Sinus der Eigenfrequenz; beide Startwerte legen die Konstanten fest. Für (b): Zähler und Nenner gehen gegen null, also l'Hospital nach $\omega$. Für (d): Mit $\gamma = \zeta\omega_0$ in $\ddot y + 2\gamma\dot y + \omega_0^2 y$ bleibt am Ende nur die Antwort im Takt des Antriebs; ihren Betrag bei $\omega = \omega_0$ liefert der komplexe Ansatz.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$y_\text{p} = \frac{a}{\omega_0^2 - \omega^2}\cos\omega t$
+                  ($\mathrm i\omega$ keine Nullstelle). Mit
+                  $y_\text{h} = c_1\cos\omega_0t + c_2\sin\omega_0t$ und den
+                  Anfangswerten ($c_2 = 0$, $c_1 = -a/(\omega_0^2 - \omega^2)$):
+                  $$ y(t) = \frac{a}{\omega_0^2 - \omega^2}\bigl(\cos\omega t - \cos\omega_0 t\bigr) . $$</li>
+                <li>Zähler und Nenner gehen gegen null; l'Hospital nach $\omega$:
+                  $$ y \to \frac{-a t\sin\omega_0 t}{-2\omega_0} = \frac{a t}{2\omega_0}\sin\omega_0 t . $$
+                  Das ist genau der Resonanzansatz mit $r = 1$ (Vertiefung,
+                  Abschnitt Resonanz).</li>
+                <li>Amplitude $a t/(2\omega_0) = 0{,}10\,\mathrm m$ mit
+                  $\omega_0 = 2\pi \cdot 1{,}0\,\mathrm{Hz} = 6{,}28\,\mathrm{s^{-1}}$:
+                  $$ \begin{aligned} t &= \frac{2\omega_0 \cdot 0{,}10\,\mathrm m}{a} \\ &= \frac{2 \cdot 6{,}28\,\mathrm{s^{-1}} \cdot 0{,}10\,\mathrm m}{0{,}010\,\mathrm{m/s^2}} = 126\,\mathrm s , \end{aligned} $$
+                  gut zwei Minuten.</li>
+                <li>Mit $\gamma = \zeta\omega_0 = 0{,}0314\,\mathrm{s^{-1}}$ ist die
+                  stationäre Amplitude bei $\omega = \omega_0$
+                  $$ \begin{aligned} A &= \frac{a}{2\gamma\omega_0} \\ &= \frac{0{,}010\,\mathrm{m/s^2}}{2 \cdot 0{,}0314\,\mathrm{s^{-1}} \cdot 6{,}28\,\mathrm{s^{-1}}} = 2{,}5\,\mathrm{cm} . \end{aligned} $$
+                  Die Abklingzeit $1/\gamma = 32\,\mathrm s$ ist so lang, dass die
+                  Brücke etwa anderthalb Minuten braucht, bis sie dort ankommt.</li>
+              </ol>
+              <p>Zum Nachdenken: Bei echten Brücken passen sich Fußgänger
+                unbewusst an die Bewegung der Brücke an und laufen dann erst recht
+                im Takt. Die Anregung $a$ wächst mit der Amplitude, aus dem
+                linearen Problem wird ein angefachtes, und die Begrenzung durch
+                die Dämpfung reicht nicht mehr.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Gegeben ist $y'' + y = \dfrac{1}{\cos t}$ auf
+              $I = (-\pi/2, \pi/2)$ mit $y(0) = y'(0) = 0$.</p>
+            <ol type="a">
+              <li>Warum hilft der Ansatz vom Typ der rechten Seite hier nicht?</li>
+              <li>Bestimme die Lösung mit der Variation der Konstanten.</li>
+              <li>Prüfe das Ergebnis durch Einsetzen.</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a): Der Ansatz klappt nur bei Antrieben aus Exponentialfunktionen, Polynomen, Kosinus und Sinus, deren Ableitungen wieder von derselben Sorte sind. Für (b): Das Fundamentalsystem ist $\cos t$, $\sin t$; berechne die Wronski-Determinante und setze in die Formel der Variation der Konstanten ein. Die Integranden vereinfachen sich: In einem kürzt sich $\cos t$ gegen den Nenner, im anderen bleibt $\sin t/\cos t$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$1/\cos t$ ist nicht von der Form $q(t)\,\mathrm e^{\mu t}$
+                  und auch keine Summe solcher Terme; die Ableitungen von
+                  $1/\cos t$ erzeugen immer neue Funktionen
+                  ($\sin t/\cos^2 t$, …), ein endlicher Ansatz schließt sich
+                  nicht.</li>
+                <li>$y_1 = \cos t$, $y_2 = \sin t$, $w = \cos^2 t + \sin^2 t = 1$.
+                  $$ \begin{aligned} y &= -\cos t\int_0^t \frac{\sin s}{\cos s}\,\mathrm ds + \sin t\int_0^t \frac{\cos s}{\cos s}\,\mathrm ds \\ &= \cos t\,\ln(\cos t) + t\sin t . \end{aligned} $$
+                  Der Satz sorgt für $y(0) = y'(0) = 0$.</li>
+                <li>$y' = -\sin t\ln\cos t - \sin t + \sin t + t\cos t = -\sin t\ln\cos t + t\cos t$,
+                  $$ y'' = -\cos t\ln\cos t + \frac{\sin^2 t}{\cos t} + \cos t - t\sin t . $$
+                  Also $y'' + y = \frac{\sin^2 t}{\cos t} + \cos t = \frac{1}{\cos t}$.</li>
+              </ol>
+              <p>Zum Nachdenken: Die Lösung lebt nur auf $(-\pi/2, \pi/2)$, obwohl
+                die Gleichung linear ist. Das widerspricht nicht der globalen
+                Existenz, denn dort wird verlangt, dass der Antrieb auf dem ganzen
+                Intervall stetig ist, und $1/\cos t$ ist es an den Rändern
+                nicht.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

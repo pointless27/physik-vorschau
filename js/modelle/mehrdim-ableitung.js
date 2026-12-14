@@ -14,18 +14,7 @@
       zeichenflaeche = I.zeichenflaeche, regler = I.regler,
       werteLeiste = I.werteLeiste, geruest = I.geruest, linienzug = I.linienzug;
 
-  /* =======================================================================
-     MODELL: RICHTUNGSABLEITUNG  (analysis/mehrdim-ableitung)
-     Gelände wie Abb. 1 der Seite (Abbildungsskript, gleiche Formel):
-       f(x, y) = 1,0·exp(−((x − 0,9)² + (y + 0,15)²)/0,9)
-               + 0,8·exp(−((x + 1,05)² + (y − 0,3)²)/0,6)
-     auf −2,5 ≤ x ≤ 2,5, −1,6 ≤ y ≤ 1,6. Gradient exakt.
-     Richtungsableitung ∂_v f = ∇f · v = |∇f| cos θ für v = (cos φ, sin φ).
-     Links: Höhenlinien (Marching Squares), Standort P (verschiebbar),
-     Gradient blau, Laufrichtung als rote Gerade, Projektion des
-     Gradienten auf die Laufrichtung als dicker roter Abschnitt.
-     Rechts bzw. unten: ∂_v f über dem Richtungswinkel φ (Kosinuskurve).
-     ======================================================================= */
+  
   var HUEGEL = [[1.0, 0.9, -0.15, 0.9], [0.8, -1.05, 0.3, 0.6]];
   var XA = -2.5, XB = 2.5, YA = -1.6, YB = 1.6;
 

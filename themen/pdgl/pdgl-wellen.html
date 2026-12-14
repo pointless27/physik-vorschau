@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Die Wellengleichung</title>
+  <meta name="description" content="Die Wellengleichung als partielle Differentialgleichung: Formel von d'Alembert, Abhängigkeitsgebiet und endliche Ausbreitungsgeschwindigkeit, Energieerhaltung und Eindeutigkeit, Reflexion an festen und freien Enden, Duhamel-Prinzip, Kugelwellen, Kirchhoff-Formel, Huygenssches Prinzip und Courant-Bedingung, mit Gitarrensaite, Wäscheleine und platzendem Ballon.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/pdgl-wellen.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "u": "Auslenkung (allgemein: Lösung der Wellengleichung)",
+    "t": "Zeit",
+    "x": "Ort",
+    "y": "Integrationsvariable (Ort)",
+    "c": "Ausbreitungsgeschwindigkeit",
+    "u_0": "Anfangsauslenkung",
+    "u_1": "Anfangsgeschwindigkeit",
+    "F": "nach rechts laufende Form",
+    "G": "nach links laufende Form",
+    "T": "Spannkraft der Saite",
+    "μ": "Masse pro Länge der Saite",
+    "E": "Energie",
+    "L": "Länge der Saite",
+    "f": "Quellterm (äußere Kraft pro Masse)",
+    "s": "Zeitpunkt, zu dem die Quelle wirkt",
+    "r": "Abstand vom Ursprung",
+    "R": "Radius der Mittelungskugel bzw. Abstand",
+    "M": "Kugelmittel (Mittelwert über eine Kugeloberfläche)",
+    "S": "Kugeloberfläche",
+    "φ": "elektrisches Potential",
+    "ρ": "Ladungsdichte",
+    "ε_0": "elektrische Feldkonstante",
+    "A": "Vektorpotential bzw. Amplitude",
+    "μ_0": "magnetische Feldkonstante",
+    "j": "Stromdichte",
+    "δ": "Diracsche Deltafunktion",
+    "k": "Wellenzahl",
+    "ξ": "charakteristische Koordinate x − ct",
+    "η": "charakteristische Koordinate x + ct",
+    "λ": "Verstärkungsfaktor eines Zeitschritts",
+    "ν": "Courant-Zahl c Δt/h",
+    "I": "Intervall, über das integriert wird",
+    "b": "rechtes Ende des Anfangsintervalls",
+    "z": "dritte Koordinate",
+    "q": "Hilfsgröße 1 − 2ν² sin²(kh/2)",
+    "h": "Gitterabstand Δx",
+    "n": "Nummer des Zeitschritts",
+    "ω": "Kreisfrequenz",
+    "a": "halbe Breite des angeregten Bereichs bzw. Radius",
+    "v_0": "Anfangsgeschwindigkeit im angeregten Bereich",
+    "p": "Überdruck",
+    "p_0": "Überdruck im Ballon",
+    "w": "Breite des Pulses",
+    "e": "Eulersche Zahl",
+    "π": "Kreiszahl",
+    "C": "Raum der stetig differenzierbaren Funktionen",
+    "K": "Konstante in der Abschätzung",
+    "N": "Zahl der Zeitschritte",
+    "g": "Erdbeschleunigung",
+    "a_n": "Fourierkoeffizient (aus der Anfangsform)",
+    "b_n": "Fourierkoeffizient (aus der Anfangsgeschwindigkeit)"
+  }
+  </script>
+</head>
+<body data-thema="pdgl-wellen">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Die Wellengleichung</h1>
+        <p class="untertitel">Eine gezupfte Saite, ein Schlag auf die
+          Wäscheleine, ein platzender Ballon: Die Wellengleichung beschreibt,
+          wie sich eine Störung ausbreitet. Ihre Lösungen kann man fast immer
+          hinschreiben, und sie zeigen, warum nichts schneller ist als $c$.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Zupfst du eine Gitarrensaite in der Mitte, hat sie für einen
+            Augenblick die Form eines flachen Dreiecks. Danach wird es
+            erstaunlich: Die Spitze teilt sich, zwei Hälften laufen zu den Enden,
+            werden dort umgedreht und kommen zurück. Schneller als ein Auge
+            folgen kann, wiederholt sich das hundertmal pro Sekunde, und das
+            hören wir als Ton. Um es zu beschreiben, braucht man die Auslenkung
+            $u(x, t)$ an jeder Stelle zu jeder Zeit.</p>
+
+          <h2 id="newton">Krümmung beschleunigt</h2>
+
+          <p>Ein kurzes Stück der Saite wird von seinen Nachbarn an beiden Enden
+            gezogen. Ist die Saite dort gerade, heben sich die Zugkräfte auf. Ist
+            sie gekrümmt, zeigen die beiden Kräfte etwas verschieden, und es
+            bleibt eine Kraft zur Innenseite der Krümmung übrig. Nach Newton
+            beschleunigt sie das Stück. Daraus wird eine partielle
+            Differentialgleichung: Die Beschleunigung ist proportional zur
+            Krümmung. Je straffer und leichter die Saite, desto größer die
+            Geschwindigkeit $c$, mit der sich Störungen ausbreiten.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \frac{\partial^2 u}{\partial t^2} = c^2\,\frac{\partial^2 u}{\partial x^2}, \qquad c = \sqrt{\frac{T}{\mu}} $$
+              <p><strong>Wellengleichung der Saite.</strong> $T$ ist die
+                Spannkraft, $\mu$ die Masse pro Meter. Dieselbe Gleichung gilt
+                für Schall, Licht und viele andere Wellen.</p>
+            </div>
+          </div>
+
+          <h2 id="zwei-wellen">Zwei Wellen, die auseinanderlaufen</h2>
+
+          <p>Diese Gleichung hat eine überraschend einfache Lösung, die Jean
+            d'Alembert 1747 fand. Jede Form, die ohne sich zu verändern mit der
+            Geschwindigkeit $c$ nach rechts läuft, ist eine Lösung, ebenso jede
+            nach links laufende. Und jede Lösung ist die Summe zweier solcher
+            Formen. Bei der gezupften Saite sind es zwei halb so hohe Dreiecke,
+            die zu Beginn genau übereinanderliegen und sich dann trennen. Hat
+            man der Saite statt einer Form einen Stoß gegeben, wie der Hammer im
+            Klavier, ergibt sich ein Buckel, der sich nach beiden Seiten
+            verbreitert.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \begin{aligned} u(x, t) &= \tfrac12\bigl[u_0(x - ct) + u_0(x + ct)\bigr] \\ &\quad + \frac{1}{2c}\int_{x - ct}^{x + ct} u_1(y)\,\mathrm dy \end{aligned} $$
+              <p><strong>Formel von d'Alembert.</strong> Aus der Anfangsform
+                $u_0$ und der Anfangsgeschwindigkeit $u_1$ folgt die Auslenkung
+                zu jeder späteren Zeit.</p>
+            </div>
+          </div>
+
+          <p>Im Modell siehst du beide Fälle und dazu, was an einem Ende der
+            Saite passiert.</p>
+
+          <figure class="interaktiv" data-modell="dalembert">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Die blaue Kurve ist die Saite zur gewählten Zeit, die
+              grauen Kurven sind die beiden Teilwellen, aus denen sie sich
+              zusammensetzt. Am festen oder freien Ende (rote Wand) läuft hinter
+              der Wand eine gedachte Spiegelwelle (gestrichelt) heran. Schiebe die
+              Zeit oder spiele ab.</figcaption>
+          </figure>
+
+          <h2 id="lichtkegel">Nichts ist schneller als c</h2>
+
+          <p>Aus der Formel liest man ab: Was an der Stelle $x$ zur Zeit $t$
+            passiert, hängt nur vom Anfangszustand zwischen $x - ct$ und
+            $x + ct$ ab. Alles weiter weg hatte noch keine Zeit, eine Wirkung
+            herüberzuschicken. Das ist ein großer Unterschied zur
+            Wärmeleitung, bei der eine Störung (wenn auch winzig) sofort
+            überall zu spüren ist. Für Licht ist diese Grenze der Lichtkegel
+            der Relativitätstheorie.</p>
+
+          <h2 id="enden">Feste und freie Enden</h2>
+
+          <p>Ist die Saite an einem Ende eingespannt, kann sie dort nicht
+            ausschwingen. Die Gleichung erfüllt diese Bedingung, wenn man sich
+            hinter dem Ende eine gespiegelte, auf den Kopf gestellte Welle
+            denkt, die gleichzeitig ankommt. Beide heben sich am Ende auf, und
+            danach läuft die Spiegelwelle als umgedrehte Welle zurück. An einem
+            freien Ende, etwa einem Ring, der reibungsfrei auf einer Stange
+            gleitet, ist die Spiegelwelle aufrecht, und die Welle kommt
+            aufrecht zurück. Eine Saite mit zwei festen Enden der Länge $L$ ist
+            nach der Zeit $2L/c$ wieder in ihrem Anfangszustand; das ist die
+            Periode ihres Grundtons.</p>
+
+          <h2 id="raum">Wellen im Raum</h2>
+
+          <p>Im Raum ersetzt die Summe der Krümmungen in allen drei Richtungen
+            die eine Krümmung. Eine Kugelwelle, die von einem Punkt ausgeht,
+            wird mit dem Abstand schwächer, weil sich ihre Energie auf eine
+            immer größere Kugeloberfläche verteilt; die Amplitude fällt wie
+            $1/r$. Und noch etwas ist besonders: In drei Dimensionen läuft ein
+            kurzer Knall als kurzer Knall weiter, danach ist es wieder still
+            (<strong>Huygenssches Prinzip</strong>). Auf einer Wasseroberfläche,
+            also in zwei Dimensionen, gilt das nicht. Wirfst du einen Stein in
+            einen Teich, kommt nach dem ersten Ring noch lange Gekräusel nach.
+            Wären wir zweidimensionale Wesen, würde jedes gesprochene Wort
+            nachhallen.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \frac{\partial^2 u}{\partial t^2} = c^2\,\Delta u, \qquad u(r, t) = \frac{1}{r}\,F(r - ct) $$
+              <p><strong>Wellengleichung im Raum und Kugelwelle.</strong>
+                $\Delta$ ist die Summe der zweiten Ableitungen nach $x$, $y$ und
+                $z$. Eine auslaufende Kugelwelle behält ihre Form und wird wie
+                $1/r$ schwächer.</p>
+            </div>
+          </div>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Mechanische Wellen:</strong> Saite, Seil und Schall
+                (<a href="../schwingungen-wellen/wellen.html">Wellen</a>,
+                <a href="../schwingungen-wellen/schall.html">Schall</a>).</li>
+              <li><strong>Licht:</strong> Aus den Maxwell-Gleichungen folgt die
+                Wellengleichung für die Felder mit
+                $c = 1/\sqrt{\varepsilon_0\mu_0}$
+                (<a href="../elektrodynamik/em-wellen.html">Elektromagnetische
+                Wellen</a>).</li>
+              <li><strong>Abstrahlung:</strong> Die Potentiale bewegter Ladungen
+                sind retardierte Lösungen der inhomogenen Wellengleichung
+                (<a href="../elektrodynamik/dipolstrahlung.html">Dipolstrahlung</a>).</li>
+              <li><strong>Relativität:</strong> Der Lichtkegel ist das
+                Abhängigkeitsgebiet der Wellengleichung
+                (<a href="../relativitaet/vierervektoren.html#lichtkegel">Lichtkegel</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <ul>
+              <li>Bei der Wellengleichung bestimmt die Krümmung die
+                Beschleunigung. Man braucht Anfangsform und
+                Anfangsgeschwindigkeit.</li>
+              <li>Jede Lösung auf einer langen Saite ist die Summe einer nach
+                rechts und einer nach links laufenden Form (d'Alembert).</li>
+              <li>Störungen breiten sich mit der Geschwindigkeit $c$ aus, nicht
+                schneller.</li>
+              <li>Feste Enden kehren eine Welle um, freie nicht.</li>
+              <li>Im Raum werden Kugelwellen wie $1/r$ schwächer; in drei
+                Dimensionen bleibt ein kurzer Puls kurz.</li>
+            </ul>
+          </div>
+
+          <div class="verstaendnis">
+            <span class="titel">Verständnisfragen</span>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
+            <details class="frage">
+              <summary>Du ziehst eine lange Saite in der Mitte zu einem flachen Dreieck aus und lässt sie aus der Ruhe los. Läuft das Dreieck dann als Ganzes zu einer Seite weg?</summary>
+              <p>Nein. Es teilt sich in zwei halb so hohe Dreiecke, eines läuft nach links, eines nach rechts. Weil die Saite anfangs ruht, gibt es keinen Grund, eine Richtung zu bevorzugen. Nach d'Alembert ist jede Lösung die Summe einer nach rechts und einer nach links laufenden Form, und hier sind beide gleich.</p>
+            </details>
+            <details class="frage">
+              <summary>Ein Wellenberg läuft auf das fest eingespannte Ende einer Saite zu. Kommt er als Wellenberg zurück?</summary>
+              <p>Nein, er kommt als Wellental zurück. Am festen Ende kann sich die Saite nicht bewegen; das erfüllt eine gedachte, auf den Kopf gestellte Spiegelwelle, die gleichzeitig ankommt und danach zurückläuft. An einem freien Ende, etwa einem Ring auf einer glatten Stange, kommt die Welle dagegen aufrecht zurück.</p>
+            </details>
+            <details class="frage">
+              <summary>In einer weiten Ebene ohne Wände platzt ein Luftballon. Hört man nach dem kurzen Knall noch ein Nachklingen, so wie nach einem Steinwurf im Teich noch Gekräusel folgt?</summary>
+              <p>Nein. In drei Dimensionen läuft ein kurzer Knall als kurzer Knall weiter, danach ist es wieder still (Huygenssches Prinzip). Er wird nur mit dem Abstand leiser, weil sich die Energie auf eine immer größere Kugeloberfläche verteilt. Das Nachkräuseln gibt es bei Wellen in zwei Dimensionen, etwa auf der Wasseroberfläche.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="herleitung">Die Gleichung der Saite</h2>
+
+          <p>Eine Saite mit Spannkraft $T$ und Massenbelag $\mu$ werde wenig
+            ausgelenkt, $|u_x| \ll 1$. Auf das Stück zwischen $x$ und
+            $x + \mathrm dx$ wirkt die Querkomponente der Zugkraft
+            $T\,u_x(x + \mathrm dx) - T\,u_x(x) \approx T\,u_{xx}\,\mathrm dx$.
+            Newton gibt $\mu\,\mathrm dx\,u_{tt} = T\,u_{xx}\,\mathrm dx$, also</p>
+          $$ u_{tt} = c^2u_{xx}, \qquad c^2 = \frac{T}{\mu} . $$
+          <p>Die physikalische Herleitung mit allen Näherungen steht bei den
+            <a href="../schwingungen-wellen/wellen.html#saite">Wellen</a>. Hier
+            geht es um die Mathematik der Gleichung, die nach der
+            Typeinteilung hyperbolisch ist
+            (<a href="pdgl-grundlagen.html#typen-zweiter-ordnung">Typen</a>).</p>
+
+          <h2 id="dalembert">Die Formel von d'Alembert</h2>
+
+          <p>In den charakteristischen Koordinaten $\xi = x - ct$,
+            $\eta = x + ct$ lautet die Gleichung $w_{\xi\eta} = 0$
+            (<a href="pdgl-grundlagen.html">Grundlagen</a>, Aufgabe 4). Jede
+            Lösung $u \in C^2(\mathbb R^2)$ ist daher
+            $u = F(x - ct) + G(x + ct)$ mit $F, G \in C^2$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (d'Alembert)</span>
+            <p>Seien $u_0 \in C^2(\mathbb R)$ und $u_1 \in C^1(\mathbb R)$. Das
+              Anfangswertproblem $u_{tt} = c^2u_{xx}$ auf
+              $\mathbb R \times \mathbb R$, $u(x, 0) = u_0(x)$,
+              $u_t(x, 0) = u_1(x)$ hat genau eine Lösung $u \in C^2$, nämlich
+              $$ \begin{aligned} u(x, t) &= \frac{u_0(x - ct) + u_0(x + ct)}{2} \\ &\quad + \frac{1}{2c}\int_{x - ct}^{x + ct} u_1(y)\,\mathrm dy . \end{aligned} $$</p>
+          </div>
+
+          <ol class="herleitung">
+            <li>Ansatz $u = F(x - ct) + G(x + ct)$. Die Anfangsbedingungen geben
+              $F + G = u_0$ und $c\,(-F' + G') = u_1$.</li>
+            <li>Integrieren der zweiten Gleichung:
+              $-F(x) + G(x) = \frac1c\int_0^x u_1\,\mathrm dy + K$ mit einer
+              Konstanten $K$.</li>
+            <li>Auflösen:
+              $F(x) = \tfrac12u_0(x) - \tfrac{1}{2c}\int_0^x u_1\,\mathrm dy - \tfrac K2$ und
+              $G(x) = \tfrac12u_0(x) + \tfrac{1}{2c}\int_0^x u_1\,\mathrm dy + \tfrac K2$.</li>
+            <li>Einsetzen in $F(x - ct) + G(x + ct)$: Die Konstanten heben sich
+              weg, die Integrale ergeben zusammen das Integral von $x - ct$ bis
+              $x + ct$. Weil jede Lösung diese Form hat und $F$, $G$ bis auf
+              $K$ festliegen, ist die Lösung eindeutig.</li>
+          </ol>
+
+          <p>Das Problem ist gut gestellt: Aus der Formel folgt
+            $\sup_x|u(\cdot, t)| \le \sup|u_0| + t\,\sup|u_1|$, kleine Änderungen
+            der Daten ändern die Lösung auf jedem endlichen Zeitintervall nur
+            wenig. Anders als bei der Wärmeleitung wird die Lösung aber nicht
+            glatter als die Daten. Ein Knick in $u_0$ läuft als Knick längs der
+            Charakteristiken weiter. Die Formel ergibt auch für nicht
+            differenzierbare Daten Sinn und definiert dann eine schwache Lösung,
+            etwa für die gezupfte Saite mit ihrer Dreiecksform.</p>
+
+          <h2 id="abhaengigkeit">Abhängigkeitsgebiet und Einflussbereich</h2>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 640 250" role="img" aria-label="Zwei Orts-Zeit-Diagramme. Links ein Punkt (x, t) mit zwei Charakteristiken, die schräg nach unten zur Ortsachse laufen und dort das rot markierte Intervall von x minus c t bis x plus c t einschließen; das Dreieck ist getönt. Rechts ein rot markiertes Intervall von a bis b auf der Ortsachse, von dessen Enden zwei Charakteristiken schräg nach außen oben laufen; der Keil dazwischen ist getönt.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="achse" x1="30" y1="200" x2="302" y2="200" marker-end="url(#pfeil-abb1)"/>
+<line class="achse" x1="30" y1="200" x2="30" y2="48" marker-end="url(#pfeil-abb1)"/>
+<text class="klein" x="300" y="216" text-anchor="end">x</text>
+<text class="klein" x="24" y="60" text-anchor="end">t</text>
+<polygon class="flaeche" points="160,90 50,200 270,200"/>
+<line class="kurve blau duenn" x1="160" y1="90" x2="50" y2="200"/>
+<line class="kurve blau duenn" x1="160" y1="90" x2="270" y2="200"/>
+<line class="kurve kupfer" x1="50" y1="200" x2="270" y2="200"/>
+<circle class="punkt" cx="160" cy="90" r="4"/>
+<text class="klein halo" x="160" y="80" text-anchor="middle">(x, t)</text>
+<text class="klein kupfer" x="50" y="218" text-anchor="middle">x − ct</text>
+<text class="klein kupfer" x="270" y="218" text-anchor="middle">x + ct</text>
+<text class="halo" x="160" y="30" text-anchor="middle">Abhängigkeitsgebiet</text>
+<line class="achse" x1="350" y1="200" x2="632" y2="200" marker-end="url(#pfeil-abb1)"/>
+<line class="achse" x1="350" y1="200" x2="350" y2="48" marker-end="url(#pfeil-abb1)"/>
+<text class="klein" x="630" y="216" text-anchor="end">x</text>
+<text class="klein" x="344" y="60" text-anchor="end">t</text>
+<polygon class="flaeche" points="470,200 510,200 620,90 360,90"/>
+<line class="kurve blau duenn" x1="470" y1="200" x2="360" y2="90"/>
+<line class="kurve blau duenn" x1="510" y1="200" x2="620" y2="90"/>
+<line class="kurve kupfer" x1="470" y1="200" x2="510" y2="200"/>
+<text class="klein kupfer" x="470" y="218" text-anchor="middle">a</text>
+<text class="klein kupfer" x="510" y="218" text-anchor="middle">b</text>
+<text class="halo" x="490" y="30" text-anchor="middle">Einflussbereich</text>
+<text class="klein blau halo" x="364" y="82" text-anchor="start">x = a − ct</text>
+<text class="klein blau halo" x="616" y="82" text-anchor="end">x = b + ct</text>
+<text class="klein halo" x="490" y="145" text-anchor="middle">u ≠ 0 möglich</text>
+<text class="klein halo" x="358" y="190" text-anchor="start">u = 0</text>
+<text class="klein halo" x="616" y="190" text-anchor="end">u = 0</text>
+</svg>
+<figcaption>Abb. 1: Links das Abhängigkeitsgebiet des Punkts
+              $(x, t)$: Nur die Anfangsdaten auf $[x - ct, x + ct]$ zählen (rot).
+              Rechts der Einflussbereich eines Anfangsintervalls $[a, b]$: Nur
+              im blau getönten Keil zwischen den Charakteristiken
+              $x = a - ct$ und $x = b + ct$ spürt man etwas von ihm.</figcaption>
+          </figure>
+
+          <div class="merkkasten">
+            <span class="titel">Endliche Ausbreitungsgeschwindigkeit</span>
+            <p>Der Wert $u(x, t)$ hängt nur von $u_0$ und $u_1$ auf dem
+              <strong>Abhängigkeitsgebiet</strong> $[x - ct, x + ct]$ ab.
+              Verschwinden die Anfangsdaten außerhalb von $[a, b]$, so ist
+              $u(x, t) = 0$ für $x \lt a - ct$ und für $x \gt b + ct$.</p>
+          </div>
+
+          <h2 id="energie">Energie und Eindeutigkeit</h2>
+
+          <p>Für die Saite ist die Energie im Intervall $I$
+            $$ E(t) = \int_I \Bigl(\tfrac12\mu\,u_t^2 + \tfrac12T\,u_x^2\Bigr)\,\mathrm dx , $$
+            kinetische plus Spannenergie.</p>
+
+          <ol class="herleitung">
+            <li>Ableiten unter dem Integral:
+              $E' = \int_I \bigl(\mu\,u_tu_{tt} + T\,u_xu_{xt}\bigr)\,\mathrm dx$.</li>
+            <li>Mit $\mu u_{tt} = Tu_{xx}$ wird der Integrand
+              $T\,(u_tu_{xx} + u_xu_{xt}) = T\,(u_tu_x)_x$.</li>
+            <li>Also ist $E'(t) = T\,[u_tu_x]_{\partial I}$: Die Energie ändert
+              sich nur durch die Leistung, die über die Ränder fließt.</li>
+          </ol>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Energieerhaltung)</span>
+            <p>Auf $[0, L]$ mit festen Enden ($u = 0$, also $u_t = 0$) oder
+              freien Enden ($u_x = 0$) ist $E(t)$ konstant. Folglich hat das
+              Anfangs-Randwertproblem höchstens eine Lösung.</p>
+          </div>
+
+          <p>Für die Eindeutigkeit betrachtet man die Differenz $w$ zweier
+            Lösungen. Sie hat Anfangsdaten null, also $E(0) = 0$, damit
+            $E(t) = 0$, also $w_t = w_x = 0$ und $w$ konstant gleich seinem
+            Anfangswert null. Dasselbe Argument über einem schrumpfenden
+            Intervall $[x_0 - c(t_0 - t), x_0 + c(t_0 - t)]$ beweist noch einmal
+            die endliche Ausbreitungsgeschwindigkeit, auch dort, wo es keine
+            explizite Formel gibt (etwa mit veränderlichem $c(x)$).</p>
+
+          <h2 id="spiegelung">Enden: die Spiegelungsmethode</h2>
+
+          <p>Auf der Halbgeraden $x \gt 0$ mit festem Ende $u(0, t) = 0$ setzt man
+            die Daten <strong>ungerade</strong> fort,
+            $u_0(-x) = -u_0(x)$, $u_1(-x) = -u_1(x)$, und löst auf ganz
+            $\mathbb R$. Die Lösung ist dann für alle Zeiten ungerade in $x$,
+            also null bei $x = 0$. Für ein freies Ende $u_x(0, t) = 0$ setzt man
+            <strong>gerade</strong> fort. Auf einem Intervall $[0, L]$ mit zwei
+            festen Enden setzt man ungerade an $0$ und an $L$ fort; das ergibt
+            eine $2L$-periodische Funktion, und die Lösung ist zeitlich periodisch:</p>
+          $$ u\Bigl(x, t + \frac{2L}{c}\Bigr) = u(x, t) . $$
+          <p>Zerlegt man die fortgesetzten Daten in eine Fourierreihe, wird
+            daraus die Darstellung als Summe von Eigenschwingungen
+            $\sin(n\pi x/L)\bigl[a_n\cos(n\pi ct/L) + b_n\sin(n\pi ct/L)\bigr]$ (Separation der
+            Variablen).</p>
+
+          <h2 id="duhamel">Mit Quelle: das Duhamel-Prinzip</h2>
+
+          <p>Wirkt eine äußere Kraft, $u_{tt} - c^2u_{xx} = f(x, t)$, so löst man
+            für jeden Zeitpunkt $s$ das homogene Problem mit dem Anfangsstoß
+            $f(\cdot, s)$ und addiert die Antworten:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Duhamel)</span>
+            <p>Für $f \in C^1$ löst
+              $$ u(x, t) = \frac{1}{2c}\int_0^t\!\!\int_{x - c(t - s)}^{x + c(t - s)} f(y, s)\,\mathrm dy\,\mathrm ds $$
+              die inhomogene Gleichung mit $u(x, 0) = u_t(x, 0) = 0$.</p>
+          </div>
+
+          <p>Das Integrationsgebiet ist genau das Abhängigkeitsdreieck von
+            $(x, t)$: Die Quelle wirkt nur, wenn ein Signal von ihr rechtzeitig
+            ankommt. Man kann es auch als Faltung mit der kausalen
+            <strong>Greenschen Funktion</strong>
+            $G(x, t) = \frac{1}{2c}\,\Theta(ct - |x|)$ lesen, der Antwort auf
+            einen Schlag $f = \delta(x)\delta(t)$
+            .</p>
+
+          <h2 id="drei-dimensionen">Drei Dimensionen: Kirchhoff und Huygens</h2>
+
+          <p>Für $u_{tt} = c^2\Delta u$ im $\mathbb R^3$ hilft das
+            <strong>Kugelmittel</strong>
+            $M_R[g](x) = \frac{1}{4\pi R^2}\oint_{|y - x| = R} g(y)\,\mathrm dS(y)$.
+            Für kugelsymmetrische $u(r, t)$ ist
+            $\Delta u = \frac1r\,\partial_r^2(ru)$, also erfüllt $ru$ die
+            eindimensionale Gleichung, und es folgt
+            $u = \frac1r\bigl[F(r - ct) + G(r + ct)\bigr]$. Dieselbe Idee für
+            die Kugelmittel einer beliebigen Lösung führt auf:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Kirchhoff-Formel)</span>
+            <p>Für $u_0 \in C^3$, $u_1 \in C^2$ ist die Lösung im
+              $\mathbb R^3$
+              $$ u(x, t) = \frac{\partial}{\partial t}\Bigl(t\,M_{c\,t}[u_0](x)\Bigr) + t\,M_{c\,t}[u_1](x) . $$</p>
+          </div>
+
+          <p>Es zählen nur die Daten auf der <em>Oberfläche</em> der Kugel vom
+            Radius $ct$ um $x$, nicht die im Inneren. Sind die Daten auf eine
+            Kugel vom Radius $a$ um den Ursprung beschränkt, so ist am Ort $x$
+            nur für $|x| - a \le ct \le |x| + a$ etwas zu spüren: Der Puls hat
+            eine scharfe Vorder- und Hinterkante (<strong>Huygenssches
+            Prinzip</strong>). In zwei Dimensionen erhält man die Lösung aus der
+            dreidimensionalen, indem man Daten nimmt, die nicht von $z$ abhängen
+            (Abstiegsmethode). Dann tragen alle Punkte der
+            <em>Kreisscheibe</em> vom Radius $ct$ bei, und hinter dem Puls bleibt
+            ein langsam abklingender Schweif. Allgemein gilt das Prinzip in den
+            ungeraden Raumdimensionen ab drei, in geraden nicht.</p>
+
+          <div class="alltag" data-symbole='{"A": "Vektorpotential", "R": "Abstand |x − x′|"}'>
+            <span class="titel">In der Physik: retardierte Potentiale</span>
+            <p>In Lorenz-Eichung erfüllen die Potentiale vier entkoppelte
+              Gleichungen
+              $\frac{1}{c^2}\partial_t^2\varphi - \Delta\varphi = \rho/\varepsilon_0$
+              und entsprechend für $\vec A$ mit $\mu_0\vec j$
+              (<a href="../elektrodynamik/eichung.html#lorenz-eichung">Lorenz-Eichung</a>).
+              Die kausale Greensche Funktion im Raum ist
+              $\delta(t - R/c)/(4\pi R)$, ein Kugelpuls auf der Lichtkegelfläche.
+              Daraus folgt
+              $$ \begin{gathered} \varphi(\vec x, t) = \frac{1}{4\pi\varepsilon_0}\int \frac{\rho(\vec x', t - R/c)}{R}\,\mathrm d^3x', \\ R = |\vec x - \vec x'| . \end{gathered} $$
+              Die Ladung wirkt mit der Laufzeit des Lichts, und nur über die
+              Lichtkegelfläche. Das ist das Huygenssche Prinzip der
+              Elektrodynamik.</p>
+          </div>
+
+          <h2 id="numerik">Auf dem Rechner: die Courant-Bedingung</h2>
+
+          <p>Ersetzt man beide zweiten Ableitungen durch zentrierte
+            Differenzenquotienten mit Gitterabständen $h$ und $\Delta t$, erhält
+            man das explizite Verfahren</p>
+          $$ \begin{gathered} u_j^{n+1} = 2u_j^n - u_j^{n-1} + \nu^2\bigl(u_{j+1}^n - 2u_j^n + u_{j-1}^n\bigr), \\ \nu = \frac{c\,\Delta t}{h} . \end{gathered} $$
+          <p>Setzt man eine Fourier-Mode $u_j^n = \lambda^n\mathrm e^{\mathrm ikjh}$
+            ein (von Neumann), ergibt sich
+            $\lambda^2 - 2\bigl(1 - 2\nu^2\sin^2\tfrac{kh}{2}\bigr)\lambda + 1 = 0$. Das
+            Produkt der beiden Wurzeln ist $1$. Beide haben genau dann den
+            Betrag $1$, wenn sie komplex konjugiert sind, also wenn
+            $|1 - 2\nu^2\sin^2\tfrac{kh}{2}| \le 1$ für alle $k$ gilt.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Courant-Friedrichs-Lewy-Bedingung</span>
+            <p>Das Verfahren ist stabil, wenn
+              $$ \frac{c\,\Delta t}{h} \le 1 $$
+              (in zwei Dimensionen mit gleichen Abständen
+              $c\,\Delta t/h \le 1/\sqrt2$). Das numerische
+              Abhängigkeitsgebiet muss das echte enthalten. Bei
+              Gleichheit ist es nur noch grenzwertig stabil.</p>
+          </div>
+
+          <p>Ist die Bedingung verletzt, wächst eine Mode wie $|\lambda|^n$, meist
+            die kürzeste, die das Gitter darstellen kann; nach wenigen Schritten
+            zeigt die Rechnung ein Zickzack mit riesigen Werten. Anders als bei
+            der Wärmeleitung, wo $\Delta t \sim h^2$ nötig ist, genügt hier
+            $\Delta t \sim h$.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"f": "Frequenz des Grundtons", "u_m": "Auslenkung der Mitte beim Zupfen", "v": "Geschwindigkeit der Saitenmitte"}'>
+            <h3>Beispiel 1: Die gezupfte Gitarrensaite</h3>
+            <p>Die A-Saite einer Gitarre hat die schwingende Länge
+              $L = 0{,}65\,\mathrm m$, den Grundton $f = 110\,\mathrm{Hz}$ und
+              die Spannkraft $T = 70\,\mathrm N$.Sie wird in der Mitte um
+              $u_m = 3{,}0\,\mathrm{mm}$ ausgelenkt und losgelassen.</p>
+            <p><strong>Gegeben:</strong> $L$, $f$, $T$, $u_m$.
+              <strong>Gesucht:</strong> $c$, $\mu$, die Form nach
+              $L/(4c)$ und $L/(2c)$, die Geschwindigkeit der Saitenmitte
+              danach.</p>
+            <ol>
+              <li>Periode $2L/c = 1/f$, also
+                $c = 2Lf = 2\cdot 0{,}65\,\mathrm m\cdot 110\,\mathrm s^{-1} = 143\,\mathrm{m/s}$.</li>
+              <li>Massenbelag $\mu = T/c^2 = 70\,\mathrm N/(143\,\mathrm{m/s})^2 = 3{,}4\,\mathrm{g/m}$.</li>
+              <li>D'Alembert mit ungerader $2L$-periodischer Fortsetzung: Das
+                Dreieck zerfällt in zwei halbhohe Dreiecke, die mit $c$
+                auseinanderlaufen. Nach $L/(4c) = 1{,}1\,\mathrm{ms}$ hat jedes
+                ein Viertel der Länge zurückgelegt; dazwischen entsteht ein
+                waagerechtes Stück der Höhe $1{,}5\,\mathrm{mm}$, die Saite ist
+                ein Trapez.</li>
+              <li>Nach $L/(2c) = 2{,}3\,\mathrm{ms}$ erreichen die Spitzen die
+                Enden und treffen dort auf ihre umgedrehten Spiegelbilder: Die
+                Saite ist gerade, $u = 0$ überall.</li>
+              <li>Die Mitte liegt ab $t = 0$ auf dem waagerechten Stück, das mit
+                der Steigung des Dreiecks absinkt. Die rechte Hälfte des
+                Dreiecks hat die Steigung $u_m/(L/2)$, also
+                $$ \begin{aligned} |u_t| &= c\cdot\frac{u_m}{L/2} = 143\,\mathrm{m/s}\cdot\frac{3{,}0\,\mathrm{mm}}{0{,}325\,\mathrm m} \\ &= 1{,}3\,\mathrm{m/s} . \end{aligned} $$</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm N/(\mathrm{m^2/s^2}) = \mathrm{kg/m}$;
+              $\mathrm{m/s}\cdot\mathrm{mm}/\mathrm m = \mathrm{mm/s}$, hier
+              $1{,}32 \cdot 10^3\,\mathrm{mm/s}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Mitte bewegt
+              sich mit konstanter Geschwindigkeit, nicht sinusförmig: Die
+              gezupfte Saite bewegt sich in geraden Stücken mit wandernden
+              Knicken und enthält deshalb viele Obertöne, beim Zupfen in der
+              Mitte nur die ungeraden. Nach
+              $1/f = 9{,}1\,\mathrm{ms}$ ist alles wieder wie am Anfang. Der
+              Massenbelag von einigen Gramm pro Meter passt zu einer
+              umwickelten Stahlsaite.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"T": "Spannkraft der Leine", "μ": "Massenbelag der Leine", "t_1": "Zeitpunkt, zu dem die Bewegung ankommt", "t_2": "Zeitpunkt, ab dem die volle Höhe erreicht ist", "x": "Abstand von der Schlagstelle"}'>
+            <h3>Beispiel 2: Ein Schlag auf die Wäscheleine</h3>
+            <p>Eine lange Wäscheleine ($T = 40\,\mathrm N$,
+              $\mu = 0{,}10\,\mathrm{kg/m}$) liegt gerade. Ein Stock trifft sie
+              und gibt dem Stück $|x| \lt a$ mit $a = 5{,}0\,\mathrm{cm}$ die
+              Geschwindigkeit $v_0 = 3{,}0\,\mathrm{m/s}$ nach oben.</p>
+            <p><strong>Gegeben:</strong> $T$, $\mu$, $a$, $v_0$.
+              <strong>Gesucht:</strong> Form der Leine, wann sich der Punkt
+              $x = 1{,}0\,\mathrm m$ bewegt und wie hoch er schließlich
+              steht.</p>
+            <ol>
+              <li>$c = \sqrt{T/\mu} = \sqrt{400}\,\mathrm{m/s} = 20\,\mathrm{m/s}$.</li>
+              <li>D'Alembert mit $u_0 = 0$:
+                $u(x, t) = \frac{1}{2c}\int_{x - ct}^{x + ct} u_1\,\mathrm dy = \frac{v_0}{2c}\,\bigl|[x - ct, x + ct] \cap [-a, a]\bigr|$,
+                also $v_0/(2c)$ mal der Länge des Überlapps.</li>
+              <li>Für $ct \gt a$ ist der Überlapp bei $|x| \lt ct - a$ ganz
+                $[-a, a]$, also $u = v_0a/c$. Nach außen fällt die Leine
+                linear auf null bei $|x| = ct + a$: ein Trapez, das sich mit $c$
+                nach beiden Seiten verbreitert.</li>
+              <li>Höhe:
+                $v_0a/c = 3{,}0\,\mathrm{m/s}\cdot 0{,}050\,\mathrm m/(20\,\mathrm{m/s}) = 7{,}5\,\mathrm{mm}$.</li>
+              <li>Der Punkt $x = 1{,}0\,\mathrm m$ beginnt sich bei
+                $t_1 = (x - a)/c = 47{,}5\,\mathrm{ms}$ zu heben und erreicht die
+                volle Höhe bei $t_2 = (x + a)/c = 52{,}5\,\mathrm{ms}$.</li>
+            </ol>
+            <p>Einheitencheck: $\sqrt{\mathrm N/(\mathrm{kg/m})} = \mathrm{m/s}$;
+              $(\mathrm{m/s})\cdot\mathrm m/(\mathrm{m/s}) = \mathrm m$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Jeder Punkt hebt sich
+              um $7{,}5\,\mathrm{mm}$ und bleibt dort, bis Reflexionen von den
+              Enden kommen. In einer Dimension hinterlässt ein Stoß also eine
+              dauerhafte Stufe, kein kurzer Puls: Das ist das Gegenteil des
+              Huygensschen Prinzips. Der Impuls $\mu\,2a\,v_0$ bleibt erhalten und steckt in den
+              beiden laufenden Flanken; hinter ihnen ruht die angehobene Leine.
+              In Wirklichkeit sinkt die Leine durch ihr Gewicht und die Reibung
+              langsam zurück.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"a": "Radius des Ballons", "r": "Abstand vom Ballonmittelpunkt", "c": "Schallgeschwindigkeit", "L_p": "Schalldruckpegel"}'>
+            <h3>Beispiel 3: Der Knall eines platzenden Ballons</h3>
+            <p>Ein Ballon vom Radius $a = 10\,\mathrm{cm}$ mit Überdruck
+              $p_0 = 2{,}0\,\mathrm{kPa}$platzt zur Zeit $0$. Der
+              Überdruck $p(r, t)$ erfüllt die Wellengleichung mit
+              $c = 343\,\mathrm{m/s}$, Anfangsdaten
+              $p = p_0$ für $r \lt a$, sonst $0$, und $p_t = 0$.</p>
+            <p><strong>Gegeben:</strong> $a$, $p_0$, $c$.
+              <strong>Gesucht:</strong> Druckverlauf bei $r = 5{,}0\,\mathrm m$,
+              Spitzendruck, Pegel und Dauer.</p>
+            <ol>
+              <li>Für kugelsymmetrische Lösungen erfüllt $rp$ die
+                eindimensionale Gleichung, mit Anfangsdaten $r\,p_0$ auf
+                $|r| \lt a$ (ungerade auf $r \lt 0$ fortgesetzt, damit $rp$ bei
+                $r = 0$ verschwindet).</li>
+              <li>D'Alembert für $r \gt a$:
+                $r\,p(r, t) = \tfrac12(r - ct)\,p_0$, solange
+                $|r - ct| \lt a$, sonst $0$ (der Anteil mit $r + ct$ liegt
+                außerhalb der Kugel). Also
+                $$ \begin{gathered} p(r, t) = \frac{p_0}{2}\cdot\frac{r - ct}{r} \\ \text{für } r - a \lt ct \lt r + a . \end{gathered} $$</li>
+              <li>Bei $r = 5{,}0\,\mathrm m$: Ankunft nach
+                $(r - a)/c = 14{,}3\,\mathrm{ms}$ mit dem Spitzendruck
+                $p_0a/(2r) = 2000\,\mathrm{Pa}\cdot 0{,}10/10 = 20\,\mathrm{Pa}$.
+                Danach fällt der Druck linear auf $-20\,\mathrm{Pa}$ und springt
+                nach $2a/c = 0{,}58\,\mathrm{ms}$ auf null.</li>
+              <li>Pegel der Spitze:
+                $20\log_{10}\bigl(20\,\mathrm{Pa}/20\,\mu\mathrm{Pa}\bigr) = 120\,\mathrm{dB}$.</li>
+            </ol>
+            <figure class="abbildung">
+              <svg class="abb" viewBox="0 0 520 240" role="img" aria-label="Druck über der Zeit: zunächst null, dann ein senkrechter Sprung auf plus 20 Pascal, danach ein linearer Abfall bis minus 20 Pascal nach 0,58 Millisekunden, dann ein senkrechter Sprung zurück auf null. Die Form erinnert an ein N.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="achse" x1="60" y1="120" x2="495" y2="120" marker-end="url(#pfeil-abb2)"/>
+<line class="achse" x1="60" y1="215" x2="60" y2="22" marker-end="url(#pfeil-abb2)"/>
+<text class="klein" x="492" y="138" text-anchor="end">t in ms</text>
+<text class="klein" x="54" y="26" text-anchor="end">p in Pa</text>
+<polyline class="kurve blau" fill="none" points="60,120 136.4,120 136.4,40 359,200 359,120 480,120"/>
+<line class="achse" x1="56" y1="40" x2="60" y2="40"/>
+<text class="klein" x="52" y="44" text-anchor="end">+20</text>
+<line class="hilfslinie" x1="60" y1="40" x2="480" y2="40"/>
+<line class="achse" x1="56" y1="200" x2="60" y2="200"/>
+<text class="klein" x="52" y="204" text-anchor="end">−20</text>
+<line class="hilfslinie" x1="60" y1="200" x2="480" y2="200"/>
+<line class="achse" x1="136.4" y1="120" x2="136.4" y2="124"/>
+<text class="klein" x="128.4" y="138" text-anchor="middle">0,0</text>
+<line class="achse" x1="212.7" y1="120" x2="212.7" y2="124"/>
+<text class="klein" x="212.7" y="138" text-anchor="middle">0,2</text>
+<line class="achse" x1="289.1" y1="120" x2="289.1" y2="124"/>
+<text class="klein" x="289.1" y="138" text-anchor="middle">0,4</text>
+<line class="achse" x1="365.5" y1="120" x2="365.5" y2="124"/>
+<text class="klein" x="365.5" y="138" text-anchor="middle">0,6</text>
+<line class="achse" x1="441.8" y1="120" x2="441.8" y2="124"/>
+<text class="klein" x="441.8" y="138" text-anchor="middle">0,8</text>
+<text class="klein kupfer halo" x="365" y="200" text-anchor="start">0,58</text>
+</svg>
+<figcaption>Abb. 2: Druck in $5\,\mathrm m$ Abstand über der Zeit
+                seit der Ankunft. Erst eine Überdruckspitze, dann ein linearer
+                Abfall in einen gleich tiefen Unterdruck, dann Stille: eine
+                N-Welle von $0{,}58\,\mathrm{ms}$ Dauer.</figcaption>
+            </figure>
+            <p>Einheitencheck: $\mathrm{Pa}\cdot\mathrm m/\mathrm m = \mathrm{Pa}$;
+              $\mathrm m/(\mathrm{m/s}) = \mathrm s$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Der Puls ist so kurz
+              wie die Laufzeit über den Ballondurchmesser und danach ist es still,
+              wie es das Huygenssche Prinzip verlangt. Die Spitze fällt wie
+              $1/r$. Die Fläche unter der N-Welle ist null: Eine Kugelwelle kann
+              in drei Dimensionen keinen bleibenden Überdruck hinterlassen.
+              $120\,\mathrm{dB}$ in fünf Metern ist für einen platzenden Ballon
+              realistisch laut; in der Nähe ist die Näherung kleiner Amplituden
+              nicht mehr gut.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Wenn nichts anderes gesagt ist, ist die Saite unendlich lang und
+            $c \gt 0$.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Prüfe, dass $u(x, t) = \sin(x - ct) + (x + ct)^2$ die
+              Wellengleichung löst. Welche Teile laufen nach rechts, welche nach
+              links? Welche Anfangsdaten gehören dazu?</p>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Jede Funktion von $x - ct$ allein läuft nach rechts, jede von $x + ct$ allein nach links, und beide lösen die Gleichung. Für die Anfangsdaten setzt du $t = 0$ in $u$ und in $u_t$ ein.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>$u_{tt} = -c^2\sin(x - ct) + 2c^2$ und
+                $u_{xx} = -\sin(x - ct) + 2$, also $u_{tt} = c^2u_{xx}$. Der
+                Sinus läuft nach rechts, die Parabel nach links. Anfangsdaten:
+                $u_0(x) = \sin x + x^2$, $u_1(x) = -c\cos x + 2cx$.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Löse mit der Formel von d'Alembert: $u_0 = 0$,
+              $u_1(x) = \cos x$. Was für eine Welle ist das?</p>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Setze in die Formel von d'Alembert ein; nur das Integral über $u_1$ bleibt übrig. Mit einem Additionstheorem kannst du das Ergebnis als Produkt einer Funktion von $x$ und einer von $t$ schreiben und daran ablesen, ob die Welle läuft.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>$$ \begin{aligned} u &= \frac{1}{2c}\int_{x - ct}^{x + ct}\cos y\,\mathrm dy \\ &= \frac{\sin(x + ct) - \sin(x - ct)}{2c} = \frac{1}{c}\cos x\,\sin(ct) . \end{aligned} $$
+                Eine stehende Welle: Die Form $\cos x$ bleibt am Ort, nur ihre
+                Höhe schwingt. Die Knoten bei $x = \pi/2 + n\pi$ bewegen sich
+                nie. Eine stehende Welle ist die Summe zweier gegenläufiger
+                Wellen gleicher Amplitude.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"g": "Pulsform"}'>
+            <h3>Aufgabe 3: Reflexion am Ende
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Auf der Halbgeraden $x \gt 0$ läuft ein Puls $u = g(x + ct)$ auf das
+              Ende $x = 0$ zu ($g$ verschwindet außerhalb von $[1, 2]$).</p>
+            <ol type="a">
+              <li>Bestimme die Lösung für ein festes Ende $u(0, t) = 0$.</li>
+              <li>Ebenso für ein freies Ende $u_x(0, t) = 0$.</li>
+              <li>Wann ist der Puls ganz reflektiert? Was passiert dazwischen am
+                festen Ende?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Denke dir hinter dem Ende eine Spiegelwelle, die nach rechts läuft und gleichzeitig mit dem Puls ankommt. Ihr Vorzeichen folgt aus der Randbedingung bei $x = 0$. Für (c): Der Puls belegt $1 \le x + ct \le 2$; überlege, wann sein letzter Punkt das Ende passiert hat.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Ungerade Fortsetzung: Für $x \lt 0$ läuft der Spiegelpuls
+                  $-g(-x + ct)$ nach rechts. Auf $x \gt 0$ ist
+                  $$ u(x, t) = g(x + ct) - g(ct - x) . $$
+                  Probe: $u(0, t) = g(ct) - g(ct) = 0$. Der reflektierte Puls ist
+                  umgedreht und seitenverkehrt.</li>
+                <li>Gerade Fortsetzung: $u = g(x + ct) + g(ct - x)$. Probe:
+                  $u_x(0, t) = g'(ct) - g'(ct) = 0$. Der Puls kommt aufrecht
+                  zurück; am Ende ist die Auslenkung kurz doppelt so groß.</li>
+                <li>Der Puls erreicht das Ende bei $t = 1/c$ und ist bei
+                  $t = 2/c$ ganz zurückgeworfen. Dazwischen überlagern sich
+                  einfallender und reflektierter Teil; am festen Ende bleibt
+                  $u = 0$, aber die Steigung $u_x$ verdoppelt sich: Dort
+                  wirkt die größte Querkraft $T\,u_x$ auf die Halterung.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"T": "Spannkraft", "μ": "Massenbelag", "w": "Breite des Pulses"}'>
+            <h3>Aufgabe 4: Die Energie eines Pulses
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Auf einer Leine mit $T = 40\,\mathrm N$ läuft der Puls
+              $u = A\,\mathrm e^{-(x - ct)^2/w^2}$ mit $A = 2{,}0\,\mathrm{cm}$ und
+              $w = 20\,\mathrm{cm}$.</p>
+            <ol type="a">
+              <li>Zeige, dass für jede nach rechts laufende Welle die
+                kinetische und die Spannenergie in jedem Punkt gleich groß
+                sind.</li>
+              <li>Berechne die Gesamtenergie des Pulses.</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Die Energiedichte besteht aus $\tfrac12\mu u_t^2$ und $\tfrac12 T u_x^2$. Für (a): Bei einer nach rechts laufenden Welle hängen $u_t$ und $u_x$ über $c$ zusammen, und $c^2 = T/\mu$. Für (b): Nach (a) brauchst du nur die Spannenergie, $\mu$ fällt heraus; es bleibt ein Gauß-Integral der Form $\int x^2\mathrm e^{-a x^2}\,\mathrm dx$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Für $u = F(x - ct)$ ist $u_t = -cF'$, $u_x = F'$, also
+                  $\tfrac12\mu u_t^2 = \tfrac12\mu c^2F'^2 = \tfrac12TF'^2 = \tfrac12Tu_x^2$
+                  wegen $\mu c^2 = T$.</li>
+                <li>$E = \int T\,u_x^2\,\mathrm dx$. Mit $u_x = -\frac{2\xi}{w^2}A\,\mathrm e^{-\xi^2/w^2}$
+                  ($\xi = x - ct$) und
+                  $\int \xi^2\mathrm e^{-2\xi^2/w^2}\,\mathrm d\xi = \frac{\sqrt\pi}{2}\bigl(\frac{w^2}{2}\bigr)^{3/2}$:
+                  $$ \begin{aligned} E &= \frac{TA^2}{w}\sqrt{\frac\pi2} = \frac{40\,\mathrm N\cdot(0{,}020\,\mathrm m)^2}{0{,}20\,\mathrm m}\cdot 1{,}25 \\ &= 0{,}10\,\mathrm J . \end{aligned} $$
+                  Etwa die Energie, mit der eine Tafel Schokolade aus zehn
+                  Zentimetern Höhe fällt.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5: Antrieb und Resonanz
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Löse $u_{tt} - c^2u_{xx} = f$ mit $u(x, 0) = u_t(x, 0) = 0$ mit dem
+              Duhamel-Prinzip für</p>
+            <ol type="a">
+              <li>$f(x, t) = \sin x$,</li>
+              <li>$f(x, t) = \sin x\,\cos(\omega t)$ mit $\omega \ne c$,</li>
+              <li>$f(x, t) = \sin x\,\cos(ct)$. Was ist anders?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Nach Duhamel wirkt jede Zeitscheibe $f(\cdot, s)$ wie eine Anfangsgeschwindigkeit zur Zeit $s$, die sich nach d'Alembert weiterentwickelt; danach integrierst du über $s$. Zur Kontrolle: Der Ansatz $u = \sin x\,a(t)$ macht daraus eine gewöhnliche Gleichung für $a(t)$. Für (c): Vergleiche die Antriebsfrequenz mit der Eigenfrequenz dieser Gleichung.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Inneres Integral:
+                  $\int_{x - c(t - s)}^{x + c(t - s)}\sin y\,\mathrm dy = 2\sin x\,\sin\bigl(c(t - s)\bigr)$.
+                  Dann
+                  $u = \frac{\sin x}{c}\int_0^t\sin\bigl(c(t - s)\bigr)\mathrm ds = \frac{\sin x}{c^2}\bigl(1 - \cos(ct)\bigr)$.</li>
+                <li>Ebenso
+                  $u = \frac{\sin x}{c}\int_0^t\sin\bigl(c(t - s)\bigr)\cos(\omega s)\,\mathrm ds = \frac{\sin x}{c^2 - \omega^2}\bigl(\cos\omega t - \cos ct\bigr)$.
+                  Probe: Mit $u = \sin x\,a(t)$ wird die Gleichung zu
+                  $a'' + c^2a = \cos\omega t$; die Lösung oben erfüllt sie mit
+                  $a(0) = a'(0) = 0$.</li>
+                <li>Grenzwert $\omega \to c$ (oder direkt):
+                  $u = \frac{t\,\sin(ct)}{2c}\,\sin x$. Die Amplitude wächst
+                  linear in der Zeit. Die Kraft hat genau die Form und Frequenz
+                  einer Eigenschwingung: Resonanz. Für jede andere räumliche Form
+                  $\sin(kx)$ liegt die Resonanz bei $\omega = ck$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"Δt": "Zeitschritt", "h": "Gitterabstand"}'>
+            <h3>Aufgabe 6: Wie klein muss der Zeitschritt sein?
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Die Gitarrensaite aus Beispiel 1 ($c = 143\,\mathrm{m/s}$,
+              $L = 0{,}65\,\mathrm m$) soll mit dem expliziten Verfahren der
+              Vertiefung simuliert werden.</p>
+            <ol type="a">
+              <li>Wie groß darf $\Delta t$ bei $h = 1{,}0\,\mathrm{cm}$ sein, wie
+                viele Zeitschritte braucht eine Sekunde Klang?</li>
+              <li>Zeige: Für $\nu \gt 1$ gibt es eine Mode mit $|\lambda| \gt 1$. Welche
+                wächst am schnellsten, und wie stark nach $N = 20$ Schritten bei
+                $\nu = 1{,}1$?</li>
+              <li>Was ändert sich, wenn man das Gitter halbiert?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Die Courant-Zahl $\nu = c\,\Delta t/h$ darf höchstens 1 sein: In einem Zeitschritt darf die Welle nicht weiter als eine Gitterzelle laufen. Für (b): Setze eine Mode $\mathrm e^{\mathrm i k x}$ in das Verfahren ein; das gibt eine quadratische Gleichung für den Verstärkungsfaktor $\lambda$. Für (c): Überlege, wie sich das erlaubte $\Delta t$ und damit die Zahl der Schritte ändert.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\Delta t \le h/c = 0{,}010\,\mathrm m/(143\,\mathrm{m/s}) = 70\,\mu\mathrm s$;
+                  für eine Sekunde mindestens $1{,}43 \cdot 10^4$ Schritte, bei
+                  $66$ Gitterpunkten.</li>
+                <li>Mit $q = 1 - 2\nu^2\sin^2(kh/2)$ sind die Wurzeln
+                  $\lambda = q \pm \sqrt{q^2 - 1}$. Für $q \lt -1$ ist
+                  $|q - \sqrt{q^2 - 1}| \gt 1$. Am kleinsten ist $q$ für
+                  $kh = \pi$ (Zickzack von Punkt zu Punkt):
+                  $q = 1 - 2\nu^2 = -1{,}42$ bei $\nu = 1{,}1$, also
+                  $|\lambda| = 1{,}42 + \sqrt{1{,}42^2 - 1} = 2{,}43$. Nach $20$
+                  Schritten ist ein Rundungsfehler von $10^{-16}$ auf
+                  $2{,}43^{20} \cdot 10^{-16} = 5 \cdot 10^{-9}$ gewachsen, nach
+                  $60$ Schritten auf etwa $10^{7}$.</li>
+                <li>Halbes $h$ erfordert halbes $\Delta t$: doppelt so viele
+                  Punkte und doppelt so viele Schritte, also viermal mehr
+                  Rechenarbeit. Bei der Wärmeleitung wäre es achtmal mehr, weil
+                  dort $\Delta t \sim h^2$ ist.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

@@ -632,26 +632,73 @@ function starteFormeln() {
     return suchBestand;
   }
 
-  /* Treffer nach Punkten: Wortanfang im Titel zählt am meisten, dann
-     irgendwo im Titel, dann Wortanfang in Fachgebiet/Kapitel/Stichwort.
-     Gleichstand: Reihenfolge in daten.js. */
+  /* Suchwörter je Thema (Glossar-Begriffe, Zwischenüberschriften,
+     kursive Fachwörter) aus js/suchindex-daten.js, ERZEUGT von
+     werkzeuge/suchindex.py. Die Datei ist groß (ca. 170 KB) und wird
+     darum erst geladen, wenn jemand die Suche öffnet. Ein <script>-Tag
+     funktioniert auch unter file:// (fetch() dagegen nicht). */
+  var suchIndexLaedt = false;
+  function ladeSuchIndex(fertig) {
+    if (window.SUCHINDEX || suchIndexLaedt) return;
+    suchIndexLaedt = true;
+    var s = document.createElement("script");
+    s.src = ROOT + "js/suchindex-daten.js";
+    s.onload = fertig;
+    document.head.append(s);
+  }
+
+  /* Die Suchwörter eines Themas, normiert wie die Anfrage:
+     { text, norm, anker, art } – art b = Begriff, u = Überschrift,
+     w = Fachwort im Text. Ohne geladenen Index: leere Liste. */
+  function indexVon(e) {
+    if (e.index) return e.index;
+    if (!window.SUCHINDEX) return [];
+    e.index = (window.SUCHINDEX[e.thema.id] || []).map(function (x) {
+      return { text: x[0], norm: " " + normiere(x[0]), anker: x[1], art: x[2] };
+    });
+    return e.index;
+  }
+
+  /* Treffer nach Punkten, je Suchwort der beste Fund:
+       Wortanfang im Titel 4, Glossar-Begriff (Wortanfang) 3,
+       irgendwo im Titel 2, Fachgebiet/Kapitel/Stichwort 1,
+       Überschrift oder Fachwort (Wortanfang) 1, Begriff mitten im
+       Wort 1 („pendel“ in „Fadenpendel“), Überschrift/Fachwort mitten
+       im Wort 0,5. Jedes Suchwort muss irgendwo vorkommen.
+     Gleichstand: mehr Funde im Index zuerst (wer „Pendel“ sucht, will
+     das Thema mit Feder-, Faden- und Sekundenpendel), sonst Reihenfolge
+     in daten.js.
+     Kam ein Wort nicht im Titel vor, merkt sich der Treffer den
+     Fund im Index (grund): Die Liste zeigt ihn an, und der Link springt
+     direkt zum passenden Abschnitt. */
   function sucheThemen(anfrage) {
     var woerter = normiere(anfrage).split(" ").filter(Boolean);
     if (woerter.length === 0) return [];
     var treffer = [];
     suchEintraege().forEach(function (e, nr) {
-      var punkte = 0;
+      var punkte = 0, grund = null, grundPunkte = 0, funde = 0;
       for (var i = 0; i < woerter.length; i++) {
-        var w = woerter[i];
-        if (e.titel.indexOf(" " + w) !== -1) punkte += 4;
-        else if (w.length > 1 && e.titel.indexOf(w) !== -1) punkte += 2;
-        else if (e.rest.indexOf(" " + w) !== -1) punkte += 1;
-        else return;
+        var w = woerter[i], beste = 0, fund = null;
+        if (e.titel.indexOf(" " + w) !== -1) beste = 4;
+        else if (w.length > 1 && e.titel.indexOf(w) !== -1) beste = 2;
+        else if (e.rest.indexOf(" " + w) !== -1) beste = 1;
+        if (beste < 4) {
+          indexVon(e).forEach(function (x) {
+            var p = 0;
+            if (x.norm.indexOf(" " + w) !== -1) p = x.art === "b" ? 3 : 1;
+            else if (w.length >= 4 && x.norm.indexOf(w) !== -1) p = x.art === "b" ? 1 : 0.5;
+            if (p) funde++;
+            if (p > beste) { beste = p; fund = x; }
+          });
+        }
+        if (!beste) return;
+        punkte += beste;
+        if (fund && beste > grundPunkte) { grund = fund; grundPunkte = beste; }
       }
-      treffer.push({ e: e, punkte: punkte, nr: nr });
+      treffer.push({ e: e, punkte: punkte, funde: funde, nr: nr, grund: grund });
     });
-    treffer.sort(function (a, b) { return b.punkte - a.punkte || a.nr - b.nr; });
-    return treffer.map(function (t) { return t.e; });
+    treffer.sort(function (a, b) { return b.punkte - a.punkte || b.funde - a.funde || a.nr - b.nr; });
+    return treffer.map(function (t) { return { thema: t.e.thema, gebiet: t.e.gebiet, kapitel: t.e.kapitel, grund: t.grund }; });
   }
 
   /* Titel mit hervorgehobenen Suchwörtern (<mark>) */
@@ -694,7 +741,7 @@ function starteFormeln() {
     feld.id = "such-feld";
     var eingabe = el("input", "such-eingabe");
     eingabe.type = "search";
-    eingabe.placeholder = "Thema suchen, z. B. Impuls";
+    eingabe.placeholder = "Thema oder Begriff, z. B. Entropie";
     eingabe.setAttribute("aria-label", "Thema suchen");
     eingabe.setAttribute("autocomplete", "off");
     eingabe.setAttribute("spellcheck", "false");
@@ -738,11 +785,17 @@ function starteFormeln() {
         li.id = "such-treffer-" + i;
         li.setAttribute("role", "option");
         var a = el("a", "menue-eintrag such-treffer");
-        a.href = ROOT + e.thema.datei;
+        a.href = ROOT + e.thema.datei + (e.grund && e.grund.anker ? "#" + e.grund.anker : "");
         a.tabIndex = -1;
         var text = el("span", "menue-text");
-        text.append(markiere(e.thema.titel, anfrage),
-          el("span", "menue-zeile", e.gebiet.name + " · " + e.kapitel.name));
+        /* Unter dem Titel: Fachgebiet und Kapitel, oder, wenn das Thema
+           über den Suchindex gefunden wurde, wo das Wort vorkommt */
+        var zeile = e.gebiet.name + " · " + e.kapitel.name;
+        if (e.grund) {
+          zeile = (e.grund.art === "b" ? "Begriff" : e.grund.art === "u" ? "Abschnitt" : "im Text") +
+            " „" + e.grund.text + "“ · " + e.gebiet.name;
+        }
+        text.append(markiere(e.thema.titel, anfrage), el("span", "menue-zeile", zeile));
         a.append(iconElement(e.gebiet.id), text);
         a.addEventListener("mousemove", function () { if (gewaehlt !== i) waehle(i); });
         li.append(a);
@@ -753,7 +806,7 @@ function starteFormeln() {
       waehle(links.length ? 0 : -1);
 
       if (!anfrage) {
-        hinweis.textContent = "Findet jedes Thema, das schon online ist: nach Titel, Fachgebiet oder Kapitel.";
+        hinweis.textContent = "Findet jedes Thema, das schon online ist: nach Titel, Fachbegriff, Abschnitt oder Fachgebiet.";
       } else if (treffer.length === 0) {
         hinweis.append("Kein passendes Thema gefunden. ");
         var alle = el("a", null, "Alle Themen im Überblick");
@@ -769,6 +822,7 @@ function starteFormeln() {
       knopf.setAttribute("aria-expanded", String(zustand));
       huelle.classList.toggle("offen", zustand);
       if (zustand) {
+        ladeSuchIndex(function () { if (offen) zeigeTreffer(); });
         zeigeTreffer();
         eingabe.focus();
         eingabe.select();
@@ -823,19 +877,7 @@ function starteFormeln() {
     document.body.append(footer);
   }
 
-  /* ---------------------------------------------------------------------
-     Tab-System der Themenseiten
-     ---------------------------------------------------------------------
-     Erwartet: <div class="tabs"> mit <section class="tab" id="..."
-     data-titel="..."> als Kinder. Leere Sektionen werden entfernt, für den
-     Rest werden Knöpfe erzeugt. Der Start-Tab kommt aus dem URL-Hash
-     (#vertiefung, oder #id einer Überschrift innerhalb eines Tabs) oder
-     aus der zuletzt selbst gewählten Ebene (localStorage "modus":
-     "laie" → Verstehen, "studium" → Vertiefung; gesetzt beim Klick auf
-     den Reiter "Verstehen" bzw. "Vertiefung").
-     Bei jedem Wechsel wird das Ereignis "tabgewechselt" ausgelöst
-     (detail = die sichtbare Sektion) – die Seitenleiste hört darauf.
-     --------------------------------------------------------------------- */
+  
   function baueTabs() {
     var container = document.querySelector(".tabs");
     if (!container) return;
@@ -927,7 +969,7 @@ function starteFormeln() {
        auch die Ebene) und springt zurück an den Anfang des Inhalts.
        CSS: .reiter-weiter in themenseite.css */
     var WEITER = {
-      vertiefung: ["Tiefer einsteigen", "Dieselbe Idee mit Definitionen, Herleitungen und Grenzfällen, so wie in der Vorlesung."],
+      vertiefung: ["Tiefer einsteigen", "Dieselbe Idee mit Definitionen, Herleitungen und Grenzfällen, mit voller Mathematik."],
       beispiele:  ["Jetzt rechnen", "Durchgerechnete Beispiele mit allen Zwischenschritten und Einheiten."],
       aufgaben:   ["Selbst üben", "Aufgaben von leicht bis schwer, die Lösungen stehen zum Aufklappen darunter."]
     };
@@ -989,6 +1031,16 @@ function starteFormeln() {
     var start = null;
     var hash = location.hash.replace("#", "");
     var hashZiel = hash ? document.getElementById(hash) : null;
+    /* Sprungmarken wie „vertiefung-3“ (3. Überschrift im Reiter
+       Vertiefung) vergeben Seitenleiste und Lernhilfen erst NACH diesem
+       Schritt. Die Überschrift deshalb hier schon nach derselben Regel
+       suchen, sonst öffnet ein solcher Link den falschen Reiter. */
+    var marke = !hashZiel && /^([a-z-]+)-(\d+)$/.exec(hash);
+    if (marke) {
+      var reiter = document.getElementById(marke[1]);
+      var koepfe = reiter && reiter.matches("section.tab") ? reiter.querySelectorAll("h2, h3") : [];
+      hashZiel = koepfe[marke[2] - 1] || null;
+    }
     if (hashZiel) {
       /* Hash zeigt auf einen Tab selbst oder auf eine Überschrift darin */
       var tab = hashZiel.closest("section.tab");
@@ -1268,22 +1320,7 @@ function starteFormeln() {
     artikel.insertBefore(nav, leiste);
   }
 
-  /* ---------------------------------------------------------------------
-     Formel-Tooltips: Jede Seite mit Formeln gibt im <head> eine
-     Symbolliste an,
-       <script type="application/json" id="symbole">
-         { "G": "Gravitationskonstante", "R_E": "Erdradius", "ω": "…" }
-       </script>
-     Alle passenden kursiven Buchstaben in den KaTeX-Formeln bekommen dann
-     einen Tooltip (Maus: Überfahren, Touch: Antippen). Schlüssel: Buchstabe
-     oder Buchstabe_Index (Index ohne 	ext, griechisch als Zeichen); fehlt
-     der Index-Schlüssel, gilt der des bloßen Buchstabens.
-     Hat ein Buchstabe in einem Abschnitt eine andere Bedeutung (z. B. in
-     einer Aufgabe), bekommt der umgebende Kasten ein Attribut
-       data-symbole='{"d": "Durchmesser des Rohrs"}'
-     – der nächste solche Kasten gilt vor der Seitenliste.
-     Prüfen: werkzeuge/symbole.py (fehlende und unbenutzte Einträge).
-     --------------------------------------------------------------------- */
+  
   function baueFormelTipps() {
     var quelle = document.getElementById("symbole");
     if (!quelle) return;

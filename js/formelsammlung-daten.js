@@ -740,7 +740,9 @@ var FORMELSAMMLUNG = {
    "a": "typische Größe der Öffnung",
    "b": "Breite eines Spalts",
    "d": "Gitterkonstante, Abstand benachbarter Spalte",
+   "e": "Eulersche Zahl",
    "f": "Brennweite der Zonenplatte",
+   "i": "imaginäre Einheit, i² = −1",
    "j": "Nummer der Teilwelle",
    "k": "Wellenzahl 2π/λ",
    "m": "Beugungsordnung, ganze Zahl",
@@ -1074,6 +1076,74 @@ var FORMELSAMMLUNG = {
    "τ": "Lebensdauer des klassischen Atoms"
   }
  },
+ "charakteristiken": {
+  "kaesten": [
+   {
+    "html": "<p>Ist $s \\mapsto \\bigl(x(s), y(s)\\bigr)$ eine Lösung des\n<strong>charakteristischen Systems</strong>\n$$ x'(s) = a(x, y), \\qquad y'(s) = b(x, y), $$\nso erfüllt jede Lösung $u \\in C^1$ längs dieser Kurve\n$$ \\frac{\\mathrm d}{\\mathrm ds}\\,u\\bigl(x(s), y(s)\\bigr) = c\\,u + d . $$\nDie Kurven heißen <strong>Charakteristiken</strong>.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Charakteristikenmethode)"
+   },
+   {
+    "html": "<p>Sind $\\Gamma$ und $h$ stetig differenzierbar und ist $\\Gamma$ in einem Punkt $\\tau_0$ <strong>nicht\ncharakteristisch</strong>, das heißt\n$$ \\det\\begin{pmatrix} a & b \\\\ x_0'(\\tau_0) & y_0'(\\tau_0) \\end{pmatrix} \\ne 0, $$\nso hat das Anfangswertproblem in einer Umgebung von\n$\\bigl(x_0(\\tau_0), y_0(\\tau_0)\\bigr)$ genau eine Lösung\n$u \\in C^1$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (lokale Lösbarkeit)"
+   },
+   {
+    "html": "<p>Sei $u_0 \\in C^1$ beschränkt mit beschränkter Ableitung. Die\nBurgers-Gleichung hat genau dann für alle $t \\gt 0$ eine\nklassische Lösung, wenn $u_0' \\ge 0$. Sonst existiert sie bis zur\n<strong>Brechzeit</strong>\n$$ t_* = -\\frac{1}{\\min_x u_0'(x)} , $$\nund dort wird die Steigung unendlich.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Brechzeit)"
+   },
+   {
+    "html": "<p>Ein Sprung in einer schwachen Lösung von $u_t + F(u)_x = 0$ läuft\nmit\n$$ s = \\frac{F(u_L) - F(u_R)}{u_L - u_R} . $$\nFür Burgers ist $s = \\tfrac12(u_L + u_R)$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Rankine-Hugoniot)"
+   }
+  ],
+  "symbole": {
+   "C": "Raum der stetig differenzierbaren Funktionen",
+   "F": "Flussfunktion",
+   "H": "Hamiltonfunktion",
+   "N": "Brechzahl",
+   "S": "Wirkungsfunktion bzw. Phase",
+   "U": "Lösung als Funktion der Parameter (s, τ)",
+   "a": "Koeffizient vor ∂u/∂x",
+   "b": "Koeffizient vor ∂u/∂y",
+   "c": "Transportgeschwindigkeit bzw. Koeffizient",
+   "c_0": "Schallgeschwindigkeit ohne Welle",
+   "d": "Quellterm",
+   "e": "Eulersche Zahl",
+   "f": "Verteilungsfunktion im Phasenraum",
+   "h": "Anfangswerte auf der Kurve Γ",
+   "i": "imaginäre Einheit",
+   "k": "Wellenzahl",
+   "m": "Masse",
+   "p": "Impuls",
+   "q": "Verkehrsfluss ρ v (Fahrzeuge pro Zeit)",
+   "s": "Kurvenparameter bzw. Geschwindigkeit des Stoßes",
+   "t": "Zeit",
+   "u": "gesuchte Größe (Konzentration, Geschwindigkeit, Dichte)",
+   "u_0": "Anfangsprofil u(x, 0)",
+   "u_L": "Wert links vom Stoß",
+   "u_R": "Wert rechts vom Stoß",
+   "v": "Geschwindigkeit",
+   "v_max": "Höchstgeschwindigkeit bei leerer Straße",
+   "x": "Ort bzw. erste Koordinate",
+   "x_0": "Startpunkt einer Charakteristik",
+   "y": "zweite Koordinate",
+   "z": "dritte Koordinate (Drehachse)",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "β": "Nichtlinearitätsparameter (γ + 1)/2",
+   "γ": "Adiabatenexponent",
+   "λ": "Abbaurate",
+   "μ": "Vorsilbe Mikro (10⁻⁶)",
+   "ξ": "mitbewegte Koordinate x − c₀t",
+   "π": "Kreiszahl",
+   "ρ": "Verkehrsdichte bzw. Massendichte",
+   "ρ_max": "Dichte im Stillstand (Stoßstange an Stoßstange)",
+   "τ": "Parameter längs der Anfangskurve",
+   "ω": "Kreisfrequenz"
+  }
+ },
  "coulomb": {
   "kaesten": [
    {
@@ -1345,6 +1415,112 @@ var FORMELSAMMLUNG = {
    "ω": "Kreisfrequenz (bei der Temperatur: des Tagesgangs)"
   }
  },
+ "dgl-hoeherer-ordnung": {
+  "kaesten": [
+   {
+    "html": "<ul>\n<li>Eine lineare Gleichung $n$-ter Ordnung braucht $n$\nAnfangswerte und hat $n$ unabhängige Lösungen ohne Antrieb.</li>\n<li>Bei konstanten Koeffizienten führt der Ansatz\n$\\mathrm e^{\\lambda t}$ auf ein Polynom. Komplexe Nullstellen\nbedeuten Schwingungen, doppelte einen zusätzlichen Faktor $t$.</li>\n<li>Mit Antrieb kommt zu den freien Lösungen eine Antwort hinzu, die\nmeist so aussieht wie der Antrieb selbst.</li>\n<li>Ist der Antrieb selbst eine freie Lösung, gibt es Resonanz: Die\nAntwort wächst mit einem Faktor $t$.</li>\n</ul>",
+    "tab": "verstehen",
+    "titel": "Merke"
+   },
+   {
+    "html": "<p>Die Gleichung\n$$ \\begin{aligned} &y^{(n)} + a_{n-1}(t)\\,y^{(n-1)} + \\dots \\\\ &\\quad + a_1(t)\\,y' + a_0(t)\\,y = f(t) \\end{aligned} $$\nheißt <strong>lineare Differentialgleichung $n$-ter Ordnung</strong>.\nMit $v = (y, y', \\dots, y^{(n-1)})^{\\mathsf T}$ ist sie\ngleichwertig zum System $v' = A(t)\\,v + (0, \\dots, 0, f)^{\\mathsf T}$\nmit der <strong>Begleitmatrix</strong>\n$$ A(t) = \\begin{pmatrix} 0 & 1 & & \\\\ & \\ddots & \\ddots & \\\\ & & 0 & 1 \\\\ -a_0 & -a_1 & \\cdots & -a_{n-1} \\end{pmatrix} . $$\nZu jedem $t_0 \\in I$ und beliebigen Werten\n$y(t_0), y'(t_0), \\dots, y^{(n-1)}(t_0)$ gibt es genau eine Lösung,\nund sie lebt auf ganz $I$. Die Lösungen der homogenen Gleichung\n($f = 0$) bilden einen $n$-dimensionalen Vektorraum.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition und Satz"
+   },
+   {
+    "html": "<p>Ist $\\lambda_i$ eine Nullstelle von $P$ mit Vielfachheit $r_i$,\nso sind\n$$ \\mathrm e^{\\lambda_i t},\\; t\\,\\mathrm e^{\\lambda_i t},\\; \\dots,\\; t^{r_i - 1}\\mathrm e^{\\lambda_i t} $$\nLösungen von $P(D)\\,y = 0$. Zusammen für alle Nullstellen bilden\ndiese $n$ Funktionen ein Fundamentalsystem.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Fundamentalsystem bei konstanten Koeffizienten)"
+   },
+   {
+    "html": "<ul>\n<li><strong>Schwingfall</strong> $\\zeta \\lt 1$: Nullstellen\n$-\\gamma \\pm \\mathrm i\\omega_\\text{d}$ mit\n$\\omega_\\text{d} = \\sqrt{\\omega_0^2 - \\gamma^2}$,\n$$ y = \\mathrm e^{-\\gamma t}\\bigl(c_1\\cos\\omega_\\text{d}t + c_2\\sin\\omega_\\text{d}t\\bigr) . $$</li>\n<li><strong>Aperiodischer Grenzfall</strong> $\\zeta = 1$: doppelte\nNullstelle $-\\gamma$,\n$$ y = (c_1 + c_2 t)\\,\\mathrm e^{-\\gamma t} . $$</li>\n<li><strong>Kriechfall</strong> $\\zeta \\gt 1$: zwei reelle\nnegative Nullstellen,\n$$ y = c_1\\mathrm e^{\\lambda_1 t} + c_2\\mathrm e^{\\lambda_2 t} . $$</li>\n</ul>",
+    "tab": "vertiefung",
+    "titel": "Die drei Fälle"
+   },
+   {
+    "html": "<p>Ist $y_1, y_2$ ein Fundamentalsystem von\n$y'' + a_1y' + a_0y = 0$ mit Wronski-Determinante $w$, so löst\n$$ y_\\text{p}(t) = -y_1(t)\\int_{t_0}^{t}\\frac{y_2 f}{w}\\,\\mathrm ds + y_2(t)\\int_{t_0}^{t}\\frac{y_1 f}{w}\\,\\mathrm ds $$\ndie Gleichung $y'' + a_1y' + a_0y = f$ mit\n$y_\\text{p}(t_0) = y_\\text{p}'(t_0) = 0$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Variation der Konstanten, Ordnung 2)"
+   },
+   {
+    "html": "<p>Sei $f(t) = q(t)\\,\\mathrm e^{\\mu t}$ mit einem Polynom $q$ vom Grad\n$m$ und $\\mu \\in \\mathbb C$. Ist $\\mu$ eine $r$-fache Nullstelle von\n$P$ ($r = 0$, wenn $\\mu$ keine Nullstelle ist), so hat\n$P(D)\\,y = f$ eine Lösung der Form\n$$ y_\\text{p}(t) = t^r\\,Q(t)\\,\\mathrm e^{\\mu t} $$\nmit einem Polynom $Q$ vom Grad $m$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Ansatz vom Typ der rechten Seite)"
+   },
+   {
+    "html": "<p>$$ \\begin{gathered} y_\\text{p}(t) = \\operatorname{Re}\\frac{K\\,\\mathrm e^{\\mathrm i\\omega t}}{\\omega_0^2 - \\omega^2 + 2\\mathrm i\\gamma\\omega} \\\\ = A(\\omega)\\cos(\\omega t - \\varphi), \\\\ A(\\omega) = \\frac{K}{\\sqrt{(\\omega_0^2 - \\omega^2)^2 + 4\\gamma^2\\omega^2}}, \\\\ \\tan\\varphi = \\frac{2\\gamma\\omega}{\\omega_0^2 - \\omega^2} . \\end{gathered} $$\nFür $\\gamma \\lt \\omega_0/\\sqrt 2$ ist $A$ maximal bei\n$\\omega_\\text{Res} = \\sqrt{\\omega_0^2 - 2\\gamma^2}$.</p>",
+    "tab": "vertiefung",
+    "titel": "Stationäre Lösung"
+   },
+   {
+    "html": "<p>Mit $t = \\mathrm e^{s}$ und $u(s) = y(\\mathrm e^{s})$ wird\n$t^2y'' + a\\,t\\,y' + b\\,y = 0$ zu\n$u'' + (a - 1)\\,u' + b\\,u = 0$. Der Ansatz $y = t^p$ führt auf\n$$ p(p - 1) + a\\,p + b = 0 . $$\nZwei verschiedene Nullstellen geben $t^{p_1}$, $t^{p_2}$; eine\ndoppelte $t^p$ und $t^p\\ln t$; komplexe $p = \\alpha \\pm \\mathrm i\\beta$\ngeben $t^\\alpha\\cos(\\beta\\ln t)$ und $t^\\alpha\\sin(\\beta\\ln t)$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Euler-Gleichung)"
+   }
+  ],
+  "symbole": {
+   "A": "Begleitmatrix bzw. Amplitude",
+   "D": "Ableitungsoperator d/dt",
+   "E": "Einheitsmatrix",
+   "F": "äußere Kraft",
+   "I": "Zeitintervall",
+   "K": "Amplitude des Antriebs (pro Masse)",
+   "N": "Zahl der Massenpunkte",
+   "P": "charakteristisches Polynom",
+   "Q": "Restpolynom bzw. Polynom im Ansatz",
+   "R": "Polynom mit R(0) ≠ 0",
+   "W": "Wronski-Matrix",
+   "a": "Koeffizient der Euler-Gleichung",
+   "a_0": "Koeffizient vor y",
+   "a_1": "Koeffizient vor y′",
+   "a_j": "Koeffizient vor der j-ten Ableitung",
+   "a_n−1": "Koeffizient vor der (n−1)-ten Ableitung",
+   "b": "Dämpfungskonstante bzw. Koeffizient",
+   "c": "Konstante",
+   "c_1": "erste Konstante",
+   "c_2": "zweite Konstante",
+   "c_j": "j-te Konstante",
+   "e": "Eulersche Zahl",
+   "f": "Antrieb (rechte Seite)",
+   "g": "Impulsantwort (Greensche Funktion)",
+   "i": "imaginäre Einheit",
+   "j": "Index bzw. Exponent",
+   "k": "Federkonstante",
+   "m": "Masse",
+   "n": "Ordnung der Gleichung",
+   "p": "Exponent im Ansatz tᵖ",
+   "q": "Polynom im Antrieb",
+   "r": "Vielfachheit einer Nullstelle",
+   "r_i": "Vielfachheit der i-ten Nullstelle",
+   "s": "Integrationsvariable bzw. neue Variable ln t",
+   "t": "Zeit",
+   "t_0": "Anfangszeit",
+   "u": "Hilfsfunktion",
+   "v": "Zustandsvektor (y, y′, …)",
+   "v_1": "Hilfsfunktion der Reduktion",
+   "w": "Wronski-Determinante",
+   "y": "gesuchte Funktion (z. B. Auslenkung)",
+   "y_1": "erste Lösung des Fundamentalsystems",
+   "y_2": "zweite Lösung des Fundamentalsystems",
+   "y_h": "Lösung der homogenen Gleichung",
+   "y_n": "n-te Lösung des Fundamentalsystems",
+   "y_p": "partikuläre Lösung (eine Lösung mit Antrieb)",
+   "α": "Realteil einer Nullstelle",
+   "β": "Imaginärteil einer Nullstelle",
+   "γ": "Abklingkonstante b/(2m)",
+   "ζ": "Dämpfungsgrad γ/ω₀",
+   "λ": "Nullstelle des charakteristischen Polynoms (Exponent im Ansatz)",
+   "λ_1": "erste Nullstelle",
+   "λ_i": "i-te Nullstelle",
+   "μ": "Exponent im Antrieb",
+   "π": "Kreiszahl",
+   "φ": "Phase",
+   "ω": "Kreisfrequenz des Antriebs",
+   "ω_0": "Eigenkreisfrequenz ohne Dämpfung",
+   "ω_Res": "Kreisfrequenz der Amplitudenresonanz",
+   "ω_d": "Kreisfrequenz der gedämpften Schwingung"
+  }
+ },
  "dgl-physik": {
   "kaesten": [
    {
@@ -1520,6 +1696,7 @@ var FORMELSAMMLUNG = {
    "ε_r": "relative Permittivität",
    "θ": "Winkel zur Antennenachse",
    "λ": "Wellenlänge",
+   "μ": "Vorsilbe Mikro, ein Millionstel",
    "μ_0": "magnetische Feldkonstante, ≈ 4π·10⁻⁷ N/A²",
    "μ_r": "relative Permeabilität",
    "π": "Kreiszahl",
@@ -1614,7 +1791,7 @@ var FORMELSAMMLUNG = {
  "dispersion": {
   "kaesten": [
    {
-    "html": "<p>$$ v_\\text{gr} = \\frac{c_0}{n_\\text{gr}}, \\qquad n_\\text{gr} = n + \\omega\\,\\frac{\\mathrm{d}n}{\\mathrm{d}\\omega} = n - \\lambda_0\\,\\frac{\\mathrm{d}n}{\\mathrm{d}\\lambda_0} $$\nOhne Dispersion ist $n_\\text{gr} = n$ und $v_\\text{gr} = v_\\text{ph}$. Die Vorlesung schreibt\n$v_\\text{gr} = v_\\text{ph} - \\lambda\\,\\mathrm{d}v_\\text{ph}/\\mathrm{d}\\lambda$; das gilt exakt mit der Wellenlänge im Medium $\\lambda = \\lambda_0/n$.</p>",
+    "html": "<p>$$ v_\\text{gr} = \\frac{c_0}{n_\\text{gr}}, \\qquad n_\\text{gr} = n + \\omega\\,\\frac{\\mathrm{d}n}{\\mathrm{d}\\omega} = n - \\lambda_0\\,\\frac{\\mathrm{d}n}{\\mathrm{d}\\lambda_0} $$\nOhne Dispersion ist $n_\\text{gr} = n$ und $v_\\text{gr} = v_\\text{ph}$. Oft liest man auch\n$v_\\text{gr} = v_\\text{ph} - \\lambda\\,\\mathrm{d}v_\\text{ph}/\\mathrm{d}\\lambda$; das gilt exakt mit der Wellenlänge im Medium $\\lambda = \\lambda_0/n$.</p>",
     "tab": "vertiefung",
     "titel": "Gruppengeschwindigkeit und Gruppenindex"
    },
@@ -1648,6 +1825,7 @@ var FORMELSAMMLUNG = {
    "e": "Elementarladung",
    "f": "Frequenz der Radiowelle",
    "f_p": "Plasmafrequenz als gewöhnliche Frequenz ω_p/2π",
+   "i": "imaginäre Einheit, i² = −1",
    "j": "Summationsindex bzw. Stromdichte",
    "k": "Wellenzahl",
    "k_0": "Wellenzahl im Vakuum ω/c₀",
@@ -1664,6 +1842,7 @@ var FORMELSAMMLUNG = {
    "v_gr": "Gruppengeschwindigkeit",
    "v_ph": "Phasengeschwindigkeit",
    "x": "Auslenkung des Elektrons",
+   "ħ": "reduzierte Plancksche Konstante h/(2π)",
    "α": "Absorptionskoeffizient der Intensität",
    "β_2": "Gruppengeschwindigkeitsdispersion (GVD)",
    "γ": "Dämpfungsrate des Oszillators, γ = 1/τ",
@@ -1816,10 +1995,12 @@ var FORMELSAMMLUNG = {
    }
   ],
   "symbole": {
+   "A": "beliebiger Operator (Rechenregel für Kommutatoren)",
    "B": "magnetische Flussdichte",
    "B_0": "homogene Magnetfeldstärke",
    "C": "Clebsch-Gordan-Koeffizient",
    "E": "Energie",
+   "F_z": "Kraft in z-Richtung auf das magnetische Moment",
    "H": "Hamilton-Operator",
    "J": "Gesamtdrehimpulsoperator oder Gesamtdrehimpuls-Quantenzahl",
    "J_+": "Aufsteigeoperator des Gesamtdrehimpulses",
@@ -1833,6 +2014,7 @@ var FORMELSAMMLUNG = {
    "L_x": "x-Komponente des Bahndrehimpulses",
    "L_y": "y-Komponente des Bahndrehimpulses",
    "L_z": "z-Komponente des Bahndrehimpulses",
+   "M": "Quantenzahl der z-Komponente des Gesamtdrehimpulses J",
    "N": "Normierungskonstante",
    "P": "Legendre-Polynom",
    "R": "Radialfunktion",
@@ -1846,7 +2028,11 @@ var FORMELSAMMLUNG = {
    "U": "unitärer Drehungs- oder Zeitentwicklungsoperator",
    "V": "Potential oder potentielle Energie",
    "Y": "Kugelflächenfunktion",
+   "a": "beliebiger Vektor",
+   "b": "beliebiger Vektor",
    "c": "Lichtgeschwindigkeit",
+   "d_1": "Komponente des gesuchten Eigenvektors",
+   "d_2": "Komponente des gesuchten Eigenvektors",
    "e": "Elementarladung oder Eulersche Zahl",
    "g": "Lande-Faktor oder gyromagnetischer Faktor",
    "i": "imaginäre Einheit",
@@ -1865,6 +2051,10 @@ var FORMELSAMMLUNG = {
    "s_1": "Spinquantenzahl des ersten Teilchens",
    "s_2": "Spinquantenzahl des zweiten Teilchens",
    "t": "Zeit",
+   "u_1": "Komponente des gesuchten Eigenvektors",
+   "u_2": "Komponente des gesuchten Eigenvektors",
+   "v_1": "Komponente des gesuchten Eigenvektors",
+   "v_2": "Komponente des gesuchten Eigenvektors",
    "x": "x-Koordinate",
    "y": "y-Koordinate",
    "z": "z-Koordinate",
@@ -1878,6 +2068,7 @@ var FORMELSAMMLUNG = {
    "λ": "Eigenwert des Drehimpulsquadrats",
    "μ": "magnetisches Dipolmoment oder Eigenwertindex",
    "μ_B": "Bohrsches Magneton",
+   "ξ": "Stärke der Spin-Bahn-Kopplung, hängt vom Abstand r ab",
    "π": "Kreiszahl",
    "σ": "Pauli-Spinmatrix",
    "σ_x": "erste Pauli-Matrix",
@@ -1893,7 +2084,7 @@ var FORMELSAMMLUNG = {
  "eichung": {
   "kaesten": [
    {
-    "html": "<p>Die Felder $\\vec{E}$ und $\\vec{B}$ lassen sich aus zwei Potentialen berechnen, dem skalaren\nPotential $\\varphi$ und dem Vektorpotential $\\vec{A}$. Diese Potentiale sind nicht eindeutig:\nMan darf sie durch eine Eichtransformation verändern, ohne dass sich die Felder ändern. Das ist\nähnlich wie bei der Höhe, deren Nullpunkt du frei wählst. Die Freiheit lässt sich ausnutzen:\nDie Coulomb-Eichung vereinfacht die Statik, die Lorenz-Eichung die Strahlung.</p>",
+    "html": "<p>Die Felder $\\vec{E}$ und $\\vec{B}$ lassen sich aus zwei Potentialen berechnen, dem skalaren\nPotential $\\varphi$ und dem Vektorpotential $\\vec{A}$. Diese Potentiale sind nicht eindeutig:\nMan darf sie durch eine Eichtransformation verändern, ohne dass sich die Felder ändern. Das ist\nähnlich wie bei der Höhe, deren Nullpunkt du frei wählst. Die Freiheit lässt sich ausnutzen:\nDie Coulomb-Eichung vereinfacht langsam veränderliche Vorgänge (Atome, Moleküle), die Lorenz-Eichung die Strahlung.</p>",
     "tab": "verstehen",
     "titel": "Das Wichtigste in Kürze"
    },
@@ -1918,7 +2109,6 @@ var FORMELSAMMLUNG = {
    "B_z": "z-Komponente der Flussdichte",
    "E": "elektrische Feldstärke",
    "E_0": "Feldstärke des homogenen Feldes",
-   "I": "Strom",
    "K": "Konstante mit der Einheit Tesla",
    "R": "Radius der Spule",
    "a": "Hilfsfeld: Wert von div A bzw. beliebiges Vektorfeld bei der Zerlegung",
@@ -1927,22 +2117,24 @@ var FORMELSAMMLUNG = {
    "c": "Lichtgeschwindigkeit, 2,998·10⁸ m/s",
    "e": "Einheitsvektor (ê_x, ê_z)",
    "f": "Frequenz",
+   "h": "beliebige Lösung der Laplace-Gleichung (Δh = 0)",
+   "i": "imaginäre Einheit, i² = −1",
    "j": "Stromdichte",
-   "j_l": "longitudinaler Anteil der Stromdichte",
    "j_t": "transversaler Anteil der Stromdichte",
    "k": "Wellenvektor bzw. Wellenzahl (Betrag)",
-   "q": "Ladung",
    "r": "Ort bzw. Abstand von der Achse",
+   "s": "Weg längs der Randkurve (ds: Wegelement)",
    "t": "Zeit",
    "t_ret": "retardierte Zeit",
    "x": "Ortskoordinate",
    "y": "Ortskoordinate",
    "z": "Ortskoordinate",
    "Δ": "Laplace-Operator",
+   "Λ": "Ausdruck der Lorenz-Bedingung, div A + (1/c²) ∂φ/∂t",
+   "Φ": "magnetischer Fluss",
    "α": "skalares Potential des longitudinalen Anteils",
    "β": "Vektorpotential des transversalen Anteils",
    "ε_0": "elektrische Feldkonstante, 8,854·10⁻¹² A s/(V m)",
-   "λ": "Wellenlänge",
    "μ": "Index der Vierervektoren (0 bis 3)",
    "μ_0": "magnetische Feldkonstante, 4π·10⁻⁷ N/A²",
    "π": "Kreiszahl",
@@ -1951,7 +2143,6 @@ var FORMELSAMMLUNG = {
    "φ_0": "Amplitude des skalaren Potentials der Welle",
    "φ′": "skalares Potential nach der Eichtransformation",
    "χ": "Eichfunktion, beliebiges skalares Feld",
-   "χ_0": "Amplitude der Eichfunktion",
    "ω": "Kreisfrequenz",
    "□": "d'Alembert-Operator Δ − (1/c²) ∂²/∂t²"
   }
@@ -2304,10 +2495,13 @@ var FORMELSAMMLUNG = {
    "f": "Frequenz",
    "f_p": "Plasmafrequenz (in Hz)",
    "g": "Impulsdichte des Feldes",
+   "i": "imaginäre Einheit, i² = −1",
+   "j": "Stromdichte",
    "k": "Wellenzahl, Betrag des Wellenvektors",
    "k_0": "Wellenzahl in der Mitte des Wellenpakets",
    "n": "Brechungsindex",
    "r": "Abstand von der Quelle, Ortsvektor",
+   "s": "Strecke",
    "t": "Zeit",
    "v": "Phasengeschwindigkeit im Medium",
    "v_g": "Gruppengeschwindigkeit",
@@ -2323,10 +2517,12 @@ var FORMELSAMMLUNG = {
    "ε_0": "elektrische Feldkonstante",
    "ε_r": "relative Permittivität",
    "λ": "Wellenlänge",
+   "μ": "Vorsilbe Mikro, ein Millionstel",
    "μ_0": "magnetische Feldkonstante",
    "μ_r": "relative Permeabilität",
    "ν": "Frequenz",
    "π": "Kreiszahl",
+   "ρ": "Ladungsdichte",
    "φ": "Anfangsphase der Feldkomponenten (Polarisation)",
    "ψ": "Feldkomponente (allgemeine Welle)",
    "ω": "Kreisfrequenz",
@@ -2775,16 +2971,16 @@ var FORMELSAMMLUNG = {
    "D_A": "Definitionsbereich des Operators A",
    "D_A†": "Definitionsbereich des adjungierten Operators A†",
    "E": "Energie",
-   "E_1": "Energie des Grundzustands",
-   "E_2": "Energie des ersten angeregten Zustands",
-   "E_3": "Energie des zweiten angeregten Zustands",
+   "E_1": "Energie des Niveaus |1⟩",
+   "E_2": "Energie des Niveaus |2⟩",
+   "E_3": "Energie des Niveaus |3⟩",
    "E_n": "Energie des n-ten Niveaus",
    "F": "Kraft, F = -dV/dx",
    "H": "Hamilton-Operator",
    "L": "Raum der quadratintegrablen Funktionen (L²)",
    "M": "Matrix",
    "N": "Normierungskonstante",
-   "P": "Projektionsoperator oder Impulsoperator",
+   "P": "Projektionsoperator oder Wahrscheinlichkeit",
    "U": "unitärer Transformations- oder Zeitentwicklungsoperator",
    "V": "Potential",
    "X": "allgemeiner Operator",
@@ -2819,8 +3015,7 @@ var FORMELSAMMLUNG = {
    "δ": "Kronecker-Delta oder Diracsche Deltafunktion",
    "λ": "Eigenwert",
    "π": "Kreiszahl",
-   "σ_x": "erste Paulimatrix",
-   "σ_y": "zweite Paulimatrix",
+   "σ_x": "Ortsbreite (Standardabweichung) des Gauß-Pakets",
    "φ": "Zustandsvektor oder Basisfunktion",
    "χ": "Hilfszustandsvektor",
    "ψ": "Zustandsvektor oder Wellenfunktion",
@@ -3191,6 +3386,7 @@ var FORMELSAMMLUNG = {
    "r": "Abstand vom Zentrum",
    "r_0": "Radius der Kreisbahn",
    "r_i": "Ort des i-ten Teilchens",
+   "s": "Parameter der Transformation, die eine Größe über die Poisson-Klammer erzeugt",
    "t": "Zeit",
    "t_0": "Anfangszeitpunkt",
    "u": "neue Variable u = ∂f/∂x",
@@ -3241,7 +3437,7 @@ var FORMELSAMMLUNG = {
    "C": "Amplitude der Summenschwingung",
    "C_1": "Konstante des Kosinusanteils",
    "C_2": "Konstante des Sinusanteils",
-   "D": "Rückstellkonstante (in der Vorlesung anfangs für k)",
+   "D": "Rückstellkonstante (anderer Name für k)",
    "E": "Gesamtenergie",
    "E_kin": "kinetische Energie",
    "E_pot": "potentielle Energie",
@@ -3368,6 +3564,7 @@ var FORMELSAMMLUNG = {
    "a": "Kantenlänge des würfelförmigen Hohlraums",
    "b": "Wiensche Konstante, b = 2,898 · 10⁻³ m K",
    "c": "Lichtgeschwindigkeit im Vakuum",
+   "e": "Eulersche Zahl",
    "g": "spektrale Modendichte: Moden pro Volumen und Frequenzintervall",
    "h": "Plancksches Wirkungsquantum, h = 6,626 · 10⁻³⁴ J s",
    "j": "Wärmestromdichte durch Strahlung",
@@ -3689,6 +3886,7 @@ var FORMELSAMMLUNG = {
    "U_ind": "Induktionsspannung",
    "V": "Volumen der Spule",
    "W": "Energie im Magnetfeld",
+   "e": "Eulersche Zahl",
    "f": "Frequenz",
    "k": "Abklingrate R/L",
    "l": "Länge des Leiterstabs",
@@ -4292,6 +4490,7 @@ var FORMELSAMMLUNG = {
    "c": "Lichtgeschwindigkeit",
    "d": "Abstand der beiden Spalte bzw. Spiegel",
    "d_c": "Kohärenzbreite",
+   "e": "Eulersche Zahl",
    "f": "beliebige Funktion der Zeit",
    "g": "beliebige Funktion der Zeit",
    "k": "Wellenzahl 2π/λ",
@@ -4468,6 +4667,7 @@ var FORMELSAMMLUNG = {
    "x": "Ortskoordinate bzw. Vierer-Ort",
    "y": "Ortskoordinate",
    "z": "Ortskoordinate",
+   "ħ": "reduzierte Plancksche Konstante h/(2π)",
    "β": "Geschwindigkeit in Einheiten von c, β = v/c",
    "γ": "Lorentzfaktor 1/√(1 − β²)",
    "ε": "total antisymmetrisches Symbol (Levi-Civita), ε^0123 = +1",
@@ -5616,7 +5816,6 @@ var FORMELSAMMLUNG = {
    "H_0": "Erregung der Spule",
    "H_c": "Koerzitivfeldstärke",
    "I": "Stromstärke",
-   "L": "Länge",
    "M": "Magnetisierung",
    "N": "Windungszahl",
    "T": "absolute Temperatur",
@@ -5781,6 +5980,7 @@ var FORMELSAMMLUNG = {
    "e": "Elementarladung",
    "f": "beliebige Funktion des Ortes",
    "h": "Plancksche Konstante, h = 6,626 · 10⁻³⁴ J s",
+   "i": "imaginäre Einheit, i² = −1",
    "k": "Wellenzahl bzw. Wellenvektor, k = 2π/λ",
    "k_0": "mittlere Wellenzahl des Pakets",
    "k_B": "Boltzmann-Konstante",
@@ -5800,6 +6000,7 @@ var FORMELSAMMLUNG = {
    "x_0": "Ort des Pakets zur Zeit null",
    "y": "Koordinate senkrecht zu x",
    "z": "Koordinate senkrecht zu x und y",
+   "ħ": "reduzierte Plancksche Konstante h/(2π)",
    "β": "Geschwindigkeit in Einheiten von c, β = v/c",
    "γ": "Lorentzfaktor 1/√(1 − β²)",
    "δ": "Phasendifferenz der beiden Teilwellen",
@@ -5956,6 +6157,7 @@ var FORMELSAMMLUNG = {
    "Φ_M": "magnetischer Fluss",
    "ε_0": "elektrische Feldkonstante, ≈ 8,854·10⁻¹² F/m",
    "ε_r": "relative Permittivität",
+   "μ": "Vorsilbe Mikro, ein Millionstel",
    "μ_0": "magnetische Feldkonstante, ≈ 4π·10⁻⁷ N/A²",
    "μ_r": "relative Permeabilität",
    "π": "Kreiszahl",
@@ -6670,7 +6872,7 @@ var FORMELSAMMLUNG = {
    "Q_xx": "xx-Komponente des Quadrupoltensors",
    "Q_yy": "yy-Komponente des Quadrupoltensors",
    "Q_zz": "zz-Komponente des Quadrupoltensors",
-   "R": "Abstand des Aufpunkts (Schreibweise der Ex-Vorlesung)",
+   "R": "Abstand des Aufpunkts (Schreibweise der Experimentalphysik)",
    "T": "Temperatur",
    "V": "Volumen",
    "W": "potentielle Energie des Dipols",
@@ -7037,6 +7239,173 @@ var FORMELSAMMLUNG = {
    "μ": "Vorsilbe Mikro, ein Millionstel"
   }
  },
+ "pdgl-grundlagen": {
+  "kaesten": [
+   {
+    "html": "<p>Eine <strong>partielle Differentialgleichung</strong> der Ordnung\n$k$ ist eine Gleichung\n$$ \\begin{gathered} F\\bigl(x, u(x), Du(x), \\dots, D^ku(x)\\bigr) = 0, \\\\ x \\in \\Omega, \\end{gathered} $$\nin der $D^ju$ für alle partiellen Ableitungen der Ordnung $j$ steht\nund $F$ wirklich von $D^ku$ abhängt. Eine\n<strong>klassische Lösung</strong> ist eine Funktion\n$u \\in C^k(\\Omega)$, die sie in jedem Punkt erfüllt.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Lösen $u_1, \\dots, u_m$ die homogene Gleichung $Lu = 0$, so auch\njede Linearkombination $\\sum_j c_j u_j$. Löst $u_p$ die inhomogene\nGleichung $Lu = f$, so sind alle Lösungen von der Form $u_p + u_h$\nmit $Lu_h = 0$.</p>",
+    "tab": "vertiefung",
+    "titel": "Superpositionsprinzip"
+   },
+   {
+    "html": "<p>Die Gleichung heißt im Punkt $(x, y)$</p>\n<ul>\n<li><strong>hyperbolisch</strong>, wenn $b^2 - ac \\gt 0$,</li>\n<li><strong>parabolisch</strong>, wenn $b^2 - ac = 0$ (und $A \\ne 0$),</li>\n<li><strong>elliptisch</strong>, wenn $b^2 - ac \\lt 0$.</li>\n</ul>\n<p>Wegen $b^2 - ac = -\\det A$ heißt das: $A$ hat zwei Eigenwerte\nverschiedenen Vorzeichens, einen Eigenwert null oder zwei gleichen\nVorzeichens.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Typ)"
+   }
+  ],
+  "symbole": {
+   "A": "Koeffizientenmatrix bzw. Amplitude",
+   "C": "Raum der stetig differenzierbaren Funktionen",
+   "D": "Temperaturleitfähigkeit (Diffusionskonstante)",
+   "E": "Energie bzw. Norm der Abweichung",
+   "F": "Funktion, die die Gleichung beschreibt",
+   "G": "nach links laufende Form",
+   "J": "Jacobi-Matrix des Koordinatenwechsels",
+   "L": "linearer Differentialoperator bzw. Länge",
+   "M": "Machzahl v/c",
+   "N": "Brechzahl",
+   "O": "Landau-Symbol (Größenordnung des Fehlers)",
+   "S": "Phase (Eikonal)",
+   "V": "Potential (potentielle Energie)",
+   "X": "Faktor, der nur von x abhängt",
+   "Y": "Faktor, der nur von y abhängt",
+   "a": "Koeffizient vor ∂²u/∂x²",
+   "a_α": "Koeffizientenfunktion vor der Ableitung ∂^α u",
+   "b": "halber Koeffizient vor ∂²u/∂x∂y",
+   "c": "Ausbreitungsgeschwindigkeit der Welle",
+   "e": "Eulersche Zahl",
+   "f": "rechte Seite (Quelle)",
+   "g": "vorgegebene Randwerte",
+   "h": "Wärmeübergangskoeffizient bzw. Gitterabstand",
+   "i": "imaginäre Einheit",
+   "j": "Zählindex (Gitterpunkt, Ordnung)",
+   "k": "Ordnung der Gleichung bzw. Wellenzahl",
+   "m": "Masse",
+   "n": "Index der Fourier-Mode bzw. äußere Normale",
+   "p": "Druck",
+   "t": "Zeit",
+   "u": "gesuchte Funktion (z. B. Temperatur oder Auslenkung)",
+   "u_0": "Anfangsprofil",
+   "u_1": "Anfangsgeschwindigkeit",
+   "u_U": "Umgebungstemperatur",
+   "v": "Fluggeschwindigkeit",
+   "w": "Differenz zweier Lösungen",
+   "x": "Ort bzw. erste Koordinate",
+   "y": "zweite Koordinate",
+   "z": "dritte Koordinate",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "α": "Multiindex (welche Ableitungen wie oft)",
+   "β": "Koeffizient der Robin-Bedingung",
+   "ε": "Größe einer kleinen Abweichung",
+   "ε_0": "elektrische Feldkonstante",
+   "η": "neue zweite Koordinate",
+   "λ": "Wärmeleitfähigkeit",
+   "μ": "Machwinkel",
+   "ξ": "neue erste Koordinate",
+   "π": "Kreiszahl",
+   "ρ": "Ladungsdichte",
+   "τ": "Abklingzeit",
+   "φ": "elektrostatisches Potential bzw. Geschwindigkeitspotential",
+   "ψ": "Wellenfunktion",
+   "ω": "Kreisfrequenz des Antriebs"
+  }
+ },
+ "pdgl-wellen": {
+  "kaesten": [
+   {
+    "html": "<ul>\n<li>Bei der Wellengleichung bestimmt die Krümmung die\nBeschleunigung. Man braucht Anfangsform und\nAnfangsgeschwindigkeit.</li>\n<li>Jede Lösung auf einer langen Saite ist die Summe einer nach\nrechts und einer nach links laufenden Form (d'Alembert).</li>\n<li>Störungen breiten sich mit der Geschwindigkeit $c$ aus, nicht\nschneller.</li>\n<li>Feste Enden kehren eine Welle um, freie nicht.</li>\n<li>Im Raum werden Kugelwellen wie $1/r$ schwächer; in drei\nDimensionen bleibt ein kurzer Puls kurz.</li>\n</ul>",
+    "tab": "verstehen",
+    "titel": "Das Wichtigste in Kürze"
+   },
+   {
+    "html": "<p>Seien $u_0 \\in C^2(\\mathbb R)$ und $u_1 \\in C^1(\\mathbb R)$. Das\nAnfangswertproblem $u_{tt} = c^2u_{xx}$ auf\n$\\mathbb R \\times \\mathbb R$, $u(x, 0) = u_0(x)$,\n$u_t(x, 0) = u_1(x)$ hat genau eine Lösung $u \\in C^2$, nämlich\n$$ \\begin{aligned} u(x, t) &= \\frac{u_0(x - ct) + u_0(x + ct)}{2} \\\\ &\\quad + \\frac{1}{2c}\\int_{x - ct}^{x + ct} u_1(y)\\,\\mathrm dy . \\end{aligned} $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (d'Alembert)"
+   },
+   {
+    "html": "<p>Der Wert $u(x, t)$ hängt nur von $u_0$ und $u_1$ auf dem\n<strong>Abhängigkeitsgebiet</strong> $[x - ct, x + ct]$ ab.\nVerschwinden die Anfangsdaten außerhalb von $[a, b]$, so ist\n$u(x, t) = 0$ für $x \\lt a - ct$ und für $x \\gt b + ct$.</p>",
+    "tab": "vertiefung",
+    "titel": "Endliche Ausbreitungsgeschwindigkeit"
+   },
+   {
+    "html": "<p>Auf $[0, L]$ mit festen Enden ($u = 0$, also $u_t = 0$) oder\nfreien Enden ($u_x = 0$) ist $E(t)$ konstant. Folglich hat das\nAnfangs-Randwertproblem höchstens eine Lösung.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Energieerhaltung)"
+   },
+   {
+    "html": "<p>Für $f \\in C^1$ löst\n$$ u(x, t) = \\frac{1}{2c}\\int_0^t\\!\\!\\int_{x - c(t - s)}^{x + c(t - s)} f(y, s)\\,\\mathrm dy\\,\\mathrm ds $$\ndie inhomogene Gleichung mit $u(x, 0) = u_t(x, 0) = 0$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Duhamel)"
+   },
+   {
+    "html": "<p>Für $u_0 \\in C^3$, $u_1 \\in C^2$ ist die Lösung im\n$\\mathbb R^3$\n$$ u(x, t) = \\frac{\\partial}{\\partial t}\\Bigl(t\\,M_{c\\,t}[u_0](x)\\Bigr) + t\\,M_{c\\,t}[u_1](x) . $$</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Kirchhoff-Formel)"
+   },
+   {
+    "html": "<p>Das Verfahren ist stabil, wenn\n$$ \\frac{c\\,\\Delta t}{h} \\le 1 $$\n(in zwei Dimensionen mit gleichen Abständen\n$c\\,\\Delta t/h \\le 1/\\sqrt2$). Das numerische\nAbhängigkeitsgebiet muss das echte enthalten. Bei\nGleichheit ist es nur noch grenzwertig stabil.</p>",
+    "tab": "vertiefung",
+    "titel": "Courant-Friedrichs-Lewy-Bedingung"
+   }
+  ],
+  "symbole": {
+   "A": "Vektorpotential bzw. Amplitude",
+   "C": "Raum der stetig differenzierbaren Funktionen",
+   "E": "Energie",
+   "F": "nach rechts laufende Form",
+   "G": "nach links laufende Form",
+   "I": "Intervall, über das integriert wird",
+   "K": "Konstante in der Abschätzung",
+   "L": "Länge der Saite",
+   "M": "Kugelmittel (Mittelwert über eine Kugeloberfläche)",
+   "N": "Zahl der Zeitschritte",
+   "R": "Radius der Mittelungskugel bzw. Abstand",
+   "S": "Kugeloberfläche",
+   "T": "Spannkraft der Saite",
+   "a": "halbe Breite des angeregten Bereichs bzw. Radius",
+   "a_n": "Fourierkoeffizient (aus der Anfangsform)",
+   "b": "rechtes Ende des Anfangsintervalls",
+   "b_n": "Fourierkoeffizient (aus der Anfangsgeschwindigkeit)",
+   "c": "Ausbreitungsgeschwindigkeit",
+   "e": "Eulersche Zahl",
+   "f": "Quellterm (äußere Kraft pro Masse)",
+   "g": "Erdbeschleunigung",
+   "h": "Gitterabstand Δx",
+   "j": "Stromdichte",
+   "k": "Wellenzahl",
+   "n": "Nummer des Zeitschritts",
+   "p": "Überdruck",
+   "p_0": "Überdruck im Ballon",
+   "q": "Hilfsgröße 1 − 2ν² sin²(kh/2)",
+   "r": "Abstand vom Ursprung",
+   "s": "Zeitpunkt, zu dem die Quelle wirkt",
+   "t": "Zeit",
+   "u": "Auslenkung (allgemein: Lösung der Wellengleichung)",
+   "u_0": "Anfangsauslenkung",
+   "u_1": "Anfangsgeschwindigkeit",
+   "v_0": "Anfangsgeschwindigkeit im angeregten Bereich",
+   "w": "Breite des Pulses",
+   "x": "Ort",
+   "y": "Integrationsvariable (Ort)",
+   "z": "dritte Koordinate",
+   "δ": "Diracsche Deltafunktion",
+   "ε_0": "elektrische Feldkonstante",
+   "η": "charakteristische Koordinate x + ct",
+   "λ": "Verstärkungsfaktor eines Zeitschritts",
+   "μ": "Masse pro Länge der Saite",
+   "μ_0": "magnetische Feldkonstante",
+   "ν": "Courant-Zahl c Δt/h",
+   "ξ": "charakteristische Koordinate x − ct",
+   "π": "Kreiszahl",
+   "ρ": "Ladungsdichte",
+   "φ": "elektrisches Potential",
+   "ω": "Kreisfrequenz"
+  }
+ },
  "phasenuebergaenge": {
   "kaesten": [
    {
@@ -7360,6 +7729,7 @@ var FORMELSAMMLUNG = {
    "c": "Konzentration",
    "d": "Dicke der Platte bzw. Länge der Probe",
    "e": "Eulersche Zahl",
+   "i": "imaginäre Einheit, i² = −1",
    "j": "Summationsindex",
    "k": "Wellenvektor bzw. Wellenzahl",
    "k_0": "Wellenzahl im Vakuum 2π/λ₀",
@@ -7530,6 +7900,7 @@ var FORMELSAMMLUNG = {
    "e": "Elementarladung",
    "g": "Stärke des Deltapotentials",
    "h": "Plancksche Konstante",
+   "i": "imaginäre Einheit, i² = −1",
    "j": "Wahrscheinlichkeitsstromdichte",
    "k": "Wellenzahl im erlaubten Bereich, k = √(2mE)/ħ",
    "m": "Masse des Teilchens",
@@ -7547,6 +7918,7 @@ var FORMELSAMMLUNG = {
    "y": "zweite Ortskoordinate",
    "z": "dimensionslose Wellenzahl z = kL/2 im Topf",
    "z_0": "Stärke des Topfes, z₀ = (L/2)√(2mV₀)/ħ",
+   "ħ": "reduzierte Plancksche Konstante h/(2π)",
    "δ": "Diracsche Deltafunktion",
    "ε_0": "elektrische Feldkonstante",
    "κ": "Abklingkonstante im verbotenen Bereich, κ = √(2m(V₀ − E))/ħ",
@@ -7577,7 +7949,7 @@ var FORMELSAMMLUNG = {
    }
   ],
   "symbole": {
-   "D": "Federkonstante bzw. Dissoziationsenergie",
+   "D": "Federkonstante",
    "E": "Energie",
    "E_0": "Nullpunktsenergie, Energie des Grundzustands",
    "E_n": "Energie des n-ten Zustands",
@@ -7585,17 +7957,19 @@ var FORMELSAMMLUNG = {
    "H": "Hamiltonoperator (Energieoperator)",
    "H_n": "Hermite-Polynom n-ten Grades",
    "N": "Besetzungszahloperator bzw. Gesamtquantenzahl im 3D-Oszillator",
-   "P": "dimensionsloser Impulsoperator",
+   "P": "dimensionsloser Impulsoperator bzw. Wahrscheinlichkeit",
    "P_n": "Wahrscheinlichkeit, n Quanten zu finden",
    "Q": "dimensionsloser Ortsoperator",
-   "T": "Schwingungsdauer bzw. Temperatur",
+   "T": "Schwingungsdauer, Temperatur bzw. kinetische Energie",
    "V": "potentielle Energie (Potential)",
    "Z": "Zustandssumme",
    "a": "Absteigeoperator",
    "b": "Oszillatorlänge, b = √(ħ/(mω))",
    "c": "Lichtgeschwindigkeit im Vakuum",
    "c_n": "Entwicklungskoeffizient des Zustands nach den |n⟩",
+   "e": "Eulersche Zahl",
    "h": "Plancksche Konstante",
+   "i": "imaginäre Einheit, i² = −1",
    "k": "Federkonstante",
    "k_B": "Boltzmann-Konstante",
    "m": "Masse des Teilchens",
@@ -7606,10 +7980,11 @@ var FORMELSAMMLUNG = {
    "t": "Zeit",
    "u": "atomare Masseneinheit bzw. Hilfsfunktion im Potenzreihenansatz",
    "w": "klassische Aufenthaltswahrscheinlichkeit",
-   "x": "Ort (Auslenkung aus der Ruhelage)",
+   "x": "Ort (Auslenkung aus der Ruhelage) bzw. Abkürzung ħω/(k_B T)",
    "x_0": "Amplitude der Schwingung bzw. klassischer Umkehrpunkt",
    "y": "dimensionsloser Ort, y = x/b",
    "z": "dritte Ortskoordinate",
+   "ħ": "reduzierte Plancksche Konstante h/(2π)",
    "α": "komplexer Eigenwert des Absteigeoperators (kohärenter Zustand)",
    "λ": "Wellenlänge",
    "μ": "reduzierte Masse des Moleküls",
@@ -8881,6 +9256,92 @@ var FORMELSAMMLUNG = {
    "ω": "Kreisfrequenz der Präzession"
   }
  },
+ "stabilitaet": {
+  "kaesten": [
+   {
+    "html": "<p>Eine Lösung $u: [0, \\infty) \\to D$ heißt</p>\n<ul>\n<li><strong>stabil</strong>, wenn es zu jedem $\\varepsilon \\gt 0$\nein $\\delta \\gt 0$ gibt, so dass jede Lösung $w$ mit\n$|w(0) - u(0)| \\lt \\delta$ für alle $t \\ge 0$ existiert und\n$|w(t) - u(t)| \\lt \\varepsilon$ erfüllt;</li>\n<li><strong>instabil</strong>, wenn sie nicht stabil ist;</li>\n<li><strong>attraktiv</strong>, wenn es ein $\\delta \\gt 0$ gibt, so\ndass jede Lösung $w$ mit $|w(0) - u(0)| \\lt \\delta$ für alle\n$t \\ge 0$ existiert und $|w(t) - u(t)| \\to 0$ für\n$t \\to \\infty$;</li>\n<li><strong>asymptotisch stabil</strong>, wenn sie stabil und\nattraktiv ist.</li>\n</ul>\n<p>Ein Punkt $y^* \\in D$ mit $f(y^*) = 0$ heißt\n<strong>kritischer Punkt</strong> oder Gleichgewicht; er hat eine\ndieser Eigenschaften, wenn die konstante Lösung $u(t) = y^*$ sie\nhat.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Für die Nulllösung von $y' = Ay$ gilt:</p>\n<ol type=\"a\">\n<li>$s(A) \\lt 0$: asymptotisch stabil.</li>\n<li>$s(A) \\gt 0$: instabil.</li>\n<li>$s(A) = 0$: nie asymptotisch stabil; stabil genau dann, wenn zu\njedem Eigenwert mit Realteil $0$ nur Jordan-Blöcke der Größe $1$\ngehören (algebraische gleich geometrische Vielfachheit).</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Satz (Stabilität bei konstanten Koeffizienten)"
+   },
+   {
+    "html": "<p>Die Nulllösung von $y' = Ay$, $A \\in \\mathbb R^{2 \\times 2}$, ist\ngenau dann asymptotisch stabil, wenn\n$$ \\operatorname{Sp}A \\lt 0 \\lt \\det A . $$\nFür $\\det A \\lt 0$ ist sie ein Sattel und instabil.</p>",
+    "tab": "vertiefung",
+    "titel": "Folgerung (ebene lineare Systeme)"
+   },
+   {
+    "html": "<p>Sei $A \\in \\mathbb R^{d \\times d}$ mit $s(A) \\lt 0$ und\n$g: D \\to \\mathbb R^d$ stetig mit $|g(y)|/|y| \\to 0$ für $y \\to 0$.\nDann ist die Nulllösung von $y' = Ay + g(y)$ asymptotisch\nstabil.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Stabilitätssatz)"
+   },
+   {
+    "html": "<p>Sei $f \\in C^1(D, \\mathbb R^d)$ und $y^*$ ein kritischer Punkt.</p>\n<ol type=\"a\">\n<li>Ist $s\\bigl(J_f(y^*)\\bigr) \\lt 0$, so ist $y^*$ asymptotisch\nstabil.</li>\n<li>Ist $s\\bigl(J_f(y^*)\\bigr) \\gt 0$, so ist $y^*$ instabil.</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Theorem (Prinzip der linearisierten Stabilität)"
+   },
+   {
+    "html": "<p>Sei $0 \\in D$ und $f(0) = 0$. Eine Funktion $L \\in C^1(D, \\mathbb R)$\nheißt <strong>Ljapunow-Funktion</strong> von $y' = f(y)$, wenn</p>\n<ol type=\"a\">\n<li>$L(0) = 0$ und $L(y) \\gt 0$ für $y \\ne 0$,</li>\n<li>$\\nabla L(y) \\cdot f(y) \\le 0$ für alle $y \\in D$.</li>\n</ol>\n<p>Gilt in (b) sogar $\\lt 0$ für $y \\ne 0$, heißt sie\n<strong>strikt</strong>.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Besitzt $y' = f(y)$ eine Ljapunow-Funktion, so ist die Nulllösung\nstabil. Besitzt sie eine strikte, so ist die Nulllösung\nasymptotisch stabil.</p>",
+    "tab": "vertiefung",
+    "titel": "Theorem (Ljapunow)"
+   },
+   {
+    "html": "<p>Gibt es $L \\in C^1(D, \\mathbb R)$ mit $L(0) = 0$,\n$\\nabla L \\cdot f \\gt 0$ für $y \\ne 0$ und Punkte $y_j \\to 0$ mit\n$L(y_j) \\gt 0$, so ist die Nulllösung instabil.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Instabilität nach Ljapunow)"
+   }
+  ],
+  "symbole": {
+   "A": "Matrix (Linearisierung)",
+   "B_ε0": "abgeschlossene Kugel vom Radius ε₀ um 0",
+   "C": "Raum der stetig differenzierbaren Funktionen",
+   "D": "offene Menge, auf der f definiert ist",
+   "E": "Energie",
+   "H": "Hamiltonfunktion",
+   "J_f": "Jacobi-Matrix von f",
+   "L": "Ljapunow-Funktion",
+   "M": "Konstante in der Abschätzung von e^{tA}",
+   "c": "Konstante",
+   "d": "Dimension",
+   "e": "Eulersche Zahl",
+   "f": "rechte Seite der Differentialgleichung",
+   "g": "nichtlinearer Rest f(y) − Ay",
+   "i": "imaginäre Einheit",
+   "k": "ganze Zahl",
+   "m_ε": "Minimum von L auf der Sphäre vom Radius ε",
+   "p": "Impuls",
+   "r": "Abstand vom Ursprung",
+   "s": "Spektralschranke (größter Realteil der Eigenwerte)",
+   "t": "Zeit",
+   "u": "Lösung (z. B. das Gleichgewicht als Lösung)",
+   "v": "Geschwindigkeit bzw. zweite Koordinate",
+   "w": "gestörte Lösung",
+   "x": "Ort bzw. erste Koordinate",
+   "y": "Zustand (Lösung)",
+   "y_0": "Anfangszustand",
+   "z": "verschobene Variable y − y*",
+   "α": "Abklingrate der gestörten Lösung",
+   "β": "Imaginärteil eines Eigenwerts",
+   "γ": "Abklingkonstante der Reibung",
+   "δ": "Größe der zulässigen Störung",
+   "ε": "Toleranz (wie weit sich die Lösung entfernen darf)",
+   "θ": "Auslenkwinkel des Pendels",
+   "κ": "positive Schranke für −∇L · f",
+   "λ": "Eigenwert",
+   "μ": "Parameter des Van-der-Pol-Oszillators",
+   "π": "Kreiszahl",
+   "ω": "Abklingrate in der Abschätzung bzw. Winkelgeschwindigkeit",
+   "ω_0": "Eigenkreisfrequenz √(g/l)"
+  }
+ },
  "standardmodell": {
   "kaesten": [
    {
@@ -9507,7 +9968,7 @@ var FORMELSAMMLUNG = {
  "strom-widerstand": {
   "kaesten": [
    {
-    "html": "<p>$I = \\mathrm{d}Q/\\mathrm{d}t$, $\\vec{j} = nq\\vec{v}_D$, $\\vec{j} = \\sigma\\vec{E}$, $R = \\rho_S L/A$,\n$U = RI$, $P = UI$. Reihe: $R = \\sum R_i$, parallel: $1/R = \\sum 1/R_i$. Knoten:\n$\\sum I = 0$, Masche: $\\sum U = 0$. Leistungsanpassung bei $R_a = R_i$ mit\n$50\\,\\%$ Wirkungsgrad. Das Ohmsche Gesetz gilt nur für Leiter mit konstantem $\\sigma$.</p>",
+    "html": "<p>$I = \\mathrm{d}Q/\\mathrm{d}t$, $\\vec{j} = nq\\vec{v}_D$, $\\vec{j} = \\sigma\\vec{E}$, $R = \\rho_S L/A$,\n$U = RI$, $P = UI$. Reihe: $R = \\sum R_k$, parallel: $1/R = \\sum 1/R_k$. Knoten:\n$\\sum I = 0$, Masche: $\\sum U = 0$. Leistungsanpassung bei $R_a = R_i$ mit\n$50\\,\\%$ Wirkungsgrad. Das Ohmsche Gesetz gilt nur für Leiter mit konstantem $\\sigma$.</p>",
     "tab": "vertiefung",
     "titel": "Merke"
    }
@@ -10170,7 +10631,7 @@ var FORMELSAMMLUNG = {
     "titel": "Das Wichtigste in Kürze"
    },
    {
-    "html": "$$ g_{\\mu\\nu}\\,\\Lambda^{\\mu'}{}_\\alpha\\,\\Lambda^{\\nu'}{}_\\beta = g_{\\alpha\\beta} \\qquad\\Longleftrightarrow\\qquad \\Lambda^{\\mathsf T} g\\,\\Lambda = g . $$\n<p>Für Drehungen im dreidimensionalen Raum lautet die Bedingung $R^{\\mathsf T}R = 1$; dort spielt die Einheitsmatrix die Rolle\nder Metrik.</p>",
+    "html": "$$ g_{\\mu'\\nu'}\\,\\Lambda^{\\mu'}{}_\\alpha\\,\\Lambda^{\\nu'}{}_\\beta = g_{\\alpha\\beta} \\qquad\\Longleftrightarrow\\qquad \\Lambda^{\\mathsf T} g\\,\\Lambda = g . $$\n<p>Für Drehungen im dreidimensionalen Raum lautet die Bedingung $R^{\\mathsf T}R = 1$; dort spielt die Einheitsmatrix die Rolle\nder Metrik.</p>",
     "tab": "vertiefung",
     "titel": "Bedingung für Lorentz-Transformationen"
    },
@@ -10214,12 +10675,12 @@ var FORMELSAMMLUNG = {
    "x": "Ort bzw. Ortskoordinate; x^μ = (ct, x, y, z) ist der Vierer-Ortsvektor",
    "y": "Ortskoordinate",
    "z": "Ortskoordinate",
-   "β": "Geschwindigkeit in Einheiten von c, β = v/c",
+   "β": "Geschwindigkeit in Einheiten von c, β = v/c, bzw. Raum-Zeit-Index",
    "γ": "Lorentzfaktor 1/√(1 − β²)",
    "δ": "Kronecker-Delta: 1 für gleiche Indizes, sonst 0",
    "η_μν": "andere Bezeichnung der Minkowski-Metrik g_μν",
    "θ": "Winkel zwischen Ausbreitungsrichtung des Lichts und Bewegungsrichtung",
-   "λ": "Wellenlänge",
+   "λ": "Wellenlänge bzw. Raum-Zeit-Index",
    "μ": "Raum-Zeit-Index 0 bis 3 (bei Einheiten: Vorsilbe Mikro)",
    "π": "Kreiszahl",
    "ρ": "Raum-Zeit-Index 0 bis 3 bzw. Ladungsdichte",
@@ -10464,9 +10925,11 @@ var FORMELSAMMLUNG = {
    "X_L": "Blindwiderstand der Spule",
    "Z": "komplexer Widerstand (Impedanz)",
    "b": "Reibungskonstante",
+   "e": "Eulersche Zahl",
    "f": "Frequenz",
    "f_0": "Eigenfrequenz des Schwingkreises",
    "f_g": "Grenzfrequenz",
+   "i": "imaginäre Einheit, i² = −1",
    "k": "Federkonstante",
    "m": "Masse",
    "n": "Anzahl der Perioden",
