@@ -107,7 +107,7 @@
         ? "Ohne Drehung hängen die Ketten senkrecht. Dreh die Drehzahl auf und schau, was passiert."
         : "Die Ketten stellen sich um " + zahl(th * 180 / Math.PI, 0) + "° schräg: Im mitdrehenden Sitz ziehen " +
           "Gewicht und Zentrifugalkraft zusammen genau in Kettenrichtung. Der leere Sitz hängt dabei genauso " +
-          "schräg wie die besetzten – die Masse kürzt sich heraus.";
+          "schräg wie die besetzten: Die Masse kürzt sich heraus.";
     }
     zeichne();
   }
@@ -261,7 +261,7 @@
           ? "Von außen ist nichts Geheimnisvolles zu sehen: Der Ball rollt geradeaus. Aber die Scheibe dreht " +
             "den Fänger in den " + zahl(T, 1) + " s Rollzeit um " + zahl(weg, 1) + " m weiter."
           : "In der mitdrehenden Sicht krümmt sich die Bahn nach rechts, als drückte eine Kraft den Ball zur " +
-            "Seite – die Corioliskraft. Von außen betrachtet (Sicht wechseln!) rollt er schnurgerade.";
+            "Seite: die Corioliskraft. Von außen betrachtet (Sicht wechseln!) rollt er schnurgerade.";
     }
     zeichne();
   }

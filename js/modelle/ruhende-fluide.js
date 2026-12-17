@@ -83,9 +83,9 @@
       werte.cm2.textContent = zahl(p * 1e-4, 1) + " N (wie " + zahl(p * 1e-4 / G, 1) + " kg)";
       werte.ballon.textContent = zahl(P0 / p * 100, 0) + " %";
       teil.status.textContent = z.t === 0
-        ? "An der Oberfläche drückt nur die Luft – rund 1 bar, so viel wie 1 kg auf jedem Quadratzentimeter."
+        ? "An der Oberfläche drückt nur die Luft: rund 1 bar, so viel wie 1 kg auf jedem Quadratzentimeter."
         : "In " + zahl(z.t, 1) + " m Tiefe drückt das Wasser zusätzlich mit " + zahl((p - P0) / 1e5, 1) +
-          " bar – alle 10 m kommt etwa 1 bar dazu. Die Luft im Ballon wird zusammengepresst: Er hat nur noch " +
+          " bar. Alle 10 m kommt etwa 1 bar dazu. Die Luft im Ballon wird zusammengepresst: Er hat nur noch " +
           zahl(P0 / p * 100, 0) + " % seines Volumens." + (z.t >= 10 && z.t < 12
             ? " Schon in 10 m Tiefe hat sich das Volumen halbiert."
             : "");
@@ -155,13 +155,13 @@
       var satz;
       if (rk < rf) {
         werte.erg.textContent = "schwimmt, " + zahl(rk / rf * 100, 0) + " % unten";
-        satz = name + " ist leichter als " + fl + " und schwimmt. Er taucht genau so tief ein, bis die verdrängte Flüssigkeit " +
+        satz = name + " ist leichter als " + fl + " und schwimmt. Der Würfel taucht genau so tief ein, bis die verdrängte Flüssigkeit " +
           "so viel wiegt wie der Würfel selbst: " + zahl(rk / rf * 100, 0) + " % seines Volumens liegen unter der Oberfläche." +
-          (z.k === 2 && z.f === 1 ? " Genau so ist es beim Eisberg – der größte Teil bleibt unsichtbar." : "");
+          (z.k === 2 && z.f === 1 ? " Genau so ist es beim Eisberg: Der größte Teil bleibt unsichtbar." : "");
       } else {
         werte.erg.textContent = "sinkt, wiegt noch " + zahl((rk - rf) * V * G, 1) + " N";
         satz = name + " ist dichter als " + fl + " und sinkt. Der Auftrieb trägt aber trotzdem " +
-          zahl(rf / rk * 100, 0) + " % des Gewichts – in der Flüssigkeit wiegt der Würfel nur noch " +
+          zahl(rf / rk * 100, 0) + " % des Gewichts. In der Flüssigkeit wiegt der Würfel nur noch " +
           zahl((rk - rf) * V * G, 1) + " statt " + zahl(rk * V * G, 1) + " N." +
           (z.k === 2 && z.f === 0 ? " Eiswürfel gehen in hochprozentigem Alkohol tatsächlich unter." : "");
       }

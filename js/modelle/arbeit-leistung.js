@@ -100,7 +100,7 @@
     });
 
     var werte = werteLeiste(teil.bedienung, [
-      ["fpar", "F in Wegrichtung"], ["w", "Arbeit W"], ["p", "Leistung P = W/t"]
+      ["fpar", "F in Wegrichtung"], ["w", "Arbeit W (ganzer Weg)"], ["p", "Leistung P = W/t"]
     ]);
 
     function zeichne() {
@@ -111,7 +111,7 @@
       werte.w.textContent = zahl(W, 0) + " J";
       werte.p.textContent = zahl(W / z.dauer, 0) + " W";
       teil.status.textContent = z.theta >= 90
-        ? "Das Seil zieht senkrecht nach oben – quer zum Weg. Diese Kraft verrichtet überhaupt keine Arbeit."
+        ? "Das Seil zieht senkrecht nach oben, quer zum Weg. Diese Kraft verrichtet überhaupt keine Arbeit."
         : z.theta === 0
           ? "Die ganze Kraft zeigt in Wegrichtung: W = F · s = " + zahl(W, 0) + " J."
           : "Nur der blaue Anteil der Kraft zeigt in Wegrichtung und verrichtet Arbeit: " + zahl(fPar(), 1) + " N · " + z.s +
@@ -177,7 +177,7 @@
       werte.p.textContent = zahl(P, 0) + " W";
       werte.ps.textContent = zahl(P / 735.5, 2) + " PS";
       teil.status.textContent = "Du hebst " + z.m + " kg um " + zahl(z.stock * STOCKWERK, 0) + " m an und leistest dabei " +
-        zahl(P, 0) + " W – so viel wie " + zahl(P / 10, 0) + " LED-Lampen zusammen. Doppelt so schnell hieße doppelte Leistung, aber dieselbe Arbeit.";
+        zahl(P, 0) + " W, so viel wie " + zahl(P / 10, 0) + " LED-Lampen zusammen. Doppelt so schnell hieße doppelte Leistung, aber dieselbe Arbeit.";
     }
     zeichne();
   }

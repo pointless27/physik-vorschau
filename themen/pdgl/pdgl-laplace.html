@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laplace- und Poisson-Gleichung</title>
+  <meta name="description" content="Laplace- und Poisson-Gleichung als partielle Differentialgleichungen: harmonische Funktionen, Mittelwerteigenschaft, Maximumprinzip und Satz von Earnshaw, Fundamentallösung, Greensche Formeln, Eindeutigkeit bei Dirichlet- und Neumann-Rand, Poissonsche Integralformel, Dirichlet-Prinzip und Relaxationsverfahren, mit Koaxialkabel, heißer Scheibe und Ionenfalle.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/pdgl-laplace.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "u": "gesuchte Funktion (Temperatur, Potential, Auslenkung)",
+    "f": "Quellterm (Quellen- bzw. Ladungsdichte)",
+    "g": "vorgegebene Randwerte",
+    "x": "Ort (Koordinate)",
+    "y": "Ort (Koordinate) bzw. Integrationsvariable",
+    "z": "Ort (Koordinate)",
+    "r": "Abstand vom Mittelpunkt",
+    "R": "Radius der Kugel bzw. des Kreises",
+    "n": "Raumdimension bzw. Nummer der Fourier-Mode bzw. des Iterationsschritts",
+    "δ": "Diracsche Deltafunktion",
+    "φ": "elektrisches Potential bzw. Polarwinkel",
+    "ρ": "Ladungsdichte",
+    "ε_0": "elektrische Feldkonstante",
+    "ε_r": "relative Permittivität",
+    "v": "zweite Funktion in den Greenschen Formeln",
+    "w": "Differenz zweier Lösungen",
+    "E": "Dirichlet-Energie bzw. elektrische Feldstärke",
+    "M": "Mittelwert über eine Kugeloberfläche",
+    "S": "Kugeloberfläche",
+    "a": "Innenradius",
+    "b": "Außenradius",
+    "a_n": "Fourierkoeffizient (Kosinus)",
+    "b_n": "Fourierkoeffizient (Sinus)",
+    "θ": "Winkel auf dem Rand",
+    "K": "Poisson-Kern",
+    "α": "Winkeldifferenz φ − θ",
+    "λ": "Linienladungsdichte",
+    "C": "Kapazität bzw. Konstante",
+    "U": "Spannung",
+    "Q": "Ladung",
+    "h": "Gitterabstand",
+    "ω": "Relaxationsparameter",
+    "π": "Kreiszahl",
+    "e": "Eulersche Zahl",
+    "i": "imaginäre Einheit bzw. Gitterindex",
+    "N": "Zahl der Gitterintervalle pro Seite",
+    "A": "Konstante",
+    "B": "Konstante",
+    "k": "Konstante bzw. abfließender Wärmestrom",
+    "ϱ": "Faktor, um den der Fehler pro Schritt schrumpft",
+    "G": "Gravitationskonstante",
+    "ρ_m": "Massendichte",
+    "m": "Maximalwert",
+    "q": "Probeladung",
+    "s": "Bogenlänge auf dem Kreis",
+    "r_0": "Bezugsradius"
+  }
+  </script>
+</head>
+<body data-thema="pdgl-laplace">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Laplace- und Poisson-Gleichung</h1>
+        <p class="untertitel">Das Potential zwischen Leitern, die Temperatur
+          einer Platte im Gleichgewicht, eine Seifenhaut im Drahtrahmen: Wo sich
+          nichts mehr ändert, gilt die Laplace-Gleichung. Ihre Lösungen haben
+          keine Gipfel und keine Täler, und der Rand legt sie vollständig
+          fest.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Ein Koaxialkabel, eine Elektronenröhre, ein Chip mit winzigen
+            Leiterbahnen: Überall will man wissen, wie das elektrische Potential
+            zwischen den Leitern verläuft. Die Spannungen an den Leitern sind
+            bekannt, dazwischen ist leerer Raum oder Isolator ohne Ladung. Mit
+            dem Coulomb-Gesetz kommt man nicht weit, denn die Ladungen auf den
+            Leitern ordnen sich selbst an, und wo sie sitzen, weiß man vorher
+            nicht. Gesucht ist eine Gleichung, die nur das Potential selbst und
+            die vorgegebenen Randwerte braucht.</p>
+
+          <h2 id="mittelwert">Jeder Punkt ist der Durchschnitt seiner Nachbarn</h2>
+
+          <p>Im ladungsfreien Raum gilt für das Potential eine einfache Regel:
+            Sein Wert an jeder Stelle ist genau der Mittelwert der Werte rundum,
+            auf jeder kleinen Kugel um diese Stelle. Dieselbe Regel gilt für die
+            Temperatur einer Platte, die lange genug gelegen hat. Wäre ein Punkt
+            wärmer als seine Umgebung im Mittel, würde Wärme abfließen, und er
+            wäre nicht im Gleichgewicht. In Ableitungen ausgedrückt heißt das:
+            Die Summe der Krümmungen in alle Richtungen ist null. Ist das Profil
+            in einer Richtung nach oben gekrümmt, muss es in einer anderen nach
+            unten gekrümmt sein. Das ist die
+            <strong>Laplace-Gleichung</strong>; Funktionen, die sie lösen,
+            heißen <strong>harmonisch</strong>.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \Delta u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2} = 0 $$
+              <p><strong>Laplace-Gleichung.</strong> Die Krümmungen in die drei
+                Richtungen heben sich auf. Der Operator $\Delta$ heißt
+                Laplace-Operator.</p>
+            </div>
+          </div>
+
+          <p>Die Mittelwertregel ist zugleich ein Rechenrezept. Man legt ein
+            Gitter über das Gebiet, setzt die Randwerte und ersetzt immer wieder
+            jeden inneren Wert durch den Mittelwert seiner vier Nachbarn. Nach
+            vielen Durchgängen ändert sich nichts mehr, und das Ergebnis ist die
+            Lösung. Im Modell siehst du dabei die Äquipotentiallinien (Linien
+            gleichen Werts) wachsen. Probiere auch die Überrelaxation, die
+            jedes Mal ein Stück über den Mittelwert hinausschießt und damit
+            viel schneller fertig ist.</p>
+
+          <figure class="interaktiv" data-modell="relaxation">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Ein quadratisches Gebiet auf einem Gitter, die Linien
+              sind Linien gleichen Werts (blau positiv, rot negativ). Gestartet
+              wird mit null im Inneren. Jeder Schritt ersetzt jeden Punkt durch
+              den Mittelwert seiner Nachbarn (Jacobi) oder schießt etwas darüber
+              hinaus (Überrelaxation). Vergleiche, wie viele Schritte beide
+              Verfahren brauchen.</figcaption>
+          </figure>
+
+          <h2 id="kein-gipfel">Kein Gipfel, kein Tal</h2>
+
+          <p>Aus der Mittelwertregel folgt sofort: Im Inneren kann es kein
+            echtes Maximum geben. Ein Gipfel wäre höher als alle seine Nachbarn,
+            also höher als ihr Mittelwert. Größter und kleinster Wert liegen
+            darum immer auf dem Rand. Eine harmonische Funktion sieht im Inneren
+            höchstens wie ein Sattel aus (Abb. 1): in einer Richtung bergauf, in
+            der anderen bergab. Für die Physik hat das eine harte Folge, den
+            <strong>Satz von Earnshaw</strong>. Ein geladenes Teilchen lässt
+            sich mit festen elektrischen Feldern allein nicht stabil festhalten,
+            denn es bräuchte eine Mulde der potentiellen Energie, und die gibt es
+            nicht. Ionenfallen umgehen das mit schnell wechselnden Feldern oder
+            mit Magnetfeldern.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 330" role="img" aria-label="Höhenlinien der Funktion x² − y² im Quadrat von −1 bis 1. Die Linien sind Hyperbeln: links und rechts öffnen sich die blauen Linien positiver Werte, oben und unten die roten Linien negativer Werte. Die gestrichelten Diagonalen sind die Nulllinie. Im Ursprung liegt ein Sattelpunkt.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="hilfslinie" x="50" y="30" width="260" height="260" fill="none"/>
+<line class="hilfslinie" x1="50" y1="290" x2="310" y2="30"/>
+<line class="hilfslinie" x1="50" y1="30" x2="310" y2="290"/>
+<polyline class="kurve blau" fill="none" points="310,276.3 287.2,250.1 270.8,229.8 262.2,218.1 252.7,203.6 247.8,194.9 242.6,183.3 240.7,177.4 239.3,171.6 238.4,165.8 238.1,160 238.4,154.2 239.3,148.4 240.7,142.6 242.6,136.7 247.8,125.1 252.7,116.4 262.2,101.9 270.8,90.2 287.2,69.9 310,43.7"/>
+<polyline class="kurve kupfer" fill="none" points="63.7,30 89.9,52.8 110.2,69.2 121.9,77.8 136.4,87.3 145.1,92.2 156.7,97.4 162.6,99.3 168.4,100.7 174.2,101.6 180,101.9 185.8,101.6 191.6,100.7 197.4,99.3 203.3,97.4 214.9,92.2 223.6,87.3 238.1,77.8 249.8,69.2 270.1,52.8 296.3,30"/>
+<polyline class="kurve blau" fill="none" points="50,276.3 72.8,250.1 89.2,229.8 97.8,218.1 107.3,203.6 112.2,194.9 117.4,183.3 119.3,177.4 120.7,171.6 121.6,165.8 121.9,160 121.6,154.2 120.7,148.4 119.3,142.6 117.4,136.7 112.2,125.1 107.3,116.4 97.8,101.9 89.2,90.2 72.8,69.9 50,43.7"/>
+<polyline class="kurve kupfer" fill="none" points="63.7,290 89.9,267.2 110.2,250.8 121.9,242.2 136.4,232.7 145.1,227.8 156.7,222.6 162.6,220.7 168.4,219.3 174.2,218.4 180,218.1 185.8,218.4 191.6,219.3 197.4,220.7 203.3,222.6 214.9,227.8 223.6,232.7 238.1,242.2 249.8,250.8 270.1,267.2 296.3,290"/>
+<polyline class="kurve blau" fill="none" points="310,260.7 295.1,240.6 288.3,230.5 279.1,215.4 272.7,202.8 267.6,190.2 264.6,180.1 262.8,170.1 262.2,160 262.8,149.9 264.6,139.9 267.6,129.8 272.7,117.2 279.1,104.6 288.3,89.5 295.1,79.4 310,59.3"/>
+<polyline class="kurve kupfer" fill="none" points="79.3,30 99.4,44.9 109.5,51.7 124.6,60.9 137.2,67.3 149.8,72.4 159.9,75.4 169.9,77.2 180,77.8 190.1,77.2 200.1,75.4 210.2,72.4 222.8,67.3 235.4,60.9 250.5,51.7 260.6,44.9 280.7,30"/>
+<polyline class="kurve blau" fill="none" points="50,260.7 64.9,240.6 71.7,230.5 80.9,215.4 87.3,202.8 92.4,190.2 95.4,180.1 97.2,170.1 97.8,160 97.2,149.9 95.4,139.9 92.4,129.8 87.3,117.2 80.9,104.6 71.7,89.5 64.9,79.4 50,59.3"/>
+<polyline class="kurve kupfer" fill="none" points="79.3,290 99.4,275.1 109.5,268.3 124.6,259.1 137.2,252.7 149.8,247.6 159.9,244.6 169.9,242.8 180,242.2 190.1,242.8 200.1,244.6 210.2,247.6 222.8,252.7 235.4,259.1 250.5,268.3 260.6,275.1 280.7,290"/>
+<polyline class="kurve blau" fill="none" points="310,242.2 302.6,229.9 297,219.6 291.2,207.3 288,199.1 284.7,188.8 282.8,180.6 281.4,172.3 280.7,162.1 281,151.8 282,143.6 284.7,131.2 288,120.9 291.2,112.7 297,100.4 302.6,90.1 310,77.8"/>
+<polyline class="kurve kupfer" fill="none" points="97.8,30 110.1,37.4 120.4,43 132.7,48.8 140.9,52 151.2,55.3 159.4,57.2 167.7,58.6 177.9,59.3 188.2,59 196.4,58 208.8,55.3 219.1,52 227.3,48.8 239.6,43 249.9,37.4 262.2,30"/>
+<polyline class="kurve blau" fill="none" points="50,242.2 57.4,229.9 63,219.6 68.8,207.3 72,199.1 75.3,188.8 77.2,180.6 78.6,172.3 79.3,162.1 79,151.8 78,143.6 75.3,131.2 72,120.9 68.8,112.7 63,100.4 57.4,90.1 50,77.8"/>
+<polyline class="kurve kupfer" fill="none" points="97.8,290 110.1,282.6 120.4,277 132.7,271.2 140.9,268 151.2,264.7 159.4,262.8 167.7,261.4 177.9,260.7 188.2,261 196.4,262 208.8,264.7 219.1,268 227.3,271.2 239.6,277 249.9,282.6 262.2,290"/>
+<polyline class="kurve blau" fill="none" points="310,218.1 304.7,205.1 300.2,190.5 297.8,178.9 296.7,170.2 296.3,162.9 296.4,154.2 297,146.9 298,139.7 299.5,132.4 301.8,123.7 304.7,114.9 310,101.9"/>
+<polyline class="kurve kupfer" fill="none" points="121.9,30 134.9,35.3 149.5,39.8 161.1,42.2 169.8,43.3 177.1,43.7 185.8,43.6 193.1,43 200.3,42 207.6,40.5 216.3,38.2 225.1,35.3 238.1,30"/>
+<polyline class="kurve blau" fill="none" points="50,218.1 55.3,205.1 59.8,190.5 62.2,178.9 63.3,170.2 63.7,162.9 63.6,154.2 63,146.9 62,139.7 60.5,132.4 58.2,123.7 55.3,114.9 50,101.9"/>
+<polyline class="kurve kupfer" fill="none" points="121.9,290 134.9,284.7 149.5,280.2 161.1,277.8 169.8,276.7 177.1,276.3 185.8,276.4 193.1,277 200.3,278 207.6,279.5 216.3,281.8 225.1,284.7 238.1,290"/>
+<circle class="punkt" cx="180" cy="160" r="4"/>
+<line class="achse" x1="188" y1="160" x2="242" y2="160" marker-end="url(#pfeil-abb1)"/>
+<line class="achse" x1="180" y1="152" x2="180" y2="98" marker-end="url(#pfeil-abb1)"/>
+<text class="klein blau halo" x="216" y="176" text-anchor="middle">bergauf</text>
+<text class="klein kupfer halo" x="188" y="112">bergab</text>
+<text class="klein blau halo" x="300.9" y="161.4" text-anchor="end">+0,8</text>
+<text class="klein kupfer halo" x="186.6" y="40.5">−0,8</text>
+<text class="klein" x="310" y="308" text-anchor="end">x</text>
+<text class="klein" x="50" y="22">y</text>
+</svg>
+<figcaption>Abb. 1: Höhenlinien der harmonischen Funktion
+              $u = x^2 - y^2$. Im Ursprung liegt ein Sattel: Nach rechts und links
+              geht es bergauf (blau), nach oben und unten bergab (rot). Ein
+              Gipfel oder eine Mulde ist für eine harmonische Funktion
+              unmöglich.</figcaption>
+          </figure>
+
+          <h2 id="rand">Der Rand bestimmt alles</h2>
+
+          <p>Weil es im Inneren keine Gipfel geben kann, legen die Randwerte die
+            Lösung vollständig fest. Zwei Lösungen mit gleichen Randwerten
+            unterscheiden sich um eine harmonische Funktion, die auf dem Rand
+            null ist, und die muss dann überall null sein. Man kann am Rand
+            statt der Werte auch die Steigung nach außen vorgeben, bei der
+            Temperatur also den Wärmestrom durch die Oberfläche. Dann muss aber
+            insgesamt so viel hinaus- wie hineinfließen, sonst gibt es kein
+            Gleichgewicht. Die Lösung ist in diesem Fall nur bis auf eine
+            Konstante bestimmt.</p>
+
+          <h2 id="quellen">Mit Quellen: die Poisson-Gleichung</h2>
+
+          <p>Sitzen im Gebiet Ladungen oder Wärmequellen, ist ein Punkt nicht
+            mehr der Mittelwert seiner Umgebung. Um eine positive Ladung steigt
+            das Potential, wie eine Zeltplane, die von einer Stange nach oben
+            gedrückt wird. Die Krümmungen summieren sich dann nicht mehr zu
+            null, sondern zur Quellendichte. Eine einzelne Punktquelle erzeugt das
+            bekannte Potential, das wie $1/r$ abfällt. Weil die Gleichung linear
+            ist, setzt sich das Feld vieler Quellen aus solchen Bausteinen
+            zusammen.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \Delta\varphi = -\frac{\rho}{\varepsilon_0} $$
+              <p><strong>Poisson-Gleichung der Elektrostatik.</strong> Die
+                Ladungsdichte $\rho$ bestimmt die Krümmung des Potentials
+                $\varphi$. Ohne Ladungen wird daraus die Laplace-Gleichung.</p>
+            </div>
+            <div class="formel-zeile">
+              $$ \Phi(\vec x) = \frac{1}{4\pi|\vec x|} $$
+              <p><strong>Fundamentallösung.</strong> Die Antwort auf eine
+                punktförmige Einheitsquelle im Ursprung, das Coulomb-Potential
+                ohne Vorfaktoren.</p>
+            </div>
+          </div>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Elektrostatik:</strong> Potential zwischen Leitern,
+                Spiegelladungen, Kondensatoren
+                (<a href="../elektrodynamik/randwertprobleme.html">Randwertprobleme</a>,
+                <a href="../elektrodynamik/potential-spannung.html">Potential und
+                Spannung</a>).</li>
+              <li><strong>Gravitation:</strong> Das Schwerepotential erfüllt
+                $\Delta\Phi_G = 4\pi G\rho_m$
+                (<a href="../mechanik/gravitation.html">Gravitationsgesetz</a>).</li>
+              <li><strong>Ionenfallen:</strong> Der Satz von Earnshaw erzwingt
+                Wechselfelder in der Paul-Falle
+                (<a href="../atomphysik/massenspektrometer.html#paul">Paul-Falle</a>).</li>
+              <li><strong>Strömungen:</strong> Das Geschwindigkeitspotential einer
+                wirbelfreien, inkompressiblen Strömung ist harmonisch
+                (<a href="../mechanik/stroemende-fluide.html">Strömende
+                Fluide</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <ul>
+              <li>Harmonische Funktionen ($\Delta u = 0$) beschreiben
+                Gleichgewichte ohne Quellen: Jeder Wert ist der Mittelwert seiner
+                Umgebung.</li>
+              <li>Größter und kleinster Wert liegen auf dem Rand; im Inneren gibt
+                es nur Sättel (Satz von Earnshaw).</li>
+              <li>Die Randwerte legen die Lösung eindeutig fest; bei
+                vorgegebenem Randstrom muss die Bilanz stimmen.</li>
+              <li>Mit Quellen gilt die Poisson-Gleichung; ihre Lösungen setzen
+                sich aus $1/r$-Potentialen zusammen.</li>
+            </ul>
+          </div>
+
+          <div class="verstaendnis">
+            <span class="titel">Verständnisfragen</span>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
+            <details class="frage">
+              <summary>Eine Metallplatte liegt lange im Gleichgewicht; ihr Rand wird überall auf Temperaturen zwischen 10 °C und 40 °C gehalten, innen gibt es keine Heizung. Kann irgendwo im Inneren 45 °C herrschen?</summary>
+              <p>Nein. Im Gleichgewicht ist die Temperatur harmonisch, jeder Wert ist der Mittelwert seiner Umgebung. Ein Punkt mit 45 °C wäre wärmer als alles um ihn herum und damit kein Mittelwert. Größter und kleinster Wert liegen immer auf dem Rand, hier also zwischen 10 °C und 40 °C.</p>
+            </details>
+            <details class="frage">
+              <summary>Kann man ein Elektron mit geschickt angeordneten, fest geladenen Elektroden allein in einem Punkt stabil festhalten?</summary>
+              <p>Nein. Im ladungsfreien Raum zwischen den Elektroden ist das Potential harmonisch und hat keine Mulde, sondern höchstens einen Sattel (Satz von Earnshaw). In mindestens einer Richtung läuft das Elektron weg. Ionenfallen arbeiten deshalb mit Wechselfeldern oder mit zusätzlichen Magnetfeldern.</p>
+            </details>
+            <details class="frage">
+              <summary>Eine Platte wird innen gleichmäßig beheizt, ihr Rand ist überall perfekt isoliert. Welche Temperaturverteilung stellt sich im Gleichgewicht ein?</summary>
+              <p>Keine, denn es gibt kein Gleichgewicht. Beim Neumann-Problem muss so viel Wärme durch den Rand abfließen, wie die Quellen erzeugen. Hier fließt nichts ab, also wird die Platte immer wärmer. Mathematisch hat die Poisson-Gleichung mit diesen Randdaten keine Lösung.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="definition">Gleichungen und harmonische Funktionen</h2>
+
+          <p>Sei $\Omega \subset \mathbb R^n$ ein beschränktes Gebiet mit glattem
+            Rand $\partial\Omega$ und äußerer Normale $\hat n$. Gesucht ist
+            $u\colon\bar\Omega \to \mathbb R$ mit</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            $$ \begin{gathered} -\Delta u = f \ \text{ in } \Omega \quad\text{(Poisson)}, \\ \Delta u = 0 \ \text{ in } \Omega \quad\text{(Laplace)} . \end{gathered} $$
+            <p>Eine zweimal stetig differenzierbare Lösung der
+              Laplace-Gleichung heißt <strong>harmonisch</strong>. Dazu kommt
+              eine Randbedingung: <em>Dirichlet</em> $u = g$ oder
+              <em>Neumann</em> $\partial u/\partial n = \hat n\cdot\nabla u = g$
+              auf $\partial\Omega$.</p>
+          </div>
+
+          <p>Das Minuszeichen vor $\Delta$ ist Absicht: $-\Delta$ ist ein
+            positiver Operator (Abschnitt über die Energie), und mit $f \ge 0$
+            als Quelle wird $u$ positiv. In der Elektrostatik ist
+            $f = \rho/\varepsilon_0$ und $u = \varphi$. Die Gleichung ist
+            <a href="pdgl-grundlagen.html#typen">elliptisch</a>: Es gibt keine
+            Zeit, keine Ausbreitungsrichtung, jeder Randpunkt beeinflusst jeden
+            inneren Punkt. Sie ist auch der Endzustand der
+            <a href="pdgl-waerme.html#stab">Wärmeleitung</a>, wenn sich nichts
+            mehr ändert.</p>
+
+          <p>Harmonische Funktionen gibt es viele: alle linearen Funktionen,
+            $x^2 - y^2$, $xy$, $\mathrm e^x\cos y$, in der Ebene
+            $\ln\sqrt{x^2 + y^2}$, im Raum $1/|\vec x|$ (jeweils ohne den
+            Ursprung). In zwei Dimensionen sind Real- und Imaginärteil jeder
+            <a href="../funktionentheorie/holomorphie.html#harmonisch">komplex
+            differenzierbaren Funktion</a> harmonisch: Aus den
+            Cauchy-Riemann-Gleichungen $u_x = v_y$, $u_y = -v_x$ folgt
+            $u_{xx} + u_{yy} = v_{yx} - v_{xy} = 0$. So erzeugt
+            $(x + \mathrm iy)^2$ die Funktionen $x^2 - y^2$ und $2xy$.</p>
+
+          <h2 id="fundamental">Die Fundamentallösung</h2>
+
+          <p>Gesucht ist eine Lösung von $-\Delta\Phi = \delta$ im ganzen
+            $\mathbb R^3$, also das Potential einer Einheitsquelle. Weil der
+            Laplace-Operator unter Drehungen unverändert bleibt, liegt ein
+            kugelsymmetrischer Ansatz $\Phi = \Phi(r)$ nahe.</p>
+
+          <ol class="herleitung">
+            <li>Für kugelsymmetrische Funktionen lautet der Laplace-Operator
+              $$ \Delta\Phi = \frac{1}{r^2}\frac{\mathrm d}{\mathrm dr}\Bigl(r^2\,\frac{\mathrm d\Phi}{\mathrm dr}\Bigr) . $$</li>
+            <li>Für $r \gt 0$ soll er verschwinden, also ist
+              $r^2\Phi'$ konstant und
+              $$ \Phi(r) = \frac{C}{r} + A . $$</li>
+            <li>Die Konstante $A$ wählt man null, damit $\Phi$ im Unendlichen
+              verschwindet.</li>
+            <li>Die Quelle steckt im Fluss: Nach dem Gaußschen Satz ist das
+              Integral von $-\Delta\Phi$ über eine Kugel um den Ursprung gleich
+              dem Fluss von $-\nabla\Phi$ durch ihre Oberfläche,
+              $$ -\oint\frac{\partial\Phi}{\partial r}\,\mathrm dS = \frac{C}{r^2}\cdot 4\pi r^2 = 4\pi C . $$</li>
+            <li>Das muss $\int\delta\,\mathrm d^3x = 1$ sein, also
+              $C = 1/(4\pi)$.</li>
+          </ol>
+
+          <div class="merkkasten">
+            <span class="titel">Fundamentallösung und Lösung im ganzen Raum</span>
+            $$ \begin{gathered} \Phi(\vec x) = \frac{1}{4\pi|\vec x|} \quad(n = 3), \\ \Phi(\vec x) = -\frac{1}{2\pi}\ln|\vec x| \quad(n = 2) \end{gathered} $$
+            <p>erfüllen $-\Delta\Phi = \delta$. Für eine Quelldichte $f$, die
+              schnell genug abfällt, löst die Faltung</p>
+            $$ u(\vec x) = \int_{\mathbb R^3}\frac{f(\vec y)}{4\pi|\vec x - \vec y|}\,\mathrm d^3y $$
+            <p>die Poisson-Gleichung im ganzen Raum. Mit
+              $f = \rho/\varepsilon_0$ ist das das Coulomb-Potential einer
+              Ladungsverteilung.</p>
+          </div>
+
+          <p>In der Ebene wächst $\Phi$ logarithmisch und verschwindet im
+            Unendlichen nicht: Das Potential eines langen geladenen Drahts lässt
+            sich nicht im Unendlichen auf null setzen (Aufgabe 6). Auf
+            beschränkten Gebieten ersetzt man $\Phi$ durch eine Funktion, die auf
+            dem Rand die Randbedingung erfüllt, die <a href="greensche-funktion.html#poisson">Greensche
+            Funktion</a>. Für Ebene und
+            Kugel liefert sie die
+            <a href="../elektrodynamik/randwertprobleme.html#spiegelebene">Spiegelladungsmethode</a>.</p>
+
+          <h2 id="green">Die Greenschen Formeln</h2>
+
+          <p>Fast alle Aussagen über die Laplace-Gleichung kommen aus dem
+            Gaußschen Integralsatz, angewandt auf $v\nabla u$. Wegen
+            $\nabla\cdot(v\nabla u) = v\Delta u + \nabla v\cdot\nabla u$ gilt:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Greensche Formeln</span>
+            $$ \begin{gathered} \int_\Omega\bigl(v\,\Delta u + \nabla v\cdot\nabla u\bigr)\,\mathrm d^nx = \oint_{\partial\Omega}v\,\frac{\partial u}{\partial n}\,\mathrm dS , \\ \int_\Omega\bigl(v\,\Delta u - u\,\Delta v\bigr)\,\mathrm d^nx = \oint_{\partial\Omega}\Bigl(v\,\frac{\partial u}{\partial n} - u\,\frac{\partial v}{\partial n}\Bigr)\mathrm dS . \end{gathered} $$
+            <p>Die zweite folgt aus der ersten durch Vertauschen von $u$ und $v$
+              und Abziehen.</p>
+          </div>
+
+          <p>Mit $v = 1$ sagt die erste Formel, dass das Integral von $\Delta u$
+            gleich dem Fluss durch den Rand ist. Setzt man in die zweite Formel
+            für $v$ die Fundamentallösung ein (und schneidet eine kleine Kugel um
+            den Aufpunkt aus), erhält man eine Darstellung von $u$ durch
+            $\Delta u$ im Inneren und durch $u$ und $\partial u/\partial n$ auf
+            dem Rand. Diesen Weg geht die Seite über
+            <a href="../elektrodynamik/randwertprobleme.html#green-darstellung">Randwertprobleme</a>
+            weiter.</p>
+
+          <h2 id="mittelwertsatz">Mittelwerteigenschaft und Maximumprinzip</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Mittelwerteigenschaft)</span>
+            <p>Ist $u$ harmonisch in $\Omega$ und liegt die abgeschlossene Kugel
+              vom Radius $r$ um $\vec x$ in $\Omega$, so ist</p>
+            $$ u(\vec x) = \frac{1}{|S_r|}\oint_{|\vec y - \vec x| = r}u(\vec y)\,\mathrm dS , $$
+            <p>also gleich dem Mittelwert über die Kugeloberfläche $S_r$. Ebenso
+              ist $u(\vec x)$ der Mittelwert über die ganze Kugel.</p>
+          </div>
+
+          <p><strong>Beweis.</strong> Sei $M(r)$ der Mittelwert über die
+            Kugeloberfläche. Schreibt man $\vec y = \vec x + r\hat e$ mit einem
+            Einheitsvektor $\hat e$ und mittelt über alle Richtungen, so ist</p>
+          $$ M'(r) = \frac{1}{|S_r|}\oint_{S_r}\frac{\partial u}{\partial n}\,\mathrm dS = \frac{1}{|S_r|}\int_{|\vec y - \vec x| \lt r}\Delta u\,\mathrm d^ny = 0 , $$
+          <p>nach der ersten Greenschen Formel mit $v = 1$. Also ist $M$
+            konstant, und für $r \to 0$ strebt $M$ wegen der Stetigkeit gegen
+            $u(\vec x)$. Der Mittelwert über die Vollkugel folgt durch Integration
+            über die Radien.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (starkes Maximumprinzip)</span>
+            <p>Ist $\Omega$ zusammenhängend, $u$ harmonisch in $\Omega$ und
+              stetig auf $\bar\Omega$, so gilt
+              $\max_{\bar\Omega}u = \max_{\partial\Omega}u$. Nimmt $u$ sein
+              Maximum in einem inneren Punkt an, ist $u$ konstant. Dasselbe gilt
+              für das Minimum.</p>
+          </div>
+
+          <p><strong>Beweisidee.</strong> Ist $u(\vec x_0) = m$ das Maximum in
+            einem inneren Punkt, so ist $m$ der Mittelwert über jede kleine Kugel
+            um $\vec x_0$, auf der überall $u \le m$ gilt. Das geht nur, wenn
+            $u = m$ auf der ganzen Kugel ist. Die Menge der Punkte mit $u = m$
+            ist damit offen und (wegen der Stetigkeit) abgeschlossen in $\Omega$,
+            also ganz $\Omega$.</p>
+
+          <div class="alltag">
+            <span class="titel">Physik: Satz von Earnshaw</span>
+            <p>Eine Probeladung $q$ hat im elektrostatischen Feld die potentielle
+              Energie $q\varphi$. Im ladungsfreien Bereich ist $\varphi$
+              harmonisch, hat also kein strenges lokales Minimum und kein strenges
+              Maximum. Es gibt keinen Punkt, an dem eine Ladung in alle
+              Richtungen zurückgetrieben wird. Die Paul-Falle verwendet das
+              Sattelpotential $\varphi \propto x^2 + y^2 - 2z^2$ und dreht es mit
+              Hochfrequenz ständig um; im Mittel entsteht so eine Mulde
+              (<a href="../atomphysik/massenspektrometer.html#paul">Paul-Falle</a>,
+              Aufgabe 5).</p>
+          </div>
+
+          <h2 id="eindeutigkeit">Eindeutigkeit und Verträglichkeit</h2>
+
+          <p>Seien $u_1$, $u_2$ Lösungen derselben Poisson-Gleichung mit
+            denselben Randdaten. Ihre Differenz $w = u_1 - u_2$ ist harmonisch.
+            Beim Dirichlet-Problem ist $w = 0$ auf dem Rand, nach dem
+            Maximumprinzip also überall. Beim Neumann-Problem hilft die erste
+            Greensche Formel mit $u = v = w$:</p>
+          $$ \int_\Omega|\nabla w|^2\,\mathrm d^nx = \oint_{\partial\Omega}w\,\frac{\partial w}{\partial n}\,\mathrm dS - \int_\Omega w\,\Delta w\,\mathrm d^nx = 0 . $$
+          <p>Also ist $\nabla w = 0$ und $w$ konstant. Mit $v = 1$ liefert dieselbe
+            Formel eine Bedingung an die Daten: Für $-\Delta u = f$ und
+            $\partial u/\partial n = g$ muss</p>
+
+          <div class="merkkasten">
+            <span class="titel">Eindeutigkeit und Neumann-Bedingung</span>
+            <ul>
+              <li>Das Dirichlet-Problem $-\Delta u = f$, $u = g$ auf
+                $\partial\Omega$ hat höchstens eine Lösung.</li>
+              <li>Das Neumann-Problem $-\Delta u = f$,
+                $\partial u/\partial n = g$ hat Lösungen nur, wenn
+                $$ \int_\Omega f\,\mathrm d^nx + \oint_{\partial\Omega}g\,\mathrm dS = 0 , $$
+                und dann sind sie bis auf eine additive Konstante eindeutig.</li>
+            </ul>
+          </div>
+
+          <p>Physikalisch ist die Bedingung eine Bilanz: Was die Quellen $f$
+            im Inneren erzeugen, muss durch den Rand hinaus ($g \lt 0$ heißt, der
+            Strom $-\nabla u$ zeigt nach außen). Bei einer beheizten Platte mit
+            vollständig isoliertem Rand gibt es kein Gleichgewicht; sie wird
+            immer wärmer (Aufgabe 4).</p>
+
+          <h2 id="kreis">Der Kreis: Poissonsche Integralformel</h2>
+
+          <p>Für die Kreisscheibe vom Radius $R$ mit Randwerten $g(\theta)$ lässt
+            sich die Lösung des Dirichlet-Problems hinschreiben. In
+            Polarkoordinaten sind $r^n\cos(n\varphi)$ und $r^n\sin(n\varphi)$
+            harmonisch, und eine Fourierreihe der Randwerte
+            (<a href="separation.html#produktansatz">Separation der Variablen</a>) gibt</p>
+          $$ u(r, \varphi) = \frac{a_0}{2} + \sum_{n=1}^\infty\Bigl(\frac{r}{R}\Bigr)^n\bigl(a_n\cos n\varphi + b_n\sin n\varphi\bigr) . $$
+          <p>Setzt man die Integrale für $a_n$ und $b_n$ ein und summiert die
+            geometrische Reihe, entsteht eine geschlossene Formel:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Poissonsche Integralformel</span>
+            $$ \begin{aligned} u(r, \varphi) &= \frac{1}{2\pi}\int_0^{2\pi}K(r, \varphi - \theta)\,g(\theta)\,\mathrm d\theta , \\ K(r, \alpha) &= \frac{R^2 - r^2}{R^2 - 2Rr\cos\alpha + r^2} \end{aligned} $$
+            <p>für $0 \le r \lt R$. Der Poisson-Kern $K$ ist positiv, und
+              $\frac{1}{2\pi}\int_0^{2\pi}K\,\mathrm d\theta = 1$: Jeder innere Wert ist ein gewichteter Mittelwert der Randwerte,
+              wobei nahe Randpunkte stärker zählen. Im Mittelpunkt ($r = 0$) ist
+              das Gewicht überall gleich.</p>
+          </div>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 380 340" role="img" aria-label="Kreisscheibe mit heißer oberer und kalter unterer Randhälfte. Die Linien gleicher Temperatur sind Kreisbögen, die alle durch die beiden Punkte ganz links und ganz rechts auf dem Rand laufen. Die waagerechte Mittellinie hat 50 Grad, darüber wird es wärmer, darunter kälter.">
+<polyline class="kurve blau" fill="none" points="50,170 53.6,180 58.8,191.3 64.2,201 70.6,210.7 75.7,217.3 83.3,226 90.2,232.8 101.2,242 110.7,248.6 119.9,254 129.8,258.9 141.4,263.5 152.5,266.9 163.8,269.4 176.1,271.1 185.8,271.7 196.9,271.6 208.4,270.6 219.9,268.7 231.1,265.9 245.5,260.9 254.8,256.7 264.5,251.5 276.2,243.9 281,240.3 291.8,230.9 299.8,222.6 309.4,210.7 315.8,201 321.2,191.3 326.4,180 330,170"/>
+<text class="klein blau halo" x="194" y="268.7">10 °C</text>
+<polyline class="kurve blau" fill="none" points="50,170 54.9,176.5 62.7,185.6 74.7,197.4 82.2,203.7 90.9,210.2 101.4,217 108.5,221 117.8,225.6 129.3,230.4 136.5,232.9 146.4,235.8 156,238 164.5,239.5 175.9,240.8 185.1,241.3 194.9,241.3 204.1,240.8 215.5,239.5 224,238 233.6,235.8 245,232.4 256.7,228 265.2,224.2 275.3,218.9 282.3,214.7 292.2,208 301.6,200.6 308.9,194.1 317.3,185.6 325.1,176.5 330,170"/>
+<polyline class="kurve blau" fill="none" points="50,170 59.2,176.4 66.8,181.2 79.2,188.2 94,195.3 111.4,202.2 120,205 132.9,208.6 149.8,212.1 166.8,214.4 186.3,215.5 197.5,215.4 208.7,214.8 227.3,212.6 247.1,208.6 262.9,204.1 277.7,198.8 290.1,193.5 297.5,189.9 313.2,181.2 320.8,176.4 330,170"/>
+<text class="klein blau halo" x="194" y="212.5">30 °C</text>
+<polyline class="kurve blau" fill="none" points="50,170 67.7,175.4 84.2,179.7 98.1,182.8 117.7,186.4 134.6,188.8 153,190.7 172.9,191.9 185.7,192.2 204.2,192 217,191.4 232.6,190.2 255.2,187.5 276.3,183.9 295.8,179.7 312.3,175.4 330,170"/>
+<line class="hilfslinie" x1="50" y1="170" x2="330" y2="170"/>
+<polyline class="kurve kupfer" fill="none" points="50,170 67.7,164.6 84.2,160.3 98.1,157.2 117.7,153.6 134.6,151.2 153,149.3 172.9,148.1 185.7,147.8 204.2,148 217,148.6 232.6,149.8 255.2,152.5 276.3,156.1 295.8,160.3 312.3,164.6 330,170"/>
+<polyline class="kurve kupfer" fill="none" points="50,170 59.2,163.6 66.8,158.8 79.2,151.8 94,144.7 111.4,137.8 120,135 132.9,131.4 149.8,127.9 166.8,125.6 186.3,124.5 197.5,124.6 208.7,125.2 227.3,127.4 247.1,131.4 262.9,135.9 277.7,141.2 290.1,146.5 297.5,150.1 313.2,158.8 320.8,163.6 330,170"/>
+<text class="klein kupfer halo" x="194" y="121.5">70 °C</text>
+<polyline class="kurve kupfer" fill="none" points="50,170 54.9,163.5 62.7,154.4 74.7,142.6 82.2,136.3 90.9,129.8 101.4,123 108.5,119 117.8,114.4 129.3,109.6 136.5,107.1 146.4,104.2 156,102 164.5,100.5 175.9,99.2 185.1,98.7 194.9,98.7 204.1,99.2 215.5,100.5 224,102 233.6,104.2 245,107.6 256.7,112 265.2,115.8 275.3,121.1 282.3,125.3 292.2,132 301.6,139.4 308.9,145.9 317.3,154.4 325.1,163.5 330,170"/>
+<polyline class="kurve kupfer" fill="none" points="50,170 53.6,160 58.8,148.7 64.2,139 70.6,129.3 75.7,122.7 83.3,114 90.2,107.2 101.2,98 110.7,91.4 119.9,86 129.8,81.1 141.4,76.5 152.5,73.1 163.8,70.6 176.1,68.9 185.8,68.3 196.9,68.4 208.4,69.4 219.9,71.3 231.1,74.1 245.5,79.1 254.8,83.3 264.5,88.5 276.2,96.1 286.7,104.5 295.1,112.4 302.8,120.9 309.4,129.3 315.8,139 321.2,148.7 326.4,160 330,170"/>
+<text class="klein kupfer halo" x="194" y="65.3">90 °C</text>
+<polyline class="kurve kupfer" fill="none" points="330,170 329.6,159 327.7,144.5 324.2,130.2 320.7,119.8 316.4,109.7 309.4,96.9 305.4,90.7 301.1,84.8 291.6,73.6 286.4,68.4 280.9,63.5 272.3,56.7 263.1,50.6 250.3,43.6 236.7,38 222.7,33.9 215.5,32.3 208.3,31.2 193.7,30 186.3,30 179,30.4 164.5,32.3 150.2,35.8 139.8,39.3 129.7,43.6 116.9,50.6 110.7,54.6 104.8,58.9 93.6,68.4 88.4,73.6 83.5,79.1 76.7,87.7 68.8,100 63.6,109.7 62.1,113.1 58,123.3 55.8,130.2 52.3,144.5 50.4,159 50,170"/>
+<polyline class="kurve blau" fill="none" points="50,170 50.4,181 52.3,195.5 55.8,209.8 59.3,220.2 63.6,230.3 70.6,243.1 74.6,249.3 78.9,255.2 88.4,266.4 93.6,271.6 99.1,276.5 107.7,283.3 116.9,289.4 129.7,296.4 143.3,302 157.3,306.1 164.5,307.7 171.7,308.8 186.3,310 193.7,310 201,309.6 215.5,307.7 229.8,304.2 240.2,300.7 250.3,296.4 263.1,289.4 269.3,285.4 275.2,281.1 286.4,271.6 291.6,266.4 296.5,260.9 303.3,252.3 311.2,240 316.4,230.3 317.9,226.9 322,216.7 324.2,209.8 327.7,195.5 329.6,181 330,170"/>
+<text class="klein kupfer" x="290.8" y="54.8">100 °C</text>
+<text class="klein blau" x="290.8" y="293.2">0 °C</text>
+<circle class="punkt" cx="190" cy="170" r="3.5"/>
+<text class="klein halo" x="184" y="184" text-anchor="end">50 °C</text>
+<circle class="punkt kupfer" cx="190" cy="100" r="3.5"/>
+<text class="klein halo" x="184" y="104" text-anchor="end">P</text>
+</svg>
+<figcaption>Abb. 2: Temperatur einer Kreisscheibe, deren obere
+              Randhälfte auf $100\,{}^\circ\mathrm C$ und deren untere auf
+              $0\,{}^\circ\mathrm C$ gehalten wird. Die Linien gleicher
+              Temperatur (alle $10\,\mathrm K$) sind Kreisbögen durch die beiden
+              Sprungstellen am Rand. Der Mittelpunkt hat genau
+              $50\,{}^\circ\mathrm C$ (Beispiel 2).</figcaption>
+          </figure>
+
+          <p>Die Mittelwerteigenschaft hat eine weitere Folge. Mittelt man über
+            zwei große, fast deckungsgleiche Kugeln, zeigt man den <strong>Satz von Liouville</strong>: Eine
+            auf ganz $\mathbb R^n$ harmonische und beschränkte Funktion ist
+            konstant. Ein Potential ohne Ladungen, das nirgends über alle Grenzen
+            wächst, ist also überall gleich; jedes echte Feld braucht Quellen
+            irgendwo.</p>
+
+          <h2 id="dirichlet-prinzip">Die Energie: Dirichlet-Prinzip</h2>
+
+          <p>Die Lösung des Dirichlet-Problems ist zugleich die Lösung eines
+            Minimierungsproblems. Unter allen Funktionen mit den Randwerten $g$
+            macht sie die <em>Dirichlet-Energie</em></p>
+          $$ E[u] = \int_\Omega\Bigl(\tfrac12|\nabla u|^2 - f u\Bigr)\,\mathrm d^nx $$
+          <p>am kleinsten. Denn ist $u$ die Lösung und $v$ eine Funktion mit
+            $v = 0$ auf dem Rand, so liefert die erste Greensche Formel
+            $E[u + v] = E[u] + \tfrac12\int|\nabla v|^2\,\mathrm d^nx \ge E[u]$;
+            der gemischte Term ist $\int(\nabla u\cdot\nabla v - fv) =
+            \int v(-\Delta u - f) = 0$. Umgekehrt ist die Euler-Lagrange-Gleichung
+            von $E$ gerade $-\Delta u = f$
+            (<a href="../mechanik/lagrange.html#hamiltonsches-prinzip">Variationsrechnung</a>).</p>
+
+          <div class="alltag">
+            <span class="titel">Physik: Seifenhaut und Feldenergie</span>
+            <p>Eine Seifenhaut im Drahtrahmen minimiert ihre Fläche
+              $\int\sqrt{1 + |\nabla u|^2}\,\mathrm d^2x \approx \int\bigl(1 + \tfrac12|\nabla u|^2\bigr)\,\mathrm d^2x$.
+              Für flache Rahmen ist ihre Höhe $u$ deshalb harmonisch. In der
+              Elektrostatik ist $\tfrac{\varepsilon_0}{2}\int|\nabla\varphi|^2$
+              die Feldenergie: Bei vorgegebenen Leiterpotentialen stellt sich
+              das Feld ein, das am wenigsten Energie hat.</p>
+          </div>
+
+          <h2 id="numerik">Auf dem Rechner: Relaxation</h2>
+
+          <p>Auf einem quadratischen Gitter mit Abstand $h$ wird $\Delta u$ durch
+            den Fünf-Punkte-Stern ersetzt. Die diskrete Poisson-Gleichung lautet
+            dann</p>
+          $$ u_{i,j} = \tfrac14\bigl(u_{i+1,j} + u_{i-1,j} + u_{i,j+1} + u_{i,j-1}\bigr) + \tfrac14 h^2 f_{i,j} : $$
+          <p>die diskrete Mittelwerteigenschaft. Bei $N$ Intervallen pro Seite
+            sind das $(N - 1)^2$ gekoppelte lineare Gleichungen. Man kann sie
+            direkt lösen oder iterieren:</p>
+
+          <ul>
+            <li><strong>Jacobi:</strong> Alle Punkte werden gleichzeitig durch
+              den Mittelwert der alten Nachbarwerte ersetzt. Das ist genau das
+              FTCS-Verfahren der Wärmeleitung mit dem größten stabilen
+              Zeitschritt; die Iteration läuft in einer Pseudozeit in den
+              stationären Zustand.</li>
+            <li><strong>Gauß-Seidel:</strong> Wie Jacobi, aber neue Werte werden
+              sofort weiterverwendet.</li>
+            <li><strong>Sukzessive Überrelaxation (SOR):</strong> Der
+              Gauß-Seidel-Schritt wird um den Faktor $\omega$ verlängert,
+              $u \leftarrow (1 - \omega)u + \omega\,u_\text{GS}$ mit
+              $1 \lt \omega \lt 2$. Für $\omega = 1$ ist das Gauß-Seidel.</li>
+          </ul>
+
+          <div class="merkkasten">
+            <span class="titel">Konvergenz der Relaxation (Quadrat, Dirichlet)</span>
+            <p>Der Fehler schrumpft pro Schritt um den Faktor</p>
+            $$ \begin{gathered} \varrho_\text{J} = \cos\frac{\pi}{N} \approx 1 - \frac{\pi^2}{2N^2} \ \ \text{(Jacobi)}, \qquad \varrho_\text{GS} = \varrho_\text{J}^2 , \\ \varrho_\text{SOR} = \omega_\text{opt} - 1 \ \ \text{mit}\ \ \omega_\text{opt} = \frac{2}{1 + \sin(\pi/N)} . \end{gathered} $$
+            <p>Jacobi braucht etwa $N^2$ Schritte pro Faktor
+              $\mathrm e^{-\pi^2/2}$, SOR mit optimalem $\omega$ nur etwa $N$.</p>
+          </div>
+
+          <p>Der Grund für die Langsamkeit ist derselbe wie bei der
+            Wärmeleitung: Die langwelligste Fehlermode klingt am langsamsten ab,
+            und eine Information vom Rand braucht etwa $N^2$ Mittelungsschritte,
+            um die Mitte zu erreichen. In der Praxis verwendet man heute oft
+            Mehrgitterverfahren, die grobe Fehler auf groben Gittern
+            beseitigen.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"C′": "Kapazität pro Länge", "E": "elektrische Feldstärke"}'>
+            <h3>Beispiel 1: Das Feld im Koaxialkabel</h3>
+            <p>Ein Koaxialkabel hat einen Innenleiter mit Radius
+              $a = 0{,}45\,\mathrm{mm}$ und einen Außenleiter mit Innenradius
+              $b = 1{,}47\,\mathrm{mm}$; dazwischen ist Polyethylen mit
+              $\varepsilon_r = 2{,}3$. Zwischen den Leitern liegt
+              $U = 100\,\mathrm V$, der Außenleiter ist geerdet.</p>
+            <p><strong>Gegeben:</strong> $a$, $b$, $\varepsilon_r$, $U$.
+              <strong>Gesucht:</strong> Potential $\varphi(r)$, größte
+              Feldstärke, Kapazität pro Meter.</p>
+            <ol>
+              <li>Im Isolator gibt es keine Ladung, also $\Delta\varphi = 0$.
+                Wegen der Zylindersymmetrie hängt $\varphi$ nur vom Abstand $r$
+                zur Achse ab:
+                $$ \begin{gathered} \Delta\varphi = \frac{1}{r}\frac{\mathrm d}{\mathrm dr}\Bigl(r\,\frac{\mathrm d\varphi}{\mathrm dr}\Bigr) = 0 \\ \Longrightarrow\ \varphi = A\ln r + B . \end{gathered} $$</li>
+              <li>Randwerte $\varphi(a) = U$, $\varphi(b) = 0$ geben
+                $$ \begin{gathered} \varphi(r) = U\,\frac{\ln(b/r)}{\ln(b/a)}, \\ \ln\frac{b}{a} = \ln 3{,}27 = 1{,}184 . \end{gathered} $$</li>
+              <li>Feldstärke $E = -\varphi' = U/(r\ln(b/a))$, am größten am
+                Innenleiter:
+                $$ \begin{aligned} E(a) &= \frac{100\,\mathrm V}{0{,}45 \cdot 10^{-3}\,\mathrm m\cdot 1{,}184} \\ &= 1{,}9 \cdot 10^5\,\mathrm{V/m} . \end{aligned} $$</li>
+              <li>Ladung pro Länge nach Gauß $\lambda = 2\pi\varepsilon_0\varepsilon_r\,r E$,
+                also
+                $$ \begin{aligned} C' = \frac{\lambda}{U} &= \frac{2\pi\varepsilon_0\varepsilon_r}{\ln(b/a)} \\ &= \frac{2\pi\cdot 8{,}854 \cdot 10^{-12}\,\mathrm{F/m}\cdot 2{,}3}{1{,}184} \\ &= 108\,\mathrm{pF/m} . \end{aligned} $$</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm V/\mathrm m$ für $E$;
+              $\mathrm{F/m}$ für $C'$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Rund
+              $100\,\mathrm{pF}$ pro Meter ist der typische Wert für
+              $50$-$\Omega$-Kabel. Das Potential fällt logarithmisch, also nahe am
+              Innenleiter am steilsten; dort ist das Feld gut dreimal so stark wie
+              am Außenleiter. Die Durchschlagsfestigkeit von Polyethylen (einige
+              $10^7\,\mathrm{V/m}$) wird erst bei rund $10\,\mathrm{kV}$ erreicht.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"g": "Randtemperatur", "u_P": "Temperatur im Punkt P", "P": "Punkt auf halbem Radius über dem Mittelpunkt"}'>
+            <h3>Beispiel 2: Eine halb beheizte Scheibe</h3>
+            <p>Eine dünne Kupferscheibe vom Radius $R$ ist oben und unten gut
+              isoliert. Ihre obere Randhälfte ($0 \lt \theta \lt \pi$) wird auf
+              $100\,{}^\circ\mathrm C$ gehalten, die untere auf
+              $0\,{}^\circ\mathrm C$. Welche Temperatur stellt sich im
+              Mittelpunkt und im Punkt $P$ auf halbem Radius direkt über dem
+              Mittelpunkt ($r = R/2$, $\varphi = \pi/2$) ein?</p>
+            <p><strong>Gegeben:</strong> Randwerte $g(\theta)$.
+              <strong>Gesucht:</strong> $u(0)$, $u_P$.</p>
+            <ol>
+              <li>Im Gleichgewicht ist die Temperatur harmonisch. Im Mittelpunkt
+                gilt die Mittelwerteigenschaft:
+                $u(0) = \frac{1}{2\pi}\int_0^{2\pi}g\,\mathrm d\theta = \tfrac12\cdot 100\,{}^\circ\mathrm C = 50\,{}^\circ\mathrm C$.</li>
+              <li>Für $P$ die Poissonsche Integralformel mit $r = R/2$,
+                $\varphi = \pi/2$; nur die obere Hälfte trägt bei:
+                $$ u_P = \frac{100\,{}^\circ\mathrm C}{2\pi}\int_0^\pi\frac{3/4}{5/4 - \cos(\pi/2 - \theta)}\,\mathrm d\theta . $$</li>
+              <li>Für diese Randwerte lässt sich das Integral geschlossen angeben
+                (Summe der Fourierreihe):
+                $$ u(r, \varphi) = 50\,{}^\circ\mathrm C + \frac{100\,{}^\circ\mathrm C}{\pi}\arctan\frac{2rR\sin\varphi}{R^2 - r^2} . $$</li>
+              <li>Einsetzen:
+                $\arctan\bigl(1/(3/4)\bigr) = \arctan(4/3) = 0{,}927$, also
+                $u_P = 50\,{}^\circ\mathrm C + 29{,}5\,\mathrm K = 79{,}5\,{}^\circ\mathrm C$.</li>
+            </ol>
+            <p>Einheitencheck: Der Kern ist dimensionslos, $u$ hat die Einheit
+              der Randwerte.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Der Mittelpunkt
+              liegt genau in der Mitte, egal wie groß die Scheibe ist oder aus
+              welchem Metall. Der Punkt $P$ liegt dreimal so nah am heißen wie am
+              kalten Rand und ist entsprechend wärmer; der Punkt unter dem
+              Mittelpunkt hat aus Symmetriegründen $20{,}5\,{}^\circ\mathrm C$.
+              Die Materialkonstante kommt im Gleichgewicht gar nicht vor, sie
+              bestimmt nur, wie lange es dauert, bis es erreicht ist (Abb. 2).</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"ϱ": "Faktor, um den der Fehler pro Schritt schrumpft"}'>
+            <h3>Beispiel 3: Wie lange relaxiert ein Gitter?</h3>
+            <p>Das Potential in einem quadratischen Kasten von $1\,\mathrm m$
+              Seitenlänge soll auf einem Gitter mit $h = 1\,\mathrm{cm}$
+              berechnet werden ($N = 100$). Der Fehler der Startwerte soll um den
+              Faktor $10^{-6}$ schrumpfen.</p>
+            <p><strong>Gegeben:</strong> $N = 100$, Zielfaktor $10^{-6}$.
+              <strong>Gesucht:</strong> Schrittzahl für Jacobi, Gauß-Seidel und
+              SOR.</p>
+            <ol>
+              <li>Jacobi: $\varrho_\text{J} = \cos(\pi/100) = 0{,}999\,507$. Aus
+                $\varrho^n = 10^{-6}$ folgt
+                $$ n = \frac{\ln 10^{-6}}{\ln\varrho_\text{J}} = \frac{-13{,}8}{-4{,}93 \cdot 10^{-4}} = 2{,}8 \cdot 10^4 . $$</li>
+              <li>Gauß-Seidel: $\varrho_\text{GS} = \varrho_\text{J}^2$, halb so
+                viele Schritte, $1{,}4 \cdot 10^4$.</li>
+              <li>SOR: $\omega_\text{opt} = 2/(1 + \sin(\pi/100)) = 1{,}939$, also
+                $\varrho_\text{SOR} = 0{,}939$ und
+                $n = -13{,}8/\ln 0{,}939 = 220$.</li>
+              <li>Jeder Schritt kostet etwa $10^4$ Gitterpunkte mal einige
+                Rechenoperationen.</li>
+            </ol>
+            <p>Einheitencheck: Alle Größen sind dimensionslos.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Überrelaxation ist
+              hier über hundertmal schneller als Jacobi. Halbiert man $h$,
+              braucht Jacobi viermal so viele Schritte, SOR nur doppelt so viele.
+              Das passt zu der Vorstellung, dass Information bei Jacobi wie
+              Wärme diffundiert ($N^2$ Schritte) und bei SOR eher wie eine Welle
+              läuft ($N$ Schritte).</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Wenn nichts anderes gesagt ist, sind die Gebiete beschränkt und die
+            Funktionen so oft differenzierbar wie nötig.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Welche der folgenden Funktionen sind harmonisch (wo sie definiert
+              sind)?</p>
+            <ol type="a">
+              <li>$x^2 - y^2 + 3xy$</li>
+              <li>$x^2 + y^2 - 2z^2$</li>
+              <li>$\mathrm e^{2x}\sin(2y)$</li>
+              <li>$1/\sqrt{x^2 + y^2}$ in der Ebene</li>
+              <li>$1/\sqrt{x^2 + y^2 + z^2}$ im Raum</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Rechne $u_{xx} + u_{yy}$ (und $u_{zz}$) aus. Für radiale Funktionen ist der Laplace-Operator in der Ebene $u'' + u'/r$, im Raum $u'' + 2u'/r$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$2 - 2 + 0 = 0$: harmonisch.</li>
+                <li>$2 + 2 - 4 = 0$: harmonisch (das Potential der
+                  Paul-Falle).</li>
+                <li>$4\mathrm e^{2x}\sin 2y - 4\mathrm e^{2x}\sin 2y = 0$:
+                  harmonisch, es ist der Imaginärteil von $\mathrm e^{2(x + \mathrm iy)}$.</li>
+                <li>Mit $\Delta = u'' + u'/r$ für radiale Funktionen in der Ebene:
+                  $2/r^3 - 1/r^3 = 1/r^3 \ne 0$. Nicht harmonisch; in der Ebene
+                  ist $\ln r$ die radiale harmonische Funktion.</li>
+                <li>Mit $\Delta = u'' + 2u'/r$ im Raum: $2/r^3 - 2/r^3 = 0$:
+                  harmonisch für $r \gt 0$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"d": "Abstand der Kugelschalen"}'>
+            <h3>Aufgabe 2: Erde und Ionosphäre als Kugelkondensator
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Zwischen zwei konzentrischen leitenden Kugelschalen (Radien
+              $a \lt b$) liegt die Spannung $U$.</p>
+            <ol type="a">
+              <li>Löse die Laplace-Gleichung im Zwischenraum mit dem Ansatz
+                $\varphi = \varphi(r)$ und bestimme die Kapazität.</li>
+              <li>Werte für die Erde ($a = 6371\,\mathrm{km}$) und die leitende
+                Ionosphäre in $d = 60\,\mathrm{km}$ Höhe aus und vergleiche mit
+                dem Plattenkondensator $\varepsilon_0\cdot 4\pi a^2/d$.</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Der Ansatz $\varphi = \varphi(r)$ macht aus der Laplace-Gleichung eine gewöhnliche Gleichung mit der Lösung $A/r + B$. Die Ladung der inneren Schale folgt aus dem Feld an ihrer Oberfläche mit dem Satz von Gauß. Für (b) setze $b = a + d$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\varphi = A/r + B$; mit $\varphi(a) - \varphi(b) = U$ ist
+                  $A = U ab/(b - a)$. Die Feldstärke an der inneren Schale ist
+                  $A/a^2$, die Ladung $Q = 4\pi\varepsilon_0 a^2\cdot A/a^2 = 4\pi\varepsilon_0 A$,
+                  also $C = Q/U = 4\pi\varepsilon_0\,ab/(b - a)$.</li>
+                <li>$C = 4\pi\cdot 8{,}854 \cdot 10^{-12}\,\mathrm{F/m}\cdot 6{,}371 \cdot 10^6\,\mathrm m\cdot 6{,}431 \cdot 10^6\,\mathrm m/(6{,}0 \cdot 10^4\,\mathrm m) = 0{,}076\,\mathrm F$.
+                  Der Plattenkondensator gibt $0{,}075\,\mathrm F$; weil
+                  $d \ll a$, ist die Krümmung fast egal. Die Erde allein hätte nur
+                  $4\pi\varepsilon_0 a = 7{,}1 \cdot 10^{-4}\,\mathrm F$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3: Temperatur einer Kreisplatte
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Der Rand einer Kreisplatte vom Radius $R$ wird auf
+              $g(\theta) = 20\,{}^\circ\mathrm C + 10\,\mathrm K\cos\theta + 4\,\mathrm K\sin 3\theta$
+              gehalten.</p>
+            <ol type="a">
+              <li>Welche Temperatur herrscht im Mittelpunkt?</li>
+              <li>Gib die Temperatur überall in der Platte an.</li>
+              <li>Wo ist die Platte am wärmsten, und wie warm ist es dort
+                höchstens?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a) genügt die Mittelwerteigenschaft. Für (b): Jede Fourier-Mode $\cos n\theta$ oder $\sin n\theta$ auf dem Rand gehört im Inneren zu $(r/R)^n$ mal derselben Mode. Für (c) denke an das Maximumprinzip und suche das Maximum der Randfunktion.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Mittelwerteigenschaft: Kosinus und Sinus mitteln sich weg,
+                  also $20\,{}^\circ\mathrm C$.</li>
+                <li>Jeder Fourier-Anteil wird mit $(r/R)^n$ multipliziert:
+                  $u = 20\,{}^\circ\mathrm C + 10\,\mathrm K\,(r/R)\cos\varphi + 4\,\mathrm K\,(r/R)^3\sin 3\varphi$.</li>
+                <li>Nach dem Maximumprinzip auf dem Rand. Dort ist
+                  $g = 20 + 10\cos\theta + 4\sin 3\theta$ (in Grad Celsius);
+                  numerisch liegt das Maximum bei $\theta \approx 0{,}41$
+                  ($23{,}5^\circ$) mit etwa $32{,}9\,{}^\circ\mathrm C$. Höchstens
+                  $34\,{}^\circ\mathrm C$ war ohnehin klar.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"L": "Länge des Stabs"}'>
+            <h3>Aufgabe 4: Gleichgewicht nur mit Abfluss
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Ein Stab $0 \lt x \lt L$ wird gleichmäßig beheizt; im Gleichgewicht
+              gilt $-u'' = f$ mit konstantem $f \gt 0$.</p>
+            <ol type="a">
+              <li>Zeige, dass es bei isolierten Enden ($u'(0) = u'(L) = 0$) keine
+                Lösung gibt. Was passiert physikalisch?</li>
+              <li>Am rechten Ende fließe Wärme ab: $u'(0) = 0$, $u'(L) = -k$.
+                Für welches $k$ gibt es Lösungen? Bestimme sie.</li>
+              <li>Prüfe die allgemeine Verträglichkeitsbedingung an (b).</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Integriere die Gleichung einmal über den ganzen Stab. Was sagt das Ergebnis über die Ableitungen an den Enden? Für (c) achte auf die Richtung der äußeren Normale an beiden Enden.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Integration von $-u'' = f$ über $[0, L]$ gibt
+                  $-u'(L) + u'(0) = fL$, also $0 = fL \gt 0$: Widerspruch. Die
+                  zugeführte Wärme kann nicht entweichen, der Stab wird immer
+                  wärmer, ein Gleichgewicht gibt es nicht.</li>
+                <li>Dieselbe Integration verlangt $k = fL$. Dann ist
+                  $u = C - \tfrac12 f x^2$ mit beliebiger Konstante $C$: Die
+                  Lösung ist nur bis auf eine Konstante bestimmt.</li>
+                <li>Die äußere Normale zeigt bei $x = L$ nach rechts
+                  ($\partial_n u = u'(L) = -k$) und bei $x = 0$ nach links
+                  ($\partial_n u = -u'(0) = 0$). Das Randintegral ist hier die Summe
+                  $-k + 0 = -k$, und $\int f\,\mathrm dx + (-k) = fL - k = 0$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"U": "Spannungsamplitude", "r_0": "Abstand der Elektroden von der Mitte"}'>
+            <h3>Aufgabe 5: Warum eine Ionenfalle Wechselspannung braucht
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <ol type="a">
+              <li>Zeige ohne Maximumprinzip direkt aus der Laplace-Gleichung: Ein
+                Potential mit $\varphi_{xx} \gt 0$, $\varphi_{yy} \gt 0$,
+                $\varphi_{zz} \gt 0$ an einer Stelle gibt es im ladungsfreien Raum
+                nicht.</li>
+              <li>Das Potential einer idealen Paul-Falle ist
+                $\varphi = \frac{U}{2r_0^2}(x^2 + y^2 - 2z^2)$. Prüfe, dass es
+                harmonisch ist, und gib an, in welchen Richtungen ein positives
+                Ion bei $U \gt 0$ zurückgetrieben und in welchen es
+                weggedrückt wird.</li>
+              <li>Warum hilft es, $U$ periodisch umzupolen?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a) addiere die drei zweiten Ableitungen. Für (b) bestimme das Vorzeichen der Krümmung von $q\varphi$ in jeder Richtung. Für (c) überlege, was beim Umpolen mit Mulde und Hügel geschieht und wo das Teilchen jeweils im Mittel ist.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Eine strenge Mulde in jeder Koordinatenrichtung bräuchte
+                  $\varphi_{xx}$, $\varphi_{yy}$, $\varphi_{zz}$ alle positiv; ihre
+                  Summe wäre positiv, aber $\Delta\varphi = 0$. Allgemeiner: Die
+                  Spur der Hesse-Matrix ist null, also hat sie Eigenwerte beider
+                  Vorzeichen oder ist null.</li>
+                <li>$\Delta\varphi = \frac{U}{2r_0^2}(2 + 2 - 4) = 0$. Die
+                  potentielle Energie $q\varphi$ ist für $q, U \gt 0$ in $x$ und
+                  $y$ eine Mulde, in $z$ ein Hügel: Das Ion wird zur Achse
+                  zurückgetrieben und entlang $z$ hinausgedrückt.</li>
+                <li>Beim Umpolen tauschen Mulde und Hügel die Rollen. Ist die
+                  Frequenz passend, ist das Ion in den Phasen, in denen es
+                  zurückgetrieben wird, im Mittel etwas weiter von der Mitte
+                  entfernt als in den Phasen, in denen es weggedrückt wird. Weil
+                  die Kraft mit dem Abstand wächst, überwiegt die Rückstellkraft;
+                  die mittlere Kraft zeigt in alle Richtungen zur Mitte. Es entsteht eine effektive Mulde
+                  (Pseudopotential), ohne dass ein statisches Potential das
+                  leisten müsste.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6: Der geladene Draht in der Ebene
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <ol type="a">
+              <li>Zeige, dass $\ln r$ mit $r = \sqrt{x^2 + y^2}$ für $r \gt 0$
+                harmonisch ist, und berechne den Fluss von $\nabla\ln r$ durch
+                einen Kreis vom Radius $r$.</li>
+              <li>Folgere $-\Delta\Phi = \delta$ für
+                $\Phi = -\frac{1}{2\pi}\ln r$ und gib das Potential eines langen
+                Drahts mit Linienladung $\lambda$ an.</li>
+              <li>Warum lässt sich dieses Potential nicht so wählen, dass es im
+                Unendlichen verschwindet? Was heißt das für die Arbeit, die man
+                braucht, um eine Probeladung vom Draht weit weg zu bringen?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a) brauchst du den radialen Laplace-Operator der Ebene und $\nabla\ln r = \hat e_r/r$. Für (b) wende den Gaußschen Satz auf eine kleine Kreisscheibe an. Für (c) untersuche $\ln r$ für $r \to \infty$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\Delta = u'' + u'/r$ für radiale Funktionen:
+                  $-1/r^2 + 1/r^2 = 0$. Fluss: $\nabla\ln r = \hat e_r/r$, also
+                  $\oint\hat e_r/r\cdot\hat e_r\,\mathrm ds = 2\pi r/r = 2\pi$,
+                  unabhängig vom Radius.</li>
+                <li>Für $\Phi = -\ln r/(2\pi)$ ist der Fluss von $-\nabla\Phi$
+                  gleich $1$, nach Gauß also $\int(-\Delta\Phi) = 1$ über jede
+                  Kreisscheibe um den Ursprung, und außerhalb ist
+                  $\Delta\Phi = 0$: $-\Delta\Phi = \delta$. Mit
+                  $f = \lambda/\varepsilon_0$:
+                  $\varphi = -\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{r}{r_0}$
+                  mit beliebigem Bezugsradius $r_0$.</li>
+                <li>$\ln r$ wächst für $r \to \infty$ unbeschränkt; keine Wahl
+                  von $r_0$ macht $\varphi(\infty)$ endlich. Die Arbeit, eine
+                  Ladung von $r_1$ nach $r_2$ zu bringen, ist
+                  $\frac{q\lambda}{2\pi\varepsilon_0}\ln(r_2/r_1)$ und wächst ohne
+                  Grenze. Physikalisch liegt das am unendlich langen Draht; ein
+                  echter, endlicher Draht sieht aus großer Entfernung wie eine
+                  Punktladung aus.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

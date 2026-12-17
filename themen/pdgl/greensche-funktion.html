@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greensche Funktionen</title>
+  <meta name="description" content="Greensche Funktionen: die Antwort einer linearen Gleichung auf eine Punktquelle. Konstruktion in einer Dimension mit Sprungbedingung, Symmetrie und Reziprozität, Eigenfunktionsentwicklung und Resonanz, kausale Greensche Funktionen, Spiegelladungen an Ebene und Kugel, Helmholtz- und Wellengleichung in 1, 2 und 3 Dimensionen, Huygenssches Prinzip.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/greensche-funktion.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "G": "Greensche Funktion (Antwort auf eine Punktquelle)",
+    "G_D": "Greensche Funktion mit Dirichlet-Randbedingung",
+    "L": "linearer Differentialoperator bzw. Länge",
+    "u": "gesuchte Funktion (Auslenkung, Potential, Temperatur)",
+    "f": "Quelle (Last, Ladungsdichte, Kraft)",
+    "x": "Ort, an dem die Wirkung gemessen wird",
+    "ξ": "Ort der Punktquelle",
+    "x_<": "kleinerer der beiden Orte x und ξ",
+    "x_>": "größerer der beiden Orte x und ξ",
+    "a": "linker Rand bzw. Abstand der Ladung vom Mittelpunkt",
+    "b": "rechter Rand",
+    "p": "Koeffizientenfunktion (Spannkraft)",
+    "q": "Koeffizientenfunktion bzw. Ladung",
+    "q'": "Bildladung",
+    "u_1": "Lösung, die die linke Randbedingung erfüllt",
+    "u_2": "Lösung, die die rechte Randbedingung erfüllt",
+    "W": "Wronski-Determinante",
+    "y_n": "n-te normierte Eigenfunktion",
+    "λ": "Parameter der Gleichung",
+    "λ_n": "n-ter Eigenwert",
+    "n": "Nummer der Eigenfunktion",
+    "F": "Spannkraft des Seils",
+    "P": "Gewicht der Punktlast",
+    "t": "Zeit",
+    "s": "Integrationsvariable (frühere Zeit)",
+    "m": "Masse",
+    "ω_0": "Eigenkreisfrequenz",
+    "ω": "Kreisfrequenz",
+    "Θ": "Sprungfunktion (Heaviside)",
+    "δ": "Diracsche Delta-Funktion",
+    "r": "Abstand von der Quelle",
+    "R": "Radius der Kugel",
+    "c": "Wellengeschwindigkeit",
+    "k": "Wellenzahl",
+    "D": "Temperaturleitfähigkeit",
+    "K": "Wärmeleitungskern",
+    "Φ": "elektrisches Potential bzw. Fundamentallösung",
+    "ε_0": "elektrische Feldkonstante",
+    "σ": "Flächenladungsdichte",
+    "θ": "Winkel gegen die Verbindungslinie",
+    "S": "Randfläche",
+    "e": "Eulersche Zahl",
+    "i": "imaginäre Einheit",
+    "π": "Kreiszahl",
+    "A": "Matrix bzw. Konstante",
+    "B": "Konstante",
+    "H": "harmonische Ergänzung",
+    "j": "Spaltennummer",
+    "w": "Gewichtsfunktion",
+    "y": "Punkt auf der Kugeloberfläche",
+    "y_m": "m-te normierte Eigenfunktion",
+    "z": "Koordinate senkrecht zur Ebene",
+    "d": "Abstand der Ladung von der Platte",
+    "ρ": "Abstand vom Fußpunkt der Ladung",
+    "E_z": "Feldkomponente senkrecht zur Platte",
+    "ε": "Radius der kleinen Kugel",
+    "ψ": "Wellenfunktion",
+    "ψ_0": "einfallende Welle",
+    "G_0": "Greensche Funktion des freien Teilchens",
+    "V": "Gebiet bzw. Potential"
+  }
+  </script>
+</head>
+<body data-thema="greensche-funktion">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Greensche Funktionen</h1>
+        <p class="untertitel">Wie biegt sich ein Seil unter einer beliebigen
+          Last, welches Potential erzeugt eine Ladungswolke, wie breitet sich
+          ein Knall aus? Wer die Antwort auf einen einzigen Punkt kennt, kann
+          die Antwort auf alles andere zusammensetzen. Diese Antwort auf einen
+          Punkt heißt Greensche Funktion.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Eine Wäscheleine ist zwischen zwei Pfosten gespannt. Hängt man eine
+            schwere Lampe an eine Stelle, knickt die Leine dort ein und bildet
+            zwei gerade Stücke, ein Zelt. Hängt man stattdessen nasse Wäsche über
+            die ganze Länge, entsteht ein sanfter Bogen. Müsste man für jede neue
+            Lastverteilung die Differentialgleichung der Leine neu lösen? Nein:
+            Man kann sich die Wäsche als sehr viele kleine Lampen vorstellen.
+            Jede erzeugt ihr eigenes kleines Zelt, und weil die Gleichung linear
+            ist, addieren sich die Zelte zum Bogen.</p>
+
+          <h2 id="punktantwort">Die Antwort auf einen Punkt</h2>
+
+          <p>Die Form, die eine Einheitslast an der Stelle $\xi$ hervorruft, ist
+            die <strong>Greensche Funktion</strong> $G(x, \xi)$, benannt nach dem
+            englischen Müller und Mathematiker George Green, der sie 1828 für die
+            Elektrostatik einführte. Sie hängt von zwei Orten ab: wo die Last
+            sitzt ($\xi$) und wo man misst ($x$). Bei der Wäscheleine ist sie das
+            Zelt mit der Spitze bei $\xi$. Für eine beliebige Last $f$ zerlegt man
+            die Last in Punkte, nimmt für jeden Punkt die passende Antwort und
+            addiert, also integriert. Im Modell kannst du das ausprobieren:
+            Erst eine einzelne Last, dann immer mehr kleine Lasten, deren Zelte
+            sich zum Bogen der gleichmäßigen Last aufsummieren.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ u(x) = \int G(x, \xi)\,f(\xi)\,\mathrm d\xi $$
+              <p><strong>Lösung durch Überlagerung.</strong> Jede Stelle $\xi$
+                der Quelle trägt mit ihrer Stärke $f(\xi)$ und der Antwort
+                $G(x, \xi)$ zur Wirkung bei $x$ bei.</p>
+            </div>
+          </div>
+
+          <figure class="interaktiv" data-modell="seillast">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Eine $4\,\mathrm m$ lange Leine mit $200\,\mathrm N$
+              Spannkraft, der Durchhang ist stark überhöht gezeichnet. Bei
+              „Eine Last“ hängt eine $2\,\mathrm{kg}$ schwere Lampe an der
+              verschiebbaren Stelle (blau); gestrichelt die Form, wenn sie am
+              festen Messpunkt bei $1\,\mathrm m$ hinge. Bei „Viele Lasten“ wird
+              dasselbe Gewicht auf immer mehr Punkte verteilt.</figcaption>
+          </figure>
+
+          <p>Das Wort „Punktquelle“ ist eine Idealisierung, die man genau nehmen
+            kann. Mathematisch beschreibt man sie mit der
+            <strong>Delta-Funktion</strong> $\delta(x - \xi)$: null überall außer
+            bei $\xi$, aber mit der Fläche eins darunter. Die Greensche Funktion
+            ist die Lösung der Gleichung, wenn auf der rechten Seite diese
+            Delta-Funktion steht, und sie muss dieselben Randbedingungen erfüllen
+            wie die gesuchte Lösung.</p>
+
+          <h2 id="reziprozitaet">Wirkung und Gegenwirkung tauschen</h2>
+
+          <p>Im Modell siehst du noch etwas Überraschendes: Hängt die Lampe bei
+            $\xi$ und du misst den Durchhang am Punkt $x$, erhältst du genau
+            denselben Wert, als wenn die Lampe bei $x$ hinge und du bei $\xi$
+            misst. Das ist die <strong>Reziprozität</strong>,
+            $G(x, \xi) = G(\xi, x)$. Sie kommt von derselben Symmetrie, die
+            bei <a href="sturm-liouville.html">Sturm-Liouville-Problemen</a>
+            reelle Eigenwerte erzwingt. In der Mechanik heißt sie Satz von
+            Maxwell-Betti; in der Elektrostatik folgt aus ihr Greens
+            Reziprozitätssatz: Wie viel Ladung eine Punktladung auf einer
+            geerdeten Elektrode influenziert, kann man ausrechnen, indem man
+            umgekehrt die Elektrode unter Spannung setzt und das Potential am Ort
+            der Ladung bestimmt. Bei Reibung oder Strömung fehlt die Symmetrie, dann
+            gilt die Regel nicht.</p>
+
+          <h2 id="beispiele-g">Drei berühmte Greensche Funktionen</h2>
+
+          <p>Viele Formeln der Physik sind Greensche Funktionen, ohne dass man es
+            ihnen ansieht (Abb. 1). Das Coulomb-Potential $1/r$ einer
+            Punktladung ist die Greensche Funktion der
+            <a href="pdgl-laplace.html#quellen">Poisson-Gleichung</a> im freien
+            Raum. Die wachsende Gaußglocke nach einem Wärmeblitz ist die der
+            <a href="pdgl-waerme.html#kern">Wärmeleitung</a>. Und eine
+            Kugelwelle, die sich nach einem Knall als dünne Schale mit
+            Schallgeschwindigkeit ausbreitet, ist die der
+            <a href="pdgl-wellen.html#drei-dimensionen">Wellengleichung</a>.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 640 240" role="img" aria-label="Drei kleine Bilder. Links das Potential einer Punktladung, das zur Ladung hin steil ansteigt und nach außen wie eins durch r abfällt. Mitte drei Glockenkurven, die mit der Zeit breiter und flacher werden. Rechts von oben gesehen eine Kugelwelle als Kreis, der mit der Zeit wächst; innen ist Ruhe.">
+<line class="achse" x1="25" y1="190" x2="195" y2="190"/>
+<polyline class="kurve blau" fill="none" points="25,179.6 37.8,177.8 48,175.8 55.6,173.8 64.9,170.4 70.1,167.9 76,164 82,158.5 86.2,152.9 88.8,148.4 92.2,140.5 94.7,132.2 97.2,120.7 99,110 100.7,95.5 103.2,60"/>
+<polyline class="kurve blau" fill="none" points="116.8,60 119.3,95.5 121,110 122.8,120.7 125.3,132.2 127.8,140.5 131.2,148.4 133.8,152.9 136.3,156.5 141.4,161.9 148.2,166.9 155.1,170.4 161.8,173 170.3,175.4 182.2,177.8 195,179.6"/>
+<circle class="punkt kupfer" cx="110" cy="190" r="5"/>
+<text class="blau halo" x="156" y="144" text-anchor="start">∝ 1/r</text>
+<text class="klein" x="110" y="30" text-anchor="middle">Poisson-Gleichung</text>
+<text class="klein" x="110" y="208" text-anchor="middle">Ladung</text>
+<line class="achse" x1="235" y1="190" x2="405" y2="190"/>
+<polyline class="kurve kupfer" fill="none" points="235,190 279.2,190 284.3,189.7 288.6,188.9 291.1,187.7 292.8,186.3 295.4,183 297.1,179.7 298.8,175.2 301.3,165.8 303,157.6 305.6,142.3 311.5,98.1 314.9,75.3 317.4,64 319.1,60.5 320,60 320.9,60.5 322.6,64 325.1,75.3 328.5,98.1 334.4,142.3 337,157.6 338.7,165.8 341.2,175.2 342.9,179.7 344.6,183 347.2,186.3 348.9,187.7 351.4,188.9 355.7,189.7 360.8,190 405,190"/>
+<polyline class="kurve blau" fill="none" points="235,190 248.6,189.9 261.4,189 267.3,187.7 270.7,186.5 274.1,184.8 277.5,182.6 281.8,178.8 288.6,170.2 295.4,158.7 307.2,136.5 310.6,131.5 314.9,127 317.4,125.5 320,125 322.6,125.5 325.1,127 329.4,131.5 332.8,136.5 344.6,158.7 351.4,170.2 358.2,178.8 362.5,182.6 365.9,184.8 369.3,186.5 372.7,187.7 378.6,189 391.4,189.9 405,190"/>
+<polyline class="kurve" fill="none" points="235,186.3 246.9,183.5 260.5,178.8 269.9,174.7 291.9,164.3 300.4,161 310.6,158.3 318.3,157.5 323.4,157.6 329.4,158.3 338.7,160.7 348.1,164.3 370.1,174.7 379.5,178.8 391.4,183 405,186.3"/>
+<text class="kupfer halo" x="338" y="56" text-anchor="start">t</text>
+<text class="blau halo" x="360" y="123" text-anchor="start">4t</text>
+<text class="halo" x="380" y="153.5" text-anchor="start">16t</text>
+<text class="klein" x="320" y="30" text-anchor="middle">Wärmeleitung</text>
+<text class="klein" x="320" y="208" text-anchor="middle">Wärmeblitz</text>
+<circle class="kurve schwach" fill="none" stroke-dasharray="5 4" cx="530" cy="120" r="32"/>
+<circle class="kurve blau" fill="none" cx="530" cy="120" r="68"/>
+<circle class="punkt kupfer" cx="530" cy="120" r="5"/>
+<line class="hilfslinie" x1="530" y1="120" x2="572.3" y2="66.7"/>
+<text class="klein halo" x="578" y="62" text-anchor="start">r = ct</text>
+<text class="klein" x="530" y="30" text-anchor="middle">Wellengleichung</text>
+<text class="klein" x="530" y="208" text-anchor="middle">Knall</text>
+</svg>
+<figcaption>Abb. 1: Antworten auf einen Punkt. Links das Potential
+              einer Punktladung, das wie $1/r$ abfällt. Mitte die Temperatur nach
+              einem Wärmeblitz zu drei Zeiten: Die Glocke wird breiter und
+              flacher. Rechts ein Knall im Raum: Die Störung sitzt nur auf einer
+              Kugelschale, die mit der Wellengeschwindigkeit wächst; innen ist
+              wieder Ruhe.</figcaption>
+          </figure>
+
+          <h2 id="raender">Ränder und Zeit</h2>
+
+          <p>Die Antwort auf einen Punkt hängt von den Rändern ab. Steht eine
+            Ladung vor einer geerdeten Metallplatte, ist das Potential nicht mehr
+            $1/r$, denn auf der Platte muss es null sein. Man findet die
+            Greensche Funktion mit einem Trick: Man stellt sich hinter der Platte
+            eine Spiegelladung mit umgekehrtem Vorzeichen vor, und die beiden
+            Potentiale heben sich auf der Platte genau auf. Für eine Kugel gibt
+            es einen ähnlichen Spiegel.</p>
+
+          <p>Bei Vorgängen in der Zeit kommt die Kausalität dazu: Die Antwort
+            auf einen Stoß zur Zeit $s$ darf erst nach $s$ beginnen. Der
+            Schwinger, den man anstößt, schwingt danach, nicht davor. Eine
+            Greensche Funktion mit dieser Eigenschaft heißt
+            <strong>retardiert</strong>. Aus ihr folgen die retardierten
+            Potentiale der Elektrodynamik: Das Feld an einem Ort hängt davon ab,
+            wo die Ladungen waren, als das Licht losgeschickt wurde.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \begin{gathered} G(\vec r, \vec r') = \frac{1}{4\pi|\vec r - \vec r'|}, \\ -\Delta G = \delta(\vec r - \vec r') \end{gathered} $$
+              <p><strong>Greensche Funktion der Poisson-Gleichung.</strong>
+                Mit $1/\varepsilon_0$ multipliziert ist sie das Potential einer
+                Einheitsladung bei $\vec r'$.</p>
+            </div>
+          </div>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Elektrostatik:</strong> Potentiale vor Leitern mit
+                Spiegelladungen
+                (<a href="../elektrodynamik/randwertprobleme.html#greensche-funktion">Greensche
+                Funktion in der Elektrostatik</a>).</li>
+              <li><strong>Strahlung:</strong> Retardierte Potentiale und
+                Antennen
+                (<a href="../elektrodynamik/dipolstrahlung.html#greensche-funktion">Greensche
+                Funktion der Wellengleichung</a>).</li>
+              <li><strong>Streuung:</strong> Die Lippmann-Schwinger-Gleichung
+                ist die Schrödingergleichung, mit einer Greenschen Funktion in
+                eine Integralgleichung umgeschrieben
+                (<a href="../quantenphysik/streutheorie.html#lippmann-schwinger">Streutheorie</a>).</li>
+              <li><strong>Schwingungen:</strong> Die Antwort eines Oszillators
+                auf einen Stoß und auf jede beliebige Kraft
+                (<a href="fourier-methode.html#kausal">Kausalität und
+                Residuensatz</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <ul>
+              <li>Die Greensche Funktion $G(x, \xi)$ ist die Lösung einer
+                linearen Gleichung für eine Punktquelle bei $\xi$, mit den
+                Randbedingungen des Problems.</li>
+              <li>Für jede Quelle $f$ ist die Lösung die Überlagerung
+                $\int G\,f$; das geht, weil die Gleichung linear ist.</li>
+              <li>Bei symmetrischen Problemen gilt $G(x, \xi) = G(\xi, x)$
+                (Reziprozität). In der Zeit ist die physikalische Greensche
+                Funktion kausal: null vor der Ursache.</li>
+            </ul>
+          </div>
+
+          <div class="verstaendnis">
+            <span class="titel">Verständnisfragen</span>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
+            <details class="frage">
+              <summary>Warum darf man die Antworten auf viele Punktlasten einfach addieren, um die Antwort auf eine verteilte Last zu bekommen?</summary>
+              <p>Weil die Gleichung linear ist: Die Wirkung einer Summe von Ursachen ist die Summe der einzelnen Wirkungen. Eine verteilte Last ist der Grenzfall vieler kleiner Punktlasten, und aus der Summe wird ein Integral über die Greensche Funktion. Bei einer nichtlinearen Gleichung, etwa einem Seil mit großem Durchhang, gilt das nicht mehr.</p>
+            </details>
+            <details class="frage">
+              <summary>Für ein Seil, dessen beide Enden frei auf und ab gleiten können, gibt es keine Greensche Funktion. Was steckt physikalisch dahinter?</summary>
+              <p>Ohne feste Aufhängung kann das Seil keine Gesamtkraft aufnehmen. Eine einzelne Punktlast hat aber eine Gesamtkraft, also gibt es kein Gleichgewicht, und die Gleichung für eine Punktquelle hat keine Lösung. Mathematisch liegt das daran, dass u = konstant die homogene Gleichung mit beiden Randbedingungen löst. Lösbar sind nur Lasten, die sich insgesamt aufheben (Fredholmsche Alternative).</p>
+            </details>
+            <details class="frage">
+              <summary>Ein Knall im Raum ist nach dem Vorbeiziehen der Front vorbei. Warum schwappen Wellen auf einer Wasseroberfläche nach einem Steinwurf noch nach?</summary>
+              <p>Die Greensche Funktion der Wellengleichung hängt von der Dimension ab. In drei Dimensionen sitzt die Antwort auf einen Stoß nur auf der Kugelschale r = ct, innen ist sofort wieder Ruhe (Huygenssches Prinzip). In zwei Dimensionen ist sie auch innerhalb der Front nicht null und klingt nur langsam ab. Bei echten Wasserwellen kommt noch Dispersion hinzu, die das Nachklingen weiter verstärkt.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="definition">Definition und Idee</h2>
+
+          <p>Es sei $L$ ein linearer Differentialoperator auf einem Gebiet mit
+            homogenen Randbedingungen (zum Beispiel $u = 0$ auf dem Rand). Gesucht
+            ist die Lösung von $L u = f$ für viele verschiedene Quellen $f$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>Eine <strong>Greensche Funktion</strong> zu $L$ und den
+              Randbedingungen ist eine Funktion $G(x, \xi)$, die für jedes feste
+              $\xi$</p>
+            $$ L_x\,G(x, \xi) = \delta(x - \xi) $$
+            <p>im Sinne von Distributionen erfüllt und in $x$ die homogenen
+              Randbedingungen. Dann löst
+              $u(x) = \int G(x, \xi)\,f(\xi)\,\mathrm d\xi$ die Gleichung
+              $Lu = f$ mit diesen Randbedingungen.</p>
+          </div>
+
+          <p>Der Beweis ist eine Zeile:
+            $L u = \int L_x G(x, \xi)\,f(\xi)\,\mathrm d\xi = \int\delta(x - \xi)\,f(\xi)\,\mathrm d\xi = f(x)$.
+            Am besten denkt man an lineare Algebra: Ist $A$ eine invertierbare
+            Matrix, löst $u = A^{-1}f$ das System $Au = f$, und die Spalte $j$ von
+            $A^{-1}$ ist die Antwort auf den Einheitsvektor $e_j$. Die Greensche
+            Funktion ist die inverse Matrix mit kontinuierlichen Indizes $x$ und
+            $\xi$, die Delta-Funktion der Einheitsvektor.</p>
+
+          <h2 id="eindimensional">Konstruktion in einer Dimension</h2>
+
+          <p>Für das Randwertproblem
+            $L u = -(p\,u')' + q\,u = f$ auf $(a, b)$ mit $u(a) = u(b) = 0$ und
+            $p \gt 0$ kann man $G$ explizit angeben.</p>
+
+          <ol class="herleitung">
+            <li>Für $x \ne \xi$ ist $L_x G = 0$. Es seien $u_1$ und $u_2$
+              Lösungen von $L u = 0$ mit $u_1(a) = 0$ und $u_2(b) = 0$. Dann
+              ist
+              $$ G(x, \xi) = \begin{cases} A\,u_1(x), & x \lt \xi, \\ B\,u_2(x), & x \gt \xi . \end{cases} $$</li>
+            <li>Integriert man $-(p\,G')' + q\,G = \delta$ über ein kleines
+              Intervall um $\xi$, bleibt nur der Sprung der Ableitung:
+              $$ \begin{gathered} G \text{ stetig bei } \xi, \\ -p(\xi)\,\bigl[G'\bigr]_{\xi^-}^{\xi^+} = 1 . \end{gathered} $$</li>
+            <li>Die beiden Bedingungen $A u_1(\xi) = B u_2(\xi)$ und
+              $B u_2'(\xi) - A u_1'(\xi) = -1/p(\xi)$ ergeben
+              $A = -u_2(\xi)/(p\,W)$, $B = -u_1(\xi)/(p\,W)$ mit der
+              Wronski-Determinante $W = u_1u_2' - u_2u_1'$. Wie bei
+              Sturm-Liouville ist $p\,W$ konstant.</li>
+          </ol>
+
+          <div class="merkkasten">
+            <span class="titel">Greensche Funktion in einer Dimension</span>
+            $$ \begin{gathered} G(x, \xi) = -\frac{u_1(x_\lt)\,u_2(x_\gt)}{p\,W}, \\ x_\lt = \min(x, \xi),\ x_\gt = \max(x, \xi) \end{gathered} $$
+            <p>Sie existiert, wenn $u_1$ und $u_2$ linear unabhängig sind
+              ($W \ne 0$), also wenn $L u = 0$ mit beiden Randbedingungen nur die
+              Lösung $u = 0$ hat. Sie ist stetig, hat bei $x = \xi$ einen Knick
+              und ist symmetrisch, $G(x, \xi) = G(\xi, x)$.</p>
+          </div>
+
+          <p>Das Vorzeichen sieht ungewohnt aus, ist aber richtig: Für
+            $L = -\mathrm d^2/\mathrm dx^2$ auf $(0, \ell)$ ist $u_1 = x$,
+            $u_2 = \ell - x$, $p = 1$ und $W = x\cdot(-1) - (\ell - x) = -\ell$.
+            Also</p>
+
+          $$ G(x, \xi) = \frac{x_\lt\,(\ell - x_\gt)}{\ell} \ge 0 , $$
+
+          <p>das Zelt der Wäscheleine (mit dem Faktor $1/F$ für die
+            Spannkraft). Bei der Seilgleichung $-F u'' = f$ ist $f$ die Last pro
+            Länge und $u$ der Durchhang nach unten.</p>
+
+          <p>Hat dagegen $L u = 0$ eine Lösung $u_0 \ne 0$, die beide
+            Randbedingungen erfüllt, gibt es keine Greensche Funktion. Dann ist
+            $L u = f$ nur lösbar, wenn $\int u_0 f\,\mathrm dx = 0$ ist
+            (Fredholmsche Alternative), und die Lösung ist nur bis auf Vielfache
+            von $u_0$ bestimmt. Beim Seil mit zwei freien Enden ($u' = 0$) ist
+            $u_0 = 1$: Eine Last lässt sich nur tragen, wenn die Gesamtkraft null
+            ist. Dasselbe ist die
+            <a href="pdgl-laplace.html#eindeutigkeit">Verträglichkeitsbedingung</a>
+            beim Neumann-Problem.</p>
+
+          <h2 id="eigen">Entwicklung nach Eigenfunktionen und Resonanz</h2>
+
+          <p>Ist $L$ ein Sturm-Liouville-Operator mit Gewicht $w$,
+            Eigenwerten $\lambda_n$ und Eigenfunktionen $y_n$, normiert durch
+            $\int y_m y_n w\,\mathrm dx = \delta_{mn}$, so ist
+            $\delta(x - \xi) = w(\xi)\sum_n y_n(x)\,y_n(\xi)$ (Vollständigkeit). Für
+            $L u - \lambda w u = f$ setzt man $G = \sum c_n(\xi)\,y_n(x)$ an und
+            erhält $c_n(\lambda_n - \lambda) = y_n(\xi)$:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Spektraldarstellung</span>
+            $$ G(x, \xi; \lambda) = \sum_n \frac{y_n(x)\,y_n(\xi)}{\lambda_n - \lambda} $$
+            <p>Als Funktion von $\lambda$ hat $G$ Pole genau bei den
+              Eigenwerten.</p>
+          </div>
+
+          <p>Physikalisch ist das die Resonanz. Eine Saite, die an einer Stelle
+            mit der Kreisfrequenz $\omega$ periodisch angetrieben wird, gehorcht
+            $-(u'' + k^2 u) = f/F$ mit $k = \omega/c$, also $\lambda = k^2$. Ihre
+            Antwort wird unendlich, wenn $k^2$ auf ein $(n\pi/\ell)^2$ trifft, also
+            eine Eigenfrequenz getroffen wird. Die geschlossene Form,</p>
+
+          $$ G(x, \xi; k) = \frac{\sin(k x_\lt)\,\sin\bigl(k(\ell - x_\gt)\bigr)}{k\,\sin k\ell} , $$
+
+          <p>zeigt die Pole bei $\sin k\ell = 0$ direkt. Für $k \to 0$ geht sie
+            in das Zelt über. Sitzt die Anregung in einem Knoten der $n$-ten
+            Eigenschwingung ($y_n(\xi) = 0$), fehlt der zugehörige Pol: Diese
+            Schwingung lässt sich dort nicht anregen.</p>
+
+          <h2 id="kausal">Anfangswertprobleme: kausale Greensche Funktion</h2>
+
+          <p>Für eine Gleichung in der Zeit, etwa den Oszillator
+            $m(\ddot u + \omega_0^2 u) = f(t)$ mit $u = \dot u = 0$ vor dem
+            Einschalten, verlangt man statt Randbedingungen
+            $G(t, s) = 0$ für $t \lt s$. Nach dem Stoß bei $s$ ist $G$ eine freie
+            Schwingung mit $G(s) = 0$ und dem Geschwindigkeitssprung $1/m$:</p>
+
+          $$ \begin{gathered} G(t, s) = \Theta(t - s)\,\frac{\sin\omega_0(t - s)}{m\,\omega_0}, \\ u(t) = \int_{-\infty}^{t} G(t, s)\,f(s)\,\mathrm ds . \end{gathered} $$
+
+          <p>Das ist das <a href="pdgl-waerme.html#quelle">Duhamel-Prinzip</a>:
+            Die Kraft im Zeitraum $[s, s + \mathrm ds]$ ist ein kleiner Stoß,
+            dessen Folgen man addiert. Weil $G$ nur von $t - s$ abhängt, ist $u$
+            eine Faltung; mit Dämpfung erhält man $G$ am bequemsten über die
+            <a href="fourier-methode.html#kausal">Fouriertransformation und den
+            Residuensatz</a>. Eine Symmetrie $G(t, s) = G(s, t)$ gibt es hier
+            nicht: Die Zeit hat eine Richtung.</p>
+
+          <h2 id="poisson">Die Poisson-Gleichung im Raum</h2>
+
+          <p>Für $-\Delta u = f$ im $\mathbb R^3$ ist die
+            <a href="pdgl-laplace.html#fundamental">Fundamentallösung</a>
+            $\Phi(\vec x) = 1/(4\pi|\vec x|)$ die Greensche Funktion, in zwei
+            Dimensionen $-\ln|\vec x|/(2\pi)$. Auf einem beschränkten Gebiet $V$
+            mit Rand $S$ ergänzt man eine harmonische Funktion $H$, sodass
+            $G_D = \Phi(\vec x - \vec\xi) + H(\vec x, \vec\xi)$ auf dem Rand
+            verschwindet. Mit der zweiten
+            <a href="pdgl-laplace.html#green">Greenschen Formel</a> folgt die
+            Darstellung</p>
+
+          $$ \begin{aligned} u(\vec x) &= \int_V G_D(\vec x, \vec\xi)\,f(\vec\xi)\,\mathrm d^3\xi \\ &\quad - \oint_S u(\vec\xi)\,\frac{\partial G_D}{\partial n_\xi}\,\mathrm dS_\xi . \end{aligned} $$
+
+          <p>Die Quelle wirkt über $G_D$, die vorgegebenen Randwerte über die
+            Normalableitung von $G_D$ auf dem Rand (bei Ebene und Kugel ist das
+            der Poisson-Kern). Die ausführliche Herleitung in der Sprache der
+            Elektrostatik, mit Neumann-Randbedingung, steht bei den
+            <a href="../elektrodynamik/randwertprobleme.html#green-darstellung">Randwertproblemen</a>.
+            Symmetrisch ist auch $G_D$; das ist der Inhalt der Reziprozität
+            zwischen Ladungen und Elektroden.</p>
+
+          <h2 id="spiegel">Spiegelladungen: Ebene und Kugel</h2>
+
+          <p>Die harmonische Ergänzung $H$ lässt sich in einfachen Geometrien
+            als Potential von Ladungen außerhalb von $V$ raten. Für den Halbraum
+            $z \gt 0$ ist es die gespiegelte Ladung bei $\vec\xi^* = (\xi_1, \xi_2, -\xi_3)$
+            mit umgekehrtem Vorzeichen; das ist bei den
+            <a href="../elektrodynamik/randwertprobleme.html#spiegelebene">Randwertproblemen</a>
+            ausgerechnet. Für eine Kugel vom Radius $R$ hilft ein
+            geometrischer Satz von Apollonius: Der Ort aller Punkte, deren
+            Abstände zu zwei festen Punkten ein festes Verhältnis haben, ist eine
+            Kugel. Liegt die Quelle im Abstand $a$ vom Mittelpunkt, setzt man die
+            Bildladung auf dieselbe Linie in den Abstand $R^2/a$ (Abb. 2). Für
+            jeden Punkt der Kugeloberfläche gilt dann
+            $|\vec x - \vec\xi^*|/|\vec x - \vec\xi| = R/a$.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 560 300" role="img" aria-label="Ein Kreis als Kugel mit Mittelpunkt. Rechts außerhalb im doppelten Radius die Ladung q, innen auf derselben Linie im halben Radius die Bildladung. Von einem Punkt P auf dem Kreis führen Linien zu beiden Ladungen.">
+<circle class="flaeche" cx="170" cy="160" r="100"/>
+<circle class="achse" fill="none" cx="170" cy="160" r="100"/>
+<line class="hilfslinie" x1="50" y1="160" x2="410" y2="160"/>
+<circle class="punkt" cx="170" cy="160" r="3"/>
+<line class="kurve blau duenn" x1="135.8" y1="66" x2="370" y2="160"/>
+<line class="kurve kupfer duenn" x1="135.8" y1="66" x2="220" y2="160"/>
+<circle class="punkt" cx="135.8" cy="66" r="4"/>
+<text class="" x="127.8" y="58" text-anchor="end">P</text>
+<circle class="punkt blau" cx="370" cy="160" r="7"/>
+<circle class="punkt kupfer" cx="220" cy="160" r="5"/>
+<text class="blau halo" x="370" y="146" text-anchor="middle">q</text>
+<text class="kupfer halo" x="224" y="148" text-anchor="start">q′ = −qR/a</text>
+<line class="hilfslinie" x1="170" y1="166" x2="170" y2="286"/>
+<line class="hilfslinie" x1="370" y1="170" x2="370" y2="286"/>
+<line class="hilfslinie" x1="220" y1="166" x2="220" y2="264"/>
+<line class="achse" x1="170" y1="282" x2="370" y2="282"/>
+<text class="klein" x="270" y="298" text-anchor="middle">a</text>
+<line class="achse" x1="170" y1="260" x2="220" y2="260"/>
+<text class="klein halo" x="195" y="255" text-anchor="middle">R²/a</text>
+<line class="hilfslinie" x1="170" y1="160" x2="93.4" y2="224.3"/>
+<text class="klein halo" x="122" y="184" text-anchor="middle">R</text>
+<text class="klein" x="440" y="70" text-anchor="middle">|P q′| : |P q| = R : a</text>
+<text class="klein" x="440" y="88" text-anchor="middle">für jeden Punkt P der Kugel</text>
+</svg>
+<figcaption>Abb. 2: Spiegelung an der Kugel. Die Ladung $q$ im
+              Abstand $a$ vom Mittelpunkt und die Bildladung
+              $q' = -qR/a$ im Abstand $R^2/a$ (innen). Für jeden Punkt $P$ der
+              Kugel gilt $|Pq'| : |Pq| = R : a$; darum heben sich die beiden Potentiale auf der ganzen
+              Kugel auf.</figcaption>
+          </figure>
+
+          <div class="merkkasten">
+            <span class="titel">Dirichlet-Greensche Funktion der Kugel</span>
+            $$ \begin{gathered} G_D(\vec x, \vec\xi) = \frac{1}{4\pi}\left(\frac{1}{|\vec x - \vec\xi|} - \frac{R/|\vec\xi|}{|\vec x - \vec\xi^*|}\right), \\ \vec\xi^* = \frac{R^2}{|\vec\xi|^2}\,\vec\xi \end{gathered} $$
+            <p>Sie gilt innen ($|\vec\xi| \lt R$, Bild außen) und außen
+              ($|\vec\xi| \gt R$, Bild innen). Ihre Normalableitung auf der
+              Kugel ergibt für das Innere die Poissonsche Integralformel</p>
+            $$ u(\vec x) = \frac{R^2 - |\vec x|^2}{4\pi R}\oint_{|\vec y| = R}\frac{u(\vec y)}{|\vec x - \vec y|^3}\,\mathrm dS_y . $$
+          </div>
+
+          <p>Für eine Punktladung vor einer geerdeten Metallkugel ist die
+            influenzierte Ladung $q' = -qR/a$, also nicht $-q$: Ein Teil der
+            Feldlinien läuft an der Kugel vorbei ins Unendliche. Ist die Kugel
+            isoliert und ungeladen, setzt man zusätzlich $+qR/a$ in den
+            Mittelpunkt. Für eine Kante aus zwei Halbebenen im rechten Winkel
+            braucht man drei Bildladungen ($-q$, $-q$, $+q$); für Winkel
+            $\pi/n$ geht es mit $2n - 1$ Bildern, für andere Winkel nicht.</p>
+
+          <h2 id="welle">Helmholtz- und Wellengleichung</h2>
+
+          <p>Bei einer Quelle, die mit $\mathrm e^{-\mathrm i\omega t}$
+            schwingt, wird aus der Wellengleichung die Helmholtz-Gleichung
+            $(\Delta + k^2)u = -f$. Ihre Greensche Funktion im freien Raum ist
+            nicht eindeutig: $\mathrm e^{\pm\mathrm ikr}/(4\pi r)$ erfüllen beide
+            $(\Delta + k^2)G = -\delta$. Mit dem Zeitfaktor ist
+            $\mathrm e^{\mathrm i(kr - \omega t)}$ eine auslaufende,
+            $\mathrm e^{-\mathrm i(kr + \omega t)}$ eine einlaufende Kugelwelle.
+            Die Physik wählt die auslaufende (Sommerfeldsche
+            Ausstrahlungsbedingung):</p>
+
+          $$ G_k(r) = \frac{\mathrm e^{\mathrm ikr}}{4\pi r} . $$
+
+          <p>Überlagert man alle Frequenzen, entsteht die retardierte Greensche
+            Funktion der Wellengleichung
+            $\bigl(\frac{1}{c^2}\partial_t^2 - \Delta\bigr)G = \delta(\vec r)\,\delta(t)$:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Retardierte Greensche Funktion (3D)</span>
+            $$ G(\vec r, t) = \frac{\delta(t - r/c)}{4\pi r} $$
+            <p>Der Stoß bei $\vec r = 0$, $t = 0$ ist nur auf der Kugelschale
+              $r = ct$ zu spüren. Gefaltet mit einer Quelle ergeben sich die
+              <a href="../elektrodynamik/dipolstrahlung.html#retardierte-potentiale">retardierten
+              Potentiale</a>.</p>
+          </div>
+
+          <p>Wie scharf die Antwort ist, hängt von der Dimension ab (Abb. 3). In
+            einer Dimension ist sie $\frac{c}{2}\,\Theta(ct - |x|)$: Nach dem
+            Schlag bleibt die Saite zwischen den beiden Fronten dauerhaft
+            verschoben. In zwei Dimensionen ist sie
+            $\Theta(ct - r)\big/\bigl(2\pi\sqrt{t^2 - r^2/c^2}\bigr)$, mit einer Front und einem langen Nachklingen
+            dahinter, wie bei den Ringen um einen ins Wasser geworfenen Stein. Nur
+            in drei (und allgemein ungeraden, mindestens drei) Dimensionen gilt
+            das <a href="pdgl-wellen.html#drei-dimensionen">Huygenssche Prinzip</a>
+            im strengen Sinn: Ein Knall ist ein Knall, danach ist Ruhe. Darum
+            können wir uns mit Schall und Licht verständigen.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 640 220" role="img" aria-label="Drei Diagramme über dem Abstand r. In einer Dimension eine waagrechte Stufe bis zur Front bei r gleich c t. In zwei Dimensionen eine Kurve, die zur Front hin unendlich ansteigt und innen nicht null ist. In drei Dimensionen nur ein senkrechter Pfeil an der Front.">
+<defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="achse" x1="30" y1="175" x2="200" y2="175" marker-end="url(#pfeil-abb3)"/>
+<line class="achse" x1="30" y1="175" x2="30" y2="40"/>
+<line class="achse" x1="150" y1="172" x2="150" y2="178"/>
+<text class="klein" x="150" y="191" text-anchor="middle">ct</text>
+<text class="klein" x="200" y="191" text-anchor="end">r</text>
+<text class="" x="115" y="24" text-anchor="middle">eine Dimension</text>
+<polyline class="kurve blau" fill="none" points="30,125 150,125 150,175 192,175"/>
+<line class="achse" x1="240" y1="175" x2="410" y2="175" marker-end="url(#pfeil-abb3)"/>
+<line class="achse" x1="240" y1="175" x2="240" y2="40"/>
+<line class="achse" x1="360" y1="172" x2="360" y2="178"/>
+<text class="klein" x="360" y="191" text-anchor="middle">ct</text>
+<text class="klein" x="410" y="191" text-anchor="end">r</text>
+<text class="" x="325" y="24" text-anchor="middle">zwei Dimensionen</text>
+<polyline class="kurve blau" fill="none" points="240,147 255.4,146.8 271.9,146 287.9,144.5 302.1,142.3 312.1,140 321,137.1 328.1,133.8 334,130 338.1,126.4 341.7,122.3 344.6,117.9 348.2,110.4 351.1,100.9 353.5,88.9 354.7,80.1 357,55 360,55"/>
+<polyline class="kurve blau" fill="none" points="360,175 402,175"/>
+<text class="klein halo" x="284" y="135" text-anchor="middle">Nachklingen</text>
+<line class="achse" x1="450" y1="175" x2="620" y2="175" marker-end="url(#pfeil-abb3)"/>
+<line class="achse" x1="450" y1="175" x2="450" y2="40"/>
+<line class="achse" x1="570" y1="172" x2="570" y2="178"/>
+<text class="klein" x="570" y="191" text-anchor="middle">ct</text>
+<text class="klein" x="620" y="191" text-anchor="end">r</text>
+<text class="" x="535" y="24" text-anchor="middle">drei Dimensionen</text>
+<line class="kurve blau" x1="570" y1="175" x2="570" y2="55" marker-end="url(#pfeil-abb3)"/>
+<line class="kurve blau" x1="450" y1="175" x2="566" y2="175"/>
+<text class="klein halo" x="562" y="63" text-anchor="end">Front</text>
+</svg>
+<figcaption>Abb. 3: Die retardierte Greensche Funktion der
+              Wellengleichung zu einer festen Zeit $t$ als Funktion des Abstands.
+              Eine Dimension: konstante Stufe bis zur Front. Zwei Dimensionen:
+              Spitze an der Front und Nachklingen innen. Drei Dimensionen: nur
+              die Front (Delta-Funktion, als Pfeil gezeichnet).</figcaption>
+          </figure>
+
+          <h2 id="waerme">Wärmeleitung mit Rand</h2>
+
+          <p>Für die Wärmeleitung auf der ganzen Geraden ist die Greensche
+            Funktion der Kern
+            $K(x - \xi, t - s) = \mathrm e^{-(x - \xi)^2/4D(t - s)}/\sqrt{4\pi D(t - s)}$
+            für $t \gt s$. Auf der Halbgeraden $x \gt 0$ hilft wieder ein
+            Spiegelbild: Bei fester Randtemperatur ($u(0, t) = 0$) mit
+            umgekehrtem, bei isoliertem Rand ($u_x(0, t) = 0$) mit gleichem
+            Vorzeichen:</p>
+
+          $$ G_\mp(x, \xi, t) = K(x - \xi, t) \mp K(x + \xi, t) . $$
+
+          <p>Auch hier ist die Greensche Funktion mehr als ein Rechentrick: Sie
+            ist die Wahrscheinlichkeitsdichte eines Zufallswanderers, der bei
+            $\xi$ startet und am Rand verschluckt (minus) oder zurückgeworfen
+            (plus) wird.</p>
+
+          <h2 id="grenzen">Wofür sie gut sind und wo nicht</h2>
+
+          <p>Greensche Funktionen gibt es nur für lineare Gleichungen. Ihr
+            Wert liegt darin, dass man ein Problem einmal löst und dann für alle
+            Quellen nur noch integriert. In der Quantenmechanik wird aus der
+            Schrödingergleichung mit $G_0$ des freien Teilchens die
+            <a href="../quantenphysik/streutheorie.html#lippmann-schwinger">Lippmann-Schwinger-Gleichung</a>
+            $\psi = \psi_0 + G_0 V\psi$, deren Iteration die Born-Reihe ist; in
+            der Quantenfeldtheorie heißen die Greenschen Funktionen Propagatoren.
+            Auf dem Rechner verwandelt die Randelementmethode Probleme im ganzen
+            Raum mit $G$ in Gleichungen nur auf dem Rand. Explizit kennt man
+            Greensche Funktionen aber nur für sehr einfache Gebiete; für ein
+            unregelmäßiges Gebiet ist sie genauso schwer zu finden wie die Lösung
+            selbst.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel" data-symbole='{"ℓ": "Länge der Leine", "u_q": "Durchhang durch die Wäsche", "u_P": "Durchhang durch die Lampe"}'>
+            <h3>Beispiel 1: Lampe und Wäsche auf der Leine</h3>
+            <p>Eine Wäscheleine der Länge $\ell = 4{,}0\,\mathrm m$ ist mit
+              $F = 200\,\mathrm N$ gespannt. Bei $\xi = 1{,}0\,\mathrm m$ hängt
+              eine Lampe mit $P = 19{,}6\,\mathrm N$ ($2{,}0\,\mathrm{kg}$), dazu
+              ist gleichmäßig Wäsche mit $0{,}50\,\mathrm{N/m}$ verteilt. Der
+              Durchhang ist klein gegen die Länge.</p>
+            <p><strong>Gegeben:</strong> $\ell$, $F$, $P$, $\xi$, Last pro Länge.
+              <strong>Gesucht:</strong> Durchhang an der Lampe, Durchhang bei
+              $2{,}0\,\mathrm m$ durch die Lampe, Prüfung der Reziprozität.</p>
+            <ol>
+              <li>Greensche Funktion des Seils ($-F u'' = f$):
+                $$ G(x, \xi) = \frac{x_\lt\,(\ell - x_\gt)}{F\,\ell} . $$</li>
+              <li>Lampe, gemessen an der Lampe:
+                $$ \begin{aligned} u_P(1\,\mathrm m) &= P\,G(1, 1) \\ &= 19{,}6\,\mathrm N\cdot\frac{1{,}0\,\mathrm m\cdot 3{,}0\,\mathrm m}{200\,\mathrm N\cdot 4{,}0\,\mathrm m} \\ &= 7{,}35\,\mathrm{cm} . \end{aligned} $$</li>
+              <li>Wäsche: $u_q(x) = \int_0^\ell G(x, \xi)\,q\,\mathrm d\xi = \frac{q\,x(\ell - x)}{2F}$, bei
+                $x = 1\,\mathrm m$:
+                $u_q = \frac{0{,}50\cdot 1{,}0\cdot 3{,}0}{2\cdot 200}\,\mathrm m = 0{,}375\,\mathrm{cm}$.
+                Zusammen $7{,}7\,\mathrm{cm}$.</li>
+              <li>Lampe bei $1\,\mathrm m$, gemessen bei $2\,\mathrm m$:
+                $P\,\frac{1{,}0\cdot 2{,}0}{200\cdot 4{,}0}\,\mathrm m = 4{,}9\,\mathrm{cm}$.
+                Lampe bei $2\,\mathrm m$, gemessen bei $1\,\mathrm m$: wegen
+                $x_\lt = 1$, $x_\gt = 2$ derselbe Ausdruck, ebenfalls
+                $4{,}9\,\mathrm{cm}$.</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm N\cdot\mathrm m^2/(\mathrm N\cdot\mathrm m) = \mathrm m$;
+              bei der Wäsche $(\mathrm{N/m})\cdot\mathrm m^2/\mathrm N = \mathrm m$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Lampe zieht die
+              Leine um gut $7\,\mathrm{cm}$ herunter, die Wäsche trägt knapp einen
+              halben Zentimeter bei. Die Neigung der Leine ist $7{,}35/100 = 0{,}07$,
+              klein genug für die lineare Näherung. Die Reziprozität sieht man an
+              der Formel: Sie hängt nur von $\min$ und $\max$ der beiden Orte ab.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"a": "Abstand der Ladung vom Mittelpunkt", "F_C": "Kraft auf die Ladung"}'>
+            <h3>Beispiel 2: Ladung vor einer geerdeten Kugel</h3>
+            <p>Eine Punktladung $q = 1{,}0\,\mathrm{nC}$ befindet sich im Abstand
+              $a = 20\,\mathrm{cm}$ vom Mittelpunkt einer geerdeten Metallkugel
+              mit $R = 10\,\mathrm{cm}$.</p>
+            <p><strong>Gegeben:</strong> $q$, $a$, $R$.
+              <strong>Gesucht:</strong> Bildladung, Kraft auf $q$,
+              Flächenladung an der nächsten und der fernsten Stelle der Kugel.</p>
+            <ol>
+              <li>Bildladung:
+                $q' = -qR/a = -0{,}50\,\mathrm{nC}$ im Abstand
+                $R^2/a = 5{,}0\,\mathrm{cm}$ vom Mittelpunkt.</li>
+              <li>Abstand zwischen $q$ und $q'$:
+                $a - R^2/a = 15\,\mathrm{cm}$. Kraft:
+                $$ \begin{aligned} F_C &= \frac{q\,q'}{4\pi\varepsilon_0\,(0{,}15\,\mathrm m)^2} \\ &= -\frac{8{,}99\cdot 10^9\,\mathrm{N\,m^2/C^2}\cdot 0{,}5\cdot 10^{-18}\,\mathrm{C^2}}{0{,}0225\,\mathrm{m^2}} \\ &= -2{,}0\cdot 10^{-7}\,\mathrm N , \end{aligned} $$
+                also Anziehung.</li>
+              <li>Flächenladung aus der Normalableitung des Potentials von
+                $q$ und $q'$ auf der Kugel (Winkel $\theta$ gegen die
+                Verbindungslinie):
+                $$ \sigma(\theta) = -\frac{q\,(a^2 - R^2)}{4\pi R\,\bigl(a^2 + R^2 - 2aR\cos\theta\bigr)^{3/2}} . $$</li>
+              <li>Nächste Stelle ($\theta = 0$, Nenner $(a - R)^3$):
+                $$ \begin{aligned} \sigma &= -\frac{10^{-9}\,\mathrm C\cdot 0{,}03\,\mathrm{m^2}}{4\pi\cdot 0{,}1\,\mathrm m\cdot 10^{-3}\,\mathrm{m^3}} \\ &= -2{,}4\cdot 10^{-8}\,\mathrm{C/m^2} . \end{aligned} $$
+                Fernste Stelle ($\theta = \pi$, Nenner $(a + R)^3$): 27-mal
+                weniger, $-8{,}8\cdot 10^{-10}\,\mathrm{C/m^2}$.</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm C\cdot\mathrm m^2/(\mathrm m\cdot\mathrm m^3) = \mathrm{C/m^2}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Auf der Kugel sammelt
+              sich nur die halbe Ladung $-0{,}5\,\mathrm{nC}$, konzentriert auf
+              der zugewandten Seite. Die Kraft ist stärker, als wenn $-0{,}5\,\mathrm{nC}$
+              im Mittelpunkt säßen ($1{,}1\cdot 10^{-7}\,\mathrm N$), weil die
+              influenzierte Ladung nach vorn rückt. Integriert man $\sigma$ über
+              die Kugel, kommt genau $q'$ heraus.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"F_0": "Amplitude der antreibenden Kraft", "u_ξ": "Schwingungsamplitude an der Anregungsstelle", "f_1": "Grundfrequenz"}'>
+            <h3>Beispiel 3: Eine Saite mit einem Magneten antreiben</h3>
+            <p>Ein Elektromagnet über einer Gitarrensaite (Länge
+              $\ell = 65\,\mathrm{cm}$, Spannkraft $F = 70\,\mathrm N$, Grundton
+              $f_1 = 110\,\mathrm{Hz}$) zieht mit einer periodischen Kraft der
+              Amplitude $F_0 = 10\,\mathrm{mN}$ an der Stelle $\xi = \ell/4$.
+              Dämpfung wird vernachlässigt.</p>
+            <p><strong>Gegeben:</strong> $\ell$, $F$, $f_1$, $F_0$, $\xi$.
+              <strong>Gesucht:</strong> Schwingungsamplitude an der Stelle des
+              Magneten für die Antriebsfrequenzen $100\,\mathrm{Hz}$,
+              $108\,\mathrm{Hz}$ und $109{,}5\,\mathrm{Hz}$.</p>
+            <ol>
+              <li>Wellengeschwindigkeit $c = 2\ell f_1 = 143\,\mathrm{m/s}$.
+                Amplitude an der Stelle $\xi$:
+                $$ u_\xi = \frac{F_0}{F}\,G(\xi, \xi; k), \qquad k = \frac{2\pi f}{c} . $$</li>
+              <li>$f = 100\,\mathrm{Hz}$: $k = 4{,}394\,\mathrm{m^{-1}}$,
+                $k\ell = 2{,}856$, $k\xi = 0{,}714$, $k(\ell - \xi) = 2{,}142$:
+                $$ \begin{aligned} G &= \frac{\sin 0{,}714\cdot\sin 2{,}142}{4{,}394\,\mathrm{m^{-1}}\cdot\sin 2{,}856} \\ &= \frac{0{,}655\cdot 0{,}841}{4{,}394\cdot 0{,}281}\,\mathrm m = 0{,}445\,\mathrm m . \end{aligned} $$
+                $u_\xi = \frac{0{,}010}{70}\cdot 0{,}445\,\mathrm m = 0{,}064\,\mathrm{mm}$.</li>
+              <li>Ebenso: $108\,\mathrm{Hz}$ gibt $G = 1{,}90\,\mathrm m$ und
+                $0{,}27\,\mathrm{mm}$; $109{,}5\,\mathrm{Hz}$ gibt
+                $G = 7{,}33\,\mathrm m$ und $1{,}05\,\mathrm{mm}$.</li>
+              <li>Zum Vergleich die gleiche Kraft statisch ($k \to 0$):
+                $\frac{F_0}{F}\,\frac{\xi(\ell - \xi)}{\ell} = 0{,}017\,\mathrm{mm}$.</li>
+            </ol>
+            <p>Einheitencheck: $G$ hat die Einheit $\mathrm m$ (wie $1/k$),
+              $F_0/F$ ist dimensionslos.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Je näher die
+              Antriebsfrequenz am Grundton liegt, desto größer die Antwort: Der
+              Pol der Greenschen Funktion bei $\sin k\ell = 0$ ist die Resonanz.
+              Schon $0{,}5\,\mathrm{Hz}$ neben dem Grundton schwingt die Saite
+              sechzigmal stärker als bei statischer Last. In Wirklichkeit begrenzt
+              die Dämpfung die Amplitude; ohne sie wäre die Antwort genau bei
+              $110\,\mathrm{Hz}$ unendlich. Geräte, die eine Saite so zum endlosen Klingen bringen,
+              gibt es tatsächlich für E-Gitarren.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Alle Gleichungen sind linear; Saiten und Seile sind ideal, ihr
+            Durchhang ist klein gegen die Länge.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1: Ein Seil mit einem losen Ende
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Betrachte $-u'' = f$ auf $(0, 1)$ mit $u(0) = 0$ und $u'(1) = 0$.</p>
+            <ol type="a">
+              <li>Bestimme die Greensche Funktion.</li>
+              <li>Löse damit $-u'' = 1$ und prüfe das Ergebnis durch Einsetzen.</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Suche eine Lösung von $u'' = 0$, die links null ist, und eine, deren Ableitung rechts null ist. Setze sie in die Formel mit der Wronski-Determinante ein und integriere für (b) in zwei Stücken.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$u_1 = x$ erfüllt $u_1(0) = 0$, $u_2 = 1$ erfüllt
+                  $u_2'(1) = 0$. $W = x\cdot 0 - 1\cdot 1 = -1$, $p = 1$, also
+                  $G = -u_1(x_\lt)u_2(x_\gt)/(pW) = x_\lt = \min(x, \xi)$.</li>
+                <li>$u(x) = \int_0^1\min(x, \xi)\,\mathrm d\xi = \int_0^x\xi\,\mathrm d\xi + \int_x^1 x\,\mathrm d\xi = \frac{x^2}{2} + x(1 - x) = x - \frac{x^2}{2}$.
+                  Probe: $-u'' = 1$, $u(0) = 0$, $u'(1) = 1 - 1 = 0$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2: Das Zelt als Fourierreihe
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Für $-u''$ auf $(0, 1)$ mit $u(0) = u(1) = 0$ sind
+              $y_n = \sqrt2\sin n\pi x$ die normierten Eigenfunktionen mit
+              $\lambda_n = n^2\pi^2$.</p>
+            <ol type="a">
+              <li>Schreibe die Spektraldarstellung von $G(x, \xi)$ für
+                $\lambda = 0$ auf.</li>
+              <li>Setze $x = \xi = 1/2$ und vergleiche mit
+                $G = x_\lt(1 - x_\gt)$. Welche Reihe folgt?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Setze $\lambda = 0$ in die Spektraldarstellung. Bei $x = \xi = 1/2$ wird $\sin^2(n\pi/2)$ abwechselnd eins und null.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$G(x, \xi) = \sum_{n=1}^\infty\frac{2\sin n\pi x\,\sin n\pi\xi}{n^2\pi^2}$.</li>
+                <li>$\sin^2(n\pi/2)$ ist $1$ für ungerade, $0$ für gerade $n$:
+                  $\sum_{n \text{ ungerade}}\frac{2}{n^2\pi^2} = \frac12\cdot\frac12 = \frac14$,
+                  also $1 + \frac19 + \frac1{25} + \ldots = \frac{\pi^2}{8}$.
+                  Die Reihe ist die Fourierreihe des Zelts mit der Spitze in der
+                  Mitte, wie bei der in der Mitte gezupften Saite.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3: Wo die influenzierte Ladung sitzt
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Eine Punktladung $q$ befindet sich im Abstand $d$ über einer
+              unendlich ausgedehnten, geerdeten Metallplatte.</p>
+            <ol type="a">
+              <li>Gib die Flächenladungsdichte $\sigma(\rho)$ in Abhängigkeit vom
+                Abstand $\rho$ zum Fußpunkt an (Spiegelladung).</li>
+              <li>Innerhalb welches Radius sitzt die Hälfte der influenzierten
+                Ladung?</li>
+              <li>Für $d = 1{,}0\,\mathrm{mm}$: Welcher Anteil der Ladung sitzt
+                außerhalb von $1\,\mathrm{cm}$?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a) Feld der Ladung und ihrer Spiegelladung an der Platte ausrechnen; nur $E_z$ bleibt. Für (b) integriere über Kreisringe $2\pi\rho\,\mathrm d\rho$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Mit $-q$ bei $-d$: $E_z$ an der Platte ist
+                  $-\frac{q d}{2\pi\varepsilon_0(\rho^2 + d^2)^{3/2}}$, also
+                  $\sigma = \varepsilon_0E_z = -\frac{q\,d}{2\pi(\rho^2 + d^2)^{3/2}}$.</li>
+                <li>Ladung innerhalb $\rho$:
+                  $\int_0^\rho\sigma\,2\pi\rho'\,\mathrm d\rho' = -q\bigl(1 - \frac{d}{\sqrt{\rho^2 + d^2}}\bigr)$.
+                  Die Hälfte bei $\sqrt{\rho^2 + d^2} = 2d$, also
+                  $\rho = \sqrt3\,d$.</li>
+                <li>Außerhalb von $\rho$ liegt der Anteil
+                  $d/\sqrt{\rho^2 + d^2} = 1/\sqrt{101} = 0{,}10$. Ein Zehntel
+                  der Ladung liegt weiter als das Zehnfache des Abstands entfernt;
+                  die Verteilung fällt nur wie $\rho^{-3}$ ab.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"F_0": "konstante Kraft", "u_s": "statische Auslenkung"}'>
+            <h3>Aufgabe 4: Eine plötzlich angehängte Last
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>An eine ruhende, ungedämpfte Feder (Masse $m$, Eigenkreisfrequenz
+              $\omega_0$) wird zur Zeit $t = 0$ eine konstante Kraft $F_0$
+              angelegt.</p>
+            <ol type="a">
+              <li>Berechne $u(t)$ mit der kausalen Greenschen Funktion.</li>
+              <li>Vergleiche die größte Auslenkung mit der statischen
+                $u_s = F_0/(m\omega_0^2)$.</li>
+              <li>Warum ist das für Seile und Kranhaken wichtig?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Die kausale Greensche Funktion ist $\sin(\omega_0(t - s))/(m\omega_0)$ für $t \gt s$. Integriere über $s$ von $0$ bis $t$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$u(t) = \int_0^t\frac{\sin\omega_0(t - s)}{m\omega_0}\,F_0\,\mathrm ds = \frac{F_0}{m\omega_0^2}\bigl(1 - \cos\omega_0t\bigr)$.</li>
+                <li>Das Maximum bei $\omega_0t = \pi$ ist $2u_s$: doppelt so
+                  viel wie bei langsamem Auflegen.</li>
+                <li>Lässt man eine Last ruckartig in ein schlaffes Seil fallen
+                  oder setzt sie plötzlich ab, wird das Seil kurzzeitig mit dem
+                  doppelten Gewicht belastet (ohne Fallhöhe; mit Fallhöhe noch
+                  mehr). Lasten werden darum langsam angehoben.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5: Die auslaufende Kugelwelle
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <ol type="a">
+              <li>Zeige, dass $G = \mathrm e^{\mathrm ikr}/(4\pi r)$ für $r \gt 0$
+                die Gleichung $(\Delta + k^2)G = 0$ erfüllt. Benutze
+                $\Delta G = \frac1r\,\frac{\mathrm d^2}{\mathrm dr^2}(rG)$.</li>
+              <li>Zeige, dass der Fluss von $\nabla G$ durch eine kleine Kugel um
+                den Ursprung für Radius $\to 0$ gegen $-1$ geht, sodass
+                $(\Delta + k^2)G = -\delta$.</li>
+              <li>Weit weg von einer Quelle $f$ in einem kleinen Gebiet ist
+                $|\vec x - \vec\xi| \approx r - \hat x\cdot\vec\xi$. Zeige, dass
+                die Welle in Richtung $\hat x$ die Amplitude
+                $\frac{\mathrm e^{\mathrm ikr}}{4\pi r}\int f(\vec\xi)\,\mathrm e^{-\mathrm ik\hat x\cdot\vec\xi}\,\mathrm d^3\xi$
+                hat. Was bedeutet das für die Beugung?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (b) wende den Gaußschen Satz auf eine kleine Kugel an. Für (c) entwickle nur im Exponenten bis zur ersten Ordnung in $\xi/r$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$rG = \mathrm e^{\mathrm ikr}/(4\pi)$, zweite Ableitung
+                  $-k^2 rG$, also $\Delta G = -k^2G$.</li>
+                <li>$\partial_rG = \bigl(\mathrm ik - \frac1r\bigr)\frac{\mathrm e^{\mathrm ikr}}{4\pi r}$.
+                  Fluss durch die Kugel vom Radius $\varepsilon$:
+                  $4\pi\varepsilon^2\cdot\partial_rG = (\mathrm ik\varepsilon - 1)\,\mathrm e^{\mathrm ik\varepsilon} \to -1$.
+                  Nach dem Gaußschen Satz ist das Integral von $\Delta G$ über die
+                  kleine Kugel $-1$, während $k^2G$ wie $\varepsilon^2$ verschwindet.</li>
+                <li>Im Nenner reicht $|\vec x - \vec\xi| \approx r$, im
+                  Exponenten nicht (die Phase ändert sich schon bei
+                  Wegunterschieden von einer Wellenlänge). Also
+                  $u = \int G f\,\mathrm d^3\xi \approx \frac{\mathrm e^{\mathrm ikr}}{4\pi r}\int f\,\mathrm e^{-\mathrm ik\hat x\cdot\vec\xi}\,\mathrm d^3\xi$.
+                  Die Amplitude in Richtung $\hat x$ ist die Fouriertransformierte
+                  der Quelle beim Wellenvektor $k\hat x$: Das Fernfeld (die
+                  Fraunhofer-Beugung) ist die Fouriertransformierte der Blende,
+                  und in der Streutheorie ist es die Born-Näherung.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"ξ": "Tiefe der Wärmequelle unter der Oberfläche"}'>
+            <h3>Aufgabe 6: Wärme unter einer gekühlten Oberfläche
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein dicker Stahlblock ($D = 1{,}2\cdot 10^{-5}\,\mathrm{m^2/s}$)
+              wird an seiner Oberfläche $x = 0$ durch fließendes Wasser auf fester
+              Temperatur gehalten. In der Tiefe $\xi = 1{,}0\,\mathrm{cm}$ wird
+              durch einen kurzen Laserpuls in einer dünnen Schicht Wärme
+              deponiert. Rechne eindimensional.</p>
+            <ol type="a">
+              <li>Gib die Greensche Funktion mit Spiegelbild an und prüfe die
+                Randbedingung.</li>
+              <li>Zeige, dass der Anteil der Wärme, der zur Zeit $t$ noch im Block
+                ist, $\operatorname{erf}\bigl(\xi/\sqrt{4Dt}\bigr)$ beträgt.</li>
+              <li>Nach welcher Zeit ist die Hälfte ins Wasser abgeflossen?
+                ($\operatorname{erf}(0{,}477) = 0{,}500$)</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Spiegele die Quelle an $x = 0$ mit umgekehrtem Vorzeichen. Für (b) integriere beide Kerne über $x \gt 0$; das ergibt Fehlerfunktionen.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$G = K(x - \xi, t) - K(x + \xi, t)$ mit
+                  $K(y, t) = \mathrm e^{-y^2/4Dt}/\sqrt{4\pi Dt}$. Bei $x = 0$ sind
+                  beide Summanden gleich ($K$ ist gerade), also $G = 0$. Jeder
+                  Summand löst die Wärmeleitungsgleichung, und für $t \to 0$ bleibt
+                  in $x \gt 0$ nur $\delta(x - \xi)$.</li>
+                <li>$\int_0^\infty K(x - \xi, t)\,\mathrm dx = \frac12\bigl(1 + \operatorname{erf}\frac{\xi}{\sqrt{4Dt}}\bigr)$
+                  und $\int_0^\infty K(x + \xi, t)\,\mathrm dx = \frac12\bigl(1 - \operatorname{erf}\frac{\xi}{\sqrt{4Dt}}\bigr)$.
+                  Die Differenz ist $\operatorname{erf}(\xi/\sqrt{4Dt})$.</li>
+                <li>$\xi/\sqrt{4Dt} = 0{,}477$, also
+                  $$ \begin{aligned} t &= \frac{\xi^2}{4D\cdot 0{,}477^2} \\ &= \frac{(0{,}010\,\mathrm m)^2}{4\cdot 1{,}2\cdot 10^{-5}\,\mathrm{m^2/s}\cdot 0{,}2275} = 9{,}2\,\mathrm s . \end{aligned} $$
+                  Die Spiegelquelle ist ein „Wärmeloch“: Sie beschreibt genau die
+                  Wärme, die über den Rand abfließt.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

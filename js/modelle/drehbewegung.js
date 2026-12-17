@@ -216,7 +216,7 @@
       teil.status.textContent = q < 1.02
         ? "Arme ausgestreckt: großes Trägheitsmoment, langsame Drehung. Zieh die Hanteln zur Achse heran."
         : "Das Trägheitsmoment ist auf " + zahl(100 / q, 0) + " % gesunken, also dreht sich die Person " +
-          zahl(q, 1) + "-mal so schnell – der Drehimpuls bleibt gleich. Die Rotationsenergie ist ebenfalls " +
+          zahl(q, 1) + "-mal so schnell, der Drehimpuls bleibt gleich. Die Rotationsenergie ist ebenfalls " +
           zahl(q, 1) + "-mal so groß: Die zusätzliche Energie stammt aus der Arbeit der Armmuskeln.";
     }
     zeichne();

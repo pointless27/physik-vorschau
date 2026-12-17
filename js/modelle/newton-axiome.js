@@ -113,12 +113,12 @@
       werte.v.textContent = zahl(geschw(z.t), 1) + " m/s";
       werte.s.textContent = zahl(ort(z.t), 1) + " m";
       if (z.F === 0 || z.dauer === 0) {
-        teil.status.textContent = "Ohne Kraft bleibt die Kiste einfach liegen – ihr Bewegungszustand ändert sich nicht.";
+        teil.status.textContent = "Ohne Kraft bleibt die Kiste einfach liegen. Ihr Bewegungszustand ändert sich nicht.";
       } else if (z.t < z.dauer) {
         teil.status.textContent = "Die Kraft von " + z.F + " N beschleunigt die " + z.m + "-kg-Kiste mit a = F/m = " +
           zahl(beschl(), 2) + " m/s²: Jede Sekunde wird sie um " + zahl(beschl(), 2) + " m/s schneller.";
       } else {
-        teil.status.textContent = "Niemand schiebt mehr – und die Kiste gleitet trotzdem mit konstant " +
+        teil.status.textContent = "Niemand schiebt mehr, und die Kiste gleitet trotzdem mit konstant " +
           zahl(geschw(z.t), 1) + " m/s weiter. Ohne Kraft ändert sich die Geschwindigkeit nicht.";
       }
     }
@@ -131,7 +131,7 @@
      a_A = F/m_A, a_B = F/m_B. Der Schwerpunkt bleibt in Ruhe.
      ======================================================================= */
   function skateboard(fig) {
-    var D = 8, LUECKE = 1;                             // Startabstand und Abstand am Ende (m)
+    var D = 7, LUECKE = 1;                             // Startabstand und Abstand am Ende (m)
     var z = { mA: 60, mB: 80, F: 40, wer: "A", f: 0.6 };
     var teil = geruest(fig);
 
@@ -165,7 +165,7 @@
         s("circle", { "class": "rad", cx: p[0] + 0.15 * gr, cy: yBrett + 2.5, r: 2.8 }, f.svg);
         var zieht = z.wer === "beide" || z.wer === p[3];
         p.push(maennchen(f.svg, p[0], yBrett - 4, gr, p[2], zieht ? 0.6 : 0.55).hand);
-        txt(f.svg, p[0], yBrett - 4 - gr - 6, p[3] + ": " + p[1] + " kg" + (zieht ? " – zieht" : ""), "klein", "middle");
+        txt(f.svg, p[0], yBrett - 4 - gr - 6, p[3] + ": " + p[1] + " kg" + (zieht ? " (zieht)" : ""), "klein", "middle");
       });
       /* Seil zwischen den Händen */
       s("line", { "class": "kurve duenn", x1: pa + 0.26 * gr, y1: yBrett - 4 - 0.58 * gr, x2: pb - 0.26 * gr, y2: yBrett - 4 - 0.58 * gr }, f.svg);
@@ -216,7 +216,7 @@
     });
 
     var werte = werteLeiste(teil.bedienung, [
-      ["aA", "Beschleunigung A"], ["aB", "Beschleunigung B"], ["treff", "Treffpunkt (ab Start A)"]
+      ["aA", "Beschleunigung A"], ["aB", "Beschleunigung B"], ["treff", "Schwerpunkt (ab Start A)"]
     ]);
 
     function zeichne() {
@@ -232,7 +232,7 @@
       var wer = z.wer === "beide" ? "Beide ziehen" : z.wer + " zieht";
       var leichter = z.mA === z.mB ? "Bei gleichen Massen treffen sie sich genau in der Mitte."
         : (z.mA < z.mB ? "A" : "B") + " ist leichter und wird deshalb stärker beschleunigt.";
-      teil.status.textContent = wer + " – und trotzdem passiert genau dasselbe: Das Seil zieht beide mit " +
+      teil.status.textContent = wer + ", und trotzdem passiert genau dasselbe: Das Seil zieht beide mit " +
         z.F + " N zueinander. " + leichter;
     }
     zeichne();

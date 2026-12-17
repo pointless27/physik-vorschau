@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Die Wärmeleitungsgleichung</title>
+  <meta name="description" content="Die Wärmeleitungsgleichung als partielle Differentialgleichung: Wärmeleitungskern, Glättung, unendliche Ausbreitungsgeschwindigkeit, Maximumprinzip, Eindeutigkeit, Fourierreihe im Stab, Temperaturwelle im Boden und numerische Stabilität, mit Kochlöffel, Weinkeller und kalten Metallgriffen.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/pdgl-waerme.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "u": "Temperatur bzw. Dichte (Lösung der Wärmeleitungsgleichung)",
+    "t": "Zeit",
+    "x": "Ort",
+    "y": "Integrationsvariable (Ort)",
+    "z": "Tiefe unter der Oberfläche",
+    "D": "Temperaturleitfähigkeit bzw. Diffusionskonstante",
+    "u_0": "Anfangsprofil",
+    "f": "Quellterm (Wärmezufuhr pro Zeit, umgerechnet in Temperatur)",
+    "η": "Ähnlichkeitsvariable x/√(Dt)",
+    "v": "Profilfunktion im Ähnlichkeitsansatz",
+    "λ": "Wärmeleitfähigkeit bzw. Streckfaktor",
+    "ρ": "Dichte",
+    "c": "spezifische Wärmekapazität",
+    "j": "Wärmestromdichte",
+    "n": "Raumdimension bzw. Nummer der Mode bzw. des Zeitschritts",
+    "L": "Länge des Stabs",
+    "b_n": "Fourierkoeffizient der n-ten Mode",
+    "τ_n": "Abklingzeit der n-ten Mode",
+    "k": "Wellenzahl",
+    "A": "Amplitude der Temperaturschwankung an der Oberfläche",
+    "ω": "Kreisfrequenz der Temperaturschwankung",
+    "δ": "Eindringtiefe",
+    "κ": "komplexe Abklingkonstante",
+    "T": "Endzeit bzw. Temperatur",
+    "E": "quadratisches Mittel der Lösung (Energie-Integral)",
+    "ε": "kleine positive Zahl",
+    "s": "Zeitpunkt, zu dem die Quelle wirkt",
+    "h": "Gitterabstand Δx",
+    "r": "Gitterzahl DΔt/h²",
+    "ξ": "Verstärkungsfaktor eines Zeitschritts",
+    "e": "Eulersche Zahl bzw. Wärmeeindringkoeffizient",
+    "π": "Kreiszahl",
+    "i": "imaginäre Einheit bzw. Nummer des Gitterpunkts",
+    "Q": "Zylinder (0, L) × (0, T] im x-t-Diagramm",
+    "B": "magnetische Flussdichte",
+    "μ": "Permeabilität",
+    "σ": "elektrische Leitfähigkeit",
+    "C": "Normierungskonstante",
+    "N": "Zahl der Gitterpunkte",
+    "O": "Landau-Symbol: wächst höchstens wie",
+    "X": "Ortsanteil im Produktansatz",
+    "g": "Zeitanteil im Produktansatz",
+    "q": "Abkürzung sin²(kh/2)",
+    "w": "Differenz zweier Lösungen",
+    "α": "beliebiger Winkel",
+    "τ_1": "Abklingzeit der langsamsten Mode"
+  }
+  </script>
+</head>
+<body data-thema="pdgl-waerme">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Die Wärmeleitungsgleichung</h1>
+        <p class="untertitel">Ein Löffel im heißen Tee, Tinte im Wasser, der
+          Sommer, der erst im Herbst im Keller ankommt: Die Wärmeleitungsgleichung
+          beschreibt, wie Unterschiede sich ausgleichen. Sie glättet alles, und
+          sie lässt sich nicht rückwärts laufen.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>In einem guten Weinkeller ist es das ganze Jahr über fast gleich
+            kühl, obwohl oben im Garten Sommer und Winter wechseln. Noch
+            seltsamer: Ein paar Meter tief ist es im Herbst am wärmsten und im
+            Frühling am kältesten. Um das zu verstehen, braucht man die
+            Temperatur $u(z, t)$ in jeder Tiefe $z$ zu jeder Zeit $t$, und eine
+            Gleichung, die sagt, wie Wärme durch den Boden kriecht. Das ist die
+            Wärmeleitungsgleichung, die einfachste und gutmütigste unter den
+            großen partiellen Differentialgleichungen.</p>
+
+          <h2 id="ausgleich">Ausgleich durch Krümmung</h2>
+
+          <p>Wärme fließt vom Warmen zum Kalten, und zwar umso stärker, je
+            steiler das Temperaturgefälle ist. Ein dünnes Stück Material wird
+            wärmer, wenn von beiden Seiten zusammen mehr hineinfließt als
+            hinaus. Das passiert genau dann, wenn seine Nachbarn im Mittel
+            wärmer sind als es selbst, wenn das Profil dort also nach oben
+            gekrümmt ist. Eine kalte Delle füllt sich auf, ein warmer Buckel
+            sinkt ein. Wie schnell das geht, sagt eine einzige Materialzahl, die
+            Temperaturleitfähigkeit $D$. Bei Kupfer ist sie tausendmal größer als
+            bei Holz.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \frac{\partial u}{\partial t} = D\,\frac{\partial^2 u}{\partial x^2} $$
+              <p><strong>Wärmeleitungsgleichung.</strong> Die Temperatur steigt,
+                wo das Profil nach oben gekrümmt ist. Dieselbe Gleichung
+                beschreibt die Diffusion von Teilchen.</p>
+            </div>
+          </div>
+
+          <h2 id="glaetten">Scharfe Kanten verschwinden zuerst</h2>
+
+          <p>Ein Profil mit feinen Zacken hat starke Krümmungen auf engem Raum,
+            ein breiter Buckel nur sanfte. Deshalb verschwinden die Zacken fast
+            sofort, während der Buckel lange braucht. Genauer: Eine Welligkeit
+            mit halber Wellenlänge ist viermal so schnell weg. Die Zeit, in der
+            sich Unterschiede auf einer Strecke $L$ ausgleichen, wächst mit
+            $L^2$. Darum ist ein dünnes Blech in Sekunden durchgewärmt und ein
+            dicker Braten erst nach Stunden. Im Modell kannst du verfolgen, wie
+            schnell feine Strukturen verschwinden und wie gemächlich danach der
+            Rest folgt.</p>
+
+          <figure class="interaktiv" data-modell="waermeglaettung">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Ein Stab der Länge $L$, die blaue Kurve ist das
+              Temperaturprofil zur gewählten Zeit, die gestrichelte das Profil zu
+              Beginn. Die Zeit wird in Einheiten von $L^2/D$ gemessen; der Regler
+              läuft am Anfang langsam, damit du die ersten Augenblicke siehst.
+              Wähle einen Anfangszustand und schiebe die Zeit.</figcaption>
+          </figure>
+
+          <h2 id="punkt">Ein heißer Punkt zerfließt</h2>
+
+          <p>Was geschieht mit einem einzelnen heißen Punkt in einem langen
+            Stab? Er zerfließt zu einer Glockenkurve, die immer breiter und
+            flacher wird, wobei die Fläche darunter (die Wärmemenge) gleich
+            bleibt (Abb. 1). Die Breite wächst mit der Wurzel der Zeit: Für die
+            doppelte Breite braucht es die vierfache Zeit. Das ist dasselbe
+            Gesetz wie beim Zufallsweg eines Teilchens, und das ist kein Zufall:
+            Wärme ist ungeordnete Bewegung, und Diffusion ist das Mittel über
+            viele Zufallswege. Aus Glockenkurven dieser Art lässt sich jedes
+            Anfangsprofil zusammensetzen, weil die Gleichung linear ist.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 250" role="img" aria-label="Drei Glockenkurven um denselben Mittelpunkt: zur Zeit t schmal und hoch, zur Zeit 4t doppelt so breit und halb so hoch, zur Zeit 16t viermal so breit und ein Viertel so hoch. Die Flächen unter den Kurven sind gleich.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="achse" x1="20" y1="205" x2="505" y2="205" marker-end="url(#pfeil-abb1)"/>
+<line class="achse" x1="260" y1="205" x2="260" y2="15" marker-end="url(#pfeil-abb1)"/>
+<text class="klein" x="500" y="223" text-anchor="end">x</text>
+<text class="klein" x="268" y="24">u</text>
+<text class="klein" x="260" y="223" text-anchor="middle">0</text>
+<polyline class="kurve blau" fill="none" points="22.3,205 56.4,204.9 76.2,204.5 91.3,203.7 105.5,202.1 117.4,199.7 126.9,196.7 136.4,192.4 142.8,188.6 146.7,185.9 153.1,180.7 162.6,171.2 171.3,160.5 180.8,146.6 193.5,125 214.8,84.8 221.2,73.4 227.5,62.9 234.6,52.6 241,45.1 244.9,41.4 248.1,39 252.1,36.8 254.5,35.9 259.2,35 263.2,35.3 265.5,35.9 267.9,36.8 271.9,39 275.1,41.4 279,45.1 285.4,52.6 292.5,62.9 298.8,73.4 305.2,84.8 326.5,125 339.2,146.6 348.7,160.5 357.4,171.2 366.9,180.7 373.3,185.9 377.2,188.6 383.6,192.4 393.1,196.7 402.6,199.7 414.5,202.1 428.7,203.7 443.8,204.5 463.6,204.9 497.7,205"/>
+<polyline class="kurve blau" fill="none" points="22.3,197.3 39,194.4 50.9,191.8 71.5,186.3 89.7,180.3 107.1,173.6 121.4,167.5 183.9,138.5 196.6,133.3 210.1,128.5 218,126.1 233.9,122.4 245.7,120.7 256.8,120 271.1,120.4 281.4,121.6 292.5,123.7 302,126.1 309.9,128.5 323.4,133.3 336.1,138.5 398.6,167.5 412.9,173.6 430.3,180.3 448.5,186.3 469.1,191.8 481,194.4 497.7,197.3"/>
+<polyline class="kurve kupfer" fill="none" points="22.3,181.7 94.4,173.2 128.5,169.6 154.6,167.2 180.8,165.2 203,163.9 225.1,163 249.7,162.5 278.2,162.6 303.6,163.3 328.1,164.5 358.2,166.6 384.4,168.9 413.7,171.9 497.7,181.7"/>
+<text class="klein blau halo" x="319.7" y="94.9">t</text>
+<text class="klein blau halo" x="377.2" y="148.7">4t</text>
+<text class="klein kupfer halo" x="457.7" y="170.2">16t</text>
+<text class="klein" x="110" y="60" text-anchor="middle">Breite wächst wie √t</text>
+<text class="klein" x="110" y="76" text-anchor="middle">Höhe fällt wie 1/√t</text>
+</svg>
+<figcaption>Abb. 1: Wärme, die zur Zeit null in einem Punkt
+              konzentriert war, zu drei späteren Zeiten. Bei vierfacher Zeit ist
+              die Glocke doppelt so breit und halb so hoch; die Fläche darunter
+              bleibt gleich.</figcaption>
+          </figure>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \Phi(x, t) = \frac{1}{\sqrt{4\pi D t}}\,\mathrm e^{-x^2/(4Dt)} $$
+              <p><strong>Wärmeleitungskern.</strong> So verteilt sich eine
+                Einheit Wärme, die anfangs in einem Punkt saß. Ihre Breite wächst
+                wie $\sqrt{Dt}$.</p>
+            </div>
+          </div>
+
+          <h2 id="unendlich">Sofort überall, aber kaum zu merken</h2>
+
+          <p>Die Glockenkurve hat eine merkwürdige Eigenschaft: Schon einen
+            Augenblick nach dem Start ist sie überall größer als null, auch einen
+            Kilometer entfernt. Mathematisch breitet sich Wärme also unendlich
+            schnell aus, ganz anders als bei der
+            <a href="pdgl-wellen.html#lichtkegel">Wellengleichung</a>, wo
+            nichts schneller als $c$ ist. Physikalisch ist der Effekt in der
+            Ferne aber so winzig, dass ihn niemand misst. Die Gleichung ist ein
+            Mittel über viele Teilchen und gilt erst auf Strecken, die groß
+            gegen deren freie Weglänge sind.</p>
+
+          <h2 id="vergesslich">Glatt, vergesslich und nicht umkehrbar</h2>
+
+          <p>Die Gleichung erzeugt nie ein neues Maximum: Die heißeste Stelle im
+            Stab war entweder schon zu Beginn so heiß oder sie liegt an einem
+            Rand, der so heiß gehalten wird. Dieses
+            <strong>Maximumprinzip</strong> passt zur Erfahrung, dass Wärme
+            nicht von selbst zum Wärmeren fließt. Gleichzeitig vergisst die
+            Lösung Einzelheiten: Zwei verschiedene Anfangsprofile mit gleicher
+            grober Form sind nach kurzer Zeit kaum noch zu unterscheiden.
+            Deshalb kann man nicht zurückrechnen, wie ein Profil vor einer Stunde
+            aussah. Ein kleiner Messfehler in feinen Zacken würde beim
+            Rückwärtsrechnen riesig aufgeblasen. Die Gleichung hat eine
+            Zeitrichtung, so wie der zweite Hauptsatz.</p>
+
+          <h2 id="boden">Temperaturwellen im Boden</h2>
+
+          <p>Zurück zum Keller. An der Oberfläche schwankt die Temperatur mit
+            dem Jahr. In die Tiefe dringt diese Schwankung als gedämpfte Welle
+            ein: Sie wird mit jedem Meter schwächer und kommt immer später an.
+            Die typische Tiefe, auf der sie auf etwa ein Drittel abfällt, heißt
+            <strong>Eindringtiefe</strong>. Sie hängt von der Periode ab: Die
+            schnelle Schwankung zwischen Tag und Nacht reicht nur ein paar
+            Zentimeter tief, die langsame des Jahres einige Meter. Im Weinkeller
+            ist die Jahresschwankung zu einem kleinen Rest zusammengeschmolzen,
+            der um Monate verspätet ankommt.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \delta = \sqrt{\frac{2D}{\omega}} $$
+              <p><strong>Eindringtiefe.</strong> Bis zu dieser Tiefe dringt eine
+                Schwankung mit der Kreisfrequenz $\omega$ merklich ein. Eine
+                hundertmal langsamere Schwankung reicht zehnmal tiefer.</p>
+            </div>
+          </div>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Wärme und Diffusion:</strong> Fourier-Gesetz und
+                Fick-Gesetz führen auf dieselbe Gleichung
+                (<a href="../thermodynamik/transportphaenomene.html">Diffusion
+                und Wärmeleitung</a>).</li>
+              <li><strong>Wärmeleitung im Kristall:</strong> Woher die
+                Temperaturleitfähigkeit eines Festkörpers kommt
+                (<a href="../festkoerper/anharmonisch.html#waermeleitung">Wärmeleitung
+                durch Phononen</a>).</li>
+              <li><strong>Quantenmechanik:</strong> Die Schrödingergleichung
+                eines freien Teilchens hat dieselbe Form mit einer imaginären
+                Konstante; darum zerfließen Wellenpakete
+                (<a href="../quantenphysik/schroedingergleichung.html">Schrödingergleichung</a>).</li>
+              <li><strong>Magnetfelder in Metallen:</strong> Ein Wechselfeld dringt
+                nach derselben Formel nur bis zur Skintiefe in einen Leiter ein
+                (<a href="../optik/dispersion.html#metalle">Dispersion in
+                Metallen</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <ul>
+              <li>Bei der Wärmeleitung bestimmt die Krümmung des Profils, wie
+                schnell sich die Temperatur ändert. Man braucht nur das
+                Anfangsprofil und die Randbedingungen.</li>
+              <li>Feine Strukturen verschwinden schnell; die Ausgleichszeit wächst
+                mit dem Quadrat der Länge.</li>
+              <li>Ein heißer Punkt zerfließt zu einer Glocke, deren Breite mit
+                $\sqrt{t}$ wächst.</li>
+              <li>Es entsteht kein neues Maximum, und rückwärts in der Zeit lässt
+                sich die Gleichung praktisch nicht lösen.</li>
+              <li>Periodische Schwankungen dringen als gedämpfte, verspätete
+                Welle ein, langsame tiefer als schnelle.</li>
+            </ul>
+          </div>
+
+          <div class="verstaendnis">
+            <span class="titel">Verständnisfragen</span>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
+            <details class="frage">
+              <summary>Ein Stab hat ein Temperaturprofil mit einem breiten Buckel und feinen Zacken darauf. Verschwinden Buckel und Zacken gleich schnell?</summary>
+              <p>Nein. Die Änderung der Temperatur ist proportional zur Krümmung, und feine Zacken sind auf engem Raum stark gekrümmt. Eine Welligkeit mit der halben Wellenlänge klingt viermal so schnell ab. Die Zacken sind deshalb nach kurzer Zeit verschwunden, während der Buckel noch lange langsam einsinkt.</p>
+            </details>
+            <details class="frage">
+              <summary>In einem Stab mit kalten Enden ist zu Beginn die Mitte 80 °C heiß. Kann es irgendwo im Stab später einmal heißer als 80 °C werden?</summary>
+              <p>Nein. Nach dem Maximumprinzip liegt der höchste Wert immer am Anfang oder an einem Rand. Eine Stelle wird nur wärmer, wenn ihre Nachbarn im Mittel wärmer sind, und an der heißesten Stelle ist das nie der Fall. Anders wäre es nur mit einer Wärmequelle im Stab.</p>
+            </details>
+            <details class="frage">
+              <summary>Warum dringt die Kälte einer Frostnacht nur wenige Zentimeter in den Boden ein, ein kalter Winter aber über einen Meter?</summary>
+              <p>Die Eindringtiefe wächst mit der Wurzel der Periode. Eine Nacht ist zu kurz, als dass die Wärme weit kriechen könnte, bevor die Schwankung sich wieder umkehrt. Ein Winter dauert rund hundertmal länger und reicht deshalb etwa zehnmal tiefer.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="herleitung">Die Gleichung aus Energieerhaltung</h2>
+
+          <p>In einem Körper mit Dichte $\rho$ und spezifischer Wärmekapazität
+            $c$ steckt pro Volumen die Wärmeenergie $\rho c\,u$. Sie ändert sich
+            nur durch Wärmestrom und Quellen: $\rho c\,u_t = -\nabla\cdot\vec j +
+            \rho c\,f$. Das Fourier-Gesetz $\vec j = -\lambda\nabla u$ sagt, dass
+            Wärme dem Gefälle folgt. Bei konstanten Materialwerten ergibt das die
+            Wärmeleitungsgleichung mit der Temperaturleitfähigkeit
+            $D = \lambda/(\rho c)$ in $\mathrm{m^2/s}$. Bei Teilchen führen
+            Kontinuitätsgleichung und Fick-Gesetz auf dieselbe Form (Herleitung
+            bei <a href="../thermodynamik/transportphaenomene.html">Diffusion und
+            Wärmeleitung</a>).</p>
+
+          <div class="merkkasten">
+            <span class="titel">Wärmeleitungsgleichung</span>
+            $$ \frac{\partial u}{\partial t} = D\,\Delta u + f(\vec x, t), \qquad D = \frac{\lambda}{\rho c} \gt 0 $$
+            <p>Sie ist linear, von erster Ordnung in der Zeit und von zweiter
+              Ordnung im Ort, also parabolisch. Zu ihr gehören ein Anfangsprofil
+              $u(\vec x, 0) = u_0(\vec x)$ und auf einem beschränkten Gebiet
+              Randbedingungen
+              (<a href="pdgl-grundlagen.html#randbedingungen">Dirichlet, Neumann
+              oder Robin</a>).</p>
+          </div>
+
+          <p>Eine erste Beobachtung bestimmt alles Weitere: Löst $u(x, t)$ die
+            Gleichung ohne Quelle, dann auch $u(\lambda x, \lambda^2 t)$ für jedes
+            $\lambda \gt 0$. Ort und Zeit gehören also in der Kombination
+            $x^2/(Dt)$ zusammen. Daraus folgt ohne Rechnung, dass
+            Ausgleichszeiten wie $L^2/D$ wachsen.</p>
+
+          <h2 id="kern">Der Wärmeleitungskern</h2>
+
+          <p>Gesucht ist die Lösung auf der ganzen Geraden, die zur Zeit null
+            eine Einheit Wärme im Ursprung konzentriert. Die Skalierung legt
+            einen Ähnlichkeitsansatz nahe; der Vorfaktor sorgt dafür, dass das
+            Integral über $x$ zeitlich konstant bleiben kann.</p>
+
+          <ol class="herleitung">
+            <li>Ansatz mit der Ähnlichkeitsvariablen $\eta = x/\sqrt{Dt}$:
+              $$ u(x, t) = \frac{1}{\sqrt{Dt}}\,v(\eta) . $$</li>
+            <li>Ableiten mit $\partial_t\eta = -\eta/(2t)$ und
+              $\partial_x\eta = 1/\sqrt{Dt}$:
+              $$ \begin{gathered} u_t = -\frac{1}{2t\sqrt{Dt}}\bigl(v + \eta v'\bigr), \\ D\,u_{xx} = \frac{1}{t\sqrt{Dt}}\,v'' . \end{gathered} $$</li>
+            <li>Gleichsetzen; der gemeinsame Faktor fällt heraus, und links steht
+              eine Ableitung:
+              $$ v'' + \tfrac12\bigl(\eta v\bigr)' = 0 \quad\Longrightarrow\quad v' + \tfrac12\eta v = \text{const} . $$</li>
+            <li>Weil $v$ und $v'$ für $|\eta| \to \infty$ verschwinden sollen, ist
+              die Konstante null. Trennung der Variablen gibt
+              $$ v(\eta) = C\,\mathrm e^{-\eta^2/4} . $$</li>
+            <li>Normierung mit dem Gauß-Integral
+              $\int\mathrm e^{-\eta^2/4}\,\mathrm d\eta = \sqrt{4\pi}$ verlangt
+              $C = 1/\sqrt{4\pi}$.</li>
+          </ol>
+
+          <div class="merkkasten">
+            <span class="titel">Wärmeleitungskern und Anfangswertproblem</span>
+            $$ \Phi(\vec x, t) = \frac{1}{(4\pi D t)^{n/2}}\,\mathrm e^{-|\vec x|^2/(4Dt)}, \qquad t \gt 0 $$
+            <p>in $n$ Dimensionen (Produkt der eindimensionalen Kerne). Es gilt
+              $\int\Phi\,\mathrm d^n x = 1$, und für $t \to 0$ strebt $\Phi$
+              gegen die Deltafunktion. Für jedes beschränkte, stetige
+              Anfangsprofil $u_0$ löst die Faltung</p>
+            $$ u(\vec x, t) = \int_{\mathbb R^n}\Phi(\vec x - \vec y, t)\,u_0(\vec y)\,\mathrm d^n y $$
+            <p>die Gleichung ohne Quelle für $t \gt 0$ und strebt für
+              $t \to 0$ gegen $u_0$.</p>
+          </div>
+
+          <p>Das Ergebnis ist ein gewichteter Mittelwert des Anfangsprofils mit
+            einer Glocke der Breite $\sqrt{2Dt}$ als Gewicht (ohne Ähnlichkeitsansatz
+            folgt der Kern auch aus der
+            <a href="fourier-methode.html#waerme">Fouriertransformation</a>). Drei Folgerungen
+            liest man direkt ab. Erstens ist $u$ für $t \gt 0$ beliebig oft
+            differenzierbar, auch wenn $u_0$ Sprünge hat: Alle Ableitungen fallen
+            auf den glatten Kern. Zweitens ist $u(\vec x, t) \gt 0$ überall,
+            sobald $u_0 \ge 0$ irgendwo positiv ist, die Ausbreitung geschieht
+            also unendlich schnell. Drittens liegt $u$ zwischen dem kleinsten und
+            dem größten Wert von $u_0$.</p>
+
+          <p>Ein wichtiges Beispiel ist der Sprung: Links ist es warm
+            ($u_0 = 1$), rechts kalt ($u_0 = 0$). Das Integral über den Kern
+            lässt sich durch die Fehlerfunktion
+            $\operatorname{erf}(s) = \frac{2}{\sqrt\pi}\int_0^s\mathrm e^{-y^2}\,\mathrm dy$
+            ausdrücken:</p>
+          $$ u(x, t) = \tfrac12\operatorname{erfc}\!\left(\frac{x}{2\sqrt{Dt}}\right), \qquad \operatorname{erfc} = 1 - \operatorname{erf} . $$
+          <p>An der Grenzfläche $x = 0$ stellt sich sofort der Mittelwert
+            $\tfrac12$ ein und bleibt dort. Wird das Ende eines langen Stabs bei
+            $x = 0$ auf der Temperatur $1$ gehalten, ist
+            $u = \operatorname{erfc}\bigl(x/(2\sqrt{Dt})\bigr)$ die Lösung auf der
+            Halbgeraden: Die Warmfront kriecht wie $\sqrt t$ voran
+            (Beispiel 2).</p>
+
+          <div class="alltag">
+            <span class="titel">Physik: Brownsche Bewegung</span>
+            <p>Ein Teilchen, das zufällige Stöße erhält, hat nach der Zeit $t$
+              eine Ortsverteilung, die genau $\Phi$ ist. Ihr zweites Moment ist
+              $\langle x^2\rangle = \int x^2\Phi\,\mathrm dx = 2Dt$. Einstein
+              hat 1905 daraus abgeleitet, wie sich aus der Zitterbewegung
+              kleiner Teilchen in einer Flüssigkeit die Avogadro-Zahl bestimmen
+              lässt; Jean Perrin hat das wenige Jahre später gemessen
+              (<a href="../thermodynamik/transportphaenomene.html">Diffusion und
+              Wärmeleitung</a>).</p>
+          </div>
+
+          <h2 id="maximum">Maximumprinzip und Eindeutigkeit</h2>
+
+          <p>Betrachte einen Stab $0 \le x \le L$ über die Zeit $0 \le t \le T$.
+            Im $x$-$t$-Diagramm ist das ein Rechteck $Q$. Sein
+            <em>parabolischer Rand</em> besteht aus der Unterkante ($t = 0$) und
+            den beiden Seiten ($x = 0$ und $x = L$), also aus allen Stellen, an
+            denen Anfangs- oder Randwerte vorgegeben sind. Die Oberkante gehört
+            nicht dazu.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (schwaches Maximumprinzip)</span>
+            <p>Ist $u$ auf $\bar Q$ stetig, im Inneren einmal nach $t$ und
+              zweimal nach $x$ stetig differenzierbar und gilt
+              $u_t = D u_{xx}$, so nimmt $u$ sein Maximum und sein Minimum über
+              $\bar Q$ auf dem parabolischen Rand an.</p>
+          </div>
+
+          <p><strong>Beweisidee.</strong> Für $\varepsilon \gt 0$ sei
+            $v = u + \varepsilon x^2$. Dann gilt
+            $v_t - D v_{xx} = -2D\varepsilon \lt 0$. Hätte $v$ ein Maximum im
+            Inneren oder auf der Oberkante, wäre dort $v_t \ge 0$ (an der
+            Oberkante kann $v$ nur von unten kommen) und $v_{xx} \le 0$, also
+            $v_t - D v_{xx} \ge 0$, ein Widerspruch. Also liegt das Maximum von
+            $v$ auf dem parabolischen Rand, und
+            $\max u \le \max v \le \max_\text{Rand} u + \varepsilon L^2$. Mit
+            $\varepsilon \to 0$ folgt die Behauptung; für das Minimum betrachtet
+            man $-u$.</p>
+
+          <p>Daraus folgen Eindeutigkeit und stetige Abhängigkeit auf einen
+            Schlag: Sind $u_1$, $u_2$ zwei Lösungen, so löst $w = u_1 - u_2$
+            ebenfalls die Gleichung, und</p>
+          $$ \max_{\bar Q}|u_1 - u_2| \le \max_\text{par. Rand}|u_1 - u_2| . $$
+          <p>Gleiche Daten geben dieselbe Lösung, und kleine Änderungen der Daten
+            ändern die Lösung nur wenig. Das Anfangsrandwertproblem ist
+            <a href="pdgl-grundlagen.html#gut-gestellt">gut gestellt</a>. Einen
+            zweiten Weg bietet die Energiemethode: Für
+            $E(t) = \tfrac12\int_0^L u^2\,\mathrm dx$ gilt bei Dirichlet- oder
+            Neumann-Rand nach partieller Integration
+            $E'(t) = -D\int_0^L u_x^2\,\mathrm dx \le 0$ (Aufgabe 3).</p>
+
+          <h2 id="stab">Der endliche Stab: Moden, die abklingen</h2>
+
+          <p>Für einen Stab mit kalten Enden, $u(0, t) = u(L, t) = 0$, liefert
+            der Produktansatz $u = X(x)\,g(t)$ die Lösungen
+            $\sin(n\pi x/L)\,\mathrm e^{-t/\tau_n}$ (<a href="separation.html#produktansatz">Separation
+            der Variablen</a>). Jedes Anfangsprofil wird in eine Sinusreihe
+            zerlegt, und jede Mode klingt für sich ab:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Wärmeleitung im Stab mit kalten Enden</span>
+            $$ \begin{aligned} u(x, t) &= \sum_{n=1}^\infty b_n\,\sin\frac{n\pi x}{L}\;\mathrm e^{-t/\tau_n}, \\ \tau_n &= \frac{L^2}{n^2\pi^2 D}, \\ b_n &= \frac{2}{L}\int_0^L u_0(x)\sin\frac{n\pi x}{L}\,\mathrm dx . \end{aligned} $$
+            <p>Die $n$-te Mode klingt $n^2$-mal schneller ab als die erste.
+              Nach einigen $\tau_1$ ist nur noch ein flacher Sinusbogen
+              übrig.</p>
+          </div>
+
+          <p>Hier sieht man die Glättung ganz konkret: Hohe Moden (feine Zacken)
+            sterben schnell, weil $\tau_n \propto 1/n^2$. Sind die Enden isoliert
+            ($u_x = 0$), treten Kosinus-Moden an die Stelle der Sinus-Moden; die
+            Mode $n = 0$ klingt nicht ab, und das Profil strebt gegen den
+            Mittelwert des Anfangsprofils, weil keine Wärme entweicht. Werden die
+            Enden auf festen, verschiedenen Temperaturen gehalten, zieht man die
+            zeitunabhängige Lösung ab, hier die Gerade zwischen beiden
+            Randwerten. Allgemein ist der Endzustand eine Lösung von
+            $\Delta u = 0$ (<a href="pdgl-laplace.html">Laplace-Gleichung</a>).</p>
+
+          <h2 id="rueckwaerts">Rückwärts in der Zeit: schlecht gestellt</h2>
+
+          <p>Die Lösungen $\sin(kx)\,\mathrm e^{-Dk^2t}$ zeigen auch, warum man
+            nicht zurückrechnen kann. Kennt man das Profil zur Zeit $T$ nur bis
+            auf einen kleinen Fehler $\varepsilon\sin(kx)$, so gehört dazu zur
+            Zeit null der Fehler $\varepsilon\,\mathrm e^{Dk^2T}\sin(kx)$. Für
+            große $k$ wird er beliebig groß, so klein $\varepsilon$ auch ist.
+            Das Rückwärtsproblem hängt nicht stetig von den Daten ab; es ist im
+            Sinne von Hadamard
+            <a href="pdgl-grundlagen.html#gut-gestellt">schlecht gestellt</a>.
+            Praktisch rekonstruiert man frühere Profile nur, wenn man zusätzlich
+            weiß, dass sie glatt waren (Regularisierung).</p>
+
+          <h2 id="quelle">Mit Quelle: Duhamel</h2>
+
+          <p>Wird laufend Wärme erzeugt (Quellterm $f$), wirkt jeder kurze
+            Zeitabschnitt $[s, s + \mathrm ds]$ wie ein kleines Anfangsprofil
+            $f(\cdot, s)\,\mathrm ds$, das ab der Zeit $s$ zerfließt. Summiert über
+            alle $s$ ergibt das</p>
+          $$ \begin{aligned} u(\vec x, t) &= \int\Phi(\vec x - \vec y, t)\,u_0(\vec y)\,\mathrm d^n y \\ &\quad + \int_0^t\!\!\int\Phi(\vec x - \vec y, t - s)\,f(\vec y, s)\,\mathrm d^n y\,\mathrm ds . \end{aligned} $$
+          <p>Der Kern $\Phi(\vec x - \vec y, t - s)$ ist die Greensche Funktion
+            der Wärmeleitung: die Antwort auf einen Wärmeblitz am Ort $\vec y$
+            zur Zeit $s$ (<a href="greensche-funktion.html#waerme">Greensche
+            Funktionen</a>).</p>
+
+          <h2 id="temperaturwelle">Die Temperaturwelle im Boden</h2>
+
+          <p>Der Boden sei ein Halbraum $z \ge 0$, an der Oberfläche schwanke die
+            Temperatur um ihren Mittelwert: $u(0, t) = A\cos(\omega t)$. Gesucht
+            ist der eingeschwungene Zustand, der für $z \to \infty$ beschränkt
+            bleibt. Der komplexe Ansatz
+            $u = \operatorname{Re}\bigl[A\,\mathrm e^{\mathrm i\omega t - \kappa z}\bigr]$
+            führt auf $\mathrm i\omega = D\kappa^2$, also
+            $\kappa = \sqrt{\omega/(2D)}\,(1 + \mathrm i)$. Die Wurzel mit
+            positivem Realteil sorgt für das Abklingen.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Temperaturwelle</span>
+            $$ u(z, t) = A\,\mathrm e^{-z/\delta}\cos\!\left(\omega t - \frac{z}{\delta}\right), \qquad \delta = \sqrt{\frac{2D}{\omega}} $$
+            <p>Die Amplitude fällt auf jeder Strecke $\delta$ um den Faktor
+              $\mathrm e$, die Phase verschiebt sich um einen Radiant. In der
+              Tiefe $\pi\delta$ ist die Schwankung genau gegenphasig, aber nur
+              noch $\mathrm e^{-\pi} \approx 4\,\%$ so groß.</p>
+          </div>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 300" role="img" aria-label="Temperaturabweichung im Boden über der Tiefe bis 10 Meter, zu vier Zeitpunkten im Abstand eines Vierteljahres. Die Kurven schwingen zwischen zwei roten Hüllkurven, die nach unten exponentiell zusammenlaufen. Die Extremwerte wandern mit der Tiefe nach unten.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="achse" x1="50" y1="40" x2="470" y2="40" marker-end="url(#pfeil-abb2)"/>
+<line class="achse" x1="50" y1="40" x2="50" y2="290" marker-end="url(#pfeil-abb2)"/>
+<line class="hilfslinie" x1="260" y1="40" x2="260" y2="280"/>
+<text class="klein" x="58" y="286">z</text>
+<text class="klein" x="90" y="32" text-anchor="middle">−A</text>
+<text class="klein" x="430" y="32" text-anchor="middle">+A</text>
+<text class="klein" x="260" y="32" text-anchor="middle">0</text>
+<line class="achse" x1="46" y1="88" x2="54" y2="88"/>
+<text class="klein" x="42" y="92" text-anchor="end">2 m</text>
+<line class="achse" x1="46" y1="136" x2="54" y2="136"/>
+<text class="klein" x="42" y="140" text-anchor="end">4 m</text>
+<line class="achse" x1="46" y1="184" x2="54" y2="184"/>
+<text class="klein" x="42" y="188" text-anchor="end">6 m</text>
+<line class="achse" x1="46" y1="232" x2="54" y2="232"/>
+<text class="klein" x="42" y="236" text-anchor="end">8 m</text>
+<line class="hilfslinie" x1="56" y1="208.9" x2="460" y2="208.9"/>
+<text class="klein" x="460" y="202.9" text-anchor="end">πδ</text>
+<polyline class="kurve kupfer" fill="none" points="430,40 405.4,48.4 381.6,58 364,66.4 347,76 337.8,82 329.6,88 316.9,98.8 310.9,104.8 304.5,112 296.4,122.8 289.1,134.8 284.9,143.2 281.3,151.6 276.3,166 271.9,182.8 268.5,200.8 265.3,226 263.3,251.2 262,280"/>
+<polyline class="kurve kupfer" fill="none" points="90,40 114.6,48.4 138.4,58 156,66.4 173,76 182.2,82 190.4,88 203.1,98.8 209.1,104.8 215.5,112 223.6,122.8 230.9,134.8 235.1,143.2 238.7,151.6 243.7,166 248.1,182.8 251.5,200.8 254.7,226 256.7,251.2 258,280"/>
+<polyline class="kurve blau" fill="none" points="430,40 383,55.2 358.1,64 335.7,72.8 314.4,82.4 305.1,87.2 294,93.6 281.2,102.4 277.2,105.6 269.4,112.8 264.4,118.4 260.8,123.2 257.8,128 254.9,133.6 251.9,141.6 249.7,151.2 249,156.8 248.6,164 248.7,172.8 249.6,184.8 256.6,240 258.4,260 259.5,280"/>
+<polyline class="kurve blau" fill="none" points="260,40 273.9,44.8 285.3,49.6 294.4,54.4 301.6,59.2 307,64 310.3,68 312.2,71.2 313.8,75.2 314.4,77.6 314.8,83.2 314.4,87.2 313.7,90.4 310.8,98.4 307.6,104.8 303.4,112 287.8,136 278.4,152 273.6,161.6 270.8,168 265.4,183.2 262.7,193.6 261.1,201.6 258.6,221.6 257.9,233.6 257.6,247.2 258.1,280"/>
+<polyline class="kurve blau" fill="none" points="90,40 137,55.2 161.9,64 182.4,72 195.4,77.6 205.6,82.4 214.9,87.2 226,93.6 238.8,102.4 242.8,105.6 250.6,112.8 255.6,118.4 259.2,123.2 262.2,128 265.1,133.6 268.1,141.6 270.3,151.2 271,156.8 271.4,164 271.3,172.8 270.4,184.8 263.4,240 261.6,260 260.5,280"/>
+<polyline class="kurve blau" fill="none" points="260,40 246.1,44.8 234.7,49.6 225.6,54.4 218.4,59.2 213,64 209.7,68 207.8,71.2 206.2,75.2 205.6,77.6 205.2,83.2 205.6,87.2 206.3,90.4 209.2,98.4 212.4,104.8 216.6,112 232.2,136 241.6,152 246.4,161.6 249.2,168 254.6,183.2 257.3,193.6 258.9,201.6 261.4,221.6 262.1,233.6 262.4,247.2 261.9,280"/>
+<text class="klein blau halo" x="428" y="58">Juli</text>
+<text class="klein blau halo" x="92" y="58" text-anchor="end">Januar</text>
+<text class="klein blau halo" x="313" y="68">Oktober</text>
+<text class="klein blau halo" x="207" y="68" text-anchor="end">April</text>
+</svg>
+<figcaption>Abb. 2: Temperaturabweichung im Boden zu vier Zeitpunkten
+              des Jahres (blau). Die Schwankung bleibt innerhalb der roten
+              Hüllkurven $\pm A\,\mathrm e^{-z/\delta}$; mit zunehmender Tiefe
+              wandern die Extremwerte nach unten, sie kommen also später an. In der Tiefe $\pi\delta$ (etwa
+              $7\,\mathrm m$ bei feuchtem Boden) ist es im Winter am
+              wärmsten.</figcaption>
+          </figure>
+
+          <div class="alltag">
+            <span class="titel">Physik: der Skineffekt</span>
+            <p>In einem Leiter mit Leitfähigkeit $\sigma$ gehorcht das
+              Magnetfeld bei niedrigen Frequenzen der Gleichung
+              $\partial_t\vec B = \frac{1}{\mu\sigma}\Delta\vec B$, einer
+              Wärmeleitungsgleichung mit $D = 1/(\mu\sigma)$. Ein Wechselfeld
+              dringt deshalb nur bis zur Skintiefe
+              $\delta = \sqrt{2/(\mu\sigma\omega)}$ ein, bei Kupfer und
+              $50\,\mathrm{Hz}$ etwa $9\,\mathrm{mm}$. Darum sind
+              Hochfrequenzleitungen oft hohl oder versilbert
+              (<a href="../optik/dispersion.html#metalle">Dispersion in
+              Metallen</a>).</p>
+          </div>
+
+          <h2 id="numerik">Auf dem Rechner: explizit und implizit</h2>
+
+          <p>Auf einem Gitter $x_i = ih$, $t^n = n\Delta t$ ersetzt das
+            einfachste Verfahren die Zeitableitung durch einen Vorwärtsquotienten
+            und $u_{xx}$ durch den zentrierten Dreipunktquotienten (FTCS,
+            <em>forward time, centered space</em>):</p>
+          $$ u_i^{n+1} = u_i^n + r\,\bigl(u_{i+1}^n - 2u_i^n + u_{i-1}^n\bigr), \qquad r = \frac{D\,\Delta t}{h^2} . $$
+          <p>Das Verfahren ist explizit: Jeder neue Wert folgt direkt aus drei
+            alten. Setzt man eine Mode $u_i^n = \xi^n\mathrm e^{\mathrm i k i h}$
+            ein (von-Neumann-Analyse), ergibt sich der Verstärkungsfaktor
+            $\xi = 1 - 4r\sin^2(kh/2)$. Stabil ist das Verfahren nur, wenn
+            $|\xi| \le 1$ für alle $k$ gilt. Am kritischsten ist das Zickzack
+            von Punkt zu Punkt ($kh = \pi$), für das $\xi = 1 - 4r$ ist.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Stabilität der Verfahren</span>
+            <ul>
+              <li>FTCS (explizit): stabil genau für $r = D\,\Delta t/h^2 \le \tfrac12$.
+                Halber Gitterabstand verlangt ein Viertel des Zeitschritts.</li>
+              <li>BTCS (implizit, Rückwärtsquotient):
+                $\xi = 1/\bigl(1 + 4r\sin^2(kh/2)\bigr)$, stabil für jedes $r$.</li>
+              <li>Crank-Nicolson (Mittel beider Zeitebenen): stabil für jedes
+                $r$ und von zweiter Ordnung in $\Delta t$.</li>
+            </ul>
+          </div>
+
+          <p>Ein Zahlenbeispiel: ein Stab mit $h = 0{,}1$ und $D = 0{,}25$
+            (in beliebigen Einheiten). Mit $\Delta t = 0{,}01$ ($r = 0{,}25$) glättet sich das
+            Profil wie erwartet und nähert sich der Geraden zwischen den
+            Randwerten. Mit $\Delta t = 0{,}05$ ($r = 1{,}25$) wachsen schon nach
+            wenigen Schritten Werte mit wechselndem Vorzeichen ins Riesige: Das
+            Zickzack wird in jedem Schritt mit $|1 - 4r| = 4$ multipliziert.
+            Implizite Verfahren kosten pro Schritt ein lineares
+            Gleichungssystem, das hier aber tridiagonal und in $O(N)$ Schritten
+            lösbar ist. Darum sind sie für die Wärmeleitung meist die bessere
+            Wahl.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Warum der Weinkeller kühl bleibt</h3>
+            <p>Feuchter Boden hat die Temperaturleitfähigkeit
+              $D = 5{,}0 \cdot 10^{-7}\,\mathrm{m^2/s}$.An der Oberfläche schwankt die Monatsmitteltemperatur übers Jahr
+              mit der Amplitude $A = 10\,\mathrm K$ um ihren Mittelwert, am
+              wärmsten Mitte Juli.</p>
+            <p><strong>Gegeben:</strong> $D$, $A$, Periode $1\,\mathrm a$.
+              <strong>Gesucht:</strong> Eindringtiefe $\delta$, Amplitude und
+              Verspätung in $3\,\mathrm m$ Tiefe, Tiefe der Gegenphase, Vergleich
+              mit dem Tagesgang.</p>
+            <ol>
+              <li>Kreisfrequenz:
+                $\omega = 2\pi/(365{,}25 \cdot 86\,400\,\mathrm s) = 1{,}99 \cdot 10^{-7}\,\mathrm s^{-1}$.</li>
+              <li>Eindringtiefe:
+                $$ \delta = \sqrt{\frac{2D}{\omega}} = \sqrt{\frac{2\cdot 5{,}0 \cdot 10^{-7}\,\mathrm{m^2/s}}{1{,}99 \cdot 10^{-7}\,\mathrm s^{-1}}} = 2{,}24\,\mathrm m . $$</li>
+              <li>In $z = 3\,\mathrm m$ ist $z/\delta = 1{,}34$. Amplitude
+                $A\,\mathrm e^{-1{,}34} = 10\,\mathrm K \cdot 0{,}262 = 2{,}6\,\mathrm K$.</li>
+              <li>Die Phase hinkt um $1{,}34\,\mathrm{rad}$ nach, das sind
+                $1{,}34/(2\pi)\cdot 365\,\mathrm d = 78\,\mathrm d$. Das Maximum
+                kommt Anfang Oktober an.</li>
+              <li>Gegenphase bei $z = \pi\delta = 7{,}0\,\mathrm m$, dort mit der
+                Amplitude $10\,\mathrm K\cdot\mathrm e^{-\pi} = 0{,}43\,\mathrm K$.</li>
+              <li>Für den Tagesgang ist $\omega$ um den Faktor $365$ größer, also
+                $\delta_\text{Tag} = 2{,}24\,\mathrm m/\sqrt{365} = 12\,\mathrm{cm}$.</li>
+            </ol>
+            <p>Einheitencheck: $\sqrt{(\mathrm{m^2/s})/\mathrm s^{-1}} = \mathrm m$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> In einem drei Meter
+              tiefen Keller schwankt die Bodentemperatur nur noch um etwa
+              $\pm 2{,}6\,\mathrm K$ und ist im Herbst am höchsten. In sieben
+              Metern Tiefe ist es im Winter am wärmsten, wenn auch nur um ein
+              knappes halbes Grad. Die Tagesschwankung spürt man schon in einem
+              halben Meter Tiefe nicht mehr. Die Kälte eines Winters reicht dagegen
+              etwa einen Meter tief; deshalb verlegt man Wasserleitungen in
+              rund $0{,}8$ bis $1{,}2\,\mathrm m$ Tiefe.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"T_W": "Temperatur des Wassers", "T_0": "Anfangstemperatur des Löffels", "x": "Abstand vom Wasserspiegel entlang des Stiels", "t_{1/2}": "Zeit, bis die halbe Temperaturdifferenz erreicht ist"}'>
+            <h3>Beispiel 2: Der Löffel im Kochtopf</h3>
+            <p>Ein langer Löffel steckt in kochendem Wasser. Der Stiel ist
+              anfangs auf Raumtemperatur; am Wasserspiegel ($x = 0$) hat er ab
+              sofort die Wassertemperatur. Wie lange dauert es, bis die Stelle
+              $x = 10\,\mathrm{cm}$ über dem Wasser die halbe Temperaturdifferenz
+              erreicht hat? Wärmeabgabe an die Luft wird vernachlässigt.</p>
+            <p><strong>Gegeben:</strong> $x = 0{,}10\,\mathrm m$; $D$ für Kupfer
+              $1{,}1 \cdot 10^{-4}$, Baustahl $1{,}2 \cdot 10^{-5}$, Edelstahl
+              $4 \cdot 10^{-6}$, Holz $1 \cdot 10^{-7}$, jeweils in
+              $\mathrm{m^2/s}$.<strong>Gesucht:</strong> $t_{1/2}$.</p>
+            <ol>
+              <li>Halbgerade mit festem Randwert: Der Anteil der
+                Temperaturdifferenz, der an der Stelle $x$ angekommen ist, beträgt
+                $$ \frac{u - T_0}{T_W - T_0} = \operatorname{erfc}\!\left(\frac{x}{2\sqrt{Dt}}\right) . $$</li>
+              <li>Bedingung $\operatorname{erfc}(s) = 0{,}5$ gibt
+                $s = 0{,}477$ (aus einer Tabelle oder numerisch).</li>
+              <li>Auflösen nach $t$:
+                $$ \begin{aligned} t_{1/2} &= \frac{x^2}{4Ds^2} = \frac{(0{,}10\,\mathrm m)^2}{4\cdot 0{,}2275\cdot D} \\ &= \frac{1{,}10 \cdot 10^{-2}\,\mathrm{m^2}}{D} . \end{aligned} $$</li>
+              <li>Einsetzen: Kupfer $100\,\mathrm s$, Baustahl
+                $920\,\mathrm s \approx 15\,\mathrm{min}$, Edelstahl
+                $2{,}7 \cdot 10^3\,\mathrm s \approx 46\,\mathrm{min}$, Holz
+                $1{,}1 \cdot 10^5\,\mathrm s \approx 30\,\mathrm h$.</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm{m^2}/(\mathrm{m^2/s}) = \mathrm s$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Ein Kupferlöffel ist
+              nach zwei Minuten am Griff heiß, ein Edelstahllöffel erst nach
+              einer Dreiviertelstunde, und da gibt er längst einen großen Teil
+              der Wärme an die Luft ab. Beim Holzlöffel wäre die Rechnung erst nach
+              einem Tag am Ziel; die Luft kühlt ihn viel schneller, als Wärme
+              heraufkriechen kann. Die Zeiten wachsen mit $x^2$: Die doppelte
+              Grifflänge braucht viermal so lange.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"τ_1": "Abklingzeit der langsamsten Mode", "N": "Zahl der Zeitschritte"}'>
+            <h3>Beispiel 3: Wie viele Rechenschritte braucht ein Aluminiumstab?</h3>
+            <p>Ein Aluminiumstab der Länge $L = 20\,\mathrm{cm}$
+              ($D = 9{,}7 \cdot 10^{-5}\,\mathrm{m^2/s}$) mit kalten Enden soll
+              mit FTCS auf $100$ Intervallen simuliert werden, bis er fast
+              ausgeglichen ist, also über fünf Abklingzeiten der langsamsten
+              Mode.</p>
+            <p><strong>Gegeben:</strong> $L$, $D$, $h = L/100$.
+              <strong>Gesucht:</strong> größter stabiler Zeitschritt, $\tau_1$,
+              Zahl der Schritte, Wirkung einer Halbierung von $h$.</p>
+            <ol>
+              <li>Gitterabstand $h = 2{,}0\,\mathrm{mm}$.</li>
+              <li>Stabilität $r \le \tfrac12$:
+                $$ \begin{aligned} \Delta t &\le \frac{h^2}{2D} = \frac{(2{,}0 \cdot 10^{-3}\,\mathrm m)^2}{2\cdot 9{,}7 \cdot 10^{-5}\,\mathrm{m^2/s}} \\ &= 2{,}06 \cdot 10^{-2}\,\mathrm s . \end{aligned} $$</li>
+              <li>Langsamste Mode:
+                $$ \tau_1 = \frac{L^2}{\pi^2 D} = \frac{(0{,}20\,\mathrm m)^2}{9{,}87\cdot 9{,}7 \cdot 10^{-5}\,\mathrm{m^2/s}} = 41{,}8\,\mathrm s . $$</li>
+              <li>Schrittzahl
+                $N = 5\tau_1/\Delta t = 209\,\mathrm s/0{,}0206\,\mathrm s \approx 1{,}0 \cdot 10^4$.</li>
+              <li>Bei $h = 1{,}0\,\mathrm{mm}$ sinkt $\Delta t$ auf ein Viertel:
+                $4 \cdot 10^4$ Schritte mit doppelt so vielen Punkten, also
+                achtmal mehr Rechenarbeit.</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm{m^2}/(\mathrm{m^2/s}) = \mathrm s$ in
+              Schritt 2 und 3.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Der Zeitschritt wird
+              von der kürzesten Welle des Gitters diktiert, die physikalisch fast
+              nichts beiträgt: Sie klingt nach $\tau_1/100^2 = 4\,\mathrm{ms}$
+              ab, während das Interessante $200\,\mathrm s$ dauert. Diese
+              Steifigkeit ist der Grund, warum man implizit rechnet; mit
+              Crank-Nicolson reichen hier einige hundert Schritte.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Wenn nichts anderes gesagt ist, ist $D \gt 0$ konstant und es gibt
+            keine Quellen.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Zeige, dass $u(x, t) = \mathrm e^{-Dk^2t}\sin(kx)$ die
+              Wärmeleitungsgleichung löst. Nach welcher Zeit ist die Amplitude
+              auf die Hälfte gesunken? Wie ändert sich diese Zeit, wenn die
+              Wellenlänge halbiert wird?</p>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Leite einmal nach $t$ und zweimal nach $x$ ab; beide Male kommt bis auf einen Faktor wieder $u$ heraus. Die Halbwertszeit folgt aus $\mathrm e^{-Dk^2t} = \tfrac12$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>$u_t = -Dk^2u$ und $u_{xx} = -k^2u$, also $u_t = Du_{xx}$. Die
+                Amplitude halbiert sich bei $\mathrm e^{-Dk^2t} = \tfrac12$, also
+                nach $t_{1/2} = \ln 2/(Dk^2)$. Halbe Wellenlänge heißt doppeltes
+                $k$ und damit ein Viertel der Zeit.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2: Tinte im Wasserglas
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Ein Tropfen Tinte wird vorsichtig in ein ruhiges Glas Wasser
+              gesetzt. Die Farbstoffmoleküle haben die Diffusionskonstante
+              $D = 1 \cdot 10^{-9}\,\mathrm{m^2/s}$. Strömungen werden
+              vernachlässigt.</p>
+            <ol type="a">
+              <li>Wie weit sind die Moleküle in einer Richtung im quadratischen
+                Mittel nach einer Stunde, einem Tag und einer Woche gewandert?</li>
+              <li>Warum ist die Tinte in Wirklichkeit oft nach Minuten
+                verteilt?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a) brauchst du das Ausbreitungsgesetz der Diffusion in einer Richtung, $\langle x^2\rangle = 2Dt$. Für (b): Welcher andere Transport bewegt Flüssigkeit als Ganzes?</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\sqrt{\langle x^2\rangle} = \sqrt{2Dt}$: nach
+                  $3600\,\mathrm s$ sind es $2{,}7\,\mathrm{mm}$, nach einem Tag
+                  $13\,\mathrm{mm}$, nach einer Woche $35\,\mathrm{mm}$. Die
+                  Strecke wächst nur mit $\sqrt t$.</li>
+                <li>Schon kleinste Temperaturunterschiede oder das Eintropfen
+                  erzeugen Strömungen (Konvektion). Sie transportieren die Tinte
+                  über Zentimeter, und die Diffusion muss nur noch die feinen
+                  Schlieren ausgleichen. Dort sind die Abstände klein, und die
+                  Zeit wächst mit dem Quadrat des Abstands.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3: Energiemethode
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>$u$ löse $u_t = Du_{xx}$ auf $0 \lt x \lt L$ mit
+              $u(0, t) = u(L, t) = 0$. Es sei
+              $E(t) = \tfrac12\int_0^L u^2\,\mathrm dx$.</p>
+            <ol type="a">
+              <li>Zeige $E'(t) = -D\int_0^L u_x^2\,\mathrm dx$.</li>
+              <li>Folgere, dass das Anfangsrandwertproblem höchstens eine Lösung
+                hat.</li>
+              <li>Gilt (a) auch bei isolierten Enden, $u_x(0, t) = u_x(L, t) = 0$?
+                Was bleibt dann zusätzlich erhalten?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Leite $E$ unter dem Integral ab, setze die Gleichung ein und integriere einmal partiell. Für (b) betrachte die Differenz zweier Lösungen. Für (c) schau dir an, welche Größe im Randterm steht, und leite auch $\int u\,\mathrm dx$ nach der Zeit ab.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$E' = \int_0^L u\,u_t\,\mathrm dx = D\int_0^L u\,u_{xx}\,\mathrm dx
+                  = D\bigl[u\,u_x\bigr]_0^L - D\int_0^L u_x^2\,\mathrm dx$. Der
+                  Randterm verschwindet, weil $u = 0$ an beiden Enden.</li>
+                <li>Sind $u_1$, $u_2$ Lösungen zu denselben Daten, so löst
+                  $w = u_1 - u_2$ dasselbe Problem mit $w(x, 0) = 0$. Für $w$ ist
+                  $E(0) = 0$, $E' \le 0$ und $E \ge 0$, also $E(t) = 0$ für alle
+                  $t$. Damit ist $w = 0$ (stetig vorausgesetzt).</li>
+                <li>Ja, denn der Randterm enthält $u_x$, das jetzt verschwindet.
+                  Zusätzlich bleibt $\int_0^L u\,\mathrm dx$ erhalten:
+                  $\frac{\mathrm d}{\mathrm dt}\int u\,\mathrm dx = D\int u_{xx}\,\mathrm dx
+                  = D\bigl[u_x\bigr]_0^L = 0$. Physikalisch: Durch isolierte Enden
+                  geht keine Wärme verloren.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"T_\\text{max}": "höchste Tagestemperatur an der Oberfläche"}'>
+            <h3>Aufgabe 4: Die Tageswelle im Gartenboden
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Die Oberfläche eines Gartenbeets ($D = 5{,}0 \cdot 10^{-7}\,\mathrm{m^2/s}$)
+              schwankt im Sommer täglich um $\pm 8\,\mathrm K$ um ihren
+              Mittelwert, am wärmsten um 14 Uhr.</p>
+            <ol type="a">
+              <li>Berechne die Eindringtiefe der Tageswelle.</li>
+              <li>In welcher Tiefe ist die Schwankung auf $1\,\%$ gesunken?</li>
+              <li>Wann ist es in $10\,\mathrm{cm}$ Tiefe am wärmsten, und wie
+                groß ist dort die Schwankung?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Die Eindringtiefe ist $\delta = \sqrt{2D/\omega}$ mit der Periode von einem Tag. Amplitude und Verspätung in der Tiefe $z$ liest du an $\mathrm e^{-z/\delta}$ und an der Phase $z/\delta$ ab.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\omega = 2\pi/86\,400\,\mathrm s = 7{,}27 \cdot 10^{-5}\,\mathrm s^{-1}$,
+                  $\delta = \sqrt{2D/\omega} = \sqrt{1{,}0 \cdot 10^{-6}/7{,}27 \cdot 10^{-5}}\,\mathrm m = 0{,}117\,\mathrm m$.</li>
+                <li>$\mathrm e^{-z/\delta} = 0{,}01$ gibt
+                  $z = \delta\ln 100 = 4{,}61\,\delta = 54\,\mathrm{cm}$.</li>
+                <li>$z/\delta = 0{,}853$: Verspätung
+                  $0{,}853/(2\pi)\cdot 24\,\mathrm h = 3{,}3\,\mathrm h$, also gegen
+                  17:15 Uhr. Amplitude
+                  $8\,\mathrm K\cdot\mathrm e^{-0{,}853} = 3{,}4\,\mathrm K$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"T_1": "Temperatur der Hand", "T_2": "Temperatur des Gegenstands", "T_K": "Kontakttemperatur", "e_1": "Wärmeeindringkoeffizient der Haut", "e_2": "Wärmeeindringkoeffizient des Gegenstands", "j": "Wärmestromdichte durch die Kontaktfläche"}'>
+            <h3>Aufgabe 5: Warum sich Metall kälter anfühlt als Holz
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Eine Hand ($T_1 = 33\,{}^\circ\mathrm C$) berührt einen
+              Gegenstand ($T_2 = 20\,{}^\circ\mathrm C$). Beide werden als lange
+              Stäbe $x \lt 0$ (Hand) und $x \gt 0$ (Gegenstand) mit eigenen
+              Materialwerten $\lambda_i$, $\rho_i$, $c_i$ behandelt.</p>
+            <ol type="a">
+              <li>Zeige: Auf jeder Seite löst
+                $u = T_K + (T_i - T_K)\operatorname{erf}\bigl(|x|/(2\sqrt{D_i t})\bigr)$
+                die Gleichung und hat an der Grenzfläche den Wert $T_K$.</li>
+              <li>An der Grenzfläche muss der Wärmestrom
+                $j = -\lambda u_x$ auf beiden Seiten gleich sein. Zeige, dass das
+                für alle $t$ auf eine zeitlich konstante Kontakttemperatur
+                $$ T_K = \frac{e_1T_1 + e_2T_2}{e_1 + e_2}, \qquad e_i = \sqrt{\lambda_i\rho_i c_i} $$
+                führt.</li>
+              <li>Berechne $T_K$ für Stahl ($e_2 = 1{,}34 \cdot 10^4$) und
+                Kiefernholz ($e_2 = 320$), mit $e_1 = 1{,}14 \cdot 10^3$ für die
+                Haut (alle in $\mathrm{W\,s^{1/2}/(m^2\,K)}$).</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (b) brauchst du die Ableitung der Fehlerfunktion an der Stelle null und musst die Ströme beider Seiten gleichsetzen. Achte darauf, welcher Faktor von der Zeit abhängt. Es hilft, $\lambda/\sqrt D$ durch $\lambda$, $\rho$ und $c$ auszudrücken.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\operatorname{erf}(x/(2\sqrt{Dt}))$ ist bis auf Faktor und
+                  Konstante die Sprunglösung aus der Vertiefung und löst damit
+                  die Gleichung; das gilt für jede Konstante $T_K$ plus ein
+                  Vielfaches davon. Bei $x = 0$ ist $\operatorname{erf}(0) = 0$,
+                  also $u = T_K$. Für $|x| \to \infty$ geht
+                  $\operatorname{erf} \to 1$ und $u \to T_i$.</li>
+                <li>Mit $\frac{\mathrm d}{\mathrm ds}\operatorname{erf}(s) = \frac{2}{\sqrt\pi}\mathrm e^{-s^2}$
+                  ist bei $x = 0$ für den Gegenstand
+                  $u_x = (T_2 - T_K)/\sqrt{\pi D_2 t}$ und für die Hand
+                  $u_x = -(T_1 - T_K)/\sqrt{\pi D_1 t}$. Gleichheit von
+                  $\lambda u_x$ gibt
+                  $$ \frac{\lambda_1(T_1 - T_K)}{\sqrt{D_1}} = \frac{\lambda_2(T_K - T_2)}{\sqrt{D_2}} . $$
+                  Der Faktor $1/\sqrt{\pi t}$ kürzt sich, deshalb ist $T_K$
+                  zeitlich konstant. Mit $\lambda/\sqrt D = \sqrt{\lambda\rho c} = e$
+                  folgt $e_1(T_1 - T_K) = e_2(T_K - T_2)$ und daraus die Formel.</li>
+                <li>Stahl:
+                  $T_K = (1140\cdot 33 + 13\,400\cdot 20)/14\,540\,{}^\circ\mathrm C = 21{,}0\,{}^\circ\mathrm C$.
+                  Holz:
+                  $T_K = (1140\cdot 33 + 320\cdot 20)/1460\,{}^\circ\mathrm C = 30{,}2\,{}^\circ\mathrm C$.
+                  Die Haut fühlt nicht die Temperatur des Gegenstands, sondern
+                  ihre eigene Oberflächentemperatur. Am Stahl sinkt sie fast auf
+                  dessen Temperatur, am Holz bleibt sie nahe der
+                  Körpertemperatur.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"ξ": "Verstärkungsfaktor eines Zeitschritts"}'>
+            <h3>Aufgabe 6: Stabilität in zwei Dimensionen und Crank-Nicolson
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <ol type="a">
+              <li>Das FTCS-Verfahren für $u_t = D(u_{xx} + u_{yy})$ auf einem
+                quadratischen Gitter mit Abstand $h$ lautet
+                $u_{ij}^{n+1} = u_{ij}^n + r\bigl(u_{i+1,j}^n + u_{i-1,j}^n + u_{i,j+1}^n + u_{i,j-1}^n - 4u_{ij}^n\bigr)$.
+                Bestimme den Verstärkungsfaktor einer Mode
+                $\mathrm e^{\mathrm i(k_x ih + k_y jh)}$ und die
+                Stabilitätsgrenze für $r$.</li>
+              <li>Crank-Nicolson in einer Dimension hat den Verstärkungsfaktor
+                $\xi = (1 - 2rq)/(1 + 2rq)$ mit $q = \sin^2(kh/2)$. Zeige
+                $|\xi| \le 1$ für alle $r \gt 0$.</li>
+              <li>Was macht Crank-Nicolson mit dem Zickzack ($q = 1$), wenn
+                $r = 10$ ist? Was macht die exakte Lösung damit?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a) setzt du die Mode ein; jede Nachbarverschiebung gibt einen Faktor $\mathrm e^{\pm\mathrm i k h}$, und $2 - 2\cos\alpha = 4\sin^2(\alpha/2)$. Für (b) reicht eine Abschätzung von Zähler und Nenner. Für (c) vergleiche mit $\mathrm e^{-Dk^2\Delta t}$ bei $kh = \pi$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Einsetzen gibt
+                  $\xi = 1 - 4r\bigl[\sin^2(k_xh/2) + \sin^2(k_yh/2)\bigr]$. Am
+                  kleinsten ist $\xi$ für $k_xh = k_yh = \pi$ (Schachbrett):
+                  $\xi = 1 - 8r$. Aus $\xi \ge -1$ folgt $r \le \tfrac14$, also
+                  ein halb so großer Zeitschritt wie in einer Dimension.</li>
+                <li>Für $r \gt 0$ und $0 \le q \le 1$ ist $1 + 2rq \gt 0$ und
+                  $|1 - 2rq| \le 1 + 2rq$, weil $2rq \ge 0$. Also
+                  $|\xi| \le 1$.</li>
+                <li>$\xi = (1 - 20)/(1 + 20) = -0{,}905$. Das Zickzack wird kaum
+                  gedämpft und wechselt in jedem Schritt das Vorzeichen; es
+                  stirbt erst nach vielen Schritten (nach $50$ Schritten bleibt
+                  $0{,}905^{50} \approx 0{,}7\,\%$). Die exakte Lösung dämpft es
+                  in der Zeit $\Delta t$ um
+                  $\mathrm e^{-Dk^2\Delta t} = \mathrm e^{-\pi^2r} = \mathrm e^{-98{,}7}$,
+                  also sofort auf null. Crank-Nicolson ist stabil, gibt bei
+                  großem $r$ an Sprüngen aber störende Schwingungen; BTCS dämpft
+                  mit $\xi = 1/41$ richtig stark.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

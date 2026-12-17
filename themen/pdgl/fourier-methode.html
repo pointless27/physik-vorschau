@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lösen mit der Fouriertransformation</title>
+  <meta name="description" content="Partielle Differentialgleichungen auf unbeschränkten Gebieten mit der Fouriertransformation lösen: Ableitung wird Multiplikation, Faltungssatz, Wärmeleitungskern, d'Alembert, Dispersion und zerfließende Wellenpakete, Laplace in der Halbebene, Coulomb- und Yukawa-Potential, Kausalität und Residuensatz.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/fourier-methode.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "u": "gesuchte Funktion (Temperatur, Auslenkung, Potential)",
+    "u_0": "Anfangsprofil",
+    "u_1": "Anfangsgeschwindigkeit",
+    "f": "Funktion",
+    "g": "Funktion bzw. Randwerte bzw. Fallbeschleunigung",
+    "x": "Ort",
+    "y": "Höhe über dem Rand (Halbebene)",
+    "t": "Zeit",
+    "k": "Wellenzahl",
+    "k_0": "mittlere Wellenzahl des Pakets",
+    "ω": "Kreisfrequenz",
+    "ω_0": "Eigenkreisfrequenz des Oszillators",
+    "ω̄": "Kreisfrequenz der gedämpften Schwingung",
+    "D": "Temperaturleitfähigkeit",
+    "c": "Wellengeschwindigkeit",
+    "v_ph": "Phasengeschwindigkeit",
+    "v_g": "Gruppengeschwindigkeit",
+    "ψ": "Wellenfunktion",
+    "ħ": "reduziertes Plancksches Wirkungsquantum",
+    "m": "Masse",
+    "σ": "Breite (Standardabweichung)",
+    "σ_0": "Anfangsbreite",
+    "a": "Breite bzw. Halbbreite",
+    "b": "halbe Streifenbreite",
+    "U": "Spannung",
+    "Φ": "elektrisches Potential",
+    "ρ": "Ladungsdichte",
+    "ε_0": "elektrische Feldkonstante",
+    "Q": "Ladung",
+    "r": "Abstand",
+    "κ": "inverse Abschirmlänge",
+    "γ": "Abklingrate (halbe Dämpfungskonstante)",
+    "G": "Greensche Funktion",
+    "Θ": "Sprungfunktion (Heaviside)",
+    "F": "äußere Kraft",
+    "p": "Kraftstoß",
+    "δ": "Diracsche Delta-Funktion",
+    "i": "imaginäre Einheit",
+    "e": "Eulersche Zahl",
+    "π": "Kreiszahl",
+    "λ": "Wellenlänge",
+    "τ": "Zeitkonstante",
+    "T": "Periodendauer",
+    "s": "Integrationsvariable",
+    "z": "Integrationsvariable",
+    "K": "Kern (Lösung zum Punktanfang)",
+    "ε": "kleine Verschiebung in die komplexe Ebene",
+    "C": "Konstante",
+    "E": "Energie",
+    "L": "halbe Länge des Intervalls",
+    "P": "Polynom in der Ableitung (Differentialoperator)",
+    "μ": "Vorsatz Mikro (10⁻⁶)",
+    "φ": "Azimutwinkel",
+    "ϑ": "Polarwinkel",
+    "ε_r": "relative Permittivität (Wasser)"
+  }
+  </script>
+</head>
+<body data-thema="fourier-methode">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Lösen mit der Fouriertransformation</h1>
+        <p class="untertitel">Auf einem unendlich langen Draht, im offenen
+          Raum oder im ganzen Universum gibt es keine Ränder und keine
+          Eigenschwingungen. Dort zerlegt man die Lösung in ebene Wellen aller
+          Wellenlängen. Jede Welle entwickelt sich für sich, und die Gleichung
+          verrät nur, wie schnell sie schwingt oder abklingt.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Ein Elektron, das man auf die Größe eines Atoms eingesperrt hat,
+            wird freigelassen. Wie schnell verschmiert seine
+            Aufenthaltswahrscheinlichkeit? Gesucht ist eine Lösung der
+            Schrödingergleichung im ganzen Raum, ohne Wände. Die Separation der
+            Variablen braucht aber Ränder, an denen sich Eigenfunktionen
+            festhalten können. Ohne Ränder gibt es keine abzählbaren
+            Eigenschwingungen mehr, sondern einen lückenlosen Vorrat an Wellen
+            jeder Wellenlänge. Die Summe der Fourierreihe wird zu einem Integral,
+            der <strong>Fouriertransformation</strong>.</p>
+
+          <h2 id="zerlegen">Jede Form als Summe ebener Wellen</h2>
+
+          <p>Die Fourierreihe zerlegt eine Funktion auf einem endlichen Stück in
+            Sinusbögen mit ganzen Halbwellen. Macht man das Stück immer länger,
+            rücken die erlaubten Wellenzahlen immer dichter zusammen, bis jede
+            Wellenzahl $k$ vorkommt. Die Fouriertransformierte $\hat u(k)$ gibt
+            dann an, wie viel Welle der Wellenzahl $k$ in der Form steckt, also
+            ihr Spektrum. Eine schmale Form braucht viele kurze Wellen, ihr
+            Spektrum ist breit; eine breite, sanfte Form kommt mit wenigen langen
+            Wellen aus. Diese Umkehrung ist der mathematische Kern der
+            <a href="../quantenphysik/materiewellen.html#unschaerfe">Unschärferelation</a>.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \begin{gathered} \hat u(k) = \int_{-\infty}^{\infty} u(x)\,\mathrm e^{-\mathrm ikx}\,\mathrm dx, \\ u(x) = \frac{1}{2\pi}\int_{-\infty}^{\infty}\hat u(k)\,\mathrm e^{\mathrm ikx}\,\mathrm dk \end{gathered} $$
+              <p><strong>Fouriertransformation und Rücktransformation.</strong>
+                Die erste Formel misst das Spektrum, die zweite setzt die Form
+                aus ebenen Wellen wieder zusammen.</p>
+            </div>
+          </div>
+
+          <h2 id="ableiten">Ableiten wird Multiplizieren</h2>
+
+          <p>Der eigentliche Trick: Eine ebene Welle $\mathrm e^{\mathrm ikx}$
+            abzuleiten heißt, sie mit $\mathrm ik$ zu multiplizieren. Ihre Form
+            ändert sich nicht. Darum wird aus jeder linearen Gleichung mit
+            konstanten Koeffizienten eine viel einfachere: Jede Ortsableitung
+            wird zu einem Faktor $\mathrm ik$, und für jede Wellenzahl bleibt eine
+            gewöhnliche Differentialgleichung in der Zeit übrig, meist mit
+            Exponentialfunktion als Lösung. Das Rezept hat drei Schritte
+            (Abb. 1): zerlegen, jede Welle für sich weiterentwickeln, wieder
+            zusammensetzen.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 600 330" role="img" aria-label="Vier kleine Diagramme im Quadrat. Oben links ein schmaler Temperaturbuckel im Ort, oben rechts sein breites Spektrum. Pfeil nach unten: jede Wellenzahl wird gedämpft, unten rechts ist das Spektrum schmaler. Pfeil nach links: zurücktransformiert ergibt sich unten links ein breiter, flacher Buckel. Ein gestrichelter Pfeil von oben links nach unten links steht für das direkte Lösen der partiellen Differentialgleichung.">
+<defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="achse" x1="45" y1="120" x2="255" y2="120"/>
+<text class="klein" x="255" y="134" text-anchor="end">x</text>
+<polyline class="kurve blau" fill="none" points="45,120 104.8,119.9 113.2,119 116.4,118 118.5,116.9 121.7,114.4 123.8,112 128,104.9 132.2,94.3 141.6,63.9 143.7,58.2 146.8,52.2 148.9,50.2 150,50 151.1,50.2 153.2,52.2 156.3,58.2 158.4,63.9 167.8,94.3 172.1,104.9 176.2,112 178.3,114.4 180.4,116.2 183.6,118 185.7,118.7 188.8,119.4 193.1,119.8 255,120"/>
+<text x="150" y="38" text-anchor="middle">Anfangsform u₀(x)</text>
+<line class="achse" x1="345" y1="120" x2="555" y2="120"/>
+<text class="klein" x="555" y="134" text-anchor="end">k</text>
+<polyline class="kurve kupfer" fill="none" points="345,115.9 352.4,114 360.8,111 367.1,108.1 374.4,103.9 381.8,98.9 388.1,93.9 398.6,84.6 417.4,66.7 427.9,58.2 434.2,54.3 438.4,52.4 443.7,50.7 448.9,50 454.2,50.3 459.4,51.6 465.8,54.3 468.9,56.1 475.2,60.5 479.4,63.9 486.8,70.5 506.7,89.4 518.2,98.9 527.7,105.2 537.1,110.1 544.5,113 555,115.9"/>
+<text x="450" y="38" text-anchor="middle">Spektrum û₀(k)</text>
+<line class="achse" x1="345" y1="290" x2="555" y2="290"/>
+<text class="klein" x="555" y="304" text-anchor="end">k</text>
+<polyline class="kurve schwach" fill="none" stroke-dasharray="5 4" points="345,285.9 352.4,284 360.8,281 367.1,278.1 374.4,273.9 381.8,268.9 388.1,263.9 398.6,254.6 417.4,236.7 427.9,228.2 434.2,224.3 438.4,222.4 443.7,220.7 448.9,220 454.2,220.3 459.4,221.6 465.8,224.3 468.9,226.1 475.2,230.5 479.4,233.9 486.8,240.5 506.7,259.4 518.2,268.9 527.7,275.2 537.1,280.1 544.5,283 555,285.9"/>
+<polyline class="kurve kupfer" fill="none" points="345,290 374.4,290 388.1,289.5 393.3,288.9 398.6,287.7 402.8,286 405.9,284.3 410.1,281 413.2,277.7 416.4,273.6 419.6,268.7 425.9,256.9 434.2,239.1 437.4,232.9 441.6,226.1 443.7,223.5 445.8,221.6 447.9,220.4 450,220 452.1,220.4 454.2,221.6 456.3,223.5 458.4,226.1 462.6,232.9 465.8,239.1 474.1,256.9 480.4,268.7 483.6,273.6 486.8,277.7 489.9,281 494.1,284.3 497.2,286 501.4,287.7 506.7,288.9 511.9,289.5 525.6,290 555,290"/>
+<text x="450" y="208" text-anchor="middle">Spektrum zur Zeit t</text>
+<line class="achse" x1="45" y1="290" x2="255" y2="290"/>
+<text class="klein" x="255" y="304" text-anchor="end">x</text>
+<polyline class="kurve schwach" fill="none" stroke-dasharray="5 4" points="45,290 104.8,289.9 113.2,289 116.4,288 118.5,286.9 121.7,284.4 123.8,282 128,274.9 132.2,264.3 141.6,233.9 143.7,228.2 146.8,222.2 148.9,220.2 150,220 151.1,220.2 153.2,222.2 156.3,228.2 158.4,233.9 167.8,264.3 172.1,274.9 176.2,282 178.3,284.4 180.4,286.2 183.6,288 185.7,288.7 188.8,289.4 193.1,289.8 255,290"/>
+<polyline class="kurve blau" fill="none" points="45,290 61.8,289.8 74.4,289.2 82.8,288.2 89.1,287 94.3,285.6 100.7,283.3 107,280.3 114.3,276 128,266.9 136.3,262.1 141.6,260 147.9,258.7 152.1,258.7 156.3,259.4 163.7,262.1 172.1,266.9 185.7,276 190.9,279.1 199.3,283.3 206.7,285.9 217.2,288.2 225.6,289.2 238.2,289.8 255,290"/>
+<text x="150" y="208" text-anchor="middle">Lösung u(x, t)</text>
+<line class="achse" x1="268" y1="95" x2="332" y2="95" marker-end="url(#pfeil-abb1)"/>
+<text class="klein halo" x="300" y="86" text-anchor="middle">zerlegen</text>
+<line class="achse" x1="560" y1="132" x2="560" y2="196" marker-end="url(#pfeil-abb1)"/>
+<text class="klein halo" x="552" y="160" text-anchor="end">mal</text>
+<text class="klein halo" x="552" y="178" text-anchor="end">e<tspan dy="-5" font-size="0.8em">−Dk²t</tspan></text>
+<line class="achse" x1="332" y1="265" x2="268" y2="265" marker-end="url(#pfeil-abb1)"/>
+<text class="klein halo" x="300" y="256" text-anchor="middle">zusammen-</text>
+<text class="klein halo" x="300" y="281" text-anchor="middle">setzen</text>
+<line class="hilfslinie" x1="40" y1="132" x2="40" y2="196" marker-end="url(#pfeil-abb1)"/>
+<text class="klein halo" x="48" y="160">direkt:</text>
+<text class="klein halo" x="48" y="174">PDGL lösen</text>
+</svg>
+<figcaption>Abb. 1: Das Rezept am Beispiel der Wärmeleitung. Der
+              direkte Weg (gestrichelt) wäre die partielle Differentialgleichung.
+              Der Umweg über das Spektrum ist leichter: Transformieren, jede
+              Wellenzahl mit $\mathrm e^{-Dk^2t}$ multiplizieren (die kurzen
+              Wellen verlieren am meisten), zurücktransformieren. Aus dem
+              schmalen Buckel wird ein breiter, flacher.</figcaption>
+          </figure>
+
+          <h2 id="dispersion">Was die Gleichung jeder Welle antut</h2>
+
+          <p>Welche Gleichung man löst, steckt allein in diesem einen Faktor,
+            mit dem jede Welle in der Zeit multipliziert wird. Er heißt
+            <strong>Dispersionsrelation</strong> und ist so etwas wie der
+            Fingerabdruck der Gleichung. Bei der
+            <a href="pdgl-waerme.html">Wärmeleitung</a> klingt jede Welle ab, die
+            kurzen viel schneller als die langen: Feine Strukturen verschwinden,
+            die Form glättet sich. Bei der
+            <a href="pdgl-wellen.html">Wellengleichung</a> laufen alle Wellen
+            gleich schnell, darum bewegt sich die Form unverändert. Bei der
+            Schrödingergleichung eines freien Teilchens laufen die kurzen Wellen
+            schneller als die langen. Das Spektrum bleibt gleich, aber die
+            Wellen geraten außer Takt, und das Paket zerfließt. Im Modell kannst
+            du alle drei nebeneinander beobachten.</p>
+
+          <figure class="interaktiv" data-modell="dreigleichungen">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Oben die Form $u(x, t)$ (blau, bei der
+              Schrödingergleichung der Betrag der Wellenfunktion) und der Anfang
+              (gestrichelt), unten das Spektrum $|\hat u(k)|$. Wähle Gleichung und
+              Anfangsform und schiebe die Zeit weiter. Achte darauf, was mit dem
+              Spektrum passiert und was nicht.</figcaption>
+          </figure>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \begin{gathered} \hat u(k, t) = \mathrm e^{-Dk^2t}\,\hat u(k, 0), \\ \hat\psi(k, t) = \mathrm e^{-\mathrm i\hbar k^2t/2m}\,\hat\psi(k, 0) \end{gathered} $$
+              <p><strong>Wärmeleitung und freies Teilchen im Spektrum.</strong>
+                Oben schrumpft jede Welle, unten dreht sich nur ihre Phase, und
+                zwar für kurze Wellen schneller.</p>
+            </div>
+          </div>
+
+          <h2 id="zurueck">Zurück in den Ort: die Faltung</h2>
+
+          <p>Im Spektrum ist die Lösung eine einfache Multiplikation. Zurück im
+            Ort wird aus der Multiplikation eine <strong>Faltung</strong>: Man
+            bestimmt einmal, wie sich ein einzelner Punkt-Anfang entwickelt (bei
+            der Wärmeleitung die
+            <a href="pdgl-waerme.html#kern">Gaußglocke des Wärmeleitungskerns</a>),
+            und legt dann für jeden Punkt des Anfangsprofils so eine Antwort an
+            und addiert alles. Diese Antwort auf einen Punkt ist eine
+            <a href="greensche-funktion.html">Greensche Funktion</a>; die
+            Fouriertransformation ist der bequemste Weg, sie zu finden.</p>
+
+          <p>Die Methode hat Grenzen. Sie braucht konstante Koeffizienten (ein
+            Material, das überall gleich ist) und ein Gebiet ohne Ränder, oder
+            zumindest eines, auf dem man sich eine passende Fortsetzung bauen
+            kann. Nichtlineare Gleichungen mischen die Wellen untereinander, und
+            dann entwickelt sich keine mehr für sich.</p>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Quantenmechanik:</strong> Impuls- und Ortsraum sind
+                über die Fouriertransformation verknüpft; freie Wellenpakete
+                zerfließen
+                (<a href="../quantenphysik/materiewellen.html#unschaerfe">Unschärferelation</a>).</li>
+              <li><strong>Wellen mit Dispersion:</strong> Wasserwellen, Licht in
+                Glas und Wellen auf einer Kette laufen je nach Wellenlänge
+                verschieden schnell
+                (<a href="../schwingungen-wellen/wellen.html#dispersion">Dispersion</a>,
+                <a href="../schwingungen-wellen/ueberlagerung.html#wellengruppen">Wellengruppen</a>).</li>
+              <li><strong>Optik:</strong> Das Fraunhofer-Beugungsbild ist die
+                Fouriertransformierte der Blende
+                (<a href="../optik/aufloesung.html#fourieroptik">Fourieroptik</a>).</li>
+              <li><strong>Festkörper:</strong> Ein Streubild misst die
+                Fouriertransformierte der Elektronendichte des Kristalls
+                (<a href="../festkoerper/strukturbestimmung.html">Strukturbestimmung</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <ul>
+              <li>Auf unbeschränkten Gebieten zerlegt man die Lösung in ebene
+                Wellen aller Wellenzahlen; schmale Formen haben breite Spektren
+                und umgekehrt.</li>
+              <li>Ableiten nach dem Ort wird Multiplizieren mit $\mathrm ik$. Die
+                partielle Gleichung zerfällt in eine gewöhnliche Gleichung für
+                jede Wellenzahl.</li>
+              <li>Die Dispersionsrelation sagt, was mit jeder Welle geschieht:
+                abklingen (Wärme), unverändert laufen (Welle) oder außer Takt
+                geraten (Schrödinger).</li>
+              <li>Zurück im Ort wird das Produkt zur Faltung mit der Antwort auf
+                einen Punkt.</li>
+            </ul>
+          </div>
+
+          <div class="verstaendnis">
+            <span class="titel">Verständnisfragen</span>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
+            <details class="frage">
+              <summary>Bei der Schrödingergleichung eines freien Teilchens ändert sich der Betrag des Spektrums nicht. Warum wird das Wellenpaket trotzdem breiter?</summary>
+              <p>Das Paket ist die Summe vieler ebener Wellen, und seine Form hängt von ihren Phasen ab. Am Anfang sind die Phasen so abgestimmt, dass sich die Wellen nur in einem kleinen Bereich verstärken. Weil kurze Wellen schneller laufen als lange, geraten die Phasen außer Takt, und der Bereich der Verstärkung wird breiter. Die Impulsverteilung bleibt gleich, wie es für ein kräftefreies Teilchen sein muss.</p>
+            </details>
+            <details class="frage">
+              <summary>Warum glättet die Wärmeleitung eine Form, während die Wellengleichung sie unverändert lässt?</summary>
+              <p>Bei der Wärmeleitung wird jede Welle mit dem Faktor e^(−Dk²t) multipliziert. Kurze Wellen (großes k) klingen viel schneller ab als lange, und Ecken und feine Strukturen bestehen aus kurzen Wellen. Bei der Wellengleichung ändert sich nur die Phase, und zwar so, dass alle Wellen gleich schnell laufen; die Form verschiebt sich als Ganzes.</p>
+            </details>
+            <details class="frage">
+              <summary>Kann man mit der Fouriertransformation einen Stab berechnen, dessen Material sich längs des Stabs ändert?</summary>
+              <p>Nicht direkt. Die Methode funktioniert, weil ebene Wellen bei konstanten Koeffizienten Lösungen bleiben und sich unabhängig voneinander entwickeln. Hängt die Temperaturleitfähigkeit vom Ort ab, mischt die Gleichung verschiedene Wellenzahlen, und man muss andere Verfahren nehmen, etwa Eigenfunktionen des Sturm-Liouville-Problems oder ein numerisches Gitter.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="definition">Fouriertransformation und Umkehrsatz</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Definition</span>
+            <p>Für eine integrierbare Funktion $f\colon\mathbb R \to \mathbb C$
+              heißt</p>
+            $$ \hat f(k) = \int_{-\infty}^{\infty} f(x)\,\mathrm e^{-\mathrm ikx}\,\mathrm dx $$
+            <p>ihre Fouriertransformierte. Ist auch $\hat f$ integrierbar, gilt
+              der Umkehrsatz
+              $f(x) = \frac{1}{2\pi}\int\hat f(k)\,\mathrm e^{\mathrm ikx}\,\mathrm dk$.</p>
+          </div>
+
+          <p>Die Verteilung des Faktors $2\pi$ ist Konvention. Manche Bücher
+            setzen $1/\sqrt{2\pi}$ vor beide Integrale, andere schreiben
+            $\mathrm e^{-2\pi\mathrm ikx}$. In der Physik transformiert man
+            außerdem in der Zeit, meist mit dem umgekehrten Vorzeichen, damit
+            ebene Wellen die Form $\mathrm e^{\mathrm i(kx - \omega t)}$
+            haben. Man erhält den Umkehrsatz, indem man die Fourierreihe auf
+            $[-L, L]$ für $L \to \infty$ betrachtet: Aus dem Abstand
+            $\pi/L$ der Wellenzahlen wird $\mathrm dk$, aus der Summe das
+            Integral. Formal steckt er in der Darstellung der Delta-Funktion</p>
+
+          $$ \frac{1}{2\pi}\int_{-\infty}^{\infty}\mathrm e^{\mathrm ik(x - x_0)}\,\mathrm dk = \delta(x - x_0) . $$
+
+          <p>Mit dem Satz von Plancherel lässt sich die Transformation auf alle
+            quadratintegrierbaren Funktionen ausdehnen; sie ist dann bis auf den
+            Faktor $2\pi$ eine Isometrie:
+            $\int|f|^2\,\mathrm dx = \frac{1}{2\pi}\int|\hat f|^2\,\mathrm dk$
+            (Parseval). Für Funktionen wie $1$ oder $\cos k_0x$, die nicht
+            abfallen, braucht man Distributionen: $\hat 1 = 2\pi\delta(k)$.</p>
+
+          <h2 id="regeln">Die Rechenregeln</h2>
+
+          <p>Alles Weitere folgt aus wenigen Regeln, die man durch partielle
+            Integration bzw. Substitution sofort nachrechnet.</p>
+
+          <div class="tabelle-huelle">
+            <table>
+              <thead><tr><th>im Ort</th><th>im Spektrum</th><th>Name</th></tr></thead>
+              <tbody>
+                <tr><td>$f'(x)$</td><td>$\mathrm ik\,\hat f(k)$</td><td>Ableitung</td></tr>
+                <tr><td>$x\,f(x)$</td><td>$\mathrm i\,\hat f'(k)$</td><td>Multiplikation mit $x$</td></tr>
+                <tr><td>$f(x - a)$</td><td>$\mathrm e^{-\mathrm ika}\,\hat f(k)$</td><td>Verschiebung</td></tr>
+                <tr><td>$\mathrm e^{\mathrm ik_0x}f(x)$</td><td>$\hat f(k - k_0)$</td><td>Modulation</td></tr>
+                <tr><td>$f(x/a)$</td><td>$|a|\,\hat f(ak)$</td><td>Streckung</td></tr>
+                <tr><td>$(f * g)(x)$</td><td>$\hat f(k)\,\hat g(k)$</td><td>Faltung</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Dabei ist $(f * g)(x) = \int f(x - s)\,g(s)\,\mathrm ds$. Dazu
+            kommen drei Paare, die man kennen sollte: Die Gaußfunktion
+            $\mathrm e^{-x^2/2\sigma^2}$ hat die Transformierte
+            $\sigma\sqrt{2\pi}\,\mathrm e^{-\sigma^2k^2/2}$, wieder eine
+            Gaußfunktion mit dem Kehrwert der Breite. Der Rechteckpuls (Höhe
+            $1$ für $|x| \lt a$) hat $2\sin(ka)/k$. Die Doppelexponentialfunktion
+            $\mathrm e^{-a|x|}$ hat die Lorentzkurve $2a/(a^2 + k^2)$.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Das Prinzip der Methode</span>
+            <p>Eine lineare Gleichung mit konstanten Koeffizienten
+              $P(\partial_x)\,u = \partial_t u$ (oder $\partial_t^2 u$) wird
+              durch Transformation in $x$ zu</p>
+            $$ \partial_t\hat u(k, t) = P(\mathrm ik)\,\hat u(k, t) , $$
+            <p>einer gewöhnlichen Gleichung für jedes feste $k$. Die Lösung im
+              Ort ist die Faltung des Anfangswerts mit der Rücktransformierten
+              von $\mathrm e^{P(\mathrm ik)t}$.</p>
+          </div>
+
+          <h2 id="waerme">Wärmeleitung auf der ganzen Geraden</h2>
+
+          <p>Gesucht ist $u$ mit $u_t = D u_{xx}$ auf $\mathbb R$ und
+            $u(x, 0) = u_0(x)$.</p>
+
+          <ol class="herleitung">
+            <li>In $x$ transformieren; aus $u_{xx}$ wird $(\mathrm ik)^2\hat u$:
+              $$ \partial_t\hat u(k, t) = -Dk^2\,\hat u(k, t) . $$</li>
+            <li>Für jedes $k$ eine lineare Gleichung erster Ordnung:
+              $$ \hat u(k, t) = \hat u_0(k)\,\mathrm e^{-Dk^2t} . $$</li>
+            <li>Der Faktor $\mathrm e^{-Dk^2t}$ ist eine Gaußfunktion mit
+              $\sigma^2 = 1/(2Dt)$ in $k$. Rücktransformiert ergibt er den Kern
+              $$ K(x, t) = \frac{1}{\sqrt{4\pi Dt}}\,\mathrm e^{-x^2/4Dt} . $$</li>
+            <li>Das Produkt im Spektrum wird zur Faltung im Ort:
+              $$ u(x, t) = \int_{-\infty}^{\infty}K(x - s, t)\,u_0(s)\,\mathrm ds . $$</li>
+          </ol>
+
+          <p>Das ist genau der
+            <a href="pdgl-waerme.html#kern">Wärmeleitungskern</a>, diesmal ohne
+            Ähnlichkeitsansatz gefunden. Die Abklingrate $Dk^2$ erklärt die
+            Glättung: Eine Struktur der Wellenlänge $\lambda$ verschwindet auf
+            der Zeitskala $\lambda^2/(4\pi^2D)$. Und man sieht, warum das
+            Rückwärtsrechnen schlecht gestellt ist: Rückwärts in der Zeit
+            wächst jede Welle mit $\mathrm e^{+Dk^2t}$, die kleinste Störung bei
+            großem $k$ explodiert.</p>
+
+          <h2 id="welle">Die Wellengleichung</h2>
+
+          <p>Für $u_{tt} = c^2u_{xx}$ mit $u(x, 0) = u_0$ und
+            $u_t(x, 0) = u_1$ gibt die Transformation
+            $\partial_t^2\hat u = -c^2k^2\hat u$, also</p>
+
+          $$ \hat u(k, t) = \hat u_0(k)\cos ckt + \hat u_1(k)\,\frac{\sin ckt}{ck} . $$
+
+          <p>Schreibt man $\cos ckt = \frac12(\mathrm e^{\mathrm ickt} + \mathrm e^{-\mathrm ickt})$,
+            ist jeder Summand nach der Verschiebungsregel eine verschobene
+            Kopie: $\frac12\bigl(u_0(x + ct) + u_0(x - ct)\bigr)$. Der zweite
+            Term ergibt ebenso $\frac{1}{2c}\int_{x-ct}^{x+ct}u_1\,\mathrm ds$,
+            und zusammen ist das die
+            <a href="pdgl-wellen.html#dalembert">Formel von d'Alembert</a>.</p>
+
+          <h2 id="dispersion-v">Dispersion, Phasen- und Gruppengeschwindigkeit</h2>
+
+          <p>Setzt man eine ebene Welle $\mathrm e^{\mathrm i(kx - \omega t)}$ in
+            eine lineare Gleichung mit konstanten Koeffizienten ein, bleibt eine
+            Beziehung zwischen $\omega$ und $k$ übrig, die
+            <strong>Dispersionsrelation</strong> $\omega(k)$. Wellengleichung:
+            $\omega = \pm ck$. Schrödingergleichung des freien Teilchens:
+            $\hbar\omega = \hbar^2k^2/2m$. Wärmeleitung: $\omega = -\mathrm iDk^2$
+            (rein imaginär, also Abklingen statt Schwingen). Tiefes Wasser:
+            $\omega = \sqrt{gk}$.</p>
+
+          <p>Ein Wellenpaket mit Spektrum um $k_0$ ist
+            $u = \frac{1}{2\pi}\int\hat u_0(k)\,\mathrm e^{\mathrm i(kx - \omega(k)t)}\,\mathrm dk$.
+            Mit der Taylor-Entwicklung
+            $\omega(k) \approx \omega(k_0) + \omega'(k_0)(k - k_0)$ wird daraus
+            eine Trägerwelle mal einer Hülle, die sich unverändert mit
+            $\omega'(k_0)$ bewegt.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Phasen- und Gruppengeschwindigkeit</span>
+            $$ v_\text{ph} = \frac{\omega(k)}{k}, \qquad v_\text{g} = \frac{\mathrm d\omega}{\mathrm dk} $$
+            <p>Die Wellenberge laufen mit $v_\text{ph}$, das Paket (und mit ihm
+              Energie und Information) mit $v_\text{g}$. Ohne Dispersion
+              ($\omega \propto k$) sind beide gleich. Das quadratische Glied der
+              Taylor-Entwicklung, $\omega''(k_0)$, lässt das Paket
+              zerfließen.</p>
+          </div>
+
+          <p>Für das freie Teilchen ist $v_\text{g} = \hbar k/m$, die klassische
+            Geschwindigkeit, und $v_\text{ph}$ nur halb so groß. Weil
+            $\omega$ quadratisch ist, lässt sich ein Gaußpaket exakt
+            ausrechnen: Mit der Anfangsbreite $\sigma_0$ von $|\psi|^2$ wächst
+            die Breite wie</p>
+
+          $$ \sigma(t) = \sigma_0\sqrt{1 + \Bigl(\frac{\hbar t}{2m\sigma_0^2}\Bigr)^2} . $$
+
+          <p>Der Betrag $|\hat\psi(k, t)|$ ändert sich dabei nicht; die
+            Impulsverteilung bleibt gleich, wie es für ein kräftefreies Teilchen
+            sein muss. Nur die relativen Phasen der Wellen laufen auseinander.
+            Je schmaler das Paket anfangs, desto breiter sein Impulsspektrum und
+            desto schneller zerfließt es.</p>
+
+          <h2 id="halbebene">Laplace-Gleichung in der Halbebene</h2>
+
+          <p>Die Methode funktioniert auch, wenn die zweite Variable keine Zeit
+            ist. Gesucht ist $u(x, y)$ mit $\Delta u = 0$ für $y \gt 0$,
+            $u(x, 0) = g(x)$ und $u$ beschränkt. Transformation in $x$ gibt
+            $\partial_y^2\hat u = k^2\hat u$ mit den Lösungen
+            $\mathrm e^{\pm|k|y}$; beschränkt ist nur</p>
+
+          $$ \hat u(k, y) = \hat g(k)\,\mathrm e^{-|k|y} . $$
+
+          <p>Die Rücktransformierte von $\mathrm e^{-|k|y}$ ist eine
+            Lorentzkurve, und die Faltung ergibt den Poisson-Kern der
+            Halbebene:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Poissonsche Formel für die Halbebene</span>
+            $$ u(x, y) = \frac{y}{\pi}\int_{-\infty}^{\infty}\frac{g(s)}{(x - s)^2 + y^2}\,\mathrm ds $$
+          </div>
+
+          <p>Physikalisch sagt $\mathrm e^{-|k|y}$: Eine Struktur der
+            Wellenlänge $\lambda$ auf dem Rand ist in der Höhe $\lambda$ schon
+            um den Faktor $\mathrm e^{-2\pi} \approx 1/535$ abgeklungen. Deshalb
+            sieht man aus der Ferne von einer fein strukturierten Elektrode nur
+            noch das mittlere Potential, und deshalb spürt das Kraftmikroskop
+            einzelne Atome nur aus nächster Nähe.</p>
+
+          <h2 id="raum">Drei Dimensionen: Coulomb und Yukawa</h2>
+
+          <p>Im Raum transformiert man in allen drei Koordinaten,
+            $\hat f(\vec k) = \int f(\vec r)\,\mathrm e^{-\mathrm i\vec k\cdot\vec r}\,\mathrm d^3r$.
+            Dann wird $\nabla \to \mathrm i\vec k$ und $\Delta \to -k^2$. Die
+            Poisson-Gleichung $-\Delta\Phi = \rho/\varepsilon_0$ wird zur
+            algebraischen Gleichung</p>
+
+          $$ \hat\Phi(\vec k) = \frac{\hat\rho(\vec k)}{\varepsilon_0\,k^2} . $$
+
+          <p>Für eine Punktladung ist $\hat\rho = Q$, und die Rücktransformation
+            von $1/k^2$ (in Kugelkoordinaten im $\vec k$-Raum) gibt
+            $1/(4\pi r)$, also das Coulomb-Potential
+            $\Phi = Q/(4\pi\varepsilon_0 r)$. Mit Abschirmung, etwa durch
+            bewegliche Ionen in einem Elektrolyten oder Elektronen in einem
+            Metall, lautet die Gleichung
+            $(-\Delta + \kappa^2)\Phi = \rho/\varepsilon_0$; dann steht
+            $k^2 + \kappa^2$ im Nenner, und die Lösung ist das abgeschirmte
+            Potential</p>
+
+          $$ \Phi(r) = \frac{Q}{4\pi\varepsilon_0}\,\frac{\mathrm e^{-\kappa r}}{r} . $$
+
+          <p>Hideki Yukawa hat dieselbe Form 1935 für die Kernkraft
+            vorgeschlagen, mit $1/\kappa$ als Reichweite, die von der Masse
+            eines Austauschteilchens kommt.</p>
+
+          <h2 id="kausal">Transformation in der Zeit und Kausalität</h2>
+
+          <p>Für den gedämpften Oszillator
+            $\ddot x + 2\gamma\dot x + \omega_0^2x = F(t)/m$ sucht man die
+            Antwort $G(t)$ auf einen Stoß $\delta(t)$. Mit
+            $G(t) = \frac{1}{2\pi}\int\tilde G(\omega)\,\mathrm e^{-\mathrm i\omega t}\,\mathrm d\omega$
+            wird $\mathrm d/\mathrm dt \to -\mathrm i\omega$, und</p>
+
+          $$ \tilde G(\omega) = \frac{1}{\omega_0^2 - \omega^2 - 2\mathrm i\gamma\omega} . $$
+
+          <p>Der Nenner verschwindet bei
+            $\omega_\pm = \pm\bar\omega - \mathrm i\gamma$ mit
+            $\bar\omega = \sqrt{\omega_0^2 - \gamma^2}$: Beide Pole liegen in der
+            unteren Halbebene. Das Integral über die reelle Achse rechnet man
+            mit dem <a href="../funktionentheorie/residuensatz.html#jordan">Residuensatz</a> aus und schließt den
+            Weg mit einem großen Halbkreis, auf dem
+            $\mathrm e^{-\mathrm i\omega t}$ klein wird (Abb. 2).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 330" role="img" aria-label="Komplexe Frequenzebene mit reeller und imaginärer Achse. Zwei Pole liegen symmetrisch unterhalb der reellen Achse. Ein gestrichelter Halbkreis oben schließt keinen Pol ein, ein roter Halbkreis unten schließt beide Pole ein.">
+<defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="achse" x1="60" y1="150" x2="465" y2="150" marker-end="url(#pfeil-abb2)"/>
+<line class="achse" x1="260" y1="320" x2="260" y2="10" marker-end="url(#pfeil-abb2)"/>
+<text class="klein" x="465" y="168" text-anchor="end">Re ω</text>
+<text class="klein" x="268" y="22">Im ω</text>
+<polyline class="kurve blau duenn" fill="none" stroke-dasharray="6 4" points="410,150 409.8,142.1 408.2,126.5 404.9,111.2 402.7,103.6 400,96.2 393.7,81.9 385.8,68.3 381.4,61.8 376.6,55.6 371.5,49.6 366.1,43.9 360.4,38.5 354.4,33.4 348.2,28.6 341.7,24.2 328.1,16.3 313.8,10 306.4,7.3 298.8,5.1 283.5,1.8 267.9,0.2 260,0 252.1,0.2 236.5,1.8 221.2,5.1 213.6,7.3 206.2,10 191.9,16.3 178.3,24.2 171.8,28.6 165.6,33.4 159.6,38.5 153.9,43.9 148.5,49.6 143.4,55.6 138.6,61.8 134.2,68.3 126.3,81.9 120,96.2 117.3,103.6 115.1,111.2 111.8,126.5 110.2,142.1 110,150"/>
+<polyline class="kurve kupfer" fill="none" points="410,150 409.8,157.9 408.2,173.5 404.9,188.8 402.7,196.4 400,203.8 393.7,218.1 385.8,231.7 381.4,238.2 376.6,244.4 371.5,250.4 366.1,256.1 360.4,261.5 354.4,266.6 348.2,271.4 341.7,275.8 328.1,283.7 313.8,290 306.4,292.7 298.8,294.9 283.5,298.2 267.9,299.8 260,300 252.1,299.8 236.5,298.2 221.2,294.9 213.6,292.7 206.2,290 191.9,283.7 178.3,275.8 171.8,271.4 165.6,266.6 159.6,261.5 153.9,256.1 148.5,250.4 143.4,244.4 138.6,238.2 134.2,231.7 126.3,218.1 120,203.8 117.3,196.4 115.1,188.8 111.8,173.5 110.2,157.9 110,150"/>
+<line class="kurve" x1="110" y1="150" x2="410" y2="150"/>
+<line class="achse" x1="320" y1="150" x2="350" y2="150" marker-end="url(#pfeil-abb2)"/>
+<line class="kurve kupfer" x1="278" y1="298.9" x2="242" y2="298.9" marker-end="url(#pfeil-abb2)"/>
+<line class="kurve" x1="164" y1="189" x2="176" y2="201"/>
+<line class="kurve" x1="164" y1="201" x2="176" y2="189"/>
+<line class="kurve" x1="344" y1="189" x2="356" y2="201"/>
+<line class="kurve" x1="344" y1="201" x2="356" y2="189"/>
+<text class="klein halo" x="350" y="220" text-anchor="middle">ω₊ = ω̄ − iγ</text>
+<text class="klein halo" x="170" y="220" text-anchor="middle">ω₋ = −ω̄ − iγ</text>
+<text class="klein blau halo" x="372" y="38">t &lt; 0: oben schließen</text>
+<text class="klein kupfer halo" x="372" y="275">t &gt; 0: unten schließen</text>
+</svg>
+<figcaption>Abb. 2: Die komplexe $\omega$-Ebene. Die Pole von
+              $\tilde G$ (Kreuze) liegen unterhalb der reellen Achse. Für
+              $t \lt 0$ schließt man den Weg oben (blau gestrichelt): kein Pol
+              innen, also $G = 0$. Für $t \gt 0$ schließt man unten (rot): Die
+              Residuen ergeben die gedämpfte Schwingung.</figcaption>
+          </figure>
+
+          <div class="merkkasten">
+            <span class="titel">Antwort des gedämpften Oszillators auf einen Stoß</span>
+            $$ G(t) = \Theta(t)\,\mathrm e^{-\gamma t}\,\frac{\sin\bar\omega t}{\bar\omega} $$
+            <p>Sie verschwindet für $t \lt 0$. Diese Kausalität ist im Spektrum
+              daran zu erkennen, dass $\tilde G$ in der oberen Halbebene keine
+              Pole hat.</p>
+          </div>
+
+          <p>Ohne Dämpfung liegen die Pole auf der reellen Achse, und das
+            Integral ist zunächst nicht definiert. Man muss sagen, auf welcher
+            Seite man an ihnen vorbeigeht. Verschiebt man sie um
+            $-\mathrm i\varepsilon$ nach unten, entsteht die kausale (retardierte)
+            Lösung; nach oben verschoben die avancierte, die vor dem Stoß
+            schwingt und danach ruht. Genauso wählt man in der Elektrodynamik
+            die retardierten Potentiale aus, nur mit Polen bei
+            $\omega = \pm ck$ für jede Wellenzahl.</p>
+
+          <h2 id="grenzen">Grenzen und Verwandte</h2>
+
+          <p>Auf der Halbgeraden $x \gt 0$ hilft eine Fortsetzung: Bei
+            $u(0) = 0$ setzt man ungerade fort und erhält die
+            Sinustransformation, bei $u_x(0) = 0$ gerade und die
+            Kosinustransformation. Für Anfangswertprobleme in der Zeit, bei denen
+            die Lösung wachsen darf, nimmt man die Laplace-Transformation
+            $\int_0^\infty f(t)\,\mathrm e^{-st}\,\mathrm dt$, die den Anfangswert
+            gleich mitbringt. Bei ortsabhängigen Koeffizienten entkoppeln die
+            Wellenzahlen nicht mehr. Auf dem Rechner nutzt man die schnelle
+            Fouriertransformation (FFT) trotzdem: Beim Split-Step-Verfahren für
+            die Schrödingergleichung wechselt man in jedem Zeitschritt zwischen
+            Ort (dort wirkt das Potential) und Spektrum (dort wirkt die kinetische
+            Energie).</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Ein Laserpuls auf einem Kupferdraht</h3>
+            <p>Ein kurzer Laserpuls erwärmt einen langen, dünnen Kupferdraht an
+              einer Stelle. Danach ist das Temperaturprofil eine Gaußglocke mit
+              der Breite $\sigma_0 = 1{,}0\,\mathrm{mm}$ und der Höhe
+              $\Delta T_0 = 50\,\mathrm K$. Kupfer hat
+              $D = 1{,}11\cdot 10^{-4}\,\mathrm{m^2/s}$; Wärmeabgabe an die Luft
+              wird vernachlässigt.</p>
+            <p><strong>Gegeben:</strong> $\sigma_0$, $\Delta T_0$, $D$.
+              <strong>Gesucht:</strong> Breite und Höhe als Funktion der Zeit,
+              Zeit bis zur halben Höhe, Abklingzeiten von Strukturen mit
+              $1\,\mathrm{mm}$ und $1\,\mathrm{cm}$ Wellenlänge.</p>
+            <ol>
+              <li>Im Spektrum: $\hat u_0 \propto \mathrm e^{-\sigma_0^2k^2/2}$,
+                nach der Zeit $t$ mal $\mathrm e^{-Dk^2t}$, zusammen
+                $\mathrm e^{-(\sigma_0^2 + 2Dt)k^2/2}$. Das ist wieder eine
+                Gaußfunktion mit
+                $$ \sigma(t)^2 = \sigma_0^2 + 2Dt . $$</li>
+              <li>Die Fläche unter der Kurve (die Wärmemenge) ist
+                $\hat u(0, t)$ und bleibt gleich. Darum fällt die Höhe wie
+                $\Delta T(t) = \Delta T_0\,\sigma_0/\sigma(t)$.</li>
+              <li>Halbe Höhe bei $\sigma = 2\sigma_0$, also $2Dt = 3\sigma_0^2$:
+                $$ \begin{aligned} t &= \frac{3\sigma_0^2}{2D} \\ &= \frac{3\cdot(1{,}0\cdot 10^{-3}\,\mathrm m)^2}{2\cdot 1{,}11\cdot 10^{-4}\,\mathrm{m^2/s}} = 13{,}5\,\mathrm{ms} . \end{aligned} $$</li>
+              <li>Abklingzeit einer Welle: $\tau = 1/(Dk^2) = \lambda^2/(4\pi^2D)$.
+                Für $\lambda = 1\,\mathrm{mm}$:
+                $$ \begin{aligned} \tau &= \frac{(10^{-3}\,\mathrm m)^2}{4\pi^2\cdot 1{,}11\cdot 10^{-4}\,\mathrm{m^2/s}} \\ &= 0{,}23\,\mathrm{ms} , \end{aligned} $$
+                für $\lambda = 1\,\mathrm{cm}$ hundertmal länger, $23\,\mathrm{ms}$.</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm{m^2}/(\mathrm{m^2/s}) = \mathrm s$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Nach $13{,}5\,\mathrm{ms}$
+              ist der Temperaturbuckel nur noch $25\,\mathrm K$ hoch und
+              $2\,\mathrm{mm}$ breit. Kupfer leitet so gut, dass ein
+              Millimeter-Fleck in Millisekunden verläuft. Eine zehnmal feinere
+              Struktur verschwindet hundertmal schneller; die quadratische
+              Abhängigkeit von $k$ ist die Glättung der Wärmeleitung in einer
+              Zahl.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Wie schnell ein Elektron zerfließt</h3>
+            <p>Ein freies Elektron ($m = 9{,}11\cdot 10^{-31}\,\mathrm{kg}$)
+              ist anfangs als Gaußpaket mit $\sigma_0 = 0{,}10\,\mathrm{nm}$
+              lokalisiert, ungefähr der Größe eines Atoms. Zum Vergleich ein
+              Staubkorn mit $m = 1\,\mu\mathrm g$ und $\sigma_0 = 1\,\mu\mathrm m$.</p>
+            <p><strong>Gegeben:</strong> $m$, $\sigma_0$, $\hbar = 1{,}055\cdot 10^{-34}\,\mathrm{J\,s}$.
+              <strong>Gesucht:</strong> Zeitskala des Zerfließens, Breite nach
+              $1\,\mathrm{ns}$.</p>
+            <ol>
+              <li>Aus der Breitenformel: Das Zerfließen setzt ein, wenn
+                $\hbar t/(2m\sigma_0^2) \approx 1$ ist, also nach
+                $$ \begin{aligned} \tau &= \frac{2m\sigma_0^2}{\hbar} \\ &= \frac{2\cdot 9{,}11\cdot 10^{-31}\,\mathrm{kg}\cdot(10^{-10}\,\mathrm m)^2}{1{,}055\cdot 10^{-34}\,\mathrm{J\,s}} \\ &= 1{,}7\cdot 10^{-16}\,\mathrm s . \end{aligned} $$</li>
+              <li>Für $t \gg \tau$ wächst die Breite linear:
+                $\sigma \approx \sigma_0\,t/\tau$. Nach $1\,\mathrm{ns}$:
+                $$ \begin{aligned} \sigma &\approx 0{,}10\,\mathrm{nm}\cdot\frac{10^{-9}\,\mathrm s}{1{,}73\cdot 10^{-16}\,\mathrm s} \\ &= 5{,}8\cdot 10^{5}\,\mathrm{nm} = 0{,}58\,\mathrm{mm} . \end{aligned} $$</li>
+              <li>Staubkorn:
+                $\tau = 2\cdot 10^{-9}\,\mathrm{kg}\cdot(10^{-6}\,\mathrm m)^2/(1{,}055\cdot 10^{-34}\,\mathrm{J\,s}) = 1{,}9\cdot 10^{13}\,\mathrm s$,
+                rund $600\,000$ Jahre.</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm{kg\,m^2}/(\mathrm{J\,s}) = \mathrm{kg\,m^2}/(\mathrm{kg\,m^2\,s^{-1}}) = \mathrm s$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Das lineare Wachstum
+              hat einen einfachen Grund: Die Geschwindigkeitsunschärfe
+              $\hbar/(2m\sigma_0) = 5{,}8\cdot 10^{5}\,\mathrm{m/s}$ bleibt
+              konstant, und nach $1\,\mathrm{ns}$ ist das Paket um diese
+              Geschwindigkeit mal die Zeit breit. Ein Elektron, das man nicht
+              festhält, verschmiert in einer Nanosekunde auf Millimeter. Beim
+              Staubkorn steht $m\sigma_0^2$ im Zähler; es ist $10^{29}$-mal so
+              groß, und von Zerfließen ist nichts zu merken.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 3: Das Potential über einem Elektrodenstreifen</h3>
+            <p>In einer leitenden, geerdeten Ebene $y = 0$ liegt ein langer
+              Streifen der Breite $2b = 2\,\mathrm{mm}$ (durch schmale Spalte
+              isoliert) auf $U = 10\,\mathrm V$. Darüber ist Vakuum.</p>
+            <p><strong>Gegeben:</strong> $b$, $U$.
+              <strong>Gesucht:</strong> Potential $\Phi(x, y)$, Wert über der
+              Mitte in den Höhen $y = b$ und $y = 10b$, Verhalten in großer
+              Entfernung.</p>
+            <ol>
+              <li>Randwerte: $g = U$ für $|x| \lt b$, sonst $0$. Spektrum:
+                $\hat g(k) = 2U\sin(kb)/k$.</li>
+              <li>In der Höhe $y$: $\hat\Phi = \hat g(k)\,\mathrm e^{-|k|y}$.
+                Rücktransformation über die Poissonsche Formel:
+                $$ \begin{aligned} \Phi(x, y) &= \frac{U y}{\pi}\int_{-b}^{b}\frac{\mathrm ds}{(x - s)^2 + y^2} \\ &= \frac{U}{\pi}\Bigl(\arctan\frac{x + b}{y} - \arctan\frac{x - b}{y}\Bigr) . \end{aligned} $$</li>
+              <li>Über der Mitte ($x = 0$) in der Höhe $y = b$:
+                $\Phi = \frac{U}{\pi}\cdot 2\arctan 1 = \frac{U}{2} = 5{,}0\,\mathrm V$.</li>
+              <li>In der Höhe $y = 10b = 1\,\mathrm{cm}$:
+                $\Phi = \frac{2U}{\pi}\arctan 0{,}1 = 0{,}634\,\mathrm V$.</li>
+              <li>Für $y \gg b$ sieht man nur noch $\hat g(0) = 2Ub$:
+                $\Phi \approx \frac{2Ub}{\pi}\,\frac{y}{x^2 + y^2}$, auf der Achse
+                $2Ub/(\pi y) = 0{,}637\,\mathrm V$ bei $y = 10b$.</li>
+            </ol>
+            <p>Einheitencheck: $\arctan$ ist dimensionslos, $\Phi$ hat die
+              Einheit von $U$; $\hat g$ hat $\mathrm{V\,m}$, das Integral
+              $\int\hat g\,\mathrm dk$ wieder $\mathrm V$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> In der Höhe einer
+              halben Streifenbreite misst man die halbe Spannung, und das ist
+              geometrisch klar: Von dort aus nimmt der Streifen genau einen Winkel
+              von $90^\circ$ der $180^\circ$ des Bodens ein. Weit oben zählt nur
+              noch die Fläche $2b\cdot U$ unter den Randwerten, wie bei einer Linienladung vor der
+              geerdeten Ebene, die mit ihrem Spiegelbild einen Dipol bildet; die Näherung weicht bei $y = 10b$ nur
+              noch um $0{,}3\,\%$ ab.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Es gilt die Konvention
+            $\hat f(k) = \int f(x)\,\mathrm e^{-\mathrm ikx}\,\mathrm dx$ und in
+            der Zeit $\mathrm e^{-\mathrm i\omega t}$ in der
+            Rücktransformation.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1: Drei Transformierte
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <ol type="a">
+              <li>Berechne $\hat f$ für den Rechteckpuls $f = 1$ für
+                $|x| \lt a$, sonst $0$. Wo liegt die erste Nullstelle?</li>
+              <li>Berechne $\hat f$ für $f = \mathrm e^{-a|x|}$ mit $a \gt 0$.</li>
+              <li>Zeige mit der Ableitungsregel, dass $\hat f$ für
+                $f = \mathrm e^{-x^2/2}$ die Gleichung
+                $\hat f'(k) = -k\,\hat f(k)$ erfüllt, und schließe auf
+                $\hat f$.</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a) und (b) einfach integrieren; bei (b) das Integral an der Null teilen. Für (c) ist $f' = -xf$; wende auf beide Seiten die Regeln für Ableitung und Multiplikation mit $x$ an.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\hat f = \int_{-a}^{a}\mathrm e^{-\mathrm ikx}\,\mathrm dx = \frac{\mathrm e^{\mathrm ika} - \mathrm e^{-\mathrm ika}}{\mathrm ik} = \frac{2\sin ka}{k}$,
+                  erste Nullstelle bei $k = \pi/a$. Je schmaler der Puls, desto
+                  breiter das Spektrum.</li>
+                <li>$\int_0^\infty\mathrm e^{-(a + \mathrm ik)x}\,\mathrm dx + \int_{-\infty}^0\mathrm e^{(a - \mathrm ik)x}\,\mathrm dx = \frac{1}{a + \mathrm ik} + \frac{1}{a - \mathrm ik} = \frac{2a}{a^2 + k^2}$.</li>
+                <li>$f' = -x f$. Transformiert: links $\mathrm ik\hat f$, rechts
+                  $-\mathrm i\hat f'$ (Regel für $x f$). Also
+                  $\hat f' = -k\hat f$ und $\hat f = C\,\mathrm e^{-k^2/2}$ mit
+                  $C = \hat f(0) = \int\mathrm e^{-x^2/2}\,\mathrm dx = \sqrt{2\pi}$.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"a": "Konstante der Balkengleichung"}'>
+            <h3>Aufgabe 2: Dispersionsrelationen
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Setze $\mathrm e^{\mathrm i(kx - \omega t)}$ ein und bestimme
+              $\omega(k)$, $v_\text{ph}$ und $v_\text{g}$.</p>
+            <ol type="a">
+              <li>Klein-Gordon-Gleichung
+                $u_{tt} = c^2u_{xx} - (mc^2/\hbar)^2\,u$ (relativistisches
+                Teilchen). Was ergibt $v_\text{ph}\,v_\text{g}$?</li>
+              <li>Biegeschwingungen eines Balkens, $u_{tt} = -a^2u_{xxxx}$.</li>
+              <li>Welche der beiden Gleichungen lässt ein Paket zerfließen?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Jede Zeitableitung gibt $-\mathrm i\omega$, jede Ortsableitung $\mathrm ik$. Löse nach $\omega$ auf und leite für $v_\text{g}$ ab.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$-\omega^2 = -c^2k^2 - (mc^2/\hbar)^2$, also
+                  $\omega = \sqrt{c^2k^2 + (mc^2/\hbar)^2}$. Mal $\hbar$ ist das
+                  $E = \sqrt{p^2c^2 + m^2c^4}$.
+                  $v_\text{ph} = \omega/k \gt c$, $v_\text{g} = c^2k/\omega \lt c$,
+                  und $v_\text{ph}v_\text{g} = c^2$. Die Gruppe (das Teilchen)
+                  bleibt langsamer als das Licht.</li>
+                <li>$-\omega^2 = -a^2k^4$, $\omega = ak^2$,
+                  $v_\text{ph} = ak$, $v_\text{g} = 2ak = 2v_\text{ph}$. Kurze
+                  Biegewellen laufen schneller; ein Schlag auf eine Stange klingt
+                  deshalb wie ein Zwitschern, die hohen Töne kommen zuerst an.</li>
+                <li>Beide, weil $\omega''(k) \ne 0$ ist. Nur bei
+                  $\omega \propto k$ bleibt die Form erhalten.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"ΔT": "Temperaturerhöhung im Abschnitt"}'>
+            <h3>Aufgabe 3: Ein erwärmter Abschnitt
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>In einem langen Kupferstab ($D = 1{,}11\cdot 10^{-4}\,\mathrm{m^2/s}$)
+              ist ein Abschnitt der Länge $2a = 2\,\mathrm{cm}$ um
+              $\Delta T = 40\,\mathrm K$ wärmer als der Rest.</p>
+            <ol type="a">
+              <li>Zeige mit Faltung und Kern, dass
+                $u(x, t) = \frac{\Delta T}{2}\bigl[\operatorname{erf}\frac{x + a}{\sqrt{4Dt}} - \operatorname{erf}\frac{x - a}{\sqrt{4Dt}}\bigr]$
+                mit $\operatorname{erf}(z) = \frac{2}{\sqrt\pi}\int_0^z\mathrm e^{-s^2}\,\mathrm ds$.</li>
+              <li>Wie warm ist die Mitte nach $1{,}0\,\mathrm s$? (Es ist
+                $\operatorname{erf}(0{,}475) = 0{,}498$.)</li>
+              <li>Wann ist die Erhöhung in der Mitte auf die Hälfte gefallen?
+                (Es ist $\operatorname{erf}(0{,}477) = 0{,}500$.)</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a) falte das Rechteck mit dem Wärmeleitungskern und substituiere $z = (x - s)/\sqrt{4Dt}$. Für (b) und (c) setze $x = 0$; dann bleibt $\Delta T\operatorname{erf}(a/\sqrt{4Dt})$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$u = \Delta T\int_{-a}^{a}\frac{1}{\sqrt{4\pi Dt}}\,\mathrm e^{-(x - s)^2/4Dt}\,\mathrm ds$.
+                  Mit $z = (x - s)/\sqrt{4Dt}$ wird daraus
+                  $\frac{\Delta T}{\sqrt\pi}\int_{(x-a)/\sqrt{4Dt}}^{(x+a)/\sqrt{4Dt}}\mathrm e^{-z^2}\,\mathrm dz$,
+                  und das ist die angegebene Differenz.</li>
+                <li>$\sqrt{4Dt} = \sqrt{4\cdot 1{,}11\cdot 10^{-4}\cdot 1{,}0}\,\mathrm m = 2{,}11\,\mathrm{cm}$,
+                  $a/\sqrt{4Dt} = 0{,}475$. In der Mitte ist
+                  $u = \Delta T\operatorname{erf}(0{,}475) = 40\,\mathrm K\cdot 0{,}498 = 19{,}9\,\mathrm K$.</li>
+                <li>$a/\sqrt{4Dt} = 0{,}477$, also
+                  $t = \frac{a^2}{4D\cdot 0{,}477^2} = \frac{(0{,}01\,\mathrm m)^2}{4\cdot 1{,}11\cdot 10^{-4}\,\mathrm{m^2/s}\cdot 0{,}2275} = 0{,}99\,\mathrm s$.
+                  Teil (b) lag also fast genau auf diesem Zeitpunkt.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4: Die Dünung eines fernen Sturms
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Wellen auf tiefem Wasser gehorchen $\omega = \sqrt{gk}$. Ein Sturm
+              erzeugt $2000\,\mathrm{km}$ vor einer Küste Wellen mit vielen
+              Perioden.</p>
+            <ol type="a">
+              <li>Berechne Wellenlänge, $v_\text{ph}$ und $v_\text{g}$ für die
+                Perioden $T = 8\,\mathrm s$ und $T = 16\,\mathrm s$.</li>
+              <li>Wann kommen die beiden Wellen an der Küste an? Welche zuerst?</li>
+              <li>Warum ist die Dünung an der Küste so regelmäßig, obwohl die
+                See im Sturm chaotisch war?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Aus $\omega = \sqrt{gk}$ folgen $k = \omega^2/g$, $v_\text{ph} = g/\omega$ und $v_\text{g} = g/(2\omega)$. Die Energie reist mit der Gruppengeschwindigkeit.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\omega = 2\pi/T$, $k = \omega^2/g$, $v_\text{ph} = g/\omega$,
+                  $v_\text{g} = g/(2\omega)$. Für $T = 8\,\mathrm s$:
+                  $\omega = 0{,}785\,\mathrm{s^{-1}}$, $\lambda = 2\pi/k = 99{,}9\,\mathrm m$,
+                  $v_\text{ph} = 12{,}5\,\mathrm{m/s}$, $v_\text{g} = 6{,}2\,\mathrm{m/s}$.
+                  Für $T = 16\,\mathrm s$: $\lambda = 400\,\mathrm m$,
+                  $v_\text{ph} = 25{,}0\,\mathrm{m/s}$, $v_\text{g} = 12{,}5\,\mathrm{m/s}$.</li>
+                <li>Energie läuft mit $v_\text{g}$:
+                  $2\cdot 10^6\,\mathrm m/(12{,}5\,\mathrm{m/s}) = 1{,}6\cdot 10^5\,\mathrm s = 44\,\mathrm h$
+                  für die langen Wellen, $89\,\mathrm h$ für die kurzen. Die
+                  langen kommen fast zwei Tage früher.</li>
+                <li>Die Dispersion sortiert die Wellen: An einem Ort kommen zu
+                  einer Zeit nur die Wellen an, deren Gruppengeschwindigkeit
+                  gerade Entfernung durch Laufzeit ist. Aus dem breiten
+                  Spektrum des Sturms bleibt jeweils ein schmales Band, also
+                  eine fast reine Sinuswelle, deren Periode im Lauf der Tage
+                  abnimmt. Surfer nutzen genau das für ihre Vorhersagen.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 5: Abgeschirmte Ladung
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <ol type="a">
+              <li>Zeige, dass die dreidimensionale Fouriertransformierte von
+                $\mathrm e^{-\kappa r}/(4\pi r)$ gleich $1/(k^2 + \kappa^2)$ ist.
+                Lege dazu $\vec k$ in die $z$-Richtung und rechne in
+                Kugelkoordinaten.</li>
+              <li>Löse damit $(-\Delta + \kappa^2)\Phi = Q\,\delta(\vec r)/\varepsilon_0$.
+                Was ergibt sich für $\kappa \to 0$?</li>
+              <li>In einer Kochsalzlösung mit $0{,}1\,\mathrm{mol/l}$ ist die
+                Abschirmlänge $1/\kappa \approx 0{,}96\,\mathrm{nm}$. Um welchen
+                Faktor ist das Potential eines Ions in $3\,\mathrm{nm}$ Abstand
+                gegenüber dem ungeschirmten Coulomb-Potential geschwächt?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a) ergibt das Integral über $\cos\vartheta$ den Faktor $2\sin(kr)/(kr)$; das verbleibende Integral $\int_0^\infty\mathrm e^{-\kappa r}\sin kr\,\mathrm dr$ steht in jeder Tabelle. Für (b) transformiere die Gleichung und benutze (a) rückwärts.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Mit $\vec k\cdot\vec r = kr\cos\vartheta$ und $u = \cos\vartheta$:
+                  $$ \begin{aligned} &\int\frac{\mathrm e^{-\kappa r}}{4\pi r}\,\mathrm e^{-\mathrm ikru}\,r^2\,\mathrm dr\,\mathrm du\,\mathrm d\varphi \\ &\quad = \frac12\int_0^\infty r\,\mathrm e^{-\kappa r}\,\frac{2\sin kr}{kr}\,\mathrm dr . \end{aligned} $$
+                  Das ist $\frac1k\int_0^\infty\mathrm e^{-\kappa r}\sin kr\,\mathrm dr = \frac1k\cdot\frac{k}{\kappa^2 + k^2}$.</li>
+                <li>Transformiert: $(k^2 + \kappa^2)\hat\Phi = Q/\varepsilon_0$,
+                  also $\hat\Phi = \frac{Q}{\varepsilon_0(k^2 + \kappa^2)}$ und mit (a)
+                  $\Phi = \frac{Q}{4\pi\varepsilon_0}\,\frac{\mathrm e^{-\kappa r}}{r}$.
+                  Für $\kappa \to 0$ das Coulomb-Potential.</li>
+                <li>Der Faktor ist $\mathrm e^{-\kappa r} = \mathrm e^{-3/0{,}96} = \mathrm e^{-3{,}1} = 0{,}044$.
+                  Schon in $3\,\mathrm{nm}$ Abstand sind nur noch gut $4\,\%$ übrig (die Schwächung durch das Wasser selbst, $\varepsilon_r \approx 80$, steckt in beiden Potentialen gleich);
+                  Ionen in Salzwasser spüren sich kaum über ihre Nachbarn
+                  hinaus.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"ω_±": "Pole der Fouriertransformierten"}'>
+            <h3>Aufgabe 6: Ein Stoß gegen den gedämpften Oszillator
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein Körper ($m = 0{,}20\,\mathrm{kg}$) an einer Feder schwingt
+              frei mit $f_0 = 2{,}0\,\mathrm{Hz}$, die Dämpfung ist
+              $\gamma = 0{,}50\,\mathrm{s^{-1}}$. Er ruht und erhält zur Zeit
+              $t = 0$ einen kurzen Stoß $p = 0{,}050\,\mathrm{N\,s}$.</p>
+            <ol type="a">
+              <li>Bestimme die Pole von $\tilde G(\omega)$ und berechne $G(t)$
+                für $t \gt 0$ mit dem Residuensatz (Weg unten herum, also im
+                Uhrzeigersinn).</li>
+              <li>Gib die Bewegung $x(t)$ an und berechne die größte
+                Auslenkung näherungsweise.</li>
+              <li>Was würde man erhalten, wenn man die Pole zur Berechnung in die
+                obere Halbebene legt? Warum ist das physikalisch falsch?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Zerlege den Nenner in $-(\omega - \omega_+)(\omega - \omega_-)$. Für $t \gt 0$ wird $\mathrm e^{-\mathrm i\omega t}$ in der unteren Halbebene klein; dort läuft der Weg im Uhrzeigersinn. Ein Stoß $p\,\delta(t)$ ergibt $x = (p/m)\,G$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\omega_0^2 - \omega^2 - 2\mathrm i\gamma\omega = -(\omega - \omega_+)(\omega - \omega_-)$
+                  mit $\omega_\pm = \pm\bar\omega - \mathrm i\gamma$. Für $t \gt 0$
+                  verschwindet $\mathrm e^{-\mathrm i\omega t}$ in der unteren
+                  Halbebene; der Weg dort läuft im Uhrzeigersinn, Faktor
+                  $-2\pi\mathrm i$:
+                  $$ \begin{aligned} G &= \frac{-2\pi\mathrm i}{2\pi}\Bigl[\frac{-\mathrm e^{-\mathrm i\omega_+t}}{\omega_+ - \omega_-} + \frac{-\mathrm e^{-\mathrm i\omega_-t}}{\omega_- - \omega_+}\Bigr] \\ &= \frac{\mathrm i\,\mathrm e^{-\gamma t}}{2\bar\omega}\bigl(\mathrm e^{-\mathrm i\bar\omega t} - \mathrm e^{\mathrm i\bar\omega t}\bigr) , \end{aligned} $$
+                  also $G = \mathrm e^{-\gamma t}\sin(\bar\omega t)/\bar\omega$.</li>
+                <li>Der Stoß ist $F = p\,\delta(t)$, also
+                  $x(t) = \frac{p}{m}\,G(t)$. Mit
+                  $\omega_0 = 2\pi\cdot 2{,}0\,\mathrm{s^{-1}} = 12{,}57\,\mathrm{s^{-1}}$
+                  ist $\bar\omega = \sqrt{12{,}57^2 - 0{,}50^2}\,\mathrm{s^{-1}} = 12{,}56\,\mathrm{s^{-1}}$
+                  und
+                  $$ \begin{aligned} x(t) &= \frac{0{,}050\,\mathrm{N\,s}}{0{,}20\,\mathrm{kg}\cdot 12{,}56\,\mathrm{s^{-1}}}\,\mathrm e^{-\gamma t}\sin\bar\omega t \\ &= 2{,}0\,\mathrm{cm}\cdot\mathrm e^{-\gamma t}\sin\bar\omega t . \end{aligned} $$
+                  Das erste Maximum liegt etwa nach einer Viertelperiode
+                  ($0{,}12\,\mathrm s$) und ist $2{,}0\,\mathrm{cm}\cdot\mathrm e^{-0{,}06} = 1{,}9\,\mathrm{cm}$.</li>
+                <li>Mit beiden Polen oben müsste man für $t \gt 0$ unten schließen
+                  und fände nichts: $G = 0$ für $t \gt 0$. Für $t \lt 0$ gäbe es
+                  dagegen eine Schwingung, die mit dem Stoß endet. Der Körper
+                  würde auf den Stoß reagieren, bevor er kommt; das widerspricht
+                  der Kausalität. Die Lage der Pole entscheidet, ob die Lösung
+                  retardiert oder avanciert ist.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

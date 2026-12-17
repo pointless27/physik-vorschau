@@ -382,7 +382,7 @@ var FORMELSAMMLUNG = {
    "W_b": "Arbeit entlang Weg b",
    "W_i": "Arbeit auf dem i-ten Wegstück",
    "c": "Konstante (Stärke des Kraftfelds)",
-   "f": "Betrag der Zentralkraft als Funktion des Abstands",
+   "f": "Radialkomponente der Zentralkraft (positiv: abstoßend)",
    "g": "Fallbeschleunigung",
    "h": "Höhe",
    "i": "Nummer des Wegstücks",
@@ -391,8 +391,8 @@ var FORMELSAMMLUNG = {
    "r": "Ortsvektor",
    "r_(a)": "Ort auf Weg a",
    "r_(b)": "Ort auf Weg b",
-   "r_1": "Anfangspunkt des Wegs",
-   "r_2": "Endpunkt des Wegs",
+   "r_1": "Abstand des Anfangspunkts vom Zentrum",
+   "r_2": "Abstand des Endpunkts vom Zentrum",
    "r_i": "Ort des i-ten Wegstücks",
    "s": "Weg",
    "t": "Zeit",
@@ -459,6 +459,7 @@ var FORMELSAMMLUNG = {
    "v": "Geschwindigkeit",
    "x": "Ort bzw. Weg",
    "z": "Höhe",
+   "Λ": "mittlere freie Weglänge",
    "η": "Viskosität der Flüssigkeit",
    "θ": "Glanzwinkel (gegen die Netzebene gemessen)",
    "λ": "Wellenlänge",
@@ -467,7 +468,8 @@ var FORMELSAMMLUNG = {
    "ρ": "Dichte",
    "ρ_Fl": "Dichte der Flüssigkeit",
    "σ": "Wirkungsquerschnitt",
-   "τ": "Zeit zwischen zwei Sprüngen"
+   "τ": "Zeit zwischen zwei Sprüngen",
+   "ℓ": "Länge eines Sprungs"
   }
  },
  "aufloesung": {
@@ -775,13 +777,13 @@ var FORMELSAMMLUNG = {
    "a": "Beschleunigung",
    "a_0": "Anfangsbeschleunigung",
    "b": "Integrationskonstante (Ort bei t = 0)",
-   "c": "Reibungskonstante des Luftwiderstands (Einheit 1/s)",
+   "c": "Reibungskonstante (Reibungsbeschleunigung pro Geschwindigkeit, Einheit 1/s)",
    "d": "Höhe der untersten Kugel über dem Boden",
    "e": "Eulersche Zahl",
    "g": "Fallbeschleunigung",
    "h": "Fallhöhe",
    "r": "Ortsvektor",
-   "s": "Ort (zurückgelegter Weg entlang der Bahn)",
+   "s": "Ort (Koordinate auf der Geraden)",
    "s_0": "Anfangsort",
    "s_1": "Ort zum Zeitpunkt t₁",
    "s_2": "Ort zum Zeitpunkt t₂",
@@ -1076,6 +1078,91 @@ var FORMELSAMMLUNG = {
    "τ": "Lebensdauer des klassischen Atoms"
   }
  },
+ "cauchy": {
+  "kaesten": [
+   {
+    "html": "$$ \\oint_{|z - z_0| = r} (z - z_0)^n\\,\\mathrm dz = \\begin{cases} 2\\pi\\mathrm i, & n = -1, \\\\ 0, & n \\ne -1 . \\end{cases} $$\n<p>Der Wert hängt nicht vom Radius ab. Nur die Potenz $-1$\n„sieht“ das Loch.</p>",
+    "tab": "vertiefung",
+    "titel": "Merke"
+   },
+   {
+    "html": "<p>Ist $D$ offen und $f \\in H(D)$, so ist\n$\\oint_{\\partial\\Delta} f(z)\\,\\mathrm dz = 0$ für jedes\nabgeschlossene Dreieck $\\Delta \\subset D$.</p>",
+    "tab": "vertiefung",
+    "titel": "Lemma von Goursat"
+   },
+   {
+    "html": "<p>Ist $G$ ein sternförmiges Gebiet und $f \\in H(G)$, so hat $f$ eine\nStammfunktion auf $G$, und für jeden geschlossenen Weg $\\gamma$ in\n$G$ gilt</p>\n$$ \\oint_\\gamma f(z)\\,\\mathrm dz = 0 . $$\n<p>Das gilt auch, wenn $f$ in einem Punkt von $G$ nur stetig ist.</p>",
+    "tab": "vertiefung",
+    "titel": "Cauchyscher Integralsatz (sternförmige Gebiete)"
+   },
+   {
+    "html": "<p>Sei $G$ ein Gebiet, $f \\in H(G)$ und die abgeschlossene\nKreisscheibe $|w - z_0| \\le r$ in $G$. Dann gilt für alle $z$ mit\n$|z - z_0| \\lt r$</p>\n$$ f(z) = \\frac{1}{2\\pi\\mathrm i}\\oint_{|w - z_0| = r} \\frac{f(w)}{w - z}\\,\\mathrm dw . $$",
+    "tab": "vertiefung",
+    "titel": "Satz (Cauchysche Integralformel)"
+   },
+   {
+    "html": "<p>Jede holomorphe Funktion ist beliebig oft komplex differenzierbar,\nund</p>\n$$ f^{(n)}(z) = \\frac{n!}{2\\pi\\mathrm i}\\oint_{|w - z_0| = r} \\frac{f(w)}{(w - z)^{n+1}}\\,\\mathrm dw . $$\n<p>Um jeden Punkt $z_0 \\in D$ wird $f$ durch seine Taylorreihe\ndargestellt,</p>\n$$ \\begin{gathered} f(z) = \\sum_{n=0}^\\infty a_n (z - z_0)^n, \\\\ a_n = \\frac{f^{(n)}(z_0)}{n!} = \\frac{1}{2\\pi\\mathrm i}\\oint \\frac{f(w)}{(w - z_0)^{n+1}}\\,\\mathrm dw , \\end{gathered} $$\n<p>und die Reihe konvergiert auf der größten offenen Kreisscheibe um\n$z_0$, die noch in $D$ liegt.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz"
+   },
+   {
+    "html": "<p>Stimmen zwei holomorphe Funktionen auf einem Gebiet $G$ auf einer\nMenge überein, die einen Häufungspunkt in $G$ hat (etwa auf einem\nStück Kurve oder auf $1/n$, $n \\in \\mathbb N$), so sind sie auf ganz\n$G$ gleich.</p>",
+    "tab": "vertiefung",
+    "titel": "Identitätssatz"
+   },
+   {
+    "html": "<p>Hat $|f|$ für $f \\in H(G)$ ein lokales Maximum in $G$, so ist $f$\nkonstant. Ist $G$ beschränkt und $f$ auf dem Abschluss stetig, so nimmt\n$|f|$ sein Maximum über den Abschluss daher auf dem Rand an.</p>",
+    "tab": "vertiefung",
+    "titel": "Maximumprinzip"
+   }
+  ],
+  "symbole": {
+   "D": "offene Menge",
+   "E": "Energie",
+   "F": "Stammfunktion bzw. komplexes Potential",
+   "G": "Gebiet",
+   "H": "H(D): Menge der holomorphen Funktionen auf D",
+   "L": "Länge des Weges",
+   "M": "obere Schranke für |f|",
+   "Q": "Quellstärke (Fluss nach außen pro Tiefe)",
+   "T": "Temperatur",
+   "U": "Anströmgeschwindigkeit",
+   "a": "Anfang des Parameterintervalls",
+   "a_n": "n-ter Taylorkoeffizient",
+   "b": "Ende des Parameterintervalls bzw. Verschiebung",
+   "c": "Konstante",
+   "e": "Eulersche Zahl",
+   "f": "holomorphe Funktion",
+   "g": "Hilfsfunktion",
+   "h": "Plancksches Wirkungsquantum",
+   "i": "imaginäre Einheit",
+   "k": "Wellenzahl",
+   "k_B": "Boltzmann-Konstante",
+   "n": "natürliche Zahl bzw. Windungszahl n(γ, z)",
+   "p": "Polynom",
+   "r": "Radius des Kreises",
+   "s": "Wegelement (Vektor)",
+   "t": "Parameter des Weges",
+   "v": "Imaginärteil",
+   "v_r": "radiale Geschwindigkeit",
+   "v_x": "Geschwindigkeitskomponente in x-Richtung",
+   "v_y": "Geschwindigkeitskomponente in y-Richtung",
+   "v_θ": "Geschwindigkeit in Umlaufrichtung",
+   "w": "Integrationsvariable auf dem Weg",
+   "x": "reelle Variable bzw. Realteil",
+   "y": "Imaginärteil",
+   "z": "komplexe Zahl, Punkt der Ebene",
+   "z_0": "Mittelpunkt bzw. Entwicklungspunkt",
+   "γ": "Weg (Kurve) in der Ebene",
+   "ε": "kleine positive Zahl",
+   "μ": "chemisches Potential",
+   "ν": "Frequenz",
+   "π": "Kreiszahl",
+   "ρ": "Dichte der Luft",
+   "σ": "Breite des Wellenpakets",
+   "ψ": "Wellenfunktion des Pakets"
+  }
+ },
  "charakteristiken": {
   "kaesten": [
    {
@@ -1168,17 +1255,16 @@ var FORMELSAMMLUNG = {
    "Q_1": "Ladung 1",
    "Q_2": "Ladung 2",
    "Q_i": "Ladung Nummer i",
-   "R": "Ortsvektor des Aufpunkts",
+   "R": "Ortsvektor des Aufpunkts (Vertiefung) bzw. Radius der Scheibe (Aufgabe 6)",
    "T": "Fadenkraft",
    "V": "Volumen",
-   "a": "Abstand der Aufpunkt-Senkrechten von der Platte (Höhe über der Platte)",
+   "a": "Abstand der Aufpunkt-Senkrechten von der Platte (Höhe über der Platte) bzw. halber Abstand der beiden Ladungen (Aufgabe 5)",
    "b": "Abstand zwischen Aufpunkt und Flächenelement",
    "d": "Abstand der Platten bzw. Kugeln",
    "e": "Elementarladung, 1,602·10⁻¹⁹ C",
    "g": "Erdbeschleunigung",
    "i": "Nummer der Ladung",
    "j": "Stromdichte",
-   "k": "Coulomb-Konstante 1/(4π ε₀) ≈ 8,99·10⁹ N m²/C²",
    "m": "Masse",
    "m_e": "Elektronenmasse",
    "m_p": "Protonenmasse",
@@ -1191,7 +1277,6 @@ var FORMELSAMMLUNG = {
    "x": "Ortskoordinate",
    "y": "Abstand von der Verbindungslinie der Ladungen",
    "z": "Abstand auf der Achse",
-   "Φ": "elektrischer Fluss",
    "α": "Winkel zwischen Senkrechter und Verbindungslinie",
    "β": "Winkel des Feldes gegen die x-Achse",
    "δ": "Diracsche Deltafunktion",
@@ -2003,10 +2088,6 @@ var FORMELSAMMLUNG = {
    "F_z": "Kraft in z-Richtung auf das magnetische Moment",
    "H": "Hamilton-Operator",
    "J": "Gesamtdrehimpulsoperator oder Gesamtdrehimpuls-Quantenzahl",
-   "J_+": "Aufsteigeoperator des Gesamtdrehimpulses",
-   "J_-": "Absteigeoperator des Gesamtdrehimpulses",
-   "J_x": "x-Komponente des Gesamtdrehimpulses",
-   "J_y": "y-Komponente des Gesamtdrehimpulses",
    "J_z": "z-Komponente des Gesamtdrehimpulses",
    "L": "Bahndrehimpulsoperator oder Drehimpuls",
    "L_+": "Aufsteigeoperator des Bahndrehimpulses",
@@ -2015,18 +2096,14 @@ var FORMELSAMMLUNG = {
    "L_y": "y-Komponente des Bahndrehimpulses",
    "L_z": "z-Komponente des Bahndrehimpulses",
    "M": "Quantenzahl der z-Komponente des Gesamtdrehimpulses J",
-   "N": "Normierungskonstante",
-   "P": "Legendre-Polynom",
-   "R": "Radialfunktion",
+   "P": "zugeordnetes Legendre-Polynom oder Wahrscheinlichkeit",
    "S": "Spinoperator oder Spin-Quantenzahl",
    "S_+": "Aufsteigeoperator des Spins",
    "S_-": "Absteigeoperator des Spins",
    "S_x": "x-Komponente des Spins",
    "S_y": "y-Komponente des Spins",
    "S_z": "z-Komponente des Spins",
-   "T": "Tesla (Einheit der magnetischen Flussdichte)",
    "U": "unitärer Drehungs- oder Zeitentwicklungsoperator",
-   "V": "Potential oder potentielle Energie",
    "Y": "Kugelflächenfunktion",
    "a": "beliebiger Vektor",
    "b": "beliebiger Vektor",
@@ -2034,7 +2111,7 @@ var FORMELSAMMLUNG = {
    "d_1": "Komponente des gesuchten Eigenvektors",
    "d_2": "Komponente des gesuchten Eigenvektors",
    "e": "Elementarladung oder Eulersche Zahl",
-   "g": "Lande-Faktor oder gyromagnetischer Faktor",
+   "g": "Landé-Faktor oder gyromagnetischer Faktor",
    "i": "imaginäre Einheit",
    "j": "Gesamtdrehimpulsquantenzahl",
    "j_1": "Drehimpulsquantenzahl des ersten Systems",
@@ -2042,9 +2119,7 @@ var FORMELSAMMLUNG = {
    "m": "magnetische Quantenzahl oder Masse des Teilchens",
    "m_1": "magnetische Quantenzahl des ersten Systems",
    "m_2": "magnetische Quantenzahl des zweiten Systems",
-   "m_j": "Gesamtdrehimpuls-Projektionsquantenzahl",
-   "m_s": "Spin-Projektionsquantenzahl",
-   "n": "Hauptquantenzahl oder Einheitsvektor",
+   "n": "ganze Zahl (n = 2 m_max) oder Einheitsvektor der Drehachse",
    "p": "Impulsoperator oder Impuls",
    "r": "Ortsvektor oder Abstand zum Ursprung",
    "s": "Spinquantenzahl",
@@ -2064,10 +2139,9 @@ var FORMELSAMMLUNG = {
    "γ": "gyromagnetisches Verhältnis",
    "δ": "Kronecker-Delta",
    "ε": "Levi-Civita-Symbol",
-   "θ": "Polarwinkel in Kugelkoordinaten",
-   "λ": "Eigenwert des Drehimpulsquadrats",
+   "θ": "Polarwinkel in Kugelkoordinaten, Drehwinkel oder Neigungswinkel",
+   "λ": "Eigenwert des Drehimpulsquadrats oder Eigenwert einer Pauli-Matrix",
    "μ": "magnetisches Dipolmoment oder Eigenwertindex",
-   "μ_B": "Bohrsches Magneton",
    "ξ": "Stärke der Spin-Bahn-Kopplung, hängt vom Abstand r ab",
    "π": "Kreiszahl",
    "σ": "Pauli-Spinmatrix",
@@ -2077,7 +2151,6 @@ var FORMELSAMMLUNG = {
    "φ": "Azimutwinkel in Kugelkoordinaten",
    "χ": "Spinor (Zweikomponenten-Zustandsvektor)",
    "ψ": "Wellenfunktion oder Zustandsvektor",
-   "ω": "Larmor-Kreisfrequenz",
    "ω_L": "Larmor-Kreisfrequenz"
   }
  },
@@ -3022,6 +3095,97 @@ var FORMELSAMMLUNG = {
    "ω": "Kreisfrequenz"
   }
  },
+ "fourier-methode": {
+  "kaesten": [
+   {
+    "html": "<ul>\n<li>Auf unbeschränkten Gebieten zerlegt man die Lösung in ebene\nWellen aller Wellenzahlen; schmale Formen haben breite Spektren\nund umgekehrt.</li>\n<li>Ableiten nach dem Ort wird Multiplizieren mit $\\mathrm ik$. Die\npartielle Gleichung zerfällt in eine gewöhnliche Gleichung für\njede Wellenzahl.</li>\n<li>Die Dispersionsrelation sagt, was mit jeder Welle geschieht:\nabklingen (Wärme), unverändert laufen (Welle) oder außer Takt\ngeraten (Schrödinger).</li>\n<li>Zurück im Ort wird das Produkt zur Faltung mit der Antwort auf\neinen Punkt.</li>\n</ul>",
+    "tab": "verstehen",
+    "titel": "Das Wichtigste in Kürze"
+   },
+   {
+    "html": "<p>Für eine integrierbare Funktion $f\\colon\\mathbb R \\to \\mathbb C$\nheißt</p>\n$$ \\hat f(k) = \\int_{-\\infty}^{\\infty} f(x)\\,\\mathrm e^{-\\mathrm ikx}\\,\\mathrm dx $$\n<p>ihre Fouriertransformierte. Ist auch $\\hat f$ integrierbar, gilt\nder Umkehrsatz\n$f(x) = \\frac{1}{2\\pi}\\int\\hat f(k)\\,\\mathrm e^{\\mathrm ikx}\\,\\mathrm dk$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Eine lineare Gleichung mit konstanten Koeffizienten\n$P(\\partial_x)\\,u = \\partial_t u$ (oder $\\partial_t^2 u$) wird\ndurch Transformation in $x$ zu</p>\n$$ \\partial_t\\hat u(k, t) = P(\\mathrm ik)\\,\\hat u(k, t) , $$\n<p>einer gewöhnlichen Gleichung für jedes feste $k$. Die Lösung im\nOrt ist die Faltung des Anfangswerts mit der Rücktransformierten\nvon $\\mathrm e^{P(\\mathrm ik)t}$.</p>",
+    "tab": "vertiefung",
+    "titel": "Das Prinzip der Methode"
+   },
+   {
+    "html": "$$ v_\\text{ph} = \\frac{\\omega(k)}{k}, \\qquad v_\\text{g} = \\frac{\\mathrm d\\omega}{\\mathrm dk} $$\n<p>Die Wellenberge laufen mit $v_\\text{ph}$, das Paket (und mit ihm\nEnergie und Information) mit $v_\\text{g}$. Ohne Dispersion\n($\\omega \\propto k$) sind beide gleich. Das quadratische Glied der\nTaylor-Entwicklung, $\\omega''(k_0)$, lässt das Paket\nzerfließen.</p>",
+    "tab": "vertiefung",
+    "titel": "Phasen- und Gruppengeschwindigkeit"
+   },
+   {
+    "html": "$$ u(x, y) = \\frac{y}{\\pi}\\int_{-\\infty}^{\\infty}\\frac{g(s)}{(x - s)^2 + y^2}\\,\\mathrm ds $$",
+    "tab": "vertiefung",
+    "titel": "Poissonsche Formel für die Halbebene"
+   },
+   {
+    "html": "$$ G(t) = \\Theta(t)\\,\\mathrm e^{-\\gamma t}\\,\\frac{\\sin\\bar\\omega t}{\\bar\\omega} $$\n<p>Sie verschwindet für $t \\lt 0$. Diese Kausalität ist im Spektrum\ndaran zu erkennen, dass $\\tilde G$ in der oberen Halbebene keine\nPole hat.</p>",
+    "tab": "vertiefung",
+    "titel": "Antwort des gedämpften Oszillators auf einen Stoß"
+   }
+  ],
+  "symbole": {
+   "C": "Konstante",
+   "D": "Temperaturleitfähigkeit",
+   "E": "Energie",
+   "F": "äußere Kraft",
+   "G": "Greensche Funktion",
+   "K": "Kern (Lösung zum Punktanfang)",
+   "L": "halbe Länge des Intervalls",
+   "P": "Polynom in der Ableitung (Differentialoperator)",
+   "Q": "Ladung",
+   "T": "Periodendauer",
+   "U": "Spannung",
+   "a": "Breite bzw. Halbbreite",
+   "b": "halbe Streifenbreite",
+   "c": "Wellengeschwindigkeit",
+   "e": "Eulersche Zahl",
+   "f": "Funktion",
+   "g": "Funktion bzw. Randwerte bzw. Fallbeschleunigung",
+   "i": "imaginäre Einheit",
+   "k": "Wellenzahl",
+   "k_0": "mittlere Wellenzahl des Pakets",
+   "m": "Masse",
+   "p": "Kraftstoß",
+   "r": "Abstand",
+   "s": "Integrationsvariable",
+   "t": "Zeit",
+   "u": "gesuchte Funktion (Temperatur, Auslenkung, Potential)",
+   "u_0": "Anfangsprofil",
+   "u_1": "Anfangsgeschwindigkeit",
+   "v_g": "Gruppengeschwindigkeit",
+   "v_ph": "Phasengeschwindigkeit",
+   "x": "Ort",
+   "y": "Höhe über dem Rand (Halbebene)",
+   "z": "Integrationsvariable",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "Θ": "Sprungfunktion (Heaviside)",
+   "Φ": "elektrisches Potential",
+   "γ": "Abklingrate (halbe Dämpfungskonstante)",
+   "δ": "Diracsche Delta-Funktion",
+   "ε": "kleine Verschiebung in die komplexe Ebene",
+   "ε_0": "elektrische Feldkonstante",
+   "ε_r": "relative Permittivität (Wasser)",
+   "κ": "inverse Abschirmlänge",
+   "λ": "Wellenlänge",
+   "μ": "Vorsatz Mikro (10⁻⁶)",
+   "π": "Kreiszahl",
+   "ρ": "Ladungsdichte",
+   "σ": "Breite (Standardabweichung)",
+   "σ_0": "Anfangsbreite",
+   "τ": "Zeitkonstante",
+   "φ": "Azimutwinkel",
+   "ψ": "Wellenfunktion",
+   "ω": "Kreisfrequenz",
+   "ω_0": "Eigenkreisfrequenz des Oszillators",
+   "ω̄": "Kreisfrequenz der gedämpften Schwingung",
+   "ϑ": "Polarwinkel"
+  }
+ },
  "funktionenfolgen": {
   "kaesten": [
    {
@@ -3310,6 +3474,102 @@ var FORMELSAMMLUNG = {
    "ω": "Winkelgeschwindigkeit"
   }
  },
+ "greensche-funktion": {
+  "kaesten": [
+   {
+    "html": "<ul>\n<li>Die Greensche Funktion $G(x, \\xi)$ ist die Lösung einer\nlinearen Gleichung für eine Punktquelle bei $\\xi$, mit den\nRandbedingungen des Problems.</li>\n<li>Für jede Quelle $f$ ist die Lösung die Überlagerung\n$\\int G\\,f$; das geht, weil die Gleichung linear ist.</li>\n<li>Bei symmetrischen Problemen gilt $G(x, \\xi) = G(\\xi, x)$\n(Reziprozität). In der Zeit ist die physikalische Greensche\nFunktion kausal: null vor der Ursache.</li>\n</ul>",
+    "tab": "verstehen",
+    "titel": "Das Wichtigste in Kürze"
+   },
+   {
+    "html": "<p>Eine <strong>Greensche Funktion</strong> zu $L$ und den\nRandbedingungen ist eine Funktion $G(x, \\xi)$, die für jedes feste\n$\\xi$</p>\n$$ L_x\\,G(x, \\xi) = \\delta(x - \\xi) $$\n<p>im Sinne von Distributionen erfüllt und in $x$ die homogenen\nRandbedingungen. Dann löst\n$u(x) = \\int G(x, \\xi)\\,f(\\xi)\\,\\mathrm d\\xi$ die Gleichung\n$Lu = f$ mit diesen Randbedingungen.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "$$ \\begin{gathered} G(x, \\xi) = -\\frac{u_1(x_\\lt)\\,u_2(x_\\gt)}{p\\,W}, \\\\ x_\\lt = \\min(x, \\xi),\\ x_\\gt = \\max(x, \\xi) \\end{gathered} $$\n<p>Sie existiert, wenn $u_1$ und $u_2$ linear unabhängig sind\n($W \\ne 0$), also wenn $L u = 0$ mit beiden Randbedingungen nur die\nLösung $u = 0$ hat. Sie ist stetig, hat bei $x = \\xi$ einen Knick\nund ist symmetrisch, $G(x, \\xi) = G(\\xi, x)$.</p>",
+    "tab": "vertiefung",
+    "titel": "Greensche Funktion in einer Dimension"
+   },
+   {
+    "html": "$$ G(x, \\xi; \\lambda) = \\sum_n \\frac{y_n(x)\\,y_n(\\xi)}{\\lambda_n - \\lambda} $$\n<p>Als Funktion von $\\lambda$ hat $G$ Pole genau bei den\nEigenwerten.</p>",
+    "tab": "vertiefung",
+    "titel": "Spektraldarstellung"
+   },
+   {
+    "html": "$$ \\begin{gathered} G_D(\\vec x, \\vec\\xi) = \\frac{1}{4\\pi}\\left(\\frac{1}{|\\vec x - \\vec\\xi|} - \\frac{R/|\\vec\\xi|}{|\\vec x - \\vec\\xi^*|}\\right), \\\\ \\vec\\xi^* = \\frac{R^2}{|\\vec\\xi|^2}\\,\\vec\\xi \\end{gathered} $$\n<p>Sie gilt innen ($|\\vec\\xi| \\lt R$, Bild außen) und außen\n($|\\vec\\xi| \\gt R$, Bild innen). Ihre Normalableitung auf der\nKugel ergibt für das Innere die Poissonsche Integralformel</p>\n$$ u(\\vec x) = \\frac{R^2 - |\\vec x|^2}{4\\pi R}\\oint_{|\\vec y| = R}\\frac{u(\\vec y)}{|\\vec x - \\vec y|^3}\\,\\mathrm dS_y . $$",
+    "tab": "vertiefung",
+    "titel": "Dirichlet-Greensche Funktion der Kugel"
+   },
+   {
+    "html": "$$ G(\\vec r, t) = \\frac{\\delta(t - r/c)}{4\\pi r} $$\n<p>Der Stoß bei $\\vec r = 0$, $t = 0$ ist nur auf der Kugelschale\n$r = ct$ zu spüren. Gefaltet mit einer Quelle ergeben sich die\n<a href=\"elektrodynamik/dipolstrahlung.html#retardierte-potentiale\">retardierten\nPotentiale</a>.</p>",
+    "tab": "vertiefung",
+    "titel": "Retardierte Greensche Funktion (3D)"
+   }
+  ],
+  "symbole": {
+   "A": "Matrix bzw. Konstante",
+   "B": "Konstante",
+   "D": "Temperaturleitfähigkeit",
+   "E_z": "Feldkomponente senkrecht zur Platte",
+   "F": "Spannkraft des Seils",
+   "G": "Greensche Funktion (Antwort auf eine Punktquelle)",
+   "G_0": "Greensche Funktion des freien Teilchens",
+   "G_D": "Greensche Funktion mit Dirichlet-Randbedingung",
+   "H": "harmonische Ergänzung",
+   "K": "Wärmeleitungskern",
+   "L": "linearer Differentialoperator bzw. Länge",
+   "P": "Gewicht der Punktlast",
+   "R": "Radius der Kugel",
+   "S": "Randfläche",
+   "V": "Gebiet bzw. Potential",
+   "W": "Wronski-Determinante",
+   "a": "linker Rand bzw. Abstand der Ladung vom Mittelpunkt",
+   "b": "rechter Rand",
+   "c": "Wellengeschwindigkeit",
+   "d": "Abstand der Ladung von der Platte",
+   "e": "Eulersche Zahl",
+   "f": "Quelle (Last, Ladungsdichte, Kraft)",
+   "i": "imaginäre Einheit",
+   "j": "Spaltennummer",
+   "k": "Wellenzahl",
+   "m": "Masse",
+   "n": "Nummer der Eigenfunktion",
+   "p": "Koeffizientenfunktion (Spannkraft)",
+   "q": "Koeffizientenfunktion bzw. Ladung",
+   "q'": "Bildladung",
+   "r": "Abstand von der Quelle",
+   "s": "Integrationsvariable (frühere Zeit)",
+   "t": "Zeit",
+   "u": "gesuchte Funktion (Auslenkung, Potential, Temperatur)",
+   "u_1": "Lösung, die die linke Randbedingung erfüllt",
+   "u_2": "Lösung, die die rechte Randbedingung erfüllt",
+   "w": "Gewichtsfunktion",
+   "x": "Ort, an dem die Wirkung gemessen wird",
+   "x_<": "kleinerer der beiden Orte x und ξ",
+   "x_>": "größerer der beiden Orte x und ξ",
+   "y": "Punkt auf der Kugeloberfläche",
+   "y_m": "m-te normierte Eigenfunktion",
+   "y_n": "n-te normierte Eigenfunktion",
+   "z": "Koordinate senkrecht zur Ebene",
+   "Θ": "Sprungfunktion (Heaviside)",
+   "Φ": "elektrisches Potential bzw. Fundamentallösung",
+   "δ": "Diracsche Delta-Funktion",
+   "ε": "Radius der kleinen Kugel",
+   "ε_0": "elektrische Feldkonstante",
+   "θ": "Winkel gegen die Verbindungslinie",
+   "λ": "Parameter der Gleichung",
+   "λ_n": "n-ter Eigenwert",
+   "ξ": "Ort der Punktquelle",
+   "π": "Kreiszahl",
+   "ρ": "Abstand vom Fußpunkt der Ladung",
+   "σ": "Flächenladungsdichte",
+   "ψ": "Wellenfunktion",
+   "ψ_0": "einfallende Welle",
+   "ω": "Kreisfrequenz",
+   "ω_0": "Eigenkreisfrequenz"
+  }
+ },
  "hamilton": {
   "kaesten": [
    {
@@ -3595,6 +3855,83 @@ var FORMELSAMMLUNG = {
    "ν": "Frequenz",
    "π": "Kreiszahl",
    "σ": "Stefan-Boltzmann-Konstante, σ = 5,670 · 10⁻⁸ W/(m² K⁴)"
+  }
+ },
+ "holomorphie": {
+  "kaesten": [
+   {
+    "html": "<p>$f$ ist in $z_0$ komplex differenzierbar, wenn\n$\\bigl(f(z_0 + h) - f(z_0)\\bigr)/h$ für $h \\to 0$ in $\\mathbb C$\neinen Grenzwert $f'(z_0)$ hat, unabhängig davon, wie $h$ gegen\nnull geht. Holomorph auf einer offenen Menge heißt: in jedem ihrer\nPunkte komplex differenzierbar.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Für eine $\\mathbb R$-lineare Abbildung\n$\\varphi\\colon \\mathbb R^2 \\to \\mathbb R^2$ mit Matrix $A$ sind\ngleichwertig:</p>\n<ol type=\"a\">\n<li>$\\varphi$ ist $\\mathbb C$-linear:\n$\\varphi(c z) = c\\,\\varphi(z)$ für alle $c \\in \\mathbb C$.</li>\n<li>$\\varphi(\\mathrm i z) = \\mathrm i\\,\\varphi(z)$.</li>\n<li>$A = \\begin{pmatrix} a & -b \\\\ b & a \\end{pmatrix}$ mit\n$a, b \\in \\mathbb R$.</li>\n<li>$\\varphi(z) = c\\,z$ mit $c = a + \\mathrm ib$.</li>\n<li>$\\varphi$ ist eine Drehstreckung:\n$A = |c| \\begin{pmatrix} \\cos\\alpha & -\\sin\\alpha \\\\ \\sin\\alpha & \\cos\\alpha \\end{pmatrix}$.</li>\n<li>$\\varphi$ ist winkeltreu (für Vektoren mit Bild ungleich\nnull) und orientierungserhaltend, $\\det A \\ge 0$.</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Satz (lineare Abbildungen der Ebene)"
+   },
+   {
+    "html": "<p>Sei $f = u + \\mathrm iv$ in $z_0 = x_0 + \\mathrm iy_0$ reell\ndifferenzierbar. Dann ist $f$ dort genau dann komplex\ndifferenzierbar, wenn</p>\n$$ u_x = v_y , \\qquad u_y = -v_x $$\n<p>in $(x_0, y_0)$ gilt. In diesem Fall ist</p>\n$$ f'(z_0) = u_x + \\mathrm i v_x = v_y - \\mathrm i u_y = \\frac{\\partial f}{\\partial x} = -\\mathrm i\\,\\frac{\\partial f}{\\partial y} . $$",
+    "tab": "vertiefung",
+    "titel": "Satz (Cauchy-Riemann)"
+   },
+   {
+    "html": "<p>Eine reell differenzierbare Funktion ist in $z_0$ genau dann\nkomplex differenzierbar, wenn</p>\n$$ \\frac{\\partial f}{\\partial \\bar z}(z_0) = 0 , \\qquad \\text{und dann ist } f'(z_0) = \\frac{\\partial f}{\\partial z}(z_0) . $$\n<p>Holomorph heißt anschaulich: $f$ hängt nur von $z$ ab, nicht von\n$\\bar z$.</p>",
+    "tab": "vertiefung",
+    "titel": "Merke"
+   },
+   {
+    "html": "<p>Ist $f = u + \\mathrm iv$ holomorph und sind $u, v$ zweimal stetig\ndifferenzierbar, so sind $u$ und $v$ <strong>harmonisch</strong>:\n$\\Delta u = u_{xx} + u_{yy} = 0$ und $\\Delta v = 0$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz"
+   }
+  ],
+  "symbole": {
+   "A": "Matrix der linearen Abbildung bzw. Konstante",
+   "D": "offene Menge, auf der f definiert ist",
+   "E": "elektrische Feldstärke",
+   "E_x": "Feldkomponente in x-Richtung",
+   "E_y": "Feldkomponente in y-Richtung",
+   "F": "komplexes Potential einer Strömung",
+   "H": "H(D): Menge der holomorphen Funktionen auf D",
+   "I": "Intervall der reellen Achse",
+   "J": "Jacobi-Matrix",
+   "R": "Radius des Zylinders",
+   "U": "Anströmgeschwindigkeit weit weg vom Hindernis",
+   "U_0": "Spannung der Elektrode",
+   "a": "Realteil der komplexen Zahl c bzw. komplexe Ableitung",
+   "b": "Imaginärteil der komplexen Zahl c",
+   "c": "komplexe Zahl, mit der multipliziert wird",
+   "e": "Eulersche Zahl",
+   "f": "komplexe Funktion",
+   "g": "Hilfsfunktion",
+   "h": "kleine komplexe Verschiebung",
+   "i": "imaginäre Einheit",
+   "k": "Konstante",
+   "n": "Exponent bzw. natürliche Zahl",
+   "p": "Druck bzw. Vektor in der Ebene",
+   "p_∞": "Druck weit weg vom Hindernis",
+   "q": "Vektor in der Ebene",
+   "r": "Abstand vom Ursprung (Polarkoordinate)",
+   "t": "reeller Parameter",
+   "u": "Realteil von f",
+   "v": "Imaginärteil von f",
+   "v_x": "Geschwindigkeitskomponente in x-Richtung",
+   "v_y": "Geschwindigkeitskomponente in y-Richtung",
+   "w": "Bildpunkt w = f(z)",
+   "x": "Realteil von z (waagrechte Koordinate)",
+   "y": "Imaginärteil von z (senkrechte Koordinate)",
+   "z": "komplexe Zahl, Punkt der Ebene: z = x + iy",
+   "z_0": "fester Punkt, an dem abgeleitet wird",
+   "α": "Drehwinkel bzw. Öffnungswinkel",
+   "γ": "Kurve in der Ebene",
+   "ε_0": "elektrische Feldkonstante",
+   "θ": "Polarwinkel",
+   "λ": "Ladung pro Länge des Drahtes",
+   "π": "Kreiszahl",
+   "ρ": "Dichte der Luft",
+   "σ": "Flächenladungsdichte",
+   "φ": "elektrostatisches Potential",
+   "ψ": "Feldlinienfunktion (Imaginärteil des komplexen Potentials)"
   }
  },
  "ideales-gas": {
@@ -4567,6 +4904,97 @@ var FORMELSAMMLUNG = {
    "χ": "elektrische Suszeptibilität"
   }
  },
+ "konforme-abbildungen": {
+  "kaesten": [
+   {
+    "html": "<p>Seien $G, G'$ Gebiete. Eine bijektive holomorphe Abbildung\n$f\\colon G \\to G'$ heißt <strong>konform</strong> (oder\nbiholomorph). Gibt es eine, heißen $G$ und $G'$ konform\näquivalent. Die konformen Abbildungen von $G$ auf sich selbst bilden\ndie Gruppe $\\operatorname{Aut}(G)$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (konforme Abbildung)"
+   },
+   {
+    "html": "<p>Ist $f$ holomorph und injektiv auf einem Gebiet $G$, so ist\n$f'(z) \\ne 0$ für alle $z \\in G$, $f(G)$ ist ein Gebiet, und\n$f^{-1}\\colon f(G) \\to G$ ist holomorph mit</p>\n$$ \\bigl(f^{-1}\\bigr)'(w) = \\frac{1}{f'\\bigl(f^{-1}(w)\\bigr)} . $$",
+    "tab": "vertiefung",
+    "titel": "Satz (Biholomorphiesatz)"
+   },
+   {
+    "html": "<p>Sei $f\\colon G \\to G'$ holomorph und $\\varphi$ zweimal stetig\ndifferenzierbar auf $G'$. Dann gilt</p>\n$$ \\Delta(\\varphi\\circ f)(z) = |f'(z)|^2\\,(\\Delta\\varphi)\\bigl(f(z)\\bigr) . $$\n<p>Insbesondere ist $\\varphi\\circ f$ harmonisch, wenn $\\varphi$ es\nist.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Transport harmonischer Funktionen)"
+   },
+   {
+    "html": "<ol type=\"a\">\n<li>Sie bilden verallgemeinerte Kreise (Kreise und Geraden) auf\nverallgemeinerte Kreise ab.</li>\n<li>Zu drei verschiedenen Punkten $z_1, z_2, z_3$ und drei\nverschiedenen Bildpunkten $w_1, w_2, w_3$ gibt es genau eine\nMöbius-Transformation mit $T(z_k) = w_k$.</li>\n<li>Punkte, die bezüglich eines Kreises symmetrisch sind, gehen in\nPunkte über, die bezüglich des Bildkreises symmetrisch sind.</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Satz (Eigenschaften der Möbius-Transformationen)"
+   },
+   {
+    "html": "<p>Jedes einfach zusammenhängende Gebiet $G \\subsetneq \\mathbb C$ ist\nkonform äquivalent zur Einheitskreisscheibe. Zu $z_0 \\in G$ gibt es\ngenau eine konforme Abbildung $f\\colon G \\to \\mathbb D$ mit\n$f(z_0) = 0$ und $f'(z_0) \\gt 0$.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Riemannscher Abbildungssatz)"
+   },
+   {
+    "html": "$$ \\begin{gathered} \\Gamma = -4\\pi UR\\sin(\\alpha + \\beta) , \\\\ F_A' = \\rho U|\\Gamma| = 4\\pi\\rho U^2R\\sin(\\alpha + \\beta) . \\end{gathered} $$\n<p>Die Zirkulation läuft im Uhrzeigersinn; die Kraft pro Spannweite\n$F_A'$ steht senkrecht zur Anströmung (Satz von\n<a href=\"funktionentheorie/cauchy.html#integralsatz\">Kutta-Joukowski</a>). Mit der\nSehnenlänge $l$ ist der Auftriebsbeiwert\n$c_A = F_A'/(\\tfrac12\\rho U^2 l)$; für die ebene Platte\n($\\varepsilon = \\kappa = 0$, $R = c$, $l = 4c$) ist\n$c_A = 2\\pi\\sin\\alpha$.</p>",
+    "tab": "vertiefung",
+    "titel": "Kutta-Bedingung und Auftrieb"
+   }
+  ],
+  "symbole": {
+   "A": "Koeffizient der Kreisgleichung bzw. Konstante",
+   "B": "Koeffizient der Kreisgleichung",
+   "C": "Cayley-Abbildung bzw. Konstante der Kreisgleichung",
+   "E_x": "Feldkomponente in x-Richtung",
+   "E_y": "Feldkomponente in y-Richtung",
+   "F": "komplexes Potential einer Strömung",
+   "G": "Gebiet",
+   "R": "Radius des Kreises",
+   "S": "Möbius-Transformation auf 0, 1, ∞",
+   "T": "Möbius-Transformation",
+   "U": "Anströmgeschwindigkeit",
+   "V": "Wert des Potentials auf einem Randstück",
+   "a": "Koeffizient bzw. Radius bzw. Punkt der Kreisscheibe",
+   "b": "Koeffizient bzw. Radius",
+   "c": "Koeffizient bzw. Parameter der Joukowski-Abbildung",
+   "c_A": "Auftriebsbeiwert",
+   "d": "Koeffizient",
+   "e": "Eulersche Zahl",
+   "f": "konforme bzw. holomorphe Abbildung",
+   "g": "holomorphe Abbildung der Kreisscheibe in sich",
+   "h": "holomorphe Hilfsfunktion mit h(z₀) ≠ 0",
+   "i": "imaginäre Einheit",
+   "k": "Ordnung der Nullstelle bzw. Laufindex",
+   "l": "Sehnenlänge",
+   "n": "Zahl der Ecken",
+   "p": "Punkt",
+   "r": "Radius",
+   "t": "Kurvenparameter",
+   "u": "Geschwindigkeitskomponente in x-Richtung",
+   "v": "Geschwindigkeitskomponente in y-Richtung",
+   "w": "Bildpunkt",
+   "w_0": "Bildpunkt f(z₀)",
+   "w_k": "vorgegebene Bildpunkte",
+   "x": "Realteil",
+   "x_k": "Urbilder der Ecken auf der reellen Achse",
+   "z": "komplexe Zahl, Punkt im Ausgangsgebiet",
+   "z_0": "fester Punkt",
+   "z_k": "Punkte, die auf w_k abgebildet werden",
+   "α": "Anstellwinkel",
+   "α_k": "Innenwinkel an der k-ten Ecke in Einheiten von π",
+   "β": "Öffnungswinkel des Keils bzw. Nullauftriebswinkel",
+   "γ_1": "erste Kurve durch z₀",
+   "γ_2": "zweite Kurve durch z₀",
+   "γ_k": "Kurve durch z₀",
+   "ε": "Verschiebung des Kreises nach links (Dicke)",
+   "ε_0": "elektrische Feldkonstante",
+   "ζ": "Punkt in der Kreisebene (Joukowski)",
+   "θ": "Winkel auf dem Kreis",
+   "κ": "Verschiebung des Kreises nach oben (Wölbung)",
+   "λ": "Ladung pro Länge",
+   "μ": "Mittelpunkt des Kreises in der ζ-Ebene",
+   "π": "Kreiszahl",
+   "ρ": "Dichte der Luft",
+   "φ": "Potential, harmonische Funktion",
+   "ϑ": "Drehwinkel"
+  }
+ },
  "koordinatensysteme": {
   "kaesten": [
    {
@@ -4875,7 +5303,7 @@ var FORMELSAMMLUNG = {
    "M": "molare Masse",
    "N_A": "Avogadro-Konstante",
    "T": "Gittervektor (Translationsvektor)",
-   "V_Z": "Volumen der Elementarzelle",
+   "V_Z": "Volumen der Elementarzelle (mit Stern: Volumen der Elementarzelle des reziproken Gitters)",
    "a": "Gitterkonstante",
    "a_1": "erster Basisvektor des Gitters",
    "a_2": "zweiter Basisvektor des Gitters",
@@ -5199,6 +5627,89 @@ var FORMELSAMMLUNG = {
    "ρ": "Abstand von der Strahlachse",
    "σ": "Wirkungsquerschnitt der stimulierten Emission",
    "τ": "Lebensdauer des oberen Laserniveaus"
+  }
+ },
+ "laurent": {
+  "kaesten": [
+   {
+    "html": "<ul>\n<li>Eine Laurentreihe enthält auch negative Potenzen und gilt in\neinem Kreisring. Dieselbe Funktion hat in verschiedenen Ringen\nverschiedene Reihen.</li>\n<li>Am Hauptteil erkennt man die Art einer isolierten\nSingularität: keiner (hebbar), endlich viele Terme (Pol),\nunendlich viele (wesentlich).</li>\n<li>Ein Umlauf um die Singularität ergibt $2\\pi\\mathrm i$ mal den\nKoeffizienten $a_{-1}$, das Residuum.</li>\n</ul>",
+    "tab": "verstehen",
+    "titel": "Das Wichtigste in Kürze"
+   },
+   {
+    "html": "<p>Ist $f$ holomorph auf $A_{r,R}(z_0)$, so gibt es genau eine Folge\n$(a_n)_{n \\in \\mathbb Z}$ mit</p>\n$$ f(z) = \\sum_{n=-\\infty}^{\\infty} a_n (z - z_0)^n \\quad\\text{auf } A_{r,R}(z_0) , $$\n<p>und für jedes $\\rho \\in (r, R)$ ist</p>\n$$ a_n = \\frac{1}{2\\pi\\mathrm i}\\oint_{|z - z_0| = \\rho} \\frac{f(z)}{(z - z_0)^{n+1}}\\,\\mathrm dz . $$",
+    "tab": "vertiefung",
+    "titel": "Satz (Laurent-Entwicklung)"
+   },
+   {
+    "html": "<div class=\"tabelle-huelle\">\n<table>\n<thead><tr><th>Art</th><th>Hauptteil</th><th>Verhalten bei $z \\to z_0$</th><th>Beispiel</th></tr></thead>\n<tbody>\n<tr><td>hebbar</td><td>$a_n = 0$ für alle $n \\lt 0$</td><td>$f$ beschränkt</td><td>$\\sin z/z$</td></tr>\n<tr><td>Pol der Ordnung $m$</td><td>$a_{-m} \\ne 0$, $a_n = 0$ für $n \\lt -m$</td><td>$|f| \\to \\infty$</td><td>$1/z^m$</td></tr>\n<tr><td>wesentlich</td><td>unendlich viele $a_n \\ne 0$, $n \\lt 0$</td><td>Bild jeder Umgebung dicht</td><td>$\\mathrm e^{1/z}$</td></tr>\n</tbody>\n</table>\n</div>",
+    "tab": "vertiefung",
+    "titel": "Satz (Klassifikation)"
+   },
+   {
+    "html": "<p>Hat $f$ in $z_0$ eine wesentliche Singularität, so ist für jedes\n$\\varepsilon \\gt 0$ das Bild der punktierten Scheibe\n$0 \\lt |z - z_0| \\lt \\varepsilon$ dicht in $\\mathbb C$: $f$ kommt dort\njedem Wert beliebig nahe.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz von Casorati-Weierstraß"
+   },
+   {
+    "html": "<p>Das Residuum $a_{-1}$ ist der einzige Koeffizient der Laurentreihe,\nder ein Umlaufintegral überlebt:\n$\\oint_{|z - z_0| = \\rho} f\\,\\mathrm dz = 2\\pi\\mathrm i\\,a_{-1}$. Eine hebbare\nSingularität hat das Residuum null; ein Pol höherer Ordnung oder eine\nwesentliche Singularität kann ebenfalls das Residuum null haben, etwa\n$1/z^2$.</p>",
+    "tab": "vertiefung",
+    "titel": "Merke"
+   }
+  ],
+  "symbole": {
+   "A_0,R": "punktierte Kreisscheibe um z₀",
+   "A_r,R": "Kreisring mit innerem Radius r und äußerem Radius R",
+   "E_x": "Feldkomponente in x-Richtung",
+   "E_y": "Feldkomponente in y-Richtung",
+   "F": "komplexes Potential",
+   "M_0": "Gesamtladung pro Länge (Monopol)",
+   "M_1": "komplexes Dipolmoment",
+   "M_2": "komplexes Quadrupolmoment",
+   "M_n": "n-tes Multipolmoment (komplex)",
+   "P": "Polynom",
+   "R": "äußerer Radius des Kreisrings",
+   "U": "Anströmgeschwindigkeit",
+   "a": "halber Drahtabstand",
+   "a_0": "konstanter Koeffizient der Laurentreihe",
+   "a_n": "n-ter Laurentkoeffizient",
+   "a_−1": "Koeffizient von 1/(z − z₀), das Residuum",
+   "a_−k": "Koeffizient von 1/(z − z₀)ᵏ",
+   "a_−m": "niedrigster Koeffizient des Hauptteils bei einem Pol der Ordnung m",
+   "a_−n": "Koeffizient von 1/(z − z₀)ⁿ im Hauptteil",
+   "d": "Abstand der beiden Drähte",
+   "e": "Eulersche Zahl",
+   "f": "Funktion",
+   "g": "regulärer Teil bzw. Hilfsfunktion",
+   "h": "Hilfsfunktion",
+   "i": "imaginäre Einheit",
+   "k": "Laufindex",
+   "m": "Ordnung des Pols bzw. der Nullstelle",
+   "n": "Index der Reihe bzw. Windungszahl n(γ, z)",
+   "p": "Polynom im Zähler",
+   "q": "Polynom im Nenner",
+   "r": "innerer Radius des Kreisrings",
+   "s": "Radius des inneren Integrationskreises",
+   "t": "Radius des äußeren Integrationskreises",
+   "w": "Integrationsvariable bzw. Wert der Funktion",
+   "x": "reelle Variable",
+   "y": "Imaginärteil von z",
+   "z": "komplexe Zahl, Punkt der Ebene",
+   "z_0": "Entwicklungspunkt bzw. Singularität",
+   "z_k": "Ort des k-ten Drahtes",
+   "γ": "geschlossener Weg",
+   "γ_D": "Dämpfungskonstante",
+   "δ": "kleiner positiver Abstand",
+   "ε": "Radius der punktierten Umgebung",
+   "ε_0": "elektrische Feldkonstante",
+   "λ": "Ladung pro Länge",
+   "λ_k": "Ladung pro Länge des k-ten Drahtes",
+   "π": "Kreiszahl",
+   "ρ": "Radius des Integrationskreises",
+   "χ": "Antwortfunktion des Oszillators",
+   "ω_+": "Pol der Antwortfunktion bei positiver Frequenz",
+   "ω_0": "Eigenkreisfrequenz",
+   "ω_−": "Pol der Antwortfunktion bei negativer Frequenz"
   }
  },
  "lineare-abbildungen": {
@@ -7314,6 +7825,190 @@ var FORMELSAMMLUNG = {
    "ω": "Kreisfrequenz des Antriebs"
   }
  },
+ "pdgl-laplace": {
+  "kaesten": [
+   {
+    "html": "<ul>\n<li>Harmonische Funktionen ($\\Delta u = 0$) beschreiben\nGleichgewichte ohne Quellen: Jeder Wert ist der Mittelwert seiner\nUmgebung.</li>\n<li>Größter und kleinster Wert liegen auf dem Rand; im Inneren gibt\nes nur Sättel (Satz von Earnshaw).</li>\n<li>Die Randwerte legen die Lösung eindeutig fest; bei\nvorgegebenem Randstrom muss die Bilanz stimmen.</li>\n<li>Mit Quellen gilt die Poisson-Gleichung; ihre Lösungen setzen\nsich aus $1/r$-Potentialen zusammen.</li>\n</ul>",
+    "tab": "verstehen",
+    "titel": "Das Wichtigste in Kürze"
+   },
+   {
+    "html": "$$ \\begin{gathered} -\\Delta u = f \\ \\text{ in } \\Omega \\quad\\text{(Poisson)}, \\\\ \\Delta u = 0 \\ \\text{ in } \\Omega \\quad\\text{(Laplace)} . \\end{gathered} $$\n<p>Eine zweimal stetig differenzierbare Lösung der\nLaplace-Gleichung heißt <strong>harmonisch</strong>. Dazu kommt\neine Randbedingung: <em>Dirichlet</em> $u = g$ oder\n<em>Neumann</em> $\\partial u/\\partial n = \\hat n\\cdot\\nabla u = g$\nauf $\\partial\\Omega$.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "$$ \\begin{gathered} \\Phi(\\vec x) = \\frac{1}{4\\pi|\\vec x|} \\quad(n = 3), \\\\ \\Phi(\\vec x) = -\\frac{1}{2\\pi}\\ln|\\vec x| \\quad(n = 2) \\end{gathered} $$\n<p>erfüllen $-\\Delta\\Phi = \\delta$. Für eine Quelldichte $f$, die\nschnell genug abfällt, löst die Faltung</p>\n$$ u(\\vec x) = \\int_{\\mathbb R^3}\\frac{f(\\vec y)}{4\\pi|\\vec x - \\vec y|}\\,\\mathrm d^3y $$\n<p>die Poisson-Gleichung im ganzen Raum. Mit\n$f = \\rho/\\varepsilon_0$ ist das das Coulomb-Potential einer\nLadungsverteilung.</p>",
+    "tab": "vertiefung",
+    "titel": "Fundamentallösung und Lösung im ganzen Raum"
+   },
+   {
+    "html": "$$ \\begin{gathered} \\int_\\Omega\\bigl(v\\,\\Delta u + \\nabla v\\cdot\\nabla u\\bigr)\\,\\mathrm d^nx = \\oint_{\\partial\\Omega}v\\,\\frac{\\partial u}{\\partial n}\\,\\mathrm dS , \\\\ \\int_\\Omega\\bigl(v\\,\\Delta u - u\\,\\Delta v\\bigr)\\,\\mathrm d^nx = \\oint_{\\partial\\Omega}\\Bigl(v\\,\\frac{\\partial u}{\\partial n} - u\\,\\frac{\\partial v}{\\partial n}\\Bigr)\\mathrm dS . \\end{gathered} $$\n<p>Die zweite folgt aus der ersten durch Vertauschen von $u$ und $v$\nund Abziehen.</p>",
+    "tab": "vertiefung",
+    "titel": "Greensche Formeln"
+   },
+   {
+    "html": "<p>Ist $u$ harmonisch in $\\Omega$ und liegt die abgeschlossene Kugel\nvom Radius $r$ um $\\vec x$ in $\\Omega$, so ist</p>\n$$ u(\\vec x) = \\frac{1}{|S_r|}\\oint_{|\\vec y - \\vec x| = r}u(\\vec y)\\,\\mathrm dS , $$\n<p>also gleich dem Mittelwert über die Kugeloberfläche $S_r$. Ebenso\nist $u(\\vec x)$ der Mittelwert über die ganze Kugel.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Mittelwerteigenschaft)"
+   },
+   {
+    "html": "<p>Ist $\\Omega$ zusammenhängend, $u$ harmonisch in $\\Omega$ und\nstetig auf $\\bar\\Omega$, so gilt\n$\\max_{\\bar\\Omega}u = \\max_{\\partial\\Omega}u$. Nimmt $u$ sein\nMaximum in einem inneren Punkt an, ist $u$ konstant. Dasselbe gilt\nfür das Minimum.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (starkes Maximumprinzip)"
+   },
+   {
+    "html": "<ul>\n<li>Das Dirichlet-Problem $-\\Delta u = f$, $u = g$ auf\n$\\partial\\Omega$ hat höchstens eine Lösung.</li>\n<li>Das Neumann-Problem $-\\Delta u = f$,\n$\\partial u/\\partial n = g$ hat Lösungen nur, wenn\n$$ \\int_\\Omega f\\,\\mathrm d^nx + \\oint_{\\partial\\Omega}g\\,\\mathrm dS = 0 , $$\nund dann sind sie bis auf eine additive Konstante eindeutig.</li>\n</ul>",
+    "tab": "vertiefung",
+    "titel": "Eindeutigkeit und Neumann-Bedingung"
+   },
+   {
+    "html": "$$ \\begin{aligned} u(r, \\varphi) &= \\frac{1}{2\\pi}\\int_0^{2\\pi}K(r, \\varphi - \\theta)\\,g(\\theta)\\,\\mathrm d\\theta , \\\\ K(r, \\alpha) &= \\frac{R^2 - r^2}{R^2 - 2Rr\\cos\\alpha + r^2} \\end{aligned} $$\n<p>für $0 \\le r \\lt R$. Der Poisson-Kern $K$ ist positiv, und\n$\\frac{1}{2\\pi}\\int_0^{2\\pi}K\\,\\mathrm d\\theta = 1$: Jeder innere Wert ist ein gewichteter Mittelwert der Randwerte,\nwobei nahe Randpunkte stärker zählen. Im Mittelpunkt ($r = 0$) ist\ndas Gewicht überall gleich.</p>",
+    "tab": "vertiefung",
+    "titel": "Poissonsche Integralformel"
+   },
+   {
+    "html": "<p>Der Fehler schrumpft pro Schritt um den Faktor</p>\n$$ \\begin{gathered} \\varrho_\\text{J} = \\cos\\frac{\\pi}{N} \\approx 1 - \\frac{\\pi^2}{2N^2} \\ \\ \\text{(Jacobi)}, \\qquad \\varrho_\\text{GS} = \\varrho_\\text{J}^2 , \\\\ \\varrho_\\text{SOR} = \\omega_\\text{opt} - 1 \\ \\ \\text{mit}\\ \\ \\omega_\\text{opt} = \\frac{2}{1 + \\sin(\\pi/N)} . \\end{gathered} $$\n<p>Jacobi braucht etwa $N^2$ Schritte pro Faktor\n$\\mathrm e^{-\\pi^2/2}$, SOR mit optimalem $\\omega$ nur etwa $N$.</p>",
+    "tab": "vertiefung",
+    "titel": "Konvergenz der Relaxation (Quadrat, Dirichlet)"
+   }
+  ],
+  "symbole": {
+   "A": "Konstante",
+   "B": "Konstante",
+   "C": "Kapazität bzw. Konstante",
+   "E": "Dirichlet-Energie bzw. elektrische Feldstärke",
+   "G": "Gravitationskonstante",
+   "K": "Poisson-Kern",
+   "M": "Mittelwert über eine Kugeloberfläche",
+   "N": "Zahl der Gitterintervalle pro Seite",
+   "Q": "Ladung",
+   "R": "Radius der Kugel bzw. des Kreises",
+   "S": "Kugeloberfläche",
+   "U": "Spannung",
+   "a": "Innenradius",
+   "a_n": "Fourierkoeffizient (Kosinus)",
+   "b": "Außenradius",
+   "b_n": "Fourierkoeffizient (Sinus)",
+   "e": "Eulersche Zahl",
+   "f": "Quellterm (Quellen- bzw. Ladungsdichte)",
+   "g": "vorgegebene Randwerte",
+   "h": "Gitterabstand",
+   "i": "imaginäre Einheit bzw. Gitterindex",
+   "k": "Konstante bzw. abfließender Wärmestrom",
+   "m": "Maximalwert",
+   "n": "Raumdimension bzw. Nummer der Fourier-Mode bzw. des Iterationsschritts",
+   "q": "Probeladung",
+   "r": "Abstand vom Mittelpunkt",
+   "r_0": "Bezugsradius",
+   "s": "Bogenlänge auf dem Kreis",
+   "u": "gesuchte Funktion (Temperatur, Potential, Auslenkung)",
+   "v": "zweite Funktion in den Greenschen Formeln",
+   "w": "Differenz zweier Lösungen",
+   "x": "Ort (Koordinate)",
+   "y": "Ort (Koordinate) bzw. Integrationsvariable",
+   "z": "Ort (Koordinate)",
+   "α": "Winkeldifferenz φ − θ",
+   "δ": "Diracsche Deltafunktion",
+   "ε_0": "elektrische Feldkonstante",
+   "ε_r": "relative Permittivität",
+   "θ": "Winkel auf dem Rand",
+   "λ": "Linienladungsdichte",
+   "π": "Kreiszahl",
+   "ρ": "Ladungsdichte",
+   "ρ_m": "Massendichte",
+   "φ": "elektrisches Potential bzw. Polarwinkel",
+   "ω": "Relaxationsparameter",
+   "ϱ": "Faktor, um den der Fehler pro Schritt schrumpft"
+  }
+ },
+ "pdgl-waerme": {
+  "kaesten": [
+   {
+    "html": "<ul>\n<li>Bei der Wärmeleitung bestimmt die Krümmung des Profils, wie\nschnell sich die Temperatur ändert. Man braucht nur das\nAnfangsprofil und die Randbedingungen.</li>\n<li>Feine Strukturen verschwinden schnell; die Ausgleichszeit wächst\nmit dem Quadrat der Länge.</li>\n<li>Ein heißer Punkt zerfließt zu einer Glocke, deren Breite mit\n$\\sqrt{t}$ wächst.</li>\n<li>Es entsteht kein neues Maximum, und rückwärts in der Zeit lässt\nsich die Gleichung praktisch nicht lösen.</li>\n<li>Periodische Schwankungen dringen als gedämpfte, verspätete\nWelle ein, langsame tiefer als schnelle.</li>\n</ul>",
+    "tab": "verstehen",
+    "titel": "Das Wichtigste in Kürze"
+   },
+   {
+    "html": "$$ \\frac{\\partial u}{\\partial t} = D\\,\\Delta u + f(\\vec x, t), \\qquad D = \\frac{\\lambda}{\\rho c} \\gt 0 $$\n<p>Sie ist linear, von erster Ordnung in der Zeit und von zweiter\nOrdnung im Ort, also parabolisch. Zu ihr gehören ein Anfangsprofil\n$u(\\vec x, 0) = u_0(\\vec x)$ und auf einem beschränkten Gebiet\nRandbedingungen\n(<a href=\"pdgl/pdgl-grundlagen.html#randbedingungen\">Dirichlet, Neumann\noder Robin</a>).</p>",
+    "tab": "vertiefung",
+    "titel": "Wärmeleitungsgleichung"
+   },
+   {
+    "html": "$$ \\Phi(\\vec x, t) = \\frac{1}{(4\\pi D t)^{n/2}}\\,\\mathrm e^{-|\\vec x|^2/(4Dt)}, \\qquad t \\gt 0 $$\n<p>in $n$ Dimensionen (Produkt der eindimensionalen Kerne). Es gilt\n$\\int\\Phi\\,\\mathrm d^n x = 1$, und für $t \\to 0$ strebt $\\Phi$\ngegen die Deltafunktion. Für jedes beschränkte, stetige\nAnfangsprofil $u_0$ löst die Faltung</p>\n$$ u(\\vec x, t) = \\int_{\\mathbb R^n}\\Phi(\\vec x - \\vec y, t)\\,u_0(\\vec y)\\,\\mathrm d^n y $$\n<p>die Gleichung ohne Quelle für $t \\gt 0$ und strebt für\n$t \\to 0$ gegen $u_0$.</p>",
+    "tab": "vertiefung",
+    "titel": "Wärmeleitungskern und Anfangswertproblem"
+   },
+   {
+    "html": "<p>Ist $u$ auf $\\bar Q$ stetig, im Inneren einmal nach $t$ und\nzweimal nach $x$ stetig differenzierbar und gilt\n$u_t = D u_{xx}$, so nimmt $u$ sein Maximum und sein Minimum über\n$\\bar Q$ auf dem parabolischen Rand an.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (schwaches Maximumprinzip)"
+   },
+   {
+    "html": "$$ \\begin{aligned} u(x, t) &= \\sum_{n=1}^\\infty b_n\\,\\sin\\frac{n\\pi x}{L}\\;\\mathrm e^{-t/\\tau_n}, \\\\ \\tau_n &= \\frac{L^2}{n^2\\pi^2 D}, \\\\ b_n &= \\frac{2}{L}\\int_0^L u_0(x)\\sin\\frac{n\\pi x}{L}\\,\\mathrm dx . \\end{aligned} $$\n<p>Die $n$-te Mode klingt $n^2$-mal schneller ab als die erste.\nNach einigen $\\tau_1$ ist nur noch ein flacher Sinusbogen\nübrig.</p>",
+    "tab": "vertiefung",
+    "titel": "Wärmeleitung im Stab mit kalten Enden"
+   },
+   {
+    "html": "$$ u(z, t) = A\\,\\mathrm e^{-z/\\delta}\\cos\\!\\left(\\omega t - \\frac{z}{\\delta}\\right), \\qquad \\delta = \\sqrt{\\frac{2D}{\\omega}} $$\n<p>Die Amplitude fällt auf jeder Strecke $\\delta$ um den Faktor\n$\\mathrm e$, die Phase verschiebt sich um einen Radiant. In der\nTiefe $\\pi\\delta$ ist die Schwankung genau gegenphasig, aber nur\nnoch $\\mathrm e^{-\\pi} \\approx 4\\,\\%$ so groß.</p>",
+    "tab": "vertiefung",
+    "titel": "Temperaturwelle"
+   },
+   {
+    "html": "<ul>\n<li>FTCS (explizit): stabil genau für $r = D\\,\\Delta t/h^2 \\le \\tfrac12$.\nHalber Gitterabstand verlangt ein Viertel des Zeitschritts.</li>\n<li>BTCS (implizit, Rückwärtsquotient):\n$\\xi = 1/\\bigl(1 + 4r\\sin^2(kh/2)\\bigr)$, stabil für jedes $r$.</li>\n<li>Crank-Nicolson (Mittel beider Zeitebenen): stabil für jedes\n$r$ und von zweiter Ordnung in $\\Delta t$.</li>\n</ul>",
+    "tab": "vertiefung",
+    "titel": "Stabilität der Verfahren"
+   }
+  ],
+  "symbole": {
+   "A": "Amplitude der Temperaturschwankung an der Oberfläche",
+   "B": "magnetische Flussdichte",
+   "C": "Normierungskonstante",
+   "D": "Temperaturleitfähigkeit bzw. Diffusionskonstante",
+   "E": "quadratisches Mittel der Lösung (Energie-Integral)",
+   "L": "Länge des Stabs",
+   "N": "Zahl der Gitterpunkte",
+   "O": "Landau-Symbol: wächst höchstens wie",
+   "Q": "Zylinder (0, L) × (0, T] im x-t-Diagramm",
+   "T": "Endzeit bzw. Temperatur",
+   "X": "Ortsanteil im Produktansatz",
+   "b_n": "Fourierkoeffizient der n-ten Mode",
+   "c": "spezifische Wärmekapazität",
+   "e": "Eulersche Zahl bzw. Wärmeeindringkoeffizient",
+   "f": "Quellterm (Wärmezufuhr pro Zeit, umgerechnet in Temperatur)",
+   "g": "Zeitanteil im Produktansatz",
+   "h": "Gitterabstand Δx",
+   "i": "imaginäre Einheit bzw. Nummer des Gitterpunkts",
+   "j": "Wärmestromdichte",
+   "k": "Wellenzahl",
+   "n": "Raumdimension bzw. Nummer der Mode bzw. des Zeitschritts",
+   "q": "Abkürzung sin²(kh/2)",
+   "r": "Gitterzahl DΔt/h²",
+   "s": "Zeitpunkt, zu dem die Quelle wirkt",
+   "t": "Zeit",
+   "u": "Temperatur bzw. Dichte (Lösung der Wärmeleitungsgleichung)",
+   "u_0": "Anfangsprofil",
+   "v": "Profilfunktion im Ähnlichkeitsansatz",
+   "w": "Differenz zweier Lösungen",
+   "x": "Ort",
+   "y": "Integrationsvariable (Ort)",
+   "z": "Tiefe unter der Oberfläche",
+   "α": "beliebiger Winkel",
+   "δ": "Eindringtiefe",
+   "ε": "kleine positive Zahl",
+   "η": "Ähnlichkeitsvariable x/√(Dt)",
+   "κ": "komplexe Abklingkonstante",
+   "λ": "Wärmeleitfähigkeit bzw. Streckfaktor",
+   "μ": "Permeabilität",
+   "ξ": "Verstärkungsfaktor eines Zeitschritts",
+   "π": "Kreiszahl",
+   "ρ": "Dichte",
+   "σ": "elektrische Leitfähigkeit",
+   "τ_1": "Abklingzeit der langsamsten Mode",
+   "τ_n": "Abklingzeit der n-ten Mode",
+   "ω": "Kreisfrequenz der Temperaturschwankung"
+  }
+ },
  "pdgl-wellen": {
   "kaesten": [
    {
@@ -7777,18 +8472,18 @@ var FORMELSAMMLUNG = {
    }
   ],
   "symbole": {
-   "A": "Konstante des Potentials",
+   "A": "Konstante des Potentials bzw. (als dA) Flächenelement",
    "C": "geschlossener Weg",
    "E": "elektrische Feldstärke",
    "E_kin": "kinetische Energie",
    "E_pot": "potentielle Energie",
-   "F": "Kraft",
+   "F": "Kraft bzw. aufgespannte Fläche (Satz von Stokes)",
    "P": "Punkt im Raum",
    "P_1": "Anfangspunkt",
    "P_2": "Endpunkt",
    "Q": "Ladung der Quelle",
    "Q_i": "Ladung Nummer i",
-   "R": "Radius",
+   "R": "Radius bzw. (als Vektor) Ort des Aufpunkts",
    "U": "Spannung",
    "W": "Arbeit bzw. Energie",
    "a": "Abstand von Q₁ (Beispiel 2)",
@@ -7796,7 +8491,6 @@ var FORMELSAMMLUNG = {
    "d": "Abstand",
    "e": "Elementarladung, 1,602·10⁻¹⁹ C",
    "i": "Nummer der Ladung",
-   "k": "Coulomb-Konstante 1/(4π ε₀)",
    "m": "Masse",
    "q": "Probeladung",
    "r": "Abstand",
@@ -8437,6 +9131,131 @@ var FORMELSAMMLUNG = {
    "τ": "Eigenzeit"
   }
  },
+ "residuensatz": {
+  "kaesten": [
+   {
+    "html": "<ul>\n<li>Ein Umlaufintegral ist $2\\pi\\mathrm i$ mal die Summe der\neingeschlossenen Residuen. Die Form des Weges spielt keine\nRolle.</li>\n<li>Ein reelles Integral über die ganze Achse ergänzt man durch\neinen großen Halbkreis zu einem geschlossenen Weg; dann zählen\nnur die Pole in einer Halbebene.</li>\n<li>Die Lage der Pole trägt Physik: Ihr Abstand von der reellen\nAchse ist eine Dämpfung, und kausale Antworten haben keine Pole\nin der oberen Halbebene.</li>\n</ul>",
+    "tab": "verstehen",
+    "titel": "Das Wichtigste in Kürze"
+   },
+   {
+    "html": "<p>Sei $D \\subset \\mathbb C$ offen, $N \\subset D$ eine Menge ohne\nHäufungspunkt in $D$ und $f$ holomorph auf $D \\setminus N$. Ist\n$\\gamma$ ein geschlossener Weg (oder eine Kette) in\n$D \\setminus N$, der in $D$ nullhomolog ist, also\n$n(\\gamma, z) = 0$ für alle $z \\notin D$, so gilt</p>\n$$ \\oint_\\gamma f(z)\\,\\mathrm dz = 2\\pi\\mathrm i\\sum_{w \\in N} n(\\gamma, w)\\,\\operatorname{Res}_w f . $$",
+    "tab": "vertiefung",
+    "titel": "Satz (Residuensatz)"
+   },
+   {
+    "html": "<p>Sei $f$ holomorph auf einer punktierten Umgebung von $z_0$ und $g$\nholomorph bei $z_0$.</p>\n<ol type=\"a\">\n<li>Ist $z_0$ hebbar, so ist $\\operatorname{Res}_{z_0} f = 0$.</li>\n<li>Einfacher Pol: $\\operatorname{Res}_{z_0} f = \\lim_{z \\to z_0}(z - z_0) f(z)$.</li>\n<li>Ist $z_0$ einfacher Pol oder hebbar für $f$, so ist\n$\\operatorname{Res}_{z_0}(gf) = g(z_0)\\operatorname{Res}_{z_0} f$.</li>\n<li>Hat $q$ in $z_0$ eine einfache Nullstelle, so ist\n$\\operatorname{Res}_{z_0}(g/q) = g(z_0)/q'(z_0)$.</li>\n<li>Pol der Ordnung $m$: Mit $h(z) = (z - z_0)^m f(z)$ ist\n$$ \\operatorname{Res}_{z_0} f = \\frac{h^{(m-1)}(z_0)}{(m-1)!} . $$</li>\n</ol>",
+    "tab": "vertiefung",
+    "titel": "Rechenregeln für Residuen"
+   },
+   {
+    "html": "<p>Seien $p, q$ Polynome, $q$ ohne reelle Nullstellen und\n$\\deg q \\ge \\deg p + 2$. Dann konvergiert das Integral absolut,\nund</p>\n$$ \\int_{-\\infty}^{\\infty}\\frac{p(x)}{q(x)}\\,\\mathrm dx = 2\\pi\\mathrm i\\sum_{\\operatorname{Im} z_k \\gt 0}\\operatorname{Res}_{z_k}\\frac pq . $$",
+    "tab": "vertiefung",
+    "titel": "Satz (rationale Integrale)"
+   },
+   {
+    "html": "$$ \\int_0^{2\\pi}\\frac{\\mathrm dt}{a + b\\cos t} = \\frac{2\\pi}{\\sqrt{a^2 - b^2}} \\qquad (a \\gt |b|) $$\n<p>Winkelintegrale über eine volle Periode werden mit\n$z = \\mathrm e^{\\mathrm it}$ zu Integralen über den Einheitskreis.</p>",
+    "tab": "vertiefung",
+    "titel": "Merke"
+   },
+   {
+    "html": "<p>Sei $k \\gt 0$ und $g$ stetig auf den Halbkreisen $\\Gamma_R$ in der\noberen Halbebene mit $M(R) = \\max_{\\Gamma_R}|g| \\to 0$. Dann ist</p>\n$$ \\Bigl|\\int_{\\Gamma_R} g(z)\\,\\mathrm e^{\\mathrm ikz}\\,\\mathrm dz\\Bigr| \\le \\frac{\\pi}{k}\\,M(R) \\to 0 . $$",
+    "tab": "vertiefung",
+    "titel": "Lemma von Jordan"
+   },
+   {
+    "html": "$$ \\mathrm P\\!\\!\\int_{-\\infty}^{\\infty} f\\,\\mathrm dx = 2\\pi\\mathrm i\\sum_{\\operatorname{Im} z_k \\gt 0}\\operatorname{Res}_{z_k} f + \\pi\\mathrm i\\sum_{x_k \\in \\mathbb R}\\operatorname{Res}_{x_k} f . $$\n<p>Ein einfacher Pol auf der Achse zählt halb.</p>",
+    "tab": "vertiefung",
+    "titel": "Hauptwert mit Polen auf der Achse"
+   },
+   {
+    "html": "<p>Ist $f = p/q$ rational mit $\\deg q \\ge \\deg p + 2$ und ohne Pole\nin $\\mathbb Z$, so gilt mit den Polen $z_k$ von $f$</p>\n$$ \\begin{gathered} \\sum_{n=-\\infty}^{\\infty} f(n) = -\\sum_k\\operatorname{Res}_{z_k}\\bigl[\\pi\\cot(\\pi z)\\,f(z)\\bigr] , \\\\ \\sum_{n=-\\infty}^{\\infty}(-1)^n f(n) = -\\sum_k\\operatorname{Res}_{z_k}\\Bigl[\\frac{\\pi\\,f(z)}{\\sin\\pi z}\\Bigr] . \\end{gathered} $$",
+    "tab": "vertiefung",
+    "titel": "Reihen mit dem Residuensatz"
+   },
+   {
+    "html": "<p>Sei $f$ meromorph auf $D$ und $\\gamma$ ein einfach geschlossener,\npositiv orientierter Weg in $D$, nullhomolog in $D$, auf dem $f$\nweder Null- noch Polstellen hat. Dann ist</p>\n$$ \\frac{1}{2\\pi\\mathrm i}\\oint_\\gamma\\frac{f'(z)}{f(z)}\\,\\mathrm dz = N - P = n(f\\circ\\gamma, 0) , $$\n<p>mit der Zahl $N$ der Nullstellen und $P$ der Pole im Inneren,\njeweils mit Vielfachheit gezählt.</p>",
+    "tab": "vertiefung",
+    "titel": "Argumentprinzip"
+   },
+   {
+    "html": "<p>Seien $f$ und $g$ holomorph auf $D$, $\\gamma$ wie oben, und auf\n$\\gamma$ gelte $|g(z)| \\lt |f(z)|$. Dann haben $f$ und $f + g$ im\nInneren von $\\gamma$ gleich viele Nullstellen.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz von Rouché"
+   }
+  ],
+  "symbole": {
+   "B_2": "zweite Bernoulli-Zahl",
+   "B_2k": "Bernoulli-Zahl mit geradem Index",
+   "B_4": "vierte Bernoulli-Zahl",
+   "B_6": "sechste Bernoulli-Zahl",
+   "B_n": "Bernoulli-Zahlen",
+   "C": "Konstante der Abschätzung",
+   "C_N": "Quadrat mit den Ecken (N + ½)(±1 ± i)",
+   "D": "offene Menge, Definitionsbereich",
+   "E_x": "Feldkomponente in x-Richtung",
+   "E_y": "Feldkomponente in y-Richtung",
+   "F": "äußere Kraft",
+   "G": "Greensche Funktion, Antwort auf einen Stoß",
+   "I": "gesuchtes Integral",
+   "M": "Maximum von |g| auf dem Halbkreis",
+   "N": "Menge der Singularitäten bzw. Zahl der Nullstellen",
+   "P": "Zahl der Pole",
+   "R": "Radius des großen Halbkreises",
+   "R_0": "Radius, außerhalb dessen f holomorph ist",
+   "T": "Temperatur bzw. Umlaufzeit",
+   "V": "Potential des Austauschteilchens",
+   "a": "Konstante (Abstand eines Pols, Parameter)",
+   "a_n": "n-ter Laurentkoeffizient",
+   "a_−1": "Koeffizient von 1/(z − z₀), das Residuum",
+   "a_−m": "niedrigster Koeffizient des Hauptteils",
+   "b": "Konstante bzw. halbe Linienbreite",
+   "c": "Lichtgeschwindigkeit",
+   "e": "Eulersche Zahl",
+   "f": "Funktion",
+   "g": "holomorphe Hilfsfunktion",
+   "h": "Hilfsfunktion (z − z₀)ᵐ f(z)",
+   "h_j": "Hauptteil der Laurentreihe in w_j",
+   "i": "imaginäre Einheit",
+   "j": "Laufindex der Singularitäten",
+   "k": "Laufindex bzw. Wellenzahl",
+   "k_B": "Boltzmann-Konstante",
+   "m": "Ordnung des Pols bzw. der Nullstelle; Masse des Austauschteilchens",
+   "n": "Windungszahl n(γ, z) bzw. Laufindex",
+   "p": "Polynom im Zähler",
+   "q": "Polynom bzw. Funktion im Nenner",
+   "r": "Abstand",
+   "s": "Exponent im Schlüssellochintegral (0 < s < 1)",
+   "t": "Zeit bzw. Kurvenparameter",
+   "w": "Singularität im Residuensatz bzw. Bildpunkt f(z)",
+   "w_j": "j-te Singularität mit Windungszahl ungleich null",
+   "x": "reelle Variable",
+   "x_0": "Pol auf der reellen Achse",
+   "x_k": "Pole auf der reellen Achse",
+   "z": "komplexe Zahl, Punkt der Ebene",
+   "z_+": "Nullstelle des Nenners innerhalb des Einheitskreises",
+   "z_0": "Ort einer isolierten Singularität",
+   "z_k": "k-te Singularität bzw. k-ter Pol",
+   "z_−": "Nullstelle des Nenners außerhalb des Einheitskreises",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "α": "Öffnungswinkel des Kreisbogens",
+   "γ": "geschlossener Weg",
+   "δ": "Diracsche Deltafunktion",
+   "ε": "Radius des kleinen Halbkreises",
+   "ε_0": "elektrische Feldkonstante",
+   "ζ": "Riemannsche Zetafunktion",
+   "κ": "Kehrwert der Reichweite, κ = mc/ħ",
+   "λ": "Ladung pro Länge",
+   "λ_k": "Ladung pro Länge des k-ten Drahtes",
+   "π": "Kreiszahl",
+   "ρ": "Radius des Integrationskreises",
+   "φ": "Polarwinkel der Bahn",
+   "χ": "kausale Antwortfunktion",
+   "ω": "Kreisfrequenz",
+   "ω_n": "diskrete Frequenzen der Quantenstatistik",
+   "ω_±": "Pole der Antwortfunktion des Oszillators"
+  }
+ },
  "roentgen": {
   "kaesten": [
    {
@@ -8593,7 +9412,7 @@ var FORMELSAMMLUNG = {
    "F": "Kraft",
    "F_A": "Auftriebskraft",
    "H": "Skalenhöhe der Atmosphäre",
-   "L": "Länge des Bügels (Rands)",
+   "L": "Breite des Drahtbügels",
    "R_E": "Erdradius",
    "V": "Volumen",
    "V_eingetaucht": "eingetauchtes Volumen",
@@ -8744,8 +9563,9 @@ var FORMELSAMMLUNG = {
    "z": "Höhe der Wasseroberfläche",
    "z_0": "Höhe der Wasseroberfläche in der Mitte",
    "α": "Neigungswinkel der Wasseroberfläche",
+   "θ": "Neigungswinkel der Kette",
    "π": "Kreiszahl π ≈ 3,14159",
-   "φ": "geographische Breite (bzw. Neigungswinkel der Kette)",
+   "φ": "geographische Breite",
    "ω": "Winkelgeschwindigkeit des rotierenden Systems"
   }
  },
@@ -8821,6 +9641,78 @@ var FORMELSAMMLUNG = {
    "ψ_3": "Wellenfunktion des zweiten angeregten Zustands",
    "ψ_n": "n-te Eigenfunktion",
    "ω": "Kreisfrequenz"
+  }
+ },
+ "separation": {
+  "kaesten": [
+   {
+    "html": "$$ \\begin{aligned} f(x) &\\sim \\frac{a_0}{2} + \\sum_{n=1}^\\infty\\bigl(a_n\\cos nx + b_n\\sin nx\\bigr) \\\\ &= \\sum_{k=-\\infty}^\\infty f_k\\,\\mathrm e^{\\mathrm ikx} \\end{aligned} $$\n<p>mit den Fourierkoeffizienten</p>\n$$ \\begin{gathered} a_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi}f(x)\\cos nx\\,\\mathrm dx, \\\\ b_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi}f(x)\\sin nx\\,\\mathrm dx, \\\\ f_k = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}f(x)\\,\\mathrm e^{-\\mathrm ikx}\\,\\mathrm dx . \\end{gathered} $$\n<p>Ist $f$ gerade, sind alle $b_n = 0$ (Kosinusreihe); ist $f$\nungerade, sind alle $a_n = 0$ (Sinusreihe).</p>",
+    "tab": "vertiefung",
+    "titel": "Definition (Fourierreihe)"
+   },
+   {
+    "html": "<ul>\n<li><strong>Punktweise (Dirichlet):</strong> Ist $f$\n$2\\pi$-periodisch, stückweise stetig und hat in $x_0$ einseitige\nAbleitungen, so konvergiert die Fourierreihe in $x_0$ gegen\n$\\tfrac12\\bigl[f(x_0^+) + f(x_0^-)\\bigr]$, an Stetigkeitsstellen\nalso gegen $f(x_0)$.</li>\n<li><strong>Gleichmäßig:</strong> Ist $f$ periodisch und stetig\ndifferenzierbar, konvergiert die Reihe gleichmäßig gegen $f$.</li>\n<li><strong>Im quadratischen Mittel (Parseval):</strong> Für jede\nstückweise stetige periodische Funktion geht\n$\\int|f - S_N f|^2\\,\\mathrm dx \\to 0$, und\n$$ \\begin{aligned} \\frac{1}{2\\pi}\\int_{-\\pi}^\\pi|f|^2\\,\\mathrm dx &= \\sum_{k=-\\infty}^\\infty|f_k|^2 \\\\ &= \\frac{a_0^2}{4} + \\frac12\\sum_{n=1}^\\infty\\bigl(a_n^2 + b_n^2\\bigr) . \\end{aligned} $$</li>\n</ul>",
+    "tab": "vertiefung",
+    "titel": "Sätze zur Konvergenz"
+   },
+   {
+    "html": "$$ \\begin{aligned} u(x, t) &= \\sum_{n=1}^\\infty\\sin\\frac{n\\pi x}{L}\\bigl(a_n\\cos\\omega_nt + b_n\\sin\\omega_nt\\bigr), \\\\ \\omega_n &= \\frac{n\\pi c}{L} , \\\\ a_n &= \\frac{2}{L}\\int_0^L u_0\\sin\\frac{n\\pi x}{L}\\,\\mathrm dx, \\\\ b_n &= \\frac{2}{L\\,\\omega_n}\\int_0^L u_1\\sin\\frac{n\\pi x}{L}\\,\\mathrm dx . \\end{aligned} $$",
+    "tab": "vertiefung",
+    "titel": "Eingespannte Saite"
+   },
+   {
+    "html": "$$ u(x, y) = \\frac{4U}{\\pi}\\sum_{n\\ \\text{ungerade}}\\frac{1}{n}\\,\\sin\\frac{n\\pi x}{a}\\,\\frac{\\sinh(n\\pi y/a)}{\\sinh(n\\pi b/a)} $$\n<p>Sind mehrere Kanten heiß, addiert man solche Lösungen. Im Quader\ngeht es genauso mit zwei Sinusrichtungen und einem Sinus\nhyperbolicus in der dritten.</p>",
+    "tab": "vertiefung",
+    "titel": "Rechteck mit einer heißen Kante"
+   }
+  ],
+  "symbole": {
+   "A": "Konstante",
+   "B": "Konstante",
+   "C": "Konstante",
+   "D": "Temperaturleitfähigkeit",
+   "E": "elektrische Feldstärke",
+   "L": "Länge der Saite bzw. des Stabs",
+   "N": "Zahl der Glieder der Teilsumme",
+   "R": "radialer Anteil im Produktansatz",
+   "S_N": "N-te Teilsumme der Fourierreihe",
+   "T": "Zeitanteil im Produktansatz",
+   "U": "Randwert (Spannung bzw. Temperatur)",
+   "X": "Ortsanteil im Produktansatz",
+   "Y": "Anteil in y-Richtung",
+   "a": "Breite des Rechtecks",
+   "a_0": "doppelter Mittelwert der Funktion",
+   "a_n": "Fourierkoeffizient (Kosinus)",
+   "b": "Höhe des Rechtecks",
+   "b_n": "Fourierkoeffizient (Sinus)",
+   "c": "Wellengeschwindigkeit",
+   "e": "Eulersche Zahl",
+   "f": "zu entwickelnde Funktion",
+   "f_k": "komplexer Fourierkoeffizient",
+   "g": "Ableitung von f bzw. Hilfsfunktion",
+   "h": "Auslenkung an der Zupfstelle",
+   "i": "imaginäre Einheit",
+   "k": "Summationsindex",
+   "l": "zweiter Summationsindex",
+   "n": "Nummer der Mode bzw. des Obertons",
+   "p": "Abstand der Zupfstelle vom Ende",
+   "q": "Quellterm",
+   "r": "Abstand von der Kante",
+   "s": "Integrationsvariable",
+   "t": "Zeit",
+   "u": "gesuchte Funktion (Auslenkung, Temperatur, Potential)",
+   "u_0": "Anfangsprofil bzw. Anfangsauslenkung",
+   "u_1": "Anfangsgeschwindigkeit",
+   "v": "Lösung ohne die stationären Randwerte",
+   "w": "stationäre Lösung (Endzustand)",
+   "x": "Ort",
+   "y": "zweite Ortskoordinate",
+   "λ": "Separationskonstante (Eigenwert)",
+   "λ_n": "n-ter Eigenwert",
+   "π": "Kreiszahl",
+   "φ": "Polarwinkel",
+   "φ_1": "Öffnungswinkel des Keils",
+   "ω_n": "Kreisfrequenz der n-ten Eigenschwingung"
   }
  },
  "skalarprodukte": {
@@ -9595,7 +10487,7 @@ var FORMELSAMMLUNG = {
    "a": "Längenparameter der Versuchsfunktion oder Absteigeoperator",
    "a_0": "Bohrscher Radius",
    "b": "Oszillatorlänge",
-   "c": "Lichtgeschwindigkeit oder Entwicklungskoeffizient",
+   "c": "Lichtgeschwindigkeit, Entwicklungskoeffizient oder Abkürzung 2β in Aufgabe 5",
    "c_1": "Amplitude des ersten angeregten Zustands",
    "c_f": "Amplitude des Endzustands",
    "c_i": "Entwicklungskoeffizient im entarteten Unterraum",
@@ -9623,7 +10515,7 @@ var FORMELSAMMLUNG = {
    "s": "als Zustandsname: Bahndrehimpuls ℓ = 0",
    "t": "Zeit",
    "v": "Kopplungsstärke im Zwei-Niveau-System",
-   "x": "Ort oder Abkürzung in Aufgabe 3",
+   "x": "Ort oder Abkürzung in Aufgabe 3 und 6",
    "x_0": "Verschiebung der Ruhelage",
    "z": "Ortskoordinate in Feldrichtung",
    "ħ": "reduzierte Plancksche Konstante",
@@ -9676,6 +10568,7 @@ var FORMELSAMMLUNG = {
    "P": "Gesamtimpuls",
    "Q": "beim Stoß in Wärme und Verformung umgewandelte Energie",
    "V": "Geschwindigkeit des Pendels direkt nach dem Einschlag",
+   "e": "Stoßzahl (Verhältnis der Relativgeschwindigkeiten nach und vor dem Stoß)",
    "g": "Fallbeschleunigung",
    "h": "Steighöhe des Pendels",
    "m": "Masse",
@@ -9977,7 +10870,6 @@ var FORMELSAMMLUNG = {
    "A": "Querschnittsfläche",
    "E": "elektrische Feldstärke",
    "I": "Stromstärke",
-   "I_1": "Strom durch Zweig 1",
    "I_2": "Strom durch Zweig 2",
    "I_3": "Strom durch Zweig 3",
    "L": "Länge des Leiters",
@@ -9993,7 +10885,6 @@ var FORMELSAMMLUNG = {
    "U": "Spannung",
    "U_0": "Quellenspannung (Leerlaufspannung)",
    "U_1": "Spannung am Widerstand 1",
-   "U_2": "Spannung am Widerstand 2",
    "U_a": "Klemmenspannung",
    "W": "Arbeit bzw. Energie",
    "a": "Beschleunigung zwischen zwei Stößen",
@@ -10005,7 +10896,6 @@ var FORMELSAMMLUNG = {
    "m": "Masse eines Ladungsträgers",
    "n": "Teilchendichte der Ladungsträger",
    "q": "Ladung eines Ladungsträgers",
-   "r": "Radius",
    "t": "Zeit",
    "v": "Geschwindigkeit",
    "v_D": "Driftgeschwindigkeit",
@@ -10016,8 +10906,7 @@ var FORMELSAMMLUNG = {
    "ρ": "Ladungsdichte",
    "ρ_S": "spezifischer Widerstand",
    "σ": "elektrische Leitfähigkeit",
-   "τ": "mittlere Zeit zwischen zwei Stößen",
-   "ϑ": "Temperatur in Grad Celsius"
+   "τ": "mittlere Zeit zwischen zwei Stößen"
   }
  },
  "strukturbestimmung": {
@@ -10080,6 +10969,153 @@ var FORMELSAMMLUNG = {
    "π": "Kreiszahl",
    "φ": "Phase",
    "ω": "Kreisfrequenz"
+  }
+ },
+ "sturm-liouville": {
+  "kaesten": [
+   {
+    "html": "<ul>\n<li>Separation in Polar-, Zylinder- oder Kugelkoordinaten führt\nauf Sturm-Liouville-Probleme. Ihre Lösungen sind die speziellen\nFunktionen (Bessel, Legendre, Hermite, Laguerre).</li>\n<li>Der Operator ist symmetrisch wie eine symmetrische Matrix:\nDie Eigenwerte sind reell, die Eigenfunktionen orthogonal mit\neinem Gewicht und vollständig.</li>\n<li>Die $n$-te Eigenfunktion hat $n - 1$ Knoten. Der kleinste\nEigenwert ist das Minimum des Rayleigh-Quotienten; jede geratene\nForm liefert eine obere Schranke.</li>\n</ul>",
+    "tab": "verstehen",
+    "titel": "Das Wichtigste in Kürze"
+   },
+   {
+    "html": "<p>Ein <strong>reguläres Sturm-Liouville-Problem</strong> ist das\nEigenwertproblem</p>\n$$ \\begin{gathered} L y := -\\bigl(p\\,y'\\bigr)' + q\\,y = \\lambda\\,w\\,y \\quad\\text{auf } (a, b), \\\\ \\alpha_1 y(a) + \\alpha_2 y'(a) = 0, \\qquad \\beta_1 y(b) + \\beta_2 y'(b) = 0 \\end{gathered} $$\n<p>mit reellen $\\alpha_i$, $\\beta_i$, von denen in jeder Zeile\nmindestens einer nicht null ist (getrennte Randbedingungen).\nEine Zahl $\\lambda$, für die es eine Lösung $y \\ne 0$ gibt, heißt\nEigenwert, $y$ Eigenfunktion.</p>",
+    "tab": "vertiefung",
+    "titel": "Definition"
+   },
+   {
+    "html": "<p>Ein reguläres Sturm-Liouville-Problem hat abzählbar unendlich\nviele Eigenwerte, alle reell und einfach,</p>\n$$ \\lambda_1 \\lt \\lambda_2 \\lt \\lambda_3 \\lt \\ldots \\to \\infty . $$\n<p>Die Eigenfunktion $y_n$ hat im offenen Intervall genau $n - 1$\nNullstellen (Oszillationssatz). Die Eigenfunktionen sind\northogonal bezüglich $w$ und vollständig: Jede Funktion $f$ mit\n$\\int_a^b f^2 w\\,\\mathrm dx \\lt \\infty$ ist</p>\n$$ f = \\sum_{n=1}^\\infty c_n\\,y_n, \\qquad c_n = \\frac{\\int_a^b f\\,y_n\\,w\\,\\mathrm dx}{\\int_a^b y_n^2\\,w\\,\\mathrm dx} , $$\n<p>konvergent im gewichteten quadratischen Mittel. Ist $f$ stetig\ndifferenzierbar und erfüllt die Randbedingungen, konvergiert die\nReihe gleichmäßig.</p>",
+    "tab": "vertiefung",
+    "titel": "Satz (Sturm-Liouville)"
+   },
+   {
+    "html": "$$ \\lambda_1 = \\min_{u \\ne 0} R[u] $$\n<p>über alle stetig differenzierbaren $u$, die die\n(Dirichlet-)Randbedingungen erfüllen. Jede Testfunktion gibt eine\nobere Schranke; ein Fehler der Ordnung $\\varepsilon$ in der Form\nmacht nur einen Fehler der Ordnung $\\varepsilon^2$ im\nEigenwert.</p>",
+    "tab": "vertiefung",
+    "titel": "Minimumprinzip von Rayleigh"
+   },
+   {
+    "html": "$$ \\begin{gathered} P_l(x) = \\frac{1}{2^l\\,l!}\\,\\frac{\\mathrm d^l}{\\mathrm dx^l}\\bigl(x^2 - 1\\bigr)^l , \\\\ \\int_{-1}^{1} P_l\\,P_{l'}\\,\\mathrm dx = \\frac{2}{2l+1}\\,\\delta_{ll'} \\end{gathered} $$\n<p>(Formel von Rodrigues). Die ersten sind $P_0 = 1$, $P_1 = x$,\n$P_2 = \\frac12(3x^2 - 1)$, $P_3 = \\frac12(5x^3 - 3x)$,\n$P_4 = \\frac18(35x^4 - 30x^2 + 3)$.</p>",
+    "tab": "vertiefung",
+    "titel": "Legendre-Polynome"
+   },
+   {
+    "html": "$$ \\int_0^R J_m\\!\\Bigl(x_{mn}\\frac{r}{R}\\Bigr)\\,J_m\\!\\Bigl(x_{mn'}\\frac{r}{R}\\Bigr)\\,r\\,\\mathrm dr = \\frac{R^2}{2}\\,J_{m+1}(x_{mn})^2\\,\\delta_{nn'} $$\n<p>Das Gewicht $r$ kommt aus dem Flächenelement\n$r\\,\\mathrm dr\\,\\mathrm d\\varphi$. Jede Funktion auf $[0, R]$ mit\n$f(R) = 0$ lässt sich nach diesen Funktionen entwickeln\n(Fourier-Bessel-Reihe).</p>",
+    "tab": "vertiefung",
+    "titel": "Orthogonalität der Bessel-Funktionen"
+   }
+  ],
+  "symbole": {
+   "A": "Konstante",
+   "A_l": "Koeffizient der Lösung r^l",
+   "B": "Konstante",
+   "B_l": "Koeffizient der Lösung r^(−l−1)",
+   "E": "Energie",
+   "E_0": "Stärke des äußeren Feldes",
+   "E_z": "Feldstärke in z-Richtung",
+   "F": "Spannkraft der Saite",
+   "H_n": "Hermite-Polynom",
+   "J_0": "Bessel-Funktion nullter Ordnung",
+   "J_1": "Bessel-Funktion erster Ordnung",
+   "J_2": "Bessel-Funktion zweiter Ordnung",
+   "J_m": "Bessel-Funktion erster Art der Ordnung m",
+   "J_m+1": "Bessel-Funktion der Ordnung m + 1",
+   "L": "Sturm-Liouville-Operator bzw. Länge",
+   "L_n": "Laguerre-Polynom",
+   "P_0": "Legendre-Polynom vom Grad 0",
+   "P_1": "Legendre-Polynom vom Grad 1",
+   "P_2": "Legendre-Polynom vom Grad 2",
+   "P_3": "Legendre-Polynom vom Grad 3",
+   "P_4": "Legendre-Polynom vom Grad 4",
+   "P_l": "Legendre-Polynom vom Grad l",
+   "P_l^m": "zugeordnete Legendre-Funktion",
+   "P_l′": "Legendre-Polynom vom Grad l′",
+   "Q": "Gesamtladung",
+   "R": "Radius bzw. Rayleigh-Quotient",
+   "S": "Flächenspannung der Membran",
+   "U": "Spannung der Halbkugeln",
+   "V": "potentielle Energie",
+   "W": "Wronski-Determinante",
+   "X": "Ortsanteil im Produktansatz",
+   "Y_lm": "Kugelflächenfunktion",
+   "Y_m": "Bessel-Funktion zweiter Art (Neumann-Funktion)",
+   "a": "linker Rand des Intervalls",
+   "a_l": "Legendre-Koeffizient",
+   "b": "rechter Rand des Intervalls",
+   "c": "Wellengeschwindigkeit",
+   "c_n": "Entwicklungskoeffizient",
+   "e": "Eulersche Zahl",
+   "f": "zu entwickelnde Funktion bzw. Frequenz",
+   "f_01": "Grundfrequenz der Membran",
+   "f_02": "Eigenfrequenz der Mode (0, 2)",
+   "f_11": "Eigenfrequenz der Mode (1, 1)",
+   "f_21": "Eigenfrequenz der Mode (2, 1)",
+   "f_mn": "Eigenfrequenz der Mode (m, n)",
+   "g": "Fallbeschleunigung",
+   "h": "Eindrücktiefe in der Mitte",
+   "j": "Summationsindex",
+   "k": "Wellenzahl",
+   "k_01": "Wellenzahl der Grundschwingung",
+   "k_mn": "Wellenzahl der Mode (m, n)",
+   "k_n": "Wellenzahl der n-ten Mode",
+   "l": "Grad des Legendre-Polynoms (Drehimpulsquantenzahl)",
+   "m": "Ordnung der Bessel-Funktion bzw. magnetische Quantenzahl",
+   "n": "Nummer der Eigenfunktion bzw. der Nullstelle",
+   "p": "Koeffizientenfunktion vor der Ableitung (Steifigkeit)",
+   "q": "Koeffizientenfunktion ohne Ableitung (Potential)",
+   "r": "Abstand von der Mitte bzw. vom Ursprung",
+   "r_<": "kleinerer der beiden Beträge",
+   "r_>": "größerer der beiden Beträge",
+   "s": "Integrationsvariable",
+   "t": "Zeit",
+   "u": "Funktion (Auslenkung, Potential) bzw. Testfunktion",
+   "u_0": "Anfangsform des Fells",
+   "v": "zweite Testfunktion",
+   "w": "Gewichtsfunktion (Dichte)",
+   "x": "unabhängige Variable (Ort, cos θ oder Radius)",
+   "x_01": "erste Nullstelle von J_0",
+   "x_02": "zweite Nullstelle von J_0",
+   "x_0n": "n-te Nullstelle von J_0",
+   "x_11": "erste Nullstelle von J_1",
+   "x_12": "zweite Nullstelle von J_1",
+   "x_mk": "k-te Nullstelle von J_m",
+   "x_mn": "n-te Nullstelle von J_m",
+   "x_mn′": "n′-te Nullstelle von J_m",
+   "y": "gesuchte Funktion (Eigenfunktion)",
+   "y_m": "m-te Eigenfunktion",
+   "y_n": "n-te Eigenfunktion",
+   "z": "Hilfsvariable bzw. Koordinate auf der Achse",
+   "ħ": "reduziertes Plancksches Wirkungsquantum",
+   "Θ": "Winkelanteil im Produktansatz",
+   "Φ": "elektrisches Potential",
+   "Φ_0": "Potential auf der Kugel",
+   "α_1": "Koeffizient der Randbedingung",
+   "α_2": "Koeffizient der Randbedingung",
+   "α_i": "Koeffizienten der linken Randbedingung",
+   "β_1": "Koeffizient der Randbedingung",
+   "β_2": "Koeffizient der Randbedingung",
+   "β_i": "Koeffizienten der rechten Randbedingung",
+   "γ": "Winkel zwischen den Ortsvektoren",
+   "δ_ll′": "Kronecker-Delta",
+   "δ_nn′": "Kronecker-Delta",
+   "ε": "kleine Abweichung der Form",
+   "ε_0": "elektrische Feldkonstante",
+   "ε_r": "relative Permittivität",
+   "θ": "Polarwinkel in Kugelkoordinaten",
+   "λ": "Eigenwert",
+   "λ_1": "kleinster Eigenwert",
+   "λ_m": "m-ter Eigenwert",
+   "λ_n": "n-ter Eigenwert",
+   "μ": "Massenbelegung der Saite",
+   "μ_0": "Massenbelegung am dünnen Ende",
+   "μ_int": "integrierender Faktor",
+   "π": "Kreiszahl",
+   "ρ": "Radialanteil im Produktansatz",
+   "σ": "Flächendichte der Membran",
+   "τ": "Integrationsvariable",
+   "φ": "Polarwinkel (Azimut)",
+   "ψ": "Wellenfunktion",
+   "ω": "Kreisfrequenz",
+   "ω_n": "Kreisfrequenz der n-ten Eigenschwingung"
   }
  },
  "taylor": {

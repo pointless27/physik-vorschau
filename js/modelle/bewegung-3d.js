@@ -318,13 +318,13 @@
       werte.T.textContent = zahl(T, 2) + " s";
       werte.hoehe.textContent = zahl(z.w * z.w / (2 * G), 2) + " m";
       werte.weg.textContent = boden ? zahl(z.u * T, 1) + " m" : "0 m";
-      teil.status.textContent = boden
-        ? (z.u > 0
+      teil.status.textContent = z.u > 0
+        ? (boden
             ? "Vom Bahnsteig aus fliegt der Ball eine Parabel: Er behält die " + zahl(z.u, 1) +
               " m/s des Wagens bei und landet deshalb wieder genau im Rohr."
-            : "Der Wagen steht – Bahnsteig und Wagen sehen dasselbe: senkrecht hoch und wieder runter.")
-        : "Aus Sicht des Wagens geht der Ball einfach senkrecht hoch und wieder runter. " +
-          "Dafür zieht der Bahnsteig samt Beobachter nach links vorbei.";
+            : "Aus Sicht des Wagens geht der Ball einfach senkrecht hoch und wieder runter. " +
+              "Dafür zieht der Bahnsteig samt Beobachter nach links vorbei.")
+        : "Der Wagen steht. Bahnsteig und Wagen sehen dasselbe: senkrecht hoch und wieder runter.";
     }
     zeichne();
   }

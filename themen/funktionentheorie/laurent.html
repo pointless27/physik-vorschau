@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laurentreihen und Singularitäten</title>
+  <meta name="description" content="Laurentreihen und isolierte Singularitäten: Potenzreihen mit negativen Exponenten, Kreisringe, Hauptteil und Nebenteil, Koeffizientenformel, hebbare Singularitäten, Pole, wesentliche Singularitäten, Riemannscher Hebbarkeitssatz, Satz von Casorati-Weierstraß, Residuum als Koeffizient a₋₁; ebene Multipolentwicklung, Resonanzpole und nichtstörungstheoretische Effekte.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "z": "komplexe Zahl, Punkt der Ebene",
+    "z_0": "Entwicklungspunkt bzw. Singularität",
+    "z_k": "Ort des k-ten Drahtes",
+    "w": "Integrationsvariable bzw. Wert der Funktion",
+    "f": "Funktion",
+    "g": "regulärer Teil bzw. Hilfsfunktion",
+    "h": "Hilfsfunktion",
+    "a_n": "n-ter Laurentkoeffizient",
+    "a_−1": "Koeffizient von 1/(z − z₀), das Residuum",
+    "a_−k": "Koeffizient von 1/(z − z₀)ᵏ",
+    "a_−m": "niedrigster Koeffizient des Hauptteils bei einem Pol der Ordnung m",
+    "a_−n": "Koeffizient von 1/(z − z₀)ⁿ im Hauptteil",
+    "a_0": "konstanter Koeffizient der Laurentreihe",
+    "A_r,R": "Kreisring mit innerem Radius r und äußerem Radius R",
+    "A_0,R": "punktierte Kreisscheibe um z₀",
+    "n": "Index der Reihe bzw. Windungszahl n(γ, z)",
+    "m": "Ordnung des Pols bzw. der Nullstelle",
+    "k": "Laufindex",
+    "r": "innerer Radius des Kreisrings",
+    "R": "äußerer Radius des Kreisrings",
+    "ρ": "Radius des Integrationskreises",
+    "γ": "geschlossener Weg",
+    "λ": "Ladung pro Länge",
+    "λ_k": "Ladung pro Länge des k-ten Drahtes",
+    "ε_0": "elektrische Feldkonstante",
+    "E_x": "Feldkomponente in x-Richtung",
+    "E_y": "Feldkomponente in y-Richtung",
+    "M_n": "n-tes Multipolmoment (komplex)",
+    "M_0": "Gesamtladung pro Länge (Monopol)",
+    "M_1": "komplexes Dipolmoment",
+    "M_2": "komplexes Quadrupolmoment",
+    "a": "halber Drahtabstand",
+    "δ": "kleiner positiver Abstand",
+    "ε": "Radius der punktierten Umgebung",
+    "y": "Imaginärteil von z",
+    "P": "Polynom",
+    "d": "Abstand der beiden Drähte",
+    "ω_0": "Eigenkreisfrequenz",
+    "ω_+": "Pol der Antwortfunktion bei positiver Frequenz",
+    "ω_−": "Pol der Antwortfunktion bei negativer Frequenz",
+    "γ_D": "Dämpfungskonstante",
+    "χ": "Antwortfunktion des Oszillators",
+    "U": "Anströmgeschwindigkeit",
+    "F": "komplexes Potential",
+    "x": "reelle Variable",
+    "e": "Eulersche Zahl",
+    "i": "imaginäre Einheit",
+    "π": "Kreiszahl",
+    "p": "Polynom im Zähler",
+    "q": "Polynom im Nenner",
+    "s": "Radius des inneren Integrationskreises",
+    "t": "Radius des äußeren Integrationskreises"
+  }
+  </script>
+</head>
+<body data-thema="laurent">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Laurentreihen und Singularitäten</h1>
+        <p class="untertitel">Eine Taylorreihe hört am nächsten Pol auf. Lässt
+          man auch negative Potenzen zu, kann man um den Pol herum entwickeln,
+          und die Reihe verrät, was für eine Art Loch dort sitzt. Ein einziger
+          Koeffizient bestimmt, was ein Umlauf um das Loch ergibt: In der
+          Elektrostatik ist er die eingeschlossene Ladung.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Eine Zweidrahtleitung besteht aus zwei parallelen Drähten mit
+            entgegengesetzter Ladung. Wie sieht ihr elektrisches Feld aus der
+            Ferne aus? Von weitem heben sich die beiden Ladungen fast auf, übrig
+            bleibt ein Dipolfeld, das mit dem Quadrat des Abstands abfällt
+            statt mit dem Abstand. Genauer: Das Feld ist eine Summe aus Termen
+            $1/z^2$, $1/z^4$, … mit immer kleineren Vorfaktoren. Eine
+            Taylorreihe in Potenzen von $z$ kann das nicht beschreiben, denn
+            für große $|z|$ konvergiert sie gar nicht. Man braucht eine Reihe in
+            negativen Potenzen, und genau die nennt man
+            <strong>Laurentreihe</strong>.</p>
+
+          <h2 id="negative-potenzen">Potenzen mit negativem Exponenten</h2>
+
+          <p>Eine Laurentreihe um einen Punkt $z_0$ enthält zwei Teile: die
+            gewöhnlichen Potenzen $(z - z_0)^n$ mit $n \ge 0$ und die negativen
+            Potenzen $1/(z - z_0)$, $1/(z - z_0)^2$, und so weiter. Der Teil mit
+            den negativen Potenzen heißt <strong>Hauptteil</strong>. Er
+            beschreibt alles, was in der Nähe von $z_0$ schiefgeht.</p>
+
+          <p>Die beiden Teile konvergieren in entgegengesetzten Richtungen. Die
+            gewöhnlichen Potenzen brauchen kleine Abstände, sie konvergieren
+            innerhalb eines Kreises. Die negativen Potenzen brauchen große
+            Abstände, sie konvergieren außerhalb eines Kreises. Beides
+            zusammen gilt in einem <strong>Kreisring</strong> zwischen zwei
+            Radien. Das ist kein technisches Detail: Dieselbe Funktion hat in
+            verschiedenen Ringen verschiedene Laurentreihen (Abb. 1). Innen
+            kann ein Ring bis zum Mittelpunkt reichen; dann ist $z_0$ ein
+            einzelnes Loch mitten in einer sonst heilen Umgebung, eine
+            <strong>isolierte Singularität</strong>.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 640 300" role="img" aria-label="Komplexe Ebene. Rote Punkte bei 1 und 3 markieren die Pole. Gestrichelte Kreise mit Radius 1 und 3 um den Nullpunkt teilen die Ebene in drei Bereiche; der Ring dazwischen ist getönt. Beschriftung: innen Taylorreihe, im Ring Hauptteil und Nebenteil, außen nur negative Potenzen.">
+<path class="flaeche" fill-rule="evenodd" d="M330 150A120 120 0 1 0 90 150A120 120 0 1 0 330 150ZM250 150A40 40 0 1 0 170 150A40 40 0 1 0 250 150Z"/>
+<line class="achse" x1="40" y1="150" x2="380" y2="150"/>
+<line class="achse" x1="210" y1="14" x2="210" y2="286"/>
+<text class="klein" x="376.0" y="142.0" text-anchor="end">Re z</text>
+<text class="klein" x="218.0" y="26.0" text-anchor="start">Im z</text>
+<circle class="hilfslinie" fill="none" cx="210" cy="150" r="40" stroke-dasharray="5 4"/>
+<circle class="hilfslinie" fill="none" cx="210" cy="150" r="120" stroke-dasharray="5 4"/>
+<circle class="punkt" cx="210" cy="150" r="3.5"/>
+<text class="klein halo" x="203.0" y="166.0" text-anchor="end">0</text>
+<circle class="punkt kupfer" cx="250" cy="150" r="5"/>
+<text class="kupfer halo" x="259.0" y="168.0" text-anchor="start">1</text>
+<circle class="punkt kupfer" cx="330" cy="150" r="5"/>
+<text class="kupfer halo" x="321.0" y="168.0" text-anchor="end">3</text>
+<line class="hilfslinie" x1="399.0" y1="48.0" x2="310.4" y2="38.5"/>
+<circle class="punkt" cx="310.4" cy="38.5" r="2.5"/>
+<text x="405.0" y="44.0" text-anchor="start">|z| &gt; 3: nur negative</text>
+<text x="405.0" y="62.0" text-anchor="start">Potenzen</text>
+<line class="hilfslinie" x1="399.0" y1="118.0" x2="280.6" y2="112.4"/>
+<circle class="punkt" cx="280.6" cy="112.4" r="2.5"/>
+<text x="405.0" y="114.0" text-anchor="start">1 &lt; |z| &lt; 3: Hauptteil</text>
+<text x="405.0" y="132.0" text-anchor="start">und Nebenteil</text>
+<line class="hilfslinie" x1="399.0" y1="226.0" x2="224.1" y2="166.9"/>
+<circle class="punkt" cx="224.1" cy="166.9" r="2.5"/>
+<text x="405.0" y="222.0" text-anchor="start">|z| &lt; 1: Taylorreihe</text>
+</svg>
+
+<figcaption>Abb. 1: Die Funktion $2/\bigl((z - 1)(z - 3)\bigr)$ hat Pole
+              bei $1$ und $3$ (rot). Um den Nullpunkt gibt es drei Bereiche mit je
+              einer eigenen Reihe: innen eine Taylorreihe, im mittleren Ring eine
+              Laurentreihe mit beiden Teilen, außen eine Reihe nur aus negativen
+              Potenzen (Beispiel 2).</figcaption>
+          </figure>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ f(z) = \sum_{n=-\infty}^{\infty} a_n\,(z - z_0)^n $$
+              <p><strong>Laurentreihe.</strong> Sie gilt in einem Kreisring um
+                $z_0$; die Terme mit negativem $n$ bilden den Hauptteil.</p>
+            </div>
+          </div>
+
+          <h2 id="drei-arten">Drei Arten von Löchern</h2>
+
+          <p>Wie die Funktion sich an einer isolierten Singularität verhält,
+            liest man am Hauptteil ab (Abb. 2).</p>
+
+          <ul>
+            <li><strong>Hebbar:</strong> Der Hauptteil fehlt ganz. Das Loch ist
+              nur ein Schönheitsfehler der Formel. $\sin z/z$ ist bei $0$ nicht
+              definiert, nähert sich aber dem Wert $1$, und mit diesem Wert ist
+              die Funktion dort holomorph. Man kann das Loch einfach
+              stopfen.</li>
+            <li><strong>Pol:</strong> Der Hauptteil hat endlich viele Terme,
+              der niedrigste sei $1/(z - z_0)^m$. Dann wächst $|f|$ zum Loch hin
+              unbegrenzt, egal aus welcher Richtung, ungefähr wie der Abstand
+              hoch $-m$. Die Zahl $m$ heißt Ordnung des Pols. Pole sind das,
+              was man in der Physik ständig antrifft: das Coulombfeld einer
+              Linienladung, die Resonanz eines Oszillators.</li>
+            <li><strong>Wesentlich:</strong> Der Hauptteil hat unendlich viele
+              Terme. Dann benimmt sich die Funktion am Loch völlig wild. Das
+              Standardbeispiel ist $\mathrm e^{1/z}$: Von rechts kommend wächst
+              sie über alle Grenzen, von links kommend geht sie gegen null, und
+              von oben kommend dreht sie sich mit festem Betrag immer schneller
+              im Kreis. In jeder noch so kleinen Umgebung des Lochs nimmt sie
+              jeden Wert außer null unendlich oft an.</li>
+          </ul>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 660 260" role="img" aria-label="Drei Funktionsgraphen nebeneinander, jeweils mit einer Singularität bei null. Links sin x durch x: die Kurve läuft von beiden Seiten auf den Wert eins zu, dort ist nur ein offener Kreis. Mitte eins durch x Quadrat: die Kurve steigt von beiden Seiten steil nach oben. Rechts e hoch eins durch x: von links fällt die Kurve auf null ab, von rechts steigt sie steil nach oben.">
+<defs><clipPath id="abb2-clip0"><rect x="20" y="34" width="190" height="226"/></clipPath><clipPath id="abb2-clip1"><rect x="235" y="34" width="190" height="226"/></clipPath><clipPath id="abb2-clip2"><rect x="450" y="34" width="190" height="226"/></clipPath></defs>
+<line class="achse" x1="22.6" y1="230" x2="207.4" y2="230"/>
+<line class="achse" x1="115" y1="246.0" x2="115" y2="46.0"/>
+<line class="hilfslinie" x1="110.8" y1="190" x2="119.2" y2="190"/>
+<text class="klein halo" x="109.0" y="194.0" text-anchor="end">1</text>
+<text class="klein" x="205.4" y="246.0" text-anchor="end">x</text>
+<text x="115.0" y="20.0" text-anchor="middle">hebbar: sin x / x</text>
+<polyline class="kurve blau" fill="none" points="26.8,213.6 52.7,203.1 67.4,198.0 74.4,195.9 84.4,193.4 96.8,191.2 111.5,190.0 120.9,190.1 130.9,190.9 143.2,192.9 151.5,194.8 162.6,198.0 173.8,201.8 189.1,207.7 203.2,213.6" clip-path="url(#abb2-clip0)"/>
+<circle class="netz" cx="115" cy="190" r="4.5"/>
+<circle class="kurve blau" cx="115" cy="190" r="4.5"/>
+<line class="achse" x1="237.6" y1="230" x2="422.4" y2="230"/>
+<line class="achse" x1="330" y1="246.0" x2="330" y2="46.0"/>
+<line class="hilfslinie" x1="325.8" y1="190" x2="334.2" y2="190"/>
+<text class="klein halo" x="324.0" y="194.0" text-anchor="end">1</text>
+<text class="klein" x="420.4" y="246.0" text-anchor="end">x</text>
+<text x="330.0" y="20.0" text-anchor="middle">Pol: 1 / x²</text>
+<polyline class="kurve blau" fill="none" points="241.8,220.9 252.2,218.4 261.8,214.9 268.1,211.6 274.8,206.9 280.4,201.4 285.7,194.1 289.7,186.6 293.7,176.5 296.9,165.7 300.1,151.3 303.0,133.4 305.4,113.6 307.8,87.2 309.4,64.3 311.0,35.4 312.8,-9.1 313.1,-10.0 321.6,-10.0" clip-path="url(#abb2-clip1)"/>
+<polyline class="kurve blau" fill="none" points="338.4,-10.0 346.9,-10.0 347.2,-9.1 349.0,35.4 350.6,64.3 352.2,87.2 354.6,113.6 357.0,133.4 359.9,151.3 363.1,165.7 366.3,176.5 370.3,186.6 374.3,194.1 379.6,201.4 385.2,206.9 391.9,211.6 398.2,214.9 407.8,218.4 418.2,220.9" clip-path="url(#abb2-clip1)"/>
+<line class="achse" x1="452.6" y1="230" x2="637.4" y2="230"/>
+<line class="achse" x1="545" y1="246.0" x2="545" y2="46.0"/>
+<line class="hilfslinie" x1="540.8" y1="190" x2="549.2" y2="190"/>
+<text class="klein halo" x="539.0" y="194.0" text-anchor="end">1</text>
+<text class="klein" x="635.4" y="246.0" text-anchor="end">x</text>
+<text x="545.0" y="20.0" text-anchor="middle">wesentlich: exp(1/x)</text>
+<polyline class="kurve blau" fill="none" points="456.8,205.2 477.1,208.4 494.7,212.6 502.0,214.9 510.0,217.9 518.2,221.6 529.3,227.3 533.2,228.9 537.6,229.9 544.9,230.0" clip-path="url(#abb2-clip2)"/>
+<polyline class="kurve blau" fill="none" points="555.5,-10.0 568.5,-9.8 569.7,11.6 572.3,44.1 574.1,61.0 576.7,79.8 579.8,96.5 582.4,107.2 585.5,117.3 589.4,127.1 593.8,135.5 598.2,142.0 602.1,146.6 607.0,151.3 613.5,156.2 619.2,159.6 625.4,162.6 633.2,165.6" clip-path="url(#abb2-clip2)"/>
+</svg>
+
+<figcaption>Abb. 2: Drei Funktionen auf der reellen Achse nahe der
+              Singularität bei $0$. Hebbar: $\sin x/x$ läuft auf den Wert $1$ zu,
+              nur der Punkt selbst fehlt. Pol: $1/x^2$ wächst von beiden Seiten
+              über alle Grenzen. Wesentlich: $\mathrm e^{1/x}$ geht von links
+              gegen null und schießt von rechts nach oben.</figcaption>
+          </figure>
+
+          <h2 id="umlauf-kurz">Was ein Umlauf misst</h2>
+
+          <p>Integriert man eine Laurentreihe einmal um $z_0$ herum, fallen fast
+            alle Terme weg. Das liegt am
+            <a href="cauchy.html#eins-durch-z">Grundbeispiel</a> der vorigen
+            Seite: Jede Potenz $(z - z_0)^n$ ergibt beim Umlauf null, nur die
+            Potenz $-1$ ergibt $2\pi\mathrm i$. Übrig bleibt also allein der
+            Koeffizient $a_{-1}$. Er heißt <strong>Residuum</strong>, lateinisch
+            „das Zurückgebliebene“. Wer die Laurentreihe kennt, kann jedes
+            Umlaufintegral sofort hinschreiben; daraus wird auf der nächsten
+            Seite der <a href="residuensatz.html">Residuensatz</a>.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \oint_{|z - z_0| = \rho} f(z)\,\mathrm dz = 2\pi\mathrm i\,a_{-1} $$
+              <p><strong>Umlauf um eine Singularität.</strong> Von der ganzen
+                Laurentreihe trägt nur der Koeffizient von $1/(z - z_0)$ bei.</p>
+            </div>
+          </div>
+
+          <p>In der Physik hat dieser Koeffizient oft eine handfeste
+            Bedeutung. Beim Feld einer Ladungsverteilung in der Ebene ist er,
+            bis auf einen Faktor, die Gesamtladung, und das Umlaufintegral ist
+            der elektrische Fluss: Der Satz von Gauß steckt in der
+            Laurentreihe. Der nächste Koeffizient ist das Dipolmoment, der
+            übernächste das Quadrupolmoment. Die
+            <a href="../elektrodynamik/multipole.html">Multipolentwicklung</a>
+            ist in der Ebene nichts anderes als eine Laurentreihe.</p>
+
+          <p>Nicht jede Singularität ist isoliert. Die Wurzel $\sqrt z$ und der
+            Logarithmus lassen sich um den Nullpunkt herum nicht stetig
+            definieren; bei einem Umlauf kommen sie mit einem anderen Wert
+            zurück. Solche Verzweigungspunkte haben keine Laurentreihe, und
+            für sie gilt nichts von dem, was hier steht.</p>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Multipole:</strong> Das Fernfeld einer ebenen
+                Ladungsverteilung ist eine Laurentreihe mit Monopol, Dipol,
+                Quadrupol als Koeffizienten (Beispiel 1,
+                <a href="../elektrodynamik/multipole.html">Multipolentwicklung</a>).</li>
+              <li><strong>Resonanzen:</strong> Die Antwort eines gedämpften
+                Oszillators hat Pole bei komplexen Frequenzen; der Hauptteil am
+                Pol ist die Lorentzkurve (Beispiel 3,
+                <a href="../schwingungen-wellen/erzwungene-schwingung.html">erzwungene
+                Schwingungen</a>).</li>
+              <li><strong>Strömungen:</strong> Das komplexe Potential um einen
+                Zylinder ist eine Laurentreihe; ihr Koeffizient $a_{-1}$ gibt die
+                Zirkulation und damit den Auftrieb (Aufgabe 5).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <ul>
+              <li>Eine Laurentreihe enthält auch negative Potenzen und gilt in
+                einem Kreisring. Dieselbe Funktion hat in verschiedenen Ringen
+                verschiedene Reihen.</li>
+              <li>Am Hauptteil erkennt man die Art einer isolierten
+                Singularität: keiner (hebbar), endlich viele Terme (Pol),
+                unendlich viele (wesentlich).</li>
+              <li>Ein Umlauf um die Singularität ergibt $2\pi\mathrm i$ mal den
+                Koeffizienten $a_{-1}$, das Residuum.</li>
+            </ul>
+          </div>
+
+          <div class="verstaendnis">
+            <span class="titel">Verständnisfragen</span>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
+            <details class="frage">
+              <summary>Im Ring $1 \lt |z| \lt 3$ hat $2/\bigl((z - 1)(z - 3)\bigr)$ eine Laurentreihe mit unendlich vielen negativen Potenzen. Hat die Funktion bei $0$ also eine wesentliche Singularität?</summary>
+              <p>Nein. Die Klassifikation liest man an der Reihe in einer punktierten Umgebung des Punktes ab, also in einem Ring, der bis zum Mittelpunkt reicht. Der Ring $1 \lt |z| \lt 3$ tut das nicht, er spart die Scheibe mit dem Pol bei $1$ aus. Bei $0$ selbst ist die Funktion holomorph, ihre Reihe für $|z| \lt 1$ ist eine gewöhnliche Taylorreihe.</p>
+            </details>
+            <details class="frage">
+              <summary>Die Funktion $1/z^2$ hat bei $0$ einen Pol, aber ihr Integral um den Einheitskreis ist null. Wie passt das zusammen?</summary>
+              <p>Ein Umlauf misst nur den Koeffizienten von $1/z$, das Residuum. Die Reihe von $1/z^2$ besteht nur aus dem Term $1/z^2$, und der hat die Stammfunktion $-1/z$, die nach einem Umlauf wieder denselben Wert hat. Ein Pol sagt etwas über das Wachstum der Funktion, das Residuum etwas über den Umlauf; beides ist unabhängig voneinander.</p>
+            </details>
+            <details class="frage">
+              <summary>Warum hat $\sqrt z$ bei $0$ keine Laurentreihe, obwohl sie dort nur einen einzigen schlechten Punkt hat?</summary>
+              <p>Eine Laurentreihe braucht eine Funktion, die auf einem ganzen Ring um den Punkt holomorph und eindeutig ist. Die Wurzel kehrt nach einem Umlauf um $0$ mit dem anderen Vorzeichen zurück, sie lässt sich auf keinem Ring stetig definieren. Ein Verzweigungspunkt ist deshalb keine isolierte Singularität.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="laurentreihe">Kreisringe und Laurentreihen</h2>
+
+          <p>Für $0 \le r \lt R \le \infty$ ist der <strong>Kreisring</strong> um
+            $z_0$</p>
+          $$ A_{r,R}(z_0) = \{ z \in \mathbb C : r \lt |z - z_0| \lt R \} . $$
+          <p>Für $r = 0$ ist das die punktierte Kreisscheibe, für $R = \infty$ das
+            Äußere eines Kreises. Eine <strong>Laurentreihe</strong> ist eine
+            Reihe</p>
+          $$ \sum_{n=-\infty}^{\infty} a_n (z - z_0)^n = \underbrace{\sum_{n=1}^{\infty} \frac{a_{-n}}{(z - z_0)^n}}_{\text{Hauptteil}} + \underbrace{\sum_{n=0}^{\infty} a_n (z - z_0)^n}_{\text{Nebenteil}} . $$
+          <p>Sie heißt konvergent, wenn beide Teile konvergieren. Der Nebenteil
+            (regulärer Teil) ist eine Potenzreihe mit einem Konvergenzradius $R$.
+            Der Hauptteil ist eine Potenzreihe in $1/(z - z_0)$; hat diese den
+            Radius $1/r$, so konvergiert er für $|z - z_0| \gt r$. Zusammen
+            konvergiert die Reihe im Ring $A_{r,R}(z_0)$, absolut und auf jedem
+            kleineren abgeschlossenen Ring gleichmäßig.</p>
+
+          <h2 id="satz">Der Satz von Laurent</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Laurent-Entwicklung)</span>
+            <p>Ist $f$ holomorph auf $A_{r,R}(z_0)$, so gibt es genau eine Folge
+              $(a_n)_{n \in \mathbb Z}$ mit</p>
+            $$ f(z) = \sum_{n=-\infty}^{\infty} a_n (z - z_0)^n \quad\text{auf } A_{r,R}(z_0) , $$
+            <p>und für jedes $\rho \in (r, R)$ ist</p>
+            $$ a_n = \frac{1}{2\pi\mathrm i}\oint_{|z - z_0| = \rho} \frac{f(z)}{(z - z_0)^{n+1}}\,\mathrm dz . $$
+          </div>
+
+          <p>Die Herleitung verläuft wie die der
+            <a href="cauchy.html#ableitungen">Taylorreihe</a>, nur mit zwei
+            Kreisen. Sei $z_0 = 0$ und $r \lt s \lt |z| \lt t \lt R$.</p>
+
+          <ol class="herleitung">
+            <li>Der äußere Kreis $|w| = t$ gegen den Uhrzeigersinn und der innere
+              $|w| = s$ im Uhrzeigersinn bilden zusammen einen Weg, der im Ring
+              nullhomolog ist und $z$ einmal umläuft (Abb. 3). Die
+              <a href="cauchy.html#integralformel">Integralformel</a> gibt,
+              mit beiden Kreisen gegen den Uhrzeigersinn geschrieben,
+              $$ \begin{aligned} f(z) &= \frac{1}{2\pi\mathrm i}\oint_{|w| = t} \frac{f(w)}{w - z}\,\mathrm dw \\ &\quad - \frac{1}{2\pi\mathrm i}\oint_{|w| = s} \frac{f(w)}{w - z}\,\mathrm dw . \end{aligned} $$</li>
+            <li>Auf dem äußeren Kreis ist $|z/w| \lt 1$, also
+              $\frac{1}{w - z} = \sum_{n \ge 0} \frac{z^n}{w^{n+1}}$. Das gibt den
+              Nebenteil mit $a_n = \frac{1}{2\pi\mathrm i}\oint \frac{f(w)}{w^{n+1}}\,\mathrm dw$.</li>
+            <li>Auf dem inneren Kreis ist $|w/z| \lt 1$, also
+              $-\frac{1}{w - z} = \frac{1}{z}\cdot\frac{1}{1 - w/z} = \sum_{k \ge 1} \frac{w^{k-1}}{z^k}$.
+              Das gibt den Hauptteil mit
+              $a_{-k} = \frac{1}{2\pi\mathrm i}\oint f(w)\,w^{k-1}\,\mathrm dw$,
+              also dieselbe Formel mit $n = -k$.</li>
+            <li>Nach dem Integralsatz darf man beide Kreise durch einen
+              beliebigen Kreis mit Radius $\rho \in (r, R)$ ersetzen.
+              Eindeutigkeit: Konvergiert $\sum a_n z^n$ gegen $f$, so integriert
+              man gliedweise gegen $z^{-m-1}$; wegen des
+              <a href="cauchy.html#eins-durch-z">Grundbeispiels</a> überlebt
+              nur $n = m$.</li>
+          </ol>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 640 310" role="img" aria-label="Getönter Kreisring um z null zwischen zwei gestrichelten Kreisen. Darin ein blauer Kreis mit Pfeilen gegen den Uhrzeigersinn, beschriftet äußerer Kreis, Nebenteil, und ein roter Kreis mit Pfeilen im Uhrzeigersinn, beschriftet innerer Kreis, Hauptteil. Der Punkt z liegt zwischen beiden Kreisen. Im inneren Loch des Rings zwei Kreuze als mögliche Singularitäten.">
+<defs><marker id="pfeil-abb3-blau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb3-kupfer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="flaeche" fill-rule="evenodd" d="M360 160A140 140 0 1 0 80 160A140 140 0 1 0 360 160ZM260 160A40 40 0 1 0 180 160A40 40 0 1 0 260 160Z"/>
+<circle class="hilfslinie" fill="none" cx="220" cy="160" r="40" stroke-dasharray="5 4"/>
+<circle class="hilfslinie" fill="none" cx="220" cy="160" r="140" stroke-dasharray="5 4"/>
+<circle class="kurve blau" cx="220" cy="160" r="118"/>
+<circle class="kurve kupfer" cx="220" cy="160" r="68"/>
+<path class="kurve blau" d="M288.9 64.2L268.5 52.4" marker-end="url(#pfeil-abb3-blau)"/>
+<path class="kurve blau" d="M151.1 255.8L171.5 267.6" marker-end="url(#pfeil-abb3-blau)"/>
+<path class="kurve kupfer" d="M248.0 98.0L259.7 104.8" marker-end="url(#pfeil-abb3-kupfer)"/>
+<path class="kurve kupfer" d="M192.0 222.0L180.3 215.2" marker-end="url(#pfeil-abb3-kupfer)"/>
+<path class="kurve duenn" d="M204 148L212 156M204 156L212 148"/>
+<path class="kurve duenn" d="M230 166L238 174M230 174L238 166"/>
+<circle class="punkt" cx="180.7" cy="244.3" r="4"/>
+<text class="halo" x="188.7" y="249.3" text-anchor="start">z</text>
+<circle class="punkt" cx="220" cy="160" r="2.5"/>
+<text class="klein halo" x="220.0" y="182.0" text-anchor="middle">z₀</text>
+<line class="hilfslinie" x1="399.0" y1="52.0" x2="316.7" y2="92.3"/>
+<text class="blau" x="405.0" y="48.0" text-anchor="start">|w| = t: Nebenteil</text>
+<line class="hilfslinie" x1="399.0" y1="122.0" x2="283.9" y2="136.7"/>
+<text class="kupfer" x="405.0" y="118.0" text-anchor="start">|w| = s: Hauptteil</text>
+<line class="hilfslinie" x1="399.0" y1="206.0" x2="236.0" y2="172.0"/>
+<text x="405.0" y="202.0" text-anchor="start">mögliche Löcher von f</text>
+<text class="klein" x="405.0" y="220.0" text-anchor="start">(innerhalb von |w| = r)</text>
+<text class="klein" x="405.0" y="272.0" text-anchor="start">getönt: Ring r &lt; |w| &lt; R</text>
+</svg>
+
+<figcaption>Abb. 3: Beweis des Satzes von Laurent. Der äußere Kreis
+              (blau, gegen den Uhrzeigersinn) liefert den Nebenteil, der innere
+              (rot, im Uhrzeigersinn) den Hauptteil. Zusammen umlaufen sie den
+              Punkt $z$ im Ring einmal, aber kein Loch der Funktion im inneren
+              Kreis.</figcaption>
+          </figure>
+
+          <p>Die Koeffizientenformel braucht man selten zum Ausrechnen; meist
+            setzt man bekannte Reihen zusammen. Die Werkzeuge sind
+            Partialbrüche, die geometrische Reihe in der Form, die im Ring
+            konvergiert, und bekannte Taylorreihen. So ist
+            $\mathrm e^{1/z} = \sum_{k \ge 0} \frac{1}{k!\,z^k}$ auf
+            $\mathbb C \setminus \{0\}$ und</p>
+          $$ \frac{\sin z}{z^4} = \frac{1}{z^3} - \frac{1}{6z} + \frac{z}{120} - \dots $$
+          <p>Für $1/(z - z^2) = 1/z + 1/(1 - z)$ gibt es um $0$ zwei Ringe: Für
+            $0 \lt |z| \lt 1$ ist $f = \frac1z + \sum_{n \ge 0} z^n$, für $|z| \gt 1$
+            dagegen $\frac{1}{1 - z} = -\sum_{n \ge 1} z^{-n}$ und damit
+            $f = -\sum_{n \ge 2} z^{-n}$. Zwei Ringe, zwei verschiedene Reihen
+            derselben Funktion.</p>
+
+          <div class="alltag">
+            <span class="titel">Physik: Multipolentwicklung in der Ebene</span>
+            <p>Lange parallele Drähte mit Ladungen $\lambda_k$ pro Länge an den
+              Orten $z_k$ erzeugen das Feld (siehe
+              <a href="holomorphie.html#harmonisch">komplexes Potential</a>)</p>
+            $$ E_x - \mathrm iE_y = \frac{1}{2\pi\varepsilon_0}\sum_k \frac{\lambda_k}{z - z_k} . $$
+            <p>Für $|z|$ größer als alle $|z_k|$ entwickelt man jeden Summanden
+              geometrisch, $\frac{1}{z - z_k} = \sum_{n \ge 0} z_k^n/z^{n+1}$:</p>
+            $$ E_x - \mathrm iE_y = \frac{1}{2\pi\varepsilon_0}\sum_{n=0}^{\infty} \frac{M_n}{z^{n+1}}, \qquad M_n = \sum_k \lambda_k z_k^n . $$
+            <p>$M_0$ ist die Gesamtladung, $M_1$ das (komplexe) Dipolmoment, $M_2$
+              das Quadrupolmoment. Das Residuum ist $M_0/(2\pi\varepsilon_0)$, und
+              $\oint (E_x - \mathrm iE_y)\,\mathrm dz = \mathrm i M_0/\varepsilon_0$:
+              Der Realteil ist die Umlaufspannung (null), der Imaginärteil der
+              Fluss pro Länge $M_0/\varepsilon_0$, der Satz von Gauß. Mehr auf der Seite
+              <a href="../elektrodynamik/multipole.html">Multipolentwicklung</a>.</p>
+          </div>
+
+          <h2 id="singularitaeten">Isolierte Singularitäten</h2>
+
+          <p>$z_0$ heißt <strong>isolierte Singularität</strong> von $f$, wenn
+            $f$ auf einer punktierten Umgebung $A_{0,R}(z_0)$ holomorph ist. Dort
+            hat $f$ eine Laurentreihe, und deren Hauptteil entscheidet:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz (Klassifikation)</span>
+            <div class="tabelle-huelle">
+              <table>
+                <thead><tr><th>Art</th><th>Hauptteil</th><th>Verhalten bei $z \to z_0$</th><th>Beispiel</th></tr></thead>
+                <tbody>
+                  <tr><td>hebbar</td><td>$a_n = 0$ für alle $n \lt 0$</td><td>$f$ beschränkt</td><td>$\sin z/z$</td></tr>
+                  <tr><td>Pol der Ordnung $m$</td><td>$a_{-m} \ne 0$, $a_n = 0$ für $n \lt -m$</td><td>$|f| \to \infty$</td><td>$1/z^m$</td></tr>
+                  <tr><td>wesentlich</td><td>unendlich viele $a_n \ne 0$, $n \lt 0$</td><td>Bild jeder Umgebung dicht</td><td>$\mathrm e^{1/z}$</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p>Die rechte Spalte enthält drei Sätze. Der erste ist der
+            <strong>Riemannsche Hebbarkeitssatz</strong>: Ist $f$ nahe $z_0$
+            beschränkt, so ist die Singularität hebbar. Beweis: $h(z) = (z - z_0)^2 f(z)$
+            mit $h(z_0) = 0$ ist in $z_0$ komplex differenzierbar mit
+            $h'(z_0) = \lim (z - z_0)f(z) = 0$, also holomorph; seine Taylorreihe
+            beginnt mit $(z - z_0)^2$, und nach Division bleibt eine Potenzreihe.
+            Im Reellen ist das grob falsch: $\sin(1/x)$ ist beschränkt und lässt
+            sich in $0$ nicht einmal stetig fortsetzen.</p>
+
+          <p>Zweitens ist $z_0$ genau dann ein Pol, wenn $|f(z)| \to \infty$. Die
+            Ordnung bestimmt man bequem über Nullstellen: Hat $q$ in $z_0$ eine
+            Nullstelle der Ordnung $m$ und ist $p(z_0) \ne 0$, so hat $p/q$ dort
+            einen Pol der Ordnung $m$. So hat $1/\bigl(z(z - \mathrm i)^2\bigr)$
+            einen Pol erster Ordnung bei $0$ und einen zweiter Ordnung bei
+            $\mathrm i$, und $\cot(\pi z) = \cos(\pi z)/\sin(\pi z)$ hat Pole
+            erster Ordnung in allen ganzen Zahlen. Eine Funktion, die bis auf
+            isolierte Pole holomorph ist, heißt <strong>meromorph</strong>.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Satz von Casorati-Weierstraß</span>
+            <p>Hat $f$ in $z_0$ eine wesentliche Singularität, so ist für jedes
+              $\varepsilon \gt 0$ das Bild der punktierten Scheibe
+              $0 \lt |z - z_0| \lt \varepsilon$ dicht in $\mathbb C$: $f$ kommt dort
+              jedem Wert beliebig nahe.</p>
+          </div>
+
+          <ol class="herleitung">
+            <li>Angenommen, ein Wert $w_0$ wird um mindestens $\delta \gt 0$
+              verfehlt: $|f(z) - w_0| \ge \delta$ nahe $z_0$.</li>
+            <li>Dann ist $g(z) = 1/\bigl(f(z) - w_0\bigr)$ holomorph und durch
+              $1/\delta$ beschränkt, nach Riemann also in $z_0$ hebbar.</li>
+            <li>Ist $g(z_0) \ne 0$, so ist $f = w_0 + 1/g$ in $z_0$ hebbar; ist
+              $g(z_0) = 0$ mit Ordnung $m$, so hat $f$ einen Pol der Ordnung $m$.
+              Beides widerspricht der Annahme „wesentlich“.</li>
+          </ol>
+
+          <p>Der <strong>große Satz von Picard</strong> (ohne Beweis) sagt noch
+            mehr: In jeder punktierten Umgebung einer wesentlichen Singularität
+            nimmt $f$ jeden komplexen Wert unendlich oft an, mit höchstens einer
+            Ausnahme. Für $\mathrm e^{1/z}$ ist die Ausnahme $0$. Jeden anderen Wert
+            $w$ erreicht sie an den Stellen
+            $z_k = 1/(\operatorname{Log} w + 2\pi\mathrm ik)$, die sich für
+            $k \to \pm\infty$ im Nullpunkt häufen.</p>
+
+          <h2 id="residuum">Umlaufintegral und Residuum</h2>
+
+          <p>Ist $f$ holomorph auf dem Ring $A_{r,R}(z_0)$ und $\gamma$ ein
+            geschlossener Weg im Ring, so darf man die Laurentreihe gliedweise
+            integrieren. Jede Potenz außer $-1$ hat im Ring eine Stammfunktion,
+            und es bleibt</p>
+          $$ \oint_\gamma f(z)\,\mathrm dz = 2\pi\mathrm i\;n(\gamma, z_0)\;a_{-1} . $$
+          <p>Für eine isolierte Singularität heißt $a_{-1}$ das
+            <strong>Residuum</strong> von $f$ in $z_0$. Bei einem Pol erster Ordnung
+            ist $a_{-1} = \lim_{z \to z_0} (z - z_0) f(z)$; für $f = p/q$ mit
+            einfacher Nullstelle von $q$ folgt daraus $a_{-1} = p(z_0)/q'(z_0)$.
+            Damit lassen sich Integrale über Wege um mehrere Singularitäten
+            ausrechnen, und auch reelle Integrale, die man im Komplexen zu einem
+            geschlossenen Weg ergänzt. Das ist der
+            <a href="residuensatz.html#satz">Residuensatz</a> der nächsten Seite.</p>
+
+          <div class="merkkasten">
+            <span class="titel">Merke</span>
+            <p>Das Residuum $a_{-1}$ ist der einzige Koeffizient der Laurentreihe,
+              der ein Umlaufintegral überlebt:
+              $\oint_{|z - z_0| = \rho} f\,\mathrm dz = 2\pi\mathrm i\,a_{-1}$. Eine hebbare
+              Singularität hat das Residuum null; ein Pol höherer Ordnung oder eine
+              wesentliche Singularität kann ebenfalls das Residuum null haben, etwa
+              $1/z^2$.</p>
+          </div>
+
+          <h2 id="grenzen">Grenzen</h2>
+
+          <p>Laurentreihen gibt es nur auf Ringen, auf denen $f$ holomorph ist.
+            Zwei Fälle fallen heraus. <strong>Verzweigungspunkte</strong> wie $0$
+            für $\sqrt z$ oder $\operatorname{Log} z$: Auf keinem Ring um $0$ ist
+            die Funktion eindeutig und stetig definiert, sie kehrt nach einem
+            Umlauf mit anderem Wert zurück. <strong>Nicht isolierte
+            Singularitäten</strong> wie $0$ für $1/\sin(1/z)$: Die Pole
+            $1/(k\pi)$ häufen sich dort, und keine punktierte Scheibe um $0$ ist
+            frei von ihnen. Um $0$ gibt es dann keine Laurentreihe, wohl aber um
+            jeden einzelnen Pol.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Das Fernfeld einer Zweidrahtleitung</h3>
+            <p><strong>Gegeben:</strong> Zwei lange Drähte im Abstand
+              $d = 1{,}0\,\mathrm{cm}$, bei $z = \pm d/2$, mit
+              $\lambda = \pm 10\,\mathrm{nC/m}$ (positiv bei $+d/2$).
+              <strong>Gesucht:</strong> die Laurentreihe des Feldes für
+              $|z| \gt d/2$, ihre ersten Terme, das Feld in $10\,\mathrm{cm}$
+              Abstand und der Fehler der Dipolnäherung.</p>
+            <ol>
+              <li><strong>Feld als Summe:</strong> Mit $a = d/2$ ist
+                $$ \begin{aligned} E_x - \mathrm iE_y &= \frac{\lambda}{2\pi\varepsilon_0}\Bigl(\frac{1}{z - a} - \frac{1}{z + a}\Bigr) \\ &= \frac{\lambda}{2\pi\varepsilon_0}\cdot\frac{2a}{z^2 - a^2} . \end{aligned} $$</li>
+              <li><strong>Geometrische Reihe</strong> in $a^2/z^2$, gültig für
+                $|z| \gt a$:
+                $$ \begin{aligned} \frac{2a}{z^2 - a^2} &= \frac{2a}{z^2}\sum_{k=0}^{\infty}\Bigl(\frac{a^2}{z^2}\Bigr)^k \\ &= \frac{d}{z^2} + \frac{d^3}{4z^4} + \frac{d^5}{16z^6} + \dots \end{aligned} $$</li>
+              <li><strong>Ablesen:</strong> Kein $1/z$-Term, also Residuum null:
+                Die Gesamtladung ist null, durch einen großen Kreis fließt kein
+                Fluss. Der führende Term $d/z^2$ ist das Dipolfeld mit
+                $M_1 = \lambda d$; ungerade Potenzen von $1/z$ fehlen wegen
+                der Symmetrie.</li>
+              <li><strong>Zahlen:</strong>
+                $\frac{\lambda}{2\pi\varepsilon_0} = \frac{10 \cdot 10^{-9}\,\mathrm{C/m}}{2\pi \cdot 8{,}854 \cdot 10^{-12}\,\mathrm{C/(V\,m)}} = 179{,}8\,\mathrm V$.
+                Auf der Verbindungslinie, $z = 0{,}10\,\mathrm m$: Dipolnäherung
+                $179{,}8\,\mathrm V \cdot 0{,}010\,\mathrm m/(0{,}10\,\mathrm m)^2 = 179{,}8\,\mathrm{V/m}$,
+                exakt $179{,}8\,\mathrm V \cdot 0{,}010\,\mathrm m/(0{,}010 - 0{,}000025)\,\mathrm{m^2} = 180{,}2\,\mathrm{V/m}$.</li>
+              <li><strong>Senkrecht dazu</strong>, $z = 0{,}10\,\mathrm i\,\mathrm m$:
+                $z^2 = -0{,}010\,\mathrm{m^2}$, also $E_x = -179{,}3\,\mathrm{V/m}$, $E_y = 0$:
+                gleicher Betrag, entgegengesetzte Richtung.</li>
+              <li><strong>Einheitencheck:</strong> $\mathrm V \cdot \mathrm m/\mathrm m^2 = \mathrm{V/m}$.</li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Das Feld fällt wie
+              $1/r^2$, die Dipolnäherung ist in zehnfachem Drahtabstand auf
+              $0{,}25\,\%$ genau; der relative Fehler ist $(a/|z|)^2$, genau der
+              Quotient aufeinanderfolgender Reihenglieder. Anders als im Raum hat
+              das ebene Dipolfeld in allen Richtungen denselben Betrag
+              $|M_1|/(2\pi\varepsilon_0 r^2)$; es dreht sich nur seine Richtung.
+              Eine einzelne Linienladung gleicher Stärke gäbe in $10\,\mathrm{cm}$
+              ein zehnmal stärkeres Feld.</p>
+          </div>
+
+          <div class="beispiel">
+            <h3>Beispiel 2: Eine Funktion, drei Reihen</h3>
+            <p><strong>Gegeben:</strong> $f(z) = \frac{2}{(z - 1)(z - 3)}$
+              (Abb. 1). <strong>Gesucht:</strong> die Laurentreihen um $0$ in den
+              Bereichen $|z| \lt 1$, $1 \lt |z| \lt 3$ und $|z| \gt 3$ sowie
+              $\oint_{|z| = 2} f\,\mathrm dz$.</p>
+            <ol>
+              <li><strong>Partialbrüche:</strong>
+                $f(z) = \frac{1}{z - 3} - \frac{1}{z - 1}$. Probe:
+                $\frac{(z - 1) - (z - 3)}{(z - 1)(z - 3)} = \frac{2}{(z - 1)(z - 3)}$.</li>
+              <li><strong>Die zwei Bausteine</strong> in beiden Formen:
+                $$ \begin{aligned} \frac{1}{z - 3} &= -\frac13\sum_{n \ge 0}\Bigl(\frac z3\Bigr)^n && (|z| \lt 3), \\ \frac{1}{z - 3} &= \sum_{n \ge 1}\frac{3^{n-1}}{z^n} && (|z| \gt 3), \\ -\frac{1}{z - 1} &= \sum_{n \ge 0} z^n && (|z| \lt 1), \\ -\frac{1}{z - 1} &= -\sum_{n \ge 1}\frac{1}{z^n} && (|z| \gt 1). \end{aligned} $$</li>
+              <li><strong>Innen</strong>, $|z| \lt 1$: Taylorreihe
+                $f(z) = \sum_{n \ge 0}\bigl(1 - 3^{-n-1}\bigr) z^n = \tfrac23 + \tfrac89 z + \dots$</li>
+              <li><strong>Ring</strong>, $1 \lt |z| \lt 3$:
+                $$ f(z) = -\sum_{n \ge 1}\frac{1}{z^n} - \sum_{n \ge 0}\frac{z^n}{3^{n+1}} . $$
+                Der Hauptteil ist unendlich lang, aber $0$ ist keine
+                Singularität: Der Ring reicht nicht bis zum Mittelpunkt.</li>
+              <li><strong>Außen</strong>, $|z| \gt 3$:
+                $f(z) = \sum_{n \ge 2}\frac{3^{n-1} - 1}{z^n} = \frac{2}{z^2} + \frac{8}{z^3} + \dots$
+                (der Term mit $n = 1$ ist null).</li>
+              <li><strong>Integral:</strong> Der Kreis $|z| = 2$ liegt im Ring,
+                dort ist $a_{-1} = -1$, also
+                $\oint_{|z| = 2} f\,\mathrm dz = -2\pi\mathrm i$.</li>
+              <li><strong>Einheitencheck:</strong> entfällt, $z$ und $f$ sind
+                reine Zahlen.</li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Probe mit der
+              Integralformel: Im Kreis $|z| = 2$ liegt nur der Pol bei $1$, und
+              $\oint \frac{2/(z - 3)}{z - 1}\,\mathrm dz = 2\pi\mathrm i\cdot\frac{2}{1 - 3} = -2\pi\mathrm i$.
+              Außen verhält sich $f$ wie $2/z^2$, wie es für große $|z|$ sein
+              muss, und für $|z| = 4$ wäre $a_{-1} = 0$: Die beiden Pole tragen
+              $-1$ und $+1$ bei.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"ω": "Kreisfrequenz, hier als komplexe Variable", "a_{-1}": "Residuum der Antwortfunktion am Pol ω₊"}'>
+            <h3>Beispiel 3: Der Pol hinter der Resonanz</h3>
+            <p><strong>Gegeben:</strong> Ein
+              <a href="../schwingungen-wellen/erzwungene-schwingung.html">gedämpfter
+              Oszillator</a> mit $\omega_0 = 1000\,\mathrm{s^{-1}}$ und
+              Dämpfungskonstante $\gamma_D = 20\,\mathrm{s^{-1}}$ antwortet auf eine
+              Kraft $\hat F\mathrm e^{-\mathrm i\omega t}$ mit der Amplitude
+              $(\hat F/m)\,\chi(\omega)$,
+              $$ \chi(\omega) = \frac{1}{\omega_0^2 - \omega^2 - \mathrm i\gamma_D\omega} . $$
+              <strong>Gesucht:</strong> die Pole von $\chi$ in der komplexen
+              $\omega$-Ebene, das Residuum am Pol bei positiver Frequenz, die
+              Näherung „nur Hauptteil“ für $|\chi|$ nahe der Resonanz.</p>
+            <ol>
+              <li><strong>Pole:</strong> $\omega^2 + \mathrm i\gamma_D\omega - \omega_0^2 = 0$ gibt
+                $$ \begin{aligned} \omega_\pm &= -\tfrac{\mathrm i}{2}\gamma_D \pm \sqrt{\omega_0^2 - \gamma_D^2/4} \\ &= (\pm 999{,}95 - 10\,\mathrm i)\,\mathrm{s^{-1}} . \end{aligned} $$
+                Beide liegen in der unteren Halbebene, das ist die Kausalität:
+                Der Oszillator antwortet erst nach dem Anstoß.</li>
+              <li><strong>Residuum</strong> bei $\omega_+$: Mit
+                $\chi = -1/\bigl((\omega - \omega_+)(\omega - \omega_-)\bigr)$ ist
+                $$ \begin{aligned} a_{-1} &= -\frac{1}{\omega_+ - \omega_-} = -\frac{1}{2 \cdot 999{,}95\,\mathrm{s^{-1}}} \\ &= -5{,}0 \cdot 10^{-4}\,\mathrm{s} . \end{aligned} $$</li>
+              <li><strong>Hauptteil als Näherung:</strong> Nahe $\omega_+$ ist
+                $\chi \approx a_{-1}/(\omega - \omega_+)$, also
+                $$ |\chi|^2 \approx \frac{|a_{-1}|^2}{(\omega - 999{,}95\,\mathrm{s^{-1}})^2 + (10\,\mathrm{s^{-1}})^2} , $$
+                eine Lorentzkurve; $|\chi|^2$ hat die volle Halbwertsbreite $\gamma_D = 20\,\mathrm{s^{-1}}$.</li>
+              <li><strong>Vergleich</strong> bei $\omega = 1000\,\mathrm{s^{-1}}$:
+                exakt $|\chi| = 1/(\gamma_D\omega) = 5{,}0 \cdot 10^{-5}\,\mathrm{s^2}$;
+                Näherung $5{,}0 \cdot 10^{-4}\,\mathrm s/|0{,}05 + 10\,\mathrm i|\,\mathrm{s^{-1}} = 5{,}0 \cdot 10^{-5}\,\mathrm{s^2}$.
+                Bei $990\,\mathrm{s^{-1}}$: exakt $3{,}56 \cdot 10^{-5}$, Näherung
+                $3{,}54 \cdot 10^{-5}\,\mathrm{s^2}$.</li>
+              <li><strong>Einheitencheck:</strong> $\chi$ in
+                $1/\mathrm{s^{-2}} = \mathrm{s^2}$; Residuum hat die Einheit
+                $\chi$ mal $\omega$, also $\mathrm s$.</li>
+            </ol>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Resonanzkurve ist
+              im Wesentlichen der Hauptteil der Laurentreihe am Pol $\omega_+$; der
+              Rest ändert sich in der Nähe kaum. Der Abstand des Pols von der
+              reellen Achse, $\gamma_D/2$, ist die halbe Halbwertsbreite, der
+              Kehrwert $2/\gamma_D = 0{,}1\,\mathrm s$ die Abklingzeit der Amplitude.
+              So liest man in der Teilchenphysik Masse und Lebensdauer eines
+              instabilen Teilchens aus der Lage eines Pols ab.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Kreise werden einmal gegen den Uhrzeigersinn durchlaufen.
+            $\varepsilon_0 = 8{,}854 \cdot 10^{-12}\,\mathrm{C/(V\,m)}$.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Bestimme die Laurentreihe um $0$, die Art der Singularität und das
+              Residuum:</p>
+            <ol type="a">
+              <li>$\dfrac{\sin z}{z^3}$</li>
+              <li>$z^2\,\mathrm e^{1/z}$</li>
+              <li>$\dfrac{\mathrm e^z - 1}{z}$</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Setze bekannte Taylorreihen ein ($\sin z$, $\mathrm e^w$ mit $w = 1/z$, $\mathrm e^z$) und teile bzw. multipliziere gliedweise. Dann zählst du die negativen Potenzen.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $\frac{\sin z}{z^3} = \frac{1}{z^2} - \frac16 + \frac{z^2}{120} - \dots$:
+                Pol zweiter Ordnung, Residuum $0$ (kein $1/z$-Term).</p>
+              <p>(b) $z^2\sum_{k \ge 0}\frac{1}{k!\,z^k} = z^2 + z + \frac12 + \frac{1}{6z} + \frac{1}{24z^2} + \dots$:
+                unendlich viele negative Potenzen, wesentliche Singularität,
+                Residuum $1/3! = 1/6$.</p>
+              <p>(c) $\frac{\mathrm e^z - 1}{z} = 1 + \frac z2 + \frac{z^2}{6} + \dots$:
+                hebbar mit Wert $1$, Residuum $0$.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Bestimme alle isolierten Singularitäten in $\mathbb C$ und ihre
+              Art bzw. Ordnung:</p>
+            <ol type="a">
+              <li>$\dfrac{z}{1 - \cos z}$</li>
+              <li>$\tan z$</li>
+              <li>$\sin\dfrac1z$</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Suche die Nullstellen der Nenner und bestimme ihre Ordnung über die Ableitungen. Achte darauf, ob der Zähler an derselben Stelle ebenfalls null wird.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $1 - \cos z = 0$ für $z = 2\pi k$. Bei $k \ne 0$ ist das eine
+                Nullstelle zweiter Ordnung von $1 - \cos$ (Ableitung $\sin$ null,
+                zweite Ableitung $\cos = 1$), der Zähler ist ungleich null: Pol
+                zweiter Ordnung. Bei $0$: $1 - \cos z = z^2/2 - \dots$, also
+                $f = z/(z^2/2 - \dots) = 2/z + \dots$: Pol erster Ordnung, weil der
+                Zähler selbst eine Nullstelle hat.</p>
+              <p>(b) $\tan = \sin/\cos$; $\cos$ hat einfache Nullstellen bei
+                $\pi/2 + k\pi$, wo $\sin = \pm 1 \ne 0$: Pole erster Ordnung.</p>
+              <p>(c) Nur bei $0$: $\sin(1/z) = \frac1z - \frac{1}{6z^3} + \dots$ hat
+                unendlich viele negative Potenzen, wesentliche Singularität.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"a": "Abstand der Drähte vom Mittelpunkt"}'>
+            <h3>Aufgabe 3
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Vier lange Drähte sitzen bei $z = \pm a$ (Ladung $+\lambda$ pro Länge)
+              und $z = \pm\mathrm ia$ (Ladung $-\lambda$), mit
+              $a = 1{,}0\,\mathrm{cm}$ und $\lambda = 5{,}0\,\mathrm{nC/m}$.</p>
+            <ol type="a">
+              <li>Zeige
+                $E_x - \mathrm iE_y = \frac{\lambda}{2\pi\varepsilon_0}\cdot\frac{4a^2 z}{z^4 - a^4}$
+                und gib die Laurentreihe für $|z| \gt a$ an.</li>
+              <li>Welche Multipolmomente $M_0$, $M_1$, $M_2$ hat die Anordnung?</li>
+              <li>Wie groß ist das Feld in $10\,\mathrm{cm}$ Abstand, verglichen
+                mit dem eines einzelnen Drahtes?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Fasse die beiden Paare $\pm a$ und $\pm\mathrm ia$ jeweils zu einem Bruch zusammen und entwickle dann geometrisch in $a^4/z^4$. Die Momente liest du am Vergleich mit $\sum M_n/z^{n+1}$ ab.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $\frac{1}{z - a} + \frac{1}{z + a} = \frac{2z}{z^2 - a^2}$ und
+                $\frac{1}{z - \mathrm ia} + \frac{1}{z + \mathrm ia} = \frac{2z}{z^2 + a^2}$.
+                Differenz:
+                $2z\,\frac{(z^2 + a^2) - (z^2 - a^2)}{z^4 - a^4} = \frac{4a^2 z}{z^4 - a^4}$.
+                Für $|z| \gt a$:
+                $\frac{4a^2 z}{z^4}\sum_k \bigl(\frac{a^4}{z^4}\bigr)^k = \frac{4a^2}{z^3} + \frac{4a^6}{z^7} + \dots$</p>
+              <p>(b) Vergleich mit $\sum M_n/z^{n+1}$: $M_0 = 0$, $M_1 = 0$,
+                $M_2 = 4a^2\lambda$. Direkt:
+                $M_2 = \lambda\bigl(a^2 + a^2 - (\mathrm ia)^2 - (-\mathrm ia)^2\bigr) = 4\lambda a^2$.
+                Ein reiner Quadrupol.</p>
+              <p>(c) $\frac{\lambda}{2\pi\varepsilon_0} = 89{,}9\,\mathrm V$. Das Feld hat
+                den Betrag $89{,}9\,\mathrm V \cdot 4 \cdot (0{,}010\,\mathrm m)^2/(0{,}10\,\mathrm m)^3 = 36\,\mathrm{V/m}$
+                (die Korrektur $a^4/r^4 = 10^{-4}$ ist vernachlässigbar). Ein
+                einzelner Draht: $89{,}9\,\mathrm V/0{,}10\,\mathrm m = 899\,\mathrm{V/m}$,
+                also 25-mal mehr. Das Quadrupolfeld fällt wie $1/r^3$.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <p>Sei $f(z) = \frac{1}{z^2 - 1}$.</p>
+            <ol type="a">
+              <li>Entwickle $f$ um $z_0 = 1$ im Ring $0 \lt |z - 1| \lt 2$. Art der
+                Singularität und Residuum?</li>
+              <li>Entwickle $f$ um $z_0 = 1$ im Ring $|z - 1| \gt 2$. Was ist dort
+                $a_{-1}$?</li>
+              <li>Erkläre den Unterschied mit
+                $\oint_{|z - 1| = 1} f\,\mathrm dz$ und $\oint_{|z - 1| = 3} f\,\mathrm dz$.</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Schreibe alles in $w = z - 1$, also $f = 1/\bigl(w(w + 2)\bigr)$, und entwickle $1/(w + 2)$ einmal in Potenzen von $w/2$ und einmal in Potenzen von $2/w$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Mit $w = z - 1$ ist $f = \frac{1}{w(w + 2)} = \frac{1}{2w}\cdot\frac{1}{1 + w/2} = \frac{1}{2w} - \frac14 + \frac w8 - \dots$
+                für $0 \lt |w| \lt 2$. Pol erster Ordnung, Residuum $\tfrac12$.</p>
+              <p>(b) Für $|w| \gt 2$: $\frac{1}{w^2}\cdot\frac{1}{1 + 2/w} = \frac{1}{w^2} - \frac{2}{w^3} + \frac{4}{w^4} - \dots$,
+                also $a_{-1} = 0$.</p>
+              <p>(c) Der kleine Kreis umläuft nur den Pol bei $1$:
+                $2\pi\mathrm i \cdot \tfrac12 = \pi\mathrm i$. Der große Kreis umläuft beide
+                Pole, deren Beiträge $\tfrac12$ und $-\tfrac12$ (bei $z = -1$) sich
+                aufheben: $0$, genau das $a_{-1}$ der äußeren Reihe. Der Koeffizient
+                $a_{-1}$ einer Ringreihe misst alles, was der Ring umschließt.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"R": "Radius des Zylinders", "ρ_L": "Dichte der Luft", "F_x": "Kraft pro Länge in x-Richtung", "F_y": "Kraft pro Länge in y-Richtung"}'>
+            <h3>Aufgabe 5
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Ein rotierender Zylinder (Radius $R$) in Wind der Geschwindigkeit $U$
+              mit Zirkulation $\Gamma$ gegen den Uhrzeigersinn hat die komplexe
+              Geschwindigkeit
+              $$ F'(z) = U - \frac{\mathrm i\Gamma}{2\pi z} - \frac{UR^2}{z^2} \qquad (|z| \gt R) . $$
+              Der Satz von Blasius gibt die Kraft pro Länge:
+              $F_x - \mathrm iF_y = \frac{\mathrm i\rho_L}{2}\oint \bigl(F'(z)\bigr)^2\,\mathrm dz$
+              über einen Kreis um den Zylinder.</p>
+            <ol type="a">
+              <li>Lies an der Laurentreihe ab, was Zirkulation, Quellstärke und
+                Dipolmoment sind.</li>
+              <li>Bestimme den Koeffizienten von $1/z$ in $(F')^2$ und daraus die
+                Kraft.</li>
+              <li>Zahlen: $U = 10\,\mathrm{m/s}$, $\Gamma = 2{,}0\,\mathrm{m^2/s}$,
+                $\rho_L = 1{,}2\,\mathrm{kg/m^3}$. Warum gibt es keine Kraft in
+                Windrichtung?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Das Umlaufintegral einer Laurentreihe ist $2\pi\mathrm i$ mal der Koeffizient von $1/z$. Beim Quadrieren entsteht ein $1/z$-Term nur aus dem Produkt von $U$ mit dem Zirkulationsterm.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) $\oint F'\,\mathrm dz = 2\pi\mathrm i\,a_{-1} = 2\pi\mathrm i\cdot\bigl(-\tfrac{\mathrm i\Gamma}{2\pi}\bigr) = \Gamma$:
+                Zirkulation $\Gamma$, Imaginärteil null, also keine Quelle. Der
+                Term $-UR^2/z^2$ ist ein Dipol, der den Wind um den Zylinder
+                herumlenkt; $a_0 = U$ ist die Anströmung.</p>
+              <p>(b) Ausmultiplizieren: $(F')^2 = U^2 - \frac{2\mathrm iU\Gamma}{2\pi z} + \bigl(-\tfrac{\Gamma^2}{4\pi^2} - 2U^2R^2\bigr)\frac{1}{z^2} + \dots$;
+                höhere negative Potenzen tragen nicht bei. Koeffizient von $1/z$:
+                $-\mathrm iU\Gamma/\pi$. Also
+                $$ F_x - \mathrm iF_y = \frac{\mathrm i\rho_L}{2}\cdot 2\pi\mathrm i\cdot\Bigl(-\frac{\mathrm iU\Gamma}{\pi}\Bigr) = \mathrm i\rho_L U\Gamma , $$
+                das heißt $F_x = 0$ und $F_y = -\rho_L U\Gamma$.</p>
+              <p>(c) $|F_y| = 1{,}2 \cdot 10 \cdot 2{,}0\,\mathrm{N/m} = 24\,\mathrm{N/m}$,
+                nach unten (wie auf der
+                <a href="cauchy.html">Seite zum Integralsatz</a> mit Bernoulli
+                begründet). Keine Kraft in Windrichtung, weil die ideale Strömung
+                keine Reibung kennt und vorn und hinten symmetrisch ist
+                (d'Alembertsches Paradoxon). Das Residuum von $(F')^2$ entscheidet
+                allein, und es ist rein imaginär.</p>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"g": "dimensionslose Kopplungsstärke"}'>
+            <h3>Aufgabe 6
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>In der Theorie der Supraleitung hängt die Energielücke von einer
+              schwachen Anziehung der Stärke $g \gt 0$ ab wie
+              $f(g) = \mathrm e^{-1/g}$ (bis auf einen Vorfaktor).</p>
+            <ol type="a">
+              <li>Zeige: Alle Ableitungen von $f$ gehen für $g \to 0^+$ gegen
+                null. Was liefert also eine Störungsreihe in Potenzen von $g$?</li>
+              <li>Welche Art von Singularität hat $\mathrm e^{-1/z}$ bei $0$? Wie
+                verhält sich die Funktion für $z \to 0$ längs der negativen reellen
+                Achse und längs der imaginären Achse?</li>
+              <li>Wie stark ändert sich die Lücke, wenn $g$ von $0{,}20$ auf
+                $0{,}25$ steigt?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a) setze $s = 1/g$ und benutze, dass $\mathrm e^{-s}$ schneller fällt als jedes Polynom in $s$ wächst. Für (b) schreibe $\mathrm e^{-1/z}$ als Reihe in $1/z$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <p>(a) Jede Ableitung hat die Form $P(1/g)\,\mathrm e^{-1/g}$ mit einem
+                Polynom $P$. Mit $s = 1/g \to \infty$ ist $P(s)\,\mathrm e^{-s} \to 0$.
+                Die Taylorreihe um $0$ ist also identisch null: Eine Störungsreihe
+                in $g$ findet die Lücke in keiner Ordnung, obwohl sie für jedes
+                $g \gt 0$ da ist.</p>
+              <p>(b) $\mathrm e^{-1/z} = \sum_k \frac{(-1)^k}{k!\,z^k}$ hat unendlich
+                viele negative Potenzen: wesentliche Singularität. Längs
+                $z = -x$, $x \to 0^+$, ist $\mathrm e^{1/x} \to \infty$; längs
+                $z = \mathrm iy$ ist $\mathrm e^{-1/(\mathrm iy)} = \mathrm e^{\mathrm i/y}$:
+                Betrag $1$, Phase dreht immer schneller. Von rechts geht der Wert
+                gegen null, wie in (a).</p>
+              <p>(c) $\mathrm e^{-1/0{,}25}/\mathrm e^{-1/0{,}20} = \mathrm e^{-4 + 5} = \mathrm e \approx 2{,}7$:
+                Ein Viertel mehr Anziehung macht die Lücke fast dreimal so groß. Die
+                Empfindlichkeit kommt von der wesentlichen Singularität;
+                physikalisch ist die Lücke ein Effekt, den man nicht als kleine
+                Korrektur zum Normalzustand gewinnen kann.</p>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

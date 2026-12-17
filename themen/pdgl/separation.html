@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Separation der Variablen und Fourierreihen</title>
+  <meta name="description" content="Separation der Variablen für partielle Differentialgleichungen: Produktansatz, Eigenwertproblem, Eigenfunktionen je nach Randbedingung, Fourierreihen mit Koeffizientenformeln, Konvergenz, Gibbs-Phänomen, Parseval, angewandt auf Saite, Wärmeleitung und Laplace-Gleichung im Rechteck und im Keil, mit Gitarrensaite, Fleischstück und heißer Platte.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/separation.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "u": "gesuchte Funktion (Auslenkung, Temperatur, Potential)",
+    "x": "Ort",
+    "y": "zweite Ortskoordinate",
+    "t": "Zeit",
+    "L": "Länge der Saite bzw. des Stabs",
+    "c": "Wellengeschwindigkeit",
+    "D": "Temperaturleitfähigkeit",
+    "X": "Ortsanteil im Produktansatz",
+    "T": "Zeitanteil im Produktansatz",
+    "Y": "Anteil in y-Richtung",
+    "λ": "Separationskonstante (Eigenwert)",
+    "λ_n": "n-ter Eigenwert",
+    "n": "Nummer der Mode bzw. des Obertons",
+    "k": "Summationsindex",
+    "N": "Zahl der Glieder der Teilsumme",
+    "f": "zu entwickelnde Funktion",
+    "f_k": "komplexer Fourierkoeffizient",
+    "a_n": "Fourierkoeffizient (Kosinus)",
+    "b_n": "Fourierkoeffizient (Sinus)",
+    "a_0": "doppelter Mittelwert der Funktion",
+    "S_N": "N-te Teilsumme der Fourierreihe",
+    "u_0": "Anfangsprofil bzw. Anfangsauslenkung",
+    "u_1": "Anfangsgeschwindigkeit",
+    "ω_n": "Kreisfrequenz der n-ten Eigenschwingung",
+    "h": "Auslenkung an der Zupfstelle",
+    "p": "Abstand der Zupfstelle vom Ende",
+    "a": "Breite des Rechtecks",
+    "b": "Höhe des Rechtecks",
+    "U": "Randwert (Spannung bzw. Temperatur)",
+    "r": "Abstand von der Kante",
+    "φ": "Polarwinkel",
+    "φ_1": "Öffnungswinkel des Keils",
+    "R": "radialer Anteil im Produktansatz",
+    "E": "elektrische Feldstärke",
+    "C": "Konstante",
+    "A": "Konstante",
+    "B": "Konstante",
+    "π": "Kreiszahl",
+    "e": "Eulersche Zahl",
+    "i": "imaginäre Einheit",
+    "g": "Ableitung von f bzw. Hilfsfunktion",
+    "q": "Quellterm",
+    "v": "Lösung ohne die stationären Randwerte",
+    "w": "stationäre Lösung (Endzustand)",
+    "l": "zweiter Summationsindex",
+    "s": "Integrationsvariable"
+  }
+  </script>
+</head>
+<body data-thema="separation">
+  <main>
+    <article class="thema">
+      <header>
+        <h1>Separation der Variablen und Fourierreihen</h1>
+        <p class="untertitel">Eine schwingende Saite, ein abkühlender Stab, eine
+          Platte mit heißem Rand: Viele partielle Differentialgleichungen lassen
+          sich lösen, indem man die Lösung in einfache Bausteine zerlegt, die
+          jeweils nur von einer Variablen abhängen. Die Fourierreihe sagt, wie
+          viel man von jedem Baustein braucht.</p>
+      </header>
+
+      <div class="tabs">
+
+        <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <p>Zupfst du eine Gitarrensaite nahe am Steg, klingt sie hell und
+            metallisch, zupfst du sie in der Mitte, klingt sie weich und
+            rund. Die Grundfrequenz ist beide Male dieselbe; anders ist die
+            Mischung der Obertöne. Um vorherzusagen, welche Obertöne wie stark
+            klingen, muss man die Wellengleichung der Saite mit einer dreieckigen
+            Anfangsform lösen, und zwar so, dass man die Töne darin direkt
+            ablesen kann. Genau das leistet die Separation der Variablen.</p>
+
+          <h2 id="eigenschwingung">Schwingungen, die ihre Form behalten</h2>
+
+          <p>Unter allen Bewegungen einer Saite gibt es besonders einfache: Die
+            Saite hat die Form eines Sinusbogens und schwingt als Ganzes auf und
+            ab, ohne dass sich die Form ändert. Nur ihre Höhe wechselt im Takt.
+            Mathematisch ist die Auslenkung dann ein Produkt aus einer Funktion
+            des Ortes (der Form) und einer Funktion der Zeit (dem Takt). Damit die
+            eingespannten Enden in Ruhe bleiben, müssen genau ganze Halbwellen
+            auf die Saite passen: eine, zwei, drei und so weiter (Abb. 1). Jede
+            dieser <strong>Eigenschwingungen</strong> hat ihre eigene Frequenz,
+            die $n$-te genau das $n$-Fache der Grundfrequenz.</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 520 330" role="img" aria-label="Vier Saiten untereinander. Die erste schwingt als ein einziger Sinusbogen, die zweite als zwei, die dritte als drei, die vierte als vier Halbwellen. Zwischen den Halbwellen liegen Knoten, die sich nicht bewegen.">
+<line class="hilfslinie" x1="100" y1="45" x2="500" y2="45"/>
+<polyline class="kurve blau" fill="none" points="100,45 158,34.4 206,27.2 232,24.3 254,22.5 276,21.4 292,21 318,21.2 346,22.5 368,24.3 384,26 406,28.8 436,33.4 462,37.9 500,45"/>
+<polyline class="figur vorher" points="100,45 158,55.6 206,62.8 232,65.7 254,67.5 276,68.6 292,69 318,68.8 346,67.5 368,65.7 384,64 406,61.2 436,56.6 462,52.1 500,45"/>
+<circle class="punkt" cx="100" cy="45" r="4"/>
+<circle class="punkt" cx="500" cy="45" r="4"/>
+<text class="klein" x="86" y="41" text-anchor="end">n = 1</text>
+<text class="klein blau" x="86" y="57" text-anchor="end">Grundton</text>
+<line class="hilfslinie" x1="100" y1="123" x2="500" y2="123"/>
+<polyline class="kurve blau" fill="none" points="100,123 132,111.4 150,106 158,104 170,101.6 186,99.6 196,99 212,99.4 222,100.4 234,102.3 242,104 254,107.1 268,111.4 284,117 316,129 332,134.6 346,138.9 358,142 366,143.7 378,145.6 388,146.6 396,147 412,146.6 422,145.6 436,143.3 450,140 464,135.9 484,129 500,123"/>
+<polyline class="figur vorher" points="100,123 132,134.6 150,140 158,142 170,144.4 180,145.8 196,147 212,146.6 222,145.6 234,143.7 242,142 254,138.9 268,134.6 290,126.8 316,117 332,111.4 346,107.1 358,104 366,102.3 378,100.4 388,99.4 396,99 412,99.4 422,100.4 436,102.7 450,106 464,110.1 484,117 500,123"/>
+<circle class="punkt kupfer" cx="300" cy="123" r="4"/>
+<circle class="punkt" cx="100" cy="123" r="4"/>
+<circle class="punkt" cx="500" cy="123" r="4"/>
+<text class="klein" x="86" y="119" text-anchor="end">n = 2</text>
+<text class="klein blau" x="86" y="135" text-anchor="end">1. Oberton</text>
+<line class="hilfslinie" x1="100" y1="201" x2="500" y2="201"/>
+<polyline class="kurve blau" fill="none" points="100,201 118,191.1 124,188.1 136,183 142,180.9 150,178.8 158,177.5 164,177 172,177.2 182,178.5 190,180.5 198,183.2 214,190.4 246,208.1 258,214.2 264,216.9 272,220 280,222.4 286,223.7 294,224.8 302,225 308,224.6 318,222.9 328,220 336,216.9 350,210.2 382,192.5 398,184.8 410,180.5 418,178.5 424,177.6 432,177 438,177.1 448,178.4 458,180.9 464,183 476,188.1 486,193.2 500,201"/>
+<polyline class="figur vorher" points="100,201 118,210.9 124,213.9 136,219 142,221.1 150,223.2 158,224.5 164,225 172,224.8 182,223.5 190,221.5 198,218.8 214,211.6 246,193.9 258,187.8 264,185.1 272,182 280,179.6 286,178.3 294,177.2 302,177 308,177.4 318,179.1 328,182 336,185.1 350,191.8 382,209.5 398,217.2 410,221.5 418,223.5 424,224.4 432,225 438,224.9 448,223.6 458,221.1 464,219 476,213.9 486,208.8 500,201"/>
+<circle class="punkt kupfer" cx="233.3" cy="201" r="4"/>
+<circle class="punkt kupfer" cx="366.7" cy="201" r="4"/>
+<circle class="punkt" cx="100" cy="201" r="4"/>
+<circle class="punkt" cx="500" cy="201" r="4"/>
+<text class="klein" x="86" y="197" text-anchor="end">n = 3</text>
+<text class="klein blau" x="86" y="213" text-anchor="end">2. Oberton</text>
+<line class="hilfslinie" x1="100" y1="279" x2="500" y2="279"/>
+<polyline class="kurve blau" fill="none" points="100,279 116,267.4 126,261.5 132,258.7 138,256.7 144,255.4 148,255 152,255 160,256.2 168,258.7 172,260.5 178,263.7 184,267.4 192,273 208,285 216,290.6 222,294.3 228,297.5 236,300.7 244,302.6 248,303 252,303 260,301.8 268,299.3 272,297.5 278,294.3 284,290.6 292,285 308,273 316,267.4 322,263.7 328,260.5 336,257.3 344,255.4 348,255 352,255 360,256.2 368,258.7 372,260.5 378,263.7 384,267.4 392,273 408,285 416,290.6 422,294.3 432,299.3 438,301.3 444,302.6 448,303 456,302.6 462,301.3 468,299.3 474,296.5 482,291.9 492,285 500,279"/>
+<polyline class="figur vorher" points="100,279 116,290.6 126,296.5 132,299.3 138,301.3 144,302.6 148,303 152,303 160,301.8 168,299.3 172,297.5 178,294.3 184,290.6 192,285 208,273 216,267.4 222,263.7 228,260.5 236,257.3 244,255.4 248,255 252,255 260,256.2 268,258.7 272,260.5 278,263.7 284,267.4 292,273 308,285 316,290.6 322,294.3 328,297.5 336,300.7 344,302.6 348,303 352,303 360,301.8 368,299.3 372,297.5 378,294.3 384,290.6 392,285 408,273 416,267.4 422,263.7 432,258.7 438,256.7 444,255.4 448,255 456,255.4 462,256.7 468,258.7 474,261.5 482,266.1 492,273 500,279"/>
+<circle class="punkt kupfer" cx="200" cy="279" r="4"/>
+<circle class="punkt kupfer" cx="300" cy="279" r="4"/>
+<circle class="punkt kupfer" cx="400" cy="279" r="4"/>
+<circle class="punkt" cx="100" cy="279" r="4"/>
+<circle class="punkt" cx="500" cy="279" r="4"/>
+<text class="klein" x="86" y="275" text-anchor="end">n = 4</text>
+<text class="klein blau" x="86" y="291" text-anchor="end">3. Oberton</text>
+</svg>
+<figcaption>Abb. 1: Die ersten vier Eigenschwingungen einer an beiden
+              Enden eingespannten Saite, jeweils in der größten Auslenkung nach
+              oben (blau) und nach unten (gestrichelt). Die $n$-te hat $n - 1$
+              Knoten zwischen den Enden, die sich nie bewegen (rote
+              Punkte).</figcaption>
+          </figure>
+
+          <p>Der Trick heißt <strong>Produktansatz</strong>: Man sucht zuerst
+            nur Lösungen, die ein Produkt aus einer Funktion von $x$ und einer
+            von $t$ sind. Setzt man so ein Produkt in die Gleichung ein, zerfällt
+            sie in zwei gewöhnliche Differentialgleichungen, eine für jede
+            Variable. Die Randbedingungen lassen nur bestimmte Formen zu, eben
+            die Sinusbögen mit ganzen Halbwellen.</p>
+
+          <h2 id="fourierreihe">Jede Form aus Sinusbögen</h2>
+
+          <p>Eine gezupfte Saite hat zu Beginn aber die Form eines Dreiecks,
+            keines Sinusbogens. Jetzt hilft die Linearität: Summen von Lösungen
+            sind wieder Lösungen. Man setzt das Dreieck aus Sinusbögen zusammen,
+            mit einem großen Anteil der Grundschwingung und kleiner werdenden
+            Anteilen der Obertöne. Joseph Fourier hat um 1807 bei der
+            Wärmeleitung behauptet, dass das mit jeder vernünftigen Form geht.
+            Eine solche Summe heißt <strong>Fourierreihe</strong>. Danach
+            schwingt jeder Bestandteil mit seiner eigenen Frequenz weiter, und
+            die Summe ist die Bewegung der Saite.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ u(x, t) = \sum_{n=1}^\infty b_n\sin\frac{n\pi x}{L}\,\cos\frac{n\pi c\,t}{L} $$
+              <p><strong>Saite, aus der Ruhe losgelassen.</strong> Jeder
+                Sinusbogen schwingt mit seiner eigenen Frequenz; die Zahlen
+                $b_n$ legt die Anfangsform fest.</p>
+            </div>
+          </div>
+
+          <p>Im Modell kannst du zusehen, wie sich eine Form aus immer mehr
+            Sinusbögen aufbaut. Bei einem Dreieck sitzt die Summe schon nach
+            wenigen Gliedern fast perfekt. Bei einem Rechteck mit seinen Sprüngen
+            braucht es viel mehr, und neben jedem Sprung bleibt ein kleines
+            Überschwingen, das nie verschwindet.</p>
+
+          <figure class="interaktiv" data-modell="fouriersynthese">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Oben die Funktion (gestrichelt) und die Summe der ersten
+              $N$ Glieder ihrer Fourierreihe (blau), unten die Größe der Anteile
+              $|b_n|$ als Balken. Wähle eine Form und erhöhe $N$. Achte darauf,
+              wie schnell die Balken kleiner werden.</figcaption>
+          </figure>
+
+          <h2 id="herausfiltern">Jeden Anteil einzeln herausfiltern</h2>
+
+          <p>Wie findet man die Anteile? Sinusbögen mit verschiedener Zahl von
+            Halbwellen haben eine besondere Eigenschaft: Multipliziert man zwei
+            verschiedene miteinander und integriert über die Saite, kommt null
+            heraus. Sie verhalten sich wie senkrecht aufeinander stehende Vektoren
+            (man sagt <strong>orthogonal</strong>). Um den Anteil der $n$-ten
+            Schwingung zu bekommen, multipliziert man die Form mit dem $n$-ten
+            Sinusbogen und integriert. Alle anderen Bestandteile fallen dabei
+            heraus, so wie bei einem Vektor die Projektion auf eine Achse nur
+            seine eigene Komponente liefert.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ b_n = \frac{2}{L}\int_0^L u_0(x)\,\sin\frac{n\pi x}{L}\,\mathrm dx $$
+              <p><strong>Fourierkoeffizient.</strong> Er misst, wie stark der
+                $n$-te Sinusbogen in der Anfangsform $u_0$ steckt.</p>
+            </div>
+          </div>
+
+          <h2 id="glatt">Glatt heißt: wenige Obertöne</h2>
+
+          <p>Wie schnell die Anteile kleiner werden, hängt davon ab, wie glatt
+            die Form ist. Eine Form mit Sprüngen (Rechteck) hat Anteile, die nur
+            wie $1/n$ abnehmen. Eine Form mit Knicken, aber ohne Sprünge (das
+            Dreieck der gezupften Saite), hat Anteile wie $1/n^2$. Je glatter,
+            desto schneller fällt das Spektrum ab. Darum klingt die in der Mitte
+            gezupfte Saite weich, und darum klingt sie nahe am Steg heller: Dort
+            ist der Knick spitzer, und die hohen Obertöne bekommen mehr ab. Zupfst
+            du bei einem Drittel der Länge, fehlt die dritte Eigenschwingung
+            sogar vollständig, denn ihr Sinusbogen hat genau dort einen Knoten.</p>
+
+          <h2 id="methode">Eine Methode für viele Gleichungen</h2>
+
+          <p>Das Rezept funktioniert genauso für die
+            <a href="pdgl-waerme.html#stab">Wärmeleitung</a> (jeder Sinusbogen
+            klingt dann ab, statt zu schwingen), für die
+            <a href="pdgl-laplace.html">Laplace-Gleichung</a> in einem Rechteck
+            oder einem Kreis und für die Schrödingergleichung eines Teilchens im
+            Kasten. Es hat aber eine Grenze: Das Gebiet muss zu den Koordinaten
+            passen. Rechteck, Kreis, Zylinder und Kugel gehen; für ein
+            unregelmäßiges Gebiet muss man auf den Rechner ausweichen.</p>
+
+          <div class="alltag">
+            <span class="titel">Wo du das in der Physik brauchst</span>
+            <ul>
+              <li><strong>Saiten und Klang:</strong> Eigenschwingungen,
+                Obertöne und Klangfarbe
+                (<a href="../schwingungen-wellen/ueberlagerung.html#eigenschwingungen">Eigenschwingungen
+                einer Saite</a>,
+                <a href="../schwingungen-wellen/ueberlagerung.html#fourier">Fourier</a>).</li>
+              <li><strong>Quantenmechanik:</strong> Die Zustände im Kasten sind
+                Sinusbögen; jede Wellenfunktion ist eine Fourierreihe aus ihnen
+                (<a href="../quantenphysik/potentialtopf.html#kasten">Unendlich
+                tiefer Kasten</a>).</li>
+              <li><strong>Elektrostatik:</strong> Potentiale in Kästen, Rinnen
+                und Kugeln
+                (<a href="../elektrodynamik/randwertprobleme.html#separation">Separation
+                bei Randwertproblemen</a>).</li>
+              <li><strong>Wärme:</strong> Abkühlen und Aufwärmen von Platten und
+                Stäben (<a href="pdgl-waerme.html#stab">Wärmeleitungsgleichung</a>).</li>
+            </ul>
+          </div>
+
+          <div class="merkkasten">
+            <span class="titel">Das Wichtigste in Kürze</span>
+            <ul>
+              <li>Der Produktansatz sucht Lösungen, die ein Produkt aus
+                Funktionen je einer Variablen sind. Die Gleichung zerfällt dann in
+                gewöhnliche Differentialgleichungen.</li>
+              <li>Die Randbedingungen lassen nur bestimmte Formen zu, die
+                Eigenfunktionen (bei eingespannten Enden Sinusbögen mit ganzen
+                Halbwellen).</li>
+              <li>Jede vernünftige Anfangsform ist eine Summe von
+                Eigenfunktionen, ihre Fourierreihe. Die Anteile findet man durch
+                Projektion, weil die Eigenfunktionen orthogonal sind.</li>
+              <li>Je glatter eine Form, desto schneller werden die Anteile
+                kleiner. An Sprüngen bleibt ein Überschwingen.</li>
+            </ul>
+          </div>
+
+          <div class="verstaendnis">
+            <span class="titel">Verständnisfragen</span>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
+            <details class="frage">
+              <summary>Der Produktansatz liefert nur Lösungen, die ein Produkt aus einer Funktion des Ortes und einer der Zeit sind. Eine gezupfte Saite bewegt sich aber nicht so. Warum findet man trotzdem ihre Bewegung?</summary>
+              <p>Weil die Wellengleichung und die Randbedingungen linear und homogen sind, ist jede Summe von Produktlösungen wieder eine Lösung. Die Bewegung der gezupften Saite ist eine unendliche Summe von Eigenschwingungen, deren Anteile man aus der Anfangsform berechnet. Erst die Summe ändert ihre Form; jeder einzelne Summand behält sie.</p>
+            </details>
+            <details class="frage">
+              <summary>Eine Fourierreihe mit vielen Gliedern beschreibt ein Rechtecksignal. Wird das Überschwingen neben den Sprüngen kleiner, wenn man noch mehr Glieder dazunimmt?</summary>
+              <p>Nein. Es rückt näher an den Sprung heran und wird schmaler, aber seine Höhe bleibt bei knapp 9 % des Sprungs (Gibbs-Phänomen). Die Reihe konvergiert trotzdem in jedem festen Punkt, nur eben nicht gleichmäßig. Im quadratischen Mittel wird der Fehler beliebig klein, weil die Spitze immer schmaler wird.</p>
+            </details>
+            <details class="frage">
+              <summary>Warum klingt eine Gitarrensaite, die nahe am Steg gezupft wird, heller als eine in der Mitte gezupfte?</summary>
+              <p>Die Anteile der Eigenschwingungen sind proportional zu sin(nπp/L)/n². Nahe am Ende ist der Knick spitzer, der Faktor 1/(p(L − p)) groß, und der Sinus bleibt für viele n groß. Darum bekommen die hohen Obertöne einen größeren Teil der Energie. In der Mitte gezupft fehlen dagegen alle geraden Eigenschwingungen, und die Grundschwingung trägt rund 80 % der Energie.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="tab" id="vertiefung" data-titel="Vertiefung">
+
+          <h2 id="produktansatz">Der Produktansatz am Beispiel der Wärmeleitung</h2>
+
+          <p>Gesucht ist $u(x, t)$ mit $u_t = D u_{xx}$ für $0 \lt x \lt L$,
+            $t \gt 0$, kalten Enden $u(0, t) = u(L, t) = 0$ und Anfangsprofil
+            $u(x, 0) = u_0(x)$. Die Gleichung und die Randbedingungen sind linear
+            und homogen; das ist die Voraussetzung dafür, dass man Lösungen
+            addieren darf.</p>
+
+          <ol class="herleitung">
+            <li>Ansatz $u(x, t) = X(x)\,T(t)$ einsetzen:
+              $$ X(x)\,T'(t) = D\,X''(x)\,T(t) . $$</li>
+            <li>Durch $D\,X\,T$ teilen (wo es nicht null ist):
+              $$ \frac{T'(t)}{D\,T(t)} = \frac{X''(x)}{X(x)} . $$
+              Links steht nur $t$, rechts nur $x$. Beide Seiten müssen deshalb
+              gleich derselben Konstanten sein, die man $-\lambda$ nennt.</li>
+            <li>Für $X$ entsteht ein Eigenwertproblem mit Randbedingungen:
+              $$ X'' = -\lambda X, \qquad X(0) = X(L) = 0 . $$</li>
+            <li>Für $\lambda \le 0$ gibt es nur $X = 0$ (die Lösungen sind
+              linear bzw. Exponentialfunktionen, die nicht zweimal null werden).
+              Für $\lambda = k^2 \gt 0$ ist $X = A\cos kx + B\sin kx$; aus
+              $X(0) = 0$ folgt $A = 0$, aus $X(L) = 0$ folgt $\sin kL = 0$, also
+              $$ \begin{gathered} \lambda_n = \Bigl(\frac{n\pi}{L}\Bigr)^2, \qquad X_n(x) = \sin\frac{n\pi x}{L}, \\ n = 1, 2, 3, \ldots \end{gathered} $$</li>
+            <li>Für $T$ bleibt $T' = -D\lambda_n T$, also
+              $T_n = \mathrm e^{-D\lambda_n t}$.</li>
+            <li>Superposition aller Produkte und Anpassen an den Anfang:
+              $$ \begin{gathered} u = \sum_{n=1}^\infty b_n\,\mathrm e^{-D\lambda_n t}\sin\frac{n\pi x}{L}, \\ \sum_{n=1}^\infty b_n\sin\frac{n\pi x}{L} = u_0(x) . \end{gathered} $$</li>
+          </ol>
+
+          <p>Die Methode verschiebt die Arbeit also auf zwei Fragen: Welche
+            Eigenfunktionen gehören zu den Randbedingungen, und lässt sich
+            $u_0$ nach ihnen entwickeln? Die erste Frage ist ein
+            <a href="sturm-liouville.html">Sturm-Liouville-Problem</a>,
+            die zweite beantwortet die Theorie der Fourierreihen.</p>
+
+          <h2 id="eigenfunktionen">Eigenfunktionen und Orthogonalität</h2>
+
+          <p>Je nach Randbedingung entstehen verschiedene Systeme. Alle sind
+            reell, haben positive (oder einen verschwindenden) Eigenwert und sind
+            orthogonal.</p>
+
+          <div class="tabelle-huelle">
+            <table>
+              <thead><tr><th>Randbedingung auf $[0, L]$</th><th>Eigenfunktionen</th><th>Eigenwerte $\lambda_n$</th></tr></thead>
+              <tbody>
+                <tr><td>Dirichlet: $X(0) = X(L) = 0$</td><td>$\sin(n\pi x/L)$, $n \ge 1$</td><td>$(n\pi/L)^2$</td></tr>
+                <tr><td>Neumann: $X'(0) = X'(L) = 0$</td><td>$\cos(n\pi x/L)$, $n \ge 0$</td><td>$(n\pi/L)^2$, auch $0$</td></tr>
+                <tr><td>gemischt: $X(0) = 0$, $X'(L) = 0$</td><td>$\sin\bigl((n - \tfrac12)\pi x/L\bigr)$, $n \ge 1$</td><td>$\bigl((n - \tfrac12)\pi/L\bigr)^2$</td></tr>
+                <tr><td>periodisch auf $[-L, L]$</td><td>$1$, $\cos(n\pi x/L)$, $\sin(n\pi x/L)$</td><td>$(n\pi/L)^2$</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Die Orthogonalität muss man nicht für jedes System einzeln
+            nachrechnen. Seien $X_n$, $X_m$ Eigenfunktionen zu
+            $\lambda_n \ne \lambda_m$. Zweimal partiell integriert gilt</p>
+          $$ (\lambda_m - \lambda_n)\int_0^L X_n X_m\,\mathrm dx = \Bigl[X_n' X_m - X_n X_m'\Bigr]_0^L . $$
+          <p>Bei den ersten drei Randbedingungen der Tabelle verschwindet der Randterm,
+            also ist $\int_0^L X_nX_m\,\mathrm dx = 0$. Im periodischen Fall
+            (auf $[-L, L]$) heben sich die Randterme ebenso weg; dort haben
+            $\cos$ und $\sin$ zum selben $n$ denselben Eigenwert, sind aber als
+            gerade und ungerade Funktion trotzdem orthogonal. Der Operator
+            $-\mathrm d^2/\mathrm dx^2$ ist mit diesen Randbedingungen symmetrisch,
+            so wie eine symmetrische Matrix orthogonale Eigenvektoren hat
+            (<a href="../lineare-algebra/eigenwerte.html">Eigenwerte</a>).</p>
+
+          <h2 id="fourier">Fourierreihen</h2>
+
+          <p>Das wichtigste System ist das periodische. Für eine Funktion mit
+            Periode $2\pi$ (andere Perioden durch Umskalieren von $x$) gilt:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Definition (Fourierreihe)</span>
+            $$ \begin{aligned} f(x) &\sim \frac{a_0}{2} + \sum_{n=1}^\infty\bigl(a_n\cos nx + b_n\sin nx\bigr) \\ &= \sum_{k=-\infty}^\infty f_k\,\mathrm e^{\mathrm ikx} \end{aligned} $$
+            <p>mit den Fourierkoeffizienten</p>
+            $$ \begin{gathered} a_n = \frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\cos nx\,\mathrm dx, \\ b_n = \frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\sin nx\,\mathrm dx, \\ f_k = \frac{1}{2\pi}\int_{-\pi}^{\pi}f(x)\,\mathrm e^{-\mathrm ikx}\,\mathrm dx . \end{gathered} $$
+            <p>Ist $f$ gerade, sind alle $b_n = 0$ (Kosinusreihe); ist $f$
+              ungerade, sind alle $a_n = 0$ (Sinusreihe).</p>
+          </div>
+
+          <p>Das Zeichen $\sim$ sagt: Die Reihe gehört zu $f$, ob sie
+            konvergiert und wogegen, ist eine eigene Frage. Die Formeln folgen
+            aus der Orthogonalität:
+            $\frac{1}{2\pi}\int_{-\pi}^\pi\mathrm e^{\mathrm ikx}\mathrm e^{-\mathrm ilx}\,\mathrm dx$
+            ist $1$ für $k = l$ und sonst $0$. Die Umrechnung lautet
+            $a_n = f_n + f_{-n}$ und $b_n = \mathrm i(f_n - f_{-n})$.</p>
+
+          <p>Für die Sinusreihe auf $[0, L]$, die die Separation braucht, setzt
+            man $u_0$ <em>ungerade</em> auf $[-L, L]$ fort und dann periodisch.
+            Die Fourierreihe dieser Fortsetzung enthält nur Sinusglieder, und
+            ihre Koeffizienten sind
+            $b_n = \frac{2}{L}\int_0^L u_0(x)\sin(n\pi x/L)\,\mathrm dx$. Für
+            Neumann-Ränder setzt man gerade fort und erhält eine
+            Kosinusreihe.</p>
+
+          <h2 id="konvergenz">Konvergenz: punktweise, gleichmäßig, im Mittel</h2>
+
+          <div class="merkkasten">
+            <span class="titel">Sätze zur Konvergenz</span>
+            <ul>
+              <li><strong>Punktweise (Dirichlet):</strong> Ist $f$
+                $2\pi$-periodisch, stückweise stetig und hat in $x_0$ einseitige
+                Ableitungen, so konvergiert die Fourierreihe in $x_0$ gegen
+                $\tfrac12\bigl[f(x_0^+) + f(x_0^-)\bigr]$, an Stetigkeitsstellen
+                also gegen $f(x_0)$.</li>
+              <li><strong>Gleichmäßig:</strong> Ist $f$ periodisch und stetig
+                differenzierbar, konvergiert die Reihe gleichmäßig gegen $f$.</li>
+              <li><strong>Im quadratischen Mittel (Parseval):</strong> Für jede
+                stückweise stetige periodische Funktion geht
+                $\int|f - S_N f|^2\,\mathrm dx \to 0$, und
+                $$ \begin{aligned} \frac{1}{2\pi}\int_{-\pi}^\pi|f|^2\,\mathrm dx &= \sum_{k=-\infty}^\infty|f_k|^2 \\ &= \frac{a_0^2}{4} + \frac12\sum_{n=1}^\infty\bigl(a_n^2 + b_n^2\bigr) . \end{aligned} $$</li>
+            </ul>
+          </div>
+
+          <p>Der Schlüssel zum Zusammenhang zwischen Glattheit und Abfall ist
+            partielle Integration: Ist $f$ periodisch und stetig differenzierbar
+            und $g = f'$, so ist $g_k = \mathrm ik\,f_k$. Jede stetige Ableitung
+            schenkt einen Faktor $1/k$. Hat $f$ einen Sprung, fallen die
+            Koeffizienten nur wie $1/k$; ist $f$ stetig mit Knick, wie $1/k^2$; ist
+            $f$ beliebig oft differenzierbar, schneller als jede Potenz.
+            Umgekehrt ist $f_k$ nach der Besselschen Ungleichung
+            $\sum|f_k|^2 \le \frac{1}{2\pi}\int|f|^2$ immer quadratisch summierbar
+            und strebt gegen null (Riemann-Lebesgue).</p>
+
+          <p>Ohne zusätzliche Voraussetzungen kann die Reihe einer stetigen
+            Funktion in einzelnen Punkten divergieren (du Bois-Reymond 1876). Dass
+            sie fast überall konvergiert, hat erst Lennart Carleson 1966
+            bewiesen. Im quadratischen Mittel dagegen klappt alles: Die Funktionen
+            $\mathrm e^{\mathrm ikx}$ bilden eine vollständige Orthonormalbasis, und
+            $S_Nf$ ist die beste Näherung durch trigonometrische Polynome vom
+            Grad $N$, die Orthogonalprojektion.</p>
+
+          <div class="alltag">
+            <span class="titel">Physik: Parseval als Energiesatz</span>
+            <p>In der Quantenmechanik ist eine Wellenfunktion im Kasten eine Summe
+              von Eigenzuständen, und $|b_n|^2$ ist (bei passender Normierung) die
+              Wahrscheinlichkeit, die Energie $E_n$ zu messen. Die
+              Parsevalsche Gleichung sagt, dass sich diese Wahrscheinlichkeiten zu
+              eins addieren. Bei einem Signal ist sie die Aussage, dass die
+              mittlere Leistung die Summe der Leistungen aller Frequenzanteile ist
+              (<a href="../quantenphysik/potentialtopf.html#kasten">Kasten</a>).</p>
+          </div>
+
+          <h2 id="gibbs">Das Gibbs-Phänomen</h2>
+
+          <p>An einer Sprungstelle konvergiert die Reihe zwar gegen den
+            Mittelwert, aber nicht gleichmäßig. Neben dem Sprung schießt jede
+            Teilsumme über, und die Höhe des Überschwingers geht nicht gegen null,
+            er rückt nur näher an den Sprung heran. Für die Rechteckfunktion
+            ($-1$ auf $(-\pi, 0)$, $+1$ auf $(0, \pi)$) liegt das erste Maximum der
+            Teilsumme bei etwa $x = \pi/(2N)$ (mit $N$ Sinusgliedern) und strebt
+            gegen</p>
+          $$ \frac{2}{\pi}\int_0^\pi\frac{\sin s}{s}\,\mathrm ds = 1{,}179 , $$
+          <p>also knapp $9\,\%$ des Sprungs ($2$) über dem Wert $1$ (Aufgabe 6).
+            Das ist kein Rechenfehler, sondern eine Eigenschaft jeder
+            abgeschnittenen Fourierreihe. In der Signalverarbeitung sieht man es
+            als „Klingeln“ an Kanten; mildern lässt es sich, indem man die hohen
+            Glieder sanft abschwächt statt sie abzuschneiden.</p>
+
+          <h2 id="saite">Die Saite: Spektrum und Zupfstelle</h2>
+
+          <p>Für die eingespannte Saite $u_{tt} = c^2u_{xx}$ liefert der
+            Produktansatz $T'' = -c^2\lambda_nT$, also schwingende statt
+            abklingende Zeitanteile:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Eingespannte Saite</span>
+            $$ \begin{aligned} u(x, t) &= \sum_{n=1}^\infty\sin\frac{n\pi x}{L}\bigl(a_n\cos\omega_nt + b_n\sin\omega_nt\bigr), \\ \omega_n &= \frac{n\pi c}{L} , \\ a_n &= \frac{2}{L}\int_0^L u_0\sin\frac{n\pi x}{L}\,\mathrm dx, \\ b_n &= \frac{2}{L\,\omega_n}\int_0^L u_1\sin\frac{n\pi x}{L}\,\mathrm dx . \end{aligned} $$
+          </div>
+
+          <p>Wird die Saite an der Stelle $p$ um $h$ ausgelenkt und aus der Ruhe
+            losgelassen (Dreieck, $u_1 = 0$), ergibt die Integration</p>
+          $$ a_n = \frac{2hL^2}{n^2\pi^2\,p\,(L - p)}\,\sin\frac{n\pi p}{L} . $$
+          <p>Die Amplituden fallen wie $1/n^2$, moduliert durch
+            $\sin(n\pi p/L)$. Moden, die an der Zupfstelle einen Knoten haben,
+            fehlen. Abb. 2 vergleicht die Spektren beim Zupfen in der Mitte und
+            nahe am Ende. Klavierhämmer treffen die Saite deshalb meist bei etwa
+            einem Siebtel bis einem Neuntel der Länge, wo die siebte
+            Eigenschwingung, die in unserer Tonleiter schief klingt, schwach
+            angeregt wird.</p>
+
+          <figure class="abbildung">
+            <div class="abb-reihe">
+<svg class="abb" viewBox="0 0 300 210" role="img" aria-label="Balkendiagramm der relativen Amplituden der Eigenschwingungen 1 bis 10 beim Zupfen gezupft in der Mitte: 1: 1,00, 2: 0,00, 3: 0,11, 4: 0,00, 5: 0,04, 6: 0,00, 7: 0,02, 8: 0,00, 9: 0,01, 10: 0,00.">
+<line class="achse" x1="40" y1="175" x2="294" y2="175"/>
+<line class="achse" x1="40" y1="175" x2="40" y2="29"/>
+<line class="hilfslinie" x1="40" y1="35" x2="290" y2="35"/>
+<text class="klein" x="35" y="39" text-anchor="end">1</text>
+<line class="hilfslinie" x1="40" y1="105" x2="290" y2="105"/>
+<text class="klein" x="35" y="109" text-anchor="end">0,5</text>
+<rect class="balken" x="45" y="35" width="15" height="140"/>
+<text class="klein" x="52.5" y="190" text-anchor="middle">1</text>
+<text class="klein kupfer" x="77.5" y="170" text-anchor="middle">0</text>
+<text class="klein" x="77.5" y="190" text-anchor="middle">2</text>
+<rect class="balken" x="95" y="159.4" width="15" height="15.6"/>
+<text class="klein" x="102.5" y="190" text-anchor="middle">3</text>
+<text class="klein kupfer" x="127.5" y="170" text-anchor="middle">0</text>
+<text class="klein" x="127.5" y="190" text-anchor="middle">4</text>
+<rect class="balken" x="145" y="169.4" width="15" height="5.6"/>
+<text class="klein" x="152.5" y="190" text-anchor="middle">5</text>
+<text class="klein kupfer" x="177.5" y="170" text-anchor="middle">0</text>
+<text class="klein" x="177.5" y="190" text-anchor="middle">6</text>
+<rect class="balken" x="195" y="172.1" width="15" height="2.9"/>
+<text class="klein" x="202.5" y="190" text-anchor="middle">7</text>
+<text class="klein kupfer" x="227.5" y="170" text-anchor="middle">0</text>
+<text class="klein" x="227.5" y="190" text-anchor="middle">8</text>
+<rect class="balken" x="245" y="173.3" width="15" height="1.7"/>
+<text class="klein" x="252.5" y="190" text-anchor="middle">9</text>
+<text class="klein kupfer" x="277.5" y="170" text-anchor="middle">0</text>
+<text class="klein" x="277.5" y="190" text-anchor="middle">10</text>
+<text class="klein" x="290" y="22" text-anchor="end">gezupft in der Mitte</text>
+</svg>
+<svg class="abb" viewBox="0 0 300 210" role="img" aria-label="Balkendiagramm der relativen Amplituden der Eigenschwingungen 1 bis 10 beim Zupfen gezupft bei L/5: 1: 1,00, 2: 0,40, 3: 0,18, 4: 0,06, 5: 0,00, 6: 0,03, 7: 0,03, 8: 0,03, 9: 0,01, 10: 0,00.">
+<line class="achse" x1="40" y1="175" x2="294" y2="175"/>
+<line class="achse" x1="40" y1="175" x2="40" y2="29"/>
+<line class="hilfslinie" x1="40" y1="35" x2="290" y2="35"/>
+<text class="klein" x="35" y="39" text-anchor="end">1</text>
+<line class="hilfslinie" x1="40" y1="105" x2="290" y2="105"/>
+<text class="klein" x="35" y="109" text-anchor="end">0,5</text>
+<rect class="balken" x="45" y="35" width="15" height="140"/>
+<text class="klein" x="52.5" y="190" text-anchor="middle">1</text>
+<rect class="balken" x="70" y="118.4" width="15" height="56.6"/>
+<text class="klein" x="77.5" y="190" text-anchor="middle">2</text>
+<rect class="balken" x="95" y="149.8" width="15" height="25.2"/>
+<text class="klein" x="102.5" y="190" text-anchor="middle">3</text>
+<rect class="balken" x="120" y="166.2" width="15" height="8.8"/>
+<text class="klein" x="127.5" y="190" text-anchor="middle">4</text>
+<text class="klein kupfer" x="152.5" y="170" text-anchor="middle">0</text>
+<text class="klein" x="152.5" y="190" text-anchor="middle">5</text>
+<rect class="balken" x="170" y="171.1" width="15" height="3.9"/>
+<text class="klein" x="177.5" y="190" text-anchor="middle">6</text>
+<rect class="balken" x="195" y="170.4" width="15" height="4.6"/>
+<text class="klein" x="202.5" y="190" text-anchor="middle">7</text>
+<rect class="balken" x="220" y="171.5" width="15" height="3.5"/>
+<text class="klein" x="227.5" y="190" text-anchor="middle">8</text>
+<rect class="balken" x="245" y="173.3" width="15" height="1.7"/>
+<text class="klein" x="252.5" y="190" text-anchor="middle">9</text>
+<text class="klein kupfer" x="277.5" y="170" text-anchor="middle">0</text>
+<text class="klein" x="277.5" y="190" text-anchor="middle">10</text>
+<text class="klein" x="290" y="22" text-anchor="end">gezupft bei L/5</text>
+</svg>
+</div>
+<figcaption>Abb. 2: Amplituden $|a_n|$ der ersten zehn
+              Eigenschwingungen einer gezupften Saite, bezogen auf die
+              Grundschwingung. Links in der Mitte gezupft: nur ungerade $n$, rasch
+              kleiner werdend. Rechts bei $p = L/5$ gezupft: alle Eigenschwingungen außer
+              $n = 5$ und $n = 10$, die hohen deutlich stärker.</figcaption>
+          </figure>
+
+          <h2 id="rechteck">Laplace im Rechteck</h2>
+
+          <p>Auf dem Rechteck $0 \lt x \lt a$, $0 \lt y \lt b$ sei $u = U$ auf der
+            oberen Kante und $u = 0$ auf den drei anderen. Der Ansatz
+            $u = X(x)Y(y)$ gibt $X''/X = -Y''/Y = -\lambda$. In $x$-Richtung sind
+            die Ränder homogen, also $X_n = \sin(n\pi x/a)$. In $y$-Richtung
+            entsteht dann $Y'' = \lambda_nY$ mit wachsenden und fallenden
+            Exponentialfunktionen; $Y(0) = 0$ wählt den Sinus hyperbolicus aus.
+            Die Fourierreihe der Konstanten $U$ auf $(0, a)$ hat die Koeffizienten
+            $4U/(n\pi)$ für ungerade $n$:</p>
+
+          <div class="merkkasten">
+            <span class="titel">Rechteck mit einer heißen Kante</span>
+            $$ u(x, y) = \frac{4U}{\pi}\sum_{n\ \text{ungerade}}\frac{1}{n}\,\sin\frac{n\pi x}{a}\,\frac{\sinh(n\pi y/a)}{\sinh(n\pi b/a)} $$
+            <p>Sind mehrere Kanten heiß, addiert man solche Lösungen. Im Quader
+              geht es genauso mit zwei Sinusrichtungen und einem Sinus
+              hyperbolicus in der dritten.</p>
+          </div>
+
+          <p>Weil $\sinh(n\pi y/a)/\sinh(n\pi b/a) \approx \mathrm e^{-n\pi(b - y)/a}$
+            für große $n$, klingen die Feinheiten der Randwerte nach innen
+            exponentiell ab, und zwar umso schneller, je kürzer ihre Wellenlänge
+            ist. Wenige Breiten vom Rand entfernt sieht man nur noch die
+            niedrigsten Moden; das ist die Glättung harmonischer Funktionen in
+            anderer Gestalt.</p>
+
+          <h2 id="keil">Polarkoordinaten: Feld an Kanten und Spitzen</h2>
+
+          <p>In Polarkoordinaten trennt der Ansatz
+            $u = R(r)\,\Phi(\varphi)$ die Laplace-Gleichung in
+            $\Phi'' = -\lambda\Phi$ und die Eulersche Gleichung
+            $r^2R'' + rR' = \lambda R$ mit Lösungen $r^{\pm\sqrt\lambda}$. Im Keil
+            $0 \lt \varphi \lt \varphi_1$ mit $u = 0$ auf beiden Schenkeln ist
+            $\Phi_n = \sin(n\pi\varphi/\varphi_1)$, und die im Ursprung
+            beschränkte Lösung ist</p>
+          $$ u = \sum_{n=1}^\infty C_n\,r^{n\pi/\varphi_1}\sin\frac{n\pi\varphi}{\varphi_1} . $$
+          <p>Nahe der Kante dominiert $n = 1$, also $u \sim r^{\pi/\varphi_1}$ und
+            die Feldstärke $|\nabla u| \sim r^{\pi/\varphi_1 - 1}$. Ist der Raum um
+            die Kante weiter als ein halber Vollwinkel ($\varphi_1 \gt \pi$, die
+            Kante ragt in den Raum hinein), wird das Feld an der Kante unendlich.
+            Darum sprühen geladene Spitzen und Kanten (Aufgabe 5). Bei Kreis und
+            Kugel führt dieselbe Methode auf $r^n\cos n\varphi$ bzw. auf
+            Legendre-Polynome
+            (<a href="pdgl-laplace.html#kreis">Kreis</a>,
+            <a href="../elektrodynamik/randwertprobleme.html#kugelkoordinaten">Kugel</a>).</p>
+
+          <h2 id="inhomogen">Inhomogene Probleme und Grenzen</h2>
+
+          <p>Der Produktansatz braucht homogene Gleichungen und homogene Ränder.
+            Zwei Kunstgriffe helfen. Sind die Randwerte zeitlich konstant, zieht
+            man die stationäre Lösung $w$ ab; der Rest $v = u - w$ hat homogene
+            Ränder. Gibt es einen Quellterm $q(x, t)$, entwickelt man auch ihn in
+            die Eigenfunktionen, $q = \sum q_n(t)X_n(x)$, und erhält für jeden
+            Koeffizienten eine gewöhnliche Gleichung, bei der Wärmeleitung etwa
+            $b_n' = -D\lambda_n b_n + q_n(t)$ (Eigenfunktionsentwicklung).</p>
+
+          <p>Die eigentliche Grenze ist die Geometrie. Der Ansatz trennt nur, wenn
+            die Ränder Koordinatenflächen sind und der Laplace-Operator in diesen
+            Koordinaten separiert. Für die Helmholtz-Gleichung im Raum gibt es
+            genau elf solcher Koordinatensysteme, darunter kartesische, Zylinder-,
+            Kugel- und elliptische Koordinaten.Für alle anderen Gebiete bleiben
+            <a href="pdgl-laplace.html#numerik">numerische Verfahren</a>,
+            <a href="greensche-funktion.html">Greensche Funktionen</a> oder
+            Variationsmethoden.</p>
+        </section>
+
+        <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
+
+          <div class="beispiel">
+            <h3>Beispiel 1: Wo man die Gitarrensaite zupft</h3>
+            <p>Eine Gitarrensaite der Länge $L = 65\,\mathrm{cm}$ wird
+              $p = 13\,\mathrm{cm}$ vom Steg entfernt (also bei $L/5$) um
+              $h = 3{,}0\,\mathrm{mm}$ ausgelenkt und losgelassen.</p>
+            <p><strong>Gegeben:</strong> $L$, $p$, $h$.
+              <strong>Gesucht:</strong> Amplituden der ersten sechs
+              Eigenschwingungen, Vergleich mit dem Zupfen in der Mitte.</p>
+            <ol>
+              <li>Formel aus der Vertiefung:
+                $$ a_n = \frac{2hL^2}{n^2\pi^2 p(L - p)}\sin\frac{n\pi}{5}, $$ $$ \begin{aligned} \frac{2hL^2}{\pi^2 p(L - p)} &= \frac{2\cdot 3{,}0\,\mathrm{mm}\cdot(65\,\mathrm{cm})^2}{9{,}87\cdot 13\,\mathrm{cm}\cdot 52\,\mathrm{cm}} \\ &= 3{,}80\,\mathrm{mm} . \end{aligned} $$</li>
+              <li>Mit den Werten $0{,}588$, $0{,}951$, $0{,}951$, $0{,}588$, $0$ und $-0{,}588$ für $\sin(n\pi/5)$, $n = 1$ bis $6$:
+                $a_1 = 2{,}23\,\mathrm{mm}$, $a_2 = 0{,}90\,\mathrm{mm}$,
+                $a_3 = 0{,}40\,\mathrm{mm}$, $a_4 = 0{,}14\,\mathrm{mm}$,
+                $a_5 = 0$, $a_6 = -0{,}06\,\mathrm{mm}$.</li>
+              <li>Relativ zur Grundschwingung: $1$; $0{,}40$; $0{,}18$; $0{,}06$;
+                $0$; $-0{,}03$. In der Mitte gezupft: $1$; $0$; $0{,}11$; $0$;
+                $0{,}04$; $0$.</li>
+              <li>Die Energie einer Mode ist proportional zu
+                $\omega_n^2a_n^2 \propto n^2a_n^2$. Über alle Moden summiert trägt
+                die Grundschwingung in der Mitte gezupft $8/\pi^2 = 81\,\%$ der
+                Energie, bei $L/5$ nur $44\,\%$.</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm{mm}\cdot\mathrm{cm}^2/\mathrm{cm}^2 = \mathrm{mm}$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Summe
+              $\sum a_n\sin(n\pi/5)$ an der Stelle $x = p$ muss $h = 3{,}0\,\mathrm{mm}$
+              ergeben; die ersten Glieder liefern dort bereits
+              $2{,}23\cdot 0{,}588 + 0{,}90\cdot 0{,}951 + 0{,}40\cdot 0{,}951 + \ldots \approx 2{,}6\,\mathrm{mm}$.
+              Nahe am Steg gezupft steckt mehr als die Hälfte der Energie in den
+              Obertönen; der Ton klingt hell. Die fünfte und die zehnte
+              Eigenschwingung fehlen.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"T_W": "Wassertemperatur", "T_0": "Anfangstemperatur", "τ_1": "Abklingzeit der ersten Mode"}'>
+            <h3>Beispiel 2: Wann ist das Fleisch innen gar?</h3>
+            <p>Eine $L = 4{,}0\,\mathrm{cm}$ dicke, breite Fleischscheibe mit
+              $T_0 = 5\,{}^\circ\mathrm C$ kommt in siedendes Wasser
+              ($T_W = 100\,{}^\circ\mathrm C$). Die Temperaturleitfähigkeit sei
+              $D = 1{,}4 \cdot 10^{-7}\,\mathrm{m^2/s}$.Wann erreicht die Mitte $55\,{}^\circ\mathrm C$? Die Oberfläche hat
+              sofort die Wassertemperatur, Wärme fließt nur senkrecht zur
+              Scheibe.</p>
+            <p><strong>Gegeben:</strong> $L$, $D$, $T_0$, $T_W$.
+              <strong>Gesucht:</strong> Zeit bis $55\,{}^\circ\mathrm C$ in der
+              Mitte.</p>
+            <ol>
+              <li>Mit $v = u - T_W$ sind die Ränder homogen, und
+                $v(x, 0) = T_0 - T_W$ ist konstant. Sinusreihe der Konstanten:
+                $$ \begin{aligned} v(x, t) &= (T_0 - T_W) \\ &\quad\cdot\sum_{n\ \text{ungerade}}\frac{4}{n\pi}\sin\frac{n\pi x}{L}\,\mathrm e^{-n^2t/\tau_1} . \end{aligned} $$</li>
+              <li>Abklingzeit
+                $$ \begin{aligned} \tau_1 &= \frac{L^2}{\pi^2 D} = \frac{(0{,}040\,\mathrm m)^2}{9{,}87\cdot 1{,}4 \cdot 10^{-7}\,\mathrm{m^2/s}} \\ &= 1{,}16 \cdot 10^3\,\mathrm s . \end{aligned} $$</li>
+              <li>In der Mitte ist $\sin(n\pi/2) = \pm 1$. Gesucht ist
+                $v/(T_0 - T_W) = (55 - 100)/(5 - 100) = 0{,}474$. Nur mit dem ersten
+                Glied: $\frac{4}{\pi}\mathrm e^{-t/\tau_1} = 0{,}474$, also
+                $$ \begin{aligned} t &= \tau_1\ln\frac{4/\pi}{0{,}474} = 1{,}16 \cdot 10^3\,\mathrm s\cdot 0{,}989 \\ &= 1{,}14 \cdot 10^3\,\mathrm s \approx 19\,\mathrm{min} . \end{aligned} $$</li>
+              <li>Kontrolle des dritten Glieds:
+                $\frac{4}{3\pi}\mathrm e^{-9t/\tau_1} = 6 \cdot 10^{-5}$,
+                vernachlässigbar.</li>
+            </ol>
+            <p>Einheitencheck: $\mathrm{m^2}/(\mathrm{m^2/s}) = \mathrm s$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Nach knapp
+              20 Minuten ist die Mitte bei $55\,{}^\circ\mathrm C$; eine doppelt so
+              dicke Scheibe bräuchte viermal so lange. Dass ein einziges Glied
+              reicht, ist typisch: Sobald $t$ etwa $\tau_1/2$ übersteigt, sind
+              die höheren Moden praktisch abgeklungen.</p>
+          </div>
+
+          <div class="beispiel" data-symbole='{"U": "Temperatur der heißen Kante"}'>
+            <h3>Beispiel 3: Eine Platte mit einer heißen Kante</h3>
+            <p>Eine rechteckige Metallplatte ist oben und unten isoliert. Eine
+              ihrer Kanten wird auf $U = 100\,{}^\circ\mathrm C$ gehalten, die
+              anderen drei auf $0\,{}^\circ\mathrm C$. Welche Temperatur herrscht
+              im Gleichgewicht in der Mitte (a) bei einer quadratischen Platte,
+              (b) bei einer Platte $10\,\mathrm{cm} \times 20\,\mathrm{cm}$, wenn
+              eine kurze bzw. eine lange Kante heiß ist?</p>
+            <p><strong>Gegeben:</strong> Seitenverhältnis, $U$.
+              <strong>Gesucht:</strong> $u$ im Mittelpunkt.</p>
+            <ol>
+              <li>Mittelpunkt $x = a/2$, $y = b/2$ in die Rechteck-Lösung, mit
+                $\sin(n\pi/2) = \pm 1$:
+                $$ \begin{aligned} u = \frac{4U}{\pi}\biggl[&\frac{\sinh(\pi b/2a)}{\sinh(\pi b/a)} \\ &- \frac13\,\frac{\sinh(3\pi b/2a)}{\sinh(3\pi b/a)} + \ldots\biggr] . \end{aligned} $$</li>
+              <li>(a) Quadrat, $b = a$: Die Klammer ist
+                $0{,}19927 - 0{,}00299 + 0{,}00008 = 0{,}19636$, also
+                $u = 127{,}3\,\mathrm K\cdot 0{,}19636 = 25{,}0\,{}^\circ\mathrm C$.</li>
+              <li>(b) Kurze Kante heiß ($a = 10\,\mathrm{cm}$, $b = 20\,\mathrm{cm}$):
+                Das erste Glied $\sinh(\pi)/\sinh(2\pi) = 0{,}0431$ gibt
+                $5{,}49\,{}^\circ\mathrm C$, die weiteren ändern daran fast
+                nichts.</li>
+              <li>Lange Kante heiß ($a = 20\,\mathrm{cm}$, $b = 10\,\mathrm{cm}$):
+                Die Reihe ergibt $44{,}5\,{}^\circ\mathrm C$.</li>
+            </ol>
+            <p>Einheitencheck: Die Reihe ist dimensionslos, $u$ hat die Einheit
+              von $U$.</p>
+            <p><strong>Ergebnis und Plausibilität:</strong> Beim Quadrat liefert
+              die Reihe genau $25\,{}^\circ\mathrm C$, wie es die
+              <a href="pdgl-laplace.html#mittelwert">Symmetrie</a> verlangt: Vier
+              heiße Kanten gäben überall $100\,{}^\circ\mathrm C$. Auch beim
+              Rechteck stimmt die Probe: Zwei kurze und zwei lange heiße Kanten
+              ergäben $2\cdot 5{,}49 + 2\cdot 44{,}51 = 100$. Die Mitte spürt die
+              nahe lange Kante viel stärker als die ferne kurze.</p>
+          </div>
+        </section>
+
+        <section class="tab" id="aufgaben" data-titel="Aufgaben">
+
+          <p>Wenn nichts anderes gesagt ist, sind die Funktionen
+            $2\pi$-periodisch fortgesetzt.</p>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 1: Die Rechteckschwingung
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Es sei $f = -1$ auf $(-\pi, 0)$ und $f = 1$ auf $(0, \pi)$.</p>
+            <ol type="a">
+              <li>Berechne die Fourierkoeffizienten.</li>
+              <li>Wogegen konvergiert die Reihe bei $x = 0$ und bei
+                $x = \pi/2$? Welche Reihe für $\pi$ folgt daraus?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Die Funktion ist ungerade, also bleiben nur die Sinuskoeffizienten; das Integral über $(0, \pi)$ reicht, verdoppelt. Für (b): An einem Sprung trifft die Reihe den Mittelwert, an einer Stetigkeitsstelle den Funktionswert.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$f$ ist ungerade, also $a_n = 0$.
+                  $b_n = \frac{2}{\pi}\int_0^\pi\sin nx\,\mathrm dx = \frac{2}{n\pi}\bigl(1 - (-1)^n\bigr)$,
+                  also $4/(n\pi)$ für ungerade $n$ und $0$ für gerade:
+                  $f \sim \frac{4}{\pi}\bigl(\sin x + \frac13\sin 3x + \frac15\sin 5x + \ldots\bigr)$.</li>
+                <li>Bei $x = 0$ ist jedes Glied null, die Reihe gibt $0$, den
+                  Mittelwert des Sprungs. Bei $x = \pi/2$ ist $f$ stetig, also
+                  $1 = \frac{4}{\pi}\bigl(1 - \frac13 + \frac15 - \ldots\bigr)$ und
+                  $\frac{\pi}{4} = 1 - \frac13 + \frac15 - \frac17 + \ldots$ (Leibniz).</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 2: Isolierte Enden
+              <span class="schwierigkeit" data-stufe="leicht">leicht</span>
+            </h3>
+            <p>Ein Stab $0 \lt x \lt L$ hat isolierte Enden,
+              $u_x(0, t) = u_x(L, t) = 0$, und erfüllt $u_t = Du_{xx}$.</p>
+            <ol type="a">
+              <li>Führe die Separation durch. Welche Eigenfunktionen und
+                Eigenwerte ergeben sich?</li>
+              <li>Das Anfangsprofil ist $u_0 = 20\,{}^\circ\mathrm C + 6\,\mathrm K\cos(\pi x/L) + 2\,\mathrm K\cos(3\pi x/L)$.
+                Gib $u(x, t)$ an. Welche Temperatur stellt sich am Ende ein?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Gehe wie in der Vertiefung vor, aber mit $X'(0) = X'(L) = 0$. Prüfe den Fall $\lambda = 0$ besonders. Für (b) ist das Anfangsprofil schon eine Summe von Eigenfunktionen; jede klingt für sich ab.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$X'' = -\lambda X$ mit $X'(0) = X'(L) = 0$. Für $\lambda = 0$
+                  ist $X = 1$ erlaubt; für $\lambda = k^2 \gt 0$ folgt aus
+                  $X'(0) = 0$ der Kosinus, aus $X'(L) = 0$ dann $\sin kL = 0$:
+                  $X_n = \cos(n\pi x/L)$, $\lambda_n = (n\pi/L)^2$, $n \ge 0$.</li>
+                <li>Jede Mode klingt mit $\mathrm e^{-D\lambda_nt}$ ab:
+                  $u = 20\,{}^\circ\mathrm C + 6\,\mathrm K\,\mathrm e^{-D\pi^2t/L^2}\cos\frac{\pi x}{L} + 2\,\mathrm K\,\mathrm e^{-9D\pi^2t/L^2}\cos\frac{3\pi x}{L}$.
+                  Am Ende bleibt der Mittelwert $20\,{}^\circ\mathrm C$, weil durch
+                  die isolierten Enden keine Wärme verloren geht.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 3: Reihenwerte aus Fourierreihen
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <ol type="a">
+              <li>Berechne die Fourierreihe von $f(x) = |x|$ auf $[-\pi, \pi]$.</li>
+              <li>Werte sie bei $x = 0$ aus und folgere
+                $\sum_{k=0}^\infty\frac{1}{(2k + 1)^2} = \frac{\pi^2}{8}$.</li>
+              <li>Wende die Parsevalsche Gleichung auf die Rechteckschwingung aus
+                Aufgabe 1 an. Was ergibt sich?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a): $|x|$ ist gerade; integriere $x\cos nx$ partiell. Für (b): Bei $x = 0$ ist die Funktion stetig. Für (c): Setze die Koeffizienten aus Aufgabe 1 in die reelle Form der Parsevalschen Gleichung ein.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$f$ ist gerade, $b_n = 0$. $a_0 = \frac{2}{\pi}\int_0^\pi x\,\mathrm dx = \pi$.
+                  Partielle Integration:
+                  $a_n = \frac{2}{\pi}\int_0^\pi x\cos nx\,\mathrm dx = \frac{2}{\pi n^2}\bigl((-1)^n - 1\bigr)$,
+                  also $-4/(\pi n^2)$ für ungerade $n$:
+                  $|x| = \frac{\pi}{2} - \frac{4}{\pi}\bigl(\cos x + \frac{\cos 3x}{9} + \frac{\cos 5x}{25} + \ldots\bigr)$.</li>
+                <li>$f$ ist stetig, also gilt bei $x = 0$ Gleichheit:
+                  $0 = \frac{\pi}{2} - \frac{4}{\pi}\sum\frac{1}{(2k + 1)^2}$, daraus
+                  die Behauptung.</li>
+                <li>$\frac{1}{2\pi}\int|f|^2 = 1$ und
+                  $\frac12\sum b_n^2 = \frac12\sum_{n\ \text{ungerade}}\frac{16}{\pi^2n^2}$.
+                  Gleichsetzen ergibt wieder
+                  $\sum_{n\ \text{ungerade}}1/n^2 = \pi^2/8$, auf einem ganz anderen
+                  Weg.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 4: Zupfen ohne dritte Eigenschwingung
+              <span class="schwierigkeit" data-stufe="mittel">mittel</span>
+            </h3>
+            <ol type="a">
+              <li>Leite die Amplituden $a_n$ der an der Stelle $p$ um $h$
+                ausgelenkten Saite her (Dreieck, aus der Ruhe).</li>
+              <li>An welchen Stellen muss man zupfen, damit die dritte
+                Eigenschwingung ($n = 3$) fehlt? Welche anderen fehlen dann
+                auch?</li>
+              <li>Wie verhält sich $a_n$ für große $n$, und was folgt daraus für die
+                Energie in den hohen Obertönen?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a) integriere zweimal partiell; die Randterme verschwinden, und die zweite Ableitung des Dreiecks ist ein Stoß an der Zupfstelle. Für (b) suche die Nullstellen von $\sin(3\pi p/L)$ im Inneren. Für (c): Energie einer Mode $\propto \omega_n^2 a_n^2$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$u_0 = hx/p$ für $x \le p$ und $h(L - x)/(L - p)$ für
+                  $x \ge p$. Zweimal partiell integrieren (die zweite Ableitung von
+                  $u_0$ ist ein Knick, also ein Deltastoß der Stärke
+                  $-hL/(p(L - p))$ bei $p$):
+                  $a_n = \frac{2}{L}\Bigl(\frac{L}{n\pi}\Bigr)^2\frac{hL}{p(L - p)}\sin\frac{n\pi p}{L} = \frac{2hL^2}{n^2\pi^2p(L - p)}\sin\frac{n\pi p}{L}$.</li>
+                <li>$\sin(3\pi p/L) = 0$ heißt $p = L/3$ oder $p = 2L/3$. Dann fehlen
+                  alle Vielfachen von $3$: $n = 3, 6, 9, \ldots$</li>
+                <li>$|a_n| \le C/n^2$, wie für eine stetige Funktion mit Knick
+                  erwartet. Die Energie einer Mode ist $\propto n^2a_n^2 \propto 1/n^2$;
+                  die Summe über alle Moden konvergiert, aber nur langsam. Je
+                  näher $p$ am Ende liegt, desto größer wird $1/(p(L - p))$ und
+                  desto mehr Energie steckt bei festem $h$ in hohen Moden.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe" data-symbole='{"C_1": "Koeffizient der ersten Mode"}'>
+            <h3>Aufgabe 5: Warum Spitzen sprühen
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>Eine geerdete Metallkante bildet einen Keil, außerhalb dessen das
+              Potential $u$ die Laplace-Gleichung erfüllt; der freie Raum um die
+              Kante hat den Öffnungswinkel $\varphi_1$.</p>
+            <ol type="a">
+              <li>Zeige, dass in Polarkoordinaten der Ansatz $u = R(r)\Phi(\varphi)$
+                mit $u = 0$ für $\varphi = 0$ und $\varphi = \varphi_1$ auf
+                $u = \sum C_n r^{n\pi/\varphi_1}\sin(n\pi\varphi/\varphi_1)$
+                führt (beschränkt bei $r = 0$).</li>
+              <li>Wie verhält sich die Feldstärke für $r \to 0$ bei einer ebenen
+                Wand ($\varphi_1 = \pi$), einer rechtwinkligen Außenkante
+                ($\varphi_1 = 3\pi/2$) und einer sehr dünnen Schneide
+                ($\varphi_1 \to 2\pi$)?</li>
+              <li>Und in einer rechtwinkligen Innenecke
+                ($\varphi_1 = \pi/2$)?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Separiere wie beim Rechteck, nur in Polarkoordinaten. Die radiale Gleichung ist eine Eulersche Gleichung, für die der Ansatz $R = r^\alpha$ funktioniert. Für (b) und (c) bestimme das Verhalten der ersten Mode und ihres Gradienten für $r \to 0$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>$\Delta u = R''\Phi + R'\Phi/r + R\Phi''/r^2 = 0$, mal
+                  $r^2/(R\Phi)$: $r^2R''/R + rR'/R = -\Phi''/\Phi = \lambda$. Aus
+                  $\Phi(0) = \Phi(\varphi_1) = 0$ folgt
+                  $\Phi_n = \sin(n\pi\varphi/\varphi_1)$,
+                  $\lambda_n = (n\pi/\varphi_1)^2$. Die Euler-Gleichung
+                  $r^2R'' + rR' = \lambda R$ hat die Lösungen $r^{\pm\sqrt\lambda}$;
+                  beschränkt ist nur $r^{+n\pi/\varphi_1}$.</li>
+                <li>Für kleine $r$ dominiert $n = 1$:
+                  $|\nabla u| \approx C_1\frac{\pi}{\varphi_1}r^{\pi/\varphi_1 - 1}$.
+                  Ebene Wand: $r^0$, endlich und konstant. Außenkante:
+                  $r^{-1/3}$, divergiert. Schneide: $r^{-1/2}$, divergiert stärker.
+                  An scharfen Kanten wird das Feld so groß, dass die Luft
+                  ionisiert (Sprühentladung, Blitzableiter).</li>
+                <li>$r^{2 - 1} = r$: Das Feld strebt zur Innenecke hin gegen null.
+                  In den Ecken eines geerdeten Kastens ist es deshalb sehr schwach.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="aufgabe">
+            <h3>Aufgabe 6: Das Überschwingen nach Gibbs
+              <span class="schwierigkeit" data-stufe="schwer">schwer</span>
+            </h3>
+            <p>$S_N$ sei die Summe der ersten $N$ von null verschiedenen Glieder
+              der Rechteckreihe aus Aufgabe 1:
+              $S_N(x) = \frac{4}{\pi}\sum_{k=0}^{N-1}\frac{\sin(2k + 1)x}{2k + 1}$.</p>
+            <ol type="a">
+              <li>Zeige
+                $S_N'(x) = \frac{4}{\pi}\sum_{k=0}^{N-1}\cos(2k + 1)x = \frac{2}{\pi}\,\frac{\sin 2Nx}{\sin x}$
+                und bestimme die erste Nullstelle von $S_N'$ rechts von $0$.</li>
+              <li>Zeige, dass der Wert dort für $N \to \infty$ gegen
+                $\frac{2}{\pi}\int_0^\pi\frac{\sin s}{s}\,\mathrm ds \approx 1{,}179$
+                strebt.</li>
+              <li>Wie viel Prozent des Sprungs beträgt das Überschwingen? Hängt
+                es von $N$ ab?</li>
+            </ol>
+            <details class="tipp">
+              <summary>Tipp anzeigen</summary>
+              <p>Für (a) multipliziere die Kosinussumme mit $2\sin x$ und benutze ein Additionstheorem; die Summe teleskopiert. Für (b) integriere $S_N'$ von $0$ bis zur ersten Nullstelle und substituiere $s = 2Nx$.</p>
+            </details>
+            <details class="loesung">
+              <summary>Lösung anzeigen</summary>
+              <ol type="a">
+                <li>Gliedweises Ableiten gibt die Kosinussumme. Mit
+                  $2\sin x\cos(2k + 1)x = \sin(2k + 2)x - \sin 2kx$ teleskopiert die
+                  Summe zu $\sin(2Nx)/(2\sin x)$. Erste Nullstelle bei
+                  $x = \pi/(2N)$; dort hat $S_N$ sein erstes Maximum.</li>
+                <li>$S_N(\pi/2N) = \int_0^{\pi/2N}S_N'\,\mathrm dx = \frac{2}{\pi}\int_0^{\pi/2N}\frac{\sin 2Nx}{\sin x}\,\mathrm dx$.
+                  Mit $s = 2Nx$ und $\sin x \approx x = s/(2N)$ für großes $N$:
+                  $\to \frac{2}{\pi}\int_0^\pi\frac{\sin s}{s}\,\mathrm ds = \frac{2}{\pi}\cdot 1{,}852 = 1{,}179$.</li>
+                <li>Das Maximum liegt $0{,}179$ über dem Wert $1$, bezogen auf den
+                  Sprung $2$ sind das $8{,}9\,\%$. Für $N = 5$ ist der Wert
+                  $1{,}182$, für $N = 50$ schon $1{,}179$: Das Überschwingen
+                  wandert mit wachsendem $N$ an den Sprung heran, wird aber nicht
+                  kleiner.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+      </div></article>
+  </main>
+</body>
+</html>

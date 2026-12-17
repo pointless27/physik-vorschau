@@ -143,12 +143,12 @@
       werte.L.textContent = LErh ? "ja" : "nein";
       teil.status.textContent = [
         "Auf der Ebene ist jede Stelle und jede Richtung gleichwertig: Impuls und Drehimpuls bleiben beide erhalten.",
-        "Die Rinne sieht überall entlang x gleich aus – verschieben ändert nichts. Deshalb bleibt pₓ erhalten. " +
+        "Die Rinne sieht überall entlang x gleich aus: Verschieben ändert nichts. Deshalb bleibt pₓ erhalten. " +
           "Drehen ändert die Rinne aber, und der Drehimpuls schwankt.",
         "Die runde Mulde sieht nach jeder Drehung um die Mitte gleich aus: Der Drehimpuls bleibt erhalten. " +
-          "Verschieben ändert sie – pₓ schwankt.",
+          "Verschieben ändert sie, und pₓ schwankt.",
         "Die ovale Mulde ist weder verschiebbar noch drehbar, ohne sich zu ändern: Weder pₓ noch der Drehimpuls " +
-          "bleiben erhalten. Nur die Energie – denn die Landschaft ändert sich nicht mit der Zeit."
+          "bleiben erhalten. Nur die Energie bleibt, denn die Landschaft ändert sich nicht mit der Zeit."
       ][z.land];
     }
     zeichne();

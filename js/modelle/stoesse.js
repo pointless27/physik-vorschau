@@ -121,12 +121,12 @@
       if (!isFinite(stossZeit())) {
         werte.nach.textContent = "kein Stoß";
         werte.q.textContent = "0 J";
-        teil.status.textContent = "Gleiter 1 ist nicht schneller als Gleiter 2 – die beiden kommen sich nie nahe. Gib Gleiter 1 mehr Tempo nach rechts.";
+        teil.status.textContent = "Gleiter 1 ist nicht schneller als Gleiter 2, die beiden kommen sich nie nahe. Gib Gleiter 1 mehr Tempo nach rechts.";
         return;
       }
       werte.nach.textContent = zahl(n[0], 2) + " | " + zahl(n[1], 2) + " m/s";
       werte.q.textContent = zahl(Q, 3) + " J (" + zahl(E0 > 0 ? Q / E0 * 100 : 0, 0) + " %)";
-      teil.status.textContent = "Der Gesamtimpuls (graue Säule links) ist vor und nach dem Stoß gleich – egal, wie elastisch. " +
+      teil.status.textContent = "Der Gesamtimpuls (graue Säule links) ist vor und nach dem Stoß gleich, egal, wie elastisch. " +
         (z.e === 1 ? "Beim elastischen Stoß bleibt auch die Bewegungsenergie vollständig erhalten."
           : z.e === 0 ? "Beim vollständig inelastischen Stoß bleiben die Gleiter aneinander hängen, und der größtmögliche Teil der Energie wird zu Wärme."
             : "Ein Teil der Bewegungsenergie wird beim Stoß zu Wärme und Verformung (graue Säule rechts).");
@@ -214,7 +214,7 @@
       werte.e2.textContent = zahl(z.verh * v2b * v2b * 100, 0) + " %";
       teil.status.textContent = Math.abs(z.verh - 1) < 1e-9
         ? (z.b === 0 ? "Zentraler Stoß gleicher Massen: Kugel 1 bleibt liegen, Kugel 2 übernimmt die ganze Geschwindigkeit."
-                     : "Gleiche Massen, elastischer Stoß: Die Kugeln laufen immer im rechten Winkel auseinander – egal, wie schräg sie sich treffen.")
+                     : "Gleiche Massen, elastischer Stoß: Die Kugeln laufen immer im rechten Winkel auseinander, egal, wie schräg sie sich treffen.")
         : z.verh > 1
           ? "Die gestoßene Kugel ist schwerer: Kugel 1 wird stärker abgelenkt, bei fast zentralem Stoß prallt sie sogar zurück. Der Winkel zwischen den Bahnen ist größer als 90°."
           : "Die gestoßene Kugel ist leichter: Kugel 1 läuft eher geradeaus weiter, der Winkel zwischen den Bahnen ist kleiner als 90°.";

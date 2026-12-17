@@ -132,14 +132,14 @@
       var v = geschw(z.t), a = z.a, eps = 0.05;
       var richtung = v > 0 ? "vorwärts" : "rückwärts";
       if (Math.abs(v) < eps && Math.abs(a) < eps) return "Das Auto steht still.";
-      if (Math.abs(v) < eps) return "Genau jetzt steht das Auto für einen Augenblick still – " +
-        "die Beschleunigung setzt es aber sofort wieder in Bewegung.";
+      if (Math.abs(v) < eps) return "Genau jetzt steht das Auto für einen Augenblick still. " +
+        "Die Beschleunigung setzt es aber sofort wieder in Bewegung.";
       if (Math.abs(a) < eps) return "Das Auto fährt gleichmäßig " + richtung +
         ": Beschleunigung null, die Geschwindigkeit bleibt konstant.";
-      if (v * a > 0) return "Das Auto fährt " + richtung + " und wird schneller – " +
+      if (v * a > 0) return "Das Auto fährt " + richtung + " und wird schneller: " +
         "Geschwindigkeit und Beschleunigung zeigen in dieselbe Richtung.";
-      return "Das Auto fährt " + richtung + " und wird langsamer – " +
-        "die Beschleunigung zeigt gegen die Fahrtrichtung, es bremst.";
+      return "Das Auto fährt " + richtung + " und wird langsamer: " +
+        "Die Beschleunigung zeigt gegen die Fahrtrichtung, es bremst.";
     }
 
     function zeichne() {

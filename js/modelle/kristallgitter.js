@@ -81,7 +81,7 @@
         "vier auf den Nachbarflächen dieser Zelle und vier in der nächsten Zelle. Dreh die Zelle so, dass du längs einer Raumdiagonale schaust: " +
         "Dann siehst du die dicht gepackten Schichten in der Folge ABC." },
     { name: "hcp", titel: "hexagonal dichteste Packung", hcp: true, zentrum: [0, 0, 0],
-      proZelle: "6 (Prisma), 2 primitiv", z: 12, abstand: "a", dichte: "0,74", beispiel: "Magnesium, Zink, Titan",
+      proZelle: "6 (Prisma), 2 primitiv", z: 12, abstand: "a", dichte: "0,74", beispiel: "Magnesium, Titan, Kobalt",
       sorten: null, radien: [1],
       text: "Ein sechseckiges Prisma aus drei primitiven Zellen. Unten und oben liegt eine dichte Schicht A, in halber Höhe die Schicht B in den Mulden. " +
         "Das Atom in der Mitte der Grundfläche hat sechs Nachbarn in der eigenen Schicht und je drei darüber und darunter." },
