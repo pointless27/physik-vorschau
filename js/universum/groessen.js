@@ -1664,7 +1664,7 @@
     var bFlug = knopf("flug", "Rundflug", "Automatisch durch alle Stationen fliegen");
     var bVoll = knopf("vollbild", "Vollbild", "Vollbild ein/aus");
     knoepfe.append(bKleiner, bGroesser, bFlug);
-    if (buehne.requestFullscreen) knoepfe.append(bVoll);
+    knoepfe.append(bVoll);   // immer da: ohne Fullscreen-API (iPhone, manches Tablet) greift der Ersatz unten
     var mass = el("div", "uni-mass");
     var massBalken = el("div", "uni-mass-balken");
     var massText = el("span", "uni-mass-text");
@@ -1885,10 +1885,39 @@
       bFlug.querySelector(".uni-knopf-text").textContent = "Anhalten";
       rundflugWeiter();
     });
-    bVoll.addEventListener("click", function () {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else buehne.requestFullscreen();
-    });
+    /* Vollbild wie bei den anderen Modellen: echte Fullscreen-API (auch mit
+       webkit-Vorsilbe, iPad), sonst Ersatz: Bühne füllt per CSS das Fenster
+       (.spiel-vollbild, z. B. iPhone) */
+    function echtesVollbild() { return (document.fullscreenElement || document.webkitFullscreenElement) === buehne; }
+    function ersatzVollbild(an) {
+      buehne.classList.toggle("spiel-vollbild", an);
+      document.documentElement.classList.toggle("spiel-vollbild-offen", an);
+      nachVollbild();
+    }
+    function vollbild() {
+      if (echtesVollbild()) {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        return;
+      }
+      if (buehne.classList.contains("spiel-vollbild")) { ersatzVollbild(false); return; }
+      var anfrage = buehne.requestFullscreen || buehne.webkitRequestFullscreen;
+      if (!anfrage) { ersatzVollbild(true); return; }
+      try {
+        var r = anfrage.call(buehne);
+        if (r && r.catch) r.catch(function () { ersatzVollbild(true); });
+      } catch (e) { ersatzVollbild(true); }
+    }
+    function nachVollbild() {
+      var an = echtesVollbild() || buehne.classList.contains("spiel-vollbild");
+      bVoll.title = an ? "Vollbild beenden" : "Vollbild ein/aus";
+      bVoll.setAttribute("aria-label", an ? "Vollbild beenden" : "Vollbild");
+      bVoll.classList.toggle("an", an);
+      bVoll.querySelector(".uni-knopf-text").textContent = an ? "Beenden" : "Vollbild";
+    }
+    bVoll.addEventListener("click", vollbild);
+    document.addEventListener("fullscreenchange", nachVollbild);
+    document.addEventListener("webkitfullscreenchange", nachVollbild);
 
     /* ----- Mausrad, Ziehen, Zwei-Finger-Zoom, Tastatur ----- */
     buehne.addEventListener("wheel", function (ev) {
@@ -1941,6 +1970,8 @@
       else if (t === "ArrowRight") Z.gier -= 0.15;
       else if (t === "PageUp") schrittStation(1);
       else if (t === "PageDown") schrittStation(-1);
+      else if (t === "Escape" && buehne.classList.contains("spiel-vollbild")) { ersatzVollbild(false); return; }
+      else if (t === "f" || t === "F") { vollbild(); return; }
       else genutzt = false;
       if (genutzt) { ev.preventDefault(); stoppeRundflug(); Z.flug = null; eingabe(); }
     });

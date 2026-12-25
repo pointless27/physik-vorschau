@@ -78,6 +78,8 @@
    weiterfragen, sonst sperrt CelesTrak die IP-Adresse. Deshalb merkt sich
    die Seite nach jedem Fehlschlag eine Pause (sat-pause).
    Ohne Klick geht nichts an CelesTrak (LIVE_OHNE_FRAGEN = false, Datenschutz).
+   Wer vorher schon „ISS“ oder eine Liste antippt, bekommt sofort die Rückfrage
+   mit passendem Knopf („Laden und ISS zeigen“, frageNach(), wunsch).
    Die Erlaubnis gilt nur, bis die Seite neu geladen wird (abrufErlaubt), sie
    wird nicht gespeichert. Der Standort geht nie an einen Server.
    Alle eingeblendeten Satelliten sind Punkte (wolke): je Bild rechnet SGP4
@@ -482,10 +484,11 @@
     return b.hKm >= 35000 ? 2 : b.hKm >= 2000 ? 1 : 0;
   }
   /* Schnellwahl: Name in der Liste von CelesTrak → Knopf, kurzer und langer Name */
+  /* liste: die Liste (GRUPPEN), in der das Objekt steht */
   var SCHNELL = [
-    { nr: 25544, knopf: "ISS", lang: "Internationale Raumstation (ISS)" },
-    { nr: 48274, knopf: "Tiangong", lang: "Raumstation Tiangong (Kernmodul Tianhe)" },
-    { nr: 20580, knopf: "Hubble", lang: "Hubble-Weltraumteleskop" }
+    { nr: 25544, liste: "stations", knopf: "ISS", lang: "Internationale Raumstation (ISS)" },
+    { nr: 48274, liste: "stations", knopf: "Tiangong", lang: "Raumstation Tiangong (Kernmodul Tianhe)" },
+    { nr: 20580, liste: "visual", knopf: "Hubble", lang: "Hubble-Weltraumteleskop" }
   ];
   
   var MUSTER = [
@@ -683,6 +686,9 @@
     });
     var nachNr = {}, anzahlSats = 0;       // alle geladenen Satelliten nach Katalognummer
     var zeiten = speicherLies("sat-geholt") || {};   // wann welche Liste zuletzt geholt wurde
+    /* Was angetippt wurde, bevor seine Bahndaten da sind: { name, nr oder g }.
+       Nach dem Laden wählt nachLaden() den Satelliten (nr) von selbst. */
+    var wunsch = null;
     var abrufErlaubt = LIVE_OHNE_FRAGEN;      // wird mit dem Klick auf „Echte Satelliten laden“ wahr
     var liveErlaubt = !!(SGP && SGP.json2satrec), zeitVorgabe = false, angefasst = false, startErledigt = false;
     /* Die Punktwolke: alle Satelliten der eingeblendeten Listen */
@@ -770,6 +776,8 @@
     }
     function waehleProbe() {
       angefasst = true;
+      wunsch = null;
+      zeigeQuelle();
       if (auswahl) setzeProbe(probe.h, probe.i, probe.f);
       zeigeReiter("info");                             // dort sind die Regler
       blickAufSat();
@@ -869,7 +877,7 @@
       var b = el("button", "uni-wahl-knopf", s.knopf);
       b.type = "button";
       b.title = s.lang;
-      b.addEventListener("click", function () { waehleNr(s.nr, s.knopf); });
+      b.addEventListener("click", function () { waehleNr(s.nr, s.knopf, s.liste); });
       vorwahlReihe.appendChild(b);
       return b;
     });
@@ -1191,11 +1199,12 @@
       gruppen.forEach(function (g) {
         if (g.zustand === "laedt") laedt = g;
         if (g.zustand === "fehler" && g.an) fehler = g;
-        if (g.zustand === "fragen") fragen = true;
+        /* abgewählte Listen zählen nur, solange noch gar nichts geladen ist */
+        if (!abrufErlaubt && g.zustand === "fragen" && (g.an || !anzahlSats)) fragen = true;
       });
       if (fragen) {
-        text = "Für echte Satelliten holt dein Browser aktuelle Bahndaten bei CelesTrak in den USA. Dabei erfährt dieser Server deine IP-Adresse. Ohne deinen Klick passiert das nicht.";
-        knopf = "Echte Satelliten laden";
+        text = (wunsch ? "Für „" + wunsch.name + "“" : "Für echte Satelliten") + " holt dein Browser aktuelle Bahndaten bei CelesTrak in den USA. Dabei erfährt dieser Server deine IP-Adresse. Ohne deinen Klick passiert das nicht.";
+        knopf = wunsch ? "Laden und „" + wunsch.name + "“ zeigen" : "Echte Satelliten laden";
       } else if (auswahl) {
         var alter = (Date.now() - B.epoche) / 86400000;
         var veraltet = auswahl.gruppen.every(function (g) { return g.zustand === "alt"; });
@@ -1233,11 +1242,14 @@
       if (knopf) bQuelle.textContent = knopf;
       quelle.classList.toggle("sat-quelle-live", !!auswahl && !warn);
       quelle.classList.toggle("sat-quelle-warn", warn);
+      quelle.classList.toggle("sat-quelle-frage", fragen && !!wunsch);
     }
     function zeigeGruppen() {
       gruppen.forEach(function (g, k) {
         var b = gruppenKnoepfe[k];
         b.setAttribute("aria-pressed", g.an ? "true" : "false");
+        /* vorgemerkt, aber noch nicht geladen: gestrichelt statt ausgefüllt */
+        b.classList.toggle("sat-chip-wartet", g.an && !g.sats.length);
         b.lastChild.textContent = g.zustand === "laedt" ? "…" : g.sats.length ? zahl(g.sats.length) : "";
       });
     }
@@ -1313,7 +1325,7 @@
       }
       return true;
     }
-    function ladeGruppe(g, erzwingen) {
+    function ladeGruppe(g, erzwingen, danach) {
       if (g.zustand === "laedt") return;
       function ende(zustand, grund) {
         g.zustand = zustand; g.grund = grund || "";
@@ -1323,6 +1335,7 @@
         if (auswahl) zeigeAuswahl();
         zeigeQuelle();
         trefferNeu();
+        if (danach) danach();
       }
       if (!liveErlaubt) { ende("aus"); return; }
       g.zustand = "laedt";
@@ -1374,13 +1387,43 @@
     /* Beim ersten Mal von selbst den Satelliten aus der Adresse wählen (sonst
        die ISS), außer du hast schon selbst etwas gewählt oder verstellt */
     function nachLaden() {
+      if (wunsch && wunsch.nr && nachNr[wunsch.nr]) {
+        var nr = wunsch.nr;
+        wunsch = null; startErledigt = true;
+        waehleSat(nachNr[nr], true);
+        return;
+      }
       if (startErledigt || angefasst || startProbe || !nachNr[startNr]) return;
       startErledigt = true;
       waehleSat(nachNr[startNr], false, zeitVorgabe);
       blickAufSat(true);                      // gleich beim Öffnen auf den Satelliten schauen, ohne Kameraflug
     }
+    /* Etwas wurde angetippt, dessen Bahndaten fehlen: die Rückfrage nennt es
+       beim Namen und rückt ins Bild. Abgerufen wird erst mit dem Knopf dort. */
+    function frageNach(w) {
+      wunsch = w;
+      zeigeGruppen();
+      zeigeQuelle();
+      quelle.classList.remove("sat-quelle-blinkt");
+      void quelle.offsetWidth;                // damit die Hervorhebung jedes Mal neu läuft
+      quelle.classList.add("sat-quelle-blinkt");
+      quelle.scrollIntoView({ block: "nearest" });
+      bQuelle.focus({ preventScroll: true });
+    }
     function schalteGruppe(g) {
+      if (g.an && !abrufErlaubt && g.zustand === "fragen" && !(wunsch && wunsch.g === g)) {
+        frageNach({ name: g.name, g: g });    // vorgemerkt, aber leer: erst fragen, beim zweiten Tippen abwählen
+        return;
+      }
       g.an = !g.an;
+      if (wunsch && wunsch.g === g) { wunsch = null; zeigeQuelle(); }
+      if (g.an && !abrufErlaubt && g.zustand === "fragen") { frageNach({ name: g.name, g: g }); return; }
+      if (g.an && !abrufErlaubt && g.zustand === "aus" && liveErlaubt) {
+        ladeGruppe(g, false, function () {    // erst im Zwischenspeicher nachsehen
+          if (g.an && g.zustand === "fragen") frageNach({ name: g.name, g: g });
+        });
+        return;
+      }
       if (g.an && (g.zustand === "aus" || g.zustand === "fehler" || g.zustand === "alt" || g.zustand === "fragen")) { ladeGruppe(g, false); return; }
       baueWolke();
       zeigeGruppen();
@@ -1449,6 +1492,10 @@
     function trefferNeu() {
       var q = suche.value.trim().toUpperCase(), gesamt = 0, k;
       treffer.textContent = "";
+      if (q && !anzahlSats && liveErlaubt) {
+        trefferMehr.textContent = "Die Suche braucht die Bahndaten echter Satelliten. Lade sie zuerst mit dem Knopf weiter oben.";
+        return;
+      }
       if (!q && wolke.n > 400) {
         trefferMehr.textContent = zahl(wolke.n) + " Objekte eingeblendet. Tippe einen Namen, zum Beispiel NOAA oder METEOSAT.";
         return;
@@ -1474,6 +1521,7 @@
       if (!b) return;
       var warProbe = !auswahl;
       auswahl = sat; B = b;
+      wunsch = null;
       B.auge = !!sat.hell;
       if (warProbe && !zeitLassen) {            // vom Probekörper zu einem echten Satelliten: zurück in die Gegenwart
         Z.echt = true; Z.ms = Date.now(); Z.tempo = 1; Z.laeuft = true;
@@ -1486,14 +1534,17 @@
       zeigeQuelle();
       if (blick) blickAufSat();
     }
-    function waehleNr(nr, name) {
+    function waehleNr(nr, name, liste) {
       angefasst = true;
       if (nachNr[nr]) { waehleSat(nachNr[nr], true); return; }
-      if (!abrufErlaubt && gruppen.some(function (g) { return g.zustand === "fragen"; })) {
-        /* noch nicht geladen: Wunsch merken (nachLaden wählt ihn dann) und zum Lade-Knopf führen */
-        startNr = nr; angefasst = false; startProbe = false;
-        zeigeQuelle();
-        bQuelle.focus();
+      var g = gruppen.filter(function (x) { return x.id === liste; })[0];
+      if (liveErlaubt && g && !g.sats.length) {
+        /* Noch nicht geladen: Wunsch merken, nachLaden() wählt ihn dann. Seine
+           Liste muss dafür eingeblendet sein, auch wenn sie abgewählt war. */
+        g.an = true;
+        wunsch = { name: name, nr: nr };
+        if (!abrufErlaubt && g.zustand === "fragen") frageNach(wunsch);
+        else ladeGruppe(g, false, function () { if (wunsch && g.zustand === "fragen") frageNach(wunsch); });
         return;
       }
       altText.quelle = "";
@@ -2808,7 +2859,13 @@
       else if ((ev.key === "m" || ev.key === "M") && drei) setzeMit(!Z.mit);
     });
     bQuelle.addEventListener("click", function () {     // alles noch einmal holen, was fehlt oder veraltet ist
+      if (!abrufErlaubt && !anzahlSats) {
+        if (!gruppen.some(function (g) { return g.an; })) gruppen.forEach(function (g) { g.an = g.start; });
+        /* ohne besonderen Wunsch zeigt der erste Klick die ISS, auch wenn vorher der Probekörper gewählt war */
+        if (!wunsch) wunsch = { name: "ISS", nr: startNr };
+      }
       abrufErlaubt = true;
+      zeigeQuelle();
       gruppen.forEach(function (g) {
         if (g.an && (g.zustand === "fehler" || g.zustand === "alt" || g.zustand === "fragen")) ladeGruppe(g, true);
       });
