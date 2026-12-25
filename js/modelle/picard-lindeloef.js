@@ -18,13 +18,13 @@
      MODELL: PICARD  (dgl/picard-lindeloef)
      Picard-Iteration u_{n+1}(t) = y0 + ∫_0^t f(s, u_n(s)) ds für drei
      skalare Gleichungen mit Start u_0 ≡ y0 bei t0 = 0. Die Integrale
-     werden auf einem Gitter mit 600 Teilstücken mit der Trapezregel
+     werden auf einem Gitter mit 860 Teilstücken mit der Trapezregel
      berechnet (vom Startpunkt nach rechts und nach links), die Lösung
      zum Vergleich exakt (e^t, tan t) bzw. mit Runge-Kutta auf demselben
      Gitter (t − y²). Regler n = 0 … 10; frühere Näherungen dünn, die
      aktuelle rot, die Lösung blau gestrichelt.
      ======================================================================= */
-  var N = 600, NMAX = 10;
+  var N = 860, NMAX = 10;   /* mit 860 liegt t = 0 bei allen drei Gleichungen auf dem Gitter */
 
   var GLEICHUNGEN = [
     { name: "y′ = y", f: function (t, y) { return y; }, y0: 1,
@@ -41,7 +41,7 @@
       t0: 0, t1: 2.5, ymin: -2, ymax: 2.5, ytick: 1,
       exakt: null,
       fenster: null,
-      text: "Für diese Riccati-Gleichung gibt es keine Lösungsformel. Die Iteration findet die Lösung trotzdem; die Näherungen schwingen zuerst weit über und unter die Lösung und legen sich dann von links her an sie an." }
+      text: "Für diese Riccati-Gleichung gibt es keine Formel aus elementaren Funktionen. Die Iteration findet die Lösung trotzdem; die Näherungen schwingen zuerst weit über und unter die Lösung und legen sich dann von links her an sie an." }
   ];
 
   /* alle Näherungen und die Vergleichslösung einer Gleichung berechnen */

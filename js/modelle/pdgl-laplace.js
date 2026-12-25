@@ -24,7 +24,7 @@
     var VERFAHREN = ["Jacobi", "Überrelaxation"];
     var N = 40, M = N + 1;
     var OMEGA = 2 / (1 + Math.sin(Math.PI / N));
-    var SMAX = 1500, START = 25;      // Startbild nach 25 Schritten
+    var SMAX = 3000, START = 25;      // Startbild nach 25 Schritten
     var z = { fall: 0, verf: 0, schritt: 0 };
     var u, fest, quelle, ende, stufen;
     var teil = geruest(fig);
@@ -119,7 +119,7 @@
       ab.stopp(); aufbau(); zeichne();
     });
     var ab = abspieler({
-      knopf: los, text: "▶ Abspielen", faktor: 60,
+      knopf: los, text: "▶ Abspielen", faktor: 120,
       hole: function () { return z.schritt >= SMAX ? 0 : z.schritt; },
       setze: function (t) { rechneBis(t); zeichne(); },
       ende: function () { return SMAX; }
@@ -187,7 +187,7 @@
         (fehler < 1e-4 ? "unter 0,0001" : zahl(fehler, 4)) + ".";
       if (z.fall === 0) satz += " Wert in der Mitte " + zahl(mitte, 4) + " (Endzustand " + zahl(ende[ix(N / 2, N / 2)], 4) + ", genau ¼ nach der Symmetrie der vier Kanten).";
       if (z.fall === 2) satz += " Die Linien sind Bruchteile des Endwerts in der Mitte; anfangs wächst nur die Umgebung der Ladung.";
-      if (z.fall === 1) satz += " Zwischen den Platten ist das Feld fast homogen, außen greift es in den Kasten.";
+      if (z.fall === 1) satz += " Im Endzustand ist das Feld zwischen den Platten fast homogen, außen greift es in den Kasten.";
       teil.status.textContent = satz;
     }
 

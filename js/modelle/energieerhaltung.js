@@ -43,11 +43,18 @@
           daten.push({ x: x, v: v, Ek: Ek, Ep: Ep, Q: Math.max(0, E0 - Ek - Ep) });
         }
         if (ruht) continue;
-        var a = -G * sn - (v > 0 ? 1 : v < 0 ? -1 : (sn > 0 ? -1 : 1)) * z.mu * G * cs;
+        /* Normalkraft je Masse: Gewichtsanteil plus Zentripetalanteil v²·Krümmung (Krümmung = z''/w³) */
+        var nk = G * cs + v * v * 2 * HMAX / (L * L) / (w * w * w);
+        var a = -G * sn - (v > 0 ? 1 : v < 0 ? -1 : (sn > 0 ? -1 : 1)) * z.mu * nk;
         var vNeu = v + a * DT;
         if (v !== 0 && vNeu * v < 0 && Math.abs(sn) <= z.mu * cs) { v = 0; ruht = true; continue; }
         v = vNeu;
         x += v / w * DT;
+        /* ohne Reibung: Tempo aus dem Energiesatz nachführen, damit die Summe exakt bleibt */
+        if (z.mu < 1e-9) {
+          var vE = Math.sqrt(Math.max(0, 2 * G * (z.h0 - hoehe(x))));
+          v = v < 0 ? -vE : vE;
+        }
       }
     }
     function punkt(t) { return daten[Math.max(0, Math.min(daten.length - 1, Math.round(t / (10 * DT))))]; }
@@ -55,7 +62,7 @@
     function zeichneBuehne() {
       var f = flaeche, B = f.b, H = f.h, p = punkt(z.t);
       f.leeren();
-      var breiteBahn = B * (B < 520 ? 0.62 : 0.68);
+      var breiteBahn = B * (B < 520 ? 0.56 : 0.68);
       var S = Math.min((breiteBahn - 20) / (2 * L), (H - 40) / HMAX);
       var mx = 10 + breiteBahn / 2, yB = H - 20;
       var X = function (x) { return mx + x * S; }, Y = function (zz) { return yB - zz * S; };
@@ -63,7 +70,7 @@
       for (var i = 0; i <= 80; i++) { var x = -L + 2 * L * i / 80; pkt.push([X(x), Y(hoehe(x))]); }
       s("polyline", { "class": "kurve", points: linienzug(pkt) }, f.svg);
       s("line", { "class": "hilfslinie", x1: X(-L), y1: Y(z.h0), x2: X(L), y2: Y(z.h0) }, f.svg);
-      txt(f.svg, X(L), Y(z.h0) - 5, "Starthöhe", "klein", "end");
+      txt(f.svg, X(0), Y(z.h0) - 5, "Starthöhe", "klein", "middle");
       var st = 2 * HMAX * p.x / (L * L), w = Math.sqrt(1 + st * st), rk = 9;
       s("circle", { "class": "ball", cx: X(p.x) + st / w * rk, cy: Y(hoehe(p.x)) - rk / w, r: rk }, f.svg);
 
@@ -72,7 +79,7 @@
       var skala = (H - 70) / (z.m * G * HMAX);
       saeulen(f.svg, x0, H - 36, spalte, skala, [
         { name: "Lage", wert: p.Ep, klasse: "" },
-        { name: "Bewegung", wert: p.Ek, klasse: "kupfer" },
+        { name: B < 520 ? "Bew." : "Bewegung", wert: p.Ek, klasse: "kupfer" },
         { name: "Wärme", wert: p.Q, klasse: "grau" }
       ], H - 20);
       s("line", { "class": "hilfslinie", x1: x0, y1: H - 36 - E0 * skala, x2: B - 6, y2: H - 36 - E0 * skala }, f.svg);
@@ -115,7 +122,7 @@
       werte.v.textContent = zahl(Math.abs(p.v), 1) + " m/s";
       teil.status.textContent = z.mu === 0
         ? "Ohne Reibung pendelt die Kugel ewig hin und her und kommt immer wieder genau auf die Starthöhe: Lage- und Bewegungsenergie tauschen sich nur aus, die Summe bleibt gleich."
-        : "Mit Reibung wird bei jeder Fahrt ein Teil der Energie zu Wärme. Die Summe aus allen drei Säulen bleibt aber immer gleich – Energie geht nicht verloren, sie wechselt nur die Form.";
+        : "Mit Reibung wird bei jeder Fahrt ein Teil der Energie zu Wärme. Die Summe aus allen drei Säulen bleibt aber immer gleich. Energie geht nicht verloren, sie wechselt nur die Form.";
     }
     rechne();
     zeichne();
@@ -152,7 +159,9 @@
       s("rect", { "class": "wagen", x: X(p.x) - 18, y: yS - 34, width: 36, height: 34, rx: 2 }, f.svg);
       var kF = 120 / (z.k * XMAX);
       pfeil(f.svg, X(p.x), yS - 44, X(p.x) - z.k * p.x * kF, yS - 44, "kupfer");
-      pfeil(f.svg, X(p.x), yS - 52, X(p.x) + p.v * 40, yS - 52, "blau");
+      /* 40 px je m/s, bei sehr schnellen Schwingungen kürzer, damit die Spitze im Bild bleibt */
+      var kV = Math.min(40, (X(0.3) - X(0)) / (z.A * omega()));
+      pfeil(f.svg, X(p.x), yS - 52, X(p.x) + p.v * kV, yS - 52, "blau");
     }
 
     function zeichneEnergie() {
@@ -219,10 +228,10 @@
       werte.eg.textContent = zahl(Eg, 2) + " J";
       werte.ep.textContent = zahl(Ep, 2) + " J";
       werte.ek.textContent = zahl(Eg - Ep, 2) + " J";
-      teil.status.textContent = Math.abs(p.x) > 0.97 * z.A
+      teil.status.textContent = Math.abs(p.x) > 0.999 * z.A
         ? "Umkehrpunkt: Die Masse steht kurz still, die ganze Energie steckt in der gespannten Feder."
         : Math.abs(p.x) < 0.05 * z.A
-          ? "Ruhelage: Die Feder ist entspannt, jetzt ist die ganze Energie Bewegungsenergie – die Masse ist am schnellsten."
+          ? "Ruhelage: Die Feder ist entspannt, jetzt ist die ganze Energie Bewegungsenergie, die Masse ist am schnellsten."
           : "Federenergie (blau) und Bewegungsenergie (rot) ergeben zusammen immer dieselbe Gesamtenergie.";
     }
     zeichne();

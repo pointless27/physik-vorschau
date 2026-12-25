@@ -35,13 +35,13 @@
       start: [[0, 0], [-2, 0], [2, 0]],
       text: "Die Steigung ist überall mindestens 1 und wächst mit y. Jede Lösung ist ein verschobener Tangens und lebt nur ein Zeitintervall der Länge π: Nach oben und unten läuft sie in endlicher Zeit ins Unendliche." },
     { name: "y′ = cos t − y", f: function (t, y) { return Math.cos(t) - y; },
-      t0: 0, t1: 12, y0: -2.5, y1: 2.5, gleich: [],
+      t0: 0, t1: 12, y0: -2.5, y1: 2.5, gleich: [], linear: true,
       start: [[0, 2.2], [0, -2.2], [0, 0]],
       text: "Eine lineare Gleichung mit Antrieb cos t. Der Anteil des Anfangswerts klingt wie e^(−t) ab, danach folgen alle Lösungen derselben Schwingung (cos t + sin t)/2. Linear heißt auch: kein Blow-up." },
     { name: "y′ = t − y²", f: function (t, y) { return t - y * y; },
       t0: -3, t1: 6, y0: -3.5, y1: 3.5, gleich: [],
       start: [[2, 3], [0, 1.5], [4, -1.5], [0.5, -1.2]],
-      text: "Für diese Riccati-Gleichung gibt es keine Formel aus bekannten Funktionen. Auf der gestrichelten Kurve y² = t ist die Steigung null. Die meisten Lösungen schmiegen sich an den oberen Ast y = √t; wer unter den unteren Ast gerät, fällt in endlicher Zeit nach −∞." }
+      text: "Für diese Riccati-Gleichung gibt es keine Formel aus elementaren Funktionen. Auf der gestrichelten Kurve y² = t ist die Steigung null. Die meisten Lösungen schmiegen sich an den oberen Ast y = √t; wer deutlich unter den unteren Ast gerät, fällt in endlicher Zeit nach −∞." }
   ];
 
   function richtungsfeld(fig) {
@@ -63,7 +63,7 @@
     /* Lösung durch (t0, y0) in eine Richtung (r = ±1); liefert Punkte und
        ggf. die Blow-up-Zeit */
     function loese(q, t0, y0, r) {
-      var pts = [[t0, y0]], t = t0, y = y0, bu = null;
+      var pts = [[t0, y0]], t = t0, y = y0, bu = null, raus = null;
       var spanne = q.y1 - q.y0, grenze = 1e4, hMax = (q.t1 - q.t0) / 600;
       for (var n = 0; n < 40000; n++) {
         var fy = Math.abs(q.f(t, y));
@@ -72,15 +72,18 @@
         var k1 = q.f(t, y), k2 = q.f(t + h / 2, y + h * k1 / 2),
             k3 = q.f(t + h / 2, y + h * k2 / 2), k4 = q.f(t + h, y + h * k3);
         y += h * (k1 + 2 * k2 + 2 * k3 + k4) / 6; t += h;
+        /* lineare Gleichungen haben keinen Blow-up, dort wird nur abgebrochen */
+        if (q.linear && Math.abs(y) > grenze) break;
         if (!isFinite(y) || Math.abs(y) > grenze) { bu = { t: t, oben: y > 0 }; break; }
         if ((r > 0 && t > q.t1) || (r < 0 && t < q.t0)) break;
+        if (!raus && (y > q.y1 || y < q.y0)) raus = { t: t, oben: y > q.y1 };   /* erstes Verlassen oben oder unten */
         if (y < q.y0 - spanne || y > q.y1 + spanne) {
           /* weit außerhalb: weiterrechnen nur, um einen Blow-up zu erkennen */
           continue;
         }
         pts.push([t, y]);
       }
-      return { pts: pts, bu: bu };
+      return { pts: pts, bu: bu, raus: raus };
     }
 
     function zeichnen() {
@@ -164,9 +167,11 @@
       werte.steigung.textContent = zahl(q.f(p[0], p[1]), 2);
       function ende(x, r) {
         if (x.bu) return (x.bu.oben ? "+∞" : "−∞") + " bei t ≈ " + zahl(x.bu.t, 2);
+        if (x.raus) return "verlässt das Bild " + (x.raus.oben ? "oben" : "unten") + " bei t ≈ " + zahl(x.raus.t, 2);
         return r > 0 ? "bis zum rechten Rand" : "bis zum linken Rand";
       }
-      var a = e.rueck.bu ? zahl(e.rueck.bu.t, 2) : "Rand", b = e.vor.bu ? zahl(e.vor.bu.t, 2) : "Rand";
+      function grenzzeit(x) { var g = x.bu || x.raus; return g ? zahl(g.t, 2) : "Rand"; }
+      var a = grenzzeit(e.rueck), b = grenzzeit(e.vor);
       werte.leben.textContent = a + " bis " + b;
       var satz = "Vorwärts: " + ende(e.vor, 1) + ". Rückwärts: " + ende(e.rueck, -1) + ".";
       if (e.vor.bu || e.rueck.bu) satz += " Die Lösung existiert nur auf einem begrenzten Zeitintervall (Blow-up).";

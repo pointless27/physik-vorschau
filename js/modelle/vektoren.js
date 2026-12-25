@@ -169,8 +169,8 @@
         wert("w3", "|a| + |b|", zahl(la + lb, 2));
         if (!la || !lb) status = "Ein Nullvektor ändert die Summe nicht.";
         else if (!betrag(su)) status = "b ist der Gegenvektor von a: Die Summe ist der Nullvektor.";
-        else if (!kreuz && dot > 0) status = "a und b zeigen in dieselbe Richtung – nur dann ist die Summe so lang wie beide zusammen.";
-        else status = "Erst a, dann b – oder erst b, dann a (dünne Pfeile): Beide Wege enden an derselben Spitze. " +
+        else if (!kreuz && dot > 0) status = "a und b zeigen in dieselbe Richtung. Nur dann ist die Summe so lang wie beide zusammen.";
+        else status = "Erst a, dann b oder erst b, dann a (dünne Pfeile): Beide Wege enden an derselben Spitze. " +
           "Die Summe ist kürzer als |a| + |b|, weil die Pfeile nicht in dieselbe Richtung zeigen.";
       } else if (z.modus === 1) {
         if (la) {
@@ -197,8 +197,8 @@
         wert("w3", "Schatten von b auf a", la ? zahl(dot / la, 2) : "–");
         if (!la || !lb) status = "Mit dem Nullvektor ist das Skalarprodukt immer null.";
         else if (dot > 0 && !kreuz) status = "a und b zeigen in dieselbe Richtung: Der Schatten ist so lang wie b selbst, das Skalarprodukt ist |a| · |b|.";
-        else if (dot > 0) status = "Spitzer Winkel: b hat einen Anteil in Richtung a – das Skalarprodukt ist positiv.";
-        else if (dot === 0) status = "Rechter Winkel: b wirft keinen Schatten auf a – das Skalarprodukt ist null.";
+        else if (dot > 0) status = "Spitzer Winkel: b hat einen Anteil in Richtung a, das Skalarprodukt ist positiv.";
+        else if (dot === 0) status = "Rechter Winkel: b wirft keinen Schatten auf a, das Skalarprodukt ist null.";
         else status = "Stumpfer Winkel: Der Schatten von b fällt nach hinten, das Skalarprodukt ist negativ.";
       } else {
         if (kreuz) {
@@ -221,8 +221,8 @@
         wert("w1", "a × b (in z)", zahl(a[0], 0) + "·" + kl(b[1]) + " − " + kl(a[1]) + "·" + kl(b[0]) + " = " + zahl(kreuz, 0));
         wert("w2", "Fläche", zahl(Math.abs(kreuz), 0) + " Kästchen");
         wert("w3", "Winkel α", alpha === null ? "–" : zahl(alpha, 1) + "°");
-        if (kreuz > 0) status = "Von a nach b dreht man gegen den Uhrzeigersinn. Rechte Hand: Daumen a, Zeigefinger b – " +
-          "der Mittelfinger und damit a × b zeigt aus dem Bildschirm heraus, auf dich zu.";
+        if (kreuz > 0) status = "Von a nach b dreht man gegen den Uhrzeigersinn. Rechte Hand: Daumen a, Zeigefinger b. " +
+          "Der Mittelfinger und damit a × b zeigt aus dem Bildschirm heraus, auf dich zu.";
         else if (kreuz < 0) status = "Von a nach b dreht man im Uhrzeigersinn: a × b zeigt in den Bildschirm hinein. " +
           "Vertauschst du die Reihenfolge, kehrt sich das Vorzeichen um.";
         else status = "a und b liegen auf einer Geraden: Sie spannen keine Fläche auf, das Kreuzprodukt ist null.";

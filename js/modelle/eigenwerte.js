@@ -100,18 +100,20 @@
       }
       if (laenge > 1e-6) pfeil(Fl.svg, X(0), Y(0), X(ax[0]), Y(ax[1]), "kupfer");
       pfeil(Fl.svg, X(0), Y(0), X(x[0]), Y(x[1]), "blau");
-      function schild(v, text, klasse) {
+      /* liegen beide Spitzen fast aufeinander, Schilder nach oben und unten versetzen */
+      var nah = Math.sqrt(Math.pow(ax[0] - x[0], 2) + Math.pow(ax[1] - x[1], 2)) * S < 16;
+      function schild(v, text, klasse, dy) {
         var l = Math.sqrt(v[0] * v[0] + v[1] * v[1]) || 1;
-        var px = X(v[0]) + 13 * v[0] / l, py = Y(v[1]) - 13 * v[1] / l + 4;
+        var px = X(v[0]) + 13 * v[0] / l, py = Y(v[1]) - 13 * v[1] / l + 4 + (nah ? dy : 0);
         txt(Fl.svg, px, py, text, klasse + " halo", "middle");
       }
-      schild(x, "x", "blau");
-      if (laenge > 0.15) schild(ax, "Ax", "kupfer");
+      schild(x, "x", "blau", 13);
+      if (laenge > 0.15) schild(ax, "Ax", "kupfer", -10);
       s("circle", { "class": "punkt", cx: X(0), cy: Y(0), r: 3 }, Fl.svg);
 
       werte.matrix.textContent = MATRIZEN[z.nr].text;
       werte.bild.textContent = "(" + zahl(ax[0], 2) + "; " + zahl(ax[1], 2) + ")";
-      werte.winkel.textContent = zahl(Math.abs(winkel), 0) + "°";
+      werte.winkel.textContent = !eigen && Math.abs(winkel) < 1 ? "unter 1°" : zahl(Math.abs(winkel), 0) + "°";
 
       var st;
       if (eigen) {

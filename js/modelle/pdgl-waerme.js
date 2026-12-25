@@ -28,6 +28,8 @@
              u = (1 − x) − Σ 2/(nπ) sin(nπx) e^(−n²π²t)
      Fall 2, isolierte Enden (Neumann), links warm: u0 = 1 für x < ½.
              u = ½ + Σ 2 sin(nπ/2)/(nπ) cos(nπx) e^(−n²π²t)
+     Für t < 10⁻⁴ in Fall 1 und 2 stattdessen die Lösung des unendlich
+     langen Stabs mit erfc.
      Zeitregler p ∈ [0, 100], t = 0,3 (p/100)³ (fein am Anfang).
      ======================================================================= */
   function waermeglaettung(fig) {
@@ -39,6 +41,15 @@
     var teil = geruest(fig);
 
     function zeit(p) { return TMAX * Math.pow(p / 100, 3); }
+
+    /* komplementäre Fehlerfunktion (Näherung, Fehler unter 2 · 10⁻⁷) */
+    function erfc(x) {
+      var a = Math.abs(x), q = 1 / (1 + 0.5 * a);
+      var p = q * Math.exp(-a * a - 1.26551223 + q * (1.00002368 + q * (0.37409196 + q * (0.09678418 +
+        q * (-0.18628806 + q * (0.27886807 + q * (-1.13520398 + q * (1.48851587 +
+        q * (-0.82215223 + q * 0.17087277)))))))));
+      return x >= 0 ? p : 2 - p;
+    }
 
     function anfang(x) {
       if (z.fall === 0) {
@@ -53,6 +64,11 @@
     function loesung(x, t) {
       if (t <= 0) return anfang(x);
       var u = 0, n, d;
+      /* sehr kleine Zeiten: Die Reihe bräuchte mehr als NMAX Glieder. Die
+         Wärme hat das andere Ende noch nicht erreicht, deshalb gilt dort die
+         Lösung für den unendlich langen Stab. */
+      if (t < 1e-4 && z.fall === 1) return erfc(x / (2 * Math.sqrt(t)));
+      if (t < 1e-4 && z.fall === 2) return 0.5 * erfc((x - 0.5) / (2 * Math.sqrt(t)));
       if (z.fall === 0) {
         ZACKEN.forEach(function (m) {
           u += m[1] * Math.sin(m[0] * Math.PI * x) * Math.exp(-m[0] * m[0] * Math.PI * Math.PI * t);

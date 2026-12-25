@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Spektralsatz und Hauptachsentransformation">
+  <meta property="og:description" content="Warum jede symmetrische Matrix senkrechte Eigenrichtungen hat: adjungierte und selbstadjungierte Abbildungen, reelle Eigenwerte, Spektralsatz mit Beweis, Spektralzerlegung, normale Matrizen, Hauptachsen von Ellipsen, Definitheit, Rayleigh-Quotient, kommutierende Observablen, mit Trägheitstensor, gekoppelten Pendeln und Quantenmechanik.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Spektralsatz und Hauptachsentransformation</title>
   <meta name="description" content="Warum jede symmetrische Matrix senkrechte Eigenrichtungen hat: adjungierte und selbstadjungierte Abbildungen, reelle Eigenwerte, Spektralsatz mit Beweis, Spektralzerlegung, normale Matrizen, Hauptachsen von Ellipsen, Definitheit, Rayleigh-Quotient, kommutierende Observablen, mit Trägheitstensor, gekoppelten Pendeln und Quantenmechanik.">
@@ -56,11 +63,11 @@
     "e_n": "letzter Vektor der Orthonormalbasis",
     "c_i": "Koordinate bezüglich der Eigenbasis",
     "λ": "Eigenwert",
-    "λ_1": "erster (kleinster) Eigenwert",
+    "λ_1": "erster Eigenwert",
     "λ_2": "zweiter Eigenwert",
     "λ_i": "i-ter Eigenwert",
     "λ_j": "j-ter Eigenwert",
-    "λ_n": "letzter (größter) Eigenwert",
+    "λ_n": "letzter Eigenwert",
     "λ_min": "kleinster Eigenwert",
     "λ_max": "größter Eigenwert",
     "μ": "Eigenwert bzw. Zahl",
@@ -83,7 +90,11 @@
     "a": "Matrixeintrag",
     "b": "Matrixeintrag",
     "c": "Matrixeintrag bzw. Lichtgeschwindigkeit",
-    "θ": "Drehwinkel der Hauptachsen"
+    "θ": "Drehwinkel der Hauptachsen",
+    "E_j": "j-ter Energieeigenwert",
+    "E_rot": "Rotationsenergie",
+    "u′": "zweiter Vektor", "k′": "Anzahl positiver Eigenwerte nach dem Koordinatenwechsel",
+    "◌̂": "als Operator"
   }
   </script>
 </head>
@@ -91,7 +102,8 @@
   <main>
     <article class="thema">
       <header>
-        <h1>Spektralsatz und Hauptachsentransformation</h1>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><ellipse class="g sg" cx="120" cy="66" rx="84" ry="32" transform="rotate(-24 120 66)"/><path class="a k" d="M120 66L196.7 31.8M192.7 37.6L196.7 31.8L189.8 31"/><path class="b k" d="M120 66L107 36.8M112.7 40.8L107 36.8L106.1 43.7"/><path class="g n" d="M129.1 61.9L125 52.8L115.9 56.9"/><text class="fa" x="206" y="48" font-size="15">λ₁</text><text class="fb" x="98" y="24" font-size="15">λ₂</text></svg>
+        <h1>Spektralsatz und Hauptachsen&shy;transformation</h1>
         <p class="untertitel">Jede symmetrische Matrix hat senkrechte
           Eigenrichtungen und reelle Eigenwerte. Deshalb hat jeder starre
           Körper drei Hauptachsen, jedes System gekoppelter Pendel
@@ -103,6 +115,24 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Ein Rad ist so ausgewuchtet, dass sein
+              Schwerpunkt genau auf der Achse sitzt. In Ruhe bleibt es in
+              jeder Stellung stehen. Kann es bei schneller Fahrt trotzdem an
+              den Lagern rütteln?</p>
+            <div class="wahl">
+              <button>Nein, es ist ja im Gleichgewicht</button>
+              <button>Nur wenn die Straße uneben ist</button>
+              <button data-richtig>Ja, sogar kräftig</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Sitzt innen links und außen rechts je ein kleines Gewicht,
+              hält sich das Rad in Ruhe die Waage und taumelt beim Drehen
+              trotzdem. Deshalb prüft die Werkstatt Räder im Lauf. Es kommt
+              darauf an, ob die Drehachse zu den Achsen gehört, um die es
+              hier geht.</p>
+          </div>
+
           <p>Nimm eine Kartoffel, steck eine Stricknadel durch ihren Schwerpunkt
             und lass sie um die Nadel kreiseln. Fast immer schlägt die Nadel in deiner Hand
             hin und her. Trotzdem gibt es für jede Kartoffel, so krumm sie
@@ -111,14 +141,16 @@
             gibt, folgt nicht aus der Mechanik allein. Es ist ein Satz der
             linearen Algebra, der <strong>Spektralsatz</strong>.</p>
 
-          <h2 id="tensor">Wann Drehimpuls und Drehachse zusammenfallen</h2>
+          <h2 id="tensor">Wann rüttelt eine Drehachse nicht?</h2>
 
           <p>Bei einer Drehung um eine feste Achse hängt der Drehimpuls
             linear von der Winkelgeschwindigkeit ab, aber er zeigt nicht
             unbedingt in dieselbe Richtung. Abb. 1 zeigt den einfachsten Fall:
             eine Hantel, schief auf eine senkrechte Achse gesteckt. Die beiden
             Kugeln laufen auf Kreisen, ihr Drehimpuls steht senkrecht auf der
-            Stange und damit schräg zur Achse. Weil er sich mit der Hantel
+            Stange und damit schräg zur Achse.</p>
+
+          <p>Weil er sich mit der Hantel
             mitdreht, muss das Lager ständig ein Drehmoment aufbringen. Der
             Zusammenhang ist eine
             $3 \times 3$-Matrix, der <strong>Trägheitstensor</strong>.
@@ -166,7 +198,7 @@
             </div>
           </div>
 
-          <h2 id="symmetrisch">Warum Symmetrie senkrechte Achsen erzwingt</h2>
+          <h2 id="symmetrisch">Warum stehen die Achsen immer senkrecht?</h2>
 
           <p>Der Trägheitstensor hat eine besondere Eigenschaft: Er ist
             <strong>symmetrisch</strong>. Der Eintrag in Zeile 1, Spalte 2
@@ -180,7 +212,9 @@
             Skalarprodukt $\langle Av, w \rangle$ kannst du auf zwei Arten
             ausrechnen: links gestreckt ergibt es $\lambda$ mal
             $\langle v, w \rangle$, rechts gestreckt $\mu$ mal
-            $\langle v, w \rangle$. Zwei verschiedene Zahlen mal derselben
+            $\langle v, w \rangle$.</p>
+
+          <p>Zwei verschiedene Zahlen mal derselben
             Größe geben nur dann dasselbe, wenn diese Größe null ist. Also
             stehen $v$ und $w$ senkrecht. Der Spektralsatz sagt mehr: Es gibt
             immer so viele senkrechte Eigenrichtungen, wie der Raum
@@ -199,9 +233,9 @@
             </div>
           </div>
 
-          <h2 id="ellipse">Die schiefe Ellipse gerade rücken</h2>
+          <h2 id="ellipse">Wie rückt man eine schiefe Ellipse gerade?</h2>
 
-          <p>Symmetrische Matrizen tauchen auf, wo eine Energie
+          <p data-symbole='{"x": "Auslenkung in x-Richtung", "y": "Auslenkung in y-Richtung"}'>Symmetrische Matrizen tauchen auf, wo eine Energie
             quadratisch von mehreren Größen abhängt. Eine Kugel, die in einer
             schiefen Mulde liegt, hat die potentielle Energie
             $V = \tfrac12 (k_{11} x^2 + 2k_{12}\,xy + k_{22} y^2)$. Die
@@ -224,7 +258,7 @@
             <figcaption>Die Kurve $x^{\mathsf T} A\,x = 1$ (blau) zur Matrix
               mit den Einträgen $a$, $b$ (zweimal) und $c$. Gestrichelt die
               Eigenrichtungen, die immer senkrecht stehen, rot die Halbachsen
-              der Länge $1/\sqrt{\lambda}$ (für positive Eigenwerte). Schiebe $b$ über null: Die
+              der Länge $1/\sqrt{\lambda}$ (für positive Eigenwerte). Schiebe $b$ unter null: Die
               Ellipse kippt zur anderen Seite. Wird $b^2$ größer als $ac$,
               ist ein Eigenwert negativ, und aus der Ellipse wird eine
               Hyperbel.</figcaption>
@@ -247,7 +281,7 @@
             </div>
           </div>
 
-          <h2 id="quanten">Messwerte sind Eigenwerte</h2>
+          <h2 id="quanten">Was hat das mit Messwerten zu tun?</h2>
 
           <p>In komplexen Räumen spielt die <strong>hermitesche</strong>
             Matrix die Rolle der symmetrischen: Spiegelt man sie an der
@@ -257,7 +291,9 @@
             <a href="skalarprodukte.html#komplex">Skalarprodukts</a>
             senkrecht stehen, und mit reellen Eigenwerten. Das ist der Grund,
             warum die Quantenmechanik jede Messgröße durch einen hermiteschen
-            Operator beschreibt. Die möglichen Messwerte sind seine
+            Operator beschreibt.</p>
+
+          <p>Die möglichen Messwerte sind seine
             Eigenwerte, und die sind reell, wie es ein Zeigerausschlag sein
             muss. Zustände mit verschiedenen Messwerten stehen senkrecht, und
             das heißt physikalisch: Eine Messung kann sie mit Sicherheit
@@ -278,7 +314,7 @@
             </div>
           </div>
 
-          <h2 id="grenzen">Wo der Satz aufhört</h2>
+          <h2 id="grenzen">Wo hört der Satz auf?</h2>
 
           <p>Ohne Symmetrie gibt es keine Garantie. Die Matrix eines
             gedämpften Oszillators ist nicht symmetrisch; ihre
@@ -286,10 +322,12 @@
             <a href="jordan.html">aperiodischen Grenzfall</a> sogar ganz
             zusammenfallen. Es gibt aber eine größere Klasse, für die der Satz
             noch gilt: die <strong>normalen</strong> Matrizen, zu denen auch
-            Drehungen gehören. Bei ihnen braucht man allerdings komplexe
+            Drehungen gehören.</p>
+
+          <p>Bei ihnen braucht man allerdings komplexe
             Zahlen, denn eine Drehung der Ebene lässt keine reelle Richtung
             fest. In unendlich vielen Dimensionen, etwa für den Ort eines
-            Teilchens, wird aus den Eigenvektoren ein kontinuierliches
+            Teilchens, wird aus den einzelnen Eigenwerten ein kontinuierliches
             Spektrum. Das ist Stoff der Funktionalanalysis.</p>
 
           <div class="alltag">
@@ -323,19 +361,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Eine Hantel steckt schief auf einer Achse und dreht sich mit gleichbleibender Drehzahl. Müssen die Lager trotzdem ständig etwas leisten?</summary>
-              <p>Ja. Die Drehachse ist hier kein Eigenvektor des Trägheitstensors, deshalb zeigt der Drehimpuls schräg zur Achse. Er läuft mit der Hantel um die Achse herum und ändert dabei ständig seine Richtung. Dafür braucht es ein Drehmoment, und das bringen die Lager auf. Läge die Achse in einer Hauptachse, liefe die Hantel ganz ruhig.</p>
-            </details>
-            <details class="frage">
-              <summary>Zwei Zustände eines Atoms gehören zu verschiedenen Messwerten derselben Messgröße. Kann eine ideale Messung dieser Größe sie trotzdem manchmal verwechseln?</summary>
-              <p>Nein. Messgrößen werden durch hermitesche Matrizen beschrieben, und deren Eigenvektoren zu verschiedenen Eigenwerten stehen senkrecht aufeinander. Senkrecht heißt physikalisch: Eine Messung unterscheidet die beiden Zustände mit Sicherheit.</p>
-            </details>
-            <details class="frage">
-              <summary>Um eine Gleichgewichtslage herum sind die Linien gleicher potentieller Energie Hyperbeln und keine Ellipsen. Bleibt eine Kugel dort liegen, wenn man sie leicht anstößt?</summary>
-              <p>Nein. Hyperbeln bedeuten, dass ein Eigenwert der Energiematrix negativ ist. Der Boden ist dann ein Sattel: In einer Hauptrichtung geht es bergauf, in der anderen bergab, und in diese Richtung rollt die Kugel heraus. Stabil wäre die Lage nur, wenn beide Eigenwerte positiv sind.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Eine Hantel steckt schief auf einer Achse und dreht sich mit gleichbleibender Drehzahl. Müssen die Lager trotzdem ständig Kräfte auf die Achse ausüben?</p>
+              <div class="wahl">
+                <button>Nein, die Drehzahl bleibt ja gleich</button>
+                <button data-richtig>Ja, der Drehimpuls ändert ständig seine Richtung</button>
+                <button>Nur beim Anlaufen und Abbremsen</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die Drehachse ist hier kein Eigenvektor des Trägheitstensors, deshalb zeigt der Drehimpuls schräg zur Achse. Er läuft mit der Hantel um die Achse herum und ändert dabei ständig seine Richtung. Dafür braucht es ein Drehmoment, und das bringen die Lager auf. Läge die Achse in einer Hauptachse, liefe die Hantel ganz ruhig.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Zwei Zustände eines Atoms gehören zu verschiedenen Messwerten derselben Messgröße. Kann eine ideale Messung dieser Größe sie trotzdem manchmal verwechseln?</p>
+              <div class="wahl">
+                <button>Ja, wenn die Messwerte nah beieinander liegen</button>
+                <button>Ja, in der Hälfte der Fälle</button>
+                <button data-richtig>Nein, sie lassen sich immer unterscheiden</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Messgrößen werden durch hermitesche Matrizen beschrieben, und deren Eigenvektoren zu verschiedenen Eigenwerten stehen senkrecht aufeinander. Senkrecht heißt physikalisch: Eine Messung unterscheidet die beiden Zustände mit Sicherheit.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Um eine Gleichgewichtslage herum sind die Linien gleicher potentieller Energie Hyperbeln und keine Ellipsen. Bleibt eine Kugel dort liegen, wenn man sie leicht anstößt?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, in einer Richtung geht es bergab</button>
+                <button>Ja, sie rollt auf einer Hyperbel zurück</button>
+                <button>Ja, wenn der Stoß klein genug ist</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Hyperbeln bedeuten, dass ein Eigenwert der Energiematrix negativ ist. Der Boden ist dann ein Sattel: In einer Hauptrichtung geht es bergauf, in der anderen bergab, und in diese Richtung rollt die Kugel heraus. Stabil wäre die Lage nur, wenn beide Eigenwerte positiv sind.</p>
+            </div>
           </div>
         </section>
 
@@ -353,7 +406,7 @@
 
           <div class="merkkasten">
             <span class="titel">Satz und Definition</span>
-            <p>Zu jeder linearen Abbildung $F \colon V \to V$ gibt es genau eine
+            <p data-symbole='{"λ": "beliebige Zahl aus K", "A": "Matrix von F bezüglich einer Orthonormalbasis"}'>Zu jeder linearen Abbildung $F \colon V \to V$ gibt es genau eine
               lineare Abbildung $F^\dagger \colon V \to V$, die
               <strong>adjungierte Abbildung</strong>, mit
               $$ \langle F v, w \rangle = \langle v, F^\dagger w \rangle \qquad \text{für alle } v, w \in V . $$
@@ -380,7 +433,7 @@
 
           <div class="alltag">
             <span class="titel">In der Physik: Operatoren und ihre Adjungierten</span>
-            <p>In der Dirac-Schreibweise lautet die Definition
+            <p data-symbole='{"A": "Operator (nicht unbedingt selbstadjungiert)"}'>In der Dirac-Schreibweise lautet die Definition
               $\langle \varphi | A \psi \rangle = \langle A^\dagger \varphi | \psi \rangle$.
               Beim harmonischen Oszillator sind Erzeuger und Vernichter
               zueinander adjungiert, aber nicht selbstadjungiert; erst ihre
@@ -494,8 +547,8 @@
 
           <div class="alltag">
             <span class="titel">In der Physik: Normalschwingungen</span>
-            <p>Kleine Schwingungen um ein Gleichgewicht gehorchen
-              $M\ddot x = -Kx$ mit symmetrischer Massenmatrix $M$ und
+            <p data-symbole='{"K": "Federmatrix", "x": "Vektor der Auslenkungen", "y": "Vektor der Auslenkungen"}'>Kleine Schwingungen um ein Gleichgewicht gehorchen
+              $M\ddot x = -Kx$ mit symmetrischer, positiv definiter Massenmatrix $M$ und
               symmetrischer Federmatrix $K$. Mit dem Skalarprodukt
               $\langle x, y \rangle_M = x^{\mathsf T} M y$ ist $M^{-1}K$
               selbstadjungiert; der Spektralsatz liefert $n$ Eigenvektoren,
@@ -530,11 +583,11 @@
             Zerlegung in der Ebene.</p>
 
           <figure class="abbildung">
-            <svg class="abb" viewBox="0 0 460 280" role="img" aria-label="Zwei senkrechte gestrichelte Eigenrichtungen durch den Ursprung. Ein schwarzer Pfeil x wird auf beide projiziert. Auf der ersten Richtung wird der Anteil verdoppelt, auf der zweiten halbiert; der rote Pfeil A x ist die Summe der gestreckten Anteile.">
+            <svg class="abb" viewBox="0 0 460 280" role="img" aria-label="Zwei senkrechte gestrichelte Eigenrichtungen durch den Ursprung. Ein Pfeil x wird auf beide projiziert. Auf der ersten Richtung wird der Anteil verdoppelt, auf der zweiten halbiert; der rote Pfeil A x ist die Summe der gestreckten Anteile.">
 <defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2-blau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2-kupfer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
 <line class="hilfslinie" x1="133.6" y1="256" x2="370.1" y2="119.5"/>
 <line class="hilfslinie" x1="187.5" y1="265.3" x2="75.5" y2="71.3"/>
-<text class="klein" x="371" y="137.2" text-anchor="end">λ₁ = 2</text>
+<text class="klein" x="376" y="122" text-anchor="start">λ₁ = 2</text>
 <text class="klein" x="71.3" y="78.4" text-anchor="end">λ₂ = ½</text>
 <line class="hilfslinie" x1="186.7" y1="96" x2="242.7" y2="193"/>
 <line class="hilfslinie" x1="186.7" y1="96" x2="114" y2="138"/>
@@ -553,11 +606,11 @@
 <text class="halo" x="178.7" y="92" text-anchor="end">x</text>
 <text class="kupfer halo" x="295.5" y="100.5" text-anchor="start">Ax</text>
 <circle class="punkt" cx="170" cy="235" r="3"/>
-<text class="klein" x="174" y="251" text-anchor="start">0</text>
+<text class="klein" x="166" y="260" text-anchor="middle">0</text>
 </svg>
 <figcaption>Abb. 2: Spektralzerlegung in der Ebene mit
               $\lambda_1 = 2$ und $\lambda_2 = \tfrac12$. Der Vektor $x$
-              (schwarz) wird auf die beiden senkrechten Eigenrichtungen
+              wird auf die beiden senkrechten Eigenrichtungen
               projiziert (gestrichelt). $A$ verdoppelt den einen Anteil und
               halbiert den anderen; die Summe ist $Ax$ (rot).</figcaption>
           </figure>
@@ -616,9 +669,9 @@
 
           <h2 id="hauptachsen">Quadratische Formen und Hauptachsen</h2>
 
-          <p>Eine <strong>quadratische Form</strong> auf $\mathbb R^n$ ist
+          <p data-symbole='{"x_i": "i-te Komponente von x", "x_j": "j-te Komponente von x"}'>Eine <strong>quadratische Form</strong> auf $\mathbb R^n$ ist
             $q(x) = x^{\mathsf T} A\,x = \sum_{i,j} a_{ij} x_i x_j$ mit
-            symmetrischem $A$ (einen unsymmetrischen Anteil kann man immer
+            symmetrischem $A$ (einen antisymmetrischen Anteil kann man immer
             weglassen, er hebt sich in der Summe weg).</p>
 
           <div class="merkkasten">
@@ -638,7 +691,7 @@
             </ul>
           </div>
 
-          <p>Für $A = \begin{pmatrix} a & b \\ b & c \end{pmatrix}$ ist der
+          <p data-symbole='{"x": "erste Koordinate", "c": "Matrixeintrag"}'>Für $A = \begin{pmatrix} a & b \\ b & c \end{pmatrix}$ ist der
             Drehwinkel der Hauptachsen gegen die $x$-Achse gegeben durch
             $\tan 2\theta = 2b/(a - c)$ (bei $a = c$ ist $\theta = \pm 45°$, je nach Vorzeichen von $b$).</p>
 
@@ -657,7 +710,7 @@
             </ol>
           </div>
 
-          <p>Teil i) ist mit der Hauptachsenform klar, denn
+          <p data-symbole='{"y_i": "i-te Hauptachsen-Koordinate"}'>Teil i) ist mit der Hauptachsenform klar, denn
             $\sum \lambda_i y_i^2 \gt 0$ für alle $y \ne 0$ heißt
             $\lambda_i \gt 0$. Bei ii) folgt die eine Richtung genauso: Ist $A$
             positiv definit, so auch die linke obere $k \times k$-Teilmatrix
@@ -697,9 +750,10 @@
 
           <div class="alltag">
             <span class="titel">In der Physik: die Signatur der Raumzeit</span>
-            <p>Die Minkowski-Form $c^2t^2 - x^2 - y^2 - z^2$ hat die Signatur
+            <p data-symbole='{"c": "Lichtgeschwindigkeit", "t": "Zeit", "x": "Ortskoordinate", "y": "Ortskoordinate"}'>Die Minkowski-Form $c^2t^2 - x^2 - y^2 - z^2$ hat die Signatur
               ein Plus, drei Minus. Kein Wechsel des Bezugssystems kann das
-              ändern; deshalb ist die Unterscheidung zwischen zeitartig und
+              ändern. Lorentz-Transformationen erhalten sogar den Wert der Form;
+              deshalb ist die Unterscheidung zwischen zeitartig und
               raumartig absolut
               (<a href="../relativitaet/vierervektoren.html#skalarprodukt">invariantes Skalarprodukt</a>).</p>
           </div>
@@ -774,7 +828,7 @@
 
         <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
 
-          <div class="beispiel" data-symbole='{"l": "Pendellänge", "m": "Masse eines Pendelkörpers", "D": "Federkonstante der Koppelfeder", "g": "Fallbeschleunigung", "x_1": "Auslenkung des ersten Pendels", "x_2": "Auslenkung des zweiten Pendels", "x": "Vektor der Auslenkungen", "K": "Matrix der Rückstellkräfte pro Masse", "λ_1": "erster Eigenwert von K", "λ_2": "zweiter Eigenwert von K", "ω_1": "Kreisfrequenz der gleichphasigen Schwingung", "ω_2": "Kreisfrequenz der gegenphasigen Schwingung", "Δω": "Differenz der Kreisfrequenzen", "ω̄": "Mittelwert der Kreisfrequenzen", "t": "Zeit", "y": "Koordinaten längs der Normalschwingungen", "S": "orthogonale Matrix aus den Eigenvektoren", "T": "Schwingungsdauer"}'>
+          <div class="beispiel" data-symbole='{"l": "Pendellänge", "m": "Masse eines Pendelkörpers", "D": "Federkonstante der Koppelfeder", "g": "Fallbeschleunigung", "x_1": "Auslenkung des ersten Pendels", "x_2": "Auslenkung des zweiten Pendels", "x": "Auslenkung eines Pendels bzw. Vektor beider Auslenkungen", "K": "Matrix der Rückstellkräfte pro Masse", "λ_1": "erster Eigenwert von K", "λ_2": "zweiter Eigenwert von K", "ω_1": "Kreisfrequenz der gleichphasigen Schwingung", "ω_2": "Kreisfrequenz der gegenphasigen Schwingung", "Δω": "Differenz der Kreisfrequenzen", "ω̄": "Mittelwert der Kreisfrequenzen", "t": "Zeit", "y": "Koordinaten längs der Normalschwingungen", "S": "orthogonale Matrix aus den Eigenvektoren", "T": "Schwingungsdauer", "ω": "Kreisfrequenz (Δω: Differenz, mit Querstrich: Mittelwert der beiden Normalschwingungen)"}'>
             <h3>Beispiel 1: Zwei gekoppelte Pendel</h3>
             <p>Zwei gleiche Pendel der Länge $l = 0{,}80\,\mathrm m$ mit
               Pendelkörpern der Masse $m = 0{,}20\,\mathrm{kg}$ hängen
@@ -873,7 +927,7 @@
               Energieaustausch dauert lange.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"A": "symmetrische 3×3-Matrix", "v_1": "erster Basisvektor des Eigenraums zu 6", "v_2": "zweiter Basisvektor des Eigenraums zu 6", "v_3": "Eigenvektor zu 12", "w_2": "zweiter Vektor nach Abzug der Projektion", "e_1": "erster Vektor der Orthonormalbasis", "e_2": "zweiter Vektor der Orthonormalbasis", "e_3": "dritter Vektor der Orthonormalbasis", "S": "orthogonale Matrix mit den Spalten e₁, e₂, e₃", "P": "Projektion auf den Eigenraum zu 12", "E": "Einheitsmatrix", "t": "Variable des charakteristischen Polynoms"}'>
+          <div class="beispiel" data-symbole='{"A": "symmetrische 3×3-Matrix", "v_1": "erster Basisvektor des Eigenraums zu 6", "v_2": "zweiter Basisvektor des Eigenraums zu 6", "v_3": "Eigenvektor zu 12", "w_2": "zweiter Vektor nach Abzug der Projektion", "e_1": "erster Vektor der Orthonormalbasis", "e_2": "zweiter Vektor der Orthonormalbasis", "e_3": "dritter Vektor der Orthonormalbasis", "S": "orthogonale Matrix mit den Spalten e₁, e₂, e₃", "P": "Projektion auf den Eigenraum zu 12", "E": "Einheitsmatrix", "t": "Variable des charakteristischen Polynoms", "x_1": "erste Koordinate", "x_2": "zweite Koordinate", "x_3": "dritte Koordinate"}'>
             <h3>Beispiel 2: Orthogonal diagonalisieren mit doppeltem Eigenwert</h3>
             <p>Diagonalisiere die symmetrische Matrix
               $$ A = \begin{pmatrix} 7 & -2 & 1 \\ -2 & 10 & -2 \\ 1 & -2 & 7 \end{pmatrix} $$
@@ -919,7 +973,7 @@
               $\tfrac16$, $\tfrac16$, $\tfrac{1}{12}$ als Eigenwerte.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"m": "Masse jeder Kugel", "a": "Längeneinheit der Koordinaten", "r": "Ortsvektor einer Kugel", "I": "Trägheitstensor", "E": "Einheitsmatrix", "ω": "Winkelgeschwindigkeit", "L": "Drehimpuls", "φ": "Winkel zwischen Drehimpuls und Drehachse", "I_1": "kleinstes Hauptträgheitsmoment", "I_2": "mittleres Hauptträgheitsmoment", "I_3": "größtes Hauptträgheitsmoment"}'>
+          <div class="beispiel" data-symbole='{"m": "Masse jeder Kugel", "a": "Längeneinheit der Koordinaten", "r": "Ortsvektor einer Kugel", "I": "Trägheitstensor", "E": "Einheitsmatrix", "ω": "Winkelgeschwindigkeit", "L": "Drehimpuls", "φ": "Winkel zwischen Drehimpuls und Drehachse", "I_1": "kleinstes Hauptträgheitsmoment", "I_2": "mittleres Hauptträgheitsmoment", "I_3": "größtes Hauptträgheitsmoment", "x": "x-Achse", "y": "y-Achse"}'>
             <h3>Beispiel 3: Hauptachsen eines Dreiecks aus drei Kugeln</h3>
             <p>Drei kleine Kugeln der Masse $m = 0{,}10\,\mathrm{kg}$ sind
               durch leichte Stangen starr verbunden. Sie sitzen an den Orten
@@ -972,7 +1026,7 @@
             die konjugiert Transponierte. Rechne bei physikalischen Aufgaben
             mit den angegebenen Zahlen und kleinen Auslenkungen.</p>
 
-          <div class="aufgabe" data-symbole='{"H": "hermitesche 2×2-Matrix", "v_1": "Eigenvektor zum Eigenwert 1", "v_2": "Eigenvektor zum Eigenwert 4", "σ_y": "Pauli-Matrix"}'>
+          <div class="aufgabe" data-symbole='{"H": "hermitesche 2×2-Matrix", "v_1": "Eigenvektor zum Eigenwert 1", "v_2": "Eigenvektor zum Eigenwert 4", "σ_y": "Pauli-Matrix", "x": "erste Komponente", "y": "zweite Komponente"}'>
             <h3>Aufgabe 1
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
@@ -988,6 +1042,10 @@
                 $H = \begin{pmatrix} 2 & 1 - \mathrm i \\ 1 + \mathrm i & 3 \end{pmatrix}$
                 und zeige, dass die Eigenvektoren senkrecht stehen.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>kleinerer Eigenwert <span class="eingabe"><input data-wert="1"> <span class="einheit"></span></span></label>
+              <label>größerer Eigenwert <span class="eingabe"><input data-wert="4"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Hermitesch heißt $A^\dagger = A$, normal heißt $AA^\dagger = A^\dagger A$; beides prüfst du direkt. Unitär diagonalisierbar sind genau die normalen Matrizen. Für (b): Eigenwerte über Spur und Determinante. „Senkrecht“ ist im komplexen Skalarprodukt gemeint, du musst also einen Faktor konjugieren.</p>
@@ -1018,7 +1076,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"H": "Hamilton-Matrix des Ammoniakmoleküls", "E_0": "Energie eines Zustands ohne Tunneln", "A": "Tunnel-Kopplung (Energie)", "f": "Frequenz des Übergangs", "h": "Planck-Konstante", "c": "Lichtgeschwindigkeit", "λ": "Wellenlänge", "ΔE": "Energieabstand der beiden Niveaus", "t": "Zeit"}'>
+          <div class="aufgabe" data-symbole='{"H": "Hamilton-Matrix des Ammoniakmoleküls", "E_0": "Energie eines Zustands ohne Tunneln", "A": "Tunnel-Kopplung (Energie)", "f": "Frequenz des Übergangs", "h": "Planck-Konstante", "c": "Lichtgeschwindigkeit", "λ": "Wellenlänge", "ΔE": "Energieabstand der beiden Niveaus", "E": "Energie (in ΔE: Abstand der beiden Niveaus); im Produkt E₀E die Einheitsmatrix", "t": "Zeit"}'>
             <h3>Aufgabe 2
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
@@ -1035,6 +1093,11 @@
               <li>Ein Molekül startet im Zustand „oben“. Nach welcher Zeit ist
                 es mit Sicherheit „unten“?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Aufspaltung <span class="eingabe"><input data-wert="4.94" data-einheit="· 10⁻⁵ eV"> <span class="einheit">· 10⁻⁵ eV</span></span></label>
+              <label>Wellenlänge <span class="eingabe"><input data-wert="1.26" data-einheit="cm"> <span class="einheit">cm</span></span></label>
+              <label>Zeit <span class="eingabe"><input data-wert="20.9" data-einheit="ps"> <span class="einheit">ps</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Ziehe $E_0 E$ ab, das verschiebt nur alle Eigenwerte um $E_0$. Für (b): Der Energieabstand der beiden Niveaus ist $\Delta E = hf$; überlege, wie er mit $A$ zusammenhängt, und nimm $\lambda = c/f$. Für (c): Zerlege „oben“ in die beiden Eigenvektoren. Jeder Anteil bekommt seinen eigenen Phasenfaktor $\mathrm e^{-\mathrm iEt/\hbar}$; gesucht ist der erste Zeitpunkt, an dem die Summe senkrecht auf „oben“ steht.</p>
@@ -1078,6 +1141,13 @@
               <li>Wie sieht die Linie $V = 0{,}020\,\mathrm J$ aus? Gib die
                 Halbachsen an.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Winkel <span class="eingabe"><input data-wert="30" data-einheit="°"> <span class="einheit">°</span></span></label>
+              <label>kleinere Kreisfrequenz <span class="eingabe"><input data-wert="2.8284" data-einheit="s⁻¹"> <span class="einheit">s⁻¹</span></span></label>
+              <label>größere Kreisfrequenz <span class="eingabe"><input data-wert="5.6569" data-einheit="s⁻¹"> <span class="einheit">s⁻¹</span></span></label>
+              <label>lange Halbachse <span class="eingabe"><input data-wert="0.1" data-einheit="m"> <span class="einheit">m</span></span></label>
+              <label>kurze Halbachse <span class="eingabe"><input data-wert="0.05" data-einheit="m"> <span class="einheit">m</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Bestimme die Eigenvektoren von $K$, der Winkel $\theta$ folgt aus dem Verhältnis ihrer Komponenten. Für (b): Längs jeder Hauptachse schwingt der Körper wie an einer einzelnen Feder mit der Federkonstante $\lambda_i$. Für (c): In den Hauptachsenkoordinaten $u$, $w$ ist $V$ eine Summe von Quadraten; bringe $V = 0{,}020\,\mathrm J$ auf die Form einer Ellipsengleichung.</p>
@@ -1124,6 +1194,11 @@
               <li>Prüfe, dass die Eigenvektoren paarweise senkrecht
                 stehen.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>kleinste <span class="eingabe"><input data-wert="7.6537" data-einheit="s⁻¹"> <span class="einheit">s⁻¹</span></span></label>
+              <label>mittlere <span class="eingabe"><input data-wert="14.142" data-einheit="s⁻¹"> <span class="einheit">s⁻¹</span></span></label>
+              <label>größte <span class="eingabe"><input data-wert="18.478" data-einheit="s⁻¹"> <span class="einheit">s⁻¹</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Rechne mit der Zahlenmatrix ohne $D/m$ und multipliziere die Eigenwerte am Ende damit. Die Kette ist spiegelsymmetrisch zur mittleren Kugel: Versuche Eigenvektoren, die bei der Spiegelung gleich bleiben, wie $(1, s, 1)$, oder ihr Vorzeichen wechseln. Für (b): Weil $K$ schon durch die Masse geteilt ist, ist $\omega^2$ direkt ein Eigenwert.</p>
@@ -1156,7 +1231,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"H": "Hückel-Matrix des Dreirings", "M": "Matrix der Nachbarschaften", "B": "Spiegelung (Tausch der Atome 1 und 2)", "α": "Energie eines Elektrons an einem Atom", "β": "Kopplung zwischen Nachbaratomen (negativ)", "E": "Einheitsmatrix"}'>
+          <div class="aufgabe" data-symbole='{"H": "Hückel-Matrix des Dreirings", "M": "Matrix der Nachbarschaften", "B": "Spiegelung (Tausch der Atome 1 und 2)", "α": "Energie eines Elektrons an einem Atom", "β": "Kopplung zwischen Nachbaratomen (negativ)", "E": "Einheitsmatrix", "x_1": "erste Komponente", "x_2": "zweite Komponente", "x_3": "dritte Komponente"}'>
             <h3>Aufgabe 5
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -1173,6 +1248,9 @@
               <li>Finde eine gemeinsame Orthonormalbasis aus Eigenvektoren von
                 $H$ und $B$. Warum legt $H$ allein keine Basis fest?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Energie <span class="eingabe"><input data-wert="7.5" data-einheit="eV"> <span class="einheit">eV</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): $M$ ist die Matrix aus lauter Einsen minus $E$, und die Einsen-Matrix hat Rang $1$. Die Eigenwerte von $H$ folgen dann aus denen von $M$; achte auf das Vorzeichen von $\beta$, wenn du entscheidest, welches Niveau unten liegt. Für (c): Bei einem mehrfachen Eigenwert von $H$ ist jede Basis des Eigenraums erlaubt. Wähle darin Eigenvektoren von $B$.</p>
@@ -1206,7 +1284,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"K": "Matrix der Rückstellkräfte pro Masse", "D": "Federkonstante", "m": "Masse", "x": "Versuchsvektor", "R": "Rayleigh-Quotient", "ω_1": "tiefste Eigenkreisfrequenz", "λ_1": "kleinster Eigenwert", "c_i": "Koordinate in der Eigenbasis", "ε": "kleine Abweichung"}'>
+          <div class="aufgabe" data-symbole='{"K": "Matrix der Rückstellkräfte pro Masse", "D": "Federkonstante", "m": "Masse", "x": "Versuchsvektor", "R": "Rayleigh-Quotient", "ω_1": "tiefste Eigenkreisfrequenz", "λ_1": "kleinster Eigenwert", "c_i": "Koordinate in der Eigenbasis", "ε": "kleine Abweichung", "ω": "Kreisfrequenz"}'>
             <h3>Aufgabe 6
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -1221,6 +1299,10 @@
               <li>Warum ist die zweite Schätzung so gut, obwohl $(2, 3, 2)$
                 deutlich vom Eigenvektor abweicht?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>erste Schätzung <span class="eingabe"><input data-wert="8.16" data-einheit="s⁻¹"> <span class="einheit">s⁻¹</span></span></label>
+              <label>bessere Schätzung <span class="eingabe"><input data-wert="7.67" data-einheit="s⁻¹" data-toleranz="0.003"> <span class="einheit">s⁻¹</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Entwickle $x = \sum c_i v_i$ in der Orthonormalbasis aus Eigenvektoren von $K$; dann werden Zähler und Nenner zu Summen über $c_i^2$. Für (b): Den genauen Wert hast du aus Aufgabe 4. Für (c): Setze $x$ als Eigenvektor plus kleine Abweichung $\varepsilon$ an und prüfe, in welcher Ordnung von $\varepsilon$ sich $R$ ändert.</p>
@@ -1241,7 +1323,7 @@
                   die Schätzungen liegen $6{,}7\,\%$ und $0{,}2\,\%$ darüber.</li>
                 <li>$(2, 3, 2)/2 = (1;\ 1{,}5;\ 1)$ weicht in der Mitte um
                   $6\,\%$ vom Eigenvektor $(1;\ 1{,}414;\ 1)$ ab. Schreibt man
-                  $x = e_1 + \varepsilon u$ mit $u \perp e_1$, so ist
+                  $x = e_1 + \varepsilon u$ mit einem Einheitsvektor $u \perp e_1$, so ist
                   $R(x) = (\lambda_1 + \varepsilon^2 u^{\mathsf T}Ku)/(1 + \varepsilon^2)$
                   (ohne Terme erster Ordnung, weil $Ke_1 \perp u$). Der Fehler
                   ist quadratisch in $\varepsilon$, für $\omega$ halbiert er

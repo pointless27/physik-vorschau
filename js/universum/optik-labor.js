@@ -250,6 +250,9 @@
     }
     buehne.classList.add("uni-bereit");
     var grob = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    /* Nur Finger, keine Maus: eigene Bedienhinweise ohne Maustasten und
+       Tastatur (Testbericht Nr. 13, 2026-12-24; passend zu .nur-finger im CSS) */
+    var nurFinger = !!window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
     var dpr = Math.min(window.devicePixelRatio || 1, grob ? 1.75 : 2);
     renderer.setPixelRatio(dpr);
     renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -1875,7 +1878,7 @@
     function hudNeu() {
       var A = aufbauDaten();
       hudTitel.textContent = A ? A.titel : (Z.aufbau.bauteile.length ? "Eigener Aufbau" : "Leerer Tisch");
-      hudText.textContent = A ? A.text : "Wähl links ein Bauteil und klick auf den Tisch, um es aufzustellen.";
+      hudText.textContent = A ? A.text : nurFinger ? "Tipp in der Leiste ein Bauteil an und dann auf den Tisch, um es aufzustellen." : "Wähl in der Leiste ein Bauteil und klick auf den Tisch, um es aufzustellen.";
       hudKopf.textContent = Z.modus === "entdecken" ? "OPTIK-LABOR · ENTDECKEN" : "OPTIK-LABOR · LABOR";
       hud.classList.remove("olab-hud-offen");
       zielNeu();
@@ -1949,7 +1952,8 @@
         g.visible = false;
         geist = g;
         szene.add(g);
-        zeigeHinweis("Klick auf den Tisch, um " + (typ === "koppler" ? "die Glasfaser" : K.name) + " aufzustellen. Mit gedrückter Umschalttaste mehrere. Esc bricht ab.");
+        zeigeHinweis((nurFinger ? "Tipp" : "Klick") + " auf den Tisch, um " + (typ === "koppler" ? "die Glasfaser" : K.name) + " aufzustellen. " +
+          (nurFinger ? "Tippst du das Bauteil in der Leiste noch einmal an, brichst du ab." : "Mit gedrückter Umschalttaste mehrere. Esc bricht ab."));
         cv.style.cursor = "copy";
       } else {
         zeigeHinweis("");
@@ -2533,14 +2537,20 @@
       var c = Z.auswahl ? bauteil(Z.auswahl) : null;
       if (!c) {
         var t0 = tafel("BAUTEIL");
-        t0.appendChild(el("p", "olab-leer", "Klick ein Bauteil auf dem Tisch an, um es einzustellen, oder einen Strahl, um ihn zu vermessen."));
+        t0.appendChild(el("p", "olab-leer", (nurFinger ? "Tipp" : "Klick") + " ein Bauteil auf dem Tisch an, um es einzustellen, oder einen Strahl, um ihn zu vermessen."));
         var hilfe = el("ul", "olab-hilfe");
-        ["Links ein Bauteil wählen, dann auf den Tisch klicken.",
+        (nurFinger ? [
+          "In der Leiste ein Bauteil antippen, dann auf den Tisch tippen.",
+          "Bauteil ziehen: verschieben (rastet am Strahl ein).",
+          "Kugel am Auswahlring ziehen: drehen. Feiner geht es mit den Knöpfen unter „Lage und Justage“.",
+          "Mit einem Finger über die leere Fläche: Ansicht drehen. Zwei Finger: zoomen und verschieben.",
+          "Löschen und Verdoppeln: Bauteil antippen, dann die Knöpfe dieser Tafel. Der Pfeil ↶ über dem Tisch macht rückgängig."
+        ] : ["In der Leiste ein Bauteil wählen, dann auf den Tisch klicken.",
           "Bauteil ziehen: verschieben (rastet am Strahl ein). Umschalt: frei.",
           "Kugel am Auswahlring ziehen: drehen. Q/E: 15°, mit Umschalt 1°, mit Alt 0,1°.",
           "Leere Fläche ziehen: Ansicht drehen; rechte Maustaste: verschieben; Rad: zoomen.",
           "Löschen: Mülleimer neben dem Bauteil oder Entf. Strg+D verdoppelt, Strg+Z macht rückgängig, T wechselt zur Draufsicht."
-        ].forEach(function (s) { hilfe.appendChild(el("li", "", s)); });
+        ]).forEach(function (s) { hilfe.appendChild(el("li", "", s)); });
         t0.appendChild(hilfe);
         var A = aufbauDaten();
         if (A && A.tipp) { var tp = el("p", "olab-probier", A.tipp); t0.appendChild(tp); }
@@ -2842,7 +2852,7 @@
     function seiteStrahl() {
       var t = tafel("STRAHL");
       if (Z.strahl === null || !Z.erg || !Z.erg.segmente[Z.strahl]) {
-        t.appendChild(el("p", "olab-leer", "Klick auf einen Strahl im Bild. Hier steht dann, wie stark, wie dick und wie polarisiert er ist, wo seine Taille liegt und welchen Weg er genommen hat."));
+        t.appendChild(el("p", "olab-leer", (nurFinger ? "Tipp" : "Klick") + " auf einen Strahl im Bild. Hier steht dann, wie stark, wie dick und wie polarisiert er ist, wo seine Taille liegt und welchen Weg er genommen hat."));
         return;
       }
       var seg = Z.erg.segmente[Z.strahl], I = O.segmentInfo(seg), s = seg.s;

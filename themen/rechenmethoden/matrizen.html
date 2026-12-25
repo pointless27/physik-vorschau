@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Matrizen und Determinanten">
+  <meta property="og:description" content="Matrizen anschaulich: Rechnen mit Matrizen, Matrizen als Abbildungen, Determinante als Flächenfaktor, inverse Matrix, Drehungen und Spiegelungen, mit Abbildungen, Beispielen und Aufgaben.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Matrizen und Determinanten</title>
   <meta name="description" content="Matrizen anschaulich: Rechnen mit Matrizen, Matrizen als Abbildungen, Determinante als Flächenfaktor, inverse Matrix, Drehungen und Spiegelungen, mit Abbildungen, Beispielen und Aufgaben.">
@@ -20,6 +27,7 @@
   <script src="../../js/modelle/matrizen.js"></script>
   <script type="application/json" id="symbole">
   {
+    "◌̂": "Einheitsvektor",
     "M": "Matrix M (in den Beispielen: Abbildungsmatrix)",
     "M_ij": "Element von M in Zeile i und Spalte j",
     "M_11": "Element von M in Zeile 1, Spalte 1",
@@ -36,6 +44,7 @@
     "A": "Matrix A",
     "B": "Matrix B",
     "C": "Matrix C = AB",
+    "C_12": "Element von C in Zeile 1, Spalte 2",
     "a_ik": "Element von A in Zeile i und Spalte k",
     "b_kj": "Element von B in Zeile k und Spalte j",
     "A_ij": "Streichmatrix: A ohne Zeile i und Spalte j",
@@ -69,6 +78,7 @@
     "x_2": "2. Komponente von x",
     "e_x": "Einheitsvektor in x-Richtung",
     "e_y": "Einheitsvektor in y-Richtung",
+    "e_z": "Einheitsvektor in z-Richtung",
     "e_j": "Einheitsvektor der Achse j",
     "i": "Zeilenindex",
     "j": "Spaltenindex",
@@ -93,7 +103,9 @@
     "c_α": "Abkürzung für cos α",
     "s_α": "Abkürzung für sin α",
     "c_β": "Abkürzung für cos β",
-    "s_β": "Abkürzung für sin β"
+    "s_β": "Abkürzung für sin β",
+    "x′": "Koordinate entlang der Rampe (gedrehtes System)",
+    "y′": "Koordinate senkrecht zur Rampe (gedrehtes System)"
   }
   </script>
 </head>
@@ -101,6 +113,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="g n" d="M18 105L86 105"/><path class="g n" d="M18 88L86 88"/><path class="g n" d="M18 71L86 71"/><path class="g n" d="M18 54L86 54"/><path class="g n" d="M18 37L86 37"/><path class="g n" d="M18 105L18 37"/><path class="g n" d="M35 105L35 37"/><path class="g n" d="M52 105L52 37"/><path class="g n" d="M69 105L69 37"/><path class="g n" d="M86 105L86 37"/><path class="a k" d="M18 105L35 105M29 108.6L35 105L29 101.4"/><path class="b k" d="M18 105L18 88M21.6 94L18 88L14.4 94"/><path class="t" d="M98 70L122 70M116 73.6L122 70L116 66.4"/><path class="g n" d="M138 112L206 96"/><path class="g n" d="M146 94L214 78"/><path class="g n" d="M154 76L222 60"/><path class="g n" d="M162 58L230 42"/><path class="g n" d="M170 40L238 24"/><path class="g n" d="M138 112L170 40"/><path class="g n" d="M155 108L187 36"/><path class="g n" d="M172 104L204 32"/><path class="g n" d="M189 100L221 28"/><path class="g n" d="M206 96L238 24"/><path class="a k" d="M138 112L155 108M150 112.9L155 108L148.3 105.9"/><path class="b k" d="M138 112L146 94M146.9 100.9L146 94L140.3 98"/></svg>
         <h1>Matrizen und Determinanten</h1>
         <p class="untertitel">Zahlentabellen, die Vektoren drehen, strecken und
           spiegeln: Rechnen mit Matrizen, die Determinante als Flächenfaktor
@@ -111,13 +124,30 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Ein Handyfoto hat zwölf Millionen
+              Bildpunkte. Du drehst es um 30 Grad. Wie viele Zahlen braucht
+              das Programm, um für jeden Punkt zu wissen, wohin er
+              wandert?</p>
+            <div class="wahl">
+              <button data-richtig>Vier</button>
+              <button>Einige tausend</button>
+              <button>24 Millionen</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Vier
+              Zahlen genügen, und jeder der zwölf Millionen Punkte wird mit
+              denselben vier Zahlen umgerechnet. Mit anderen vier Zahlen
+              streckt, kippt oder spiegelt man das Bild.</p>
+          </div>
+
           <p>Wenn du auf dem Handy ein Foto drehst oder schräg ziehst, muss
             das Programm für jeden der Millionen Bildpunkte ausrechnen, wohin
             er wandert. Dafür genügt eine kleine Tabelle aus vier Zahlen:
             eine <strong>Matrix</strong>. Mit ihr lässt sich jede Drehung,
             Streckung, Scherung oder Spiegelung der Ebene beschreiben. In der
             Physik ist es genauso: Ob du ein Koordinatensystem drehst, ein
-            Gleichungssystem löst oder einen Kreisel beschreibst: überall
+            Gleichungssystem löst oder einen Kreisel beschreibst, überall
             stehen Matrizen.</p>
 
           <p>Diese Seite zeigt dir, wie man mit Matrizen rechnet und was die
@@ -130,7 +160,6 @@
           <p>Eine Matrix ist eine rechteckige Anordnung von Zahlen in Zeilen
             und Spalten. Eine <strong>$n\times m$-Matrix</strong> hat $n$
             Zeilen und $m$ Spalten:</p>
-
           $$ M = \begin{pmatrix} M_{11} & M_{12} & \cdots & M_{1m} \\ M_{21} & M_{22} & \cdots & M_{2m} \\ \vdots & \vdots & \ddots & \vdots \\ M_{n1} & M_{n2} & \cdots & M_{nm} \end{pmatrix} $$
 
           <p>Die Zahlen $M_{ij}$ heißen <strong>Matrixelemente</strong>. Der
@@ -169,6 +198,7 @@
             </svg>
             <figcaption>Abb. 1: Eine $3\times 4$-Matrix hat 3 Zeilen und 4 Spalten. Das Element $M_{23}$ steht in der 2. Zeile (blau) und der 3. Spalte (rot): „Zeilen zuerst, Spalten später“.</figcaption>
           </figure>
+
           <p>Zwei Matrizen tauchen immer wieder auf. Die
             <strong>Nullmatrix</strong> enthält nur Nullen. Die
             <strong>Einheitsmatrix</strong> $\mathbf 1$ hat Einsen auf der
@@ -177,7 +207,6 @@
             Zeilen und Spalten, entsteht die <strong>transponierte</strong>
             Matrix $M^T$ mit $(M^T)_{ij} = M_{ji}$. Aus einer
             $2\times 3$-Matrix wird eine $3\times 2$-Matrix:</p>
-
           $$ \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}^T = \begin{pmatrix} 1 & 4 \\ 2 & 5 \\ 3 & 6 \end{pmatrix} $$
 
           <p>Eine quadratische Matrix mit $M^T = M$ heißt
@@ -193,7 +222,6 @@
           <p>Addieren und mit einer Zahl $\lambda$ multiplizieren geht, wie
             bei Vektoren, Element für Element. Addieren kann man nur Matrizen
             gleicher Größe:</p>
-
           $$ \begin{gathered} \begin{pmatrix} a & b \\ c & d \end{pmatrix} + \begin{pmatrix} e & f \\ g & h \end{pmatrix} = \begin{pmatrix} a + e & b + f \\ c + g & d + h \end{pmatrix} \\ \lambda \begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{pmatrix} \lambda a & \lambda b \\ \lambda c & \lambda d \end{pmatrix} \end{gathered} $$
 
           <p>Beim Multiplizieren zweier Matrizen gilt eine eigene Regel. Sie
@@ -201,10 +229,9 @@
             und Spalte $j$ des Produkts ist die $i$-te Zeile von $A$ mal die
             $j$-te Spalte von $B$, gerechnet wie ein Skalarprodukt:
             paarweise multiplizieren, dann addieren:</p>
-
           $$ (AB)_{ij} = \sum_{k=1}^{m} a_{ik}\,b_{kj} $$
 
-          <p>Damit das aufgeht, muss eine Zeile von $A$ genauso lang sein wie
+          <p data-symbole='{"n": "Anzahl der Spalten von B", "m": "Anzahl der Spalten von A = Anzahl der Zeilen von B"}'>Damit das aufgeht, muss eine Zeile von $A$ genauso lang sein wie
             eine Spalte von $B$: $A$ braucht so viele Spalten, wie $B$ Zeilen
             hat. Eine $r\times m$-Matrix mal eine $m\times n$-Matrix ergibt
             eine $r\times n$-Matrix. Übersichtlich wird das im
@@ -243,12 +270,12 @@
             </svg>
             <figcaption>Abb. 2: Das Produkt $C = AB$ im Falk-Schema. $B$ steht rechts oben, $A$ links unten. Jeder Eintrag von $C$ sitzt dort, wo sich seine Zeile von $A$ und seine Spalte von $B$ kreuzen, hier $C_{12} = 7$ aus der 1. Zeile (blau) und der 2. Spalte (rot).</figcaption>
           </figure>
+
           <p>Eine Überraschung: Die Reihenfolge zählt. Im Allgemeinen ist
             $AB \neq BA$. Matrizen sind <strong>nicht kommutativ</strong>:</p>
-
           $$ \begin{gathered} \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix} \\ \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 2 \end{pmatrix} \end{gathered} $$
 
-          <p>Klammern darfst du dagegen beliebig setzen,
+          <p data-symbole='{"C": "beliebige dritte Matrix"}'>Klammern darfst du dagegen beliebig setzen,
             $A(BC) = (AB)C$, und ausmultiplizieren auch,
             $A(B + C) = AB + AC$. Die Einheitsmatrix verhält sich wie die Zahl
             1: $\mathbf 1 A = A\,\mathbf 1 = A$.</p>
@@ -256,7 +283,6 @@
           <p>Der wichtigste Sonderfall ist <strong>Matrix mal Vektor</strong>.
             Den Vektor behandelt man als Matrix mit einer Spalte; heraus kommt
             wieder ein Vektor:</p>
-
           $$ \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} a_{11}x_1 + a_{12}x_2 \\ a_{21}x_1 + a_{22}x_2 \end{pmatrix} $$
 
           <p>Liest man das rückwärts, steht da ein lineares
@@ -270,7 +296,7 @@
             <li>Matrix mal Matrix ergibt eine Matrix,</li>
             <li>Matrix mal Vektor ergibt einen Vektor,</li>
             <li>Zeile mal Spalte ergibt eine Zahl (Skalarprodukt),</li>
-            <li>Spalte mal Zeile ergibt eine Matrix (das <em>dyadische
+            <li data-symbole='{"a_i": "i-te Komponente von a", "b_j": "j-te Komponente von b"}'>Spalte mal Zeile ergibt eine Matrix (das <em>dyadische
               Produkt</em> $\vec a\,\vec b^T$ mit den Elementen $a_i b_j$).</li>
           </ul>
 
@@ -293,15 +319,15 @@
             Vektor $\vec x$ hinein, hinten kommt der Vektor $M\vec x$ heraus.
             Solche <strong>linearen Abbildungen</strong> haben schöne
             Eigenschaften: Der Ursprung bleibt liegen, Geraden bleiben Geraden,
-            und ein gleichmäßiges Gitter bleibt ein gleichmäßiges Gitter. Es
-            wird nur gedreht, gestreckt, geschert oder gespiegelt. Die allgemeine
+            und ein gleichmäßiges Gitter bleibt ein gleichmäßiges Gitter
+            (außer die Matrix drückt alles auf eine Gerade oder einen Punkt
+            zusammen, siehe Determinante). Sonst wird nur gedreht, gestreckt, geschert oder gespiegelt. Die allgemeine
             Theorie dazu (Kern, Bild, Rang, Basiswechsel) steht auf der Seite
             <a href="../lineare-algebra/lineare-abbildungen.html">Lineare
             Abbildungen und Matrizen</a>.</p>
 
           <p>Der Schlüssel zum Verständnis: Multipliziert man $M$ mit einem
             Einheitsvektor, bleibt genau eine Spalte übrig.</p>
-
           $$ \begin{gathered} M\hat e_x = \begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} a \\ c \end{pmatrix} \\ M\hat e_y = \begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} 0 \\ 1 \end{pmatrix} = \begin{pmatrix} b \\ d \end{pmatrix} \end{gathered} $$
 
           <div class="merkkasten">
@@ -361,6 +387,7 @@
             </svg>
             <figcaption>Abb. 3: Die Matrix $M = \begin{pmatrix} 2 &amp; -1 \\ 1 &amp; 1 \end{pmatrix}$ schickt $\hat e_x$ nach $(2, 1)$ und $\hat e_y$ nach $(-1, 1)$, genau ihre beiden Spalten. Das Quadrat wird zum Parallelogramm, das F wird mit verzerrt.</figcaption>
           </figure>
+
           <p>Führt man zwei Abbildungen nacheinander aus, multipliziert man
             ihre Matrizen. Dabei wird von rechts nach links gelesen: In
             $AB\vec x$ wirkt zuerst $B$ auf $\vec x$, danach $A$. Jetzt ist
@@ -374,14 +401,15 @@
             <strong>Determinante</strong> $\det M$, geschrieben auch mit
             senkrechten Strichen. Für eine $2\times 2$-Matrix ist sie
             „Hauptdiagonale minus Nebendiagonale“:</p>
-
           $$ \det M = \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc $$
 
           <p>Was sie bedeutet, siehst du an Abb. 3: Das Einheitsquadrat mit
             der Fläche 1 wird zum Parallelogramm aus den beiden Spalten, und
             dessen Fläche ist gerade $|\det M|$. Dort $2\cdot 1 - (-1)\cdot 1
             = 3$. Weil das Gitter gleichmäßig verformt wird, wächst jede
-            Fläche um denselben Faktor. Die Determinante ist also der
+            Fläche um denselben Faktor.</p>
+
+          <p>Die Determinante ist also der
             <strong>Flächenfaktor</strong> der Abbildung. (Kennst du das
             Kreuzprodukt, erkennst du $ad - bc$ wieder: Es ist die Fläche des
             Parallelogramms aus den Spalten.) Ihr Vorzeichen verrät noch mehr
@@ -394,7 +422,8 @@
               wird seitenverkehrt.</li>
             <li>$\det M = 0$: Die beiden Spalten liegen auf einer gemeinsamen
               Geraden (gleich oder entgegengesetzt gerichtet, oder eine ist
-              null), die ganze Ebene wird auf diese Gerade gequetscht.</li>
+              null), die ganze Ebene wird auf diese Gerade gequetscht
+              (bei der Nullmatrix sogar auf einen Punkt).</li>
           </ul>
 
           <figure class="abbildung">
@@ -426,13 +455,13 @@
             </svg>
             <figcaption>Abb. 4: Was die Determinante anzeigt. Gestrichelt Quadrat und F vorher, getönt nachher. Links verdoppelt die Abbildung jede Fläche, in der Mitte spiegelt sie an der $y$-Achse, rechts sind die beiden Spalten parallel und alles landet auf einer Geraden.</figcaption>
           </figure>
+
           <p>Bei $3\times 3$-Matrizen ist die Determinante entsprechend der
             <strong>Volumenfaktor</strong>: der Rauminhalt des Spats, den die
             drei Spalten aufspannen. Sie ist das
             <a href="vektoren.html#spatprodukt">Spatprodukt</a> der Spalten.
             Ausrechnen kann man sie mit der <strong>Regel von Sarrus</strong>
             (Abb. 5):</p>
-
           $$ \begin{aligned} \det A &= a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} \\ &\quad - a_{31}a_{22}a_{13} - a_{32}a_{23}a_{11} - a_{33}a_{21}a_{12} \end{aligned} $$
 
           <figure class="abbildung">
@@ -472,6 +501,7 @@
             </svg>
             <figcaption>Abb. 5: Regel von Sarrus für $3\times 3$-Matrizen. Die ersten beiden Spalten noch einmal rechts daneben schreiben, dann die drei Produkte entlang der blauen Diagonalen addieren und die drei entlang der roten abziehen.</figcaption>
           </figure>
+
           <p>Sarrus gilt nur für $3\times 3$-Matrizen. Allgemein hilft die
             <strong>Laplace-Entwicklung</strong> (begründet auf der Seite
             <a href="../lineare-algebra/determinanten.html#laplace">Determinanten</a>): Du wählst eine Zeile $i$
@@ -480,7 +510,6 @@
             $i$ und Spalte $j$ streicht, und addierst alles mit wechselnden
             Vorzeichen nach einem Schachbrettmuster, das oben links mit $+$
             beginnt:</p>
-
           $$ \begin{gathered} \det A = \sum_{j=1}^{n} (-1)^{i+j}\, a_{ij}\,\det A_{ij} \\ \text{Vorzeichen: } \begin{pmatrix} + & - & + \\ - & + & - \\ + & - & + \end{pmatrix} \end{gathered} $$
 
           <p>Der Trick: Wähle eine Zeile mit vielen Nullen, denn dort fallen
@@ -529,13 +558,11 @@
             Matrix hat eine Inverse. Wurde die Ebene auf eine Gerade
             gequetscht, lässt sich nicht mehr feststellen, woher ein Punkt
             kam. Deshalb gilt:</p>
-
           $$ M \text{ ist invertierbar} \quad\Leftrightarrow\quad \det M \neq 0 $$
 
           <p>Für $2\times 2$-Matrizen gibt es eine einfache Formel:
             Hauptdiagonale vertauschen, auf der Nebendiagonale das Vorzeichen
             umdrehen, durch die Determinante teilen.</p>
-
           $$ \begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix} $$
 
           <p>Für die Matrix aus Abb. 3 ergibt das
@@ -543,11 +570,10 @@
             die Probe $M M^{-1} = \mathbf 1$ geht auf. Für größere Matrizen
             gibt es ebenfalls eine Formel: Man ersetzt jedes Element durch
             seine Streichdeterminante mit Schachbrett-Vorzeichen (das ergibt
-            die <em>Adjunkte</em>), transponiert und teilt durch
-            $\det M$. Das ist aber mühsam; in der Praxis rechnet man mit dem
+            die Kofaktormatrix), transponiert (das ist dann die
+            <em>Adjunkte</em>) und teilt durch $\det M$. Das ist aber mühsam; in der Praxis rechnet man mit dem
             <a href="../lineare-algebra/gleichungssysteme.html#inverse">Gauß-Verfahren</a>
             oder dem Computer. Nützliche Regeln:</p>
-
           $$ \begin{gathered} (AB)^{-1} = B^{-1}A^{-1}, \qquad (A^T)^{-1} = (A^{-1})^T \\ \det(A^{-1}) = \frac{1}{\det A} \end{gathered} $$
 
           <p>Die erste Regel kennst du aus dem Alltag: Wer zuerst Socken und
@@ -555,7 +581,6 @@
             ausziehen. Die wichtigste Anwendung der Inversen sind lineare
             Gleichungssysteme. Aus $A\vec x = \vec b$ folgt durch
             Multiplizieren mit $A^{-1}$ von links sofort die Lösung:</p>
-
           $$ \vec x = A^{-1}\vec b $$
 
           <div class="alltag">
@@ -573,7 +598,6 @@
           <p>Besonders wichtig sind Abbildungen, die Längen und Winkel nicht
             verändern. Ihre Matrizen heißen <strong>orthogonal</strong>, und
             für sie gilt</p>
-
           $$ O^T O = \mathbf 1, \qquad\text{also}\qquad O^{-1} = O^T $$
 
           <p>Die Inverse ist hier geschenkt: einfach transponieren. Die
@@ -586,7 +610,6 @@
           <p>Die Drehmatrix für eine Drehung um den Winkel $\varphi$ gegen den
             Uhrzeigersinn liest du direkt aus Abb. 6 ab: Die Bilder der
             Einheitsvektoren werden zu Spalten:</p>
-
           $$ \begin{gathered} D(\varphi) = \begin{pmatrix} \cos\varphi & -\sin\varphi \\ \sin\varphi & \cos\varphi \end{pmatrix} \\ \det D = \cos^2\varphi + \sin^2\varphi = 1 \end{gathered} $$
 
           <figure class="abbildung">
@@ -617,12 +640,12 @@
             </svg>
             <figcaption>Abb. 6: Eine Drehung um $\varphi$ (hier $30^\circ$) gegen den Uhrzeigersinn. $\hat e_x$ landet bei $(\cos\varphi, \sin\varphi)$, $\hat e_y$ bei $(-\sin\varphi, \cos\varphi)$. Diese beiden Bilder sind die Spalten der Drehmatrix.</figcaption>
           </figure>
+
           <p>Die Rückdrehung ist die Drehung um $-\varphi$, und weil
             $\cos(-\varphi) = \cos\varphi$ und $\sin(-\varphi) = -\sin\varphi$
             ist, gilt tatsächlich $D(-\varphi) = D(\varphi)^T$. Im Raum dreht
             man um eine Achse. Für eine Drehung um die $z$-Achse bleibt die
             $z$-Komponente unverändert:</p>
-
           $$ D_z(\varphi) = \begin{pmatrix} \cos\varphi & -\sin\varphi & 0 \\ \sin\varphi & \cos\varphi & 0 \\ 0 & 0 & 1 \end{pmatrix} $$
 
           <p>Die Drehungen um die $x$- und die $y$-Achse sind genauso gebaut,
@@ -631,7 +654,6 @@
             $+\sin\varphi$ oben rechts. Den Drehwinkel einer beliebigen
             Drehung im Raum verrät die <strong>Spur</strong>, die Summe der
             Diagonalelemente:</p>
-
           $$ \operatorname{Sp} D = 1 + 2\cos\varphi $$
 
           <p>Bei $D_z$ siehst du das sofort: $\cos\varphi + \cos\varphi + 1$.
@@ -687,19 +709,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Kann eine Matrix mit Determinante null eine Inverse haben?</summary>
-              <p>Nein. Bei $\det M = 0$ wird die ganze Ebene auf eine Gerade gequetscht, viele verschiedene Punkte landen also auf demselben Bildpunkt. Aus dem Bild lässt sich dann nicht mehr ablesen, woher ein Punkt kam, und keine Matrix kann die Abbildung rückgängig machen.</p>
-            </details>
-            <details class="frage">
-              <summary>Du drehst ein Foto um $30°$ und streckst es danach in $x$-Richtung auf die doppelte Breite. Sieht das Ergebnis genauso aus, wenn du erst streckst und dann drehst?</summary>
-              <p>Nein. Beim ersten Weg wird das schon gedrehte Bild waagerecht gezogen, beim zweiten wird das waagerecht gezogene Bild anschließend schräg gestellt. Die beiden Matrizenprodukte unterscheiden sich, weil bei Matrizen im Allgemeinen $AB \neq BA$ gilt.</p>
-            </details>
-            <details class="frage">
-              <summary>Eine Matrix hat die Determinante $-2$. Werden Flächen durch sie kleiner?</summary>
-              <p>Nein, sie werden doppelt so groß. Den Flächenfaktor gibt der Betrag der Determinante an. Das Minuszeichen sagt nur, dass die Abbildung eine Spiegelung enthält: Das F erscheint seitenverkehrt.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Kann eine Matrix mit Determinante null eine Inverse haben?</p>
+              <div class="wahl">
+                <button>Ja, jede Matrix hat eine</button>
+                <button data-richtig>Nein, Punkte fallen zusammen</button>
+                <button>Ja, aber nur eine einzige Matrix</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Bei $\det M = 0$ wird die ganze Ebene auf eine Gerade gequetscht, viele verschiedene Punkte landen also auf demselben Bildpunkt. Aus dem Bild lässt sich dann nicht mehr ablesen, woher ein Punkt kam, und keine Matrix kann die Abbildung rückgängig machen.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Du drehst ein Foto um $30°$ und streckst es danach in $x$-Richtung auf die doppelte Breite. Sieht das Ergebnis genauso aus, wenn du erst streckst und dann drehst?</p>
+              <div class="wahl">
+                <button>Ja, die Reihenfolge ist egal</button>
+                <button>Ja, bei Winkeln unter 45 Grad</button>
+                <button data-richtig>Nein, nur das erste Bild wird verzerrt</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Beim ersten Weg wird das schon gedrehte Bild waagerecht gezogen, seine Ecken sind danach keine rechten Winkel mehr. Beim zweiten Weg entsteht ein breites Rechteck, das anschließend nur schräg gestellt wird. Die beiden Matrizenprodukte unterscheiden sich, weil bei Matrizen im Allgemeinen $AB \neq BA$ gilt.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Eine Matrix hat die Determinante $-2$. Werden Flächen durch sie kleiner?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, sie werden doppelt so groß</button>
+                <button>Ja, sie schrumpfen auf die Hälfte</button>
+                <button>Sie verschwinden</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Sie werden doppelt so groß. Den Flächenfaktor gibt der Betrag der Determinante an. Das Minuszeichen sagt nur, dass die Abbildung eine Spiegelung enthält: Das F erscheint seitenverkehrt.</p>
+            </div>
           </div>
         </section>
 
@@ -724,13 +761,13 @@
               heben sich auf:
               $F_1\hat e_1 + F_2\hat e_2 + (0;\ -G) = \vec 0$. Komponentenweise
               sind das zwei Gleichungen:
-              $$ -0{,}8\,F_1 + \tfrac{12}{13}\,F_2 = 0, \qquad 0{,}6\,F_1 + \tfrac{5}{13}\,F_2 = 100\,\mathrm{N} $$
+              $$ \begin{gathered} -0{,}8\,F_1 + \tfrac{12}{13}\,F_2 = 0, \\ 0{,}6\,F_1 + \tfrac{5}{13}\,F_2 = 100\,\mathrm{N} \end{gathered} $$
               In Matrixform stehen die Richtungen der Seile als Spalten in
               der Matrix:
               $$ \underbrace{\begin{pmatrix} -0{,}8 & \frac{12}{13} \\ 0{,}6 & \frac{5}{13} \end{pmatrix}}_{K}\begin{pmatrix} F_1 \\ F_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 100\,\mathrm{N} \end{pmatrix} $$</p>
 
             <p><strong>2. Determinante.</strong>
-              $$ \det K = (-0{,}8)\cdot\tfrac{5}{13} - \tfrac{12}{13}\cdot 0{,}6 = -\tfrac{4}{13} - \tfrac{7{,}2}{13} = -\tfrac{11{,}2}{13} = -0{,}8615 $$
+              $$ \begin{aligned} \det K &= (-0{,}8)\cdot\tfrac{5}{13} - \tfrac{12}{13}\cdot 0{,}6 \\ &= -\tfrac{4}{13} - \tfrac{7{,}2}{13} = -\tfrac{11{,}2}{13} = -0{,}8615 \end{aligned} $$
               Sie ist nicht null. Das System hat genau eine Lösung. Die
               Determinante ist dimensionslos, denn in $K$ stehen nur
               Richtungen.</p>
@@ -742,7 +779,7 @@
             <p><strong>4. Lösung</strong> $\vec F = K^{-1}\vec b$. Weil die
               obere Komponente von $\vec b$ null ist, zählt nur die rechte
               Spalte von $K^{-1}$:
-              $$ F_1 = \frac{-\frac{12}{13}\cdot 100\,\mathrm{N}}{-0{,}8615} = \frac{-92{,}31\,\mathrm{N}}{-0{,}8615} = 107{,}1\,\mathrm{N}, \qquad F_2 = \frac{-0{,}8\cdot 100\,\mathrm{N}}{-0{,}8615} = 92{,}9\,\mathrm{N} $$
+              $$ \begin{aligned} F_1 &= \frac{-\frac{12}{13}\cdot 100\,\mathrm{N}}{-0{,}8615} = \frac{-92{,}31\,\mathrm{N}}{-0{,}8615} = 107{,}1\,\mathrm{N}, \\ F_2 &= \frac{-0{,}8\cdot 100\,\mathrm{N}}{-0{,}8615} = 92{,}9\,\mathrm{N} \end{aligned} $$
               Einheitencheck: Newton geteilt durch eine reine Zahl ergibt
               Newton.</p>
 
@@ -758,7 +795,7 @@
               flacher die Seile, desto größer wird dieser Anteil.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"F_G": "Gewichtskraft", "F′": "Gewichtskraft in den gedrehten Koordinaten", "e_x′": "neuer Basisvektor längs der Ebene", "e_y′": "neuer Basisvektor senkrecht zur Ebene", "m": "Masse der Kiste", "g": "Fallbeschleunigung"}'>
+          <div class="beispiel" data-symbole='{"F_G": "Gewichtskraft", "F′": "Gewichtskraft in den gedrehten Koordinaten", "e′_x": "neuer Basisvektor längs der Ebene", "e′_y": "neuer Basisvektor senkrecht zur Ebene", "m": "Masse der Kiste", "g": "Fallbeschleunigung"}'>
             <h3>Beispiel 2: Die Gewichtskraft auf der schiefen Ebene</h3>
             <p><strong>Gegeben:</strong> Eine Kiste mit $m = 10\,\mathrm{kg}$
               liegt auf einer Rampe mit dem Neigungswinkel $\alpha = 30^\circ$.
@@ -773,7 +810,7 @@
             <p><strong>1. Neue Basisvektoren.</strong> Das neue System ist das
               alte, um $\alpha$ gedreht. Die neuen Basisvektoren sind also die
               Spalten von $D(\alpha)$:
-              $$ \hat e_x' = \begin{pmatrix} \cos\alpha \\ \sin\alpha \end{pmatrix} = \begin{pmatrix} 0{,}866 \\ 0{,}5 \end{pmatrix}, \qquad \hat e_y' = \begin{pmatrix} -\sin\alpha \\ \cos\alpha \end{pmatrix} = \begin{pmatrix} -0{,}5 \\ 0{,}866 \end{pmatrix} $$</p>
+              $$ \begin{aligned} \hat e_x' &= \begin{pmatrix} \cos\alpha \\ \sin\alpha \end{pmatrix} = \begin{pmatrix} 0{,}866 \\ 0{,}5 \end{pmatrix}, \\ \hat e_y' &= \begin{pmatrix} -\sin\alpha \\ \cos\alpha \end{pmatrix} = \begin{pmatrix} -0{,}5 \\ 0{,}866 \end{pmatrix} \end{aligned} $$</p>
 
             <p><strong>2. Basiswechsel.</strong> Die neuen Komponenten sind
               die Skalarprodukte mit den neuen Basisvektoren. Die stehen also in
@@ -781,7 +818,7 @@
               $$ \vec F' = D(\alpha)^T\vec F_G = \begin{pmatrix} \cos\alpha & \sin\alpha \\ -\sin\alpha & \cos\alpha \end{pmatrix}\begin{pmatrix} 0 \\ -98{,}1\,\mathrm{N} \end{pmatrix} $$</p>
 
             <p><strong>3. Ausrechnen</strong>, Zeile mal Spalte:
-              $$ \vec F' = \begin{pmatrix} 0{,}866\cdot 0 + 0{,}5\cdot(-98{,}1\,\mathrm{N}) \\ -0{,}5\cdot 0 + 0{,}866\cdot(-98{,}1\,\mathrm{N}) \end{pmatrix} = \begin{pmatrix} -49{,}1\,\mathrm{N} \\ -85{,}0\,\mathrm{N} \end{pmatrix} $$</p>
+              $$ \begin{aligned} \vec F' &= \begin{pmatrix} 0{,}866\cdot 0 + 0{,}5\cdot(-98{,}1\,\mathrm{N}) \\ -0{,}5\cdot 0 + 0{,}866\cdot(-98{,}1\,\mathrm{N}) \end{pmatrix} \\ &= \begin{pmatrix} -49{,}1\,\mathrm{N} \\ -85{,}0\,\mathrm{N} \end{pmatrix} \end{aligned} $$</p>
 
             <p><strong>4. Probe mit der Länge.</strong> Eine Drehung ändert
               keine Längen:
@@ -801,7 +838,7 @@
               eine Skizze mit Hilfsdreiecken braucht.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"M": "Verformungsmatrix", "V": "Volumen", "V′": "Volumen nach der Verformung"}'>
+          <div class="beispiel" data-symbole='{"r": "Ortsvektor eines Punktes im Würfel", "M": "Verformungsmatrix", "V": "Volumen (mit Strich: nach der Verformung)"}'>
             <h3>Beispiel 3: Ein verformter Schaumstoffwürfel</h3>
             <p><strong>Gegeben:</strong> Ein Würfel aus Schaumstoff mit der
               Kantenlänge $1\,\mathrm{cm}$ steht mit einer Ecke im Ursprung,
@@ -814,16 +851,16 @@
               Volumen.</p>
 
             <p><strong>1. Die Ecke</strong>, Zeile mal Spalte:
-              $$ M\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}\,\mathrm{cm} = \begin{pmatrix} 1{,}2 + 0{,}3 + 0 \\ 0{,}1 + 1 + 0 \\ 0 + 0{,}2 + 0{,}9 \end{pmatrix}\,\mathrm{cm} = \begin{pmatrix} 1{,}5 \\ 1{,}1 \\ 1{,}1 \end{pmatrix}\,\mathrm{cm} $$
+              $$ \begin{aligned} M\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}\,\mathrm{cm} &= \begin{pmatrix} 1{,}2 + 0{,}3 + 0 \\ 0{,}1 + 1 + 0 \\ 0 + 0{,}2 + 0{,}9 \end{pmatrix}\,\mathrm{cm} \\ &= \begin{pmatrix} 1{,}5 \\ 1{,}1 \\ 1{,}1 \end{pmatrix}\,\mathrm{cm} \end{aligned} $$
               Das ist die Summe der drei Spalten, die Bilder der drei Kanten.</p>
 
             <p><strong>2. Laplace-Entwicklung</strong> nach der dritten Spalte,
               denn dort stehen zwei Nullen. Übrig bleibt nur $a_{33} = 0{,}9$
               (Vorzeichen $+$) mal seine Streichdeterminante:
-              $$ \det M = +0{,}9\cdot\begin{vmatrix} 1{,}2 & 0{,}3 \\ 0{,}1 & 1 \end{vmatrix} = 0{,}9\cdot(1{,}2 - 0{,}03) = 0{,}9\cdot 1{,}17 = 1{,}053 $$</p>
+              $$ \begin{aligned} \det M &= +0{,}9\cdot\begin{vmatrix} 1{,}2 & 0{,}3 \\ 0{,}1 & 1 \end{vmatrix} = 0{,}9\cdot(1{,}2 - 0{,}03) \\ &= 0{,}9\cdot 1{,}17 = 1{,}053 \end{aligned} $$</p>
 
             <p><strong>3. Probe mit Sarrus:</strong>
-              $$ \det M = 1{,}2\cdot 1\cdot 0{,}9 + 0{,}3\cdot 0\cdot 0 + 0\cdot 0{,}1\cdot 0{,}2 - 0\cdot 1\cdot 0 - 0{,}2\cdot 0\cdot 1{,}2 - 0{,}9\cdot 0{,}1\cdot 0{,}3 = 1{,}08 - 0{,}027 = 1{,}053 $$</p>
+              $$ \begin{aligned} \det M &= 1{,}2\cdot 1\cdot 0{,}9 + 0{,}3\cdot 0\cdot 0 + 0\cdot 0{,}1\cdot 0{,}2 \\ &\quad - 0\cdot 1\cdot 0 - 0{,}2\cdot 0\cdot 1{,}2 - 0{,}9\cdot 0{,}1\cdot 0{,}3 \\ &= 1{,}08 - 0{,}027 = 1{,}053 \end{aligned} $$</p>
 
             <p><strong>4. Volumen.</strong> Die Determinante ist der
               Volumenfaktor:
@@ -858,6 +895,11 @@
               <li>Berechne $AB$ und $BA$. Sind sie gleich?</li>
               <li>Gib $A^T$ an. Ist $A$ symmetrisch?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$2A - B$, oben rechts <span class="eingabe"><input data-wert="-6"> <span class="einheit"></span></span></label>
+              <label>$AB$, unten rechts <span class="eingabe"><input data-wert="12"> <span class="einheit"></span></span></label>
+              <label>$BA$, oben links <span class="eingabe"><input data-wert="14"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Addieren und mit einer Zahl malnehmen geht Element für Element. Für die Produkte rechnest du Zeile mal Spalte, das Falk-Schema hilft beim Ordnen. Für (c): Zeilen und Spalten tauschen und mit $A$ vergleichen.</p>
@@ -865,9 +907,9 @@
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <p>(a) Element für Element:
-                $$ A + B = \begin{pmatrix} 3 & 3 \\ 1 & 1 \end{pmatrix}, \qquad 2A - B = \begin{pmatrix} 4 - 1 & -2 - 4 \\ 6 + 2 & 0 - 1 \end{pmatrix} = \begin{pmatrix} 3 & -6 \\ 8 & -1 \end{pmatrix} $$</p>
+                $$ \begin{aligned} A + B &= \begin{pmatrix} 3 & 3 \\ 1 & 1 \end{pmatrix}, \\ 2A - B &= \begin{pmatrix} 4 - 1 & -2 - 4 \\ 6 + 2 & 0 - 1 \end{pmatrix} = \begin{pmatrix} 3 & -6 \\ 8 & -1 \end{pmatrix} \end{aligned} $$</p>
               <p>(b) Zeile mal Spalte:
-                $$ AB = \begin{pmatrix} 2\cdot 1 + (-1)(-2) & 2\cdot 4 + (-1)\cdot 1 \\ 3\cdot 1 + 0 & 3\cdot 4 + 0 \end{pmatrix} = \begin{pmatrix} 4 & 7 \\ 3 & 12 \end{pmatrix}, \qquad BA = \begin{pmatrix} 2 + 12 & -1 + 0 \\ -4 + 3 & 2 + 0 \end{pmatrix} = \begin{pmatrix} 14 & -1 \\ -1 & 2 \end{pmatrix} $$
+                $$ \begin{aligned} AB &= \begin{pmatrix} 2\cdot 1 + (-1)(-2) & 2\cdot 4 + (-1)\cdot 1 \\ 3\cdot 1 + 0 & 3\cdot 4 + 0 \end{pmatrix} \\ &= \begin{pmatrix} 4 & 7 \\ 3 & 12 \end{pmatrix}, \\ BA &= \begin{pmatrix} 2 + 12 & -1 + 0 \\ -4 + 3 & 2 + 0 \end{pmatrix} = \begin{pmatrix} 14 & -1 \\ -1 & 2 \end{pmatrix} \end{aligned} $$
                 Die beiden Produkte sind verschieden. Probe mit der Spur:
                 $\operatorname{Sp}(AB) = 16 = \operatorname{Sp}(BA)$. Die Spur
                 eines Produkts hängt nicht von der Reihenfolge ab, die Matrix
@@ -890,6 +932,12 @@
                 $\begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 0 & 1 & 5 \end{pmatrix}$
                 (geht es ohne lange Rechnung?)</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>a, erste Matrix <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+              <label>a, zweite Matrix <span class="eingabe"><input data-wert="0"> <span class="einheit"></span></span></label>
+              <label>b, erste Matrix <span class="eingabe"><input data-wert="-24"> <span class="einheit"></span></span></label>
+              <label>b, zweite Matrix <span class="eingabe"><input data-wert="0"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Bei $2\times 2$ rechnest du Hauptdiagonale minus Nebendiagonale. Für (b) schau dir die Rechenregeln an: Was gilt bei einer Dreiecksmatrix, und was, wenn eine Zeile ein Vielfaches einer anderen ist? Eine Inverse gibt es genau bei $\det \neq 0$.</p>
@@ -911,7 +959,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"m_g": "Masse einer großen Kugel", "m_k": "Masse einer kleinen Kugel", "W": "Koeffizientenmatrix der Wägungen"}'>
+          <div class="aufgabe" data-symbole='{"m": "Vektor der beiden Massen (m_g, m_k)", "b": "Vektor der gewogenen Gesamtmassen", "m_g": "Masse einer großen Kugel", "m_k": "Masse einer kleinen Kugel", "W": "Koeffizientenmatrix der Wägungen"}'>
             <h3>Aufgabe 3: Zwei Wägungen
               <span class="schwierigkeit" data-stufe="mittel">mittel</span>
             </h3>
@@ -924,6 +972,11 @@
               <li>Berechne $\det W$ und $W^{-1}$.</li>
               <li>Bestimme $m_g$ und $m_k$ und mache die Probe.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Determinante <span class="eingabe"><input data-wert="10"> <span class="einheit"></span></span></label>
+              <label>große Kugel <span class="eingabe"><input data-wert="300" data-einheit="g"> <span class="einheit">g</span></span></label>
+              <label>kleine Kugel <span class="eingabe"><input data-wert="200" data-einheit="g"> <span class="einheit">g</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Jede Wägung wird eine Zeile von $W$: Darin stehen die Anzahlen der großen und der kleinen Kugeln. Die Inverse liefert die $2\times 2$-Formel, und dann ist $\vec m = W^{-1}\vec b$.</p>
@@ -936,7 +989,7 @@
                 $$ W^{-1} = \frac{1}{10}\begin{pmatrix} 4 & -2 \\ -1 & 3 \end{pmatrix} $$
                 Probe: $W W^{-1} = \frac{1}{10}\begin{pmatrix} 12 - 2 & -6 + 6 \\ 4 - 4 & -2 + 12 \end{pmatrix} = \mathbf 1$.</p>
               <p>(c)
-                $$ \vec m = W^{-1}\vec b = \frac{1}{10}\begin{pmatrix} 4\cdot 1{,}30 - 2\cdot 1{,}10 \\ -1{,}30 + 3\cdot 1{,}10 \end{pmatrix}\,\mathrm{kg} = \frac{1}{10}\begin{pmatrix} 3{,}00 \\ 2{,}00 \end{pmatrix}\,\mathrm{kg} = \begin{pmatrix} 0{,}300 \\ 0{,}200 \end{pmatrix}\,\mathrm{kg} $$
+                $$ \begin{aligned} \vec m = W^{-1}\vec b &= \frac{1}{10}\begin{pmatrix} 4\cdot 1{,}30 - 2\cdot 1{,}10 \\ -1{,}30 + 3\cdot 1{,}10 \end{pmatrix}\,\mathrm{kg} \\ &= \frac{1}{10}\begin{pmatrix} 3{,}00 \\ 2{,}00 \end{pmatrix}\,\mathrm{kg} = \begin{pmatrix} 0{,}300 \\ 0{,}200 \end{pmatrix}\,\mathrm{kg} \end{aligned} $$
                 Eine große Kugel wiegt $300\,\mathrm{g}$, eine kleine
                 $200\,\mathrm{g}$. Probe: $3\cdot 0{,}3 + 2\cdot 0{,}2 = 1{,}3$
                 und $0{,}3 + 4\cdot 0{,}2 = 1{,}1$ (in kg).</p>
@@ -956,6 +1009,12 @@
                 bedeutet das anschaulich?</li>
               <li>Zeige, dass $D(\varphi)^T D(\varphi) = \mathbf 1$ gilt.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$(3, 1)$ gedreht: $x$ <span class="eingabe"><input data-wert="-1"> <span class="einheit"></span></span></label>
+              <label>$(3, 1)$ gedreht: $y$ <span class="eingabe"><input data-wert="3"> <span class="einheit"></span></span></label>
+              <label>$(2, 0)$ gedreht: $x$ <span class="eingabe"><input data-wert="1"> <span class="einheit"></span></span></label>
+              <label>$(2, 0)$ gedreht: $y$ <span class="eingabe"><input data-wert="1.7321"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) setzt du den Winkel in $D(\varphi)$ ein und rechnest Matrix mal Vektor. Für (b) multiplizierst du Zeile mal Spalte und liest die Additionstheoreme für $\cos(\alpha+\beta)$ und $\sin(\alpha+\beta)$ rückwärts. Für (c) brauchst du nur $\cos^2\varphi + \sin^2\varphi = 1$.</p>
@@ -963,18 +1022,18 @@
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <p>(a) Mit $\cos 90^\circ = 0$, $\sin 90^\circ = 1$:
-                $$ D(90^\circ)\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} -1 \\ 3 \end{pmatrix}, \qquad D(60^\circ)\begin{pmatrix} 2 \\ 0 \end{pmatrix} = \begin{pmatrix} 2\cos 60^\circ \\ 2\sin 60^\circ \end{pmatrix} = \begin{pmatrix} 1 \\ \sqrt 3 \end{pmatrix} $$
+                $$ \begin{aligned} D(90^\circ)\begin{pmatrix} 3 \\ 1 \end{pmatrix} &= \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} -1 \\ 3 \end{pmatrix}, \\ D(60^\circ)\begin{pmatrix} 2 \\ 0 \end{pmatrix} &= \begin{pmatrix} 2\cos 60^\circ \\ 2\sin 60^\circ \end{pmatrix} = \begin{pmatrix} 1 \\ \sqrt 3 \end{pmatrix} \end{aligned} $$
                 Längen: $\sqrt{9 + 1} = \sqrt{1 + 9} = \sqrt{10}$ und
                 $\sqrt{1 + 3} = 2$, unverändert.</p>
               <p>(b) Zeile mal Spalte, abgekürzt $c_\alpha = \cos\alpha$ usw.:
-                $$ D(\alpha)D(\beta) = \begin{pmatrix} c_\alpha c_\beta - s_\alpha s_\beta & -c_\alpha s_\beta - s_\alpha c_\beta \\ s_\alpha c_\beta + c_\alpha s_\beta & -s_\alpha s_\beta + c_\alpha c_\beta \end{pmatrix} = \begin{pmatrix} \cos(\alpha + \beta) & -\sin(\alpha + \beta) \\ \sin(\alpha + \beta) & \cos(\alpha + \beta) \end{pmatrix} $$
+                $$ \begin{aligned} D(\alpha)D(\beta) &= \begin{pmatrix} c_\alpha c_\beta - s_\alpha s_\beta & -c_\alpha s_\beta - s_\alpha c_\beta \\ s_\alpha c_\beta + c_\alpha s_\beta & -s_\alpha s_\beta + c_\alpha c_\beta \end{pmatrix} \\ &= \begin{pmatrix} \cos(\alpha + \beta) & -\sin(\alpha + \beta) \\ \sin(\alpha + \beta) & \cos(\alpha + \beta) \end{pmatrix} \end{aligned} $$
                 Zwei Drehungen hintereinander sind eine Drehung um die Summe
                 der Winkel. Anders herum gelesen: Die Additionstheoreme für
                 Sinus und Kosinus „wohnen“ in der Matrixmultiplikation. In der
                 Ebene kommt es bei Drehungen übrigens nicht auf die Reihenfolge
                 an, weil $\alpha + \beta = \beta + \alpha$ ist.</p>
               <p>(c)
-                $$ D^T D = \begin{pmatrix} \cos\varphi & \sin\varphi \\ -\sin\varphi & \cos\varphi \end{pmatrix}\begin{pmatrix} \cos\varphi & -\sin\varphi \\ \sin\varphi & \cos\varphi \end{pmatrix} = \begin{pmatrix} \cos^2\varphi + \sin^2\varphi & 0 \\ 0 & \sin^2\varphi + \cos^2\varphi \end{pmatrix} = \mathbf 1 $$</p>
+                $$ \begin{aligned} &D^T D \\ &= \begin{pmatrix} \cos\varphi & \sin\varphi \\ -\sin\varphi & \cos\varphi \end{pmatrix}\begin{pmatrix} \cos\varphi & -\sin\varphi \\ \sin\varphi & \cos\varphi \end{pmatrix} \\ &= \begin{pmatrix} \cos^2\varphi + \sin^2\varphi & 0 \\ 0 & \sin^2\varphi + \cos^2\varphi \end{pmatrix} = \mathbf 1 \end{aligned} $$</p>
             </details>
           </div>
 
@@ -992,6 +1051,9 @@
               <li>Beide Produkte sind wieder Spiegelungen. An welchen Geraden?
                 Tipp: Schau, welche Vektoren unverändert bleiben.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Determinante von $SD$ <span class="eingabe"><input data-wert="-1"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Die Bilder von $\hat e_x$ und $\hat e_y$ werden die Spalten. Für (b): Lies von rechts nach links, in $SD\vec x$ wirkt die rechte Matrix zuerst. Für (c) lass das Produkt auf einen allgemeinen Vektor $(x, y)$ wirken und vergleiche das Ergebnis Komponente für Komponente mit dem Ausgangsvektor.</p>
@@ -1004,7 +1066,7 @@
                 $$ S = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad D = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} $$</p>
               <p>(b) Von rechts nach links gelesen: Bei $SD$ wird zuerst
                 gedreht, dann gespiegelt; bei $DS$ umgekehrt.
-                $$ SD = \begin{pmatrix} 1\cdot 0 + 0 & 1\cdot(-1) + 0 \\ 0 + (-1)\cdot 1 & 0 + 0 \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}, \qquad DS = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} $$
+                $$ \begin{aligned} SD &= \begin{pmatrix} 1\cdot 0 + 0 & 1\cdot(-1) + 0 \\ 0 + (-1)\cdot 1 & 0 + 0 \end{pmatrix} \\ &= \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}, \\ DS &= \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \end{aligned} $$
                 Die Ergebnisse sind verschieden.</p>
               <p>(c) $DS$ vertauscht die beiden Komponenten: $(x, y) \to
                 (y, x)$. Unverändert bleiben die Vektoren mit $x = y$. Das ist
@@ -1035,6 +1097,10 @@
                 $Z\vec b = \vec b$.</li>
               <li>Bestimme den Drehwinkel aus der Spur.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Determinante <span class="eingabe"><input data-wert="1"> <span class="einheit"></span></span></label>
+              <label>Drehwinkel <span class="eingabe"><input data-wert="120" data-einheit="°" data-periode="360"> <span class="einheit">°</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) liest du die Spalten ab. Für (b) prüfst du, ob die Spalten Einheitsvektoren sind, die senkrecht aufeinander stehen, und entwickelst die Determinante nach einer Zeile mit vielen Nullen. Für (c) schreibst du $Z\vec b$ komponentenweise aus und setzt es gleich $\vec b$. Für (d) hilft $\operatorname{Sp} D = 1 + 2\cos\varphi$.</p>
@@ -1054,7 +1120,7 @@
                 $(b_x, b_y, b_z)$ sein. Das verlangt $b_x = b_y = b_z$, also
                 $\vec b = (1, 1, 1)$, die Raumdiagonale.</p>
               <p>(d) Auf der Diagonale von $Z$ stehen nur Nullen:
-                $$ \operatorname{Sp} Z = 0 = 1 + 2\cos\varphi \quad\Rightarrow\quad \cos\varphi = -\tfrac12 \quad\Rightarrow\quad \varphi = 120^\circ $$</p>
+                $$ \begin{aligned} \operatorname{Sp} Z = 0 &= 1 + 2\cos\varphi \\ &\Rightarrow\quad \cos\varphi = -\tfrac12 \quad\Rightarrow\quad \varphi = 120^\circ \end{aligned} $$</p>
               <p><strong>Zum Nachdenken:</strong> Was ergibt $Z^3$? (Dreimal um
                 $120^\circ$ gedreht ist einmal ganz herum: $Z^3 = \mathbf 1$.
                 Stell einen Würfel auf eine Ecke und dreh ihn um die

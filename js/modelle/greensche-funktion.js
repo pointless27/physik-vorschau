@@ -105,10 +105,9 @@
           x = LL * i / 100;
           var ug = P * x * (LL - x) / (2 * F * LL);
           glatt.push([X(x), Y(ug)]);
-          var us = 0;
-          pkt.forEach(function (xi) { us += teilP * G(x, xi); });
-          maxAbw = Math.max(maxAbw, Math.abs(us - ug));
         }
+        /* größter Unterschied genau an den Lasten: P·ℓ/(8·F·N²) */
+        maxAbw = P * LL / (8 * F * n * n);
         s("polyline", { "class": "figur vorher", points: linienzug(glatt) }, g);
         s("polyline", { "class": "kurve blau", fill: "none", points: linienzug(summe) }, g);
         pkt.forEach(function (xi) {

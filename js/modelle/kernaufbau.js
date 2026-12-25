@@ -143,7 +143,8 @@
       } else {
         var thg = 2 * Math.asin(w.d / (2 * w.D - w.d)) * 180 / Math.PI;
         werte.g.textContent = zahl(thg, 0) + "°";
-        satz = "Teilchen mit kleinem Stoßparameter erreichen die Kernkraft (rot). Wer stärker als " + zahl(thg, 0) +
+        satz = (beruehrt ? "Teilchen mit kleinem Stoßparameter erreichen die Kernkraft (rot). Wer" :
+          "Nur Teilchen, die noch genauer auf die Mitte zielen als die gezeichneten Bahnen, erreichen die Kernkraft. Wer") + " stärker als " + zahl(thg, 0) +
           "° abgelenkt würde, wird verschluckt oder anders gestreut. Aus der Energie, bei der das beginnt, folgt die Größe des Kerns.";
       }
       teil.status.textContent = satz;

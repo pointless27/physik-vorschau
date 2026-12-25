@@ -151,7 +151,7 @@
       } else if (z.fall === 2) {
         satz = "An der Spule hinkt der Strom der Spannung um eine Viertelperiode hinterher (φ = +90°). Der Blindwiderstand ωL steigt mit der Frequenz, darum sinkt der Strom: Die Spule sperrt hohe Frequenzen.";
       } else {
-        var lage = Math.abs(z.w - 1) < 0.015 ? "Resonanz: Die Zeiger der Spannungen an Spule und Kondensator sind gleich lang und heben sich auf. Der Kreis wirkt wie ein reiner Widerstand, Strom und Spannung sind in Phase, und der Strom ist maximal. An Spule und Kondensator liegt dabei je die doppelte Quellenspannung (Güte 2)."
+        var lage = Math.abs(z.w - 1) < 0.005 ? "Resonanz: Die Zeiger der Spannungen an Spule und Kondensator sind gleich lang und heben sich auf. Der Kreis wirkt wie ein reiner Widerstand, Strom und Spannung sind in Phase, und der Strom ist maximal. An Spule und Kondensator liegt dabei je die doppelte Quellenspannung (Güte 2)."
           : z.w < 1 ? "Unterhalb der Resonanz überwiegt der Kondensator (sein Spannungszeiger ist länger als der der Spule): Der Strom eilt der Spannung voraus."
           : "Oberhalb der Resonanz überwiegt die Spule (ihr Spannungszeiger ist länger als der des Kondensators): Der Strom hinkt der Spannung hinterher.";
         satz = "Reihenschwingkreis mit R, L und C (Resonanz bei ω₀). " + lage;

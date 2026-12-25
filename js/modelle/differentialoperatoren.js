@@ -24,9 +24,9 @@
      ist ziehbar. Ansicht „Fluss“: Normalanteile F·n̂ auf dem Rand;
      Ansicht „Wirbel“: Tangentialanteile F·t̂ und ein Schaufelrad.
      Zum Vergleich werden Fluss/Fläche und Zirkulation/Fläche numerisch
-     über den Kreisrand berechnet (72 Stützstellen) – bei glatten Feldern
+     über den Kreisrand berechnet (72 Stützstellen); bei glatten Feldern
      stimmen sie mit div F bzw. rot F in der Kreismitte überein (bei
-     diesen Feldern sogar exakt, weil die Ableitungen linear sind).
+     allen Feldern außer dem Strudel sogar exakt, weil sie linear sind).
      ======================================================================= */
   var FELDER = [
     { name: "Quelle", formel: "(x | y)",
@@ -232,25 +232,29 @@
       werte.rot.textContent = r0 ? "nicht definiert" : zahl(rt, 2);
 
       var ri = randIntegrale(feld, cx, cy), status;
-      if (umschliesst) {
+      var amRand = feld.singulaer && Math.abs(Math.sqrt(cx * cx + cy * cy) - R) < 0.1;
+      if (amRand) {
+        status = "Der Rand des Kreises läuft fast genau durch die Mitte des Strudels, wo das Feld unendlich groß wird. " +
+          "Fluss und Zirkulation sind dort nicht sinnvoll definiert. Zieh den Kreis ganz um die Mitte herum oder ganz von ihr weg.";
+      } else if (umschliesst) {
         status = "Der Kreis umschließt die Mitte des Strudels, wo das Feld unendlich groß wird und nicht definiert ist. " +
           (z.ansicht === 1 ? "Längs des Rands strömt es jetzt überall gegen den Uhrzeigersinn: Zirkulation durch Fläche = " + zahl(ri.zirk, 2) +
-            ". Der ganze Wirbel steckt im einen Punkt in der Mitte – außerhalb ist rot F überall null. Zieh den Kreis von der Mitte weg."
-          : "Quer zum Rand fließt nichts: Fluss durch Fläche = " + zahl(ri.fluss, 2) + ". Schalte auf „längs“ um.");
+            ". Der ganze Wirbel steckt im einen Punkt in der Mitte, außerhalb ist rot F überall null. Zieh den Kreis von der Mitte weg."
+          : "Netto fließt nichts durch den Rand: Fluss durch Fläche = " + zahl(ri.fluss, 2) + ". Schalte auf „längs“ um.");
       } else if (z.ansicht === 0) {
         status = "Rot: der Anteil des Feldes quer zum Rand (nach außen = heraus). Netto fließt " +
           (Math.abs(ri.fluss) < 0.005 ? "genauso viel hinein wie heraus" : ri.fluss > 0 ? "mehr heraus als hinein" : "mehr hinein als heraus") +
           ": Fluss durch Fläche = " + zahl(ri.fluss, 2) + ", passend zu div F = " + zahl(dv, 2) + ". " +
-          (z.feld === 1 ? "Die Pfeile laufen alle parallel – und trotzdem ist div F ≠ 0, weil sie nach rechts länger werden: rechts fließt mehr heraus, als links hineinkommt." :
-           z.feld === 5 ? "Links und rechts fließt es heraus, oben und unten hinein – beides gleich stark, deshalb div F = 0." :
+          (z.feld === 1 ? "Alle Pfeile liegen waagerecht, und trotzdem ist div F ≠ 0, weil der x-Anteil des Feldes nach rechts zunimmt (∂Fx/∂x = 1)." :
+           z.feld === 5 ? "In x-Richtung nimmt das Feld zu (∂Fx/∂x = 1), in y-Richtung gleich stark ab (∂Fy/∂y = −1). Beides hebt sich auf, deshalb div F = 0." :
            z.feld === 0 ? "Überall im Bild fließt mehr heraus als hinein: Das Feld hat überall Quellen, nicht nur im Ursprung." :
            "Schalte auf „längs“, um die Rotation zu sehen.");
       } else {
         status = "Blau: der Anteil des Feldes längs des Rands. Zirkulation durch Fläche = " + zahl(ri.zirk, 2) +
           ", passend zu rot F = " + zahl(rt, 2) + ". " +
-          (Math.abs(rt) < 1e-6 ? "Das Schaufelrad dreht sich nicht" + (z.feld === 4 ? " – obwohl das Wasser im Kreis um die Mitte strömt: Innen ist die Strömung schneller, außen langsamer, und das gleicht die Drehung genau aus." : ".") :
+          (Math.abs(rt) < 1e-6 ? "Das Schaufelrad dreht sich nicht" + (z.feld === 4 ? ", obwohl das Wasser im Kreis um die Mitte strömt: Innen ist die Strömung schneller, außen langsamer, und das gleicht die Drehung genau aus." : ".") :
            "Das Schaufelrad dreht sich " + (rt > 0 ? "gegen den Uhrzeigersinn" : "im Uhrzeigersinn") +
-           (z.feld === 3 ? " – obwohl alle Pfeile geradeaus zeigen: Oben strömt es schneller nach rechts als unten." : "."));
+           (z.feld === 3 ? ", obwohl alle Pfeile geradeaus zeigen: Oben strömt es schneller nach rechts als unten." : "."));
       }
       teil.status.textContent = status;
     }

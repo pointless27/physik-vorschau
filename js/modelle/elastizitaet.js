@@ -209,7 +209,7 @@
       if (z.eps === 0) {
         satz = "Ohne Dehnung passiert nichts. Zieh am Block (positive Dehnung) oder drück ihn zusammen.";
       } else if (Math.abs(z.nu - 0.5) < 0.01) {
-        satz = "Bei ν = 0,5 bleibt das Volumen (für kleine Dehnungen) gleich, wie bei Gummi: Was länger wird, wird im gleichen Maß dünner." +
+        satz = "Bei ν = 0,5 bleibt das Volumen (für kleine Dehnungen) gleich, wie bei Gummi: Der Querschnitt nimmt im gleichen Maß ab, wie die Länge zunimmt (und umgekehrt)." +
           (Math.abs(dV) >= 0.005 ? " Bei so großer Dehnung weicht der exakte Wert aber schon spürbar ab (" + prozent(dV, 1) + ")." : "");
       } else if (Math.abs(z.nu) < 0.01) {
         satz = "Bei ν = 0 ändert sich die Dicke überhaupt nicht. So verhält sich Kork. Darum lässt sich ein Korken in den Flaschenhals drücken, ohne dass er dicker wird und klemmt.";
@@ -218,7 +218,10 @@
           ". Möglich machen das Hohlräume, die sich wie ein Scherengitter aufklappen.";
       } else {
         satz = "Der Block wird " + (z.eps > 0 ? "länger und dünner" : "kürzer und dicker") +
-          ", aber nicht so stark, dass das Volumen gleich bleibt: Es ändert sich um " + prozent(dV, 1) + ".";
+          (dV * z.eps > 0 && Math.abs(dV) >= 0.0005
+            ? ", aber nicht so stark, dass das Volumen gleich bleibt: Es ändert sich um " + prozent(dV, 1) + "."
+            : ". Bei so großer Dehnung ist die Näherung ε(1 − 2ν) ungenau: Exakt ändert sich das Volumen um " +
+              prozent(Math.abs(dV) < 0.0005 ? 0 : dV, 1) + ".");
       }
       teil.status.textContent = satz;
     }

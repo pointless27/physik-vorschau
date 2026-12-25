@@ -50,7 +50,7 @@
       anzeige: function (v) { return zahl(v, 2) + " π/a"; }
     }, function (v) { z.k = v; zeichne(); });
     var werte = werteLeiste(teil.bedienung, [
-      ["w", "Frequenz ω in √(f/m)"], ["vg", "Gruppengeschw. in a√(f/m)"], ["amp", "Amplitude schwer : leicht"]
+      ["w", "Frequenz ω in √(f/m₂), m₂ leicht"], ["vg", "Gruppengeschw. in a√(f/m₂)"], ["amp", "Amplitude schwer : leicht"]
     ]);
     var los = knopf(teil.knoepfe, "▶ Abspielen", "haupt", function () {});
     var ab = abspieler({
@@ -163,10 +163,10 @@
       if (M === 1) {
         satz = "Gleiche Massen: Die Kette ist in Wahrheit einatomig mit dem Atomabstand a/2. Der optische Zweig ist nur der zurückgefaltete akustische, deshalb gibt es keine Lücke.";
       } else if (zw === 0 && k < 0.05) {
-        satz = "Akustischer Zweig bei kleinem k: Beide Atome schwingen gleichsinnig mit gleicher Amplitude, die Welle ist lang und langsam. Das ist Schall, ω wächst linear mit k.";
+        satz = "Akustischer Zweig bei kleinem k: Beide Atome schwingen gleichsinnig mit gleicher Amplitude, die Welle ist lang und schwingt langsam. Das ist Schall, ω wächst linear mit k.";
       } else if (zw === 1 && k < 0.05) {
         satz = "Optischer Zweig bei kleinem k: Die beiden Atome jeder Zelle schwingen gegeneinander, der Schwerpunkt ruht. Sind sie entgegengesetzt geladen, entsteht ein schwingender Dipol, an den Infrarotlicht ankoppelt.";
-      } else if (k > 0.95) {
+      } else if (k > 0.995) {
         satz = zw === 0 ? "Zonenrand, akustischer Zweig: Nur die schweren Atome bewegen sich, benachbarte gegenphasig; die leichten ruhen. Es ist eine stehende Welle, die Gruppengeschwindigkeit ist null."
                         : "Zonenrand, optischer Zweig: Nur die leichten Atome bewegen sich, die schweren ruhen. Zwischen den beiden Frequenzen liegt die Lücke: Dort gibt es keine Schwingung der Kette.";
       } else {

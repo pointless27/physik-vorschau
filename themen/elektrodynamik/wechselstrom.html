@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Wechselstrom und Schwingkreis">
+  <meta property="og:description" content="Laden und Entladen eines Kondensators, Wechselspannung und Effektivwert, Kondensator und Spule im Wechselstromkreis, komplexe Widerstände, Filter und der elektrische Schwingkreis mit Resonanz.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wechselstrom und Schwingkreis</title>
   <meta name="description" content="Laden und Entladen eines Kondensators, Wechselspannung und Effektivwert, Kondensator und Spule im Wechselstromkreis, komplexe Widerstände, Filter und der elektrische Schwingkreis mit Resonanz.">
@@ -26,8 +33,6 @@
     "U_R": "Spannung am Widerstand",
     "U_L": "Spannung an der Spule",
     "U_eff": "Effektivwert der Spannung",
-    "U_ein": "Eingangsspannung des Filters",
-    "U_aus": "Ausgangsspannung des Filters",
     "I": "Stromstärke",
     "I_0": "Anfangsstrom beim Laden oder Entladen",
     "I_eff": "Effektivwert des Stroms",
@@ -65,7 +70,13 @@
     "n": "Anzahl der Perioden",
     "μ": "Vorsilbe Mikro, ein Millionstel",
     "e": "Eulersche Zahl",
-    "i": "imaginäre Einheit, i² = −1"
+    "i": "imaginäre Einheit, i² = −1",
+    "Û": "Amplitude (Scheitelwert) der Spannung",
+    "Î": "Amplitude (Scheitelwert) der Stromstärke",
+    "Û_ein": "Amplitude der Eingangsspannung",
+    "Û_aus": "Amplitude der Ausgangsspannung",
+    "Û_C": "Amplitude der Spannung am Kondensator",
+    "Q̇": "Ableitung der Ladung nach der Zeit, also die Stromstärke"
   }
   </script>
 </head>
@@ -73,6 +84,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="g n" d="M15 66L225 66"/><path class="a k" d="M15 66L20.2 53L25.5 41.3L30.8 32L36 26.1L41.2 24L46.5 26.1L51.8 32L57 41.3L62.2 53L67.5 66L72.8 79L78 90.7L83.2 100L88.5 105.9L93.8 108L99 105.9L104.2 100L109.5 90.7L114.8 79L120 66L125.2 53L130.5 41.3L135.8 32L141 26.1L146.2 24L151.5 26.1L156.8 32L162 41.3L167.2 53L172.5 66L177.8 79L183 90.7L188.2 100L193.5 105.9L198.8 108L204 105.9L209.2 100L214.5 90.7L219.8 79L225 66"/><path class="b k" d="M15 94L20.2 92.6L25.5 88.7L30.8 82.5L36 74.7L41.2 66L46.5 57.3L51.8 49.5L57 43.3L62.2 39.4L67.5 38L72.8 39.4L78 43.3L83.2 49.5L88.5 57.3L93.8 66L99 74.7L104.2 82.5L109.5 88.7L114.8 92.6L120 94L125.2 92.6L130.5 88.7L135.8 82.5L141 74.7L146.2 66L151.5 57.3L156.8 49.5L162 43.3L167.2 39.4L172.5 38L177.8 39.4L183 43.3L188.2 49.5L193.5 57.3L198.8 66L204 74.7L209.2 82.5L214.5 88.7L219.8 92.6L225 94"/><text class="fa" x="48" y="18" font-size="15">U</text><text class="fb" x="98" y="30" font-size="15">I</text></svg>
         <h1>Wechselstrom und <span class="betont">Schwingkreis</span></h1>
         <p class="untertitel">Warum aus der Steckdose 230 Volt kommen, obwohl die Spannung ständig ihr Vorzeichen wechselt, und wie ein Radio aus hunderten Sendern genau einen herausfischt.</p>
       </header>
@@ -81,10 +93,29 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Eine Lampe brennt ruhig an der Steckdose.
+              Wie oft pro Sekunde liegt an ihr überhaupt keine Spannung?</p>
+            <div class="wahl">
+              <button>Nie, sie leuchtet ja</button>
+              <button data-richtig>100-mal</button>
+              <button>230-mal</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Hundertmal
+              in der Sekunde geht die Spannung durch null, bei jeder
+              Schwingung zweimal. Ein Glühfaden kühlt in der kurzen Zeit
+              kaum ab, deshalb siehst du nichts davon. Manche billigen
+              LED-Lampen flimmern dagegen, und auf Handyvideos wird das
+              sichtbar.</p>
+          </div>
+
           <p>Eine Batterie hat einen Plus- und einen Minuspol, und der Strom fließt immer in
-            dieselbe Richtung. Die Steckdose ist anders. Ihre Spannung schwingt 50-mal in der
+            dieselbe Richtung.</p>
+
+          <p>Die Steckdose ist anders. Ihre Spannung schwingt 50-mal in der
             Sekunde von Plus nach Minus und zurück, der Strom in der Lampe ändert also ständig
-            seine Richtung. Das liegt am Kraftwerk: Dort drehen sich Spulen in einem Magnetfeld,
+            seine Richtung. Das liegt am Kraftwerk: Dort dreht sich ein Elektromagnet zwischen feststehenden Spulen,
             und eine gleichmäßige Drehung liefert von Natur aus eine Spannung, die wie eine
             Sinuskurve auf und ab geht (siehe <a href="induktion.html#vertiefung">Induktion</a>).</p>
 
@@ -114,8 +145,10 @@
 <text x="271.1" y="25.0" class="klein halo">Scheitelwert</text>
 </svg>
             <figcaption>Abb. 1: Die Netzspannung über zwei Perioden. Sie erreicht Spitzen von
-              325 Volt, wirkt im Mittel aber wie eine Gleichspannung von 230 Volt.</figcaption>
+              325 Volt, erzeugt in einem Widerstand aber dieselbe Wärme wie eine Gleichspannung von 230 Volt.</figcaption>
           </figure>
+
+          <h2>Was bedeuten die 230 Volt?</h2>
 
           <p>Die „230 Volt“ auf dem Typenschild sind kein Höchstwert. Die Spannung steigt bis auf
             etwa 325 Volt und fällt zwischendurch immer wieder auf null. Ein Wasserkocher wird an
@@ -136,10 +169,14 @@
             </div>
           </div>
 
+          <h2>Wie kommt Strom durch eine Lücke?</h2>
+
           <p>Interessant wird es mit zwei Bauteilen, die sich bei Gleichstrom ganz einfach verhalten.
             Ein <em>Kondensator</em> besteht aus zwei Platten mit einer Lücke dazwischen. Gleichstrom
             kommt nicht hindurch: Sind die Platten einmal geladen, ist Schluss. Wechselstrom dagegen
-            lädt den Kondensator ständig um, und in den Zuleitungen fließt Strom hin und her. Je
+            lädt den Kondensator ständig um, und in den Zuleitungen fließt Strom hin und her.</p>
+
+          <p>Je
             schneller die Spannung wechselt, desto mehr Strom fließt. Eine <em>Spule</em> verhält sich
             umgekehrt. Für Gleichstrom ist sie nur ein Stück Draht, gegen schnelle Änderungen wehrt sie
             sich dagegen, weil sie dabei eine Gegenspannung induziert. Hohe Frequenzen sperrt sie.</p>
@@ -161,9 +198,13 @@
               Fluss dreht es mühelos, aber schnell die Richtung wechseln lässt es sich kaum.</p>
           </div>
 
+          <h2>Wie fischt ein Radio einen Sender heraus?</h2>
+
           <p>Beide Bauteile reagieren außerdem zeitversetzt. Am Kondensator ist der Strom am
             größten, bevor die Spannung ihren Gipfel erreicht, an der Spule erst danach. Schaltet man
-            Spule und Kondensator zusammen, entsteht ein <em>Schwingkreis</em>. Die Energie pendelt
+            Spule und Kondensator zusammen, entsteht ein <em>Schwingkreis</em>.</p>
+
+          <p>Die Energie pendelt
             darin zwischen dem elektrischen Feld des Kondensators und dem Magnetfeld der Spule hin und
             her, genau wie bei einem Federpendel zwischen Spannung der Feder und Bewegung der Masse.
             Jeder Schwingkreis hat eine eigene Frequenz, bei der er besonders gern schwingt.</p>
@@ -186,6 +227,8 @@
               und Kondensatoren: Die tiefen Töne gehen zum großen Lautsprecher, die hohen zum kleinen.</p>
           </div>
 
+          <p class="modell-hinweis">Wie der Strom der Spannung vorauseilt oder nachhinkt, kannst du dir in Bewegung ansehen: <a href="#modell-zeiger">zum Modell in der Vertiefung</a>.</p>
+
           <div class="merkkasten">
             <span class="titel">Das Wichtigste in Kürze</span>
             <p>Wechselspannung ändert periodisch ihr Vorzeichen. Ihr Effektivwert ist die
@@ -198,19 +241,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Die Netzspannung ist mit 230 Volt angegeben. Ist das die höchste Spannung, die an der Steckdose auftritt?</summary>
-              <p>Nein. 230 Volt ist der Effektivwert, also die Gleichspannung, die in einem Widerstand dieselbe Wärme erzeugen würde. Die Spannung schwingt sinusförmig und erreicht in jeder Halbperiode einen Scheitelwert von etwa 325 Volt, einmal positiv und einmal negativ.</p>
-            </details>
-            <details class="frage">
-              <summary>Zwischen den Platten eines Kondensators sitzt ein Isolator. Wie kann trotzdem Wechselstrom durch ihn fließen?</summary>
-              <p>Durch den Isolator fließt keine Ladung. Der Kondensator wird aber im Takt der Wechselspannung geladen, entladen und umgekehrt geladen. Dabei fließen in den Zuleitungen ständig Ladungen hin und her, und genau das misst ein Strommessgerät im Kreis. Bei gleicher Spannung gilt: Je höher die Frequenz, desto öfter wird umgeladen und desto größer ist dieser Strom.</p>
-            </details>
-            <details class="frage">
-              <summary>Ein Schwingkreis wird genau bei seiner Eigenfrequenz angetrieben. Wie kann die Spannung am Kondensator dann viel größer sein als die Spannung der Quelle?</summary>
-              <p>Bei Resonanz pendelt die Energie zwischen Kondensator und Spule hin und her, und die Quelle muss nur die kleinen Verluste im Widerstand nachliefern. Die Spannungen an Spule und Kondensator sind dabei gleich groß, aber genau entgegengesetzt, sie heben sich in der Summe auf. Jede für sich kann deshalb ein Vielfaches der Quellspannung betragen, das Vielfache ist die Güte des Kreises.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Die Netzspannung ist mit 230 Volt angegeben. Ist das die höchste Spannung, die an der Steckdose auftritt?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, sie erreicht etwa 325 Volt</button>
+                <button>Ja, höher steigt sie nie</button>
+                <button>Nein, sie erreicht etwa 460 Volt</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>230 Volt ist der Effektivwert, also die Gleichspannung, die in einem Widerstand dieselbe Wärme erzeugen würde. Die Spannung schwingt sinusförmig und erreicht in jeder Halbperiode einen Scheitelwert von etwa 325 Volt, einmal positiv und einmal negativ.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Zwischen den Platten eines Kondensators sitzt ein Isolator. Wie kann trotzdem Wechselstrom durch ihn fließen?</p>
+              <div class="wahl">
+                <button>Die Elektronen springen über die Lücke</button>
+                <button>Der Isolator wird bei Wechselstrom leitend</button>
+                <button data-richtig>Der Kondensator wird ständig umgeladen</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Durch den Isolator fließt keine Ladung. Der Kondensator wird aber im Takt der Wechselspannung geladen, entladen und umgekehrt geladen. Dabei fließen in den Zuleitungen ständig Ladungen hin und her, und genau das misst ein Strommessgerät im Kreis. Bei gleicher Spannung gilt: Je höher die Frequenz, desto öfter wird umgeladen und desto größer ist dieser Strom.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Schwingkreis wird genau bei seiner Eigenfrequenz angetrieben. Wie kann die Spannung am Kondensator dann viel größer sein als die Spannung der Quelle?</p>
+              <div class="wahl">
+                <button>Die Quelle liefert bei Resonanz mehr Spannung</button>
+                <button data-richtig>Energie sammelt sich im Kreis und pendelt hin und her</button>
+                <button>Der Widerstand wird bei Resonanz null</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Bei Resonanz pendelt die Energie zwischen Kondensator und Spule hin und her, und die Quelle muss nur die kleinen Verluste im Widerstand nachliefern. Die Spannungen an Spule und Kondensator sind dabei gleich groß, aber genau entgegengesetzt, sie heben sich in der Summe auf. Jede für sich kann deshalb ein Vielfaches der Quellspannung betragen, das Vielfache ist die Güte des Kreises.</p>
+            </div>
           </div>
         </section>
 
@@ -240,7 +298,7 @@
 <text x="84" y="99" class="klein">U₀</text>
 <circle class="punkt" cx="160" cy="40" r="3"/>
 <circle class="achse" cx="122" cy="40" r="3.5" fill="none"/><circle class="achse" cx="128" cy="79" r="3.5" fill="none"/>
-<path class="achse" d="M160 40L126 30" style="stroke-width:2"/>
+<path class="achse" d="M160 40L125.5 40" style="stroke-width:2"/>
 <path class="hilfslinie" d="M160 40L131 74"/>
 <text x="112" y="28" text-anchor="middle" class="klein">1</text><text x="116" y="83" text-anchor="end" class="klein">2</text>
 <text x="160" y="25" text-anchor="middle" class="klein">S</text>
@@ -257,13 +315,25 @@
               über den Widerstand, in Stellung 2 entlädt er sich über denselben Widerstand.</figcaption>
           </figure>
 
-          <p>Weil $U_0$ konstant ist, ergibt die Ableitung nach der Zeit
-            $0 = R\dot{I} + I/C$. Trennung der Variablen liefert
-            $\mathrm{d}I/I = -\mathrm{d}t/(RC)$, also $\ln I = -t/(RC) + \text{konst.}$ Im ersten Moment
-            trägt der leere Kondensator keine Spannung, die ganze Quellenspannung liegt am Widerstand,
-            und es fließt $I_0 = U_0/R$. Damit gilt</p>
-          $$ I(t) = \frac{U_0}{R}\,\mathrm{e}^{-t/\tau}, \qquad
-             U_C(t) = U_0 - R\,I = U_0\left(1 - \mathrm{e}^{-t/\tau}\right), \qquad \tau = RC . $$
+          <ol class="herleitung">
+            <li>
+              <p>Weil $U_0$ konstant ist, ergibt die Ableitung nach der Zeit
+                $0 = R\dot{I} + I/C$.</p>
+            </li>
+            <li>
+              <p>Trennung der Variablen liefert
+                $\mathrm{d}I/I = -\mathrm{d}t/(RC)$, also $\ln I = -t/(RC) + \text{konst.}$</p>
+            </li>
+            <li>
+              <p>Im ersten Moment
+                trägt der leere Kondensator keine Spannung, die ganze Quellenspannung liegt am Widerstand,
+                und es fließt $I_0 = U_0/R$.</p>
+            </li>
+            <li>
+              <p>Damit gilt</p>
+              $$ \begin{gathered} I(t) = \frac{U_0}{R}\,\mathrm{e}^{-t/\tau}, \\ U_C(t) = U_0 - R\,I = U_0\left(1 - \mathrm{e}^{-t/\tau}\right), \\ \tau = RC . \end{gathered} $$
+            </li>
+          </ol>
           <p>Die <em>Zeitkonstante</em> $\tau = RC$ hat die Einheit
             $\Omega\,\mathrm{F} = (\mathrm{V/A})(\mathrm{A\,s/V}) = \mathrm{s}$. Der Strom ist anfangs am
             größten und klingt exponentiell ab. Je mehr Ladung schon auf den Platten sitzt, desto
@@ -274,8 +344,7 @@
           <p>Zum <strong>Entladen</strong> legt man den Schalter auf Stellung 2. Jetzt fehlt die Quelle,
             und die Maschenregel lautet $0 = RI + Q/C$, also $\dot{Q} = -Q/(RC)$. Mit der Anfangsladung
             $Q_0 = C U_0$ folgt</p>
-          $$ Q(t) = C U_0\,\mathrm{e}^{-t/\tau}, \qquad U_C(t) = U_0\,\mathrm{e}^{-t/\tau}, \qquad
-             I(t) = -\frac{U_0}{R}\,\mathrm{e}^{-t/\tau} . $$
+          $$ \begin{gathered} Q(t) = C U_0\,\mathrm{e}^{-t/\tau}, \qquad U_C(t) = U_0\,\mathrm{e}^{-t/\tau}, \\ I(t) = -\frac{U_0}{R}\,\mathrm{e}^{-t/\tau} . \end{gathered} $$
           <p>Das Minuszeichen beim Strom heißt nur, dass der Entladestrom gegen die beim Laden gewählte
             Zählrichtung fließt. Dem Betrag nach fällt er wie die Spannung mit derselben Zeitkonstante ab
             (Abb. 3, rechts): Je weniger Ladung noch da ist, desto kleiner die treibende Spannung.</p>
@@ -342,10 +411,9 @@
           <p>Beim Laden transportiert die Quelle die Ladung $C U_0$ über die Spannung $U_0$ und gibt
             dabei die Energie $C U_0^2$ ab. Im Kondensator stecken am Ende aber nur
             $\tfrac{1}{2} C U_0^2$. Den Rest setzt der Widerstand in Wärme um:</p>
-          $$ W_R = \int_0^\infty R\,I^2\,\mathrm{d}t = R\,\frac{U_0^2}{R^2}\int_0^\infty \mathrm{e}^{-2t/\tau}\,\mathrm{d}t
-             = \frac{U_0^2}{R}\cdot\frac{RC}{2} = \frac{1}{2}\,C\,U_0^2 . $$
+          $$ \begin{aligned} W_R &= \int_0^\infty R\,I^2\,\mathrm{d}t = R\,\frac{U_0^2}{R^2}\int_0^\infty \mathrm{e}^{-2t/\tau}\,\mathrm{d}t = \frac{U_0^2}{R}\cdot\frac{RC}{2} \\ &= \frac{1}{2}\,C\,U_0^2 . \end{aligned} $$
           <p>Der Widerstand $R$ fällt dabei heraus. Ein kleiner Widerstand lädt schneller, verheizt
-            aber trotzdem genau die Hälfte. Das gilt beim Laden aus einer festen Spannung immer.</p>
+            aber trotzdem genau die Hälfte. Das gilt immer, wenn man einen leeren Kondensator aus einer festen Spannung lädt.</p>
 
           <h2 id="wechselspannung">Wechselspannung und Effektivwert</h2>
 
@@ -389,7 +457,7 @@
 
           <figure class="abbildung">
             <div class="abb-reihe">
-<svg class="abb" viewBox="0 0 320 190" role="img" aria-label="Spannung und Strom an einer Kondensator über der Zeit, um eine Viertelperiode gegeneinander verschoben">
+<svg class="abb" viewBox="0 0 320 190" role="img" aria-label="Spannung und Strom an einem Kondensator über der Zeit, um eine Viertelperiode gegeneinander verschoben">
 <defs><marker id="pfeil-abb4c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
 <path class="achse" d="M30 88L311 88M30 150L30 22"/>
 <text x="307" y="103" class="klein">t</text>
@@ -449,13 +517,11 @@
             $\hat{I} = \hat{U}/|\underline{Z}|$, und $\varphi$ ist der Winkel, um den die Spannung dem
             Strom vorauseilt, mit $\tan\varphi = \operatorname{Im}\underline{Z}/\operatorname{Re}\underline{Z}$.
             Der Betrag $|\underline{Z}|$ heißt <em>Scheinwiderstand</em>, der Imaginärteil $X$ ist der
-            Blindwiderstand.</p>
+            Blindwiderstand mit Vorzeichen: $X = X_L$ bei der Spule, $X = -X_C$ beim Kondensator.</p>
 
           <h3>Reihenschaltung und Zeigerdiagramm</h3>
           <p>Für $R$, $L$ und $C$ in Reihe ist</p>
-          $$ \underline{Z} = R + \mathrm{i}\left(\omega L - \frac{1}{\omega C}\right), \qquad
-             |\underline{Z}| = \sqrt{R^2 + \left(\omega L - \frac{1}{\omega C}\right)^2}, \qquad
-             \tan\varphi = \frac{\omega L - 1/(\omega C)}{R} . $$
+          $$ \begin{gathered} \underline{Z} = R + \mathrm{i}\left(\omega L - \frac{1}{\omega C}\right), \\ |\underline{Z}| = \sqrt{R^2 + \left(\omega L - \frac{1}{\omega C}\right)^2}, \\ \tan\varphi = \frac{\omega L - 1/(\omega C)}{R} . \end{gathered} $$
           <p>Anschaulich zeichnet man jede komplexe Größe als Pfeil in der Ebene, der mit $\omega$ gegen den
             Uhrzeigersinn umläuft; der Momentanwert ist seine Projektion auf die reelle Achse. Weil alle
             Pfeile gleich schnell rotieren, genügt ein Schnappschuss, das <em>Zeigerdiagramm</em>
@@ -487,19 +553,21 @@
 </svg>
             <figcaption>Abb. 5: Zeigerdiagramm einer Reihenschaltung aus $R$, $L$ und $C$. Der Strom
               (rot) ist allen Bauteilen gemeinsam. Die Teilspannungen (blau) addieren sich als Pfeile zur
-              Quellenspannung $\hat{U}$ (schwarz), die hier um $\varphi$ vor dem Strom liegt.</figcaption>
+              Quellenspannung $\hat{U}$ (der Pfeil von Anfang bis Ende der Kette), die hier um $\varphi$ vor dem Strom liegt.</figcaption>
           </figure>
 
           <p>Im folgenden Modell kannst du die Zeiger rotieren lassen und die Frequenz verändern. Achte
             darauf, wie sich Länge und Richtung des Stromzeigers ändern.</p>
 
-          <figure class="interaktiv" data-modell="zeiger">
+          <figure class="interaktiv" id="modell-zeiger" data-modell="zeiger">
             <span class="titel">Zum Ausprobieren</span>
             <figcaption>Die umlaufenden Zeiger von Spannung (blau) und Strom (rot) und daneben (am
-              Handy darunter) ihr zeitlicher Verlauf. Die Höhe einer Zeigerspitze ist der Momentanwert. Wähle ein Bauteil und
+              Handy darunter) ihr zeitlicher Verlauf. Hier ist die Höhe einer Zeigerspitze der Momentanwert (also
+              ein Sinus statt des Kosinus im Text, am Phasenunterschied ändert das nichts). Wähle ein Bauteil und
               verschiebe die Frequenz: Beim Kondensator wächst der Strom mit der Frequenz, bei der Spule
-              sinkt er. Im Reihenschwingkreis (Güte 2) zeigen dünne Pfeile die Spannungen an Widerstand,
-              Spule und Kondensator. Bei $\omega = \omega_0$ heben sich die beiden letzten genau auf.</figcaption>
+              sinkt er. Im Reihenschwingkreis (Güte 2) zeigen dünne Pfeile die Spannungen an
+              Spule und Kondensator. Bei $\omega = \omega_0$ heben sie sich genau auf. Die Spannung am Widerstand
+              hat im gewählten Maßstab denselben Zeiger wie der Strom.</figcaption>
           </figure>
 
           <h3 id="leistung">Leistung</h3>
@@ -517,9 +585,7 @@
           <h3 id="filter">Das RC-Glied als Filter</h3>
           <p>Schaltet man $R$ und $C$ in Reihe und greift die Spannung am Kondensator ab (Abb. 6, links),
             wirkt die Schaltung als Spannungsteiler mit frequenzabhängigem Verhältnis:</p>
-          $$ \frac{\underline{U}_\text{aus}}{\underline{U}_\text{ein}} = \frac{\underline{Z}_C}{R + \underline{Z}_C}
-             = \frac{1}{1 + \mathrm{i}\omega RC}, \qquad
-             \frac{\hat{U}_\text{aus}}{\hat{U}_\text{ein}} = \frac{1}{\sqrt{1 + (\omega RC)^2}} . $$
+          $$ \begin{gathered} \frac{\underline{U}_\text{aus}}{\underline{U}_\text{ein}} = \frac{\underline{Z}_C}{R + \underline{Z}_C} = \frac{1}{1 + \mathrm{i}\omega RC}, \\ \frac{\hat{U}_\text{aus}}{\hat{U}_\text{ein}} = \frac{1}{\sqrt{1 + (\omega RC)^2}} . \end{gathered} $$
           <p>Tiefe Frequenzen kommen fast ungeschwächt durch, hohe werden unterdrückt: ein
             <em>Tiefpass</em>. Bei der Grenzfrequenz $\omega_\text{g} = 1/(RC) = 1/\tau$ ist das Verhältnis
             $1/\sqrt{2}$, die Leistung am Ausgang also halbiert. Weit darüber fällt es wie
@@ -564,7 +630,7 @@
 <circle class="punkt" cx="172.5" cy="62.2" r="3"/>
 <text x="51.4" y="45.0" class="klein blau halo">Tiefpass</text>
 <text x="293.6" y="45.0" text-anchor="end" class="klein kupfer halo">Hochpass</text>
-<text x="170" y="182" text-anchor="middle" class="klein">Û<tspan dy="3" font-size="9">aus</tspan><tspan dy="-3"> </tspan>/ Û<tspan dy="3" font-size="9">ein</tspan></text>
+<text x="52" y="20" class="klein halo">Û<tspan dy="3" font-size="9">aus</tspan><tspan dy="-3"> </tspan>/ Û<tspan dy="3" font-size="9">ein</tspan></text>
 </svg>
 </div>
             <figcaption>Abb. 6: Links ein RC-Tiefpass. Rechts das Verhältnis der Amplituden am Ausgang und
@@ -652,8 +718,7 @@
           </figure>
 
           <p>Quantitativ liefert die Maschenregel $U_C + U_L = 0$, mit $U_L = L\dot{I}$ also</p>
-          $$ \frac{Q}{C} + L\,\dot{I} = 0 \quad\Longrightarrow\quad
-             \ddot{Q} + \omega_0^2\,Q = 0, \qquad \omega_0 = \frac{1}{\sqrt{LC}} . $$
+          $$ \begin{gathered} \frac{Q}{C} + L\,\dot{I} = 0 \quad \Longrightarrow\quad \ddot{Q} + \omega_0^2\,Q = 0, \\ \omega_0 = \frac{1}{\sqrt{LC}} . \end{gathered} $$
           <p>Leitet man noch einmal ab, gilt dieselbe Gleichung für den Strom, $\ddot{I} + \omega_0^2 I = 0$.
             Das ist die Gleichung des <a href="../schwingungen-wellen/harmonische-schwingung.html">harmonischen
             Oszillators</a>. Mit $Q(0) = Q_0$ und $I(0) = 0$ ist
@@ -682,9 +747,8 @@
           <h3>Der gedämpfte RLC-Kreis</h3>
           <p>Jeder echte Kreis hat einen Widerstand, und sei es nur der des Spulendrahts. Mit
             $U_R + U_C + U_L = 0$ wird</p>
-          $$ L\ddot{Q} + R\dot{Q} + \frac{Q}{C} = 0 \quad\Longrightarrow\quad
-             \ddot{Q} + 2\gamma\,\dot{Q} + \omega_0^2\,Q = 0, \qquad 2\gamma = \frac{R}{L} . $$
-          <p>Oft schreibt man dieselbe Gleichung für den Strom und kürzt dort
+          $$ \begin{gathered} L\ddot{Q} + R\dot{Q} + \frac{Q}{C} = 0 \quad \Longrightarrow\quad \ddot{Q} + 2\gamma\,\dot{Q} + \omega_0^2\,Q = 0, \\ 2\gamma = \frac{R}{L} . \end{gathered} $$
+          <p data-symbole='{"γ": "Dämpfungsgröße: auf dieser Seite Abklingrate mit 2γ = R/L, in der anderen Schreibweise γ = R/L"}'>Oft schreibt man dieselbe Gleichung für den Strom und kürzt dort
             $\gamma = R/L$ ab. Hier steht wie auf der Seite zur
             <a href="../schwingungen-wellen/erzwungene-schwingung.html">gedämpften Schwingung</a> der
             Faktor 2 vor $\gamma$, damit alle Formeln von dort direkt übernommen werden können. Es gibt
@@ -746,16 +810,26 @@
               $\Delta\omega = R/L$.</figcaption>
           </figure>
 
-          <p>Die Wirkleistung $\langle P\rangle = \tfrac{1}{2}\hat{I}^2 R$ fällt auf die Hälfte, wenn
-            $|\omega L - 1/(\omega C)| = R$ ist. Die beiden Lösungen dieser Bedingung liegen genau
-            $\Delta\omega = R/L = 2\gamma$ auseinander. Das Verhältnis aus Resonanzfrequenz und Bandbreite ist die
-            <em>Güte</em></p>
-          $$ Q_\text{G} = \frac{\omega_0}{\Delta\omega} = \frac{\omega_0 L}{R} = \frac{1}{R}\sqrt{\frac{L}{C}} . $$
+          <ol class="herleitung">
+            <li>
+              <p>Die Wirkleistung $\langle P\rangle = \tfrac{1}{2}\hat{I}^2 R$ fällt auf die Hälfte, wenn
+                $|\omega L - 1/(\omega C)| = R$ ist.</p>
+            </li>
+            <li>
+              <p>Die beiden Lösungen dieser Bedingung liegen genau
+                $\Delta\omega = R/L = 2\gamma$ auseinander.</p>
+            </li>
+            <li>
+              <p>Das Verhältnis aus Resonanzfrequenz und Bandbreite ist die
+                <em>Güte</em></p>
+              $$ Q_\text{G} = \frac{\omega_0}{\Delta\omega} = \frac{\omega_0 L}{R} = \frac{1}{R}\sqrt{\frac{L}{C}} . $$
+            </li>
+          </ol>
           <p>(Der Index G unterscheidet sie von der Ladung $Q$.) Bei Resonanz liegt am Kondensator die
             Spannung $\hat{U}_C = \hat{I}/(\omega_0 C) = \hat{U}/(\omega_0 RC) = Q_\text{G}\,\hat{U}$, an der
             Spule ebenso viel, nur gegenphasig. Diese <em>Spannungsüberhöhung</em> nutzt das Radio: Ein
             Kreis mit $Q_\text{G} \approx 100$ verstärkt das schwache Antennensignal des gewünschten Senders
-            hundertfach, Sender daneben kaum. Sie kann aber auch gefährlich werden, denn an Spule und
+            hundertfach, einen Sender mit $10\,\%$ höherer Frequenz nur noch etwa fünffach. Sie kann aber auch gefährlich werden, denn an Spule und
             Kondensator können Spannungen weit über der Quellenspannung auftreten.</p>
 
           <div class="merkkasten">
@@ -813,8 +887,7 @@
               Einheitencheck: $\mathrm{H/s} = \mathrm{V\,s/(A\,s)} = \Omega$ ✓</p>
 
             <p><strong>2. Scheinwiderstand und Strom.</strong>
-              $$ |\underline{Z}| = \sqrt{R^2 + X_L^2} = \sqrt{(30\,\Omega)^2 + (125{,}7\,\Omega)^2} = 129{,}2\,\Omega, \qquad
-                 I_\text{eff} = \frac{230\,\mathrm{V}}{129{,}2\,\Omega} = 1{,}78\,\mathrm{A} . $$</p>
+              $$ \begin{gathered} \begin{aligned} |\underline{Z}| &= \sqrt{R^2 + X_L^2} = \sqrt{(30\,\Omega)^2 + (125{,}7\,\Omega)^2} \\ &= 129{,}2\,\Omega, \end{aligned} \\ I_\text{eff} = \frac{230\,\mathrm{V}}{129{,}2\,\Omega} = 1{,}78\,\mathrm{A} . \end{gathered} $$</p>
 
             <p><strong>3. Phase.</strong> $\tan\varphi = X_L/R = 125{,}7/30 = 4{,}19$, also
               $\varphi = 76{,}6^\circ$ und $\cos\varphi = 0{,}232$. Der Strom hinkt der Spannung um
@@ -840,13 +913,11 @@
               Resonanz.</p>
 
             <p><strong>1. Kapazität.</strong> Aus $\omega_0 = 1/\sqrt{LC}$:
-              $$ C = \frac{1}{(2\pi f_0)^2 L} = \frac{1}{(2\pi \cdot 1{,}0 \cdot 10^{6}\,\mathrm{s^{-1}})^2 \cdot 200 \cdot 10^{-6}\,\mathrm{H}}
-                 = 1{,}27 \cdot 10^{-10}\,\mathrm{F} = 127\,\mathrm{pF} . $$
+              $$ \begin{aligned} C &= \frac{1}{(2\pi f_0)^2 L} \\ &= \frac{1}{(2\pi \cdot 1{,}0 \cdot 10^{6}\,\mathrm{s^{-1}})^2 \cdot 200 \cdot 10^{-6}\,\mathrm{H}} \\ &= 1{,}27 \cdot 10^{-10}\,\mathrm{F} = 127\,\mathrm{pF} . \end{aligned} $$
               Einheitencheck: $\mathrm{s^2/H} = \mathrm{s^2\,A/(V\,s)} = \mathrm{A\,s/V} = \mathrm{F}$ ✓</p>
 
             <p><strong>2. Güte und Bandbreite.</strong>
-              $$ Q_\text{G} = \frac{\omega_0 L}{R} = \frac{2\pi \cdot 10^{6}\,\mathrm{s^{-1}} \cdot 200 \cdot 10^{-6}\,\mathrm{H}}{10\,\Omega} = 125{,}7, \qquad
-                 \Delta f = \frac{f_0}{Q_\text{G}} = \frac{1{,}0\,\mathrm{MHz}}{125{,}7} = 7{,}96\,\mathrm{kHz} . $$</p>
+              $$ \begin{gathered} \begin{aligned} Q_\text{G} &= \frac{\omega_0 L}{R} = \frac{2\pi \cdot 10^{6}\,\mathrm{s^{-1}} \cdot 200 \cdot 10^{-6}\,\mathrm{H}}{10\,\Omega} \\ &= 125{,}7, \end{aligned} \\ \Delta f = \frac{f_0}{Q_\text{G}} = \frac{1{,}0\,\mathrm{MHz}}{125{,}7} = 7{,}96\,\mathrm{kHz} . \end{gathered} $$</p>
 
             <p><strong>3. Strom und Spannung bei Resonanz.</strong>
               $\hat{I} = \hat{U}/R = 1{,}0\,\mathrm{mV}/10\,\Omega = 0{,}10\,\mathrm{mA}$ und
@@ -877,6 +948,13 @@
               <li>Welcher Strom fließt (Effektiv- und Scheitelwert), und wie groß ist der Widerstand der
                 Heizwendel?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Scheitelwert der Spannung <span class="eingabe"><input data-wert="325.3" data-einheit="V"> <span class="einheit">V</span></span></label>
+              <label>Periodendauer <span class="eingabe"><input data-wert="20" data-einheit="ms"> <span class="einheit">ms</span></span></label>
+              <label>Strom, Effektivwert <span class="eingabe"><input data-wert="8.6957" data-einheit="A"> <span class="einheit">A</span></span></label>
+              <label>Strom, Scheitelwert <span class="eingabe"><input data-wert="12.298" data-einheit="A"> <span class="einheit">A</span></span></label>
+              <label>Widerstand <span class="eingabe"><input data-wert="26.45" data-einheit="Ω"> <span class="einheit">Ω</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Beim Sinus ist der Scheitelwert das $\sqrt{2}$-Fache des Effektivwerts, die Periodendauer der Kehrwert der Frequenz. Mit Effektivwerten rechnest du die Leistung wie bei Gleichstrom: Strom aus Leistung und Spannung, Widerstand aus Spannung und Strom.</p>
@@ -902,6 +980,14 @@
               <li>Berechne beide Blindwiderstände bei $50\,\mathrm{Hz}$ und bei $5{,}0\,\mathrm{kHz}$.</li>
               <li>Bei welcher Frequenz sind beide gleich groß, und wie groß sind sie dann?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$X_C$ bei 50 Hz <span class="eingabe"><input data-wert="318.31" data-einheit="Ω"> <span class="einheit">Ω</span></span></label>
+              <label>$X_L$ bei 50 Hz <span class="eingabe"><input data-wert="7.854" data-einheit="Ω"> <span class="einheit">Ω</span></span></label>
+              <label>$X_C$ bei 5 kHz <span class="eingabe"><input data-wert="3.1831" data-einheit="Ω"> <span class="einheit">Ω</span></span></label>
+              <label>$X_L$ bei 5 kHz <span class="eingabe"><input data-wert="785.4" data-einheit="Ω"> <span class="einheit">Ω</span></span></label>
+              <label>gleich groß bei <span class="eingabe"><input data-wert="318.31" data-einheit="Hz"> <span class="einheit">Hz</span></span></label>
+              <label>Widerstand dort <span class="eingabe"><input data-wert="50" data-einheit="Ω"> <span class="einheit">Ω</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Der Blindwiderstand des Kondensators ist $1/(\omega C)$, der der Spule $\omega L$, mit $\omega = 2\pi f$. Für die Frequenz, bei der beide gleich groß sind, setzt du die beiden Ausdrücke gleich und löst nach $\omega$ auf.</p>
@@ -919,7 +1005,7 @@
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"U_0": "Anfangsspannung des Kondensators"}'>
             <h3>Aufgabe 3
               <span class="schwierigkeit" data-stufe="mittel">mittel</span>
             </h3>
@@ -931,6 +1017,13 @@
               <li>Nach welcher Zeit ist die Spannung auf die Hälfte gefallen, nach welcher auf $1{,}0\,\mathrm{V}$?</li>
               <li>Wie viel Wärme entsteht insgesamt im Widerstand?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Zeitkonstante <span class="eingabe"><input data-wert="4.7" data-einheit="s"> <span class="einheit">s</span></span></label>
+              <label>Anfangsstrom <span class="eingabe"><input data-wert="255.32" data-einheit="μA"> <span class="einheit">μA</span></span></label>
+              <label>Zeit bis zur Hälfte <span class="eingabe"><input data-wert="3.2578" data-einheit="s"> <span class="einheit">s</span></span></label>
+              <label>Zeit bis 1,0 V <span class="eingabe"><input data-wert="11.679" data-einheit="s"> <span class="einheit">s</span></span></label>
+              <label>Wärme <span class="eingabe"><input data-wert="7.2" data-einheit="mJ"> <span class="einheit">mJ</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Die Spannung fällt exponentiell mit der Zeitkonstante $RC$, der Anfangsstrom folgt aus dem ohmschen Gesetz. Für die Zeiten löst du die Exponentialfunktion mit dem Logarithmus nach $t$ auf. Für die Wärme überlegst du, wie viel Energie der Kondensator am Anfang gespeichert hatte.</p>
@@ -960,6 +1053,13 @@
                 $10\,\mathrm{kHz}$ verschoben?</li>
               <li>Wie viel käme bei $100\,\mathrm{Hz}$ durch, wenn man $R$ und $C$ zum Hochpass vertauscht?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Grenzfrequenz <span class="eingabe"><input data-wert="1.5915" data-einheit="kHz"> <span class="einheit">kHz</span></span></label>
+              <label>Anteil bei 100 Hz <span class="eingabe"><input data-wert="0.99803"> <span class="einheit"></span></span></label>
+              <label>Anteil bei 10 kHz <span class="eingabe"><input data-wert="0.15718"> <span class="einheit"></span></span></label>
+              <label>Winkel <span class="eingabe"><input data-wert="-80.957" data-einheit="°" data-periode="360"> <span class="einheit">°</span></span></label>
+              <label>Hochpass bei 100 Hz <span class="eingabe"><input data-wert="0.062708"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Die Grenzfrequenz ist die Frequenz, bei der Widerstand und Blindwiderstand des Kondensators gleich groß sind. Der Tiefpass ist ein Spannungsteiler, und das Verhältnis von Ausgang zu Eingang hängt nur von $f/f_\text{g}$ ab; den Phasenwinkel liefert der Arkustangens dieses Verhältnisses. Beim Hochpass greifst du die Spannung am Widerstand ab.</p>
@@ -976,7 +1076,7 @@
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"U_0": "Anfangsspannung des Kondensators"}'>
             <h3>Aufgabe 5
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -989,6 +1089,15 @@
                 Energie ist nach einer Periode noch vorhanden?</li>
               <li>Ab welchem Widerstand schwingt der Kreis nicht mehr? Wie groß ist die Güte?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$f_0$ <span class="eingabe"><input data-wert="1.5915" data-einheit="kHz"> <span class="einheit">kHz</span></span></label>
+              <label>$\gamma$ <span class="eingabe"><input data-wert="1000" data-einheit="s⁻¹"> <span class="einheit">s⁻¹</span></span></label>
+              <label>$f_\text{d}$ <span class="eingabe"><input data-wert="1.5836" data-einheit="kHz"> <span class="einheit">kHz</span></span></label>
+              <label>Anzahl der Perioden <span class="eingabe"><input data-wert="1.5836"> <span class="einheit"></span></span></label>
+              <label>Restenergie <span class="eingabe"><input data-wert="28.281" data-einheit="%"> <span class="einheit">%</span></span></label>
+              <label>Grenzwiderstand <span class="eingabe"><input data-wert="400" data-einheit="Ω"> <span class="einheit">Ω</span></span></label>
+              <label>Güte <span class="eingabe"><input data-wert="5"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Die Eigenfrequenz hängt nur von $L$ und $C$ ab, die Abklingrate nur von $R$ und $L$; die gedämpfte Frequenz setzt sich aus beiden zusammen wie beim gedämpften Federpendel. Die Energie ist proportional zum Quadrat der Amplitude. Für die Grenze des Schwingens fragst du, wann der Ausdruck unter der Wurzel null wird.</p>
@@ -1027,6 +1136,14 @@
               <li>Welche Spannung liegt am Kondensator? Vergleiche mit der Güte.</li>
               <li>Wie breit ist die Resonanzkurve (in Hz), und welche Leistung nimmt der Kreis auf?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Resonanzfrequenz <span class="eingabe"><input data-wert="503.29" data-einheit="Hz"> <span class="einheit">Hz</span></span></label>
+              <label>Strom <span class="eingabe"><input data-wert="0.5" data-einheit="A"> <span class="einheit">A</span></span></label>
+              <label>Spannung am Kondensator <span class="eingabe"><input data-wert="158.11" data-einheit="V"> <span class="einheit">V</span></span></label>
+              <label>Güte <span class="eingabe"><input data-wert="15.811"> <span class="einheit"></span></span></label>
+              <label>Breite <span class="eingabe"><input data-wert="31.831" data-einheit="Hz"> <span class="einheit">Hz</span></span></label>
+              <label>Leistung <span class="eingabe"><input data-wert="5" data-einheit="W"> <span class="einheit">W</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Bei Resonanz heben sich die Blindwiderstände von Spule und Kondensator auf, es bleibt nur $R$. Damit hast du den Strom; die Kondensatorspannung ist dieser Strom mal dem Blindwiderstand des Kondensators. Die Breite der Resonanzkurve hängt über die Güte mit der Resonanzfrequenz zusammen, und Leistung wird nur im Widerstand umgesetzt.</p>

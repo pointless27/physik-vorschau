@@ -29,15 +29,15 @@
   /* Baryonen: Schlüssel = sortierte Quarks */
   var BARYONEN = {
     uuu: [["Δ⁺⁺", 1232, "3/2", "5,6·10⁻²⁴ s"]],
-    duu: [["Proton p", 938.27, "1/2", "stabil (über 10³⁴ Jahre)"], ["Δ⁺", 1232, "3/2", "5,6·10⁻²⁴ s"]],
-    ddu: [["Neutron n", 939.57, "1/2", "879 s (frei)"], ["Δ⁰", 1232, "3/2", "5,6·10⁻²⁴ s"]],
+    duu: [["Proton p", 938.27, "1/2", "länger als 10³⁴ Jahre"], ["Δ⁺", 1232, "3/2", "5,6·10⁻²⁴ s"]],
+    ddu: [["Neutron n", 939.57, "1/2", "878 s (frei)"], ["Δ⁰", 1232, "3/2", "5,6·10⁻²⁴ s"]],
     ddd: [["Δ⁻", 1232, "3/2", "5,6·10⁻²⁴ s"]],
     suu: [["Σ⁺", 1189.4, "1/2", "8,0·10⁻¹¹ s"], ["Σ*⁺", 1382.8, "3/2", "1,8·10⁻²³ s"]],
     dsu: [["Λ", 1115.7, "1/2", "2,6·10⁻¹⁰ s"], ["Σ⁰", 1192.6, "1/2", "7,4·10⁻²⁰ s"], ["Σ*⁰", 1383.7, "3/2", "1,8·10⁻²³ s"]],
     dds: [["Σ⁻", 1197.4, "1/2", "1,5·10⁻¹⁰ s"], ["Σ*⁻", 1387.2, "3/2", "1,7·10⁻²³ s"]],
     ssu: [["Ξ⁰", 1314.9, "1/2", "2,9·10⁻¹⁰ s"], ["Ξ*⁰", 1531.8, "3/2", "7,2·10⁻²³ s"]],
-    dss: [["Ξ⁻", 1321.7, "1/2", "1,6·10⁻¹⁰ s"], ["Ξ*⁻", 1535.0, "3/2", "6,7·10⁻²³ s"]],
-    sss: [["Ω⁻", 1672.5, "3/2", "8,2·10⁻¹¹ s"]]
+    dss: [["Ξ⁻", 1321.7, "1/2", "1,6·10⁻¹⁰ s"], ["Ξ*⁻", 1535.0, "3/2", "6,6·10⁻²³ s"]],
+    sss: [["Ω⁻", 1672.45, "3/2", "8,2·10⁻¹¹ s"]]
   };
   /* Mesonen: Schlüssel = Quark + Antiquark (Großbuchstabe) */
   var MISCH = [["π⁰", 134.98, "0", "8,4·10⁻¹⁷ s"], ["η", 547.9, "0", "5,0·10⁻¹⁹ s"], ["ρ⁰", 775, "1", "4,4·10⁻²⁴ s"],
@@ -46,7 +46,7 @@
     uD: [["π⁺", 139.57, "0", "2,6·10⁻⁸ s"], ["ρ⁺", 775, "1", "4,4·10⁻²⁴ s"]],
     dU: [["π⁻", 139.57, "0", "2,6·10⁻⁸ s"], ["ρ⁻", 775, "1", "4,4·10⁻²⁴ s"]],
     uU: MISCH, dD: MISCH,
-    sS: [["η′", 957.8, "0", "3,5·10⁻²¹ s"], ["φ", 1019.5, "1", "1,5·10⁻²² s"]],
+    sS: [["η′", 957.8, "0", "3,5·10⁻²¹ s"], ["φ", 1019.46, "1", "1,5·10⁻²² s"]],
     uS: [["K⁺", 493.68, "0", "1,2·10⁻⁸ s"], ["K*⁺", 891.7, "1", "1,3·10⁻²³ s"]],
     dS: [["K⁰", 497.61, "0", "9·10⁻¹¹ s bzw. 5·10⁻⁸ s"], ["K*⁰", 895.5, "1", "1,4·10⁻²³ s"]],
     sU: [["K⁻", 493.68, "0", "1,2·10⁻⁸ s"], ["K*⁻", 891.7, "1", "1,3·10⁻²³ s"]],
@@ -68,7 +68,7 @@
 
     var flaeche = zeichenflaeche(teil.buehne, null,
       "Beutel mit bis zu drei Quarks oder Antiquarks und daneben die Teilchen, die es mit diesem Inhalt gibt",
-      function (b) { return b >= 560 ? 250 : 330; },
+      function (b) { return b >= 560 ? 250 : 340; },
       function () { zeichne(); });
 
     var knB = auswahl(teil.bedienung, "Beispiele", "Beispiel-Teilchen laden",
@@ -106,7 +106,7 @@
     function farben(art, n) {
       if (art === "baryon") return ["rot", "grün", "blau"];
       if (art === "antibaryon") return ["antirot", "antigrün", "antiblau"];
-      if (art === "meson") return ["rot", "antirot"];
+      if (art === "meson") return z.inhalt.map(function (q) { return q === q.toLowerCase() ? "rot" : "antirot"; });
       var r = []; for (var i = 0; i < n; i++) r.push("?"); return r;
     }
 
@@ -166,8 +166,9 @@
         z.inhalt.forEach(function (q) { mq += { u: 2.2, d: 4.7, s: 94 }[q.toLowerCase()]; });
         satz = (d.art === "antibaryon" ? "Anti-" + erst[0] : erst[0]) + " wiegt " + zahl(erst[1], 0) + " MeV/c², die Quarks darin zusammen nur " + zahl(mq, 0) + " MeV/c²: Der Rest ist Feld- und Bewegungsenergie. " +
           (d.art === "meson" ? "Mesonen sind alle instabil." :
-            (d.liste.length > 1 ? "Mit parallelen Spins (Spin 3/2) ist dasselbe Quarktrio schwerer und lebt nur Sekundenbruchteile." : ""));
-        if (d.liste === MISCH) satz = "uū und dd̄ mischen sich: Die beobachteten Teilchen π⁰, η, ρ⁰ und ω sind Überlagerungen beider Paare.";
+            (d.liste.length > 1 ? "Mit parallelen Spins (Spin 3/2) ist dasselbe Quarktrio schwerer und lebt viel kürzer." : ""));
+        if (d.liste === MISCH) satz = "uū und dd̄ mischen sich: Die beobachteten Teilchen π⁰, η, ρ⁰ und ω sind Überlagerungen beider Paare, beim η kommt ss̄ dazu.";
+        if (d.liste === MESONEN.sS) satz = "Das φ ist fast reines ss̄. Im η′ (und im leichteren η) mischt sich ss̄ mit uū und dd̄.";
       }
       txt(f.svg, ix, iy, titel, "ia-titel", "start");
       zeilen.forEach(function (zl, i) {

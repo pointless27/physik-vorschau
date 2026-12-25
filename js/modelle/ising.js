@@ -45,6 +45,11 @@
       z.sweeps = 0; z.versuche = 0; z.angenommen = 0;
       spur = [magnetisierung()];
     }
+    /* Neue Temperatur: Annahmequote neu zählen, sonst mischt sie alle bisherigen */
+    function setzeT(T) {
+      if (T === z.T) return;
+      z.T = T; z.versuche = 0; z.angenommen = 0;
+    }
     function magnetisierung() {
       var M = 0;
       for (var i = 0; i < N; i++) M += spin[i];
@@ -124,11 +129,11 @@
     /* ---------- Bedienung ---------- */
     var knoepfe = auswahl(teil.bedienung, "Temperatur", "Typische Temperaturen in Einheiten von J/kB",
       FAELLE.map(function (q) { return q[0]; }),
-      function (i) { z.T = FAELLE[i][1]; rg.setze(z.T); zeichne(); });
+      function (i) { setzeT(FAELLE[i][1]); rg.setze(z.T); zeichne(); });
     var rg = regler(teil.regler, {
       name: "Temperatur kB T / J", min: 0.5, max: 5, schritt: 0.01, wert: z.T,
       anzeige: function (v) { return zahl(v, 2); }
-    }, function (v) { z.T = v; zeichne(); });
+    }, function (v) { setzeT(v); zeichne(); });
     var start = knopf(teil.knoepfe, "▶ Simulieren", "haupt", function () { if (laeuft) halt(); else los(); });
     knopf(teil.knoepfe, "Neu: geordnet", null, function () { neu(true); zeichne(); });
     knopf(teil.knoepfe, "Neu: zufällig", null, function () { neu(false); zeichne(); });
@@ -139,9 +144,9 @@
       werte.sw.textContent = tausender(z.sweeps);
       werte.an.textContent = z.versuche ? zahl(100 * z.angenommen / z.versuche, 1) + " %" : "–";
       var T = z.T, txtT;
-      if (T < TC - 0.15) txtT = "Unterhalb von Tc ≈ 2,27: Große Bereiche gleicher Spins wachsen zusammen, |m| wird groß. Aus einem zufälligen Start bleiben oft lange Streifen stehen.";
-      else if (T <= TC + 0.15) txtT = "Nahe Tc ≈ 2,27: Inseln aller Größen, m schwankt stark und nur langsam (kritisches Verlangsamen).";
-      else txtT = "Oberhalb von Tc ≈ 2,27: nur kleine Inseln, m schwankt schnell um null.";
+      if (T < TC - 0.15) txtT = "Unterhalb von Tc ≈ 2,27: Beim Simulieren setzt sich in großen Bereichen eine Spinrichtung durch, |m| wird groß. Aus einem zufälligen Start bleiben oft lange Streifen stehen.";
+      else if (T <= TC + 0.15) txtT = "Nahe Tc ≈ 2,27: Beim Simulieren entstehen Inseln aller Größen, m schwankt stark und nur langsam (kritisches Verlangsamen).";
+      else txtT = "Oberhalb von Tc ≈ 2,27: Beim Simulieren bleiben nur kleine Inseln, m schwankt dann schnell um null.";
       teil.status.textContent = txtT;
     }
 

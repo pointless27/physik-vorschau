@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Differentialoperatoren in krummlinigen Koordinaten">
+  <meta property="og:description" content="Gradient, Divergenz, Rotation und Laplace-Operator in Zylinder- und Kugelkoordinaten: woher die Skalenfaktoren in den Formeln kommen, mit Abbildungen, Beispielen aus der Physik und Aufgaben.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Differentialoperatoren in krummlinigen Koordinaten</title>
   <meta name="description" content="Gradient, Divergenz, Rotation und Laplace-Operator in Zylinder- und Kugelkoordinaten: woher die Skalenfaktoren in den Formeln kommen, mit Abbildungen, Beispielen aus der Physik und Aufgaben.">
@@ -23,7 +30,7 @@
     "x": "x-Koordinate",
     "y": "y-Koordinate",
     "z": "z-Koordinate (Höhe)",
-    "r": "Abstand vom Ursprung (Kugelkoordinate)",
+    "r": "Abstand vom Ursprung (Kugelkoordinate); mit Pfeil: Ortsvektor",
     "ρ": "Abstand von der z-Achse (Zylinderkoordinate)",
     "φ": "Azimutwinkel um die z-Achse",
     "ϑ": "Polarwinkel, gemessen von der z-Achse",
@@ -54,6 +61,7 @@
     "e_ui": "Einheitsvektor längs der Koordinatenlinie von u_i",
     "f": "Skalarfeld",
     "F": "Vektorfeld",
+    "F_i": "Komponente von F längs ê u_i",
     "F_1": "Komponente von F längs ê u₁",
     "F_2": "Komponente von F längs ê u₂",
     "F_3": "Komponente von F längs ê u₃",
@@ -76,7 +84,11 @@
     "A": "Konstante",
     "B": "Konstante",
     "E": "elektrisches Feld",
-    "π": "Kreiszahl 3,14159…"
+    "π": "Kreiszahl 3,14159…",
+    "f′": "Ableitung von f (Skalarfeld, das nur vom Abstand abhängt)",
+    "f′′": "zweite Ableitung von f (Skalarfeld, das nur vom Abstand abhängt)",
+    "ψ′": "Ableitung von ψ (Wellenfunktion des Elektrons)",
+    "ψ′′": "zweite Ableitung von ψ (Wellenfunktion des Elektrons)"
   }
   </script>
 </head>
@@ -84,6 +96,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="g n" d="M60 118L59.7 113.7L58.8 109.5L57.3 105.5L55.2 101.8L52.7 98.4L49.6 95.3L46.2 92.8L42.5 90.7L38.5 89.2L34.3 88.3L30 88"/><path class="g n" d="M90 118L89.4 109.5L87.6 101.1L84.6 93.1L80.5 85.6L75.3 78.7L69.3 72.7L62.4 67.5L54.9 63.4L46.9 60.4L38.5 58.6L30 58"/><path class="g n" d="M120 118L119.1 105.2L116.4 92.6L111.9 80.6L105.7 69.3L98 59.1L88.9 50L78.7 42.3L67.4 36.1L55.4 31.6L42.8 28.9L30 28"/><path class="g n" d="M30 118L138 118"/><path class="g n" d="M30 118L129.8 76.7"/><path class="g n" d="M30 118L106.4 41.6"/><path class="g n" d="M30 118L71.3 18.2"/><path class="g n" d="M30 118L30 10"/><circle class="ft" cx="93.6" cy="54.4" r="4"/><path class="a k" d="M94 54L127 21M125.3 27.8L127 21L120.2 22.7"/><path class="b k" d="M94 54L61 21M67.8 22.7L61 21L62.7 27.8"/><path class="sl" d="M85.4 95L113.1 83.6L104.8 68L93.6 54.4L72.4 75.6L79.9 84.7Z"/><text class="fa" x="142" y="24" font-size="15">e</text><text class="fa" x="149" y="28" font-size="10">r</text><text class="fb" x="48" y="24" font-size="15">e</text><text class="fb" x="56" y="28" font-size="10">φ</text></svg>
         <h1>Differentialoperatoren in krummlinigen Koordinaten</h1>
         <p class="untertitel">Gradient, Divergenz, Rotation und Laplace in
           Zylinder- und Kugelkoordinaten, und warum ein Schritt im Winkel kein
@@ -94,11 +107,30 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Ein Seil liegt straff um den Äquator, 40
+              000 Kilometer lang. Du verlängerst es um einen einzigen Meter
+              und hebst es überall gleich hoch an. Was passt jetzt darunter
+              durch?</p>
+            <div class="wahl">
+              <button>Nicht einmal ein Haar</button>
+              <button data-richtig>Eine Katze</button>
+              <button>Ein Elefant</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Es
+              sind überall rund 16 Zentimeter, eine Katze kommt also durch.
+              Geht man einen Meter nach außen, wächst jeder Kreisumfang um
+              gut sechs Meter, egal wie groß der Kreis schon war.</p>
+          </div>
+
           <p>Die Erde zieht dich an, egal ob du in Europa oder in Australien
             stehst: Ihre Schwerkraft hängt nur vom Abstand $r$ zum Erdmittelpunkt
             ab. In kartesischen Koordinaten steht da aber
             $r = \sqrt{x^2 + y^2 + z^2}$, und jede Ableitung schleppt diese
-            Wurzel mit. In Kugelkoordinaten ist dasselbe Feld eine Funktion einer
+            Wurzel mit.</p>
+
+          <p>In Kugelkoordinaten ist dasselbe Feld eine Funktion einer
             einzigen Variablen. Damit du Gradient, Divergenz, Rotation und
             Laplace-Operator auch dort benutzen kannst, brauchst du ihre Form in
             krummlinigen Koordinaten. Die Formeln sehen zuerst abschreckend aus,
@@ -146,13 +178,10 @@
             Seine Komponente längs $\hat e_{u_i}$ ist deshalb die Änderung von
             $f$ geteilt durch den dabei zurückgelegten Weg
             $\mathrm{d}s_i = h_i\,\mathrm{d}u_i$:</p>
-
           $$ \nabla f = \sum_i \frac{1}{h_i}\,\frac{\partial f}{\partial u_i}\,\hat e_{u_i} $$
 
           <p>In Zylinder- und Kugelkoordinaten heißt das:</p>
-
           $$ \nabla f = \frac{\partial f}{\partial\rho}\,\hat e_\rho + \frac{1}{\rho}\,\frac{\partial f}{\partial\varphi}\,\hat e_\varphi + \frac{\partial f}{\partial z}\,\hat e_z $$
-
           $$ \nabla f = \frac{\partial f}{\partial r}\,\hat e_r + \frac{1}{r}\,\frac{\partial f}{\partial\vartheta}\,\hat e_\vartheta + \frac{1}{r\sin\vartheta}\,\frac{\partial f}{\partial\varphi}\,\hat e_\varphi $$
 
           <p>Der Lohn der Mühe: Für ein Feld, das nur von $r$ abhängt, bleibt
@@ -228,7 +257,6 @@
           <p>Ein nützlicher Sonderfall ist der Gradient einer Koordinate
             selbst. Setzt du $f = r$, $f = \vartheta$ oder $f = \varphi$ ein,
             bleibt jeweils ein Term übrig:</p>
-
           $$ \nabla r = \hat e_r, \qquad \nabla\vartheta = \frac{1}{r}\,\hat e_\vartheta, \qquad \nabla\varphi = \frac{1}{r\sin\vartheta}\,\hat e_\varphi $$
 
           <p>Weil ein Gradient senkrecht auf den Flächen steht, auf denen das
@@ -254,19 +282,15 @@
             nur um die von $F_1$. Teilt man durch das Volumen
             $h_1 h_2 h_3\,\mathrm{d}u_1\,\mathrm{d}u_2\,\mathrm{d}u_3$ und
             nimmt alle drei Wandpaare zusammen, ergibt sich:</p>
-
           $$ \begin{aligned} \nabla\cdot\vec F = \frac{1}{h_1 h_2 h_3}\biggl[&\frac{\partial}{\partial u_1}\big(h_2 h_3 F_1\big) + \frac{\partial}{\partial u_2}\big(h_1 h_3 F_2\big) \\ &+ \frac{\partial}{\partial u_3}\big(h_1 h_2 F_3\big)\biggr] \end{aligned} $$
 
           <p>Die Skalenfaktoren stehen jetzt mitten in der Ableitung, denn sie
             messen die Wandflächen. Für Zylinder- und Kugelkoordinaten:</p>
-
           $$ \nabla\cdot\vec F = \frac{1}{\rho}\,\frac{\partial}{\partial\rho}\big(\rho F_\rho\big) + \frac{1}{\rho}\,\frac{\partial F_\varphi}{\partial\varphi} + \frac{\partial F_z}{\partial z} $$
-
           $$ \begin{aligned} \nabla\cdot\vec F = {}&\frac{1}{r^2}\,\frac{\partial}{\partial r}\big(r^2 F_r\big) + \frac{1}{r\sin\vartheta}\,\frac{\partial}{\partial\vartheta}\big(\sin\vartheta\,F_\vartheta\big) \\ &+ \frac{1}{r\sin\vartheta}\,\frac{\partial F_\varphi}{\partial\varphi} \end{aligned} $$
 
           <p>Für ein radiales Feld $\vec F = r^n\,\hat e_r$ bleibt nur der
             erste Term:</p>
-
           $$ \nabla\cdot\big(r^n\,\hat e_r\big) = \frac{1}{r^2}\,\frac{\mathrm{d}}{\mathrm{d}r}\big(r^{n+2}\big) = (n+2)\,r^{n-1} $$
 
           <p>Für $n = 1$, also $\vec F = \vec r$, kommt wie kartesisch 3
@@ -303,9 +327,9 @@
 <text class="kupfer halo" x="254" y="34.8" text-anchor="middle" font-style="italic">r<tspan dy="4" font-size="10">2</tspan></text>
 </svg>
             <figcaption>Abb. 2: Ein Stück zwischen zwei Kugelschalen,
-              ausgeschnitten von einem Kegel um die Punktquelle. Die äußere
-              Wand (rot) ist doppelt so weit entfernt und deshalb viermal so
-              groß. Das Feld $\hat e_r/r^2$ (blau) ist dort viermal schwächer:
+              ausgeschnitten von einem Kegel um die Punktquelle. Die beiden
+              Wände sind rot; die äußere ist doppelt so weit entfernt und
+              deshalb viermal so groß. Das Feld $\hat e_r/r^2$ (blau) ist dort viermal schwächer:
               Durch beide Wände fließt gleich viel, die Divergenz ist
               null.</figcaption>
           </figure>
@@ -337,7 +361,6 @@
             Ableitung das Produkt aus Feld und Bogenlänge, $\rho F_\varphi$.
             Für ebene Strömungen um die $z$-Achse zählt nur die
             $z$-Komponente:</p>
-
           $$ \big(\nabla\times\vec F\big)_z = \frac{1}{\rho}\left[\frac{\partial}{\partial\rho}\big(\rho F_\varphi\big) - \frac{\partial F_\rho}{\partial\varphi}\right] $$
 
           <p>Zwei Strömungen, die beide um eine Achse kreisen, zeigen, wie
@@ -353,7 +376,7 @@
               $\nabla\times\vec v = \vec 0$.</li>
           </ul>
 
-          <p>Beide Strömungen laufen im Kreis, aber nur die erste hat Wirbel.
+          <p data-symbole='{"B": "magnetische Flussdichte"}'>Beide Strömungen laufen im Kreis, aber nur die erste hat Wirbel.
             Beim zweiten Feld gleicht der längere Weg außen die schwächere
             Strömung genau aus. Ein kleines Schaufelrad würde dort auf seiner
             Kreisbahn mitschwimmen, sich aber nicht um sich selbst drehen. Das ist der Strudel von der Seite über die
@@ -464,7 +487,6 @@
           <p>Allgemein schreibt man die Rotation als Determinante, in der die
             Skalenfaktoren an drei Stellen auftauchen (ausgeschrieben für
             Zylinder und Kugel in der Übersicht unten):</p>
-
           $$ \nabla\times\vec F = \frac{1}{h_1 h_2 h_3}\begin{vmatrix} h_1\hat e_{u_1} & h_2\hat e_{u_2} & h_3\hat e_{u_3} \\[2pt] \dfrac{\partial}{\partial u_1} & \dfrac{\partial}{\partial u_2} & \dfrac{\partial}{\partial u_3} \\[6pt] h_1 F_1 & h_2 F_2 & h_3 F_3 \end{vmatrix} $$
 
           <h2 id="laplace">Der Laplace-Operator</h2>
@@ -477,7 +499,6 @@
             Kugelkoordinaten ergibt das die wohl wichtigste Formel dieser Seite. Du triffst sie in der Elektrostatik, beim Wasserstoffatom
             in der Quantenmechanik und überall, wo etwas kugelsymmetrisch
             ist:</p>
-
           $$ \begin{aligned} \Delta f = {}&\frac{1}{r^2}\,\frac{\partial}{\partial r}\Big(r^2\,\frac{\partial f}{\partial r}\Big) + \frac{1}{r^2\sin\vartheta}\,\frac{\partial}{\partial\vartheta}\Big(\sin\vartheta\,\frac{\partial f}{\partial\vartheta}\Big) \\ &+ \frac{1}{r^2\sin^2\vartheta}\,\frac{\partial^2 f}{\partial\varphi^2} \end{aligned} $$
 
           <p>Hängt $f$ nur von $r$ ab, bleibt nur der erste Teil. Damit findest
@@ -582,23 +603,15 @@
           </div>
 
           <h3 id="formeln-zylinder">Zylinderkoordinaten</h3>
-
           $$ \nabla f = \frac{\partial f}{\partial\rho}\,\hat e_\rho + \frac{1}{\rho}\frac{\partial f}{\partial\varphi}\,\hat e_\varphi + \frac{\partial f}{\partial z}\,\hat e_z $$
-
           $$ \nabla\cdot\vec F = \frac{1}{\rho}\frac{\partial}{\partial\rho}\big(\rho F_\rho\big) + \frac{1}{\rho}\frac{\partial F_\varphi}{\partial\varphi} + \frac{\partial F_z}{\partial z} $$
-
           $$ \begin{aligned} \nabla\times\vec F = {} & \Big(\frac{1}{\rho}\frac{\partial F_z}{\partial\varphi} - \frac{\partial F_\varphi}{\partial z}\Big)\hat e_\rho + \Big(\frac{\partial F_\rho}{\partial z} - \frac{\partial F_z}{\partial\rho}\Big)\hat e_\varphi \\ & + \frac{1}{\rho}\Big(\frac{\partial}{\partial\rho}\big(\rho F_\varphi\big) - \frac{\partial F_\rho}{\partial\varphi}\Big)\hat e_z \end{aligned} $$
-
           $$ \Delta f = \frac{1}{\rho}\frac{\partial}{\partial\rho}\Big(\rho\,\frac{\partial f}{\partial\rho}\Big) + \frac{1}{\rho^2}\frac{\partial^2 f}{\partial\varphi^2} + \frac{\partial^2 f}{\partial z^2} $$
 
           <h3 id="formeln-kugel">Kugelkoordinaten</h3>
-
           $$ \nabla f = \frac{\partial f}{\partial r}\,\hat e_r + \frac{1}{r}\frac{\partial f}{\partial\vartheta}\,\hat e_\vartheta + \frac{1}{r\sin\vartheta}\frac{\partial f}{\partial\varphi}\,\hat e_\varphi $$
-
           $$ \begin{aligned} \nabla\cdot\vec F = {}&\frac{1}{r^2}\frac{\partial}{\partial r}\big(r^2 F_r\big) + \frac{1}{r\sin\vartheta}\frac{\partial}{\partial\vartheta}\big(\sin\vartheta\,F_\vartheta\big) \\ &+ \frac{1}{r\sin\vartheta}\frac{\partial F_\varphi}{\partial\varphi} \end{aligned} $$
-
           $$ \begin{aligned} \nabla\times\vec F = {} & \frac{1}{r\sin\vartheta}\Big(\frac{\partial}{\partial\vartheta}\big(\sin\vartheta\,F_\varphi\big) - \frac{\partial F_\vartheta}{\partial\varphi}\Big)\hat e_r \\ & + \frac{1}{r}\Big(\frac{1}{\sin\vartheta}\frac{\partial F_r}{\partial\varphi} - \frac{\partial}{\partial r}\big(r F_\varphi\big)\Big)\hat e_\vartheta \\ & + \frac{1}{r}\Big(\frac{\partial}{\partial r}\big(r F_\vartheta\big) - \frac{\partial F_r}{\partial\vartheta}\Big)\hat e_\varphi \end{aligned} $$
-
           $$ \begin{aligned} \Delta f = {}&\frac{1}{r^2}\frac{\partial}{\partial r}\Big(r^2\frac{\partial f}{\partial r}\Big) + \frac{1}{r^2\sin\vartheta}\frac{\partial}{\partial\vartheta}\Big(\sin\vartheta\,\frac{\partial f}{\partial\vartheta}\Big) \\ &+ \frac{1}{r^2\sin^2\vartheta}\frac{\partial^2 f}{\partial\varphi^2} \end{aligned} $$
 
           <div class="merkkasten">
@@ -616,19 +629,33 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Das Feld $\hat e_r$ besteht aus lauter gleich langen Pfeilen, die vom Ursprung weg zeigen. Ist seine Divergenz null, weil sich die Länge der Pfeile nirgends ändert?</summary>
-              <p>Nein, sie ist $2/r$. Ein kleines Stück einer Kugelschale hat außen eine größere Wand als innen. Gleich lange Pfeile tragen deshalb durch die äußere Wand mehr heraus, als durch die innere hineinkommt. Wer nur die Ableitung der Pfeillänge nach $r$ anschaut, übersieht die wachsende Wandfläche.</p>
-            </details>
-            <details class="frage">
-              <summary>Eine Wendelrampe im Parkhaus steigt bei jeder Umdrehung um ein Stockwerk, egal ob du innen oder außen fährst. Ist sie innen und außen gleich steil?</summary>
-              <p>Nein, innen ist sie steiler. Pro Winkel gewinnst du überall gleich viel Höhe, aber innen ist der Weg für eine Umdrehung kürzer. Die Steigung pro Meter ist deshalb umso größer, je näher du an der Mittelsäule fährst. Genau das macht der Faktor $1/\rho$ in der $\varphi$-Komponente des Gradienten.</p>
-            </details>
-            <details class="frage">
-              <summary>Über dem Abfluss einer Badewanne kreist das Wasser, und zwar umso langsamer, je weiter es vom Abfluss entfernt ist (wie $1/\text{Abstand}$). Hat diese Strömung außerhalb des Kerns Wirbel, also eine Rotation ungleich null?</summary>
-              <p>Nein. Um ein kleines Ringstück ist der äußere Bogen länger, die Strömung dort aber genau so viel schwächer. Die beiden Beiträge zum Umlauf heben sich auf. Ein kleines Schaufelrad schwimmt deshalb im Kreis mit, dreht sich aber nicht um sich selbst. Im Kreis laufen heißt also noch nicht, Wirbel zu haben.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Das Feld $\hat e_r$ besteht aus lauter gleich langen Pfeilen, die vom Ursprung weg zeigen. Ist seine Divergenz null, weil sich die Länge der Pfeile nirgends ändert?</p>
+              <div class="wahl">
+                <button>Ja, gleiche Länge heißt keine Quelle</button>
+                <button>Nein, sie ist negativ</button>
+                <button data-richtig>Nein, außen fließt mehr heraus</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Sie ist $2/r$. Ein kleines Stück einer Kugelschale hat außen eine größere Wand als innen. Gleich lange Pfeile tragen deshalb durch die äußere Wand mehr heraus, als durch die innere hineinkommt. Wer nur die Ableitung der Pfeillänge nach $r$ anschaut, übersieht die wachsende Wandfläche.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Eine Wendelrampe im Parkhaus steigt bei jeder Umdrehung um ein Stockwerk, egal ob du innen oder außen fährst. Ist sie innen und außen gleich steil?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, innen ist sie steiler</button>
+                <button>Ja, überall gleich steil</button>
+                <button>Nein, außen ist sie steiler</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Pro Winkel gewinnst du überall gleich viel Höhe, aber innen ist der Weg für eine Umdrehung kürzer. Die Steigung pro Meter ist deshalb umso größer, je näher du an der Mittelsäule fährst. Genau das macht der Faktor $1/\rho$ in der $\varphi$-Komponente des Gradienten.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Über dem Abfluss einer Badewanne kreist das Wasser, und zwar umso langsamer, je weiter es vom Abfluss entfernt ist (wie $1/\text{Abstand}$). Hat diese Strömung außerhalb des Kerns Wirbel, also eine Rotation ungleich null?</p>
+              <div class="wahl">
+                <button>Ja, das Wasser kreist ja</button>
+                <button data-richtig>Nein, ein Schaufelrad würde sich nicht drehen</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Um ein kleines Ringstück ist der äußere Bogen länger, die Strömung dort aber genau so viel schwächer. Die beiden Beiträge zum Umlauf heben sich auf. Ein kleines Schaufelrad schwimmt deshalb im Kreis mit, dreht sich aber nicht um sich selbst. Im Kreis laufen heißt also noch nicht, Wirbel zu haben.</p>
+            </div>
           </div>
         </section>
 
@@ -656,7 +683,7 @@
 
             <p><strong>2. Auf der Achse</strong> ($\vartheta = 0$) bleibt der
               $\hat e_r$-Teil:
-              $$ E = \frac{2kp}{r^3} = \frac{2\cdot 8{,}988\cdot 10^{9}\,\mathrm{N\,m^2/C^2}\cdot 6{,}2\cdot 10^{-30}\,\mathrm{C\,m}}{(1{,}0\cdot 10^{-9}\,\mathrm{m})^3} = 1{,}1\cdot 10^{8}\,\mathrm{V/m} $$
+              $$ \begin{aligned} &E = \frac{2kp}{r^3} \\ &= \frac{2\cdot 8{,}988\cdot 10^{9}\,\mathrm{N\,m^2/C^2}\cdot 6{,}2\cdot 10^{-30}\,\mathrm{C\,m}}{(1{,}0\cdot 10^{-9}\,\mathrm{m})^3} \\ &= 1{,}1\cdot 10^{8}\,\mathrm{V/m} \end{aligned} $$
               Senkrecht zur Achse ($\vartheta = 90^\circ$) bleibt der
               $\hat e_\vartheta$-Teil mit dem halben Betrag,
               $E = kp/r^3 = 5{,}6\cdot 10^{7}\,\mathrm{V/m}$. Dort zeigt
@@ -665,8 +692,8 @@
               $\mathrm{N\,m^2/C^2}\cdot\mathrm{C\,m}/\mathrm{m^3} = \mathrm{N/C} = \mathrm{V/m}$.</p>
 
             <p><strong>3. Probe mit der Divergenz</strong> in Kugelkoordinaten:
-              $$ \frac{1}{r^2}\,\frac{\partial}{\partial r}\Big(r^2\cdot\frac{2kp\cos\vartheta}{r^3}\Big) = \frac{2kp\cos\vartheta}{r^2}\cdot\Big(-\frac{1}{r^2}\Big) = -\frac{2kp\cos\vartheta}{r^4} $$
-              $$ \frac{1}{r\sin\vartheta}\,\frac{\partial}{\partial\vartheta}\Big(\sin\vartheta\cdot\frac{kp\sin\vartheta}{r^3}\Big) = \frac{kp\cdot 2\sin\vartheta\cos\vartheta}{r^4\sin\vartheta} = +\frac{2kp\cos\vartheta}{r^4} $$
+              $$ \begin{aligned} \frac{1}{r^2}\,\frac{\partial}{\partial r}\Big(r^2\cdot\frac{2kp\cos\vartheta}{r^3}\Big) &= \frac{2kp\cos\vartheta}{r^2}\cdot\Big(-\frac{1}{r^2}\Big) \\ &= -\frac{2kp\cos\vartheta}{r^4} \end{aligned} $$
+              $$ \begin{aligned} \frac{1}{r\sin\vartheta}\,\frac{\partial}{\partial\vartheta}\Big(\sin\vartheta\cdot\frac{kp\sin\vartheta}{r^3}\Big) &= \frac{kp\cdot 2\sin\vartheta\cos\vartheta}{r^4\sin\vartheta} \\ &= +\frac{2kp\cos\vartheta}{r^4} \end{aligned} $$
               Die Summe ist null: Außerhalb des Moleküls gibt es keine
               Ladungen, wie es sein muss.</p>
 
@@ -683,7 +710,7 @@
               Kettenregel ableiten müssen.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"G": "Gravitationskonstante", "M": "Erdmasse", "R": "Erdradius", "g": "Gravitationsfeldstärke", "ρ_m": "mittlere Dichte der Erde"}'>
+          <div class="beispiel" data-symbole='{"G": "Gravitationskonstante", "M": "Erdmasse", "R": "Erdradius", "g": "Gravitationsfeldstärke", "g_r": "radiale Komponente der Feldstärke (negativ: nach innen)", "ρ_m": "mittlere Dichte der Erde"}'>
             <h3>Beispiel 2: Die Schwerkraft im Inneren der Erde</h3>
             <p><strong>Gegeben:</strong> In einem einfachen Modell hat die Erde
               überall dieselbe Dichte, die Masse
@@ -691,7 +718,7 @@
               $R = 6371\,\mathrm{km}$;
               $G = 6{,}674\cdot 10^{-11}\,\mathrm{m^3/(kg\,s^2)}$. Ihre
               Feldstärke ist innen und außen
-              $$ \vec g = -\frac{GM}{R^3}\,r\,\hat e_r \quad (r \le R), \qquad \vec g = -\frac{GM}{r^2}\,\hat e_r \quad (r \ge R) $$
+              $$ \begin{gathered} \vec g = -\frac{GM}{R^3}\,r\,\hat e_r \quad (r \le R), \\ \vec g = -\frac{GM}{r^2}\,\hat e_r \quad (r \ge R) \end{gathered} $$
               <strong>Gesucht:</strong> (a) $\nabla\cdot\vec g$ innen und
               außen, (b) die Dichte aus dem Gaußschen Gesetz der Gravitation
               $\nabla\cdot\vec g = -4\pi G\rho_m$, (c) die Feldstärke auf
@@ -704,12 +731,12 @@
               $\nabla\cdot\vec g = 0$.</p>
 
             <p><strong>2. Zahlen und Dichte.</strong>
-              $$ \nabla\cdot\vec g = -\frac{3\cdot 6{,}674\cdot 10^{-11}\,\mathrm{m^3/(kg\,s^2)}\cdot 5{,}972\cdot 10^{24}\,\mathrm{kg}}{(6{,}371\cdot 10^{6}\,\mathrm{m})^3} = -4{,}62\cdot 10^{-6}\,\mathrm{s^{-2}} $$
-              $$ \rho_m = -\frac{\nabla\cdot\vec g}{4\pi G} = \frac{4{,}62\cdot 10^{-6}\,\mathrm{s^{-2}}}{4\pi\cdot 6{,}674\cdot 10^{-11}\,\mathrm{m^3/(kg\,s^2)}} = 5{,}51\cdot 10^{3}\,\mathrm{kg/m^3} $$
+              $$ \begin{aligned} &\nabla\cdot\vec g \\ &= -\frac{3\cdot 6{,}674\cdot 10^{-11}\,\mathrm{m^3/(kg\,s^2)}\cdot 5{,}972\cdot 10^{24}\,\mathrm{kg}}{(6{,}371\cdot 10^{6}\,\mathrm{m})^3} \\ &= -4{,}62\cdot 10^{-6}\,\mathrm{s^{-2}} \end{aligned} $$
+              $$ \begin{aligned} \rho_m = -\frac{\nabla\cdot\vec g}{4\pi G} &= \frac{4{,}62\cdot 10^{-6}\,\mathrm{s^{-2}}}{4\pi\cdot 6{,}674\cdot 10^{-11}\,\mathrm{m^3/(kg\,s^2)}} \\ &= 5{,}51\cdot 10^{3}\,\mathrm{kg/m^3} \end{aligned} $$
               Einheitencheck: $\mathrm{s^{-2}}/(\mathrm{m^3\,kg^{-1}\,s^{-2}}) = \mathrm{kg/m^3}$.</p>
 
             <p><strong>3. Auf halbem Weg</strong> ($r = R/2$):
-              $$ g = \frac{GM}{R^3}\cdot\frac{R}{2} = \frac12\cdot\frac{GM}{R^2} = \frac12\cdot 9{,}82\,\mathrm{m/s^2} = 4{,}91\,\mathrm{m/s^2} $$</p>
+              $$ \begin{aligned} g &= \frac{GM}{R^3}\cdot\frac{R}{2} = \frac12\cdot\frac{GM}{R^2} \\ &= \frac12\cdot 9{,}82\,\mathrm{m/s^2} = 4{,}91\,\mathrm{m/s^2} \end{aligned} $$</p>
 
             <p><strong>Ergebnis und Plausibilität:</strong> Innen ist die
               Divergenz überall gleich und negativ: Jedes Stück Erde ist eine
@@ -750,7 +777,7 @@
               $\omega = 30\,\mathrm{s^{-1}}$, also
               $30/(2\pi) = 4{,}8$ Umdrehungen pro Sekunde. Bei
               $\rho = 5{,}0\,\mathrm{cm}$:
-              $$ v_\varphi = 0{,}30\,\mathrm{m/s}\cdot\frac{1{,}0\,\mathrm{cm}}{5{,}0\,\mathrm{cm}} = 0{,}060\,\mathrm{m/s}, \qquad T = \frac{2\pi\rho}{v_\varphi} = \frac{2\pi\cdot 0{,}050\,\mathrm{m}}{0{,}060\,\mathrm{m/s}} = 5{,}2\,\mathrm{s} $$
+              $$ \begin{aligned} v_\varphi &= 0{,}30\,\mathrm{m/s}\cdot\frac{1{,}0\,\mathrm{cm}}{5{,}0\,\mathrm{cm}} = 0{,}060\,\mathrm{m/s}, \\ T &= \frac{2\pi\rho}{v_\varphi} = \frac{2\pi\cdot 0{,}050\,\mathrm{m}}{0{,}060\,\mathrm{m/s}} = 5{,}2\,\mathrm{s} \end{aligned} $$
               Wegen $\nabla\times\vec v = \vec 0$ dreht es sich dabei nicht
               um sich selbst.</p>
 
@@ -786,6 +813,10 @@
               <li>Berechne ebenso $\nabla(\rho^2)$ und vergleiche mit der
                 kartesischen Rechnung.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$x$-Anteil von $\nabla f$ <span class="eingabe"><input data-wert="1"> <span class="einheit"></span></span></label>
+              <label>$\nabla(\rho^2)$ <span class="eingabe"><input data-wert="2"> <span class="einheit">· $\rho\,\hat e_\rho$</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Im Gradienten bekommt die Ableitung nach $\varphi$ den Faktor $1/\rho$. Für (b) setzt du die Einheitsvektoren ein und vereinfachst mit $\cos^2\varphi + \sin^2\varphi = 1$; dann überleg, was $\rho\cos\varphi$ kartesisch ist. Für (c) drückst du $\rho^2$ für den Vergleich kartesisch aus.</p>
@@ -823,6 +854,10 @@
                 Verstehen), in Zylinderkoordinaten ein anderes Feld. Erkläre
                 den Unterschied anschaulich.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Divergenz in (a) <span class="eingabe"><input data-wert="3"> <span class="einheit"></span></span></label>
+              <label>quellenfrei für $n$ <span class="eingabe"><input data-wert="-1"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>In der Divergenz wird das Produkt aus Feld und Wandfläche abgeleitet: in Kugelkoordinaten $\frac{1}{r^2}\frac{\partial}{\partial r}(r^2 F_r)$, in Zylinderkoordinaten $\frac{1}{\rho}\frac{\partial}{\partial\rho}(\rho F_\rho)$. Für (c) überleg, wie die Fläche einer Wand um einen Punkt und um eine Linie mit dem Abstand wächst.</p>
@@ -866,6 +901,12 @@
                 Vergleiche mit einem Potential, das zwischen den Leitern
                 gleichmäßig (linear) abfällt.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Feld innen <span class="eingabe"><input data-wert="1.8772" data-einheit="· 10⁵ V/m"> <span class="einheit">· 10⁵ V/m</span></span></label>
+              <label>Feld außen <span class="eingabe"><input data-wert="5.7467" data-einheit="· 10⁴ V/m"> <span class="einheit">· 10⁴ V/m</span></span></label>
+              <label>Potential bei 1,0 mm <span class="eingabe"><input data-wert="32.545" data-einheit="V"> <span class="einheit">V</span></span></label>
+              <label>bei linearem Abfall <span class="eingabe"><input data-wert="46.078" data-einheit="V"> <span class="einheit">V</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Schreib den radialen Teil des Laplace-Operators in Zylinderkoordinaten hin und setze ihn gleich null. Welche Größe darf dann nicht von $\rho$ abhängen? Integriere zweimal und bestimme die beiden Konstanten aus $\Phi(a) = U$ und $\Phi(b) = 0$. Für (b): Du brauchst nur die $\rho$-Komponente des Gradienten; denk an das Minuszeichen in $\vec E = -\nabla\Phi$. Für (c): Vergleiche mit der Geraden durch die Punkte $(a, U)$ und $(b, 0)$.</p>
@@ -880,7 +921,7 @@
                 $$ \Phi(\rho) = U\,\frac{\ln(b/\rho)}{\ln(b/a)}, \qquad \ln\frac{b}{a} = \ln\frac{1{,}47}{0{,}45} = 1{,}184 $$</p>
               <p>(b) Nur der $\rho$-Term des Gradienten bleibt:
                 $\vec E = -\frac{\mathrm{d}\Phi}{\mathrm{d}\rho}\,\hat e_\rho = \frac{U}{\rho\,\ln(b/a)}\,\hat e_\rho$.
-                $$ E(a) = \frac{100\,\mathrm{V}}{0{,}45\cdot 10^{-3}\,\mathrm{m}\cdot 1{,}184} = 1{,}88\cdot 10^{5}\,\mathrm{V/m}, \qquad E(b) = \frac{100\,\mathrm{V}}{1{,}47\cdot 10^{-3}\,\mathrm{m}\cdot 1{,}184} = 5{,}75\cdot 10^{4}\,\mathrm{V/m} $$
+                $$ \begin{aligned} E(a) &= \frac{100\,\mathrm{V}}{0{,}45\cdot 10^{-3}\,\mathrm{m}\cdot 1{,}184} = 1{,}88\cdot 10^{5}\,\mathrm{V/m}, \\ E(b) &= \frac{100\,\mathrm{V}}{1{,}47\cdot 10^{-3}\,\mathrm{m}\cdot 1{,}184} = 5{,}75\cdot 10^{4}\,\mathrm{V/m} \end{aligned} $$
                 Das Feld zeigt nach außen und ist am Innenleiter am stärksten. Dort schlägt ein Kabel bei zu hoher Spannung zuerst
                 durch.</p>
               <p>(c) $\Phi(1{,}0\,\mathrm{mm}) = 100\,\mathrm{V}\cdot\ln(1{,}47)/1{,}184 = 100\,\mathrm{V}\cdot 0{,}385/1{,}184 = 32{,}5\,\mathrm{V}$.
@@ -921,7 +962,7 @@
                 $f_2 = (r\sin\vartheta\cos\varphi)^2 - (r\sin\vartheta\sin\varphi)^2 = x^2 - y^2$.
                 Die drei Teile des Laplace-Operators:</p>
               $$ \frac{1}{r^2}\,\frac{\partial}{\partial r}\big(2r^3\sin^2\vartheta\cos 2\varphi\big) = 6\sin^2\vartheta\cos 2\varphi $$
-              $$ \frac{\cos 2\varphi}{\sin\vartheta}\,\frac{\partial}{\partial\vartheta}\big(2\sin^2\vartheta\cos\vartheta\big) = \cos 2\varphi\,\big(4\cos^2\vartheta - 2\sin^2\vartheta\big) $$
+              $$ \begin{aligned} &\frac{\cos 2\varphi}{\sin\vartheta}\,\frac{\partial}{\partial\vartheta}\big(2\sin^2\vartheta\cos\vartheta\big) \\ &= \cos 2\varphi\,\big(4\cos^2\vartheta - 2\sin^2\vartheta\big) \end{aligned} $$
               $$ \frac{1}{r^2\sin^2\vartheta}\cdot r^2\sin^2\vartheta\cdot(-4\cos 2\varphi) = -4\cos 2\varphi $$
               <p>Summe:
                 $\cos 2\varphi\,\big(4\sin^2\vartheta + 4\cos^2\vartheta - 4\big) = 0$.
@@ -931,7 +972,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"ψ": "Wellenfunktion des Elektrons", "a": "Länge, auf der ψ abfällt (Bohr-Radius)", "ħ": "reduziertes Plancksches Wirkungsquantum", "m_e": "Elektronenmasse", "e": "Elementarladung", "ε_0": "elektrische Feldkonstante", "E": "Energie des Elektrons"}'>
+          <div class="aufgabe" data-symbole='{"ψ": "Wellenfunktion des Elektrons", "a": "Länge, auf der ψ abfällt (Bohr-Radius)", "ħ": "reduziertes Plancksches Wirkungsquantum", "m_e": "Elektronenmasse", "e": "Elementarladung; in Exponenten Eulersche Zahl", "ε_0": "elektrische Feldkonstante", "E": "Energie des Elektrons"}'>
             <h3>Aufgabe 5: Der Grundzustand des Wasserstoffatoms
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -954,6 +995,10 @@
                 $\varepsilon_0 = 8{,}854\cdot 10^{-12}\,\mathrm{C^2/(N\,m^2)}$
                 aus; $E$ in Elektronenvolt.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$a$ <span class="eingabe"><input data-wert="5.2933" data-einheit="· 10⁻¹¹ m"> <span class="einheit">· 10⁻¹¹ m</span></span></label>
+              <label>$E$ <span class="eingabe"><input data-wert="-13.6" data-einheit="eV"> <span class="einheit">eV</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) nimmst du den radialen Teil $\frac{1}{r^2}\frac{\mathrm{d}}{\mathrm{d}r}\big(r^2\psi'\big)$. Für (b) sortierst du die Gleichung nach Termen mit $1/r$ und Termen ohne $r$: Weil sie für jedes $r$ gelten muss, müssen beide Sorten getrennt passen. Für (c) prüfe die Einheiten mit und rechne zum Schluss mit $1\,\mathrm{eV} = 1{,}602\cdot 10^{-19}\,\mathrm{J}$ um.</p>
@@ -962,17 +1007,17 @@
               <summary>Lösung anzeigen</summary>
               <p>(a) $\psi' = -\frac{1}{a}\psi$, also
                 $r^2\psi' = -\frac{r^2}{a}\,\mathrm{e}^{-r/a}$. Ableiten:
-                $$ \frac{\mathrm{d}}{\mathrm{d}r}\Big(-\frac{r^2}{a}\,\mathrm{e}^{-r/a}\Big) = \Big(-\frac{2r}{a} + \frac{r^2}{a^2}\Big)\mathrm{e}^{-r/a}, \qquad \Delta\psi = \Big(\frac{1}{a^2} - \frac{2}{a r}\Big)\psi $$
+                $$ \begin{aligned} \frac{\mathrm{d}}{\mathrm{d}r}\Big(-\frac{r^2}{a}\,\mathrm{e}^{-r/a}\Big) &= \Big(-\frac{2r}{a} + \frac{r^2}{a^2}\Big)\mathrm{e}^{-r/a}, \\ \Delta\psi &= \Big(\frac{1}{a^2} - \frac{2}{a r}\Big)\psi \end{aligned} $$
                 Probe mit $\psi'' + \frac{2}{r}\psi' = \frac{1}{a^2}\psi - \frac{2}{ar}\psi$.</p>
               <p>(b) Einsetzen und durch $\psi$ teilen:
                 $$ -\frac{\hbar^2}{2m_e a^2} + \frac{\hbar^2}{m_e a\,r} - \frac{e^2}{4\pi\varepsilon_0\,r} = E $$
                 Rechts steht eine Konstante. Links müssen sich deshalb die
                 beiden Terme mit $1/r$ aufheben, sonst hinge die linke Seite
                 von $r$ ab:
-                $$ \frac{\hbar^2}{m_e a} = \frac{e^2}{4\pi\varepsilon_0} \quad\Rightarrow\quad a = \frac{4\pi\varepsilon_0\,\hbar^2}{m_e e^2}, \qquad E = -\frac{\hbar^2}{2m_e a^2} $$</p>
+                $$ \begin{aligned} \frac{\hbar^2}{m_e a} &= \frac{e^2}{4\pi\varepsilon_0} \quad\Rightarrow\quad a = \frac{4\pi\varepsilon_0\,\hbar^2}{m_e e^2}, \\ E &= -\frac{\hbar^2}{2m_e a^2} \end{aligned} $$</p>
               <p>(c)
-                $$ a = \frac{4\pi\cdot 8{,}854\cdot 10^{-12}\,\mathrm{C^2/(N\,m^2)}\cdot(1{,}0546\cdot 10^{-34}\,\mathrm{J\,s})^2}{9{,}109\cdot 10^{-31}\,\mathrm{kg}\cdot(1{,}602\cdot 10^{-19}\,\mathrm{C})^2} = 5{,}29\cdot 10^{-11}\,\mathrm{m} $$
-                $$ E = -\frac{(1{,}0546\cdot 10^{-34}\,\mathrm{J\,s})^2}{2\cdot 9{,}109\cdot 10^{-31}\,\mathrm{kg}\cdot(5{,}29\cdot 10^{-11}\,\mathrm{m})^2} = -2{,}18\cdot 10^{-18}\,\mathrm{J} = -13{,}6\,\mathrm{eV} $$
+                $$ \begin{aligned} a &= \frac{4\pi\cdot 8{,}854\cdot 10^{-12}\,\mathrm{C^2/(N\,m^2)}\cdot(1{,}0546\cdot 10^{-34}\,\mathrm{J\,s})^2}{9{,}109\cdot 10^{-31}\,\mathrm{kg}\cdot(1{,}602\cdot 10^{-19}\,\mathrm{C})^2} \\ &= 5{,}29\cdot 10^{-11}\,\mathrm{m} \end{aligned} $$
+                $$ \begin{aligned} E &= -\frac{(1{,}0546\cdot 10^{-34}\,\mathrm{J\,s})^2}{2\cdot 9{,}109\cdot 10^{-31}\,\mathrm{kg}\cdot(5{,}29\cdot 10^{-11}\,\mathrm{m})^2} \\ &= -2{,}18\cdot 10^{-18}\,\mathrm{J} = -13{,}6\,\mathrm{eV} \end{aligned} $$
                 Das ist der Bohr-Radius (52,9&nbsp;pm) und die bekannte
                 Bindungsenergie des Wasserstoffatoms. Einheitencheck für $a$
                 mit $\mathrm{J} = \mathrm{N\,m}$ und
@@ -1001,6 +1046,9 @@
                 Uhrzeigersinn. Für Gradientenfelder ist ein Umlauf eigentlich
                 null. Wo ist der Haken?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Umlauf (als Dezimalzahl) <span class="eingabe"><input data-wert="6.2832"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) ist $\varphi$ selbst das Skalarfeld, es bleibt nur die $\hat e_\varphi$-Komponente mit dem Faktor $1/\rho$. Für (b) zählt die $z$-Komponente $\frac{1}{\rho}\frac{\partial}{\partial\rho}(\rho F_\varphi)$. Für (c) ist auf dem Kreis $\mathrm{d}\vec r = R\,\mathrm{d}\varphi\,\hat e_\varphi$. Für den Haken: Welchen Wert hat $\varphi$ nach einer vollen Runde, und welches Gebiet setzt der Schluss „wirbelfrei, also Potential“ voraus?</p>

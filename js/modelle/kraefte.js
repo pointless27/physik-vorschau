@@ -70,7 +70,7 @@
         txtIndex(f.svg, cx + d[0] * fh * k + 4, cy + d[1] * fh * k + 14, "F", "Hang", "blau");
       }
       if (pfeil(f.svg, px - d[0] * w * 0.1, py - d[1] * w * 0.1, px - d[0] * (w * 0.1 + fr * k), py - d[1] * (w * 0.1 + fr * k), "kupfer")) {
-        txtIndex(f.svg, px - d[0] * (w * 0.1 + fr * k) - 4, py - d[1] * (w * 0.1 + fr * k) + 16, "F", "R", "kupfer", "end");
+        txtIndex(f.svg, px - d[0] * (w * 0.1 + fr * k) - 4, py - d[1] * (w * 0.1 + fr * k) + 16, "F", haftet() ? "H" : "Gl", "kupfer", "end");
       }
     }
 
@@ -112,10 +112,10 @@
       werte.grenz.textContent = zahl(Math.atan(z.muH) * 180 / Math.PI, 1) + "°";
       teil.status.textContent = haftet()
         ? "Die Kiste bleibt liegen: Die Haftreibung könnte bis zu " + zahl(z.muH * FN, 1) +
-          " N aufbringen, gebraucht werden nur " + zahl(FH, 1) + " N. Erst ab " +
-          zahl(Math.atan(z.muH) * 180 / Math.PI, 1) + "° rutscht sie – egal, wie schwer sie ist."
+          " N aufbringen, gebraucht werden nur " + zahl(FH, 1) + " N. Erst über " +
+          zahl(Math.atan(z.muH) * 180 / Math.PI, 1) + "° rutscht sie, egal wie schwer sie ist."
         : "Die Kiste rutscht: Der Hangabtrieb (" + zahl(FH, 1) + " N) ist größer als die maximale Haftreibung (" +
-          zahl(z.muH * FN, 1) + " N). Beim Rutschen bremst nur noch die schwächere Gleitreibung (" +
+          zahl(z.muH * FN, 1) + " N). Beim Rutschen bremst nur noch die Gleitreibung (" +
           zahl(z.muG * FN, 1) + " N).";
     }
     zeichne();
@@ -127,26 +127,70 @@
      ======================================================================= */
   function fallschirm(fig) {
     var TMAX = 60, DT = 0.01, RHO = 1.2, CA_ZU = 0.45, CA_AUF = 35, OEFFNEN_DAUER = 3, H0 = 4000;
+    var V_SANFT = 30 / 3.6;      // Landung gilt als sanft bis 30 km/h (offener Schirm: 17 bis 27 km/h je nach Masse)
 
     var z = { m: 80, oeffnen: 25, t: 15 };
     var teil = geruest(fig);
-    var bahn = [];
+    var aufgabe = I.ziel(fig, "Öffne den Schirm so spät wie möglich und lande trotzdem sanft, also mit höchstens 30 km/h.");
+    var bahn = [], vLand = 0, spaetester = {};
 
-    function cA(t) {
-      if (t < z.oeffnen) return CA_ZU;
-      if (t < z.oeffnen + OEFFNEN_DAUER) return CA_ZU + (CA_AUF - CA_ZU) * (t - z.oeffnen) / OEFFNEN_DAUER;
+    function cA(t, oeffnen) {
+      if (t < oeffnen) return CA_ZU;
+      if (t < oeffnen + OEFFNEN_DAUER) return CA_ZU + (CA_AUF - CA_ZU) * (t - oeffnen) / OEFFNEN_DAUER;
       return CA_AUF;
+    }
+    /* Sprung bis zur Landung rechnen. merke = Bahn aufzeichnen (alle 0,1 s);
+       zurück: Zeit und Geschwindigkeit bei der Landung */
+    function sprung(oeffnen, merke) {
+      var v = 0, hh = H0, i = 0, t, FL, a;
+      for (; i <= 700 / DT; i++) {
+        t = i * DT; FL = 0.5 * RHO * cA(t, oeffnen) * v * v; a = G - FL / z.m;
+        if (merke && i % 10 === 0) merke.push({ v: v, h: hh, a: a, FL: FL });
+        if (hh <= 0) break;
+        v += a * DT; hh -= v * DT;
+      }
+      return { t: i * DT, v: v };
     }
     function rechne() {
       bahn = [];
-      var v = 0, hh = H0;
-      for (var i = 0; i <= TMAX / DT; i++) {
-        var t = i * DT, FL = 0.5 * RHO * cA(t) * v * v, a = G - FL / z.m;
-        if (i % 10 === 0) bahn.push({ v: v, h: hh, a: a, FL: FL });
-        v += a * DT; hh -= v * DT;
+      var land = sprung(z.oeffnen, bahn);
+      vLand = land.v;
+      TMAX = Math.ceil(land.t * 10) / 10;           // der Sprung endet am Boden
+      /* Die Diagramme zeigen den spannenden Teil: bis 25 s nach dem Öffnen. Danach sinkt der Springer nur noch gleichmäßig. */
+      tDiag = Math.min(TMAX, Math.max(60, z.oeffnen + 25));
+      if (rT) { rT.input.max = TMAX; if (z.t > TMAX) z.t = TMAX; rT.setze(z.t); }
+    }
+    /* spätester Zeitpunkt (ganze Sekunden), zu dem der Schirm noch für eine sanfte Landung reicht */
+    function spaetesterZug() {
+      if (spaetester[z.m] === undefined) {
+        var t = 90;
+        while (t > 5 && sprung(t, null).v > V_SANFT) t--;
+        spaetester[z.m] = t;
+      }
+      return spaetester[z.m];
+    }
+    function pruefeAufgabe() {
+      var kmh = zahl(vLand * 3.6, 0) + " km/h", hoehe = zahl(Math.max(0, punkt(z.oeffnen).h), 0) + " m";
+      if (vLand > V_SANFT) {
+        aufgabe.hinweis(z.oeffnen >= TMAX ? "Aufprall mit " + kmh + ": Der Schirm ist gar nicht mehr aufgegangen. Zieh früher."
+          : "Zu spät: Aufprall mit " + kmh + ". Der Schirm ging erst in " + hoehe + " Höhe auf und hatte keine Zeit mehr zum Bremsen.");
+      } else if (z.oeffnen < spaetesterZug() - 2) {
+        aufgabe.hinweis("Sanft gelandet mit " + kmh + ", aber der Schirm ging schon in " + hoehe + " Höhe auf. Da geht noch einiges: Zieh später.");
+      } else {
+        aufgabe.geschafft("Sanft gelandet mit " + kmh + ", obwohl der Schirm erst in " + hoehe + " Höhe aufging. " +
+          "Ihm reichen wenige Sekunden, um den Sturz von rund 190 km/h auf Schritttempo zu bremsen, weil der Luftwiderstand mit dem Quadrat der Geschwindigkeit wächst.");
       }
     }
     function punkt(t) { return bahn[Math.max(0, Math.min(bahn.length - 1, Math.round(t / (10 * DT))))]; }
+    var rT = null, tDiag = 60;
+    /* Zeitraffer beim Abspielen: Anfang und Öffnen des Schirms 4-fach, der gleichmäßige Fall dazwischen 10-fach,
+       das lange Sinken am offenen Schirm so schnell, dass es höchstens etwa 4 s dauert */
+    function raffer(t) {
+      if (t < 12) return 4;
+      if (t < z.oeffnen - 3) return 10;
+      if (t < z.oeffnen + 10) return 4;
+      return Math.max(4, (TMAX - z.oeffnen - 10) / 4);
+    }
 
     var szene = zeichenflaeche(teil.buehne, "ia-strasse", "Fallschirmspringer mit Gewichtskraft und Luftwiderstand",
       function (b) { return begrenze(b * 0.24, 150, 180); }, zeichne);
@@ -178,28 +222,32 @@
       if (pfeil(f.svg, cx - 48, cy, cx - 48, cy - FL * k, "blau")) {
         txtIndex(f.svg, cx - 56, cy - FL * k + 8, "F", "L", "blau", "end");
       }
+      if (z.t >= TMAX) s("line", { "class": "achse", x1: cx - 90, y1: cy + 31, x2: cx + 90, y2: cy + 31 }, f.svg);   // Boden
       txt(f.svg, 8, 16, "Höhe: " + zahl(Math.max(0, p.h), 0) + " m", "klein");
-      txt(f.svg, B - 8, 16, offen ? "Schirm offen" : "freier Fall", "klein", "end");
+      txt(f.svg, B - 8, 16, offen ? "Schirm offen" : "Schirm geschlossen", "klein", "end");
     }
 
     regler(teil.regler, {
       name: "Masse mit Ausrüstung", min: 50, max: 120, schritt: 5, wert: z.m,
       anzeige: function (w) { return w + " kg"; }
-    }, function (w) { z.m = w; rechne(); zeichne(); });
+    }, function (w) { spieler.stopp(); z.m = w; rechne(); zeichne(); });
     regler(teil.regler, {
-      name: "Schirm öffnen nach", min: 5, max: 50, schritt: 1, wert: z.oeffnen,
+      name: "Schirm öffnen nach", min: 5, max: 90, schritt: 1, wert: z.oeffnen,
       anzeige: function (w) { return w + " s"; }
-    }, function (w) { z.oeffnen = w; rechne(); zeichne(); });
-    var rT = regler(teil.regler, {
+    }, function (w) { spieler.stopp(); z.oeffnen = w; rechne(); zeichne(); });
+    rT = regler(teil.regler, {
       name: "Zeit t", min: 0, max: TMAX, schritt: 0.1, wert: z.t,
       anzeige: function (w) { return zahl(w, 1) + " s"; }
     }, function (w) { spieler.stopp(); z.t = w; zeichne(); });
-    var spieler = abspieler({
-      knopf: knopf(teil.knoepfe, "", "haupt", function () {}), text: "▶ Springen (4-fach schneller)", faktor: 4,
+    /* Zeitraffer: mindestens 4-fach, lange Sprünge so, dass sie höchstens etwa 20 s dauern */
+    var ablauf = {
+      knopf: knopf(teil.knoepfe, "", "haupt", function () {}), text: "▶ Springen (Zeitraffer)", faktor: 4, vonVorn: true,
       hole: function () { return z.t; },
-      setze: function (t) { z.t = t; rT.setze(t); zeichne(); },
-      ende: function () { return TMAX; }
-    });
+      setze: function (t) { z.t = t; ablauf.faktor = raffer(t); rT.setze(t); zeichne(); },
+      ende: function () { return TMAX; },
+      amEnde: pruefeAufgabe
+    };
+    var spieler = abspieler(ablauf);
 
     var werte = werteLeiste(teil.bedienung, [
       ["v", "Geschwindigkeit"], ["fl", "Luftwiderstand"], ["fg", "Gewichtskraft"]
@@ -209,19 +257,24 @@
       var p = punkt(z.t);
       var vZu = Math.sqrt(2 * z.m * G / (RHO * CA_ZU)), vAuf = Math.sqrt(2 * z.m * G / (RHO * CA_AUF));
       zeichneSzene();
-      zeitDiagramm(dV, function (t) { return punkt(t).v; }, "Geschwindigkeit v in m/s", TMAX, z.t,
+      zeitDiagramm(dV, function (t) { return punkt(t).v; }, "Geschwindigkeit v in m/s", tDiag, Math.min(z.t, tDiag),
         { linie: [vZu, "Endgeschw. " + zahl(vZu * 3.6, 0) + " km/h"] });
-      zeitDiagramm(dA, function (t) { return punkt(t).a; }, "Beschleunigung a in m/s²", TMAX, z.t, {});
+      zeitDiagramm(dA, function (t) { return punkt(t).a; }, "Beschleunigung a in m/s²", tDiag, Math.min(z.t, tDiag), {});
       werte.v.textContent = zahl(p.v, 1) + " m/s (" + zahl(p.v * 3.6, 0) + " km/h)";
       werte.fl.textContent = zahl(p.FL, 0) + " N";
       werte.fg.textContent = zahl(z.m * G, 0) + " N";
       var satz;
-      if (z.t < z.oeffnen) {
+      if (z.t >= TMAX) {
+        satz = "Gelandet nach " + zahl(TMAX, 0) + " s mit " + zahl(vLand * 3.6, 0) + " km/h. " +
+          (vLand > V_SANFT ? "Das überlebt niemand." : "Das ist so, als würdest du aus " + zahl(vLand * vLand / (2 * G), 1) + " m Höhe springen.");
+      } else if (z.t < z.oeffnen) {
         satz = p.FL < 0.97 * z.m * G
-          ? "Noch ist der Luftwiderstand kleiner als die Gewichtskraft – der Springer wird schneller, aber immer langsamer schneller."
+          ? "Noch ist der Luftwiderstand kleiner als die Gewichtskraft. Der Springer wird schneller, aber immer langsamer schneller."
           : "Luftwiderstand und Gewicht sind fast gleich groß: Der Springer fällt nahezu gleichmäßig mit rund " + zahl(vZu * 3.6, 0) + " km/h.";
+      } else if (z.t < z.oeffnen + 0.05) {
+        satz = "Der Schirm geht gerade auf: Der Luftwiderstand wächst jetzt schnell an.";
       } else if (p.FL > 1.03 * z.m * G) {
-        satz = "Der Schirm ist offen: Der Luftwiderstand ist jetzt viel größer als das Gewicht und bremst kräftig ab.";
+        satz = "Der Schirm ist offen: Der Luftwiderstand ist jetzt größer als das Gewicht und bremst den Springer ab.";
       } else {
         satz = "Mit offenem Schirm stellt sich eine neue, kleine Endgeschwindigkeit ein: etwa " + zahl(vAuf, 1) + " m/s (" + zahl(vAuf * 3.6, 0) + " km/h).";
       }

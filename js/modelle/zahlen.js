@@ -69,7 +69,7 @@
       return p;
     }
     function passt(faktor) {
-      var r = betrag(faktor) * 2.0;                    // größter Abstand eines Fahnenpunkts ≈ 1,97
+      var r = betrag(faktor) * 2.0;                    // größter Abstand eines Fahnenpunkts ≈ 2,04
       return r <= GRENZE - 0.1 && betrag(faktor) >= 0.12;
     }
 
@@ -91,7 +91,7 @@
       txt(g, B - 10, w.oy - 6, "Re", "klein", "end");
       txt(g, w.ox + 6, 16, "Im", "klein");
       txt(g, X(1), w.oy + 15, "1", "klein", "middle");
-      txt(g, w.ox - 5, Y(1) + 4, "i", "klein", "end");
+      txt(g, w.ox - 5, Y(1) - 6, "i", "klein", "end");
 
       /* Zwischenschritte blass */
       for (var k = 1; k < z.k; k++) {
@@ -116,7 +116,7 @@
 
       var hoch = z.k === 1 ? "" : String(z.k).replace(/\d/g, function (c) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]; });
       werte.schritte.textContent = "w" + hoch;
-      werte.kart.textContent = zahl(fak[0], 2) + (fak[1] < 0 ? " − " : " + ") + zahl(Math.abs(fak[1]), 2) + "i";
+      werte.kart.textContent = zahl(fak[0], 2) + (fak[1] < -0.005 ? " − " : " + ") + zahl(Math.abs(fak[1]), 2) + "i";
       var wi = winkel(fak);
       werte.polar.textContent = zahl(betrag(fak), 2) + " · e^(i·" + zahl(wi, 0) + "°)";
 
@@ -125,7 +125,7 @@
         "-mal malgenommen, die Winkel " + z.k + "-mal addiert.";
       if (z.wahl === 1 && z.k === 2) status += " Zwei Vierteldrehungen ergeben −1, also i² = −1.";
       if (z.wahl === 1 && z.k === 4) status += " Vier Vierteldrehungen: wieder bei 1, also i⁴ = 1.";
-      if (!weiter) status += " Ein weiterer Schritt passt nicht mehr ins Bild.";
+      if (!weiter) status += betrag(fak) < 1 ? " Noch kleiner wäre die Fahne kaum zu erkennen." : " Ein weiterer Schritt passt nicht mehr ins Bild.";
       teil.status.textContent = status;
     }
     zeichnen();

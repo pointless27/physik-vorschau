@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Der Residuensatz">
+  <meta property="og:description" content="Der Residuensatz der Funktionentheorie: Umlaufintegrale als Summe von Residuen, Rechenregeln für Residuen, reelle Integrale mit Halbkreis, Winkelintegrale, Fourier-Integrale und Lemma von Jordan, Hauptwert, Schlüssellochweg, Reihen summieren, Argumentprinzip und Satz von Rouché; Kausalität, Linienbreite und Lebensdauer, Yukawa-Potential, Keplerbahn.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Der Residuensatz</title>
   <meta name="description" content="Der Residuensatz der Funktionentheorie: Umlaufintegrale als Summe von Residuen, Rechenregeln für Residuen, reelle Integrale mit Halbkreis, Winkelintegrale, Fourier-Integrale und Lemma von Jordan, Hauptwert, Schlüssellochweg, Reihen summieren, Argumentprinzip und Satz von Rouché; Kausalität, Linienbreite und Lebensdauer, Yukawa-Potential, Keplerbahn.">
@@ -34,7 +41,7 @@
     "a_n": "n-ter Laurentkoeffizient",
     "a_−1": "Koeffizient von 1/(z − z₀), das Residuum",
     "a_−m": "niedrigster Koeffizient des Hauptteils",
-    "a": "Konstante (Abstand eines Pols, Parameter)",
+    "a": "Konstante (Abstand eines Pols, Parameter) bzw. Ort einer Nullstelle",
     "b": "Konstante bzw. halbe Linienbreite",
     "γ": "geschlossener Weg",
     "D": "offene Menge, Definitionsbereich",
@@ -42,7 +49,7 @@
     "P": "Zahl der Pole",
     "n": "Windungszahl n(γ, z) bzw. Laufindex",
     "k": "Laufindex bzw. Wellenzahl",
-    "R": "Radius des großen Halbkreises",
+    "R": "Radius des großen Halbkreises oder Kreises bzw. der punktierten Kreisscheibe",
     "R_0": "Radius, außerhalb dessen f holomorph ist",
     "ρ": "Radius des Integrationskreises",
     "C": "Konstante der Abschätzung",
@@ -86,7 +93,14 @@
     "e": "Eulersche Zahl",
     "i": "imaginäre Einheit",
     "π": "Kreiszahl",
-    "δ": "Diracsche Deltafunktion"
+    "δ": "Diracsche Deltafunktion",
+    "q′": "Ableitung von q (Funktion im Nenner)", "f′": "Ableitung von f (Funktion)",
+    "D′": "D ohne die Singularitäten, um die der Weg nicht läuft",
+    "h′": "Ableitung von h (Hilfsfunktion (z − z₀)ᵐ f(z))",
+    "t′": "Zeitpunkt, zu dem die Kraft wirkt (Integration über t′)",
+    "ω′": "Kreisfrequenz, über die integriert wird", "g′": "Ableitung von g (holomorphe Hilfsfunktion)",
+    "p′": "Ableitung von p (Polynom fünften Grades)",
+    "G̃": "Fourier-Transformierte der Greenschen Funktion"
   }
   </script>
 </head>
@@ -94,6 +108,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="a" d="M16 98L226 98M220 101.6L226 98L220 94.4"/><path class="a" d="M120 124L120 4M123.6 10L120 4L116.4 10"/><path class="a k" d="M40 98L200 98"/><path class="a k" d="M200 98L199.2 86.6L196.8 75.5L192.8 64.8L187.3 54.7L180.5 45.6L172.4 37.5L163.3 30.7L153.2 25.2L142.5 21.2L131.4 18.8L120 18L108.6 18.8L97.5 21.2L86.8 25.2L76.7 30.7L67.6 37.5L59.5 45.6L52.7 54.7L47.2 64.8L43.2 75.5L40.8 86.6L40 98"/><path class="a k" d="M90 98L104 98M95.4 103.2L104 98L95.4 92.8"/><path class="a k" d="M180.5 45.6L172 37M181.7 39.5L172 37L174.4 46.7"/><path class="b k" d="M83 57L93 67"/><path class="b k" d="M93 57L83 67"/><circle class="b n d" cx="88" cy="62" r="13"/><path class="b k" d="M143 49L153 59"/><path class="b k" d="M153 49L143 59"/><circle class="b n d" cx="148" cy="54" r="13"/></svg>
         <h1>Der Residuensatz</h1>
         <p class="untertitel">Ein Umlaufintegral hängt nur von den Polen ab,
           die der Weg einschließt. Damit werden reelle Integrale lösbar, an
@@ -105,17 +120,36 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Rechne 1 + 1/4 + 1/9 + 1/16 und immer so
+              weiter, mit den Kehrwerten aller Quadratzahlen. Welche
+              berühmte Zahl steckt im Ergebnis?</p>
+            <div class="wahl">
+              <button data-richtig>Die Kreiszahl π</button>
+              <button>Die Wurzel aus 2</button>
+              <button>Keine, die Summe wächst unbegrenzt</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Es
+              kommt $\pi^2/6$ heraus, etwa 1,645, obwohl weit und breit kein
+              Kreis zu sehen ist. Leonhard Euler fand das 1735 heraus. Mit
+              dem Werkzeug dieser Seite holt man solche Summen in ein paar
+              Zeilen.</p>
+          </div>
+
           <p>Ein angeregtes Atom leuchtet nicht ewig, und deshalb ist seine
             Spektrallinie nicht unendlich scharf. Aus der Form der Linie kann man
             zurückrechnen, wie das Leuchten in der Zeit verläuft: Man setzt alle
             Frequenzen wieder zusammen, in einem Integral über die Frequenz von
             minus bis plus unendlich mit der Schwingung
-            $\mathrm e^{-\mathrm i\omega t}$ darin. Eine Stammfunktion dafür
+            $\mathrm e^{-\mathrm i\omega t}$ darin.</p>
+
+          <p>Eine Stammfunktion dafür
             findest du im Reellen nicht. Im Komplexen ist die Rechnung zwei
             Zeilen lang, und die Abklingzeit steht in der Lage eines einzigen
             Punktes. Das Werkzeug dafür ist der <strong>Residuensatz</strong>.</p>
 
-          <h2 id="idee">Ein Umlauf zählt die Pole</h2>
+          <h2 id="idee">Was zählt ein Umlauf?</h2>
 
           <p>Auf der <a href="laurent.html#umlauf-kurz">vorigen Seite</a> hast
             du gesehen: Läuft man einmal um eine isolierte Singularität herum,
@@ -128,7 +162,9 @@
             <a href="cauchy.html">Cauchyschen Integralsatz</a> darf man einen
             Weg verformen, solange er dabei über keine Singularität streicht. Man
             zieht ihn also zusammen wie eine Gummischlinge, bis er sich eng um
-            jede eingeschlossene Singularität legt (Abb. 1). Die Verbindungsstücke
+            jede eingeschlossene Singularität legt (Abb. 1).</p>
+
+          <p>Die Verbindungsstücke
             zwischen den Schlingen werden hin und zurück durchlaufen und heben
             sich weg. Übrig bleiben kleine Kreise, und jeder liefert
             $2\pi\mathrm i$ mal das Residuum an seinem Mittelpunkt.
@@ -206,13 +242,15 @@
             und setzt danach $z = z_0$ ein; für einen Bruch heißt das: Zähler
             geteilt durch die Ableitung des Nenners.</p>
 
-          <h2 id="umweg">Reelle Integrale über einen Umweg</h2>
+          <h2 id="umweg">Warum hilft ein Umweg?</h2>
 
           <p>Der eigentliche Nutzen liegt bei rein reellen Integralen, etwa der
             Fläche unter der Glockenkurve $1/(1 + x^2)$ (Abb. 2). Man macht die
             reelle Achse zum Teil eines geschlossenen Weges: von $-R$ nach $R$
             auf der Achse, zurück auf einem großen Halbkreis durch die obere
-            Halbebene. Fällt die Funktion schnell genug ab, trägt der Halbkreis
+            Halbebene.</p>
+
+          <p>Fällt die Funktion schnell genug ab, trägt der Halbkreis
             für großes $R$ nichts bei, und das gesuchte Integral ist
             $2\pi\mathrm i$ mal die Residuen in der oberen Halbebene. Für die
             Glockenkurve liegt dort nur der Pol bei $\mathrm i$, und die Fläche
@@ -286,7 +324,7 @@
             </div>
           </div>
 
-          <h2 id="kausal-kurz">Kausalität: Wo die Pole liegen</h2>
+          <h2 id="kausal-kurz">Was verrät die Lage der Pole?</h2>
 
           <p>Zurück zum Atom. Seine Amplitude hat als Funktion der Frequenz
             einen einzigen Pol, unterhalb der reellen Achse und um die halbe
@@ -294,18 +332,22 @@
             Anregung, $t \lt 0$, ist $\mathrm e^{-\mathrm i\omega t}$ in der
             oberen Halbebene klein. Man schließt den Weg also oben, schließt
             keinen Pol ein, und das Integral ist null: Vor der Anregung leuchtet
-            nichts. Für $t \gt 0$ schließt man unten und fängt den Pol ein. Er
+            nichts.</p>
+
+          <p>Für $t \gt 0$ schließt man unten und fängt den Pol ein. Er
             liefert eine Schwingung mit der Frequenz der Linie, die exponentiell
             abklingt, und die Abklingrate ist der Abstand des Pols von der
             Achse. Je breiter die Linie, desto kürzer das Leuchten. Allgemein
-            hat jede Antwort, die nicht vor ihrer Ursache kommt, keine Pole in
-            der oberen Halbebene.</p>
+            hat jede Antwort, die nicht vor ihrer Ursache kommt und danach
+            abklingt, keine Pole in der oberen Halbebene.</p>
 
-          <h2 id="zaehlen">Nullstellen zählen</h2>
+          <h2 id="zaehlen">Wie zählt man Nullstellen, ohne sie zu suchen?</h2>
 
           <p>Der Satz kann auch zählen. Der Quotient $f'/f$ hat an jeder
-            einfachen Nullstelle von $f$ einen Pol mit dem Residuum $1$, sein
-            Umlaufintegral zählt also die Nullstellen im Inneren. Anschaulich ist
+            einfachen Nullstelle von $f$ einen Pol mit dem Residuum $1$. Hat $f$
+            im Inneren keine Pole, ist das Umlaufintegral
+            von $f'/f$ also $2\pi\mathrm i$
+            mal die Zahl der Nullstellen dort. Anschaulich ist
             das die Zahl, wie oft die Bildkurve $f(\gamma)$ um den Nullpunkt
             läuft (Abb. 3). So prüft man in der Regelungstechnik die Stabilität
             eines Verstärkers, ohne eine einzige Nullstelle auszurechnen.</p>
@@ -330,13 +372,13 @@
 <text class="klein" x="175" y="30" text-anchor="middle">z-Ebene</text>
 <line class="achse" x1="348.4" y1="184.8" x2="618.6" y2="184.8" marker-end="url(#pfeil-abb3a)"/>
 <line class="achse" x1="493.2" y1="279" x2="493.2" y2="19" marker-end="url(#pfeil-abb3a)"/>
-<text class="klein" x="616.6" y="202.8" text-anchor="end">Re w</text>
+<text class="klein" x="637" y="202.8" text-anchor="end">Re w</text>
 <text class="klein" x="501.2" y="29" text-anchor="start">Im w</text>
 <polyline class="kurve blau" fill="none" points="483.2,188.8 482.4,194.7 482.3,198.7 482.9,202.9 484.9,208.8 488,214.1 490.6,217.4 496.2,222.6 500.4,225.5 505.3,228.1 512.6,230.8 516.7,231.8 523.2,232.7 530.1,232.9 537.4,232.2 542.4,231.3 550,229.1 555.2,227 562.8,223.1 572.6,216.3 581.6,207.6 583.8,205.1 589.7,197.1 593.2,191.2 596.3,184.9 600.1,174.9 602.8,164.1 603.9,156.6 604.5,149 604.5,141.1 603.3,129.2 600.7,117.2 598.2,109.3 595,101.5 593.1,97.7 586.7,86.4 578.9,75.9 572.9,69.3 562.9,60.1 555.6,54.6 543.8,47.4 535.5,43.4 526.7,39.9 517.7,37.1 513.1,36 503.8,34.3 489.4,33 479.8,33.1 465.4,34.7 455.8,36.6 446.5,39.3 441.9,41 432.9,44.7 419.9,51.7 411.8,57.1 400.5,66.4 393.5,73.3 384.2,84.6 376.3,96.8 371.9,105.4 366.6,118.8 363.9,128 361.3,142.1 360.5,151.5 360.5,160.8 361.2,170.1 362.6,179.3 364.6,188.2 367.4,196.8 370.8,205.2 374.8,213.1 379.4,220.7 384.6,227.8 390.2,234.3 396.2,240.4 402.6,245.8 409.4,250.7 416.4,254.9 427.3,260.1 434.8,262.8 446,265.5 453.6,266.6 461,267 468.4,266.8 475.5,266 482.5,264.7 489.2,262.8 498.6,259.1 501.6,257.6 509.9,252.6 512.5,250.7 517.3,246.7 521.6,242.4 525.5,237.9 528.9,233.2 533.1,225.8 535.2,220.8 536.9,215.7 538.5,208.1 539.1,198.3 537.9,189.1 536.8,184.8 534.5,178.9 530.4,171.9 525.4,166.2 521.2,162.7 515.4,159.3 512.4,158.1 507.9,156.9 503.5,156.4 499.4,156.5 493.1,157.9 489.8,159.4 486.1,161.9 482.6,165.5 480.2,169.5 479,173.4 478.8,177.8 479.2,180.2 480.1,182.8 482.7,187.3 483.2,188.8"/>
 <line class="kurve blau" x1="489.7" y1="216.3" x2="490.6" y2="217.4" marker-end="url(#pfeil-abb3)"/>
 <line class="kurve blau" x1="581.6" y1="207.6" x2="583.8" y2="205.1" marker-end="url(#pfeil-abb3)"/>
 <circle class="punkt" cx="493.2" cy="184.8" r="3.5"/>
-<text class="klein halo" x="483.2" y="177.8" text-anchor="end">0</text>
+<text class="klein halo" x="501.2" y="199" text-anchor="start">0</text>
 <text class="klein" x="610" y="30" text-anchor="end">Bild f(γ)</text>
 <line class="hilfslinie" x1="330" y1="40" x2="330" y2="270"/>
 </svg>
@@ -364,8 +406,8 @@
                 Funktion eines
                 <a href="../schwingungen-wellen/erzwungene-schwingung.html">gedämpften
                 Oszillators</a> folgt aus den Polen seiner Antwortfunktion
-                (<a href="../pdgl/fourier-methode.html#kausal">Fourier-Methode</a>,
-                Aufgabe 4).</li>
+                (<a href="../pdgl/fourier-methode.html#kausal">Fourier-Methode</a>;
+                ein einfacheres Beispiel ist das RC-Glied in Aufgabe 4).</li>
               <li><strong>Brechung und Absorption:</strong> Aus der Kausalität
                 folgt, dass die Absorption den Brechungsindex festlegt
                 (<a href="../optik/dispersion.html#kramers-kronig">Kramers-Kronig-Relationen</a>).</li>
@@ -387,26 +429,41 @@
                 einen großen Halbkreis zu einem geschlossenen Weg; dann zählen
                 nur die Pole in einer Halbebene.</li>
               <li>Die Lage der Pole trägt Physik: Ihr Abstand von der reellen
-                Achse ist eine Dämpfung, und kausale Antworten haben keine Pole
-                in der oberen Halbebene.</li>
+                Achse ist eine Dämpfung, und kausale Antworten, die abklingen, haben keine
+                Pole in der oberen Halbebene.</li>
             </ul>
           </div>
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Ein Weg umläuft zwei Pole, und das Umlaufintegral ist null. Darf man daraus schließen, dass die Funktion im Inneren holomorph ist?</summary>
-              <p>Nein. Das Integral ist $2\pi\mathrm i$ mal die Summe der Residuen, und Residuen können sich wegheben. Die Funktion $1/(z - 1) - 1/(z + 1)$ hat zwei Pole mit den Residuen $1$ und $-1$, ihr Integral um beide ist null. Der Cauchysche Integralsatz lässt sich so nicht umkehren.</p>
-            </details>
-            <details class="frage">
-              <summary>Warum darf man bei $\int 1/(1 + x^2)\,\mathrm dx$ den Halbkreis oben oder unten schließen, bei einem Integral mit $\mathrm e^{\mathrm ikx}$ aber nicht?</summary>
-              <p>Die Glockenkurve fällt in beiden Halbebenen wie $1/R^2$, beide Halbkreise verschwinden, und beide Rechnungen ergeben $\pi$ (unten mit dem Pol $-\mathrm i$ und umgekehrtem Umlaufsinn). Der Faktor $\mathrm e^{\mathrm ikz}$ ist dagegen nur in einer Halbebene klein und wächst in der anderen exponentiell. Dort würde der Bogen alles überdecken.</p>
-            </details>
-            <details class="frage">
-              <summary>Die Antwortfunktion eines gedämpften Oszillators hat ihre Pole in der unteren Halbebene. Was würde ein Pol in der oberen Halbebene bedeuten?</summary>
-              <p>Für $t \lt 0$ schließt man den Weg oben, dann gäbe dieser Pol einen Beitrag: Das System würde schon vor dem Anstoß antworten. Verlangt man trotzdem Kausalität, wächst der Beitrag für $t \gt 0$ exponentiell an. Ein solcher Pol gehört also zu einem instabilen System, etwa einem Verstärker mit zu starker Rückkopplung.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Weg umläuft zwei Pole, und das Umlaufintegral ist null. Darf man daraus schließen, dass die Funktion im Inneren holomorph ist?</p>
+              <div class="wahl">
+                <button>Ja, null heißt keine Pole</button>
+                <button>Ja, wenn der Weg ein Kreis ist</button>
+                <button data-richtig>Nein, die Beiträge können sich aufheben</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Das Integral ist $2\pi\mathrm i$ mal die Summe der Residuen, und Residuen können sich wegheben. Die Funktion $1/(z - 1) - 1/(z + 1)$ hat zwei Pole mit den Residuen $1$ und $-1$, ihr Integral um beide ist null. Der Cauchysche Integralsatz lässt sich so nicht umkehren.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Warum darf man bei $\int 1/(1 + x^2)\,\mathrm dx$ den Halbkreis oben oder unten schließen, bei einem Integral mit $\mathrm e^{\mathrm ikx}$ aber nicht?</p>
+              <div class="wahl">
+                <button>Weil sie dort Pole hat</button>
+                <button data-richtig>Weil die Schwingung nur auf einer Seite klein wird</button>
+                <button>Weil der Weg sonst zu lang ist</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die Glockenkurve fällt in beiden Halbebenen wie $1/R^2$, beide Halbkreise verschwinden, und beide Rechnungen ergeben $\pi$ (unten mit dem Pol $-\mathrm i$ und umgekehrtem Umlaufsinn). Der Faktor $\mathrm e^{\mathrm ikz}$ ist dagegen nur in einer Halbebene klein und wächst in der anderen exponentiell. Dort würde der Bogen alles überdecken.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Die Antwortfunktion eines gedämpften Oszillators hat ihre Pole in der unteren Halbebene. Was würde ein Pol in der oberen Halbebene bedeuten?</p>
+              <div class="wahl">
+                <button data-richtig>Es würde antworten, bevor man es anstößt</button>
+                <button>Es würde schneller abklingen</button>
+                <button>Gar nichts, das ist Geschmackssache</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Für $t \lt 0$ schließt man den Weg oben, dann gäbe dieser Pol einen Beitrag: Das System würde schon vor dem Anstoß antworten. Verlangt man trotzdem Kausalität, wächst der Beitrag für $t \gt 0$ exponentiell an. Ein solcher Pol gehört also zu einem instabilen System, etwa einem Verstärker mit zu starker Rückkopplung.</p>
+            </div>
           </div>
         </section>
 
@@ -449,7 +506,7 @@
           <p><strong>Beweis.</strong> Man zieht die Singularitäten ab, statt den
             Weg zu verformen.</p>
 
-          <ol class="herleitung">
+          <ol class="herleitung" data-symbole='{"m": "Anzahl der Singularitäten mit Windungszahl ungleich null"}'>
             <li>Seien $w_1, \dots, w_m$ die Punkte von $N$ mit
               $n(\gamma, w_j) \ne 0$. Auf $D' = D \setminus (N \setminus \{w_1, \dots, w_m\})$
               ist $\gamma$ weiter nullhomolog, denn alle herausgenommenen Punkte
@@ -470,8 +527,8 @@
 
           <div class="alltag">
             <span class="titel">Physik: der Satz von Gauß in der Ebene</span>
-            <p>Für ebene Felder ist $E_x - \mathrm iE_y$ eine holomorphe Funktion
-              von $z$, und $\oint (E_x - \mathrm iE_y)\,\mathrm dz$ hat als
+            <p>Für ebene elektrostatische Felder ist $E_x - \mathrm iE_y$
+              außerhalb der Ladungen eine holomorphe Funktion von $z$, und $\oint (E_x - \mathrm iE_y)\,\mathrm dz$ hat als
               Realteil die Zirkulation, als Imaginärteil den Fluss durch den Weg
               (<a href="cauchy.html#wegintegral">Wegintegral</a>). Eine
               Linienladung $\lambda$ in $z_0$ gibt
@@ -501,7 +558,7 @@
             </ol>
           </div>
 
-          <p>Alle Regeln folgen aus der Laurentreihe. Bei (b) ist
+          <p data-symbole='{"a_0": "Laurentkoeffizient zu (z − z₀)⁰", "a_−m+1": "zweitniedrigster Koeffizient des Hauptteils"}'>Alle Regeln folgen aus der Laurentreihe. Bei (b) ist
             $(z - z_0)f = a_{-1} + a_0(z - z_0) + \dots$ Für (d) schreibt man
             $q(z) = (z - z_0)\tilde q(z)$ mit $\tilde q(z_0) = q'(z_0) \ne 0$. Bei
             (e) ist $h = a_{-m} + a_{-m+1}(z - z_0) + \dots$ holomorph, und
@@ -554,7 +611,7 @@
 
           <h2 id="winkel">Reelle Integrale II: Winkelintegrale</h2>
 
-          <p>Ein Integral über eine volle Periode,
+          <p data-symbole='{"R": "rationale Funktion von cos t und sin t"}'>Ein Integral über eine volle Periode,
             $\int_0^{2\pi} R(\cos t, \sin t)\,\mathrm dt$ mit einer rationalen
             Funktion $R$, ist schon ein Umlaufintegral. Mit $z = \mathrm e^{\mathrm it}$
             läuft $z$ einmal um den Einheitskreis, und</p>
@@ -575,7 +632,7 @@
 
           <div class="alltag">
             <span class="titel">Physik: Mittelwerte auf der Keplerbahn</span>
-            <p>Auf einer Ellipse $r = p/(1 + \varepsilon\cos\varphi)$ stehen
+            <p data-symbole='{"p": "Bahnparameter der Ellipse", "ε": "Exzentrizität der Bahnellipse"}'>Auf einer Ellipse $r = p/(1 + \varepsilon\cos\varphi)$ stehen
               Integrale genau dieser Art, sobald man über einen Umlauf mittelt.
               Mit einem Pol zweiter Ordnung folgt daraus das dritte
               <a href="../mechanik/kepler.html">Keplersche Gesetz</a> (Beispiel 2),
@@ -585,12 +642,12 @@
 
           <h2 id="jordan">Reelle Integrale III: Fourier-Integrale</h2>
 
-          <p>Bei $\int g(x)\,\mathrm e^{\mathrm ikx}\,\mathrm dx$ fällt $g$ oft nur
+          <p data-symbole='{"g": "Faktor vor der Exponentialfunktion"}'>Bei $\int g(x)\,\mathrm e^{\mathrm ikx}\,\mathrm dx$ fällt $g$ oft nur
             wie $1/x$, und die Abschätzung mit $\pi C/R$ versagt. Für $k \gt 0$
             ist aber $|\mathrm e^{\mathrm ikz}| = \mathrm e^{-ky}$ in der oberen
             Halbebene klein, und das genügt.</p>
 
-          <div class="merkkasten">
+          <div class="merkkasten" data-symbole='{"g": "Faktor vor der Exponentialfunktion"}'>
             <span class="titel">Lemma von Jordan</span>
             <p>Sei $k \gt 0$ und $g$ stetig auf den Halbkreisen $\Gamma_R$ in der
               oberen Halbebene mit $M(R) = \max_{\Gamma_R}|g| \to 0$. Dann ist</p>
@@ -600,12 +657,13 @@
           <p>Beweis: Auf $\Gamma_R$ ist $|\mathrm e^{\mathrm ikz}| = \mathrm e^{-kR\sin t}$,
             und wegen $\sin t \ge 2t/\pi$ auf $[0, \pi/2]$ ist</p>
           $$ \begin{aligned} \int_0^\pi\mathrm e^{-kR\sin t}\,R\,\mathrm dt &= 2\int_0^{\pi/2}\mathrm e^{-kR\sin t}\,R\,\mathrm dt \\ &\le 2R\int_0^{\pi/2}\mathrm e^{-2kRt/\pi}\,\mathrm dt \lt \frac{\pi}{k} . \end{aligned} $$
-          <p>Hat $g$ endlich viele Pole und keinen auf der reellen Achse, folgt
+          <p data-symbole='{"g": "Faktor vor der Exponentialfunktion"}'>Hat $g$ endlich viele Pole und keinen auf der reellen Achse, folgt
             für $k \gt 0$
             $\int g\,\mathrm e^{\mathrm ikx}\,\mathrm dx = 2\pi\mathrm i\sum_{\operatorname{Im} z_k \gt 0}\operatorname{Res}_{z_k}(g\,\mathrm e^{\mathrm ikz})$.
             Für $k \lt 0$ schließt man unten; der Weg läuft dann im
-            Uhrzeigersinn, und es kommt ein Minuszeichen dazu. Das Integral
-            existiert hier als Grenzwert von $\int_{-R}^{R}$, nicht absolut. So
+            Uhrzeigersinn, und es kommt ein Minuszeichen dazu. Fällt $g$ nur
+            wie $1/x$, existiert das Integral als Grenzwert von
+            $\int_{-R}^{R}$, aber nicht absolut. So
             erhält man zum Beispiel für $a \gt 0$</p>
           $$ \int_{-\infty}^{\infty}\frac{\mathrm e^{\mathrm ikx}}{x^2 + a^2}\,\mathrm dx = \frac{\pi}{a}\,\mathrm e^{-|k|a} , $$
           <p>denn für $k \gt 0$ ist das Residuum bei $\mathrm ia$ gleich
@@ -682,9 +740,9 @@
             $-1 = \mathrm e^{\mathrm i\pi}$ hat das Residuum
             $\mathrm e^{\mathrm i\pi(s-1)}$:</p>
           $$ \bigl(1 - \mathrm e^{2\pi\mathrm is}\bigr) I = 2\pi\mathrm i\,\mathrm e^{\mathrm i\pi(s-1)} \quad\Rightarrow\quad I = \frac{\pi}{\sin\pi s} . $$
-          <p>Für periodische Integranden wie $\mathrm e^{ax}/(1 + \mathrm e^x)$
-            nimmt man ein Rechteck, dessen obere Seite um eine Periode
-            $2\pi\mathrm i$ verschoben ist. Auf ihr ist der Integrand bis auf
+          <p>Für Integranden wie $\mathrm e^{ax}/(1 + \mathrm e^x)$
+            nimmt man ein Rechteck, dessen obere Seite um die Periode
+            $2\pi\mathrm i$ von $\mathrm e^x$ verschoben ist. Auf ihr ist der Integrand bis auf
             einen Faktor derselbe, und die Gleichung lässt sich wie oben nach dem
             gesuchten Integral auflösen.</p>
 
@@ -716,7 +774,7 @@
 <line class="kurve blau" x1="40.2" y1="89.6" x2="40" y2="95" marker-end="url(#pfeil-abb4)"/>
 <path class="kurve kupfer duenn" d="M75 90L85 100M75 100L85 90"/>
 <text class="kupfer halo" x="80" y="115" text-anchor="middle">−1</text>
-<text class="klein kupfer halo" x="218" y="123" text-anchor="end">Schnitt</text>
+<text class="klein kupfer halo" x="185" y="123" text-anchor="end">Schnitt</text>
 <text class="klein" x="120" y="195" text-anchor="middle">Schlüsselloch</text>
 </svg>
 <svg class="abb" viewBox="0 0 240 200" role="img" aria-label="Quadratischer Weg um den Nullpunkt mit halber Seitenlänge N plus ein halb; auf der reellen Achse liegen rote Pole bei den ganzen Zahlen von minus drei bis drei.">
@@ -744,7 +802,7 @@
 
 
 
-            <figcaption>Abb. 4: Drei weitere Wege. Links: Halbkreis mit kleiner
+            <figcaption data-symbole='{"N": "größte ganze Zahl im Quadrat"}'>Abb. 4: Drei weitere Wege. Links: Halbkreis mit kleiner
               Ausbuchtung über einem Pol auf der reellen Achse (Hauptwert).
               Mitte: Schlüsselloch um den Schnitt längs der positiven Achse.
               Rechts: Quadrat mit den Ecken $(N + \tfrac12)(\pm 1 \pm \mathrm i)$,
@@ -754,7 +812,7 @@
 
           <h2 id="reihen">Reihen summieren</h2>
 
-          <p>Die Funktion $\pi\cot(\pi z)$ hat an jeder ganzen Zahl $n$ einen
+          <p data-symbole='{"N": "größte ganze Zahl im Quadrat"}'>Die Funktion $\pi\cot(\pi z)$ hat an jeder ganzen Zahl $n$ einen
             einfachen Pol mit dem Residuum $\pi\cos(\pi n)/\bigl(\pi\cos(\pi n)\bigr) = 1$;
             $\pi/\sin(\pi z)$ hat dort das Residuum $(-1)^n$. Multipliziert man
             eine rationale Funktion $f$ damit, so tauchen die Werte $f(n)$ als
@@ -827,7 +885,7 @@
               Inneren von $\gamma$ gleich viele Nullstellen.</p>
           </div>
 
-          <p>Beweis: $f + g = f\cdot(1 + g/f)$, und auf $\gamma$ liegt
+          <p data-symbole='{"a_n−1": "Koeffizient des Polynoms zu zⁿ⁻¹", "a_0": "konstanter Koeffizient des Polynoms"}'>Beweis: $f + g = f\cdot(1 + g/f)$, und auf $\gamma$ liegt
             $1 + g/f$ in der Kreisscheibe um $1$ mit Radius $1$. Diese Bildkurve
             umläuft $0$ nicht, also addieren sich die Windungszahlen zu der von
             $f$. Bildlich: Wer mit einem Hund an der Leine um einen Laternenpfahl
@@ -838,7 +896,7 @@
 
           <div class="alltag">
             <span class="titel">Physik: Stabilität ohne Nullstellen</span>
-            <p>Ein rückgekoppelter Verstärker ist stabil, wenn die Nennerfunktion
+            <p data-symbole='{"s": "komplexe Frequenz (Laplace-Variable)", "G": "Übertragungsfunktion der offenen Schleife"}'>Ein rückgekoppelter Verstärker ist stabil, wenn die Nennerfunktion
               $1 + G(s)$ der Übertragungsfunktion keine Nullstellen mit nicht negativem
               Realteil hat. Das Nyquist-Kriterium wendet das Argumentprinzip auf
               einen Weg um die rechte Halbebene an: Man zählt, wie oft die
@@ -857,10 +915,10 @@
             angepasste Wege. Bei reellen Integralen ist die eigentliche Arbeit
             fast immer die Abschätzung der Zusatzwege: Wächst der Integrand auf
             dem Bogen, wie $\mathrm e^{-z^2}$ in Richtung $\pm\mathrm i$, nützt
-            der schönste Residuensatz nichts. Das Gaußintegral gewinnt man
-            stattdessen durch
-            <a href="cauchy.html">Verschieben des Weges</a> oder ganz im
-            Reellen.</p>
+            der schönste Residuensatz nichts. Den Wert des Gaußintegrals
+            gewinnt man stattdessen im Reellen mit Polarkoordinaten, seine
+            Fouriertransformierte dann durch
+            <a href="cauchy.html">Verschieben des Weges</a>.</p>
         </section>
 
         <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
@@ -910,12 +968,13 @@
               bei $k = \mathrm i\kappa$ ist der Ursprung des Exponentialfaktors:
               Je weiter er von der reellen Achse entfernt liegt, also je schwerer
               das Austauschteilchen, desto kürzer die Reichweite. Mit $1{,}4\,\mathrm{fm}$
-              ist sie so groß wie der Abstand zweier Nukleonen im Kern, und schon am Rand eines schweren
-              Kerns bei rund $5\,\mathrm{fm}$ sind nur noch $3\,\%$ übrig. Darum
+              ist sie etwas kleiner als der Abstand zweier Nukleonen im Kern, und in
+              $5\,\mathrm{fm}$ Entfernung, weniger als dem Radius eines schweren
+              Kerns, sind nur noch $3\,\%$ übrig. Darum
               spürt ein Nukleon im Kern nur seine Nachbarn.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"p": "Bahnparameter der Ellipse", "a": "große Halbachse", "L": "Drehimpuls pro Masse", "T": "Umlaufzeit", "I": "Winkelintegral", "M": "Masse der Sonne", "G": "Gravitationskonstante"}'>
+          <div class="beispiel" data-symbole='{"p": "Bahnparameter der Ellipse", "a": "große Halbachse", "L": "Drehimpuls pro Masse", "T": "Umlaufzeit", "I": "Winkelintegral", "M": "Masse der Sonne", "G": "Gravitationskonstante", "ε": "Exzentrizität der Bahnellipse"}'>
             <h3>Beispiel 2: Die Umlaufzeit einer Ellipsenbahn</h3>
             <p><strong>Gegeben:</strong> Eine
               <a href="../mechanik/kepler.html">Keplerbahn</a>
@@ -953,8 +1012,8 @@
             </ol>
             <p><strong>Ergebnis und Plausibilität:</strong> Der Residuensatz
               liefert das dritte Keplersche Gesetz: Die Umlaufzeit hängt nur von
-              $a$ ab, nicht von $\varepsilon$. Für $\varepsilon = 0$ ist $I = 2\pi$,
-              wie es für einen Kreis ($\varepsilon \to 0$) sein muss. Für Halley ist $I = 380$, rund
+              $a$ ab, nicht von $\varepsilon$. Für einen Kreis ($\varepsilon = 0$) ist $I = 2\pi$,
+              wie es sein muss. Für Halley ist $I = 380$, rund
               sechzigmal mehr als beim Kreis; der Vorfaktor $p^2/L$ ist dafür um
               ebenso viel kleiner. Der Komet verbringt den größten Teil seines
               Umlaufs weit draußen, wo er langsam ist.</p>
@@ -1022,6 +1081,11 @@
               <li>$\dfrac{1}{\sin z}$ in $0$</li>
               <li>$\displaystyle\oint_{|z| = 2}\frac{\mathrm e^z}{z^2 + 1}\,\mathrm dz$</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Residuum b <span class="eingabe"><input data-wert="1"> <span class="einheit"></span></span></label>
+              <label>Residuum c <span class="eingabe"><input data-wert="1"> <span class="einheit"></span></span></label>
+              <label>Betrag des Integrals d <span class="eingabe"><input data-wert="5.2871"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für einfache Pole teile den Zähler durch die Ableitung des Nenners. Bei (b) liegt ein Pol zweiter Ordnung vor: Multipliziere mit $(z - 1)^2$ und leite einmal ab. Für (d) prüfe, welche Pole im Kreis liegen.</p>
@@ -1055,6 +1119,9 @@
                 $\tau = 16{,}2\,\mathrm{ns}$. Wie breit ist sie in Hertz,
                 $\Gamma/(2\pi)$?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Linienbreite <span class="eingabe"><input data-wert="9.8244" data-einheit="MHz"> <span class="einheit">MHz</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Die Pole liegen bei $\omega_0 \pm \mathrm i\Gamma/2$; schließe oben. Für (b) hat $L^2$ dort einen Pol zweiter Ordnung, also brauchst du Regel (e).</p>
@@ -1078,7 +1145,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"p": "Bahnparameter der Ellipse", "a": "große Halbachse", "L": "Drehimpuls pro Masse", "T": "Umlaufzeit", "M": "Masse der Sonne", "G": "Gravitationskonstante", "m": "Masse des umlaufenden Körpers", "E": "Gesamtenergie der Bahn"}'>
+          <div class="aufgabe" data-symbole='{"p": "Bahnparameter der Ellipse", "a": "große Halbachse", "L": "Drehimpuls pro Masse", "T": "Umlaufzeit", "M": "Masse der Sonne", "G": "Gravitationskonstante", "m": "Masse des umlaufenden Körpers", "E": "Gesamtenergie der Bahn", "ε": "Exzentrizität der Bahnellipse", "E_pot": "potentielle Energie"}'>
             <h3>Aufgabe 3
               <span class="schwierigkeit" data-stufe="mittel">mittel</span>
             </h3>
@@ -1092,21 +1159,25 @@
               <li>Um welchen Faktor ist $1/r$ im Perihel des Halleyschen Kometen
                 ($\varepsilon = 0{,}967$) größer als sein Mittelwert?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Faktor <span class="eingabe"><input data-wert="30.303" data-toleranz="0.03"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
-              <p>Ersetze $\mathrm dt$ durch $r^2\,\mathrm d\varphi/L$. Das verbleibende Winkelintegral ist von der Form $\int\mathrm dt/(a + b\cos t)$, und $T$ kennst du aus Beispiel 2.</p>
+              <p>Ersetze $\mathrm dt$ durch $r^2\,\mathrm d\varphi/L$. Das verbleibende Winkelintegral ist von der Form $\int\mathrm d\varphi/(1 + \varepsilon\cos\varphi)$, und $T$ kennst du aus Beispiel 2.</p>
             </details>
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <p>(a) Mit $\mathrm dt = r^2\,\mathrm d\varphi/L$:
                 $$ \begin{aligned} \Bigl\langle\frac1r\Bigr\rangle &= \frac{1}{T}\int_0^{2\pi}\frac{r}{L}\,\mathrm d\varphi = \frac{p}{LT}\int_0^{2\pi}\frac{\mathrm d\varphi}{1 + \varepsilon\cos\varphi} \\ &= \frac{p}{LT}\cdot\frac{2\pi}{\sqrt{1 - \varepsilon^2}} , \end{aligned} $$
-                nach der Formel für Winkelintegrale mit $a = 1$, $b = \varepsilon$.
+                nach der Formel für Winkelintegrale (mit $1$ als festem Glied und
+                $\varepsilon$ vor dem Kosinus).
                 Einsetzen von $L = \sqrt{GMp}$, $T = 2\pi a^{3/2}/\sqrt{GM}$ und
                 $p = a(1 - \varepsilon^2)$ gibt
                 $$ \Bigl\langle\frac1r\Bigr\rangle = \frac{\sqrt p}{a^{3/2}\sqrt{1 - \varepsilon^2}} = \frac{\sqrt{a(1 - \varepsilon^2)}}{a^{3/2}\sqrt{1 - \varepsilon^2}} = \frac1a . $$</p>
               <p>(b) $\langle E_\text{pot}\rangle = -GMm\langle 1/r\rangle = -GMm/a = 2E$.
-                Das ist der Virialsatz für das $1/r$-Potential, hier ohne jede
-                Dynamik allein aus einem Integral.</p>
+                Das ist der Virialsatz für das $1/r$-Potential, hier direkt
+                aus Bahnform und Flächensatz berechnet.</p>
               <p>(c) Im Perihel ist $r = a(1 - \varepsilon)$, also
                 $1/r = \frac{1}{1 - \varepsilon}\cdot\frac1a = 30\cdot\frac1a$.</p>
             </details>
@@ -1127,6 +1198,10 @@
               <li>Werte für $R = 10\,\mathrm{k\Omega}$, $C = 100\,\mathrm{nF}$ aus:
                 $\tau$ und $h(2\,\mathrm{ms})$.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$\tau$ <span class="eingabe"><input data-wert="1" data-einheit="ms"> <span class="einheit">ms</span></span></label>
+              <label>$h(2\,\mathrm{ms})$ <span class="eingabe"><input data-wert="135.34" data-einheit="s⁻¹"> <span class="einheit">s⁻¹</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Schreibe $H$ als Bruch mit $\omega + \mathrm i/\tau$ im Nenner. Überlege für jedes Vorzeichen von $t$, in welcher Halbebene $\mathrm e^{-\mathrm i\omega t}$ klein wird, und achte beim Schließen unten auf den Umlaufsinn.</p>
@@ -1165,6 +1240,11 @@
                 $\frac{1}{2\pi\mathrm i}\oint_{|z| = 2} z\,p'(z)/p(z)\,\mathrm dz$ und
                 deute das Ergebnis.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Nullstellen in $|z| \lt 1$ <span class="eingabe"><input data-wert="1"> <span class="einheit"></span></span></label>
+              <label>Nullstellen im Ring <span class="eingabe"><input data-wert="4"> <span class="einheit"></span></span></label>
+              <label>Integral <span class="eingabe"><input data-wert="0"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) und (b) vergleiche auf dem Kreis den jeweils größten Term mit dem Rest (Satz von Rouché). Für (d) entwickle $zp'/p$ für große $|z|$ und suche den Koeffizienten von $1/z$.</p>
@@ -1188,7 +1268,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"β": "Zupfstelle als Bruchteil der Saitenlänge", "n": "Nummer der Eigenschwingung"}'>
+          <div class="aufgabe" data-symbole='{"β": "Zupfstelle als Bruchteil der Saitenlänge", "n": "Nummer der Eigenschwingung", "j": "Laufindex der geraden Eigenschwingungen, n = 2j", "F": "Hilfsfunktion π/(z² sin πz)"}'>
             <h3>Aufgabe 6
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -1205,6 +1285,10 @@
                 Saite in der Mitte gezupft wird?</li>
               <li>Und beim Zupfen bei einem Viertel der Länge?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>in der Mitte gezupft <span class="eingabe"><input data-wert="81.057" data-einheit="%"> <span class="einheit">%</span></span></label>
+              <label>bei einem Viertel gezupft <span class="eingabe"><input data-wert="54.038" data-einheit="%"> <span class="einheit">%</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Die Funktion in (a) hat an jeder ganzen Zahl einen Pol; der bei $0$ hat Ordnung drei, sein Residuum liest du an der Reihe von $\pi z/\sin\pi z$ ab. Für (d) hilft $\sin^2 x = (1 - \cos 2x)/2$.</p>

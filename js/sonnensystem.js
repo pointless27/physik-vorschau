@@ -17,7 +17,8 @@
   /* -----------------------------------------------------------------------
      DATEN
      bahn    – Bahnradius im Modell (SVG-Einheiten, nicht maßstabsgetreu)
-     radius  – Radius im Modell
+     radius  – Radius im Modell (2026-12-24 1,5- bis 2-mal so groß wie vorher,
+               damit man sieht, dass man die Planeten anklicken kann)
      L0, Lr  – mittlere Länge zu J2000 [°] und ihre Änderung [° pro Jahrhundert]
      zoom    – Breite des Bildausschnitts beim Hineinzoomen
      treffer – Radius der unsichtbaren Klickfläche
@@ -25,8 +26,8 @@
   var KOERPER = [
     {
       id: "sonne", name: "Sonne", art: "Stern · Zentrum des Sonnensystems",
-      farben: ["#ffd27a", "#e2780f"], radius: 16, bahn: 0, zoom: 100, treffer: 20,
-      kurz: "Ein ganz gewöhnlicher Stern – für uns aber die Quelle von fast allem: Licht, Wärme und die Schwerkraft, die das ganze System zusammenhält.",
+      farben: ["#ffd27a", "#e2780f"], radius: 19, bahn: 0, zoom: 86, treffer: 23,
+      kurz: "Ein ganz gewöhnlicher Stern, für uns aber die Quelle von fast allem: Licht, Wärme und die Schwerkraft, die das ganze System zusammenhält.",
       daten: [
         ["Durchmesser", "1,39 Mio. km (109 × Erde)"],
         ["Masse", "99,86 % des Sonnensystems"],
@@ -36,18 +37,19 @@
         ["Licht bis zur Erde", "8 min 20 s"]
       ],
       fakten: [
-        "Jede Sekunde verwandelt die Sonne rund 4 Millionen Tonnen Masse in Energie – Einsteins E = mc² im größten Maßstab.",
+        "Jede Sekunde verwandelt die Sonne rund 4 Millionen Tonnen Masse in Energie: Einsteins E = mc² im größten Maßstab.",
         "In die Sonne würden etwa 1,3 Millionen Erden hineinpassen.",
+        "Die Bögen am Rand sind Protuberanzen: Gas, das von Magnetfeldern gehalten wird und oft höher steht, als die Erde breit ist. Reißt so ein Bogen ab, schleudert die Sonne Milliarden Tonnen Gas ins All.",
 
         "Das Sonnenlicht, das du siehst, ist an der Oberfläche gut 8 Minuten alt. Die Energie dafür hat sich aber vorher Zehntausende bis Hunderttausende Jahre vom Kern nach außen gearbeitet."
       ],
-      themen: ["sternentwicklung", "sternleichen", "spaltung-fusion", "gravitation", "kepler", "relativistische-dynamik", "hohlraumstrahlung", "stoerungstheorie", "bohr", "zeeman", "alkaliatome", "mehrelektronen"]
+      themen: ["voyager", "sonne", "weltraumwetter", "sternlicht", "milchstrasse", "sternentwicklung", "galaxien-kollision", "sternleichen", "schwarze-loecher", "ende-universum", "spaltung-fusion", "gravitation", "kepler", "relativistische-dynamik", "hohlraumstrahlung", "stoerungstheorie", "bohr", "zeeman", "alkaliatome", "mehrelektronen"]
     },
     {
       id: "merkur", name: "Merkur", art: "Planet · Nr. 1 von 8",
-      farben: ["#bdb7b0", "#6f6a66"], radius: 2.6, bahn: 40,
-      L0: 252.25032350, Lr: 149472.67411175, zoom: 24, treffer: 6,
-      kurz: "Der kleinste und sonnennächste Planet – ein zerkraterter Gesteinsbrocken, nur etwa 40 % größer als unser Mond.",
+      farben: ["#bdb7b0", "#6f6a66"], radius: 4.2, bahn: 40,
+      L0: 252.25032350, Lr: 149472.67411175, zoom: 39, treffer: 8,
+      kurz: "Der kleinste und sonnennächste Planet, ein zerkraterter Gesteinsbrocken, nur etwa 40 % größer als unser Mond.",
       daten: [
         ["Durchmesser", "4 879 km"],
         ["Abstand zur Sonne", "57,9 Mio. km (0,39 AE)"],
@@ -57,7 +59,7 @@
         ["Monde", "keine"]
       ],
       fakten: [
-        "Ein Sonnentag – von Mittag bis Mittag – dauert auf Merkur 176 Erdtage, also genau zwei Merkurjahre.",
+        "Ein Sonnentag (von Mittag bis Mittag) dauert auf Merkur 176 Erdtage, also genau zwei Merkurjahre.",
         "Seine Bahn dreht sich pro Jahrhundert um 43 Bogensekunden weiter, als Newtons Gravitationsgesetz erlaubt. Erst Einsteins Allgemeine Relativitätstheorie (1915) konnte das erklären.",
         "Obwohl er der Sonne am nächsten ist, ist Merkur nicht der heißeste Planet: Ohne Atmosphäre entweicht die Wärme nachts ungehindert ins All."
       ],
@@ -65,9 +67,9 @@
     },
     {
       id: "venus", name: "Venus", art: "Planet · Nr. 2 von 8",
-      farben: ["#efd8a2", "#b98f48"], radius: 4.2, bahn: 58,
-      L0: 181.97909950, Lr: 58517.81538729, zoom: 30, treffer: 7,
-      kurz: "Fast genauso groß wie die Erde – doch unter einer dichten Wolkendecke aus CO₂ herrscht eine Hölle aus Hitze und Druck.",
+      farben: ["#efd8a2", "#b98f48"], radius: 6.8, bahn: 58,
+      L0: 181.97909950, Lr: 58517.81538729, zoom: 48, treffer: 9.5,
+      kurz: "Fast genauso groß wie die Erde, doch unter einer dichten Wolkendecke aus CO₂ herrscht eine Hölle aus Hitze und Druck.",
       daten: [
         ["Durchmesser", "12 104 km"],
         ["Abstand zur Sonne", "108,2 Mio. km (0,72 AE)"],
@@ -79,15 +81,15 @@
       fakten: [
         "Venus dreht sich so langsam, dass eine Umdrehung (243 Erdtage) länger dauert als ein Venusjahr (225 Erdtage).",
         "Sie rotiert rückwärts: Auf der Venus geht die Sonne im Westen auf und im Osten unter.",
-        "Am Boden herrscht ein Druck wie auf der Erde in rund 900 m Wassertiefe – und mit etwa 465 °C ist es heißer als auf Merkur. Schuld ist ein extremer Treibhauseffekt."
+        "Am Boden herrscht ein Druck wie auf der Erde in rund 900 m Wassertiefe, und mit etwa 465 °C ist es heißer als auf Merkur. Schuld ist ein extremer Treibhauseffekt."
       ],
       themen: ["gravitation", "kepler"]
     },
     {
       id: "erde", name: "Erde", art: "Planet · Nr. 3 von 8",
-      farben: ["#4f95e8", "#1d4b94"], radius: 4.5, bahn: 78,
-      L0: 100.46457166, Lr: 35999.37244981, zoom: 34, treffer: 6.5,
-      kurz: "Unser Zuhause – und bisher der einzige Ort im Universum, von dem wir sicher wissen, dass es dort Leben gibt.",
+      farben: ["#4f95e8", "#1d4b94"], radius: 7.2, bahn: 78,
+      L0: 100.46457166, Lr: 35999.37244981, zoom: 54, treffer: 10,
+      kurz: "Unser Zuhause und bisher der einzige Ort im Universum, von dem wir sicher wissen, dass es dort Leben gibt.",
       daten: [
         ["Durchmesser", "12 742 km"],
         ["Abstand zur Sonne", "149,6 Mio. km (1 AE)"],
@@ -97,17 +99,17 @@
         ["Monde", "1"]
       ],
       fakten: [
-        "Wir rasen mit knapp 30 km/s um die Sonne – über 100 000 km/h. Spüren können wir das nicht, weil sich unsere Geschwindigkeit kaum ändert.",
+        "Wir rasen mit knapp 30 km/s um die Sonne, das sind über 100 000 km/h. Spüren können wir das nicht, weil sich unsere Geschwindigkeit kaum ändert.",
         "Am Äquator bewegt sich der Boden durch die Erdrotation mit rund 1 670 km/h.",
         "Der mittlere Abstand Erde–Sonne ist so wichtig, dass er eine eigene Einheit hat: die Astronomische Einheit, 1 AE = 149 597 870,7 km."
       ],
-      themen: ["gravitation", "kepler", "impuls-schwerpunkt", "scheinkraefte", "erde-rast", "zeitdilatation", "auswahlregeln"]
+      themen: ["jahreszeiten", "schwerelos", "planetenentstehung", "gezeiten", "einschlaege", "weltraumwetter", "gravitation", "kepler", "impuls-schwerpunkt", "scheinkraefte", "erde-rast", "kopf-fuesse", "gps", "himmelsfarbe", "sternenstaub", "zeitdilatation", "auswahlregeln", "exoplaneten"]
     },
     {
       id: "mond", name: "Mond", art: "Begleiter der Erde",
-      farben: ["#d6d6d6", "#8a8a8a"], radius: 1.4, bahn: 9, um: "erde",
-      L0: 218.3164477, Lr: 481267.88123421, zoom: 22, treffer: 3.5,
-      kurz: "Unser ständiger Begleiter: Er sorgt für Ebbe und Flut, bremst langsam die Erdrotation – und ist der einzige andere Himmelskörper, den Menschen betreten haben.",
+      farben: ["#d6d6d6", "#8a8a8a"], radius: 2.3, bahn: 12.5, um: "erde",
+      L0: 218.3164477, Lr: 481267.88123421, zoom: 34, treffer: 4.6,
+      kurz: "Unser ständiger Begleiter: Er sorgt für Ebbe und Flut, bremst langsam die Erdrotation und ist der einzige andere Himmelskörper, den Menschen betreten haben.",
       daten: [
         ["Durchmesser", "3 474 km"],
         ["Abstand zur Erde", "384 400 km (Mittel)"],
@@ -118,17 +120,17 @@
       ],
       fakten: [
         "Der Mond zeigt uns immer dieselbe Seite: Er dreht sich genau einmal um sich selbst, während er die Erde einmal umrundet (gebundene Rotation).",
-        "Er entfernt sich jedes Jahr um etwa 3,8 cm von der Erde – gemessen mit Laserstrahlen, die an Spiegeln der Apollo-Missionen zurückgeworfen werden.",
-        "Zwölf Menschen sind zwischen 1969 und 1972 auf dem Mond gelaufen. Einer von ihnen ließ dort einen Hammer und eine Feder fallen – beide kamen gleichzeitig unten an.",
+        "Er entfernt sich jedes Jahr um etwa 3,8 cm von der Erde, gemessen mit Laserstrahlen, die an Spiegeln der Apollo-Missionen zurückgeworfen werden.",
+        "Zwölf Menschen sind zwischen 1969 und 1972 auf dem Mond gelaufen. Einer von ihnen ließ dort einen Hammer und eine Feder fallen: Beide kamen gleichzeitig unten an.",
         "Im Modell siehst du die Mondphase: Die beleuchtete Seite zeigt zur Sonne, und die Stellung entspricht ungefähr der heutigen."
       ],
-      themen: ["gravitation", "bewegung-1d", "impuls-schwerpunkt", "hammer-feder"]
+      themen: ["mond-sonne", "planetenentstehung", "gezeiten", "einschlaege", "gravitation", "bewegung-1d", "impuls-schwerpunkt", "hammer-feder", "entfernungen"]
     },
     {
       id: "mars", name: "Mars", art: "Planet · Nr. 4 von 8",
-      farben: ["#de7448", "#8f3418"], radius: 3.4, bahn: 98,
-      L0: -4.55343205, Lr: 19140.30268499, zoom: 24, treffer: 6,
-      kurz: "Der rote Planet: eine kalte Wüste mit dünner Atmosphäre – und den höchsten Vulkanen und tiefsten Schluchten des Sonnensystems.",
+      farben: ["#de7448", "#8f3418"], radius: 5.4, bahn: 98,
+      L0: -4.55343205, Lr: 19140.30268499, zoom: 38, treffer: 9,
+      kurz: "Der rote Planet: eine kalte Wüste mit dünner Atmosphäre und den höchsten Vulkanen und tiefsten Schluchten des Sonnensystems.",
       daten: [
         ["Durchmesser", "6 779 km"],
         ["Abstand zur Sonne", "227,9 Mio. km (1,52 AE)"],
@@ -138,17 +140,17 @@
         ["Monde", "2 (Phobos, Deimos)"]
       ],
       fakten: [
-        "Seine Farbe verdankt er Eisenoxid im Staub – der Mars ist im Grunde verrostet.",
+        "Seine Farbe verdankt er Eisenoxid im Staub: Der Mars ist im Grunde verrostet.",
 
-        "Der Vulkan Olympus Mons ragt rund 22 km über seine Umgebung – etwa zweieinhalbmal so hoch wie der Mount Everest über dem Meer.",
+        "Der Vulkan Olympus Mons ragt rund 22 km über seine Umgebung, etwa zweieinhalbmal so hoch wie der Mount Everest über dem Meer.",
         "Sonnenuntergänge auf dem Mars sind bläulich: Der feine Staub streut blaues Licht bevorzugt nach vorne, also in Richtung der Sonne."
       ],
-      themen: ["gravitation", "kepler"]
+      themen: ["himmelsfarbe", "gravitation", "kepler"]
     },
     {
       id: "guertel", name: "Asteroidengürtel", art: "Zwischen Mars und Jupiter",
       farben: ["#a39a8e", "#6d655b"], guertel: true, zoom: 330, treffer: 0,
-      kurz: "Millionen Gesteinsbrocken, die sich nie zu einem Planeten zusammengefunden haben – Jupiters Schwerkraft hat sie dafür zu sehr durcheinandergewirbelt.",
+      kurz: "Millionen Gesteinsbrocken, die sich nie zu einem Planeten zusammengefunden haben. Jupiters Schwerkraft hat sie dafür zu sehr durcheinandergewirbelt.",
       daten: [
         ["Lage", "ca. 2,2–3,2 AE"],
         ["Gesamtmasse", "ca. 3 % der Mondmasse"],
@@ -160,14 +162,14 @@
         "Anders als im Film ist der Gürtel ziemlich leer: Zwischen größeren Asteroiden liegen meist Hunderttausende Kilometer. Raumsonden fliegen einfach hindurch.",
 
         "Der Zwergplanet Ceres allein enthält rund ein Drittel der Masse des gesamten Gürtels.",
-        "Schau genau hin: Im Modell kreisen die inneren Brocken schneller als die äußeren – genau wie es das dritte Keplersche Gesetz (T² ∝ a³) vorhersagt."
+        "Schau genau hin: Im Modell kreisen die inneren Brocken schneller als die äußeren, genau wie es das dritte Keplersche Gesetz (T² ∝ a³) vorhersagt."
       ],
-      themen: ["kepler", "gravitation"]
+      themen: ["planetenentstehung", "einschlaege", "kepler", "gravitation"]
     },
     {
       id: "jupiter", name: "Jupiter", art: "Planet · Nr. 5 von 8",
-      farben: ["#e2c29c", "#9c6f45"], radius: 11, bahn: 158,
-      L0: 34.39644051, Lr: 3034.74612775, zoom: 64, treffer: 13,
+      farben: ["#e2c29c", "#9c6f45"], radius: 20, bahn: 158,
+      L0: 34.39644051, Lr: 3034.74612775, zoom: 116, treffer: 23,
       kurz: "Der Riese des Sonnensystems: ein Gasplanet ohne feste Oberfläche, mit Stürmen, die größer sind als die ganze Erde.",
       daten: [
         ["Durchmesser", "139 820 km (11 × Erde)"],
@@ -176,21 +178,21 @@
         ["Rotation", "9 h 56 min"],
         ["Temperatur", "ca. −110 °C (Wolkenobergrenze)"],
 
-        ["Monde", "95 bekannte (Stand 2025)"]
+        ["Monde", "115 bekannte (Stand Dezember 2026)"]
       ],
       fakten: [
         "Jupiter ist zweieinhalbmal so schwer wie alle anderen Planeten zusammen.",
 
-        "Der Große Rote Fleck ist ein Wirbelsturm, in den die Erde hineinpassen würde – er wird seit fast 200 Jahren beobachtet.",
+        "Der Große Rote Fleck ist ein Wirbelsturm, in den die Erde hineinpassen würde. Er wird seit fast 200 Jahren beobachtet.",
         "Kein Planet dreht sich schneller: Ein Jupitertag dauert keine 10 Stunden."
       ],
-      themen: ["gravitation", "kepler"]
+      themen: ["planetenentstehung", "gravitation", "kepler", "exoplaneten"]
     },
     {
       id: "saturn", name: "Saturn", art: "Planet · Nr. 6 von 8",
-      farben: ["#ecd39d", "#a9844c"], radius: 9.5, bahn: 200,
-      L0: 49.95424423, Lr: 1222.49362201, zoom: 70, treffer: 13,
-      kurz: "Der Herr der Ringe – ein Gasriese, dessen Ringe aus unzähligen Eis- und Gesteinsbrocken bestehen.",
+      farben: ["#ecd39d", "#a9844c"], radius: 14.5, bahn: 200,
+      L0: 49.95424423, Lr: 1222.49362201, zoom: 107, treffer: 21,
+      kurz: "Der Herr der Ringe: ein Gasriese, dessen Ringe aus unzähligen Eis- und Gesteinsbrocken bestehen.",
       daten: [
         ["Durchmesser", "116 460 km"],
         ["Abstand zur Sonne", "1,43 Mrd. km (9,5 AE)"],
@@ -198,20 +200,20 @@
         ["Rotation", "10 h 33 min"],
         ["Dichte", "0,69 g/cm³ (Wasser: 1)"],
 
-        ["Monde", "274 bekannte (Stand 2025)"]
+        ["Monde", "293 bekannte (Stand Dezember 2026)"]
       ],
       fakten: [
-        "Saturns mittlere Dichte ist kleiner als die von Wasser – in einer (sehr) großen Badewanne würde er schwimmen.",
+        "Saturns mittlere Dichte ist kleiner als die von Wasser: In einer (sehr) großen Badewanne würde er schwimmen.",
 
         "Die Hauptringe spannen sich über rund 270 000 km, sind an vielen Stellen aber nur etwa zehn Meter dick.",
-        "Am Nordpol dreht sich ein riesiger, sechseckiger Wolkenwirbel – das Saturn-Hexagon."
+        "Am Nordpol dreht sich ein riesiger, sechseckiger Wolkenwirbel, das Saturn-Hexagon."
       ],
       themen: ["gravitation", "kepler"]
     },
     {
       id: "uranus", name: "Uranus", art: "Planet · Nr. 7 von 8",
-      farben: ["#a6e3e8", "#4f9fab"], radius: 6.5, bahn: 238,
-      L0: 313.23810451, Lr: 428.48202785, zoom: 40, treffer: 9,
+      farben: ["#a6e3e8", "#4f9fab"], radius: 12, bahn: 238,
+      L0: 313.23810451, Lr: 428.48202785, zoom: 74, treffer: 15.5,
       kurz: "Ein Eisriese, der auf der Seite liegt: Seine Drehachse ist um 98° gekippt.",
       daten: [
         ["Durchmesser", "50 724 km"],
@@ -220,19 +222,19 @@
         ["Rotation", "17 h 14 min, rückwärts"],
         ["Temperatur", "bis −224 °C"],
 
-        ["Monde", "29 bekannte (Stand 2025)"]
+        ["Monde", "29 bekannte (Stand Dezember 2026)"]
       ],
       fakten: [
         "Wegen der extremen Achsneigung herrscht an seinen Polen jeweils 42 Jahre lang Tag und danach 42 Jahre lang Nacht.",
         "Er war der erste Planet, der mit einem Teleskop entdeckt wurde: 1781 von Wilhelm Herschel.",
-        "Mit bis zu −224 °C wurde in seiner Atmosphäre die tiefste Temperatur aller Planeten gemessen – kälter als beim weiter entfernten Neptun."
+        "Mit bis zu −224 °C wurde in seiner Atmosphäre die tiefste Temperatur aller Planeten gemessen, kälter als beim weiter entfernten Neptun."
       ],
       themen: ["gravitation", "kepler"]
     },
     {
       id: "neptun", name: "Neptun", art: "Planet · Nr. 8 von 8",
-      farben: ["#6684f2", "#26389c"], radius: 6.3, bahn: 272,
-      L0: -55.12002969, Lr: 218.45945325, zoom: 40, treffer: 9,
+      farben: ["#6684f2", "#26389c"], radius: 12, bahn: 272,
+      L0: -55.12002969, Lr: 218.45945325, zoom: 76, treffer: 15.5,
       kurz: "Der äußerste Planet: ein tiefblauer Eisriese mit den schnellsten Winden im ganzen Sonnensystem.",
       daten: [
         ["Durchmesser", "49 244 km"],
@@ -241,12 +243,12 @@
         ["Rotation", "16 h 6 min"],
         ["Temperatur", "ca. −200 °C"],
 
-        ["Monde", "16 bekannte (Stand 2025)"]
+        ["Monde", "16 bekannte (Stand Dezember 2026)"]
       ],
       fakten: [
-        "Neptun wurde 1846 zuerst auf dem Papier entdeckt: Aus winzigen Störungen der Uranusbahn berechnete Urbain Le Verrier seine Position – Johann Gottfried Galle fand ihn dann am Teleskop fast genau an der vorhergesagten Stelle.",
+        "Neptun wurde 1846 zuerst auf dem Papier entdeckt: Aus winzigen Störungen der Uranusbahn berechnete Urbain Le Verrier seine Position. Johann Gottfried Galle fand ihn dann am Teleskop fast genau an der vorhergesagten Stelle.",
         "Seit seiner Entdeckung hat Neptun die Sonne erst ein einziges Mal umrundet: 2011 war die erste Runde komplett.",
-        "Auf Neptun wehen Stürme mit über 2 000 km/h – schneller als der Schall in der Erdatmosphäre."
+        "Auf Neptun wehen Stürme mit über 2 000 km/h, schneller als der Schall in der Erdatmosphäre."
       ],
       themen: ["gravitation", "kepler"]
     }
@@ -259,6 +261,9 @@
   var BILDER = (document.currentScript && document.currentScript.src || "")
     .replace(/js\/sonnensystem\.js.*$/, "") + "bilder/sonnensystem/";
   var MIT_BILD = { merkur: 1, venus: 1, erde: 1, mond: 1, mars: 1, jupiter: 1, saturn: 1, uranus: 1, neptun: 1 };
+
+  
+  var SONNE_HALB = 1.25;
 
   /* Ringe, Drehung in Grad (dreht auch das Planetenbild mit).
      Saturn: zwei Bilder (hintere/vordere Hälfte), Breite = 2 · 2,35 Radien,
@@ -364,7 +369,7 @@
     var glut = s("radialGradient", { id: "ss-glut" }, defs);
     stopp(glut, 0, "#f6a73b", 0.5); stopp(glut, 0.4, "#f6a73b", 0.16); stopp(glut, 1, "#f6a73b", 0);
     var sonne = s("radialGradient", { id: "ss-sonne", cx: "45%", cy: "45%", r: "60%" }, defs);
-    stopp(sonne, 0, "#fff3cf"); stopp(sonne, 0.55, "#f9b24a"); stopp(sonne, 1, "#e2780f");
+    stopp(sonne, 0, "#f0912a"); stopp(sonne, 0.55, "#d9690f"); stopp(sonne, 1, "#8a2a04");
     var nacht = s("linearGradient", { id: "ss-nacht", x1: 0, y1: 0, x2: 1, y2: 0 }, defs);
     stopp(nacht, 0, "#000", 0); stopp(nacht, 0.3, "#000", 0.04); stopp(nacht, 0.46, "#000", 0.22);
     stopp(nacht, 0.54, "#000", 0.82); stopp(nacht, 0.66, "#000", 0.93); stopp(nacht, 1, "#000", 0.96);
@@ -420,10 +425,11 @@
     bahnElement.guertel = ebeneGuertel;
     s("circle", {
       "class": "guertel-treffer", r: 123, "data-id": "guertel", tabindex: 0,
-      role: "button", "aria-label": "Asteroidengürtel – Fakten anzeigen"
+      role: "button", "aria-label": "Asteroidengürtel: Fakten anzeigen"
     }, ebeneTreffer);
 
     /* --- Himmelskörper --- */
+    var sonneBild = null;
     /* Bild einfügen; lädt es nicht (Datei fehlt), wird es wieder entfernt,
        damit statt des Browser-Symbols „kaputtes Bild“ der Farbverlauf darunter
        zu sehen ist. */
@@ -462,7 +468,11 @@
       k.element = gruppe;
 
       if (k.id === "sonne") {
-        s("circle", { r: k.radius, fill: "url(#ss-sonne)" }, gruppe);
+        /* Farbverlauf als Ersatz, darüber das Bild. Es ist größer als die
+           Sonnenscheibe, weil am Rand noch Gaswolken (Protuberanzen) stehen. */
+        s("circle", { r: k.radius * 0.99, fill: "url(#ss-sonne)" }, gruppe);
+        var halb = SONNE_HALB * k.radius;
+        sonneBild = bildMitErsatz({ href: BILDER + "sonne.webp", x: -halb, y: -halb, width: 2 * halb, height: 2 * halb }, gruppe);
       } else {
         ringHaelfte(gruppe, k, true);
         s("circle", { r: k.radius, fill: "url(#ss-farbe-" + k.id + ")" }, gruppe);
@@ -482,12 +492,15 @@
 
       s("circle", {
         "class": "treffer", r: k.treffer, "data-id": k.id, tabindex: 0,
-        role: "button", "aria-label": k.name + " – Fakten anzeigen"
+        role: "button", "aria-label": k.name + ": Fakten anzeigen"
       }, gruppe);
     });
 
     /* --- Hinweis unter der Grafik --- */
-    behaelter.append(h("p", "sonnensystem-tipp", "Klick auf Sonne, Planeten, Mond oder Asteroidengürtel"));
+    /* „coarse“ = ungenauer Zeiger, also ein Finger: Handy oder Tablet */
+    var mitFinger = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    behaelter.append(h("p", "sonnensystem-tipp", (mitFinger ? "Tippe" : "Klick") +
+      " auf Sonne, Planeten, Mond oder Asteroidengürtel"));
 
     /* -------------------------------------------------------------------
        Zustand
@@ -501,6 +514,58 @@
     var letzteZeit = null;
     var laeuft = false;
     var sichtbar = true;
+
+    /* Bewegte Sonne (js/sonne-nah.js): liegt als eigene Zeichenfläche über
+       dem SVG, sobald die Sonne ausgewählt ist. Fehlt WebGL oder ist
+       „weniger Bewegung“ eingestellt, bleibt das ruhende Bild. */
+    var sonneNah = (typeof SonneNah !== "undefined" && !wenigBewegung) ? SonneNah.baue(behaelter) : null;
+    var sonneDeck = 0;       // wie weit die bewegte Sonne eingeblendet ist (0 = aus, 1 = deckt ganz)
+    var sonneRuhe = 1;       // Deckkraft des ruhenden Bilds darunter
+    var sonneRuheGesetzt = 1;
+    var sonneZeit = 0;       // Sekunden, seit sie eingeblendet wurde
+
+    function zeichneSonneNah(dt) {
+      if (!sonneNah) return;
+      var an = !!auswahl && auswahl.id === "sonne" && sonneNah.bereit();
+      if (an && sonneDeck === 0) sonneZeit = 0;
+      /* erst einblenden, wenn die Kamera fast angekommen ist */
+      var ziel = an && kamera.w < nachId.sonne.zoom * 1.6;
+      /* Zwei Schritte nacheinander, damit nie etwas springt: Erst blendet
+         die bewegte Sonne über dem ruhenden Bild ein, danach verblasst das
+         ruhende Bild darunter (sonst stünden seine starren Gaswolken neben
+         den bewegten). Beim Verlassen in umgekehrter Reihenfolge. Beide
+         Werte bleiben am Ziel stehen, statt um es herum zu pendeln. */
+      if (ziel) {
+        sonneDeck = Math.min(1, sonneDeck + dt / 0.9);
+        if (sonneDeck === 1) sonneRuhe = Math.max(0, sonneRuhe - dt / 0.7);
+      } else {
+        sonneRuhe = Math.min(1, sonneRuhe + dt / 0.15);
+        if (sonneRuhe === 1) sonneDeck = Math.max(0, sonneDeck - dt * 3);
+      }
+      if (sonneDeck > 0) sonneZeit += dt;
+      if (sonneBild && sonneRuhe !== sonneRuheGesetzt) {
+        sonneBild.style.opacity = sonneRuhe.toFixed(3);
+        sonneRuheGesetzt = sonneRuhe;
+      }
+      if (sonneDeck === 0 && !an) { sonneNah.zeichne(0, 0, 0, 0, 0); return; }
+
+      /* Lage der Sonne (SVG-Mitte 0|0) in Pixeln, relativ zum Behälter */
+      var a = svg.getBoundingClientRect(), b = behaelter.getBoundingClientRect();
+      var proEinheit = a.width / kamera.w;
+      var halb = sonneNah.halb * nachId.sonne.radius;
+      /* Die Schärfe richtet sich nach der Größe am Ende des Heranzoomens,
+         nicht nach der momentanen: So wird die Fläche nur einmal angelegt,
+         und zwar schon beim Klick, solange sie noch nichts zeigt.
+         Das Tempo wird erst gemessen, wenn die Kamera steht. */
+      var endBreite = 2 * halb * a.width / nachId.sonne.zoom;
+      if (sonneDeck === 0) { sonneNah.vorbereiten(endBreite); return; }
+      var weich = sonneDeck * sonneDeck * (3 - 2 * sonneDeck);      // sanft an- und auslaufen
+      var steht = ziel && sonneDeck === 1 && Math.abs(Math.log(kamera.w / nachId.sonne.zoom)) < 0.02;
+      sonneNah.zeichne(sonneZeit,
+        a.left - b.left + (kamera.w / 2 - kamera.x - halb) * proEinheit,
+        a.top - b.top + (kamera.w / 2 - kamera.y - halb) * proEinheit,
+        2 * halb * proEinheit, weich, endBreite, steht);
+    }
 
     /* -------------------------------------------------------------------
        Bewegung und Zeichnen
@@ -594,6 +659,7 @@
       kamera.w = Math.exp(Math.log(kamera.w) + (Math.log(zielBreite) - Math.log(kamera.w)) * fZoom);
 
       zeichne();
+      zeichneSonneNah(dt);
       requestAnimationFrame(schritt);
     }
 
@@ -640,6 +706,8 @@
       var punkt = h("span", "info-punkt");
       punkt.style.background = MIT_BILD[k.id]
         ? "url(\"" + BILDER + k.id + ".jpg\") center / cover"
+        : k.id === "sonne"                 /* 125 %: nur die Scheibe, ohne den Rand des Bildes */
+        ? "url(\"" + BILDER + "sonne.webp\") center / " + SONNE_HALB * 100 + "%"
         : "radial-gradient(circle at 35% 35%, " + k.farben[0] + ", " + k.farben[1] + ")";
       titel.append(punkt, document.createTextNode(k.name));
 
@@ -690,7 +758,7 @@
       info.append(nav);
 
       info.append(h("p", "info-fussnote",
-        "Im Modell sind Größen und Abstände nicht maßstabsgetreu – die Umlaufzeiten stehen aber im echten Verhältnis zueinander."));
+        "Im Modell sind Größen und Abstände nicht maßstabsgetreu. Die Umlaufzeiten stehen aber im echten Verhältnis zueinander."));
 
       /* Einblend-Animation neu starten */
       info.classList.remove("neu");

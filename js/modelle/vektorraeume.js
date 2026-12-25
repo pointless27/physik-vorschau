@@ -24,7 +24,7 @@
      Für sin θ = 0 sind b₁, b₂ linear abhängig, v ist nicht darstellbar.
      Gezeichnet: schiefes Koordinatengitter der ganzzahligen
      Kombinationen (grau), λ₁ b₁ (blau) ab dem Ursprung, daran λ₂ b₂ (rot),
-     v schwarz. Große Koeffizienten werden am Bühnenrand abgeschnitten
+     v in der Textfarbe. Große Koeffizienten werden am Bühnenrand abgeschnitten
      (clipPath).
      ======================================================================= */
   var V = [2, 1.4];
@@ -34,7 +34,7 @@
     var teil = geruest(fig);
     var nr = I.neueNr();
     var flaeche = zeichenflaeche(teil.buehne, null,
-      "Ebene mit einem schwarzen Pfeil v und zwei Basisvektoren b1 und b2; der Weg zur Spitze von v führt erst ein Vielfaches von b1 entlang (blau), dann ein Vielfaches von b2 (rot); im Hintergrund das schiefe Koordinatengitter der Basis",
+      "Ebene mit einem Pfeil v und zwei Basisvektoren b1 und b2; der Weg zur Spitze von v führt erst ein Vielfaches von b1 entlang (blau), dann ein Vielfaches von b2 (rot); im Hintergrund das schiefe Koordinatengitter der Basis",
       function (b) { return Math.min(b * 0.62, 340); }, zeichnen);
     regler(teil.regler, { name: "Winkel von b₂ gegen b₁", min: 0, max: 180, schritt: 5, wert: z.theta,
       anzeige: function (w) { return zahl(w, 0) + "°"; } }, function (w) { z.theta = w; zeichnen(); });
@@ -110,9 +110,8 @@
         werte.l1.textContent = zahl(l1, 2);
         werte.l2.textContent = zahl(l2, 2);
         werte.basis.textContent = "ja";
-        var gross = Math.max(Math.abs(l1), Math.abs(l2));
-        teil.status.textContent = gross > 6
-          ? "Fast parallel: Die Basis ist noch eine, aber die Koordinaten werden riesig und heben sich fast auf. Bei 0° oder 180° bricht die Darstellung zusammen."
+        teil.status.textContent = Math.abs(sn) < 0.2
+          ? "Fast parallel: Die Basis ist noch eine, aber die Koordinaten werden groß, und die beiden Anteile heben sich zum großen Teil auf. Bei 0° oder 180° bricht die Darstellung zusammen."
           : "v = " + zahl(l1, 2) + " · b₁ " + (l2 < 0 ? "− " : "+ ") + zahl(Math.abs(l2), 2) + " · b₂. Zu jeder Basis gehören andere Koordinaten, der Pfeil v bleibt derselbe.";
       }
     }

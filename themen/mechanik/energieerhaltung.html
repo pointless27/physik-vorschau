@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Energieformen und Energieerhaltung">
+  <meta property="og:description" content="Potentielle und kinetische Energie, der Energieerhaltungssatz der Mechanik, das Federpendel und die Kraft als Gradient der potentiellen Energie – mit Beispielen und Aufgaben.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Energieformen und Energieerhaltung</title>
   <meta name="description" content="Potentielle und kinetische Energie, der Energieerhaltungssatz der Mechanik, das Federpendel und die Kraft als Gradient der potentiellen Energie – mit Beispielen und Aufgaben.">
@@ -22,10 +29,11 @@
   {
     "W": "Arbeit",
     "F": "Kraft",
-    "r": "Ortsvektor",
+    "r": "Ortsvektor (ohne Pfeil: Abstand vom Kraftzentrum)",
     "r_0": "Anfangsort",
     "r_1": "Ort zum Zeitpunkt t₁",
-    "r_2": "Endpunkt des Wegs",
+    "r_A": "Anfangspunkt des Wegs",
+    "r_B": "Endpunkt des Wegs",
     "t": "Zeit",
     "t_0": "Anfangszeitpunkt",
     "t_1": "späterer Zeitpunkt",
@@ -62,7 +70,10 @@
     "Q": "durch Reibung in Wärme umgewandelte Energie",
     "F_R": "Reibungskraft",
     "μ_H": "Haftreibungszahl",
-    "μ_Gl": "Gleitreibungszahl"
+    "μ_Gl": "Gleitreibungszahl",
+    "r′": "Abstand, über den integriert wird",
+    "◌̄": "Mittelwert",
+    "r̂": "Einheitsvektor in Richtung von r⃗ (radial nach außen)"
   }
   </script>
 </head>
@@ -70,6 +81,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="t k" d="M20 23.7L24.2 25.1L28.4 28.4L32.6 33.3L36.8 39.7L41 47.2L45.2 55.6L49.5 64.6L53.7 73.7L57.9 82.7L62.1 91.1L66.3 98.8L70.5 105.3L74.7 110.4L78.9 114.1L83.1 116.1L87.3 116.4L91.5 115.1L95.8 112.2L100 107.9L104.2 102.3L108.4 95.8L112.6 88.5L116.8 80.9L121 73.2L125.2 65.7L129.4 58.7L133.6 52.4L137.8 47.2L142 43.2L146.2 40.6L150.5 39.4L154.7 39.6L158.9 41.2L163.1 44.2L167.3 48.4L171.5 53.6L175.7 59.6L179.9 66.1L184.1 72.9L188.3 79.7L192.5 86.3L196.8 92.3L201 97.7L205.2 102.1L209.4 105.5L213.6 107.7L217.8 108.8L222 108.5"/><path class="g" d="M12 121L230 121"/><path class="g n z" d="M36.2 121L30.2 128"/><path class="g n z" d="M60.4 121L54.4 128"/><path class="g n z" d="M84.7 121L78.7 128"/><path class="g n z" d="M108.9 121L102.9 128"/><path class="g n z" d="M133.1 121L127.1 128"/><path class="g n z" d="M157.3 121L151.3 128"/><path class="g n z" d="M181.6 121L175.6 128"/><path class="g n z" d="M205.8 121L199.8 128"/><path class="g n z" d="M230 121L224 128"/><circle class="b sb" cx="27" cy="16.1" r="9"/><path class="b n" d="M38 26L58 58M51.8 54.8L58 58L57.9 51"/><circle class="a sa" cx="88" cy="105.3" r="9"/><path class="a" d="M100 100L128 82M124.9 88.3L128 82L121 82.2"/><path class="g d n" d="M20 24L222 24"/></svg>
         <h1>Energieformen und Energieerhaltung</h1>
         <p class="untertitel">Lageenergie, Bewegungsenergie und der Satz, dass
           Energie nie verloren geht, nur ihre Form wechselt.</p>
@@ -79,13 +91,30 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Du steigst mit Rucksack 1000 Höhenmeter
+              auf einen Berg. Wie viel Schokolade musst du essen, um diese
+              Arbeit auszugleichen?</p>
+            <div class="wahl">
+              <button data-richtig>Gut eine Tafel</button>
+              <button>Etwa fünf Tafeln</button>
+              <button>Etwa zwanzig Tafeln</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Nur
+              gut eine Tafel. Selbst dabei wird der größte Teil zu
+              Körperwärme, denn Muskeln setzen nur etwa ein Viertel der
+              Energie in Bewegung um. In Essen steckt also erstaunlich viel
+              Energie. Wohin sie beim Aufstieg geht, zeigt diese Seite.</p>
+          </div>
+
           <p>Eine Achterbahn hat keinen Motor im Wagen. Ein Kettenlift zieht sie
             einmal ganz nach oben, und danach saust sie über Hügel, durch
             Senken und Loopings, bis sie wieder im Bahnhof ankommt. Woher nimmt
             sie die ganze Zeit ihren Schwung? Die Antwort ist einer der
             wichtigsten Sätze der Physik.</p>
 
-          <h2>Energie in verschiedenen Formen</h2>
+          <h2>Wo hat die Achterbahn ihren Schwung her?</h2>
 
           <p>Oben auf dem Lifthügel steckt in der Achterbahn
             <em>Lageenergie</em> (auch potentielle Energie): Sie könnte
@@ -108,7 +137,7 @@
             </div>
           </div>
 
-          <h2>Energie geht nicht verloren</h2>
+          <h2>Geht unterwegs Energie verloren?</h2>
 
           <p>Auf dem Weg nach unten wird Lageenergie in Bewegungsenergie
             umgewandelt, beim nächsten Anstieg wieder zurück. Die Summe bleibt
@@ -125,14 +154,16 @@
           </div>
 
           <p>Ganz ohne Verluste geht es aber nicht: Reibung und Luftwiderstand
-            wandeln bei jeder Fahrt einen Teil der Energie in Wärme um. Darum ist
-            jeder Hügel einer Achterbahn niedriger als der vorige, und darum
-            kommt eine Schaukel irgendwann zur Ruhe. „Verloren“ ist die Energie dann aber nicht, sie steckt in leicht erwärmten Schienen, Rädern und
+            wandeln bei jeder Fahrt einen Teil der Energie in Wärme um. Darum muss
+            jeder weitere Hügel einer Achterbahn niedriger sein als der erste, solange kein Antrieb nachhilft, und darum
+            kommt eine Schaukel irgendwann zur Ruhe.</p>
+
+          <p>„Verloren“ ist die Energie dann aber nicht, sie steckt in leicht erwärmten Schienen, Rädern und
             in der Luft. Nur zurückholen lässt sie sich nicht mehr so einfach.</p>
 
           <figure class="interaktiv" data-modell="halfpipe">
             <span class="titel">Zum Ausprobieren</span>
-            <figcaption>Eine Kugel rollt in einer Halfpipe hin und her. Die drei
+            <figcaption>Eine Kugel rollt in einer Halfpipe hin und her (ihre Drehung ist vernachlässigt). Die drei
               Säulen zeigen, wie viel Lageenergie, Bewegungsenergie und Wärme
               gerade im Spiel sind. Stell die Reibung auf „keine“: Die Kugel kommt
               immer wieder genau auf die Starthöhe. Mit Reibung wächst die graue Säule, aber zusammen ergeben die drei Säulen immer dieselbe Höhe
@@ -145,11 +176,10 @@
               deine Nasenspitze und lass ihn los, ohne Schwung zu geben. Bleib
               ganz ruhig stehen: Er kommt zurück, berührt deine Nase aber nicht.
               Er kann nie höher steigen als dort, wo er gestartet ist, denn dafür
-              bräuchte er mehr Energie, als er hat. (Im Hörsaal macht man das
-              gerne mit einer Abrissbirne.)</p>
+              bräuchte er mehr Energie, als er hat. (Als Schauversuch macht man das gern mit einer Abrissbirne.)</p>
           </div>
 
-          <h2>Die Feder als Energiespeicher</h2>
+          <h2>Wie speichert eine Feder Energie?</h2>
 
           <p>Ein Gewicht an einer Feder schwingt hin und her: Ganz außen ist die
             Feder maximal gespannt und das Gewicht steht kurz still. Alle Energie steckt in der Feder. In der Mitte ist die Feder entspannt,
@@ -170,7 +200,7 @@
               die Kraft der Feder, der blaue die Geschwindigkeit. Unten zeigt die
               Parabel, wie viel Energie in der Feder steckt; der Punkt wandert mit
               der Masse auf ihr entlang. Der blaue Strich ist die Federenergie, der
-              rot darüber die Bewegungsenergie. Zusammen reichen sie immer bis
+              rote darüber die Bewegungsenergie. Zusammen reichen sie immer bis
               zur gestrichelten Linie. Eine steifere Feder schwingt schneller.</figcaption>
           </figure>
 
@@ -186,19 +216,33 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Ein schweres und ein leichtes Kind rutschen nacheinander dieselbe sehr glatte Rutsche hinunter. Wer ist unten schneller, wenn Reibung und Luftwiderstand keine Rolle spielen?</summary>
-              <p>Beide sind gleich schnell. Das schwere Kind hat oben mehr Lageenergie, braucht aber für dasselbe Tempo auch entsprechend mehr Bewegungsenergie. Beide Energien wachsen im gleichen Verhältnis mit der Masse, deshalb hebt sie sich heraus. Die Endgeschwindigkeit hängt nur von der Höhe der Rutsche ab.</p>
-            </details>
-            <details class="frage">
-              <summary>Eine Achterbahn ohne Motor im Wagen wird auf den ersten Hügel gezogen und rollt oben fast ohne Schwung los. Kann ein späterer Hügel höher sein als der erste?</summary>
-              <p>Nein. Um höher zu kommen, bräuchte der Wagen mehr Lageenergie, als er oben auf dem ersten Hügel insgesamt hatte, und Energie entsteht nicht von selbst. Reibung und Luftwiderstand machen bei jeder Fahrt noch etwas davon zu Wärme. Darum muss jeder spätere Hügel niedriger sein als der erste.</p>
-            </details>
-            <details class="frage">
-              <summary>Eine Schaukel, die niemand mehr anschubst, kommt nach einer Weile zur Ruhe. Ist ihre Energie dann vernichtet?</summary>
-              <p>Nein. Reibung in den Aufhängungen und der Luftwiderstand haben die Bewegungsenergie nach und nach in Wärme umgewandelt. Die steckt jetzt in leicht erwärmten Teilen der Schaukel und in der Luft. Insgesamt ist die Energie erhalten, sie lässt sich nur nicht mehr in Bewegung zurückverwandeln.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Ein schweres und ein leichtes Kind rutschen nacheinander dieselbe sehr glatte Rutsche hinunter. Wer ist unten schneller, wenn Reibung und Luftwiderstand keine Rolle spielen?</p>
+              <div class="wahl">
+                <button>Das schwere</button>
+                <button>Das leichte</button>
+                <button data-richtig>Beide gleich schnell</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Beide sind gleich schnell. Das schwere Kind hat oben mehr Lageenergie, braucht aber für dasselbe Tempo auch entsprechend mehr Bewegungsenergie. Beide Energien wachsen im gleichen Verhältnis mit der Masse, deshalb hebt sie sich heraus. Die Endgeschwindigkeit hängt nur von der Höhe der Rutsche ab.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Eine Achterbahn ohne Motor im Wagen wird auf den ersten Hügel gezogen und rollt oben fast ohne Schwung los. Kann ein späterer Hügel höher sein als der erste?</p>
+              <div class="wahl">
+                <button>Ja, mit genug Schwung</button>
+                <button data-richtig>Nein, nie höher</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Um höher zu kommen, bräuchte der Wagen mehr Lageenergie, als er oben auf dem ersten Hügel insgesamt hatte, und Energie entsteht nicht von selbst. Reibung und Luftwiderstand machen bei jeder Fahrt noch etwas davon zu Wärme. Darum muss jeder spätere Hügel niedriger sein als der erste.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Eine Schaukel, die niemand mehr anschubst, kommt nach einer Weile zur Ruhe. Ist ihre Energie dann vernichtet?</p>
+              <div class="wahl">
+                <button>Ja, sie ist weg</button>
+                <button data-richtig>Nein, sie steckt jetzt in Wärme</button>
+                <button>Nein, sie steckt noch in der Schaukelbewegung</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Reibung in den Aufhängungen und der Luftwiderstand haben die Bewegungsenergie nach und nach in Wärme umgewandelt. Die steckt jetzt in leicht erwärmten Teilen der Schaukel und in der Luft. Insgesamt ist die Energie erhalten, sie lässt sich nur nicht mehr in Bewegung zurückverwandeln.</p>
+            </div>
           </div>
         </section>
 
@@ -212,7 +256,7 @@
             <em>potentielle Energie</em> $E_\text{pot}(\vec{r})$, so dass die
             Arbeit der Feldkraft gerade ihre Abnahme ist:</p>
 
-          $$ W = \int_{\vec{r}_1}^{\vec{r}_2} \vec{F} \cdot \mathrm{d}\vec{r} = -\left(E_\text{pot}(\vec{r}_2) - E_\text{pot}(\vec{r}_1)\right) = -\Delta E_\text{pot} . $$
+          $$ \begin{aligned} W &= \int_{\vec{r}_\text{A}}^{\vec{r}_\text{B}} \vec{F} \cdot \mathrm{d}\vec{r} = -\left(E_\text{pot}(\vec{r}_\text{B}) - E_\text{pot}(\vec{r}_\text{A})\right) \\ &= -\Delta E_\text{pot} . \end{aligned} $$
 
           <p>Verrichtet die Feldkraft positive Arbeit ($W \gt 0$), nimmt die
             potentielle Energie ab; muss man gegen die Feldkraft arbeiten
@@ -223,7 +267,7 @@
           <p>Mit der $z$-Achse nach oben ist $\vec{F} = (0, 0, -m g)$. Hebt man
             einen Körper von $z = 0$ auf $z = h$, verrichtet die Gewichtskraft</p>
 
-          $$ W = \int_0^h (-m g)\,\mathrm{d}z = -m g h = -\left(E_\text{pot}(h) - E_\text{pot}(0)\right) . $$
+          $$ \begin{aligned} W &= \int_0^h (-m g)\,\mathrm{d}z = -m g h \\ &= -\left(E_\text{pot}(h) - E_\text{pot}(0)\right) . \end{aligned} $$
 
           <p>Mit dem Referenzwert $E_\text{pot}(z = 0) = 0$ folgt
             $E_\text{pot}(z) = m g z$.</p>
@@ -302,15 +346,15 @@
               $$ m \int_{\vec{v}_0}^{\vec{v}_1} \vec{v} \cdot \mathrm{d}\vec{v} = \tfrac{1}{2} m v_1^2 - \tfrac{1}{2} m v_0^2 . \qquad (2) $$
               <p>Die Größe</p>
               $$ E_\text{kin} = \tfrac{1}{2}\,m\,v^2 $$
-              <p>heißt <em>kinetische Energie</em>. Gleichung (2) allein, ohne die
-                Annahme eines konservativen Feldes, ist der <em>Arbeitssatz</em>:
+              <p>heißt <em>kinetische Energie</em>. Setzt man die Arbeit (linke Seite von (*))
+                gleich (2), ohne (1) zu benutzen, erhält man den <em>Arbeitssatz</em>:
                 $\Delta E_\text{kin} = W$: Die Arbeit aller Kräfte ändert die
                 kinetische Energie, und zwar mit gleichem Vorzeichen.</p>
             </li>
             <li>
               <p>Setzt man (1) und (2) gleich und bringt alles mit Index 0 auf
                 eine Seite, folgt</p>
-              $$ E_\text{pot}(\vec{r}_0) + E_\text{kin}(\vec{v}_0) = E_\text{pot}(\vec{r}_1) + E_\text{kin}(\vec{v}_1) = E_\text{ges} = \text{const} . $$
+              $$ \begin{aligned} E_\text{pot}(\vec{r}_0) + E_\text{kin}(\vec{v}_0) &= E_\text{pot}(\vec{r}_1) + E_\text{kin}(\vec{v}_1) \\ &= E_\text{ges} = \text{const} . \end{aligned} $$
             </li>
           </ol>
 
@@ -346,7 +390,7 @@
               <text x="300" y="198" text-anchor="middle">h</text>
               <text x="44" y="54" text-anchor="end">m g h</text>
               <text x="175" y="42" text-anchor="middle">E<tspan dy="4" font-size="10">ges</tspan></text>
-              <text class="blau" x="150" y="90">E<tspan dy="4" font-size="10">pot</tspan><tspan dy="-4"> = m g z</tspan></text>
+              <text class="blau" x="138" y="82">E<tspan dy="4" font-size="10">pot</tspan><tspan dy="-4"> = m g z</tspan></text>
               <text class="kupfer" x="70" y="88">E<tspan dy="4" font-size="10">kin</tspan></text>
             </svg>
             <figcaption>Abb. 2: Freier Fall aus der Höhe $h$ (von rechts nach
@@ -358,7 +402,7 @@
 
           <h2>Das Federpendel</h2>
 
-          <p>Eine Masse $m$ hängt an einer Feder mit Federkonstante $k$
+          <p>Eine Masse $m$ ist an einer waagerechten Feder mit Federkonstante $k$ befestigt
             (Gravitation und Reibung vernachlässigt, etwa auf einer
             Luftkissenbahn). Lenkt man sie um $x$ aus der Ruhelage aus, zieht die
             Feder nach dem Hookeschen Gesetz mit $F = -k x$ zurück. Die Arbeit
@@ -398,11 +442,12 @@
               <text x="284" y="206" text-anchor="middle">A</text>
               <text x="330" y="206" text-anchor="end">x</text>
               <text x="188" y="30">E</text>
-              <text x="74" y="86">E<tspan dy="4" font-size="10">ges</tspan></text>
+              <text x="84" y="86">E<tspan dy="4" font-size="10">ges</tspan></text>
               <text class="kupfer" x="226" y="132" text-anchor="end">E<tspan dy="4" font-size="10">kin</tspan></text>
-              <text class="blau" x="238" y="186">E<tspan dy="4" font-size="10">pot</tspan></text>
-              <text x="268" y="166" font-size="11">Steigung = −F</text>
-              <text x="312" y="52">½ k x²</text>
+              <text class="blau" x="238" y="181">E<tspan dy="4" font-size="10">pot</tspan></text>
+              <text x="291" y="150">Steigung</text>
+              <text x="291" y="168">= −F</text>
+              <text x="317" y="52">½ k x²</text>
             </svg>
             <figcaption>Abb. 3: Federpendel. Die potentielle Energie ist eine
               Parabel. Bei gegebener Gesamtenergie (gestrichelt) bewegt sich die
@@ -413,10 +458,10 @@
 
           <h2>Die Kraft aus der potentiellen Energie</h2>
 
-          <p>Aus $E_\text{pot} = -\int F\,\mathrm{d}x$ folgt umgekehrt in einer
+          <p data-symbole='{"x": "Ort (x-Koordinate)"}'>Aus $E_\text{pot} = -\int F\,\mathrm{d}x$ folgt umgekehrt in einer
             Dimension</p>
 
-          $$ F(x) = -\frac{\mathrm{d}E_\text{pot}}{\mathrm{d}x} . $$
+          <div data-symbole='{"x": "Ort (x-Koordinate)"}'>$$ F(x) = -\frac{\mathrm{d}E_\text{pot}}{\mathrm{d}x} . $$</div>
 
           <p>Die Kraft ist also groß, wo sich die potentielle Energie stark
             ändert, und sie zeigt immer „bergab“. Wo die Kurve waagerecht ist,
@@ -428,7 +473,7 @@
           <p>In drei Dimensionen tritt an die Stelle der Ableitung der
             <em>Gradient</em>, gebildet mit dem Nabla-Operator:</p>
 
-          $$ \vec{F} = -\nabla E_\text{pot} = -\operatorname{grad} E_\text{pot}, \qquad \nabla = \begin{pmatrix} \partial/\partial x \\ \partial/\partial y \\ \partial/\partial z \end{pmatrix} = \hat{e}_x \frac{\partial}{\partial x} + \hat{e}_y \frac{\partial}{\partial y} + \hat{e}_z \frac{\partial}{\partial z} . $$
+          <div data-symbole='{"x": "x-Koordinate", "z": "z-Koordinate"}'>$$ \begin{gathered} \vec{F} = -\nabla E_\text{pot} = -\operatorname{grad} E_\text{pot}, \\ \nabla = \begin{pmatrix} \partial/\partial x \\ \partial/\partial y \\ \partial/\partial z \end{pmatrix} = \hat{e}_x \frac{\partial}{\partial x} + \hat{e}_y \frac{\partial}{\partial y} + \hat{e}_z \frac{\partial}{\partial z} . \end{gathered} $$</div>
 
           <p>Der Gradient macht aus dem Skalar $E_\text{pot}$ einen Vektor, der
             in die Richtung des steilsten Anstiegs zeigt; die Kraft zeigt genau
@@ -437,7 +482,7 @@
 
           <div class="merkkasten">
             <span class="titel">Merke</span>
-            $$ W = -\Delta E_\text{pot}, \qquad \Delta E_\text{kin} = W, \qquad E_\text{kin} + E_\text{pot} = \text{const}, \qquad \vec{F} = -\nabla E_\text{pot} $$
+            $$ \begin{gathered} W = -\Delta E_\text{pot}, \qquad \Delta E_\text{kin} = W, \\ E_\text{kin} + E_\text{pot} = \text{const}, \qquad \vec{F} = -\nabla E_\text{pot} \end{gathered} $$
             <p>Wichtige potentielle Energien: $m g z$ (homogenes Schwerefeld),
               $-G M m/r$ (Gravitation, $E_\text{pot}(\infty) = 0$),
               $\tfrac{1}{2} k x^2$ (Feder).</p>
@@ -458,14 +503,14 @@
 
             <p><strong>1. Energiesatz</strong> zwischen Start (Höhe $h_0$,
               $v_0 = 0$) und einem Punkt der Höhe $h$:
-              $$ m g h_0 = m g h + \tfrac{1}{2} m v^2 \quad\Rightarrow\quad v = \sqrt{2 g\,(h_0 - h)} $$
+              $$ \begin{gathered} m g h_0 = m g h + \tfrac{1}{2} m v^2 \\ \Rightarrow\quad v = \sqrt{2 g\,(h_0 - h)} \end{gathered} $$
               Die Masse kürzt sich heraus.</p>
 
             <p><strong>2. Im Tal</strong> ($h_0 - h = 38\,\mathrm{m}$):
-              $$ v = \sqrt{2 \cdot 9{,}81\,\mathrm{\tfrac{m}{s^2}} \cdot 38\,\mathrm{m}} = \sqrt{746\,\mathrm{m^2/s^2}} = 27{,}3\,\mathrm{m/s} = 98\,\mathrm{km/h} $$</p>
+              $$ \begin{aligned} v &= \sqrt{2 \cdot 9{,}81\,\mathrm{\tfrac{m}{s^2}} \cdot 38\,\mathrm{m}} = \sqrt{746\,\mathrm{m^2/s^2}} \\ &= 27{,}3\,\mathrm{m/s} = 98\,\mathrm{km/h} \end{aligned} $$</p>
 
             <p><strong>3. Oben im Looping</strong> ($h_0 - h = 15\,\mathrm{m}$):
-              $$ v = \sqrt{2 \cdot 9{,}81\,\mathrm{\tfrac{m}{s^2}} \cdot 15\,\mathrm{m}} = \sqrt{294\,\mathrm{m^2/s^2}} = 17{,}2\,\mathrm{m/s} = 62\,\mathrm{km/h} $$</p>
+              $$ \begin{aligned} v &= \sqrt{2 \cdot 9{,}81\,\mathrm{\tfrac{m}{s^2}} \cdot 15\,\mathrm{m}} = \sqrt{294\,\mathrm{m^2/s^2}} \\ &= 17{,}2\,\mathrm{m/s} = 62\,\mathrm{km/h} \end{aligned} $$</p>
 
             <p><strong>Ergebnis und Plausibilität:</strong> Knapp 100 km/h im Tal
               sind typisch für große Achterbahnen dieser Höhe. Dabei gilt: Für
@@ -484,11 +529,11 @@
               <strong>Gesucht:</strong> Abschussgeschwindigkeit und Steighöhe.</p>
 
             <p><strong>1. Gespeicherte Energie:</strong>
-              $$ E = \tfrac{1}{2} k x^2 = \tfrac{1}{2} \cdot 250\,\mathrm{\tfrac{N}{m}} \cdot (0{,}060\,\mathrm{m})^2 = 125\,\mathrm{\tfrac{N}{m}} \cdot 0{,}0036\,\mathrm{m^2} = 0{,}45\,\mathrm{J} $$</p>
+              $$ \begin{aligned} E &= \tfrac{1}{2} k x^2 = \tfrac{1}{2} \cdot 250\,\mathrm{\tfrac{N}{m}} \cdot (0{,}060\,\mathrm{m})^2 \\ &= 125\,\mathrm{\tfrac{N}{m}} \cdot 0{,}0036\,\mathrm{m^2} = 0{,}45\,\mathrm{J} \end{aligned} $$</p>
 
             <p><strong>2. Abschussgeschwindigkeit</strong>
               ($E = \tfrac{1}{2} m v_0^2$):
-              $$ v_0 = \sqrt{\frac{2E}{m}} = \sqrt{\frac{2 \cdot 0{,}45\,\mathrm{J}}{0{,}010\,\mathrm{kg}}} = \sqrt{90\,\mathrm{m^2/s^2}} = 9{,}5\,\mathrm{m/s} $$</p>
+              $$ \begin{aligned} v_0 &= \sqrt{\frac{2E}{m}} = \sqrt{\frac{2 \cdot 0{,}45\,\mathrm{J}}{0{,}010\,\mathrm{kg}}} = \sqrt{90\,\mathrm{m^2/s^2}} \\ &= 9{,}5\,\mathrm{m/s} \end{aligned} $$</p>
 
             <p><strong>3. Steighöhe</strong> ($E = m g h$):
               $$ h = \frac{E}{m g} = \frac{0{,}45\,\mathrm{J}}{0{,}010\,\mathrm{kg} \cdot 9{,}81\,\mathrm{m/s^2}} = 4{,}6\,\mathrm{m} $$
@@ -515,11 +560,11 @@
 
             <p><strong>2. Energiesatz</strong> zwischen Erdoberfläche und
               Unendlich:
-              $$ \tfrac{1}{2} m v_\text{F}^2 - \frac{G M m}{R} = 0 \quad\Rightarrow\quad v_\text{F} = \sqrt{\frac{2 G M}{R}} = \sqrt{2 g R} $$
+              $$ \begin{gathered} \tfrac{1}{2} m v_\text{F}^2 - \frac{G M m}{R} = 0 \\ \Rightarrow\quad v_\text{F} = \sqrt{\frac{2 G M}{R}} = \sqrt{2 g R} \end{gathered} $$
               (mit $G M = g R^2$).</p>
 
             <p><strong>3. Zahlen:</strong>
-              $$ v_\text{F} = \sqrt{2 \cdot 9{,}81\,\mathrm{\tfrac{m}{s^2}} \cdot 6{,}37 \cdot 10^6\,\mathrm{m}} = \sqrt{1{,}25 \cdot 10^8\,\mathrm{m^2/s^2}} = 1{,}12 \cdot 10^4\,\mathrm{m/s} = 11{,}2\,\mathrm{km/s} $$</p>
+              $$ \begin{aligned} v_\text{F} &= \sqrt{2 \cdot 9{,}81\,\mathrm{\tfrac{m}{s^2}} \cdot 6{,}37 \cdot 10^6\,\mathrm{m}} \\ &= \sqrt{1{,}25 \cdot 10^8\,\mathrm{m^2/s^2}} = 1{,}12 \cdot 10^4\,\mathrm{m/s} \\ &= 11{,}2\,\mathrm{km/s} \end{aligned} $$</p>
 
             <p><strong>Ergebnis und Plausibilität:</strong> 11,2 km/s ist der
               bekannte Wert der zweiten kosmischen Geschwindigkeit. Er hängt nicht
@@ -542,6 +587,9 @@
             </h3>
             <p>Ein Apfel fällt aus $3{,}0\,\mathrm{m}$ Höhe vom Baum. Wie schnell
               ist er unten? Rechne mit dem Energiesatz.</p>
+            <div class="ergebnis-check">
+              <label>Geschwindigkeit <span class="eingabe"><input data-wert="7.672" data-einheit="m/s"> <span class="einheit">m/s</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Am Baum hat der Apfel nur Lageenergie, unten nur Bewegungsenergie. Setz beide gleich und schau, ob du die Masse dabei überhaupt brauchst.</p>
@@ -563,6 +611,10 @@
               Energie zu? (b) Eine Tafel Schokolade (100 g) liefert etwa
               $2250\,\mathrm{kJ}$. Wie viele Tafeln entspricht das, wenn die
               Muskeln nur 25 % der Nahrungsenergie in Hubarbeit umsetzen?</p>
+            <div class="ergebnis-check">
+              <label>(a) Zunahme <span class="eingabe"><input data-wert="735.75" data-einheit="kJ"> <span class="einheit">kJ</span></span></label>
+              <label>(b) Tafeln <span class="eingabe"><input data-wert="1.308" data-einheit="Tafeln"> <span class="einheit">Tafeln</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) zählt nur der Höhenunterschied. Für (b): Wenn nur ein Viertel der Nahrungsenergie zu Hubarbeit wird, muss die Nahrung entsprechend mehr liefern, als die Lageenergie zunimmt.</p>
@@ -585,6 +637,10 @@
               wird um $40°$ ausgelenkt und losgelassen. (a) Wie schnell ist es
               am tiefsten Punkt? (b) Wie schnell ist es dort, wenn es nur um $20°$
               ausgelenkt wird? Ist das halb so schnell? Warum (fast)?</p>
+            <div class="ergebnis-check">
+              <label>(a) Geschwindigkeit <span class="eingabe"><input data-wert="3.3876" data-einheit="m/s"> <span class="einheit">m/s</span></span></label>
+              <label>(b) Geschwindigkeit <span class="eingabe"><input data-wert="1.7199" data-einheit="m/s"> <span class="einheit">m/s</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Bestimme zuerst, um wie viel das Kind beim Auslenken angehoben wird: Zeichne das Seil in beiden Lagen und nutze den Kosinus. Die Seilkraft verrichtet keine Arbeit, also gilt der Energiesatz. Für (b): Überleg, wie die Hubhöhe bei kleinen Winkeln vom Winkel abhängt.</p>
@@ -615,6 +671,11 @@
               ist $12\,\mathrm{m}$ lang. (a) Wie viel mechanische Energie ging in
               Wärme über, welcher Anteil ist das? (b) Wie groß war die mittlere
               Reibungskraft?</p>
+            <div class="ergebnis-check">
+              <label>(a) Wärme <span class="eingabe"><input data-wert="235.44" data-einheit="J"> <span class="einheit">J</span></span></label>
+              <label>(a) Anteil <span class="eingabe"><input data-wert="13.333" data-einheit="%" data-toleranz="0.03"> <span class="einheit">%</span></span></label>
+              <label>(b) Reibungskraft <span class="eingabe"><input data-wert="19.62" data-einheit="N" data-toleranz="0.03"> <span class="einheit">N</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>An beiden Umkehrpunkten ist der Skater kurz in Ruhe. Was an Lageenergie zwischen ihnen fehlt, ist zu Wärme geworden. Für (b): Diese Wärme ist die Arbeit der Reibungskraft längs der ganzen Fahrstrecke.</p>
@@ -629,7 +690,7 @@
                 die Arbeit $-235\,\mathrm{J}$:
                 $\bar{F}_\text{R} = 235\,\mathrm{J} / 12\,\mathrm{m} = 20\,\mathrm{N}$. Das sind etwa 3 % des Gewichts. Ginge bei jeder Fahrt derselbe Anteil
                 verloren, wäre nach fünf Fahrten nur noch die Hälfte der Energie
-                übrig ($0{,}87^5 \approx 0{,}49$).</p>
+                übrig ($0{,}87^5 \approx 0{,}50$).</p>
             </details>
           </div>
 
@@ -648,6 +709,10 @@
               <li>Bleibt der Klotz an der Stelle größter Stauchung liegen
                 ($\mu_\text{H} = 0{,}30$)?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>(a) mit Reibung <span class="eingabe"><input data-wert="0.18205" data-einheit="m"> <span class="einheit">m</span></span></label>
+              <label>(b) ohne Reibung <span class="eingabe"><input data-wert="0.18974" data-einheit="m"> <span class="einheit">m</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Stell eine Energiebilanz auf: Die Bewegungsenergie geht in Federenergie und Reibungswärme über, und die Reibungsarbeit hängt selbst vom Stauchweg ab. Das gibt eine quadratische Gleichung für $x$. Für (c): Vergleiche die Federkraft an der Stelle größter Stauchung mit der größten Haftreibung.</p>
@@ -656,9 +721,9 @@
               <summary>Lösung anzeigen</summary>
               <p><strong>(a)</strong> Energiebilanz: Die kinetische Energie wird zu
                 Federenergie und Reibungswärme,
-                $$ \tfrac{1}{2} m v^2 = \tfrac{1}{2} k x^2 + \mu_\text{Gl} m g x \quad\Rightarrow\quad 9{,}0\,\mathrm{J} = 250\,\mathrm{\tfrac{N}{m}}\,x^2 + 3{,}92\,\mathrm{N}\,x . $$
+                $$ \begin{gathered} \tfrac{1}{2} m v^2 = \tfrac{1}{2} k x^2 + \mu_\text{Gl} m g x \\ \Rightarrow\quad 9{,}0\,\mathrm{J} = 250\,\mathrm{\tfrac{N}{m}}\,x^2 + 3{,}92\,\mathrm{N}\,x . \end{gathered} $$
                 Die positive Lösung der quadratischen Gleichung:
-                $$ x = \frac{-3{,}92 + \sqrt{3{,}92^2 + 4 \cdot 250 \cdot 9{,}0}}{2 \cdot 250}\,\mathrm{m} = \frac{-3{,}92 + 94{,}95}{500}\,\mathrm{m} = 0{,}182\,\mathrm{m} $$</p>
+                $$ \begin{aligned} x &= \frac{-3{,}92 + \sqrt{3{,}92^2 + 4 \cdot 250 \cdot 9{,}0}}{2 \cdot 250}\,\mathrm{m} \\ &= \frac{-3{,}92 + 94{,}95}{500}\,\mathrm{m} = 0{,}182\,\mathrm{m} \end{aligned} $$</p>
               <p><strong>(b)</strong> Ohne Reibung:
                 $x = v\sqrt{m/k} = 3{,}0 \cdot \sqrt{2{,}0/500}\,\mathrm{m} = 0{,}190\,\mathrm{m}$.
                 Die Reibung „frisst“ dabei
@@ -678,7 +743,7 @@
             </h3>
             <p>Die potentielle Energie zweier Atome im Abstand $x$ werde
               modelliert durch
-              $$ E_\text{pot}(x) = \frac{A}{x^2} - \frac{B}{x}, \qquad A = 1{,}0 \cdot 10^{-20}\,\mathrm{J\,nm^2}, \quad B = 1{,}0 \cdot 10^{-19}\,\mathrm{J\,nm} . $$</p>
+              $$ \begin{gathered} E_\text{pot}(x) = \frac{A}{x^2} - \frac{B}{x}, \qquad A = 1{,}0 \cdot 10^{-20}\,\mathrm{J\,nm^2}, \\ B = 1{,}0 \cdot 10^{-19}\,\mathrm{J\,nm} . \end{gathered} $$</p>
             <ol type="a">
               <li>Bestimme die Kraft $F(x)$. Für welche $x$ ist sie anziehend,
                 für welche abstoßend?</li>
@@ -688,6 +753,10 @@
                 vollständig zu trennen ($x \to \infty$)? Gib das Ergebnis auch in
                 Elektronvolt an ($1\,\mathrm{eV} = 1{,}602 \cdot 10^{-19}\,\mathrm{J}$).</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>(b) Abstand <span class="eingabe"><input data-wert="0.2" data-einheit="nm"> <span class="einheit">nm</span></span></label>
+              <label>(c) Energie <span class="eingabe"><input data-wert="1.5605" data-einheit="eV"> <span class="einheit">eV</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Die Kraft ist die negative Ableitung der potentiellen Energie nach $x$. Für (b): Im Gleichgewicht ist $F = 0$, stabil ist es, wenn $E_\text{pot}$ dort ein Minimum hat. Für (c): Vergleiche $E_\text{pot}$ im Gleichgewicht mit dem Wert für $x \to \infty$.</p>
@@ -707,7 +776,7 @@
                 Bis $E_\text{pot}(\infty) = 0$ braucht man also
                 $2{,}5 \cdot 10^{-19}\,\mathrm{J} = 1{,}56\,\mathrm{eV}$. Das ist die Größenordnung typischer chemischer Bindungsenergien.</p>
               <p><strong>Zum Nachdenken:</strong> In der Nähe des Minimums sieht
-                jede glatte Potentialkurve aus wie eine Parabel. Deshalb schwingen
+                fast jede glatte Potentialkurve aus wie eine Parabel (die zweite Ableitung darf dort nicht null sein). Deshalb schwingen
                 Atome in Molekülen bei kleinen Auslenkungen wie ein Federpendel
                 (harmonischer Oszillator), bei großen nicht mehr
                 (anharmonischer Oszillator).</p>

@@ -119,9 +119,10 @@
       var A = 1 / Math.sqrt((1 - w * w) * (1 - w * w) + ga * ga * w * w);
       var satz;
       if (w < 0.5) satz = "Weit unter der Resonanz folgt der atomare Dipol dem Feld fast im Takt. Die schwingenden Dipole strahlen eine Welle ab, die der einfallenden etwas nachhinkt: Das Licht wird gebremst, n ist größer als 1, und es wird kaum etwas absorbiert. So ist es bei Glas im Sichtbaren.";
-      else if (w < 0.99) satz = "Knapp unter der Resonanz schwingt der Dipol " + zahl(A, 0) + "-mal so stark wie bei ganz tiefen Frequenzen und hinkt um " + zahl(grad, 0) + "° nach. " + (z.g === 0 ? "n ist schon deutlich größer als 1 und steigt zur Resonanz hin weiter" : "n ist deutlich größer als 1 und hat sein Maximum hier schon fast erreicht") + ", die Absorption setzt ein.";
+      else if (w < 0.99) satz = "Knapp unter der Resonanz schwingt der Dipol " + zahl(A, 0) + "-mal so stark wie bei ganz tiefen Frequenzen und hinkt um " + zahl(grad, 0) + "° nach. " + (z.g === 0 ? "n ist schon deutlich größer als 1 und steigt zur Resonanz hin weiter" : "n ist deutlich größer als 1 und hat sein Maximum gerade schon überschritten") + ", die Absorption setzt ein.";
       else if (w < 1.01) satz = "Genau auf der Resonanz hinkt der Dipol um 90° nach. Das Feld schiebt die Elektronen dann immer in Bewegungsrichtung und steckt ständig Energie hinein: Die Absorption ist maximal, und der Realteil von χ ist null. n liegt hier zwischen seinem Maximum knapp unter und seinem Minimum knapp über der Resonanz.";
-      else if (w < 1.5) satz = "Knapp über der Resonanz schwingt der Dipol schon fast gegen das Feld (" + zahl(grad, 0) + "° Verzug). n liegt unter 1, und die Absorption ist noch deutlich.";
+      else if (w < 1.5) satz = (z.g === 0 ? "Knapp über der Resonanz schwingt der Dipol schon fast gegen das Feld (" + zahl(grad, 0) + "° Verzug)." :
+        "Knapp über der Resonanz hinkt der Dipol schon um " + zahl(grad, 0) + "° nach, also deutlich mehr als eine Viertelperiode.") + " n liegt unter 1, und die Absorption ist noch deutlich.";
       else satz = "Weit über der Resonanz kommen die trägen Elektronen nicht mehr mit, der Dipol schwingt gegenphasig. Die abgestrahlte Welle schiebt die Phase vor: n ist etwas kleiner als 1. So verhalten sich Gläser für Röntgenlicht.";
       if (z.g === 1 && w > 0.8 && w < 1.2) satz += " Mit starker Dämpfung sind die Ausschläge von n und κ kleiner, aber breiter.";
       teil.status.textContent = satz;

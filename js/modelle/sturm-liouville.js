@@ -127,7 +127,7 @@
           x1: X(v), y1: yT - (aktiv ? 13 : 9), x2: X(v), y2: yT + (aktiv ? 13 : 9) }, g);
         if (aktiv) txt(g, X(v), yT + 28, zahl(v, 2), "klein kupfer", "middle");
       });
-      txt(g, rechts, yT + 28, "f / f₀₁", "klein", "end");
+      txt(g, rechts, yT + 42, "f / f₀₁", "klein", "end");
 
       var kreise = n - 1, verh = x / NULL[0][0];
       var satz = "(" + m + ", " + n + "): " + m + " Knotendurchmesser, " + kreise +

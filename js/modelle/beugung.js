@@ -25,6 +25,7 @@
      Einheiten von λ/d mit demselben b).
      ======================================================================= */
   function gitter(fig) {
+    var einfach = fig.hasAttribute("data-einfach");   // Fassung für „Verstehen“: Alltagsnamen, weniger Knöpfe
     var ANZAHL = [1, 2, 3, 5, 10, 30];
     var VERH = [2, 3, 5];
     var z = { n: 3, v: 0 };
@@ -34,11 +35,11 @@
       "Beugungsintensität hinter N Spalten über dem Beugungswinkel",
       function (b) { return Math.round(begrenze(b * 0.45, 210, 280)); }, zeichne);
 
-    var knN = auswahl(teil.bedienung, "Spalte N", "Anzahl der Spalte",
+    var knN = auswahl(teil.bedienung, einfach ? "Spalte" : "Spalte N", "Anzahl der Spalte",
       ANZAHL.map(String), function (i) { z.n = i; zeichne(); });
-    var knV = auswahl(teil.bedienung, "Abstand d", "Spaltabstand in Spaltbreiten",
+    var knV = einfach ? [] : auswahl(teil.bedienung, "Abstand d", "Spaltabstand in Spaltbreiten",
       VERH.map(function (v) { return v + " b"; }), function (i) { z.v = i; zeichne(); });
-    var werte = werteLeiste(teil.bedienung, [
+    var werte = einfach ? { haupt: {}, neben: {}, breite: {} } : werteLeiste(teil.bedienung, [
       ["haupt", "Hauptmaxima bei"], ["neben", "Nebenmaxima dazwischen"], ["breite", "Breite eines Hauptmaximums"]
     ]);
 
@@ -59,7 +60,7 @@
       s("line", { "class": "achse", x1: li, y1: un, x2: re, y2: un }, g);
       for (var m = -3; m <= 3; m++) {
         s("line", { "class": "achse", x1: X(m), y1: un, x2: X(m), y2: un + 4 }, g);
-        txt(g, X(m), un + 17, m === 0 ? "0" : (m > 0 ? "" : "−") + Math.abs(m) + (B > 420 ? " λ/d" : ""), "klein", "middle");
+        if (!einfach) txt(g, X(m), un + 17, m === 0 ? "0" : (m > 0 ? "" : "−") + Math.abs(m) + (B > 420 ? " λ/d" : ""), "klein", "middle");
       }
 
       var n = Math.max(1200, Math.round((re - li) * 4));
@@ -74,7 +75,12 @@
       }
       if (N > 1) s("polyline", { "class": "kurve kupfer", points: ph.join(" "), fill: "none", style: "stroke-dasharray:5 4" }, g);
       s("polyline", { "class": "kurve blau", points: pk.join(" "), fill: "none", style: "stroke-width:1.6" }, g);
-      if (N > 1) txt(g, re, ob + 10, "Hüllkurve: ein Spalt", "klein kupfer halo", "end");
+      if (einfach) {
+        txt(g, X(0), un + 17, "geradeaus", "klein", "middle");
+        txt(g, li, un + 17, "← links", "klein");
+        txt(g, re, un + 17, "rechts →", "klein", "end");
+      }
+      if (N > 1) txt(g, re, ob + 10, einfach ? "zum Vergleich: ein Spalt" : "Hüllkurve: ein Spalt", "klein kupfer halo", "end");
 
       if (N === 1) {
         werte.haupt.textContent = "nur eins, θ = 0";
@@ -93,11 +99,18 @@
         satz = "Doppelspalt: Kosinusförmige Streifen im Abstand λ/d, ihre Höhe folgt der Einzelspalt-Hüllkurve.";
       } else {
         satz = N + " Spalte: Die Hauptmaxima bei d sin θ = m λ bleiben an derselben Stelle, sind aber " +
-          zahl(N / 2, N % 2 ? 1 : 0) + "-mal schmaler als beim Doppelspalt; dazwischen liegen " + (N - 2) + " kleine Nebenmaxima.";
+          zahl(N / 2, N % 2 ? 1 : 0) + "-mal schmaler als beim Doppelspalt; " +
+          (N === 3 ? "dazwischen liegt 1 kleines Nebenmaximum." : "dazwischen liegen " + (N - 2) + " kleine Nebenmaxima.");
       }
       var fehlt = [];
       for (var k = 1; k <= 3; k++) if (k % dv === 0) fehlt.push(k);
       if (N > 1 && fehlt.length) satz += " Die " + fehlt.join(". und ") + ". Ordnung fehlt, weil dort die Einzelspalt-Hüllkurve null ist.";
+      if (einfach) {
+        satz = N === 1 ? "Ein einziger Spalt gibt ein breites, verwaschenes Licht."
+          : N === 2 ? "Zwei Spalte: Aus dem breiten Licht werden Streifen, hell und dunkel im Wechsel."
+          : N < 10 ? "Mehr Spalte: Die hellen Stellen bleiben am selben Ort, werden aber schmaler."
+          : "Viele Spalte: Übrig bleiben scharfe Linien. Weil jede Farbe ihre Linien an anderen Stellen hat, trennt ein Gitter die Farben.";
+      }
       teil.status.textContent = satz;
     }
 

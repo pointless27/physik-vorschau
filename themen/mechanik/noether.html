@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Symmetrien und Erhaltungssätze">
+  <meta property="og:description" content="Zyklische Koordinaten, Hamilton-Funktion und das Noether-Theorem: warum aus Symmetrien Energie-, Impuls- und Drehimpulserhaltung folgen – verständlich erklärt und mit Herleitungen, Beispielen und Aufgaben.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Symmetrien und Erhaltungssätze</title>
   <meta name="description" content="Zyklische Koordinaten, Hamilton-Funktion und das Noether-Theorem: warum aus Symmetrien Energie-, Impuls- und Drehimpulserhaltung folgen – verständlich erklärt und mit Herleitungen, Beispielen und Aufgaben.">
@@ -21,11 +28,11 @@
   <script type="application/json" id="symbole">
   {
     "L": "Lagrange-Funktion",
-    "q": "generalisierte Koordinate",
-    "q_i": "i-te generalisierte Koordinate",
-    "q_j": "j-te generalisierte Koordinate",
-    "q_k": "k-te generalisierte Koordinate",
-    "q_l": "l-te generalisierte Koordinate",
+    "q": "generalisierte Koordinate (mit Punkt: ihre Geschwindigkeit)",
+    "q_i": "i-te generalisierte Koordinate (mit Punkt: ihre Geschwindigkeit)",
+    "q_j": "j-te generalisierte Koordinate (mit Punkt: ihre Geschwindigkeit)",
+    "q_k": "k-te generalisierte Koordinate (mit Punkt: ihre Geschwindigkeit)",
+    "q_l": "l-te generalisierte Koordinate (mit Punkt: ihre Geschwindigkeit)",
     "t": "Zeit",
     "p": "generalisierter Impuls",
     "p_i": "Impuls des i-ten Teilchens (im Hamilton-Formalismus: zu q_i kanonischer Impuls)",
@@ -62,7 +69,7 @@
     "r": "Abstand vom Zentrum",
     "r_0": "Anfangsabstand",
     "ω": "Winkelgeschwindigkeit",
-    "r_i": "Ort des i-ten Teilchens",
+    "r_i": "Ort des i-ten Teilchens (mit Punkt: seine Geschwindigkeit)",
     "r_j": "Ort des j-ten Teilchens",
     "I": "Erhaltungsgröße",
     "I_1": "erste Erhaltungsgröße",
@@ -109,7 +116,11 @@
     "c": "cos θ (Abkürzung)",
     "c_0": "cos θ₀",
     "c_1": "Kosinus des zweiten Umkehrwinkels",
-    "ħ": "reduziertes Plancksches Wirkungsquantum h/2π"
+    "ħ": "reduziertes Plancksches Wirkungsquantum h/2π",
+    "L′": "Lagrange-Funktion nach der Transformation",
+    "q′_j": "j-te generalisierte Koordinate nach der Transformation (mit Punkt: ihre Geschwindigkeit)",
+    "q′": "generalisierte Koordinate nach der Transformation (mit Punkt: ihre Geschwindigkeit)",
+    "x′": "x-Koordinate nach der Transformation (mit Punkt: ihre Geschwindigkeit)"
   }
   </script>
 </head>
@@ -117,6 +128,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><ellipse class="a sa" cx="62" cy="68" rx="40" ry="14"/><path class="a" d="M13.1 85.8L16.2 92.6L20.2 98.9L25 104.6L30.7 109.5L36.9 113.6L43.7 116.7L50.9 118.8L58.3 119.9L65.7 119.9L73.1 118.8L80.3 116.7L87.1 113.6L93.3 109.5L99 104.6L103.8 98.9L107.8 92.6L110.9 85.8"/><path class="a" d="M111.4 91.8L110.9 85.8L105.8 89.1"/><path class="g d n" d="M62 20L62 112"/><path class="t k" d="M108 66L140 66M134 69.6L140 66L134 62.4"/><text class="fb" x="185" y="62" font-size="34">L</text><text class="ft" x="185" y="92" font-size="14">= const.</text><path class="b k" d="M62 68L62 24M65.6 30L62 24L58.4 30"/></svg>
         <h1>Symmetrien und Erhaltungssätze</h1>
         <p class="untertitel">Warum Energie, Impuls und Drehimpuls erhalten bleiben: Hinter
           jedem Erhaltungssatz steckt eine Symmetrie, eine der tiefsten Einsichten der
@@ -127,14 +139,32 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Das Weltall dehnt sich aus, und Licht aus
+              fernen Galaxien wird unterwegs immer röter. Rotes Licht hat
+              weniger Energie. Wohin ist die fehlende Energie gegangen?</p>
+            <div class="wahl">
+              <button>In den Staub zwischen den Galaxien</button>
+              <button>In die Wärme der Sterne</button>
+              <button data-richtig>Nirgendwohin, sie ist einfach weg</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Nirgendwohin.
+              Die Energie bleibt nur erhalten, wenn sich die Bedingungen mit
+              der Zeit nicht ändern, und ein wachsendes Weltall ändert sich.
+              Im Labor merkst du davon nichts, dort gilt der Energiesatz
+              weiter. Woran das hängt, entdeckte Emmy Noether.</p>
+          </div>
+
           <p>Stell dir vor, du lässt einen Ball fallen, heute, morgen oder in
             hundert Jahren. Er fällt jedes Mal gleich. Du kannst den Versuch in Berlin
             machen oder in Tokio, du kannst dich dabei nach Norden oder nach Süden
             drehen: Die Physik ist überall und zu jeder Zeit dieselbe. Das klingt so
-            selbstverständlich, dass man es kaum erwähnen möchte. Und doch folgt
-            daraus etwas Handfestes: die großen Erhaltungssätze der Physik.</p>
+            selbstverständlich, dass man es kaum erwähnen möchte.</p>
 
-          <h2>Symmetrie: etwas ändern, ohne dass sich etwas ändert</h2>
+          <p>Und doch folgt daraus etwas Handfestes: die großen Erhaltungssätze der Physik.</p>
+
+          <h2>Was heißt hier Symmetrie?</h2>
 
           <p>Eine Kugel sieht nach jeder Drehung gleich aus: sie ist
             <em>drehsymmetrisch</em>. Ein unendlich langer, gerader Tunnel sieht
@@ -163,7 +193,7 @@
             <div class="formel-zeile">
               $$ p_j = \frac{\partial L}{\partial\dot{q}_j} $$
               <p><strong>Generalisierter Impuls.</strong> So rechnet man aus der Lagrange-Funktion
-                $L$ (Bewegungsenergie minus Lageenergie) den Impuls zu einer Koordinate $q_j$ aus.
+                $L$ (Bewegungsenergie minus Lageenergie) den Impuls zu einer Koordinate $q_j$ aus ($\dot{q}_j$ ist die zugehörige Geschwindigkeit).
                 Kommt $q_j$ selbst in $L$ nicht vor, sieht das System also beim Verschieben oder
                 Drehen gleich aus, dann bleibt $p_j$ für immer gleich.</p>
             </div>
@@ -175,13 +205,14 @@
             </div>
           </div>
 
-          <h2>Wenn die Symmetrie fehlt</h2>
+          <h2>Was geschieht, wenn die Symmetrie fehlt?</h2>
 
           <p>Anders ist es, wenn eine Symmetrie <em>nicht</em> vorhanden ist.
             Ein Puck gleitet in einer langen Rinne: Entlang der Rinne sieht alles
             gleich aus, quer dazu nicht. Also bleibt nur der Impuls entlang der Rinne
-            erhalten, der quer dazu schwappt hin und her. In einer runden Schüssel
-            ist es umgekehrt: Verschieben ändert die Schüssel, Drehen um ihre Mitte
+            erhalten, der quer dazu schwappt hin und her.</p>
+
+          <p>In einer runden Schüssel ist es umgekehrt: Verschieben ändert die Schüssel, Drehen um ihre Mitte
             nicht. Hier bleibt der Drehimpuls erhalten, der Impuls nicht.</p>
 
           <figure class="interaktiv" data-modell="symmetrielabor">
@@ -207,7 +238,7 @@
             „Regeln“ der Schaukel mit der Zeit und schwingt immer höher. Ohne
             zeitliche Symmetrie keine Energieerhaltung.</p>
 
-          <h2>Warum das so wichtig ist</h2>
+          <h2>Was hast du davon?</h2>
 
           <p>Erhaltungsgrößen sind Abkürzungen. Man muss eine Bewegung nicht im
             Detail ausrechnen, um zu wissen, wie schnell ein Pendel unten ist oder
@@ -232,19 +263,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Ein Ball fliegt ohne Luftwiderstand über eine Wiese. Bleibt sein Impuls erhalten?</summary>
-              <p>Nur teilweise. Waagerecht sieht für den Ball überall alles gleich aus, deshalb bleibt der waagerechte Anteil des Impulses erhalten. Nach oben und unten ist das nicht so: Die Schwerkraft zeichnet eine Richtung aus, und der senkrechte Anteil ändert sich ständig. Es ist wie beim Puck in der Rinne.</p>
-            </details>
-            <details class="frage">
-              <summary>Die Naturgesetze sind morgen dieselben wie heute. Warum wird ein Fahrrad, das du einfach rollen lässt, trotzdem immer langsamer?</summary>
-              <p>Weil die Energie nicht verschwindet, sondern umgewandelt wird. Reibung in den Lagern, am Boden und in der Luft macht aus Bewegungsenergie Wärme. Erhalten bleibt die Gesamtenergie des ganzen Systems, nicht die Bewegungsenergie des Fahrrads allein.</p>
-            </details>
-            <details class="frage">
-              <summary>Ein Satellit läuft auf einer Ellipsenbahn um die Erde. In Erdnähe ist er schneller als in Erdferne. Woran liegt das?</summary>
-              <p>An der Drehsymmetrie: Das Schwerefeld der Erde (als Kugel gedacht) sieht von ihrem Mittelpunkt aus in jeder Richtung gleich aus, also bleibt der Drehimpuls um diesen Punkt erhalten. Ist der Satellit näher dran, muss er sich deshalb schneller um die Erde bewegen, wie die Eiskunstläuferin mit angezogenen Armen.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Ball fliegt ohne Luftwiderstand über eine Wiese. Bleibt sein Impuls erhalten?</p>
+              <div class="wahl">
+                <button>Ja, ganz</button>
+                <button data-richtig>Nur der waagerechte Teil</button>
+                <button>Nur der senkrechte Teil</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Waagerecht sieht für den Ball überall alles gleich aus, deshalb bleibt der waagerechte Anteil des Impulses erhalten. Nach oben und unten ist das nicht so: Die Schwerkraft zeichnet eine Richtung aus, und der senkrechte Anteil ändert sich ständig. Es ist wie beim Puck in der Rinne.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Die Naturgesetze sind morgen dieselben wie heute. Warum wird ein Fahrrad, das du einfach rollen lässt, trotzdem immer langsamer?</p>
+              <div class="wahl">
+                <button>Weil die Naturgesetze sich doch ändern</button>
+                <button>Weil Energie allmählich verschwindet</button>
+                <button data-richtig>Weil Bewegungsenergie zu Wärme wird</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Reibung in den Lagern, am Boden und in der Luft macht aus Bewegungsenergie Wärme. Erhalten bleibt die Gesamtenergie des ganzen Systems, nicht die Bewegungsenergie des Fahrrads allein.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Satellit läuft auf einer Ellipsenbahn um die Erde. In Erdnähe ist er schneller als in Erdferne. Woran liegt das?</p>
+              <div class="wahl">
+                <button data-richtig>Sein Drehimpuls bleibt gleich</button>
+                <button>Seine Energie wächst in Erdnähe</button>
+                <button>Sein Triebwerk schiebt dort stärker</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>An der Drehsymmetrie: Das Schwerefeld der Erde (als Kugel gedacht) sieht von ihrem Mittelpunkt aus in jeder Richtung gleich aus, also bleibt der Drehimpuls um diesen Punkt erhalten. Ist der Satellit näher dran, muss er sich deshalb schneller um die Erde bewegen, wie die Eiskunstläuferin mit angezogenen Armen.</p>
+            </div>
           </div>
         </section>
 
@@ -307,7 +353,7 @@
             <li>
               <p>Hängt $L$ nicht explizit von der Zeit ab, $\partial L/\partial t = 0$,
                 so folgt mit den Lagrange-Gleichungen</p>
-              $$ \frac{\mathrm{d}L}{\mathrm{d}t} = \sum_j \left( \frac{\partial L}{\partial q_j}\dot{q}_j + \frac{\partial L}{\partial\dot{q}_j}\ddot{q}_j \right) = \sum_j \left( \dot{p}_j \dot{q}_j + p_j \ddot{q}_j \right) = \frac{\mathrm{d}}{\mathrm{d}t} \sum_j p_j \dot{q}_j . $$
+              $$ \begin{aligned} \frac{\mathrm{d}L}{\mathrm{d}t} &= \sum_j \left( \frac{\partial L}{\partial q_j}\dot{q}_j + \frac{\partial L}{\partial\dot{q}_j}\ddot{q}_j \right) \\ &= \sum_j \left( \dot{p}_j \dot{q}_j + p_j \ddot{q}_j \right) = \frac{\mathrm{d}}{\mathrm{d}t} \sum_j p_j \dot{q}_j . \end{aligned} $$
             </li>
             <li>
               <p>Also ist die <em>Hamilton-Funktion</em></p>
@@ -341,7 +387,7 @@
             um einen Endpunkt gedreht wird ($\varphi = \omega t$, rheonom). Mit
             $V = 0$ ist</p>
 
-          $$ L = \tfrac{1}{2} m \left( \dot{r}^2 + r^2\omega^2 \right) = E, \qquad H = p_r\dot{r} - L = \tfrac{1}{2} m \left( \dot{r}^2 - r^2\omega^2 \right) . $$
+          $$ \begin{gathered} L = \tfrac{1}{2} m \left( \dot{r}^2 + r^2\omega^2 \right) = E, \\ H = p_r\dot{r} - L = \tfrac{1}{2} m \left( \dot{r}^2 - r^2\omega^2 \right) . \end{gathered} $$
 
           <p>$L$ hängt nicht von $t$ ab, also ist $H$ erhalten. Die Energie wächst
             dagegen: Die Perle wird nach außen geschleudert, $r(t) = r_0\cosh\omega t$
@@ -399,19 +445,19 @@
               <p>Wir betrachten eine Schar umkehrbarer Transformationen, die stetig
                 differenzierbar von einem Parameter $\alpha$ abhängt und für
                 $\alpha = 0$ die Identität ist,</p>
-              $$ q_j \to q_j'(q, t, \alpha), \qquad q_j'(q, t, 0) = q_j, \qquad \psi_j(q, t) := \left.\frac{\partial q_j'}{\partial\alpha}\right|_{\alpha = 0} , $$
-              <p>zum Beispiel Verschiebungen $\vec{r} \to \vec{r} + \alpha\vec{b}$ oder
+              $$ \begin{gathered} q_j \to q_j'(q, t, \alpha), \qquad q_j'(q, t, 0) = q_j, \\ \psi_j(q, t) := \left.\frac{\partial q_j'}{\partial\alpha}\right|_{\alpha = 0} , \end{gathered} $$
+              <p data-symbole='{"r": "Ortsvektor des Teilchens"}'>zum Beispiel Verschiebungen $\vec{r} \to \vec{r} + \alpha\vec{b}$ oder
                 Drehungen um den Winkel $\alpha$.</p>
             </li>
             <li>
               <p>Die Transformation sei eine Symmetrie:</p>
-              $$ L(q', \dot{q}', t) = L(q, \dot{q}, t) + \frac{\mathrm{d}}{\mathrm{d}t} F(q, t, \alpha) \quad \text{für alle } \alpha . $$
+              $$ \begin{gathered} L(q', \dot{q}', t) = L(q, \dot{q}, t) + \frac{\mathrm{d}}{\mathrm{d}t} F(q, t, \alpha) \\ \text{für alle } \alpha . \end{gathered} $$
             </li>
             <li>
               <p>Leitet man nach $\alpha$ ab und setzt $\alpha = 0$, so steht links mit
                 $\partial\dot{q}_j'/\partial\alpha = \dot{\psi}_j$ und der
                 Lagrange-Gleichung $\partial L/\partial q_j = \dot{p}_j$</p>
-              $$ \sum_j \left( \frac{\partial L}{\partial q_j}\psi_j + \frac{\partial L}{\partial\dot{q}_j}\dot{\psi}_j \right) = \sum_j \left( \dot{p}_j\psi_j + p_j\dot{\psi}_j \right) = \frac{\mathrm{d}}{\mathrm{d}t}\sum_j p_j\psi_j , $$
+              $$ \begin{aligned} \sum_j \left( \frac{\partial L}{\partial q_j}\psi_j + \frac{\partial L}{\partial\dot{q}_j}\dot{\psi}_j \right) &= \sum_j \left( \dot{p}_j\psi_j + p_j\dot{\psi}_j \right) \\ &= \frac{\mathrm{d}}{\mathrm{d}t}\sum_j p_j\psi_j , \end{aligned} $$
               <p>rechts $\frac{\mathrm{d}}{\mathrm{d}t}\,\partial F/\partial\alpha|_{\alpha=0}$.
                 Die Differenz hat die Zeitableitung null:</p>
             </li>
@@ -444,7 +490,9 @@
           <p>Für $N$ Teilchen, die nur paarweise über Potentiale wechselwirken, die
             vom Abstand abhängen,</p>
 
+          <div data-symbole='{"r": "Ort des i-ten Teilchens (mit Punkt: seine Geschwindigkeit)", "i": "Nummer des Teilchens", "j": "Nummer des zweiten Teilchens"}'>
           $$ L = \sum_i \frac{m_i}{2}\dot{\vec{r}}_i^{\,2} - \sum_{i \lt j} V_{ij}\big(|\vec{r}_i - \vec{r}_j|\big) , $$
+          </div>
 
           <p>liefern das Noether-Theorem und $\partial L/\partial t = 0$ vier Sätze (Abb. 2):</p>
 
@@ -457,7 +505,7 @@
               Geschwindigkeit und keinen Abstand. Mit $\vec{\psi}_i = \vec{b}$ ist
               $I = \sum_i \vec{p}_i \cdot \vec{b} = \vec{P} \cdot \vec{b}$. Da
               $\vec{b}$ beliebig ist, bleibt der Gesamtimpuls $\vec{P}$ erhalten.</li>
-            <li><strong>Drehung → Drehimpuls.</strong> Eine Drehung um die
+            <li data-symbole='{"L": "Gesamtdrehimpuls"}'><strong>Drehung → Drehimpuls.</strong> Eine Drehung um die
               Einheitsachse $\hat{n}$ um den Winkel $\alpha$ verschiebt
               infinitesimal $\vec{r}_i$ um $\alpha\,\hat{n} \times \vec{r}_i$ und
               ändert weder Beträge der Geschwindigkeiten noch Abstände. Mit
@@ -521,7 +569,7 @@
                 <path class="hilfslinie" d="M60 120L110 110M60 120L98.3 86.3"/>
                 <path class="kurve kupfer duenn" d="M110 110A51 51 0 0 0 99.9 88.2" marker-end="url(#pfeil-abb2-k2)"/>
                 <circle class="punkt" cx="60" cy="120" r="3"/>
-                <text class="kupfer" x="116" y="100" font-size="12">α</text>
+                <text class="kupfer" x="84" y="110" font-size="12" text-anchor="middle">α</text>
                 <text x="100" y="18" font-size="12" text-anchor="middle">Drehen → Drehimpuls</text>
               </svg>
             </div>
@@ -538,7 +586,7 @@
               <tbody>
                 <tr><td>Homogenität der Zeit</td><td>$t \to t + \alpha$</td><td>Energie $E$</td><td>1</td></tr>
                 <tr><td>Homogenität des Raumes</td><td>$\vec{r}_i \to \vec{r}_i + \alpha\vec{b}$</td><td>Impuls $\vec{P}$</td><td>3</td></tr>
-                <tr><td>Isotropie des Raumes</td><td>Drehung um $\hat{n}$</td><td>Drehimpuls $\vec{L}$</td><td>3</td></tr>
+                <tr data-symbole='{"L": "Gesamtdrehimpuls"}'><td>Isotropie des Raumes</td><td>Drehung um $\hat{n}$</td><td>Drehimpuls $\vec{L}$</td><td>3</td></tr>
                 <tr><td>Galilei-Invarianz</td><td>$\vec{r}_i \to \vec{r}_i + \alpha\vec{v}t$</td><td>$M\vec{R} - \vec{P}t$</td><td>3</td></tr>
               </tbody>
             </table>
@@ -582,7 +630,7 @@
 
           $$ \frac{\mathrm{d}f}{\mathrm{d}t} = \sum_i \left( \frac{\partial f}{\partial q_i}\frac{\partial H}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial H}{\partial q_i} \right) + \frac{\partial f}{\partial t} = [f, H] + \frac{\partial f}{\partial t} $$
 
-          <p>mit der <em>Poisson-Klammer</em> $[f, g]$ (oft auch $\{f, g\}$
+          <p data-symbole='{"g": "beliebige zweite Observable g(q, p, t)"}'>mit der <em>Poisson-Klammer</em> $[f, g]$ (oft auch $\{f, g\}$
             geschrieben). Eine nicht explizit zeitabhängige Größe ist also genau dann
             erhalten, wenn ihre Poisson-Klammer mit $H$ verschwindet,
             $[f, H] = 0$. Insbesondere gilt
@@ -590,7 +638,7 @@
             Aus der Jacobi-Identität folgt der <em>Satz von Poisson</em>: Sind $f$ und
             $g$ erhalten, so auch $[f, g]$ (Aufgabe 5).</p>
 
-          <p><strong>Wozu so viele Erhaltungsgrößen?</strong> Sie erlauben
+          <p data-symbole='{"L": "Drehimpuls"}'><strong>Wozu so viele Erhaltungsgrößen?</strong> Sie erlauben
             Aussagen über eine Bewegung, ohne sie ganz zu lösen, und sie sind eine
             scharfe Kontrolle numerischer Rechnungen: Driftet in einer Simulation
             die Energie, ist die Schrittweite zu groß. Und sie entscheiden darüber,
@@ -599,8 +647,8 @@
             $n$ Freiheitsgraden $n$ unabhängige Erhaltungsgrößen $I_1, \dots, I_n$,
             deren Poisson-Klammern untereinander verschwinden
             ($[I_i, I_j] = 0$, „in Involution“). Dann lässt sich die Bewegung
-            durch Integrale bestimmen, sie verläuft auf Tori im Phasenraum und ist
-            nicht chaotisch. Das Kepler-Problem ($H$, $L_z$, $\vec{L}^2$) ist so ein
+            durch Integrale bestimmen und ist nicht chaotisch. Bleibt sie räumlich
+            beschränkt, verläuft sie auf Tori im Phasenraum. Das Kepler-Problem ($H$, $L_z$, $\vec{L}^2$) ist so ein
             Fall; das Doppelpendel mit nur einer Erhaltungsgröße ($H$) bei zwei
             Freiheitsgraden ist es nicht. Es kann chaotisch werden.</p>
         </section>
@@ -620,8 +668,8 @@
             <p><strong>1. Erhaltungsgrößen:</strong> $x_1$ ist zyklisch, und $L$
               hängt nicht von $t$ ab (Lagrange-Funktion siehe
               <a href="lagrange.html#rollpendel">Lagrange-Formalismus</a>):
-              $$ p_{x_1} = (m_1 + m_2)\dot{x}_1 + m_2\ell\dot{\varphi}\cos\varphi = 0 \quad \text{(Start aus der Ruhe)}, $$
-              $$ E = \tfrac{1}{2}(m_1 + m_2)\dot{x}_1^2 + m_2\ell\dot{x}_1\dot{\varphi}\cos\varphi + \tfrac{1}{2} m_2\ell^2\dot{\varphi}^2 - m_2 g\ell\cos\varphi = -m_2 g\ell\cos\varphi_0 . $$</p>
+              $$ \begin{gathered} p_{x_1} = (m_1 + m_2)\dot{x}_1 + m_2\ell\dot{\varphi}\cos\varphi = 0 \\ \text{(Start aus der Ruhe)}, \end{gathered} $$
+              $$ \begin{aligned} E &= \tfrac{1}{2}(m_1 + m_2)\dot{x}_1^2 + m_2\ell\dot{x}_1\dot{\varphi}\cos\varphi + \tfrac{1}{2} m_2\ell^2\dot{\varphi}^2 \\ &\quad - m_2 g\ell\cos\varphi = -m_2 g\ell\cos\varphi_0 . \end{aligned} $$</p>
 
             <p><strong>2. Impulssatz bei $\varphi = 0$:</strong>
               $\dot{x}_1 = -k\dot{\varphi}$ mit
@@ -629,13 +677,13 @@
 
             <p><strong>3. Energiesatz bei $\varphi = 0$:</strong> Einsetzen und
               mit $(m_1 + m_2)k^2 = m_2\ell k$ vereinfachen:
-              $$ T = \tfrac{1}{2} m_2\ell\,(\ell - k)\,\dot{\varphi}^2 = m_2 g\ell\,(1 - \cos\varphi_0) \quad\Rightarrow\quad \dot{\varphi}^2 = \frac{2 g\,(1 - \cos\varphi_0)}{\ell - k} $$
-              $$ \dot{\varphi}^2 = \frac{2 \cdot 9{,}81\,\mathrm{m/s^2} \cdot 0{,}2340}{0{,}64\,\mathrm{m}} = 7{,}17\,\mathrm{s^{-2}}, \qquad \dot{\varphi} = +2{,}68\,\mathrm{s^{-1}} . $$
+              $$ \begin{gathered} T = \tfrac{1}{2} m_2\ell\,(\ell - k)\,\dot{\varphi}^2 = m_2 g\ell\,(1 - \cos\varphi_0) \\ \Rightarrow\quad \dot{\varphi}^2 = \frac{2 g\,(1 - \cos\varphi_0)}{\ell - k} \end{gathered} $$
+              $$ \begin{gathered} \dot{\varphi}^2 = \frac{2 \cdot 9{,}81\,\mathrm{m/s^2} \cdot 0{,}2340}{0{,}64\,\mathrm{m}} = 7{,}17\,\mathrm{s^{-2}}, \\ \dot{\varphi} = +2{,}68\,\mathrm{s^{-1}} . \end{gathered} $$
               Das Pluszeichen gilt, weil $\varphi$ von $-40°$ auf $0$ wächst.
               Einheitencheck: $\mathrm{m\,s^{-2}}/\mathrm{m} = \mathrm{s^{-2}}$ ✓.</p>
 
             <p><strong>4. Geschwindigkeiten:</strong>
-              $$ \dot{x}_1 = -0{,}16\,\mathrm{m} \cdot 2{,}68\,\mathrm{s^{-1}} = -0{,}43\,\mathrm{m/s}, \qquad \dot{x}_2 = \dot{x}_1 + \ell\dot{\varphi} = -0{,}43\,\mathrm{m/s} + 2{,}14\,\mathrm{m/s} = 1{,}71\,\mathrm{m/s} . $$</p>
+              $$ \begin{gathered} \dot{x}_1 = -0{,}16\,\mathrm{m} \cdot 2{,}68\,\mathrm{s^{-1}} = -0{,}43\,\mathrm{m/s}, \\ \begin{aligned} \dot{x}_2 &= \dot{x}_1 + \ell\dot{\varphi} = -0{,}43\,\mathrm{m/s} + 2{,}14\,\mathrm{m/s} \\ &= 1{,}71\,\mathrm{m/s} . \end{aligned} \end{gathered} $$</p>
 
             <p><strong>Ergebnis und Plausibilität:</strong> Wagen und Kugel
               bewegen sich gegenläufig, der Gesamtimpuls bleibt null:
@@ -671,8 +719,8 @@
               Einheitencheck: $\mathrm{m} \cdot \mathrm{s^{-1}} = \mathrm{m/s}$ ✓.</p>
 
             <p><strong>4. Energie und Hamilton-Funktion pro Masse:</strong>
-              $$ \frac{E}{m} = \tfrac{1}{2}\left( \dot{r}^2 + r^2\omega^2 \right): \qquad \text{Anfang } \tfrac{1}{2}(0{,}628\,\mathrm{m/s})^2 = 0{,}197\,\mathrm{J/kg}, \qquad \text{Ende } \tfrac{1}{2}(9{,}47 + 9{,}87)\,\mathrm{m^2/s^2} = 9{,}67\,\mathrm{J/kg} $$
-              $$ \frac{H}{m} = \tfrac{1}{2}\left( \dot{r}^2 - r^2\omega^2 \right): \qquad \text{Anfang } -0{,}197\,\mathrm{J/kg}, \qquad \text{Ende } \tfrac{1}{2}(9{,}47 - 9{,}87)\,\mathrm{m^2/s^2} = -0{,}20\,\mathrm{J/kg} $$
+              $$ \begin{gathered} \frac{E}{m} = \tfrac{1}{2}\left( \dot{r}^2 + r^2\omega^2 \right): \\ \text{Anfang } \tfrac{1}{2}(0{,}628\,\mathrm{m/s})^2 = 0{,}197\,\mathrm{J/kg}, \\ \text{Ende } \tfrac{1}{2}(9{,}47 + 9{,}87)\,\mathrm{m^2/s^2} = 9{,}67\,\mathrm{J/kg} \end{gathered} $$
+              $$ \begin{gathered} \frac{H}{m} = \tfrac{1}{2}\left( \dot{r}^2 - r^2\omega^2 \right): \\ \text{Anfang } -0{,}197\,\mathrm{J/kg}, \\ \text{Ende } \tfrac{1}{2}(9{,}47 - 9{,}87)\,\mathrm{m^2/s^2} = -0{,}20\,\mathrm{J/kg} \end{gathered} $$
               Einheitencheck: $\mathrm{m^2/s^2} = \mathrm{kg\,m^2\,s^{-2}}/\mathrm{kg} = \mathrm{J/kg}$ ✓.</p>
 
             <p><strong>Ergebnis und Plausibilität:</strong> Nach gut einer
@@ -686,7 +734,7 @@
               <a href="scheinkraefte.html">Scheinkräfte</a>).</p>
           </div>
 
-          <div class="beispiel">
+          <div class="beispiel" data-symbole='{"F": "Kraft auf den Puck"}'>
             <h3>Beispiel 3: Wie schnell ändert sich der Drehimpuls in der ovalen Mulde?</h3>
             <p><strong>Gegeben:</strong> Ein Puck ($m = 1{,}0\,\mathrm{kg}$) gleitet
               in einer Mulde mit
@@ -697,11 +745,11 @@
               Poisson-Klammer, Vergleich mit dem Drehmoment.</p>
 
             <p><strong>1. Poisson-Klammer</strong> mit $L_z = x p_y - y p_x$:
-              $$ [L_z, H] = \frac{\partial L_z}{\partial x}\frac{\partial H}{\partial p_x} + \frac{\partial L_z}{\partial y}\frac{\partial H}{\partial p_y} - \frac{\partial L_z}{\partial p_x}\frac{\partial H}{\partial x} - \frac{\partial L_z}{\partial p_y}\frac{\partial H}{\partial y} $$
+              $$ \begin{aligned} [L_z, H] &= \frac{\partial L_z}{\partial x}\frac{\partial H}{\partial p_x} + \frac{\partial L_z}{\partial y}\frac{\partial H}{\partial p_y} - \frac{\partial L_z}{\partial p_x}\frac{\partial H}{\partial x} \\ &\quad - \frac{\partial L_z}{\partial p_y}\frac{\partial H}{\partial y} \end{aligned} $$
               $$ = p_y\frac{p_x}{m} - p_x\frac{p_y}{m} + y\,k_1 x - x\,k_2 y = (k_1 - k_2)\,x y . $$</p>
 
             <p><strong>2. Zahlen:</strong>
-              $$ \frac{\mathrm{d}L_z}{\mathrm{d}t} = (1{,}0 - 4{,}0)\,\mathrm{N/m} \cdot 0{,}50\,\mathrm{m} \cdot 0{,}20\,\mathrm{m} = -0{,}30\,\mathrm{N\,m} . $$</p>
+              $$ \begin{aligned} \frac{\mathrm{d}L_z}{\mathrm{d}t} &= (1{,}0 - 4{,}0)\,\mathrm{N/m} \cdot 0{,}50\,\mathrm{m} \cdot 0{,}20\,\mathrm{m} \\ &= -0{,}30\,\mathrm{N\,m} . \end{aligned} $$</p>
 
             <p><strong>3. Kontrolle mit dem Drehmoment:</strong>
               $\vec{F} = (-k_1 x, -k_2 y) = (-0{,}50, -0{,}80)\,\mathrm{N}$,
@@ -763,6 +811,9 @@
               $r_2 = 8980\,\mathrm{km}$. Welche Koordinate ist in
               $L = \tfrac{1}{2} m (\dot{r}^2 + r^2\dot{\varphi}^2) + GMm/r$ zyklisch,
               und wie schnell ist der Satellit im erdfernsten Punkt?</p>
+            <div class="ergebnis-check">
+              <label>Geschwindigkeit <span class="eingabe"><input data-wert="6.2361" data-einheit="km/s"> <span class="einheit">km/s</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Such die Koordinate, die in $L$ nur über ihre Ableitung vorkommt; ihr generalisierter Impuls bleibt erhalten. In den beiden Scheitelpunkten steht die Geschwindigkeit senkrecht zum Fahrstrahl, das vereinfacht den Ausdruck. Zur Probe eignet sich der Energiesatz.</p>
@@ -772,7 +823,7 @@
               <p>$\varphi$ ist zyklisch, also ist $p_\varphi = m r^2\dot{\varphi}$
                 erhalten. In den beiden Scheitelpunkten steht die Geschwindigkeit
                 senkrecht auf dem Fahrstrahl, $v = r\dot{\varphi}$:
-                $$ r_1 v_1 = r_2 v_2 \quad\Rightarrow\quad v_2 = \frac{7000\,\mathrm{km}}{8980\,\mathrm{km}} \cdot 8{,}0\,\mathrm{km/s} = 6{,}24\,\mathrm{km/s} . $$
+                $$ \begin{gathered} r_1 v_1 = r_2 v_2 \\ \Rightarrow\quad v_2 = \frac{7000\,\mathrm{km}}{8980\,\mathrm{km}} \cdot 8{,}0\,\mathrm{km/s} = 6{,}24\,\mathrm{km/s} . \end{gathered} $$
                 Probe mit dem Energiesatz ($GM = 3{,}986 \cdot 10^5\,\mathrm{km^3/s^2}$):
                 $\tfrac{1}{2} v^2 - GM/r$ ergibt bei $r_1$
                 $32{,}0 - 56{,}9 = -24{,}9\,\mathrm{km^2/s^2}$ und bei $r_2$
@@ -829,6 +880,10 @@
                 Erhaltungsgröße, und wo ist das Teilchen bei
                 $t = 2{,}0\,\mathrm{s}$?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>(c) Erhaltungsgröße <span class="eingabe"><input data-wert="2" data-einheit="kg m"> <span class="einheit">kg m</span></span></label>
+              <label>(c) Ort <span class="eingabe"><input data-wert="7" data-einheit="m"> <span class="einheit">m</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Setze die neue Geschwindigkeit in $L$ ein und sortiere nach Potenzen von $\alpha$. Die zusätzlichen Terme schreibst du als Zeitableitung einer Funktion $F$, die in der Noether-Größe einen Zusatzterm liefert. Für (c): Auch der Impuls $p$ ist erhalten.</p>
@@ -836,7 +891,7 @@
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <p><strong>(a)</strong> $\dot{x}' = \dot{x} + \alpha u$, also
-                $$ L' = \tfrac{1}{2} m (\dot{x} + \alpha u)^2 = L + \alpha m u\dot{x} + \tfrac{1}{2}\alpha^2 m u^2 = L + \frac{\mathrm{d}}{\mathrm{d}t}\left( \alpha m u x + \tfrac{1}{2}\alpha^2 m u^2 t \right) . $$</p>
+                $$ \begin{aligned} L' &= \tfrac{1}{2} m (\dot{x} + \alpha u)^2 = L + \alpha m u\dot{x} + \tfrac{1}{2}\alpha^2 m u^2 \\ &= L + \frac{\mathrm{d}}{\mathrm{d}t}\left( \alpha m u x + \tfrac{1}{2}\alpha^2 m u^2 t \right) . \end{aligned} $$</p>
               <p><strong>(b)</strong> $\psi = ut$, $\partial F/\partial\alpha|_0 = m u x$:
                 $I = p\,u t - m u x$. Da $u$ beliebig ist, ist $m x - p t$ erhalten:
                 $x(t) = x(0) + (p/m)\,t$, das Teilchen bewegt sich gleichförmig. Das
@@ -870,7 +925,7 @@
               <p><strong>(a)</strong> Nur Ableitungen nach Variablen, die in beiden
                 vorkommen, tragen bei: $z$ in $L_x$ (über $-z p_y$) und $p_z$ in $L_y$
                 (über $-x p_z$) bzw. $p_z$ in $L_x$ und $z$ in $L_y$:
-                $$ [L_x, L_y] = \frac{\partial L_x}{\partial z}\frac{\partial L_y}{\partial p_z} - \frac{\partial L_x}{\partial p_z}\frac{\partial L_y}{\partial z} = (-p_y)(-x) - (y)(p_x) = x p_y - y p_x = L_z . $$</p>
+                $$ \begin{aligned} [L_x, L_y] &= \frac{\partial L_x}{\partial z}\frac{\partial L_y}{\partial p_z} - \frac{\partial L_x}{\partial p_z}\frac{\partial L_y}{\partial z} \\ &= (-p_y)(-x) - (y)(p_x) = x p_y - y p_x \\ &= L_z . \end{aligned} $$</p>
               <p><strong>(b)</strong> Mit $h = H$ und $[f, H] = [g, H] = 0$:
                 $[H, [f, g]] = -[f, [g, H]] - [g, [H, f]] = 0 - 0$, also
                 $[[f, g], H] = 0$.</p>
@@ -878,7 +933,7 @@
                 $L_z = [L_x, L_y]$ erhalten, der ganze Drehimpulsvektor. Das
                 Potential ist also unter Drehungen um zwei Achsen und damit um jede
                 Achse invariant: ein Zentralpotential $V(r)$.</p>
-              <p><strong>Zum Nachdenken:</strong> In der Quantenmechanik werden aus
+              <p data-symbole='{"i": "imaginäre Einheit (i² = −1)"}'><strong>Zum Nachdenken:</strong> In der Quantenmechanik werden aus
                 Poisson-Klammern Kommutatoren, $[L_x, L_y] = \mathrm{i}\hbar L_z$.
                 Dieselbe Algebra bestimmt dort die erlaubten Drehimpulswerte.</p>
             </details>
@@ -900,6 +955,9 @@
               <li>Zahlen: $R = 0{,}25\,\mathrm{m}$, $n = 80\,\mathrm{U/min}$,
                 $\theta_0 = 20°$.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>(c) Winkel <span class="eingabe"><input data-wert="79.717" data-einheit="°"> <span class="einheit">°</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): $H = p_\theta\dot\theta - L$; erhalten ist $H$, wenn $L$ nicht ausdrücklich von $t$ abhängt. Vergleiche das Vorzeichen des Terms mit $\omega^2$ in $H$ und in der Energie. Für (b): An den Umkehrpunkten ist $\dot\theta = 0$; die Gleichung für $\cos\theta$ ist quadratisch, und eine Lösung kennst du schon.</p>
@@ -907,7 +965,7 @@
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <p><strong>(a)</strong> $p_\theta = m R^2\dot{\theta}$,
-                $$ H = p_\theta\dot{\theta} - L = \tfrac{1}{2} m R^2\dot{\theta}^2 - \tfrac{1}{2} m R^2\omega^2\sin^2\theta - m g R\cos\theta . $$
+                $$ \begin{aligned} H &= p_\theta\dot{\theta} - L \\ &= \tfrac{1}{2} m R^2\dot{\theta}^2 - \tfrac{1}{2} m R^2\omega^2\sin^2\theta - m g R\cos\theta . \end{aligned} $$
                 $L$ hängt nicht explizit von $t$ ab, also ist $H$ erhalten. Die
                 Energie wäre
                 $E = \tfrac{1}{2} m R^2 (\dot{\theta}^2 + \omega^2\sin^2\theta) - m g R\cos\theta \ne H$;
@@ -915,7 +973,7 @@
               <p><strong>(b)</strong> An Umkehrpunkten ist $\dot{\theta} = 0$, also
                 $U(\theta) := -\tfrac{1}{2} R^2\omega^2\sin^2\theta - g R\cos\theta$
                 gleich $U(\theta_0)$. Mit $c = \cos\theta$:
-                $$ \tfrac{1}{2} R^2\omega^2 (c^2 - c_0^2) - g R\,(c - c_0) = 0 \quad\Rightarrow\quad (c - c_0)\left[ \tfrac{1}{2} R^2\omega^2 (c + c_0) - g R \right] = 0 , $$
+                $$ \begin{gathered} \tfrac{1}{2} R^2\omega^2 (c^2 - c_0^2) - g R\,(c - c_0) = 0 \\ \Rightarrow\quad (c - c_0)\left[ \tfrac{1}{2} R^2\omega^2 (c + c_0) - g R \right] = 0 , \end{gathered} $$
                 also neben $c = c_0$ die Lösung $c_1 = 2g/(R\omega^2) - c_0$.</p>
               <p><strong>(c)</strong> $\omega = 8{,}378\,\mathrm{s^{-1}}$,
                 $2g/(R\omega^2) = 2 \cdot 9{,}81/17{,}55 = 1{,}118$;

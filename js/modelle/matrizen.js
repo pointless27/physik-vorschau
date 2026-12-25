@@ -199,19 +199,21 @@
       var la = Math.sqrt(a[0] * a[0] + a[1] * a[1]), lb = Math.sqrt(b[0] * b[0] + b[1] * b[1]);
       var ortho = Math.abs(la - 1) < 1e-6 && Math.abs(lb - 1) < 1e-6 && Math.abs(a[0] * b[0] + a[1] * b[1]) < 1e-6;
       var status;
-      if (det === 0) {
+      if (la === 0 && lb === 0) {
+        status = "Beide Spalten sind null: Die ganze Ebene fällt auf den Ursprung, det M = 0. M hat keine Inverse.";
+      } else if (det === 0) {
         status = "Die beiden Spalten liegen auf einer Geraden: Die ganze Ebene wird auf eine Linie gequetscht, " +
-          "das Quadrat hat keine Fläche mehr – det M = 0. Diese Abbildung lässt sich nicht rückgängig machen, M hat keine Inverse.";
+          "das Quadrat hat keine Fläche mehr, det M = 0. Diese Abbildung lässt sich nicht rückgängig machen, M hat keine Inverse.";
       } else if (ortho && det > 0) {
         status = "Eine Drehung: Längen und Winkel bleiben erhalten, die Fläche auch (det M = 1). " +
           "Die Spalten sind senkrechte Einheitsvektoren; die Inverse ist einfach die Transponierte.";
       } else if (ortho) {
-        status = "Eine Spiegelung: Längen und Winkel bleiben erhalten, aber das F ist seitenverkehrt – deshalb ist det M = −1.";
+        status = "Eine Spiegelung: Längen und Winkel bleiben erhalten, aber das F ist seitenverkehrt, deshalb ist det M = −1.";
       } else if (det < 0) {
         status = "det M ist negativ: Das F erscheint seitenverkehrt, die Abbildung enthält eine Spiegelung. " +
           "Flächen werden mit |det M| = " + kurz(-det) + " multipliziert.";
       } else if (Math.abs(det - 1) < 1e-9) {
-        status = "det M = 1: Die Form ändert sich, die Fläche aber nicht – das Parallelogramm ist genau so groß wie das Quadrat.";
+        status = "det M = 1: Die Form ändert sich, die Fläche aber nicht: Das Parallelogramm ist genau so groß wie das Quadrat.";
       } else {
         status = "Das Einheitsquadrat (Fläche 1) wird zum Parallelogramm mit der Fläche det M = " + kurz(det) +
           ". Jede andere Fläche wird um denselben Faktor " + (det > 1 ? "vergrößert" : "verkleinert") +

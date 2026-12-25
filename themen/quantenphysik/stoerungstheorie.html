@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Störungstheorie">
+  <meta property="og:description" content="Störungstheorie der Quantenmechanik: Energiekorrekturen erster und zweiter Ordnung, entartete Störungstheorie, Zeeman- und Stark-Effekt, Variationsverfahren, zeitabhängige Störungstheorie und Fermis Goldene Regel.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Störungstheorie</title>
   <meta name="description" content="Störungstheorie der Quantenmechanik: Energiekorrekturen erster und zweiter Ordnung, entartete Störungstheorie, Zeeman- und Stark-Effekt, Variationsverfahren, zeitabhängige Störungstheorie und Fermis Goldene Regel.">
@@ -22,16 +29,16 @@
     "D": "Entartungsgrad eines Niveaus",
     "E": "Energie",
     "E_0": "exakte Grundzustandsenergie",
-    "E_1": "Energie des unteren Niveaus",
+    "E_1": "Energie des unteren Niveaus; mit (0): ungestört, mit (1) oder (2): Korrektur dieser Ordnung",
     "E_2": "Energie des oberen Niveaus",
     "E_Photon": "Energie des Photons",
     "E_f": "Energie des Endzustands",
     "E_i": "Energie des Anfangszustands",
     "E_m": "Energie des Zustands m",
     "E_min": "kleinste Variationsenergie",
-    "E_n": "Energie des Zustands n",
+    "E_n": "Energie des Zustands n; mit (0): ungestört, mit (1) oder (2): Korrektur dieser Ordnung",
     "E_n±1": "Energie der Nachbarzustände n ± 1",
-    "E_nℓm": "Energie des Wasserstoffzustands n, ℓ, m",
+    "E_nℓm": "Energieverschiebung erster Ordnung des Wasserstoffzustands n, ℓ, m",
     "E_±": "Eigenwerte des Zwei-Niveau-Systems",
     "E_−": "untere Energie des Zwei-Niveau-Systems",
     "F": "Amplitude (Operator) der harmonischen Störung",
@@ -110,15 +117,18 @@
     "π": "Kreiszahl",
     "ρ": "Zustandsdichte (Zustände pro Energieintervall)",
     "τ": "Dauer des Pulses",
+    "φ_1": "Grundzustand des Kastens",
     "φ_2": "zweiter Zustand des Kastens",
     "φ_n": "n-ter Zustand des Kastens",
     "ψ": "Zustand bzw. Versuchsfunktion",
-    "ψ_n": "exakter Eigenzustand zum Niveau n",
+    "ψ_n": "exakter Eigenzustand zum Niveau n; mit (1), (2) oder (k): Korrektur dieser Ordnung",
     "ω": "Kreisfrequenz der Störung bzw. des Oszillators",
     "ω_10": "Übergangsfrequenz vom Grundzustand in den ersten angeregten Zustand",
     "ω_fi": "Übergangskreisfrequenz (E_f − E_i)/ħ",
     "ω_mn": "Übergangskreisfrequenz (E_m − E_n)/ħ",
-    "ϵ": "Stärke der anharmonischen Störung"
+    "ϵ": "Stärke der anharmonischen Störung",
+    "t′": "Zeit, über die integriert wird", "ω′": "Kreisfrequenz des Oszillators mit Störung",
+    "◌̂": "als Operator"
   }
   </script>
 </head>
@@ -126,6 +136,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="t k" d="M25 66L85 66"/><path class="g d n" d="M85 66L125 30"/><path class="b k" d="M125 30L170 30"/><path class="g d n" d="M85 66L125 54"/><path class="a k" d="M125 54L170 54"/><path class="g d n" d="M85 66L125 92"/><path class="l k" d="M125 92L170 92"/><path class="b" d="M190 66L190 32M193.6 38L190 32L186.4 38"/><path class="l" d="M190 66L190 92M186.4 86L190 92L193.6 86"/><text class="ft" x="212" y="70" font-size="15">λV</text><text class="ft" x="54" y="54" font-size="15">E₀</text></svg>
         <h1>Störungstheorie</h1>
         <p class="untertitel">Wie man ein Problem, das sich nicht exakt lösen lässt, als kleine Abwandlung eines lösbaren Problems berechnet.</p>
       </header>
@@ -134,29 +145,33 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Ein Sonnenfleck hat ein Magnetfeld. Wie
+              stark ist es im Vergleich zu dem, das auf der Erde deine
+              Kompassnadel dreht?</p>
+            <div class="wahl">
+              <button>Etwa gleich stark</button>
+              <button>Etwa zehnmal so stark</button>
+              <button data-richtig>Mehrere tausendmal so stark</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>In
+              einem Sonnenfleck herrschen einige Zehntel Tesla, auf der Erde
+              nur rund fünfzig Millionstel. Gemessen hat das niemand vor
+              Ort. Man liest es am Licht ab, und wie das geht, steht weiter
+              unten.</p>
+          </div>
+
           <p>Klebt man ein Stück Klebeband auf eine Gitarrensaite, klingt sie ein wenig tiefer. Um vorherzusagen, wie viel tiefer, muss man
             die Saite nicht von Grund auf neu berechnen. Man weiß ja schon, wie die reine Saite schwingt, und fragt nur: Was ändert das
             kleine Zusatzgewicht an dieser bekannten Schwingung? Genau diese Denkweise heißt in der Physik <strong>Störungstheorie</strong>.</p>
+
+          <h2>Warum rechnet man nicht einfach genau?</h2>
 
           <p>In der Quantenmechanik ist sie unverzichtbar. Exakt lösen lassen sich nur eine Handvoll Probleme: der
             <a href="potentialtopf.html">Potentialtopf</a>, der <a href="quanten-oszillator.html">harmonische Oszillator</a> und das
             Wasserstoffatom. Fast alles andere, etwa ein Atom in einem Magnetfeld oder ein Molekül, das ein wenig anders schwingt als eine
             ideale Feder, ist ein lösbares Problem plus eine kleine Zugabe. Diese Zugabe heißt Störung.</p>
-
-          <p>Die wichtigste Regel ist überraschend einfach. In erster Näherung verschiebt sich die Energie eines Zustands um den
-            Mittelwert der Störung, gemittelt über die Aufenthaltswahrscheinlichkeit im ungestörten Zustand. Liegt die Störung dort, wo sich
-            das Teilchen selten aufhält, spürt es sie kaum. In der nächsten Näherung kommt hinzu, dass sich die Zustände ein wenig mischen.
-            Dabei stoßen sich benachbarte Energieniveaus ab: Das untere wird nach unten gedrückt, das obere nach oben.</p>
-
-          <div class="formel-blick">
-            <span class="titel">Als Formel</span>
-            <div class="formel-zeile">
-              $$ E_n^{(1)} = \langle n|\hat V|n\rangle $$
-              <p><strong>Energieverschiebung in erster Näherung.</strong> Die Störung $\hat V$
-                verschiebt die Energie des Zustands $|n\rangle$ um ihren Mittelwert in diesem
-                Zustand.</p>
-            </div>
-          </div>
 
           <figure class="abbildung">
             <svg class="abb" viewBox="0 0 420 225" role="img" aria-label="Energieniveaus ohne und mit Störung: Ein einzelnes Niveau wird leicht verschoben, ein dreifach entartetes Niveau spaltet in drei Niveaus auf.">
@@ -185,6 +200,23 @@
               zu dem mehrere Zustände mit gleicher Energie gehören, kann in mehrere Niveaus aufspalten.</figcaption>
           </figure>
 
+          <p>Die wichtigste Regel ist überraschend einfach. In erster Näherung verschiebt sich die Energie eines Zustands um den
+            Mittelwert der Störung, gemittelt über die Aufenthaltswahrscheinlichkeit im ungestörten Zustand. Liegt die Störung dort, wo sich
+            das Teilchen selten aufhält, spürt es sie kaum. In der nächsten Näherung kommt hinzu, dass sich die Zustände ein wenig mischen.
+            Dabei stoßen sich benachbarte Energieniveaus ab: Das untere wird nach unten gedrückt, das obere nach oben.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ E_n^{(1)} = \langle n|\hat V|n\rangle $$
+              <p><strong>Energieverschiebung in erster Näherung.</strong> Die Störung $\hat V$
+                verschiebt die Energie des Zustands $|n\rangle$ um ihren Mittelwert in diesem
+                Zustand.</p>
+            </div>
+          </div>
+
+          <h2>Warum spaltet sich eine Linie auf?</h2>
+
           <p>Besonders sichtbar wird die Störung, wenn mehrere Zustände genau dieselbe Energie haben. Man nennt das Entartung. Eine Störung
             kann diese Zustände unterschiedlich behandeln und hebt die Gleichheit dann auf: Aus einer Spektrallinie werden mehrere. So spaltet ein
             Magnetfeld die Linien eines Atoms auf (Zeeman-Effekt), ein elektrisches Feld ebenso (Stark-Effekt).</p>
@@ -196,6 +228,8 @@
               Abstand der Linien ist proportional zur Feldstärke, und genau diesen Zusammenhang liefert die Störungstheorie. Bis heute
               kartieren Sonnenobservatorien so das Magnetfeld auf der ganzen Sonnenoberfläche.</p>
           </div>
+
+          <h2>Was passiert, wenn die Störung schwingt?</h2>
 
           <p>Störungen können auch zeitlich schwanken, zum Beispiel das schwingende elektrische Feld einer Lichtwelle. Dann kann das Atom
             von einem Zustand in einen anderen springen. Am wahrscheinlichsten ist das, wenn die Frequenz
@@ -222,19 +256,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Ein Teilchen sitzt in einem Zustand, in dem es sich fast nie in der Mitte seines Kastens aufhält. Genau in der Mitte bringst du eine kleine zusätzliche Erhebung an. Ändert sich seine Energie dadurch stark?</summary>
-              <p>Nein, kaum. In erster Näherung verschiebt sich die Energie um den Mittelwert der Störung, gewichtet mit der Aufenthaltswahrscheinlichkeit im ungestörten Zustand. Wo das Teilchen fast nie ist, trägt die Erhebung fast nichts zum Mittelwert bei. Ein anderer Zustand, der sich gerade in der Mitte gern aufhält, würde dagegen deutlich angehoben.</p>
-            </details>
-            <details class="frage">
-              <summary>Im Magnetfeld wird aus einer Spektrallinie eines Atoms ein Trio aus drei Linien. Hat das Magnetfeld im Atom neue Zustände erzeugt?</summary>
-              <p>Nein. Die Zustände gab es vorher schon, sie hatten nur genau dieselbe Energie (Entartung) und lieferten deshalb eine einzige Linie. Das Magnetfeld behandelt sie unterschiedlich und schiebt ihre Energien ein wenig auseinander. Erst dadurch werden sie als getrennte Linien sichtbar.</p>
-            </details>
-            <details class="frage">
-              <summary>Du beleuchtest Atome mit schwachem Licht, um sie in einen höheren Zustand zu heben. Spielt die Farbe des Lichts dabei eine Rolle, oder kommt es nur darauf an, wie lange du beleuchtest?</summary>
-              <p>Die Farbe, also die Frequenz, spielt die Hauptrolle. Am wahrscheinlichsten springt das Atom, wenn die Frequenz der schwingenden Störung genau zum Energieabstand der beiden Zustände passt (Resonanz). Liegt die Frequenz deutlich daneben, bleiben Sprünge bei schwachem Licht selten, auch wenn du lange wartest.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Teilchen sitzt in einem Zustand, in dem es sich fast nie in der Mitte seines Kastens aufhält. Genau in der Mitte bringst du eine kleine zusätzliche Erhebung an. Ändert sich seine Energie dadurch stark?</p>
+              <div class="wahl">
+                <button>Ja, jede Störung wirkt voll</button>
+                <button data-richtig>Nein, es spürt sie kaum</button>
+                <button>Ja, sie wird negativ</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>In erster Näherung verschiebt sich die Energie um den Mittelwert der Störung, gewichtet mit der Aufenthaltswahrscheinlichkeit im ungestörten Zustand. Wo das Teilchen fast nie ist, trägt die Erhebung fast nichts zum Mittelwert bei. Ein anderer Zustand, der sich gerade in der Mitte gern aufhält, würde dagegen deutlich angehoben.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Im Magnetfeld wird aus einer Spektrallinie eines Atoms ein Trio aus drei Linien. Hat das Magnetfeld im Atom neue Zustände erzeugt?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, es hat vorhandene nur getrennt</button>
+                <button>Ja, zwei zusätzliche</button>
+                <button>Ja, drei neue</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die Zustände gab es vorher schon, sie hatten nur genau dieselbe Energie (Entartung) und lieferten deshalb eine einzige Linie. Das Magnetfeld behandelt sie unterschiedlich und schiebt ihre Energien ein wenig auseinander. Erst dadurch werden sie als getrennte Linien sichtbar.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Du beleuchtest Atome mit schwachem Licht, um sie in einen höheren Zustand zu heben. Spielt die Farbe des Lichts dabei eine Rolle, oder kommt es nur darauf an, wie lange du beleuchtest?</p>
+              <div class="wahl">
+                <button>Nur die Dauer zählt</button>
+                <button>Beide sind gleich wichtig</button>
+                <button data-richtig>Vor allem die Farbe zählt</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Am wahrscheinlichsten springt das Atom, wenn die Frequenz der schwingenden Störung genau zum Energieabstand der beiden Zustände passt (Resonanz). Liegt die Frequenz deutlich daneben, bleiben Sprünge bei schwachem Licht selten, auch wenn du lange wartest.</p>
+            </div>
           </div>
         </section>
 
@@ -243,29 +292,41 @@
           <h2 id="ansatz">Der Ansatz: lösbarer Teil plus kleine Störung</h2>
           <p>Der Hamiltonoperator zerfalle in einen Teil $\hat H_0$, dessen Eigenwerte und Eigenzustände bekannt sind, und eine kleine,
             zeitunabhängige Störung $\hat V$:</p>
-          $$ \hat H = \hat H_0 + \lambda\hat V , \qquad \hat H_0|n\rangle = E_n^{(0)}|n\rangle , \qquad \langle m|n\rangle = \delta_{mn} . $$
+          $$ \begin{gathered} \hat H = \hat H_0 + \lambda\hat V , \qquad \hat H_0|n\rangle = E_n^{(0)}|n\rangle , \\ \langle m|n\rangle = \delta_{mn} . \end{gathered} $$
           <p>Der Parameter $\lambda$ dient nur der Buchführung. Er zählt, wie oft $\hat V$ in einem Term vorkommt, und wird am Ende gleich 1
             gesetzt. Gesucht sind die exakten Lösungen $\hat H|\psi_n\rangle = E_n|\psi_n\rangle$, die für $\lambda \to 0$ in $|n\rangle$ und
             $E_n^{(0)}$ übergehen. Weil die Störung klein ist, entwickelt man beide in Potenzen von $\lambda$:</p>
-          $$ E_n = E_n^{(0)} + \lambda E_n^{(1)} + \lambda^2 E_n^{(2)} + \dots , \qquad |\psi_n\rangle = |n\rangle + \lambda|\psi_n^{(1)}\rangle + \lambda^2|\psi_n^{(2)}\rangle + \dots $$
+          $$ \begin{gathered} E_n = E_n^{(0)} + \lambda E_n^{(1)} + \lambda^2 E_n^{(2)} + \dots , \\ |\psi_n\rangle = |n\rangle + \lambda|\psi_n^{(1)}\rangle + \lambda^2|\psi_n^{(2)}\rangle + \dots \end{gathered} $$
           <p>Einsetzen in die Schrödingergleichung und Ordnen nach Potenzen von $\lambda$ liefert eine Gleichung je Ordnung:</p>
           $$ \lambda^1: \quad \left(\hat H_0 - E_n^{(0)}\right)|\psi_n^{(1)}\rangle = \left(E_n^{(1)} - \hat V\right)|n\rangle , $$
-          $$ \lambda^2: \quad \left(\hat H_0 - E_n^{(0)}\right)|\psi_n^{(2)}\rangle = \left(E_n^{(1)} - \hat V\right)|\psi_n^{(1)}\rangle + E_n^{(2)}|n\rangle . $$
-          <p>Die Ordnung $\lambda^0$ ist die ungestörte Gleichung. Über die Normierung darf man frei verfügen. Bequem ist die
+          $$ \begin{gathered} \lambda^2: \\ \left(\hat H_0 - E_n^{(0)}\right)|\psi_n^{(2)}\rangle \\ = \left(E_n^{(1)} - \hat V\right)|\psi_n^{(1)}\rangle + E_n^{(2)}|n\rangle . \end{gathered} $$
+          <p data-symbole='{"k": "Ordnung der Korrektur"}'>Die Ordnung $\lambda^0$ ist die ungestörte Gleichung. Über die Normierung darf man frei verfügen. Bequem ist die
             Zwischennormierung $\langle n|\psi_n\rangle = 1$, also $\langle n|\psi_n^{(k)}\rangle = 0$ für alle $k \ge 1$: Die Korrekturen
             stehen senkrecht auf dem ungestörten Zustand.</p>
 
           <h2 id="nichtentartet">Nicht entartete Störungstheorie</h2>
-          <p>Zunächst sei das Niveau $E_n^{(0)}$ nicht entartet. Multipliziert man die Gleichung erster Ordnung von links mit $\langle n|$,
-            verschwindet die linke Seite, weil $\langle n|(\hat H_0 - E_n^{(0)}) = 0$ ist. Es bleibt</p>
-          $$ E_n^{(1)} = \langle n|\hat V|n\rangle \equiv V_{nn} . $$
-          <p>Die Energieverschiebung erster Ordnung ist der Erwartungswert der Störung im ungestörten Zustand. Projiziert man dieselbe Gleichung
-            auf $\langle m|$ mit $m \ne n$, folgt $(E_m^{(0)} - E_n^{(0)})\langle m|\psi_n^{(1)}\rangle = -V_{mn}$ und damit die
-            Zustandskorrektur</p>
-          $$ |\psi_n^{(1)}\rangle = \sum_{m \ne n} \frac{V_{mn}}{E_n^{(0)} - E_m^{(0)}}\,|m\rangle . $$
-          <p>Die Störung mischt also andere Zustände bei, und zwar umso stärker, je größer das Matrixelement $V_{mn}$ und je kleiner der
-            Energieabstand ist. Die Gleichung zweiter Ordnung, projiziert auf $\langle n|$, ergibt $E_n^{(2)} = \langle n|\hat V|\psi_n^{(1)}\rangle$.
-            Mit $V_{nm} = V_{mn}^*$ (denn $\hat V$ ist hermitesch) folgt:</p>
+          <p>Zunächst sei das Niveau $E_n^{(0)}$ nicht entartet.</p>
+
+          <ol class="herleitung">
+            <li>
+              <p>Multipliziert man die Gleichung erster Ordnung von links mit $\langle n|$,
+                verschwindet die linke Seite, weil $\langle n|(\hat H_0 - E_n^{(0)}) = 0$ ist. Es bleibt</p>
+              $$ E_n^{(1)} = \langle n|\hat V|n\rangle \equiv V_{nn} . $$
+              <p>Die Energieverschiebung erster Ordnung ist der Erwartungswert der Störung im ungestörten Zustand.</p>
+            </li>
+            <li>
+              <p>Projiziert man dieselbe Gleichung
+                auf $\langle m|$ mit $m \ne n$, folgt $(E_m^{(0)} - E_n^{(0)})\langle m|\psi_n^{(1)}\rangle = -V_{mn}$ und damit die
+                Zustandskorrektur</p>
+              $$ |\psi_n^{(1)}\rangle = \sum_{m \ne n} \frac{V_{mn}}{E_n^{(0)} - E_m^{(0)}}\,|m\rangle . $$
+              <p>Die Störung mischt also andere Zustände bei, und zwar umso stärker, je größer das Matrixelement $V_{mn}$ und je kleiner der
+                Energieabstand ist.</p>
+            </li>
+            <li>
+              <p>Die Gleichung zweiter Ordnung, projiziert auf $\langle n|$, ergibt $E_n^{(2)} = \langle n|\hat V|\psi_n^{(1)}\rangle$.
+                Mit $V_{nm} = V_{mn}^*$ (denn $\hat V$ ist hermitesch) folgt:</p>
+            </li>
+          </ol>
 
           <div class="merkkasten">
             <span class="titel">Merke: Energiekorrekturen ohne Entartung</span>
@@ -286,7 +347,7 @@
           $$ E_\pm = \frac{\varepsilon}{2} \pm \sqrt{\frac{\varepsilon^2}{4} + |V_{12}|^2} . $$
           <p>Entwickelt man die Wurzel für kleine $|V_{12}|$, erhält man für das untere Niveau
             $E_- = -|V_{12}|^2/\varepsilon + |V_{12}|^4/\varepsilon^3 - \dots$ Der erste Term ist genau das Ergebnis zweiter Ordnung. Die Reihe
-            der Wurzel konvergiert aber nur für $|V_{12}| \lt \varepsilon/2$. Bei deutlich größerer Kopplung werden die höheren Ordnungen immer
+            der Wurzel konvergiert aber nur für $|V_{12}| \le \varepsilon/2$. Bei deutlich größerer Kopplung werden die höheren Ordnungen immer
             schlechter statt besser (Abb. 2). Die Faustregel $|V_{mn}| \ll |E_n^{(0)} - E_m^{(0)}|$ ist also keine Formsache.</p>
 
           <figure class="abbildung">
@@ -316,7 +377,7 @@
 <text x="203.0" y="100.1" class="klein blau" text-anchor="end">2. Ordnung</text>
 <text x="329.6" y="70.1" class="klein kupfer" text-anchor="end">4. Ordnung</text>
 </svg>
-            <figcaption>Abb. 2: Unteres Niveau des Zwei-Niveau-Systems in Einheiten des Abstands $\varepsilon$, exakt (schwarz) und als
+            <figcaption>Abb. 2: Unteres Niveau des Zwei-Niveau-Systems in Einheiten des Abstands $\varepsilon$, exakt (mittlere Kurve) und als
               Störungsreihe bis zur zweiten (blau) und vierten Ordnung (rot). Für kleine Kopplung liegen alle Kurven aufeinander. Jenseits
               von $|V_{12}| = \varepsilon/2$ (gestrichelt) divergiert die Reihe.</figcaption>
           </figure>
@@ -356,15 +417,17 @@
             Niveaus verschwindet der Nenner. Der Grund liegt tiefer: Jede Linearkombination der $|n,j\rangle$ ist ebenfalls Eigenzustand von
             $\hat H_0$. Welche Kombination für $\lambda \to 0$ aus den exakten Zuständen hervorgeht, legt erst die Störung fest. Man setzt deshalb</p>
           $$ |\psi^{(0)}\rangle = \sum_{j=1}^{D} c_j\,|n,j\rangle $$
+          <div data-symbole='{"i": "Index der entarteten Zustände"}'>
           <p>an und projiziert die Gleichung erster Ordnung auf $\langle n,i|$. Die linke Seite fällt wieder weg, und es bleibt ein lineares
             Gleichungssystem für die Koeffizienten:</p>
           $$ \sum_{j=1}^{D} V_{ij}\,c_j = E^{(1)} c_i , \qquad V_{ij} = \langle n,i|\hat V|n,j\rangle . $$
+          </div>
 
           <div class="merkkasten">
             <span class="titel">Merke: Störung eines entarteten Niveaus</span>
             <p>Man diagonalisiert die $D\times D$-Matrix der Störung im entarteten Unterraum. Ihre Eigenwerte sind die Verschiebungen erster Ordnung,
               ihre Eigenvektoren die „richtigen“ Zustände nullter Ordnung:</p>
-            $$ \det\left(V_{ij} - E^{(1)}\delta_{ij}\right) = 0 \qquad \text{(Säkulargleichung)} . $$
+            $$ \begin{gathered} \det\left(V_{ij} - E^{(1)}\delta_{ij}\right) = 0 \\ \text{(Säkulargleichung)} \end{gathered} $$
           </div>
 
           <p>Sind die Eigenwerte verschieden, ist die Entartung vollständig aufgehoben. Fallen einige zusammen, bleibt eine Restentartung, die
@@ -381,11 +444,11 @@
           <p><strong>Zeeman-Effekt.</strong> Die Bahnbewegung des Elektrons (Ladung $-e$) erzeugt das magnetische Moment
             $\hat{\vec\mu} = -\frac{e}{2m_e}\hat{\vec L}$. Mit der minimalen Kopplung $\hat{\vec p} \to \hat{\vec p} + e\hat{\vec A}$ und
             $\vec A = \frac12\vec B\times\vec r$ entsteht in erster Ordnung in $B$ die Störung</p>
-          $$ \hat V = -\hat{\vec\mu}\cdot\vec B = \frac{\mu_\mathrm{B}}{\hbar}\,B\,\hat L_z , \qquad \mu_\mathrm{B} = \frac{e\hbar}{2m_e} = 5{,}788 \cdot 10^{-5}\,\mathrm{eV/T} , $$
+          $$ \begin{gathered} \hat V = -\hat{\vec\mu}\cdot\vec B = \frac{\mu_\mathrm{B}}{\hbar}\,B\,\hat L_z , \\ \mu_\mathrm{B} = \frac{e\hbar}{2m_e} = 5{,}788 \cdot 10^{-5}\,\mathrm{eV/T} , \end{gathered} $$
           <p>für $\vec B = B\,\hat e_z$. Der Operator $\hat L_z$ ist in der Basis $|n\ell m\rangle$ bereits diagonal, die Säkulargleichung ist also
             sofort gelöst:</p>
           $$ E^{(1)}_{n\ell m} = \mu_\mathrm{B}\,B\,m , \qquad m = -\ell, \dots, \ell . $$
-          <p>Jedes Niveau spaltet in $2\ell + 1$ äquidistante Linien mit dem Abstand $\mu_\mathrm{B}B$ auf. Die Entartung in $\ell$ bleibt bestehen.
+          <p>Die Zustände zu festem $n$ und $\ell$ spalten in $2\ell + 1$ äquidistante Niveaus mit dem Abstand $\mu_\mathrm{B}B$ auf. Die Entartung in $\ell$ bleibt bestehen.
             Weil die Störung hier exakt diagonal ist, verschwinden alle höheren Ordnungen, solange man den Term mit $A^2$ und den Spin weglässt.
             Mit Spin entsteht der kompliziertere anomale Zeeman-Effekt, der den Spin-g-Faktor $g_s \approx 2$ braucht (siehe
             <a href="drehimpuls-qm.html">Drehimpuls und Spin</a> und <a href="../atomphysik/zeeman.html#anomaler-zeeman">Atome im Magnetfeld</a>).</p>
@@ -429,7 +492,7 @@
           <p>Ein zweites Näherungsverfahren braucht keine kleine Störung, sondern nur eine gute Vermutung für die Form des Grundzustands. Für jeden
             Zustand $|\psi\rangle$ definiert man das Energiefunktional</p>
           $$ E[\psi] = \frac{\langle\psi|\hat H|\psi\rangle}{\langle\psi|\psi\rangle} . $$
-          <p>Entwickelt man $|\psi\rangle = \sum_n c_n|\psi_n\rangle$ nach den exakten Eigenzuständen von $\hat H$ mit $E_0 \le E_1 \le \dots$,
+          <p data-symbole='{"E_1": "exakte Energie des ersten angeregten Zustands"}'>Entwickelt man $|\psi\rangle = \sum_n c_n|\psi_n\rangle$ nach den exakten Eigenzuständen von $\hat H$ mit $E_0 \le E_1 \le \dots$,
             dann ist</p>
           $$ E[\psi] = \frac{\sum_n |c_n|^2 E_n}{\sum_n |c_n|^2} \ge \frac{\sum_n |c_n|^2 E_0}{\sum_n |c_n|^2} = E_0 . $$
 
@@ -440,7 +503,7 @@
               $\hat H$ ist.</p>
           </div>
 
-          <p>Das Rezept lautet: Man wählt eine Familie von Versuchsfunktionen mit Parametern, etwa $\psi(r) = N\mathrm{e}^{-r/a}$ für das
+          <p data-symbole='{"c_i": "Koeffizient des i-ten Basiszustands", "i": "Nummer des Basiszustands"}'>Das Rezept lautet: Man wählt eine Familie von Versuchsfunktionen mit Parametern, etwa $\psi(r) = N\mathrm{e}^{-r/a}$ für das
             Wasserstoffatom, berechnet $E(a)$ und sucht das Minimum (<a href="../analysis/extrema.html#rayleigh">Eigenwerte als Extrema</a>). Das Ergebnis ist eine obere Schranke für $E_0$. Liegt die exakte Lösung in der
             Familie, wie hier bei $a = a_0$, erhält man sie exakt. Ein Fehler erster Ordnung in der Wellenfunktion verursacht nur einen Fehler zweiter
             Ordnung in der Energie, deshalb sind Variationsenergien oft erstaunlich genau. Ein Sonderfall ist der lineare Ansatz
@@ -451,14 +514,14 @@
           <p>Hängt die Störung von der Zeit ab, $\hat H(t) = \hat H_0 + \hat V(t)$, gibt es keine stationären Zustände mehr. Die Frage lautet jetzt:
             Mit welcher Wahrscheinlichkeit findet man das System, das zur Zeit $t = 0$ im Zustand $|i\rangle$ war, später im Zustand $|f\rangle$?
             Man entwickelt nach den ungestörten Zuständen und spaltet die bekannte Phase ab:</p>
-          $$ |\psi(t)\rangle = \sum_n c_n(t)\,\mathrm{e}^{-\mathrm{i}E_n t/\hbar}|n\rangle \quad\Rightarrow\quad \mathrm{i}\hbar\,\dot c_m = \sum_n V_{mn}(t)\,\mathrm{e}^{\mathrm{i}\omega_{mn}t}\,c_n , \qquad \omega_{mn} = \frac{E_m - E_n}{\hbar} . $$
+          $$ \begin{gathered} |\psi(t)\rangle = \sum_n c_n(t)\,\mathrm{e}^{-\mathrm{i}E_n t/\hbar}|n\rangle \\ \Rightarrow\quad \mathrm{i}\hbar\,\dot c_m = \sum_n V_{mn}(t)\,\mathrm{e}^{\mathrm{i}\omega_{mn}t}\,c_n , \\ \omega_{mn} = \frac{E_m - E_n}{\hbar} . \end{gathered} $$
           <p>Das ist die Schrödingergleichung im Wechselwirkungsbild: Die freie Zeitentwicklung steckt schon in den Exponentialfaktoren, die
             Koeffizienten ändern sich nur durch die Störung. Integriert man formal und setzt die Lösung immer wieder ein, entsteht die Dyson-Reihe.
             In niedrigster Ordnung ersetzt man rechts $c_n$ durch den Anfangswert $\delta_{ni}$:</p>
 
           <div class="merkkasten">
             <span class="titel">Merke: Übergangsamplitude erster Ordnung</span>
-            $$ c_f^{(1)}(t) = -\frac{\mathrm{i}}{\hbar}\int_0^t V_{fi}(t')\,\mathrm{e}^{\mathrm{i}\omega_{fi}t'}\,\mathrm{d}t' , \qquad P_{i\to f}(t) = |c_f^{(1)}(t)|^2 \quad (f \ne i) . $$
+            $$ \begin{gathered} c_f^{(1)}(t) = -\frac{\mathrm{i}}{\hbar}\int_0^t V_{fi}(t')\,\mathrm{e}^{\mathrm{i}\omega_{fi}t'}\,\mathrm{d}t' , \\ P_{i\to f}(t) = |c_f^{(1)}(t)|^2 \quad (f \ne i) . \end{gathered} $$
             <p>Gültig, solange $P_{i\to f} \ll 1$ bleibt.</p>
           </div>
 
@@ -504,12 +567,12 @@
 
           <div class="merkkasten">
             <span class="titel">Merke: Fermis Goldene Regel</span>
-            $$ \Gamma_{i\to f} = \frac{2\pi}{\hbar}\,|\langle f|\hat F|i\rangle|^2\,\delta(E_f - E_i - \hbar\omega) \quad\Rightarrow\quad \Gamma_i = \frac{2\pi}{\hbar}\,|F_{fi}|^2\,\rho(E_i + \hbar\omega) . $$
+            $$ \begin{gathered} \Gamma_{i\to f} = \frac{2\pi}{\hbar}\,|\langle f|\hat F|i\rangle|^2\,\delta(E_f - E_i - \hbar\omega) \\ \Rightarrow\quad \Gamma_i = \frac{2\pi}{\hbar}\,|F_{fi}|^2\,\rho(E_i + \hbar\omega) . \end{gathered} $$
             <p>Die Rate ist das Quadrat des Matrixelements mal der Dichte der passenden Endzustände. Für eine konstante Störung gilt dasselbe mit
               $\omega = 0$ und $\hat F \to \hat V$.</p>
           </div>
 
-          <p>Die Deltafunktion drückt die Energieerhaltung aus und ergibt nur unter dem Integral über ein Kontinuum einen Sinn. Für ein freies
+          <p data-symbole='{"V": "Volumen", "m": "Masse des Teilchens"}'>Die Deltafunktion drückt die Energieerhaltung aus und ergibt nur unter dem Integral über ein Kontinuum einen Sinn. Für ein freies
             Teilchen ohne Spin im Volumen $V$ ist $\rho(E) = \frac{V}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt E$. Gültig ist die Goldene Regel
             in einem Zeitfenster: lang genug, dass die Resonanz schmaler ist als die Struktur von $\rho$ und $F_{fi}$, kurz genug, dass der
             Anfangszustand kaum entleert ist. Innerhalb dieser Grenzen erklärt sie eine große Zahl von Prozessen: <a href="../atomphysik/auswahlregeln.html#dipolmatrixelement">spontane Emission von Licht</a>,
@@ -531,28 +594,28 @@
             <ol class="schritte">
               <li>
                 <p><strong>Ungestörte Energien:</strong></p>
-                $$ E_1^{(0)} = 0{,}0381\,\mathrm{eV\,nm^2}\cdot\frac{\pi^2}{(1{,}0\,\mathrm{nm})^2} = 0{,}3760\,\mathrm{eV} , \qquad E_n^{(0)} = n^2 E_1^{(0)} . $$
+                $$ \begin{gathered} \begin{aligned} E_1^{(0)} &= 0{,}0381\,\mathrm{eV\,nm^2}\cdot\frac{\pi^2}{(1{,}0\,\mathrm{nm})^2} \\ &= 0{,}3760\,\mathrm{eV} , \end{aligned} \\ E_n^{(0)} = n^2 E_1^{(0)} . \end{gathered} $$
               </li>
               <li>
                 <p><strong>Erste Ordnung:</strong> Jede Aufenthaltsdichte $|\varphi_n|^2$ ist symmetrisch zur Kastenmitte, die Hälfte der
                   Wahrscheinlichkeit liegt also links:</p>
-                $$ E_n^{(1)} = \int_0^{L/2} V_0\,|\varphi_n(x)|^2\,\mathrm{d}x = \frac{V_0}{2} = 0{,}0250\,\mathrm{eV} \quad\text{für jedes } n . $$
+                $$ \begin{gathered} \begin{aligned} E_n^{(1)} &= \int_0^{L/2} V_0\,|\varphi_n(x)|^2\,\mathrm{d}x = \frac{V_0}{2} \\ &= 0{,}0250\,\mathrm{eV} \end{aligned} \\ \text{für jedes } n . \end{gathered} $$
               </li>
               <li>
                 <p><strong>Matrixelemente für die zweite Ordnung:</strong> Mit $\sin\alpha\sin\beta = \frac12[\cos(\alpha - \beta) - \cos(\alpha + \beta)]$
                   folgt für $m \ne 1$</p>
-                $$ V_{m1} = \frac{2V_0}{L}\int_0^{L/2}\sin\frac{m\pi x}{L}\,\sin\frac{\pi x}{L}\,\mathrm{d}x = \frac{V_0}{\pi}\left[\frac{\sin\frac{(m-1)\pi}{2}}{m-1} - \frac{\sin\frac{(m+1)\pi}{2}}{m+1}\right] . $$
+                $$ \begin{aligned} V_{m1} &= \frac{2V_0}{L}\int_0^{L/2}\sin\frac{m\pi x}{L}\,\sin\frac{\pi x}{L}\,\mathrm{d}x \\ &= \frac{V_0}{\pi}\left[\frac{\sin\frac{(m-1)\pi}{2}}{m-1} - \frac{\sin\frac{(m+1)\pi}{2}}{m+1}\right] . \end{aligned} $$
                 <p>Für ungerades $m$ verschwinden beide Sinus. Für gerades $m$ bleibt etwas übrig, die ersten Werte sind</p>
-                $$ V_{21} = \frac{4V_0}{3\pi} = 0{,}02122\,\mathrm{eV} , \qquad V_{41} = -\frac{8V_0}{15\pi} = -0{,}00849\,\mathrm{eV} . $$
+                $$ \begin{gathered} V_{21} = \frac{4V_0}{3\pi} = 0{,}02122\,\mathrm{eV} , \\ V_{41} = -\frac{8V_0}{15\pi} = -0{,}00849\,\mathrm{eV} . \end{gathered} $$
               </li>
               <li>
                 <p><strong>Zweite Ordnung:</strong></p>
-                $$ E_1^{(2)} = \sum_{m\ne1}\frac{|V_{m1}|^2}{E_1^{(0)} - E_m^{(0)}} = -\frac{(0{,}02122\,\mathrm{eV})^2}{1{,}128\,\mathrm{eV}} - \frac{(0{,}00849\,\mathrm{eV})^2}{5{,}640\,\mathrm{eV}} - \dots = -3{,}99\cdot10^{-4}\,\mathrm{eV} - 1{,}3\cdot10^{-5}\,\mathrm{eV} - \dots $$
+                $$ \begin{aligned} E_1^{(2)} &= \sum_{m\ne1}\frac{|V_{m1}|^2}{E_1^{(0)} - E_m^{(0)}} \\ &= -\frac{(0{,}02122\,\mathrm{eV})^2}{1{,}128\,\mathrm{eV}} \\ &\quad - \frac{(0{,}00849\,\mathrm{eV})^2}{5{,}640\,\mathrm{eV}} - \dots \\ &= -3{,}99\cdot10^{-4}\,\mathrm{eV} \\ &\quad - 1{,}3\cdot10^{-5}\,\mathrm{eV} - \dots \end{aligned} $$
                 <p>Mit allen geraden $m$ (numerisch summiert) ergibt sich $E_1^{(2)} = -4{,}16\cdot10^{-4}\,\mathrm{eV}$.</p>
               </li>
               <li>
                 <p><strong>Ergebnis und Vergleich:</strong></p>
-                $$ E_1 \approx 0{,}3760\,\mathrm{eV} + 0{,}0250\,\mathrm{eV} - 0{,}0004\,\mathrm{eV} = 0{,}4006\,\mathrm{eV} . $$
+                $$ \begin{aligned} E_1 &\approx (0{,}3760 + 0{,}0250 - 0{,}0004)\,\mathrm{eV} \\ &= 0{,}4006\,\mathrm{eV} . \end{aligned} $$
                 <p>Eine numerische Diagonalisierung mit 80 Kastenzuständen liefert ebenfalls $0{,}4006\,\mathrm{eV}$ (Abweichung unter $10^{-6}\,\mathrm{eV}$).</p>
               </li>
               <li>
@@ -585,14 +648,14 @@
               <li>
                 <p><strong>Diagonalisieren:</strong> Die Matrix $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ hat die Eigenwerte $\pm1$ mit den
                   Eigenvektoren $(1, \pm1)/\sqrt2$. Also</p>
-                $$ E^{(1)} = -3e\mathcal{E}a_0 \ \text{für}\ \tfrac{1}{\sqrt2}\left(|2s\rangle + |2p_0\rangle\right) , \qquad E^{(1)} = +3e\mathcal{E}a_0 \ \text{für}\ \tfrac{1}{\sqrt2}\left(|2s\rangle - |2p_0\rangle\right) , $$
+                $$ \begin{gathered} E^{(1)} = -3e\mathcal{E}a_0 \ \text{für}\ \tfrac{1}{\sqrt2}\left(|2s\rangle + |2p_0\rangle\right) , \\ E^{(1)} = +3e\mathcal{E}a_0 \ \text{für}\ \tfrac{1}{\sqrt2}\left(|2s\rangle - |2p_0\rangle\right) , \end{gathered} $$
                 <p>und $E^{(1)} = 0$ für $|2p_{+1}\rangle$ und $|2p_{-1}\rangle$.</p>
               </li>
               <li>
                 <p><strong>Zahlen:</strong></p>
-                $$ 3e\mathcal{E}a_0 = 3\cdot e\cdot1{,}0\cdot10^7\,\mathrm{V/m}\cdot5{,}29\cdot10^{-11}\,\mathrm{m} = 1{,}59\cdot10^{-3}\,\mathrm{eV} . $$
+                $$ \begin{aligned} 3e\mathcal{E}a_0 &= 3\cdot e\cdot1{,}0\cdot10^7\,\mathrm{V/m} \\ &\quad \cdot5{,}29\cdot10^{-11}\,\mathrm{m} \\ &= 1{,}59\cdot10^{-3}\,\mathrm{eV} . \end{aligned} $$
                 <p>Die äußeren Komponenten liegen $6e\mathcal{E}a_0 = 3{,}18\cdot10^{-3}\,\mathrm{eV}$ auseinander, das entspricht</p>
-                $$ \nu = \frac{3{,}18\cdot10^{-3}\,\mathrm{eV}}{4{,}136\cdot10^{-15}\,\mathrm{eV\,s}} = 7{,}7\cdot10^{11}\,\mathrm{Hz} = 770\,\mathrm{GHz} . $$
+                $$ \begin{aligned} \nu &= \frac{3{,}18\cdot10^{-3}\,\mathrm{eV}}{4{,}136\cdot10^{-15}\,\mathrm{eV\,s}} = 7{,}7\cdot10^{11}\,\mathrm{Hz} \\ &= 770\,\mathrm{GHz} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Einheitencheck:</strong> $[e\mathcal{E}a_0] = \mathrm{C}\cdot\mathrm{V/m}\cdot\mathrm{m} = \mathrm{C\,V} = \mathrm{J}$; mit $e$ herausgekürzt direkt $\mathrm{eV}$.</p>
@@ -604,7 +667,7 @@
               kleiner und darf hier vernachlässigt werden. Bei schwachen Feldern wäre es umgekehrt.</p>
           </div>
 
-          <div class="beispiel">
+          <div class="beispiel" data-symbole='{"μ": "Vorsilbe Mikro, ein Millionstel"}'>
             <h3>Beispiel 3: Ein gefangenes Ion bekommt einen Stoß</h3>
             <p>Ein $^{40}\mathrm{Ca}^+$-Ion ($m = 6{,}64\cdot10^{-26}\,\mathrm{kg}$) schwingt in einer Ionenfalle als harmonischer Oszillator mit
               $\omega = 2\pi\cdot1{,}0\,\mathrm{MHz}$ und ist im Grundzustand $|0\rangle$. Ein elektrischer Puls
@@ -616,13 +679,13 @@
               <li>
                 <p><strong>Matrixelement:</strong> Der Ortsoperator verbindet beim Oszillator nur Nachbarzustände,
                   $\langle 1|\hat x|0\rangle = b/\sqrt2$ mit der Oszillatorlänge</p>
-                $$ b = \sqrt{\frac{\hbar}{m\omega}} = \sqrt{\frac{1{,}055\cdot10^{-34}\,\mathrm{J\,s}}{6{,}64\cdot10^{-26}\,\mathrm{kg}\cdot6{,}28\cdot10^{6}\,\mathrm{s^{-1}}}} = 1{,}59\cdot10^{-8}\,\mathrm{m} . $$
+                $$ \begin{aligned} b &= \sqrt{\frac{\hbar}{m\omega}} \\ &= \sqrt{\frac{1{,}055\cdot10^{-34}\,\mathrm{J\,s}}{6{,}64\cdot10^{-26}\,\mathrm{kg}\cdot6{,}28\cdot10^{6}\,\mathrm{s^{-1}}}} \\ &= 1{,}59\cdot10^{-8}\,\mathrm{m} . \end{aligned} $$
                 <p>Übergänge nach $|2\rangle, |3\rangle, \dots$ gibt es in erster Ordnung nicht.</p>
               </li>
               <li>
                 <p><strong>Amplitude erster Ordnung:</strong> Der Puls ist um $t = 0$ zentriert, also integrieren wir von $-\infty$ bis $\infty$.
                   Mit $\omega_{10} = \omega$ und $\int_{-\infty}^{\infty}\mathrm{e}^{-t^2/\tau^2}\mathrm{e}^{\mathrm{i}\omega t}\,\mathrm{d}t = \sqrt\pi\,\tau\,\mathrm{e}^{-\omega^2\tau^2/4}$:</p>
-                $$ c_1 = -\frac{\mathrm{i}}{\hbar}\int_{-\infty}^{\infty}\left(-e\mathcal{E}_0\mathrm{e}^{-t^2/\tau^2}\right)\frac{b}{\sqrt2}\,\mathrm{e}^{\mathrm{i}\omega t}\,\mathrm{d}t = \mathrm{i}\,\frac{e\mathcal{E}_0 b}{\sqrt2\,\hbar}\,\sqrt\pi\,\tau\,\mathrm{e}^{-\omega^2\tau^2/4} . $$
+                $$ \begin{aligned} c_1 &= -\frac{\mathrm{i}}{\hbar}\int_{-\infty}^{\infty}\left(-e\mathcal{E}_0\mathrm{e}^{-t^2/\tau^2}\right)\frac{b}{\sqrt2}\,\mathrm{e}^{\mathrm{i}\omega t}\,\mathrm{d}t \\ &= \mathrm{i}\,\frac{e\mathcal{E}_0 b}{\sqrt2\,\hbar}\,\sqrt\pi\,\tau\,\mathrm{e}^{-\omega^2\tau^2/4} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Wahrscheinlichkeit allgemein:</strong> Mit $b^2 = \hbar/(m\omega)$:</p>
@@ -630,8 +693,8 @@
               </li>
               <li>
                 <p><strong>Kurzer Puls, $\tau = 0{,}10\,\mu\mathrm{s}$:</strong> $\omega\tau = 0{,}628$, Vorfaktor</p>
-                $$ \frac{\pi\,(1{,}602\cdot10^{-19}\,\mathrm{C}\cdot0{,}050\,\mathrm{V/m})^2\,(1{,}0\cdot10^{-7}\,\mathrm{s})^2}{2\cdot6{,}64\cdot10^{-26}\,\mathrm{kg}\cdot1{,}055\cdot10^{-34}\,\mathrm{J\,s}\cdot6{,}28\cdot10^{6}\,\mathrm{s^{-1}}} = 0{,}0229 , $$
-                $$ P_{0\to1} = 0{,}0229\cdot\mathrm{e}^{-0{,}197} = 0{,}0229\cdot0{,}821 = 0{,}019 . $$
+                $$ \begin{aligned} \frac{\pi\,e^2\mathcal{E}_0^2\,\tau^2}{2m\hbar\omega} &= \pi\cdot\frac{(1{,}602\cdot10^{-19}\,\mathrm{C})^2}{2\cdot6{,}64\cdot10^{-26}\,\mathrm{kg}} \\ &\quad \cdot\frac{(0{,}050\,\mathrm{V/m})^2}{1{,}055\cdot10^{-34}\,\mathrm{J\,s}} \\ &\quad \cdot\frac{(1{,}0\cdot10^{-7}\,\mathrm{s})^2}{6{,}28\cdot10^{6}\,\mathrm{s^{-1}}} \\ &= 0{,}0229 , \end{aligned} $$
+                $$ \begin{aligned} P_{0\to1} &= 0{,}0229\cdot\mathrm{e}^{-0{,}197} = 0{,}0229\cdot0{,}821 \\ &= 0{,}019 . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Langer Puls, $\tau = 0{,}50\,\mu\mathrm{s}$:</strong> $\omega\tau = 3{,}14$. Der Vorfaktor wächst mit $\tau^2$ auf $0{,}573$,
@@ -655,7 +718,7 @@
             $h = 4{,}136\cdot10^{-15}\,\mathrm{eV\,s}$, $\mu_\mathrm{B} = 5{,}788\cdot10^{-5}\,\mathrm{eV/T}$, $\mathrm{Ry} = 13{,}606\,\mathrm{eV}$,
             $a_0 = 5{,}29\cdot10^{-11}\,\mathrm{m}$. Für den Oszillator gilt $\hat x = \frac{b}{\sqrt2}(\hat a + \hat a^\dagger)$ mit $b = \sqrt{\hbar/(m\omega)}$.</p>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"δ": "δk: kleine Erhöhung der Federkonstante k"}'>
             <h3>Aufgabe 1: Eine etwas härtere Feder
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
@@ -665,6 +728,10 @@
               <li>Berechne die Energiekorrektur erster Ordnung für den Zustand $|n\rangle$. Benutze $\langle n|\hat x^2|n\rangle = b^2(n + \frac12)$.</li>
               <li>Vergleiche mit dem exakten Ergebnis für $\delta k/k = 0{,}02$.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>exakte Änderung <span class="eingabe"><input data-wert="0.99505" data-einheit="%" data-toleranz="0.004"> <span class="einheit">%</span></span></label>
+              <label>erste Ordnung <span class="eingabe"><input data-wert="1" data-einheit="%" data-toleranz="0.004"> <span class="einheit">%</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) setze die Störung in $E_n^{(1)} = \langle n|\hat V|n\rangle$ ein und schreibe $b^2$ mit $k = m\omega^2$ so um, dass $\hbar\omega$ auftaucht. Für (b): Der Oszillator mit $k + \delta k$ ist wieder harmonisch. Vergleiche seine neue Frequenz mit der alten.</p>
@@ -672,17 +739,17 @@
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <p><strong>Teil a:</strong></p>
-              $$ E_n^{(1)} = \frac{\delta k}{2}\,b^2\left(n + \tfrac12\right) = \frac{\delta k}{2}\,\frac{\hbar}{m\omega}\left(n + \tfrac12\right) = \frac{\delta k}{2k}\,\hbar\omega\left(n + \tfrac12\right) , $$
+              $$ \begin{aligned} E_n^{(1)} &= \frac{\delta k}{2}\,b^2\left(n + \tfrac12\right) = \frac{\delta k}{2}\,\frac{\hbar}{m\omega}\left(n + \tfrac12\right) \\ &= \frac{\delta k}{2k}\,\hbar\omega\left(n + \tfrac12\right) , \end{aligned} $$
               <p>wobei im letzten Schritt $m\omega = k/\omega$ benutzt wurde. Alle Niveaus verschieben sich um denselben Bruchteil $\delta k/(2k)$.</p>
               <p><strong>Teil b:</strong> Exakt ist der neue Oszillator wieder harmonisch, mit $\omega' = \sqrt{(k + \delta k)/m} = \omega\sqrt{1 + \delta k/k}$.
                 Die relative Änderung aller Energien ist also</p>
-              $$ \sqrt{1{,}02} - 1 = 0{,}00995 = 0{,}995\,\% , \qquad \text{erste Ordnung: } \frac{0{,}02}{2} = 1{,}000\,\% . $$
+              $$ \begin{gathered} \sqrt{1{,}02} - 1 = 0{,}00995 = 0{,}995\,\% , \\ \text{erste Ordnung: } \frac{0{,}02}{2} = 1{,}000\,\% . \end{gathered} $$
               <p>Der Unterschied ist der Term zweiter Ordnung der Wurzelentwicklung, $-\frac18(\delta k/k)^2 = -5\cdot10^{-5}$. Er hat das
                 vorhergesagte negative Vorzeichen.</p>
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"λ": "Wellenlänge", "E_0": "ΔE₀: Photonenenergie ohne Magnetfeld"}'>
             <h3>Aufgabe 2: Die rote Cadmiumlinie im Magnetfeld
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
@@ -692,6 +759,14 @@
               <li>In wie viele Niveaus spalten die beiden Zustände in einem Magnetfeld auf? Wie viele verschiedene Linien sieht man?</li>
               <li>Berechne für $B = 1{,}0\,\mathrm{T}$ den Energie- und Frequenzabstand benachbarter Linien und den Wellenlängenabstand.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Niveaus oben <span class="eingabe"><input data-wert="5"> <span class="einheit"></span></span></label>
+              <label>Niveaus unten <span class="eingabe"><input data-wert="3"> <span class="einheit"></span></span></label>
+              <label>Zahl der Linien <span class="eingabe"><input data-wert="3"> <span class="einheit"></span></span></label>
+              <label>Energieabstand <span class="eingabe"><input data-wert="5.788e+05" data-einheit="· 10⁻⁵ eV"> <span class="einheit">· 10⁻⁵ eV</span></span></label>
+              <label>Frequenzabstand <span class="eingabe"><input data-wert="13.994" data-einheit="GHz"> <span class="einheit">GHz</span></span></label>
+              <label>Wellenlängenabstand <span class="eingabe"><input data-wert="0.019334" data-einheit="nm" data-toleranz="0.03"> <span class="einheit">nm</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Ein Zustand mit Drehimpuls $\ell$ hat $2\ell + 1$ Werte von $m$, und jeder wird im Feld um $m\,\mu_\mathrm{B}B$ verschoben. Schreibe die Photonenenergie als Funktion von $\Delta m$ und prüfe, ob die Niveauabstände oben und unten gleich sind. Für (b): Leite $\nu = c/\lambda$ ab, um von der Frequenzänderung auf die Wellenlängenänderung zu kommen.</p>
@@ -702,10 +777,10 @@
                 gleich $\mu_\mathrm{B}B$ ist, hängt die Photonenenergie nur von $\Delta m$ ab:
                 $\Delta E_\text{Photon} = \Delta E_0 + \mu_\mathrm{B}B\,\Delta m$. Mit $\Delta m = -1, 0, +1$ sieht man genau 3 Linien (Lorentz-Triplett).</p>
               <p><strong>Teil b:</strong></p>
-              $$ \Delta E = \mu_\mathrm{B}B = 5{,}788\cdot10^{-5}\,\mathrm{eV/T}\cdot1{,}0\,\mathrm{T} = 5{,}79\cdot10^{-5}\,\mathrm{eV} , $$
-              $$ \Delta\nu = \frac{\Delta E}{h} = \frac{5{,}79\cdot10^{-5}\,\mathrm{eV}}{4{,}136\cdot10^{-15}\,\mathrm{eV\,s}} = 1{,}40\cdot10^{10}\,\mathrm{Hz} = 14\,\mathrm{GHz} . $$
+              $$ \begin{aligned} \Delta E &= \mu_\mathrm{B}B = 5{,}788\cdot10^{-5}\,\mathrm{eV/T}\cdot1{,}0\,\mathrm{T} \\ &= 5{,}79\cdot10^{-5}\,\mathrm{eV} , \end{aligned} $$
+              $$ \begin{aligned} \Delta\nu &= \frac{\Delta E}{h} = \frac{5{,}79\cdot10^{-5}\,\mathrm{eV}}{4{,}136\cdot10^{-15}\,\mathrm{eV\,s}} \\ &= 1{,}40\cdot10^{10}\,\mathrm{Hz} = 14\,\mathrm{GHz} . \end{aligned} $$
               <p>Aus $\nu = c/\lambda$ folgt $|\Delta\lambda| = \lambda^2\Delta\nu/c$:</p>
-              $$ \Delta\lambda = \frac{(643{,}8\cdot10^{-9}\,\mathrm{m})^2\cdot1{,}40\cdot10^{10}\,\mathrm{s^{-1}}}{3{,}00\cdot10^{8}\,\mathrm{m/s}} = 1{,}94\cdot10^{-11}\,\mathrm{m} = 0{,}019\,\mathrm{nm} . $$
+              $$ \begin{aligned} \Delta\lambda &= \frac{(643{,}8\cdot10^{-9}\,\mathrm{m})^2\cdot1{,}40\cdot10^{10}\,\mathrm{s^{-1}}}{3{,}00\cdot10^{8}\,\mathrm{m/s}} \\ &= 1{,}93\cdot10^{-11}\,\mathrm{m} = 0{,}019\,\mathrm{nm} . \end{aligned} $$
               <p>Das ist ein relativer Abstand von $3\cdot10^{-5}$. Man braucht ein hochauflösendes Spektrometer, etwa ein Fabry-Pérot-Interferometer.</p>
             </details>
           </div>
@@ -720,6 +795,13 @@
               <li>Berechne den relativen Fehler der Näherung für $v/\varepsilon = 0{,}1$, $0{,}3$ und $0{,}6$.</li>
               <li>Für welche $v$ konvergiert die Störungsreihe? Begründe mit der Wurzelfunktion.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>exakt bei 0,1 <span class="eingabe"><input data-wert="-0.009902"> <span class="einheit">· $\varepsilon$</span></span></label>
+              <label>exakt bei 0,3 <span class="eingabe"><input data-wert="-0.083095"> <span class="einheit">· $\varepsilon$</span></span></label>
+              <label>exakt bei 0,6 <span class="eingabe"><input data-wert="-0.28102"> <span class="einheit">· $\varepsilon$</span></span></label>
+              <label>Fehler bei 0,3 <span class="eingabe"><input data-wert="8.3095" data-einheit="%"> <span class="einheit">%</span></span></label>
+              <label>konvergiert bis $|v|/\varepsilon$ <span class="eingabe"><input data-wert="0.5"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) schreibe den Hamiltonoperator als $2\times2$-Matrix und löse die charakteristische Gleichung. In zweiter Ordnung trägt nur der andere Zustand bei, mit dem Energienenner $E_1^{(0)} - E_2^{(0)}$. Für (c): Bringe die exakte Lösung auf die Form $\sqrt{1 + x}$ und frage, wo die Wurzel (auch für negative $x$) ihren nächsten nicht glatten Punkt hat.</p>
@@ -741,8 +823,8 @@
                 </table>
               </div>
               <p><strong>Teil c:</strong> Mit $x = 4v^2/\varepsilon^2$ ist $E_- = \frac{\varepsilon}{2}\left(1 - \sqrt{1 + x}\right)$. Die Reihe von
-                $\sqrt{1 + x}$ konvergiert nur für $|x| \lt 1$, denn bei $x = -1$ hat die Wurzel einen Verzweigungspunkt. Also konvergiert die
-                Störungsreihe genau für $|v| \lt \varepsilon/2$. Jenseits dieser Grenze divergiert die Reihe, dort gewinnt man mit mehr
+                $\sqrt{1 + x}$ hat den Konvergenzradius 1, denn bei $x = -1$ hat die Wurzel einen Verzweigungspunkt. Also konvergiert die
+                Störungsreihe für $|v| \lt \varepsilon/2$ (und gerade noch am Rand $|v| = \varepsilon/2$). Jenseits dieser Grenze divergiert die Reihe, dort gewinnt man mit mehr
                 Ordnungen auf Dauer nichts.</p>
             </details>
           </div>
@@ -758,6 +840,9 @@
               <li>Berechne die Korrektur zweiter Ordnung. Benutze $\langle n+1|\hat x|n\rangle = b\sqrt{(n+1)/2}$ und $\langle n-1|\hat x|n\rangle = b\sqrt{n/2}$.</li>
               <li>Löse das Problem exakt durch quadratische Ergänzung und vergleiche.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>erste Ordnung <span class="eingabe"><input data-wert="0"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Schreibe $\hat x$ über $\hat a + \hat a^\dagger$. Beide Operatoren ändern $n$ um eins. Für (b) tragen in der Summe zweiter Ordnung nur zwei Nachbarzustände bei; achte auf die Vorzeichen der Energienenner. Für (c) ergänze das Potential zu einem verschobenen Quadrat.</p>
@@ -767,10 +852,10 @@
               <p><strong>Teil a:</strong> $\hat x$ verbindet nur $|n\rangle$ mit $|n\pm1\rangle$, also ist $\langle n|\hat x|n\rangle = 0$ und
                 $E_n^{(1)} = 0$. Anschaulich: Die Aufenthaltsdichte ist symmetrisch, das lineare Potential mittelt sich weg.</p>
               <p><strong>Teil b:</strong> Nur $m = n \pm 1$ tragen bei, mit den Nennern $E_n - E_{n\pm1} = \mp\hbar\omega$:</p>
-              $$ E_n^{(2)} = q^2\mathcal{E}^2 b^2\left[\frac{(n+1)/2}{-\hbar\omega} + \frac{n/2}{\hbar\omega}\right] = -\frac{q^2\mathcal{E}^2 b^2}{2\hbar\omega} = -\frac{q^2\mathcal{E}^2}{2m\omega^2} . $$
+              $$ \begin{aligned} E_n^{(2)} &= q^2\mathcal{E}^2 b^2\left[\frac{(n+1)/2}{-\hbar\omega} + \frac{n/2}{\hbar\omega}\right] \\ &= -\frac{q^2\mathcal{E}^2 b^2}{2\hbar\omega} \\ &= -\frac{q^2\mathcal{E}^2}{2m\omega^2} . \end{aligned} $$
               <p>Die Verschiebung ist für alle $n$ gleich.</p>
               <p><strong>Teil c:</strong> Quadratische Ergänzung:</p>
-              $$ \frac12m\omega^2x^2 - q\mathcal{E}x = \frac12m\omega^2\left(x - x_0\right)^2 - \frac{q^2\mathcal{E}^2}{2m\omega^2} , \qquad x_0 = \frac{q\mathcal{E}}{m\omega^2} . $$
+              $$ \begin{gathered} \begin{aligned} &\frac12m\omega^2x^2 - q\mathcal{E}x \\ &\quad = \frac12m\omega^2\left(x - x_0\right)^2 - \frac{q^2\mathcal{E}^2}{2m\omega^2} , \end{aligned} \\ x_0 = \frac{q\mathcal{E}}{m\omega^2} . \end{gathered} $$
               <p>Das ist derselbe Oszillator, verschoben um $x_0$ und abgesenkt um $q^2\mathcal{E}^2/(2m\omega^2)$. Die exakten Energien sind
                 $\hbar\omega(n + \frac12) - q^2\mathcal{E}^2/(2m\omega^2)$. Die zweite Ordnung ist also bereits exakt, alle höheren Ordnungen verschwinden.</p>
             </details>
@@ -782,12 +867,16 @@
             </h3>
             <p>Schätze die Grundzustandsenergie des Wasserstoffatoms mit dem Variationsverfahren ab. Versuchsfunktion: $\psi(r) = \mathrm{e}^{-\beta r^2}$
               mit dem Parameter $\beta \gt 0$. Für $\psi$ gilt $\nabla^2\psi = (4\beta^2r^2 - 6\beta)\,\psi$. Hilfreiche Integrale mit $c = 2\beta$:</p>
-            $$ \int_0^\infty r\,\mathrm{e}^{-cr^2}\mathrm{d}r = \frac{1}{2c} , \qquad \int_0^\infty r^2\mathrm{e}^{-cr^2}\mathrm{d}r = \frac{\sqrt\pi}{4c^{3/2}} , \qquad \int_0^\infty r^4\mathrm{e}^{-cr^2}\mathrm{d}r = \frac{3\sqrt\pi}{8c^{5/2}} . $$
+            $$ \begin{gathered} \int_0^\infty r\,\mathrm{e}^{-cr^2}\mathrm{d}r = \frac{1}{2c} , \\ \int_0^\infty r^2\mathrm{e}^{-cr^2}\mathrm{d}r = \frac{\sqrt\pi}{4c^{3/2}} , \\ \int_0^\infty r^4\mathrm{e}^{-cr^2}\mathrm{d}r = \frac{3\sqrt\pi}{8c^{5/2}} . \end{gathered} $$
             <ol type="a">
               <li>Berechne $\langle T\rangle$ und $\langle V\rangle$ mit $V(r) = -\frac{e^2}{4\pi\varepsilon_0 r}$.</li>
               <li>Minimiere $E(\beta)$. Drücke das Ergebnis in Rydberg und in Elektronvolt aus.</li>
               <li>Zum Nachdenken: Warum liegt das Ergebnis über $-13{,}6\,\mathrm{eV}$, und warum ist die Gaußfunktion eine schlechtere Wahl als $\mathrm{e}^{-r/a}$?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>in Rydberg <span class="eingabe"><input data-wert="-0.84883" data-einheit="Ry"> <span class="einheit">Ry</span></span></label>
+              <label>in Elektronvolt <span class="eingabe"><input data-wert="-11.549" data-einheit="eV"> <span class="einheit">eV</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Rechne alle Erwartungswerte als Radialintegrale mit dem Gewicht $r^2$ und teile durch die Norm $\int r^2|\psi|^2\,\mathrm{d}r$. In $|\psi|^2$ steht der Exponent $-cr^2$ mit $c = 2\beta$, dafür sind die Integrale gemacht. Für (b) drücke $\hbar^2/m_e$ und $e^2/(4\pi\varepsilon_0)$ durch $a_0$ und $\mathrm{Ry}$ aus, bevor du ableitest.</p>
@@ -795,17 +884,17 @@
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <p><strong>Teil a:</strong> Die Winkelintegrale kürzen sich in allen Erwartungswerten. Mit $c = 2\beta$:</p>
-              $$ \langle r^2\rangle = \frac{3\sqrt\pi/(8c^{5/2})}{\sqrt\pi/(4c^{3/2})} = \frac{3}{2c} = \frac{3}{4\beta} , \qquad \left\langle\frac1r\right\rangle = \frac{1/(2c)}{\sqrt\pi/(4c^{3/2})} = \frac{2\sqrt c}{\sqrt\pi} = 2\sqrt{\frac{2\beta}{\pi}} . $$
-              $$ \langle T\rangle = -\frac{\hbar^2}{2m_e}\left(4\beta^2\langle r^2\rangle - 6\beta\right) = -\frac{\hbar^2}{2m_e}(3\beta - 6\beta) = \frac{3\hbar^2\beta}{2m_e} , \qquad \langle V\rangle = -\frac{e^2}{4\pi\varepsilon_0}\cdot2\sqrt{\frac{2\beta}{\pi}} . $$
+              $$ \begin{gathered} \langle r^2\rangle = \frac{3\sqrt\pi/(8c^{5/2})}{\sqrt\pi/(4c^{3/2})} = \frac{3}{2c} = \frac{3}{4\beta} , \\ \left\langle\frac1r\right\rangle = \frac{1/(2c)}{\sqrt\pi/(4c^{3/2})} = \frac{2\sqrt c}{\sqrt\pi} = 2\sqrt{\frac{2\beta}{\pi}} . \end{gathered} $$
+              $$ \begin{gathered} \begin{aligned} \langle T\rangle &= -\frac{\hbar^2}{2m_e}\left(4\beta^2\langle r^2\rangle - 6\beta\right) \\ &= -\frac{\hbar^2}{2m_e}(3\beta - 6\beta) = \frac{3\hbar^2\beta}{2m_e} , \end{aligned} \\ \langle V\rangle = -\frac{e^2}{4\pi\varepsilon_0}\cdot2\sqrt{\frac{2\beta}{\pi}} . \end{gathered} $$
               <p><strong>Teil b:</strong> $E(\beta) = \frac{3\hbar^2\beta}{2m_e} - \frac{e^2}{4\pi\varepsilon_0}\cdot2\sqrt{\frac{2\beta}{\pi}}$. Mit
                 $\mathrm{d}E/\mathrm{d}\beta = 0$:</p>
-              $$ \frac{3\hbar^2}{2m_e} = \frac{e^2}{4\pi\varepsilon_0}\sqrt{\frac{2}{\pi\beta}} \quad\Rightarrow\quad \sqrt\beta = \frac23\sqrt{\frac2\pi}\,\frac{1}{a_0} , \qquad \beta = \frac{8}{9\pi a_0^2} , $$
+              $$ \begin{gathered} \frac{3\hbar^2}{2m_e} = \frac{e^2}{4\pi\varepsilon_0}\sqrt{\frac{2}{\pi\beta}} \\ \Rightarrow\quad \sqrt\beta = \frac23\sqrt{\frac2\pi}\,\frac{1}{a_0} , \\ \beta = \frac{8}{9\pi a_0^2} , \end{gathered} $$
               <p>wobei $a_0 = 4\pi\varepsilon_0\hbar^2/(m_ee^2)$ eingesetzt wurde. Einsetzen und $\mathrm{Ry} = \hbar^2/(2m_ea_0^2) = e^2/(8\pi\varepsilon_0 a_0)$ benutzen:</p>
-              $$ E_\text{min} = 3\,\mathrm{Ry}\,a_0^2\beta - 4\,\mathrm{Ry}\,a_0\sqrt{\frac{2\beta}{\pi}} = \frac{8}{3\pi}\,\mathrm{Ry} - \frac{16}{3\pi}\,\mathrm{Ry} = -\frac{8}{3\pi}\,\mathrm{Ry} = -0{,}849\,\mathrm{Ry} = -11{,}55\,\mathrm{eV} . $$
+              $$ \begin{aligned} E_\text{min} &= 3\,\mathrm{Ry}\,a_0^2\beta - 4\,\mathrm{Ry}\,a_0\sqrt{\frac{2\beta}{\pi}} \\ &= \frac{8}{3\pi}\,\mathrm{Ry} - \frac{16}{3\pi}\,\mathrm{Ry} = -\frac{8}{3\pi}\,\mathrm{Ry} \\ &= -0{,}849\,\mathrm{Ry} = -11{,}55\,\mathrm{eV} . \end{aligned} $$
               <p><strong>Teil c:</strong> Nach dem Variationsprinzip liegt jede Versuchsenergie über $E_0 = -13{,}61\,\mathrm{eV}$; der Fehler beträgt
                 hier 15 %. Die exakte Funktion $\mathrm{e}^{-r/a_0}$ hat am Kern eine Spitze und fällt außen exponentiell ab. Die Gaußfunktion ist am Kern
-                flach und fällt außen zu schnell ab. Sie beschreibt also gerade die Bereiche schlecht, in denen die potentielle Energie am stärksten
-                beiträgt. Mit $\mathrm{e}^{-r/a}$ erhielte man $E_0$ exakt. Gaußfunktionen sind in der Quantenchemie trotzdem beliebt, weil sich Integrale
+                flach und fällt außen zu schnell ab. Vor allem den Bereich am Kern, in dem die potentielle Energie am stärksten negativ
+                ist, beschreibt sie also schlecht. Mit $\mathrm{e}^{-r/a}$ erhielte man $E_0$ exakt. Gaußfunktionen sind in der Quantenchemie trotzdem beliebt, weil sich Integrale
                 über mehrere Zentren mit ihnen leicht berechnen lassen; man nimmt dann einfach viele davon.</p>
             </details>
           </div>
@@ -823,6 +912,12 @@
               <li>Was sagt die erste Ordnung für $t = \hbar/|F_{fi}|$ voraus, was die exakte Lösung?</li>
               <li>Zum Nachdenken: Fermis Goldene Regel sagt eine konstante Rate voraus. Warum gilt sie hier nicht?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>(b) Zeit <span class="eingabe"><input data-wert="20.814" data-einheit="ns"> <span class="einheit">ns</span></span></label>
+              <label>(b) exakt <span class="eingabe"><input data-wert="0.096711"> <span class="einheit"></span></span></label>
+              <label>(c) erste Ordnung <span class="eingabe"><input data-wert="1"> <span class="einheit"></span></span></label>
+              <label>(c) exakt <span class="eingabe"><input data-wert="0.70807"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) nimm die Übergangswahrscheinlichkeit erster Ordnung aus der Vertiefung und lass die Verstimmung gegen null gehen. Vergleiche mit der Taylorreihe von $\sin^2 x$ für kleine $x$. Für (d): Überlege, welche Annahme über die Endzustände in der Goldenen Regel steckt und ob sie hier erfüllt ist.</p>
@@ -834,7 +929,7 @@
               <p>Die exakte Lösung entwickelt: $\sin^2 x = x^2 - \frac13x^4 + \dots$ mit $x = |F_{fi}|t/\hbar$. Der erste Term stimmt überein, der
                 zweite ist von vierter Ordnung in der Störung.</p>
               <p><strong>Teil b:</strong></p>
-              $$ t = \sqrt{0{,}10}\,\frac{\hbar}{|F_{fi}|} = 0{,}316\cdot\frac{6{,}582\cdot10^{-16}\,\mathrm{eV\,s}}{1{,}0\cdot10^{-8}\,\mathrm{eV}} = 2{,}1\cdot10^{-8}\,\mathrm{s} = 21\,\mathrm{ns} . $$
+              $$ \begin{aligned} t &= \sqrt{0{,}10}\,\frac{\hbar}{|F_{fi}|} \\ &= 0{,}316\cdot\frac{6{,}582\cdot10^{-16}\,\mathrm{eV\,s}}{1{,}0\cdot10^{-8}\,\mathrm{eV}} \\ &= 2{,}1\cdot10^{-8}\,\mathrm{s} = 21\,\mathrm{ns} . \end{aligned} $$
               <p>Exakt: $\sin^2(0{,}316) = 0{,}097$. Der Fehler der ersten Ordnung beträgt 3 %.</p>
               <p><strong>Teil c:</strong> Bei $t = \hbar/|F_{fi}| = 66\,\mathrm{ns}$ liefert die erste Ordnung $P = 1$, exakt ist $\sin^2 1 = 0{,}71$.
                 Für noch längere Zeiten würde die Näherung Wahrscheinlichkeiten über 1 liefern, die exakte Lösung pendelt dagegen zwischen 0 und 1;

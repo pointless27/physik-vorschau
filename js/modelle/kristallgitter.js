@@ -166,6 +166,14 @@
   });
 
   function kristallzelle(fig) {
+    var einfach = fig.hasAttribute("data-einfach");   // Fassung für „Verstehen“: Alltagsnamen, weniger Knöpfe
+    /* einfache Fassung: vier bekannte Stoffe (Nummern in STRUKTUREN) */
+    var STOFFE = [
+      { st: 2, name: "Kupfer", text: "Kupfer: Atome auf den Ecken und in der Mitte jeder Fläche. Dichter kann man gleiche Kugeln nicht packen." },
+      { st: 1, name: "Eisen", text: "Eisen: Atome auf den Ecken und eines genau in der Mitte des Würfels." },
+      { st: 4, name: "Kochsalz", text: "Kochsalz: Natrium und Chlor wechseln sich in jeder Richtung ab. Auch die Salzkörner selbst sind kleine Würfel." },
+      { st: 6, name: "Diamant", text: "Diamant: Jedes Kohlenstoffatom hat nur vier Nachbarn, ist mit ihnen aber sehr fest verbunden. Deshalb ist Diamant so hart, obwohl viel Platz leer bleibt." }
+    ];
     var START = { phi: -32, theta: 22 };
     var z = { st: 2, nachbarn: false, gross: false, phi: START.phi, theta: START.theta };
     var teil = geruest(fig);
@@ -188,7 +196,7 @@
     (function () {
       var svg = flaeche.svg, aktiv = false, lx = 0, ly = 0;
       svg.setAttribute("tabindex", "0");
-      svg.style.touchAction = "none";
+      svg.style.touchAction = "pan-y";      // senkrecht wischen rollt die Seite, waagerecht dreht
       svg.style.cursor = "grab";
       svg.addEventListener("pointerdown", function (e) {
         aktiv = true; lx = e.clientX; ly = e.clientY;
@@ -198,7 +206,7 @@
       });
       svg.addEventListener("pointermove", function (e) {
         if (!aktiv) return;
-        z.phi -= (e.clientX - lx) * 0.5;
+        z.phi += (e.clientX - lx) * 0.5;
         z.theta = begrenze(z.theta + (e.clientY - ly) * 0.5, -85, 85);
         lx = e.clientX; ly = e.clientY;
         zeichne();
@@ -207,7 +215,7 @@
       svg.addEventListener("pointerup", los);
       svg.addEventListener("pointercancel", los);
       svg.addEventListener("keydown", function (e) {
-        var d = { ArrowLeft: [10, 0], ArrowRight: [-10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
+        var d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
         if (!d) return;
         e.preventDefault();
         z.phi += d[0];
@@ -216,22 +224,23 @@
       });
     })();
 
-    var wahlStruktur = auswahl(teil.bedienung, "Struktur", "Welche Kristallstruktur soll gezeigt werden?",
-      STRUKTUREN.map(function (st) { return st.name; }), function (i) { z.st = i; zeichne(); });
-    var wahlAnsicht = auswahl(teil.bedienung, "Ansicht", "Ganze Zelle oder ein Atom mit seinen nächsten Nachbarn?",
+    var wahlStruktur = auswahl(teil.bedienung, einfach ? "Stoff" : "Struktur", "Welche Kristallstruktur soll gezeigt werden?",
+      (einfach ? STOFFE : STRUKTUREN).map(function (st) { return st.name; }),
+      function (i) { z.st = einfach ? STOFFE[i].st : i; zeichne(); });
+    var wahlAnsicht = einfach ? [] : auswahl(teil.bedienung, "Ansicht", "Ganze Zelle oder ein Atom mit seinen nächsten Nachbarn?",
       ["ganze Zelle", "Nachbarn"], function (i) { z.nachbarn = i === 1; zeichne(); });
     var wahlKugeln = auswahl(teil.bedienung, "Kugeln", "Wie groß sollen die Atome gezeichnet werden?",
       ["klein", "berührend"], function (i) { z.gross = i === 1; zeichne(); });
     knopf(teil.knoepfe, "Blickrichtung zurücksetzen", null, function () {
       z.phi = START.phi; z.theta = START.theta; zeichne();
     });
-    var werte = werteLeiste(teil.bedienung, [["zelle", "Atome je Zelle"], ["z", "Koordinationszahl"],
+    var werte = einfach ? { zelle: {}, z: {}, d: {}, dichte: {} } : werteLeiste(teil.bedienung, [["zelle", "Atome je Zelle"], ["z", "Koordinationszahl"],
       ["d", "Nachbarabstand"], ["dichte", "Packungsdichte"]]);
 
     function zeichne() {
       if (!w) return;
       var st = STRUKTUREN[z.st];
-      markiere(wahlStruktur, z.st);
+      markiere(wahlStruktur, einfach ? STOFFE.map(function (q) { return q.st; }).indexOf(z.st) : z.st);
       markiere(wahlAnsicht, z.nachbarn ? 1 : 0);
       markiere(wahlKugeln, z.gross ? 1 : 0);
       while (ebene.firstChild) ebene.removeChild(ebene.firstChild);
@@ -307,13 +316,13 @@
       });
 
       /* Legende für zwei Sorten */
-      if (st.sorten) {
+      if (st.sorten && !(einfach && st.name === "Diamant")) {
         s("circle", { "class": "ball blau", cx: 16, cy: 16, r: 6 }, ebene);
         txt(ebene, 27, 20, st.sorten[0], "klein");
         s("circle", { "class": "ball", cx: 16, cy: 34, r: 6 }, ebene);
         txt(ebene, 27, 38, st.sorten[1], "klein");
       }
-      txt(ebene, w.b - 10, w.h - 10, st.titel, "klein", "end");
+      if (!einfach) txt(ebene, w.b - 10, w.h - 10, st.titel, "klein", "end");
 
       werte.zelle.textContent = st.proZelle;
       werte.z.textContent = String(st.z);
@@ -328,6 +337,7 @@
       if (z.gross && st.dichte) {
         status += " Mit berührenden Kugeln füllen die Atome " + st.dichte.replace("0,", "") + " % des Raums.";
       }
+      if (einfach) status = STOFFE.filter(function (q) { return q.st === z.st; })[0].text;
       teil.status.textContent = status;
     }
 

@@ -134,12 +134,17 @@
 
       /* Werte */
       var grad = th * 180 / Math.PI;
-      werte.lam.textContent = zahl(l1, 2) + " und " + zahl(l2, 2);
+      /* sehr kleine Eigenwerte mit vier Stellen, sonst stünde dort 0,00 */
+      function ew(l) { return zahl(l, Math.abs(l) > EPS && Math.abs(l) < 0.005 ? 4 : 2); }
+      werte.lam.textContent = ew(l1) + " und " + ew(l2);
       werte.theta.textContent = zahl(grad, 1) + "°";
       werte.form.textContent = form;
 
       var st;
-      if (form === "Ellipse") {
+      if (form === "Ellipse" && Math.abs(l1 - l2) < 1e-6) {
+        st = "Beide Eigenwerte sind gleich und positiv: Die Kurve ist ein Kreis mit dem Radius " + zahl(1 / Math.sqrt(l1), 2) +
+          ". Hier ist jede Richtung eine Eigenrichtung, die eingezeichneten Achsen sind nur eine mögliche Wahl.";
+      } else if (form === "Ellipse") {
         st = "Beide Eigenwerte positiv: Die Matrix ist positiv definit, die Kurve eine Ellipse mit den Halbachsen " +
           zahl(1 / Math.sqrt(l1), 2) + " und " + zahl(1 / Math.sqrt(l2), 2) + ". Die längere liegt beim kleineren Eigenwert.";
       } else if (form === "Hyperbel") {

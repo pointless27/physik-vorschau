@@ -138,8 +138,46 @@
       window.addEventListener("resize", function () { if (f.messe()) neuZeichnen(); });
     }
     f.messe();
+    /* Ziehbare Griffe am Handy: Browser beachten touch-action nur an der
+       ganzen Zeichnung, nicht an einem Kreis darin. Sonst hält der Browser
+       das Ziehen nach wenigen Pixeln für ein Scrollen und bricht es ab.
+       Deshalb hier das Scrollen abschalten, aber nur, wenn der Finger auf
+       dem Griff beginnt: Daneben rollt Wischen weiter die Seite. Griffe mit
+       role="button" sind nur zum Antippen da, sie brauchen den Klick.
+       Geprüft wird schon bei "pointerdown" (kommt vor "touchstart"), denn
+       .neu-beim-ziehen-Modelle setzen den Griff danach sofort um. */
+    var aufGriff = false;
+    svg.addEventListener("pointerdown", function (e) {
+      aufGriff = !!e.target.closest(".griff:not([role='button'])");
+      if (aufGriff || !svg.classList.contains("neu-beim-ziehen")) return;
+      var g = svg.querySelector(".griff");
+      if (!g) return;
+      var r = g.getBoundingClientRect();
+      aufGriff = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) <= 24;
+    }, true);
+    svg.addEventListener("touchstart", function (e) {
+      if (aufGriff && e.cancelable) e.preventDefault();
+    }, { passive: false });
     return f;
   }
+
+  /* Schieberegler am Handy: Schon das Aufsetzen des Fingers verstellt den
+     Regler, auch wenn man nur die Seite rollen will. Beginnt der Browser zu
+     rollen, meldet er "pointercancel". Dann den alten Wert zurückholen und
+     das Modell per "input" neu zeichnen lassen. */
+  var reglerVorher = null;
+  document.addEventListener("pointerdown", function (e) {
+    var r = e.target;
+    reglerVorher = e.pointerType === "touch" && r.matches && r.matches(".interaktiv input[type='range']")
+      ? { regler: r, wert: r.value } : null;
+  }, true);
+  document.addEventListener("pointercancel", function (e) {
+    var v = reglerVorher;
+    reglerVorher = null;
+    if (!v || v.regler !== e.target || v.regler.value === v.wert) return;
+    v.regler.value = v.wert;
+    v.regler.dispatchEvent(new Event("input", { bubbles: true }));
+  }, true);
 
   /* Schieberegler mit Beschriftung und Wertanzeige */
   function regler(eltern, def, beiAenderung) {
@@ -151,6 +189,9 @@
     input.type = "range";
     input.min = def.min; input.max = def.max; input.step = def.schritt;
     input.value = def.wert;
+    /* Name für Vorlese-Programme: Das <label> gilt dem ersten Bedienelement
+       darin, und das ist hier die Wertanzeige <output>, nicht der Regler */
+    input.setAttribute("aria-label", def.name);
     feld.append(kopf, input);
     eltern.append(feld);
     function anzeigen() {
@@ -252,12 +293,14 @@
 
     txt(f.svg, 4, 14, titel, "ia-titel");
     var schritt = schoenerSchritt(hi - lo, 3);
+    /* so viele Nachkommastellen, wie die Schrittweite braucht: 0,5 → 1, 0,02 → 2 */
+    var stellen = schritt < 1 ? Math.max(1, -Math.floor(Math.log(schritt) / Math.LN10 + 1e-9)) : 0;
     for (var k = Math.ceil(lo / schritt) * schritt; k <= hi + 1e-9; k += schritt) {
       s("line", { "class": "gitter", x1: l, y1: Y(k), x2: B - r, y2: Y(k) }, f.svg);
-      txt(f.svg, l - 5, Y(k) + 4, zahl(k, schritt < 1 ? 1 : 0), "klein", "end");
+      txt(f.svg, l - (stellen > 2 ? 2 : 5), Y(k) + 4, zahl(k, stellen), "klein", "end");   // „−0,005“ braucht mehr Platz
     }
     [0, tmax / 2, tmax].forEach(function (t, n) {
-      txt(f.svg, X(t), H - 6, zahl(t, 0) + " s", "klein", n === 0 ? "start" : n === 2 ? "end" : "middle");
+      txt(f.svg, X(t), H - 6, zahl(t, t % 1 ? 1 : 0) + " s", "klein", n === 0 ? "start" : n === 2 ? "end" : "middle");
     });
     s("line", { "class": "achse", x1: l, y1: Y(0), x2: B - r, y2: Y(0) }, f.svg);
     s("line", { "class": "achse", x1: l, y1: o - 4, x2: l, y2: H - u }, f.svg);
@@ -360,6 +403,49 @@
   }
 
   /* -----------------------------------------------------------------------
+     Aufgabe mit Erfolgsmeldung (seit 2026-12-24): ein Kasten über dem Bild
+     mit einem Ziel, das das Modell selbst als gelöst erkennt.
+       var aufgabe = I.ziel(fig, "Bring die Kugel in eine Umlaufbahn.");
+       aufgabe.hinweis("Noch zu langsam …");     // Rückmeldung zu einem Versuch
+       aufgabe.geschafft("Die Kugel fällt …");   // gelöst, mit dem Aha-Satz
+       aufgabe.zurueck();                        // wieder offen
+       aufgabe.extra                             // <div> für eigene Knöpfe (z. B. Tipp abgeben)
+     geruest(fig) muss vorher gelaufen sein (der Kasten steht vor .ia-buehne).
+     ----------------------------------------------------------------------- */
+  function ziel(fig, text) {
+    var kasten = h("div", "ia-ziel");
+    var marke = h("span", "ia-ziel-marke", "Aufgabe");
+    var kopf = h("p", "ia-ziel-text");
+    kopf.append(marke, document.createTextNode(" " + text));
+    var extra = h("div", "ia-ziel-extra");
+    var meldung = h("p", "ia-ziel-meldung");
+    meldung.setAttribute("aria-live", "polite");
+    meldung.hidden = true;
+    kasten.append(kopf, extra, meldung);
+    fig.insertBefore(kasten, fig.querySelector(".ia-buehne"));
+    var z = {
+      extra: extra, fertig: false,
+      hinweis: function (t) {
+        if (z.fertig) return;
+        meldung.hidden = !t; meldung.textContent = t || "";
+      },
+      geschafft: function (t) {
+        z.fertig = true;
+        kasten.classList.add("ia-ziel-geschafft");
+        marke.textContent = "✓ Geschafft";
+        meldung.hidden = false; meldung.textContent = t;
+      },
+      zurueck: function () {
+        z.fertig = false;
+        kasten.classList.remove("ia-ziel-geschafft");
+        marke.textContent = "Aufgabe";
+        meldung.hidden = true; meldung.textContent = "";
+      }
+    };
+    return z;
+  }
+
+  /* -----------------------------------------------------------------------
      Gemeinsame Helfer der Kontinuumsmechanik-Modelle
      ----------------------------------------------------------------------- */
 
@@ -410,6 +496,85 @@
   function neueNr() { return ++zaehler; }
 
   /* -----------------------------------------------------------------------
+     Leinwand (Canvas) für Modelle mit vielen Bildpunkten (Sternbilder,
+     Leuchten, Gravitationslinse). Wie zeichenflaeche: echte Pixelbreite,
+     scharf auf hochauflösenden Bildschirmen (devicePixelRatio), neu
+     zeichnen bei Größenänderung und wenn die Schriften geladen sind.
+     l.ctx zeichnet in CSS-Pixeln (0 … l.b, 0 … l.h).
+     ----------------------------------------------------------------------- */
+  function leinwand(eltern, klasse, beschreibung, hoeheAus, neuZeichnen) {
+    var huelle = h("div", "ia-leinwand" + (klasse ? " " + klasse : ""));
+    var c = h("canvas");
+    c.setAttribute("role", "img");
+    c.setAttribute("aria-label", beschreibung);
+    huelle.append(c);
+    eltern.append(huelle);
+    var l = { canvas: c, ctx: c.getContext("2d"), b: 0, h: 0, huelle: huelle };
+    l.messe = function () {
+      var b = Math.round(huelle.clientWidth) || 640;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      if (b === l.b && dpr === l.dpr) return false;
+      l.b = b; l.dpr = dpr;
+      l.h = Math.round(hoeheAus(b));
+      c.width = Math.round(b * dpr);
+      c.height = Math.round(l.h * dpr);
+      c.style.height = l.h + "px";
+      l.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return true;
+    };
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(function () { if (l.messe()) neuZeichnen(); }).observe(huelle);
+    } else {
+      window.addEventListener("resize", function () { if (l.messe()) neuZeichnen(); });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(neuZeichnen);
+    l.messe();
+    return l;
+  }
+
+  /* Farbe aus einer CSS-Variablen (für Canvas, wo keine Klassen wirken).
+     Ergebnis [r, g, b, a] mit Zahlen 0 … 255 bzw. a 0 … 1. Zwischenspeicher
+     wird beim Wechsel des Farbschemas geleert. */
+  var farbSpeicher = {};
+  if ("MutationObserver" in window) {
+    new MutationObserver(function () { farbSpeicher = {}; })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  }
+  function farbe(name) {
+    if (farbSpeicher[name]) return farbSpeicher[name];
+    var w = getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim();
+    var f = [255, 255, 255, 1], m;
+    if ((m = /^#([0-9a-f]{6})$/i.exec(w))) {
+      f = [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4, 6), 16), 1];
+    } else if ((m = /^#([0-9a-f]{3})$/i.exec(w))) {
+      f = [17 * parseInt(m[1][0], 16), 17 * parseInt(m[1][1], 16), 17 * parseInt(m[1][2], 16), 1];
+    } else if ((m = /rgba?\(([^)]+)\)/.exec(w))) {
+      var t = m[1].split(",").map(parseFloat);
+      f = [t[0], t[1], t[2], t.length > 3 ? t[3] : 1];
+    }
+    farbSpeicher[name] = f;
+    return f;
+  }
+  /* Farbe als CSS-Text, a = Deckkraft (multipliziert) */
+  function rgba(f, a) {
+    return "rgba(" + Math.round(f[0]) + "," + Math.round(f[1]) + "," + Math.round(f[2]) + "," +
+      (+(f[3] * (a === undefined ? 1 : a)).toFixed(3)) + ")";
+  }
+  /* Zwei Farben mischen (u = 0: a, u = 1: b) */
+  function mische(a, b, u) {
+    return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u];
+  }
+
+  /* Wiederholbarer Zufall (gleiche Saat → gleiches Bild, z. B. Sternenhimmel) */
+  function zufall(saat) {
+    var x = saat >>> 0 || 1;
+    return function () {
+      x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0;
+      return x / 4294967296;
+    };
+  }
+
+  /* -----------------------------------------------------------------------
      Schnittstelle für die Modell-Dateien (js/modelle/*.js)
      ----------------------------------------------------------------------- */
   var MODELLE = {};
@@ -436,6 +601,7 @@
     bahnMitTeilung: bahnMitTeilung,
     maennchen: maennchen,
     geruest: geruest,
+    ziel: ziel,
     laenge: laenge,
     tausender: tausender,
     auswahl: auswahl,
@@ -443,19 +609,180 @@
     aufKreis: aufKreis,
     hoch10: hoch10,
     neueNr: neueNr,
+    leinwand: leinwand,
+    farbe: farbe,
+    rgba: rgba,
+    mische: mische,
+    zufall: zufall,
     /* Modell anmelden: I.modell("wurf", wurf) */
     modell: function (name, baue) { MODELLE[name] = baue; }
   };
 
   /* -----------------------------------------------------------------------
+     Bildunterschrift kürzen (Wunsch des Betreibers 2026-12-23: weniger Text
+     auf einmal). Sichtbar bleibt nur der erste Satz, der Rest steckt in
+     .ia-lang und kommt erst mit dem Knopf „Erklärung zeigen“. Der Text in
+     der HTML-Datei bleibt, wie er ist; ohne JavaScript steht er ganz da.
+     ----------------------------------------------------------------------- */
+  var ABKUERZUNG = /(^|[\s(„])(z|B|d|h|u|a|o|s|v|ca|bzw|vgl|ggf|sog|Nr|Abb|Gl|evtl|usw|inkl|max|min|engl|lat|\d+)$/;
+
+  /* Sucht das Ende des ersten Satzes. Es zählt nur Text, der direkt in der
+     figcaption steht (nicht in <strong>, Formeln usw.), und nur außerhalb
+     von $…$ und Klammern. Zurück: { knoten, stelle } oder null. */
+  function erstesSatzende(cap) {
+    var davor = "", muster = /[.!?][“”"»)]*\s+(?=[A-ZÄÖÜ„$(]|$)/g;
+    for (var i = 0; i < cap.childNodes.length; i++) {
+      var k = cap.childNodes[i];
+      if (k.nodeType === 3) {
+        var text = k.nodeValue, m;
+        muster.lastIndex = 0;
+        while ((m = muster.exec(text))) {
+          var bisher = davor + text.slice(0, m.index);
+          var inFormel = (bisher.split("$").length - 1) % 2 === 1;
+          var inKlammer = bisher.split("(").length > bisher.split(")").length;
+          if (inFormel || inKlammer || ABKUERZUNG.test(bisher)) continue;
+          /* Satzende am Ende des Textstücks zählt nur, wenn danach ein
+             Element (z. B. <strong>) mit großem Anfangsbuchstaben folgt */
+          if (m.index + m[0].length === text.length &&
+              !(k.nextSibling && k.nextSibling.nodeType === 1 && /^[A-ZÄÖÜ„]/.test(k.nextSibling.textContent))) continue;
+          return { knoten: k, stelle: m.index + m[0].length, kurz: bisher };
+        }
+      }
+      davor += k.textContent;
+    }
+    return null;
+  }
+
+  function kuerzeUnterschrift(fig) {
+    var cap = fig.querySelector("figcaption");
+    if (!cap || cap.querySelector(".ia-lang")) return;
+    var ende = erstesSatzende(cap);
+    if (!ende) return;
+    var woerter = function (t) { return t.replace(/\s+/g, " ").trim().split(" ").length; };
+    /* kurze Unterschriften bleiben ganz stehen */
+    if (woerter(cap.textContent) - woerter(ende.kurz) < 12) return;
+
+    var bereich = document.createRange();
+    bereich.setStart(ende.knoten, ende.stelle);
+    bereich.setEndAfter(cap.lastChild);
+    var lang = h("span", "ia-lang");
+    lang.id = "ia-lang-" + neueNr();
+    lang.appendChild(bereich.extractContents());
+    lang.hidden = true;
+
+    var mehr = h("button", "ia-mehr", "Erklärung zeigen");
+    mehr.type = "button";
+    mehr.setAttribute("aria-controls", lang.id);
+    mehr.setAttribute("aria-expanded", "false");
+    mehr.addEventListener("click", function () {
+      lang.hidden = !lang.hidden;
+      mehr.setAttribute("aria-expanded", lang.hidden ? "false" : "true");
+      mehr.textContent = lang.hidden ? "Erklärung zeigen" : "Erklärung ausblenden";
+    });
+    /* Reihenfolge: kurzer Satz, langer Text, Knopf. So steht der Knopf
+       auch im aufgeklappten Zustand am Ende und der Text liest sich am Stück. */
+    cap.append(document.createTextNode(" "), lang, document.createTextNode(" "), mehr);
+  }
+
+  /* -----------------------------------------------------------------------
+     Modell mit Einstellungen teilen (Nr. 28, 2026-12-24)
+     Knopf „Einstellungen teilen“: Der Link trägt den Stand aller Regler und
+     gewählten Knöpfe, zum Beispiel
+       kepler.html?stand=keplerbahn~27~0.85~k010#modell-keplerbahn
+     (Name des Modells, Regler der Reihe nach, k = Knöpfe mit aria-pressed,
+     1 = gewählt). Beim Öffnen werden Regler und Knöpfe so bedient, als täte
+     es der Besucher; die Modelle selbst brauchen dafür nichts zu wissen.
+     Ohne Knopf bleiben Modelle mit Ziehgriffen (.griff), denn deren Lage
+     steht in keinem Regler. Passt ein alter Link nach einem Umbau nicht mehr
+     (andere Zahl von Reglern oder Knöpfen), startet das Modell normal.
+     ----------------------------------------------------------------------- */
+  function bedienteile(fig) {
+    return {
+      regler: Array.prototype.slice.call(fig.querySelectorAll("input[type='range']")),
+      knoepfe: Array.prototype.slice.call(fig.querySelectorAll("button[aria-pressed]"))
+    };
+  }
+  function gedrueckt(k) { return k.getAttribute("aria-pressed") === "true"; }
+  function stand(fig) {
+    var b = bedienteile(fig);
+    return [fig.getAttribute("data-modell")].concat(b.regler.map(function (r) { return r.value; }),
+      "k" + b.knoepfe.map(function (k) { return gedrueckt(k) ? "1" : "0"; }).join("")).join("~");
+  }
+  function stelleEin(fig, text) {
+    var teile = text.split("~"), bits = (teile.pop() || "").slice(1), werte = teile.slice(1);
+    var b = bedienteile(fig);
+    if (b.regler.length !== werte.length || b.knoepfe.length !== bits.length) return;
+    /* Knöpfe können Regler verstellen und umgekehrt, darum bis zu viermal */
+    for (var runde = 0; runde < 4 && stand(fig) !== text; runde++) {
+      ["1", "0"].forEach(function (soll) {
+        bedienteile(fig).knoepfe.forEach(function (k, i) {
+          if (bits.charAt(i) === soll && gedrueckt(k) !== (soll === "1")) k.click();
+        });
+      });
+      bedienteile(fig).regler.forEach(function (r, i) {
+        if (!isFinite(+werte[i]) || r.value === werte[i]) return;
+        r.value = werte[i];
+        r.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    }
+  }
+  function teilbar(fig) {
+    var b = bedienteile(fig), leiste = fig.querySelector(".ia-knoepfe");
+    if (!leiste || !(b.regler.length || b.knoepfe.length) || fig.querySelector(".griff")) return;
+    var k = knopf(leiste, "Einstellungen teilen", "ia-teilen", function () {
+      window.Seite.teile(document.title, "?stand=" + stand(fig) + "#" + fig.id);
+    });
+    k.title = "Link kopieren oder verschicken, der das Modell genau so öffnet";
+    var fund = /[?&]stand=([\w.~-]+)/.exec(location.search);
+    if (fund && fund[1].split("~")[0] === fig.getAttribute("data-modell") &&
+        decodeURIComponent(location.hash) === "#" + fig.id) stelleEin(fig, fund[1]);
+  }
+
+  /* -----------------------------------------------------------------------
+     Handy: Bild bleibt beim Reglerziehen oben stehen (Nr. 33, 2026-12-24)
+     Die Regler liegen am Handy so weit unter dem Bild, dass man nicht sah,
+     was sie bewirken. Das CSS (.ia-haftet, position: sticky) hält das Bild
+     unter Kopfzeile und Reitern fest, bis das Modell zu Ende ist. Nur bei
+     schmalem Fenster, nur mit Reglern und nur, wenn darunter noch
+     MIN_PLATZ für einen Regler samt Beschriftung frei bleibt.
+     ----------------------------------------------------------------------- */
+  var MIN_PLATZ = 220;
+  function hefteBildAn(fig) {
+    var bild = fig.querySelector(":scope > .ia-buehne");
+    if (!bild || !fig.querySelector(".ia-bedienung input[type='range']") || !window.matchMedia) return;
+    var schmal = matchMedia("(max-width: 52rem)");
+    function pruefe() {
+      if (!schmal.matches) { fig.classList.remove("ia-haftet"); return; }
+      if (!bild.offsetHeight) return;                 // Reiter gerade zu
+      var kopf = document.querySelector(".seitenkopf"), reiter = document.querySelector(".tab-leiste");
+      var oben = kopf ? kopf.offsetHeight : 0;
+      if (reiter && reiter.offsetHeight && reiter.parentNode.contains(fig)) {
+        oben = (parseFloat(getComputedStyle(reiter).top) || oben) + reiter.offsetHeight;
+      }
+      fig.style.setProperty("--ia-oben", Math.round(oben) + "px");
+      fig.classList.toggle("ia-haftet", document.documentElement.clientHeight - oben - bild.offsetHeight >= MIN_PLATZ);
+    }
+    window.addEventListener("resize", pruefe);
+    if ("ResizeObserver" in window) new ResizeObserver(pruefe).observe(bild);
+    pruefe();
+  }
+
+  /* -----------------------------------------------------------------------
      Start: alle Hüllen mit bekanntem Modell aufbauen
      ----------------------------------------------------------------------- */
+  function baueFigur(fig) {
+    var baue = MODELLE[fig.getAttribute("data-modell")];
+    if (!baue || fig.classList.contains("bereit")) return false;
+    fig.classList.add("bereit");
+    baue(fig);
+    kuerzeUnterschrift(fig);
+    hefteBildAn(fig);
+    teilbar(fig);
+    return true;
+  }
+  
+  window.Interaktiv.baue = baueFigur;
   document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll("figure.interaktiv[data-modell]").forEach(function (fig) {
-      var baue = MODELLE[fig.getAttribute("data-modell")];
-      if (!baue) return;
-      fig.classList.add("bereit");
-      baue(fig);
-    });
+    document.querySelectorAll("figure.interaktiv[data-modell]").forEach(baueFigur);
   });
 })();

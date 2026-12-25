@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Die Jordansche Normalform">
+  <meta property="og:description" content="Die Jordansche Normalform anschaulich und exakt: was eine Matrix ohne genug Eigenvektoren tut, Hauptvektoren und Ketten, Haupträume, Jordan-Blöcke, Abzählen über Kerndimensionen, Minimalpolynom, Matrixexponential mit dem Faktor t, mit aperiodischem Grenzfall, Resonanz und Zerfallsketten.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Die Jordansche Normalform</title>
   <meta name="description" content="Die Jordansche Normalform anschaulich und exakt: was eine Matrix ohne genug Eigenvektoren tut, Hauptvektoren und Ketten, Haupträume, Jordan-Blöcke, Abzählen über Kerndimensionen, Minimalpolynom, Matrixexponential mit dem Faktor t, mit aperiodischem Grenzfall, Resonanz und Zerfallsketten.">
@@ -29,9 +36,11 @@
     "G": "diagonalisierbarer Teil bzw. nilpotente Abbildung auf einem Hauptraum",
     "H": "nilpotenter Teil der Jordan-Zerlegung",
     "H_i": "i-ter Hauptraum",
+    "H_1": "erster Hauptraum",
+    "H_m": "letzter Hauptraum",
     "N": "nilpotente Matrix (Verschiebematrix)",
     "N_k": "k×k-Verschiebematrix",
-    "J": "Jordan-Block",
+    "J": "Jordan-Block bzw. Jordanform",
     "J_1": "erster Jordan-Block",
     "J_k": "k-ter Jordan-Block",
     "J_m": "m-ter Jordan-Block",
@@ -47,6 +56,7 @@
     "v_2": "Hauptvektor bzw. zweiter Eigenvektor",
     "v_k": "letzter Vektor der Kette",
     "v_j": "j-ter Vektor der Kette",
+    "v_j−1": "(j−1)-ter Vektor der Kette",
     "w": "Hauptvektor",
     "a": "Startvektor einer Kette",
     "x": "Vektor (Zustand des Systems)",
@@ -68,6 +78,8 @@
     "q_j": "Produkt der Linearfaktoren-Potenzen ohne die zu λⱼ",
     "q_m": "Produkt der Linearfaktoren-Potenzen ohne die zu λₘ",
     "a_i": "Polynom aus der Bézout-Gleichung",
+    "a_1": "erstes Polynom aus der Bézout-Gleichung",
+    "a_m": "letztes Polynom aus der Bézout-Gleichung",
     "b_k": "Anzahl der Jordan-Blöcke der Länge mindestens k",
     "b_k+1": "Anzahl der Jordan-Blöcke der Länge mindestens k + 1",
     "b_1": "Anzahl aller Jordan-Blöcke zu λ",
@@ -88,7 +100,10 @@
     "α": "Realteil eines komplexen Eigenwerts",
     "β": "Imaginärteil eines komplexen Eigenwerts",
     "C": "reeller 2×2-Block eines komplexen Eigenwertpaars",
-    "δ": "relative Abweichung von der Grenzdämpfung"
+    "δ": "relative Abweichung von der Grenzdämpfung",
+    "e_1": "erster Standardbasisvektor",
+    "e_j": "j-ter Standardbasisvektor",
+    "e_j−1": "(j−1)-ter Standardbasisvektor"
   }
   </script>
 </head>
@@ -96,6 +111,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="t" d="M52 8H44V122H52"/><path class="t" d="M188 8H196V122H188"/><rect class="a sa" x="52" y="11" width="62" height="62" rx="2"/><rect class="b sb" x="116" y="75" width="42" height="42" rx="2"/><text class="fa" x="64" y="29" font-size="15">λ</text><text class="fa" x="84.5" y="49.5" font-size="15">λ</text><text class="fa" x="105" y="70" font-size="15">λ</text><text class="ft" x="84.5" y="29" font-size="14">1</text><text class="ft" x="105" y="49.5" font-size="14">1</text><text class="fb" x="127" y="92" font-size="15">μ</text><text class="fb" x="147" y="112" font-size="15">μ</text><text class="ft" x="147" y="92" font-size="14">1</text><text class="fg" x="140" y="48" font-size="20">0</text><text class="fg" x="82" y="102" font-size="20">0</text></svg>
         <h1>Die Jordansche Normalform</h1>
         <p class="untertitel">Was eine Matrix tut, wenn ihr Eigenvektoren
           fehlen: Aus fehlenden Richtungen werden Ketten, und in der Lösung
@@ -107,10 +123,29 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Eine Kirchenglocke wiegt mehrere Tonnen
+              und hängt still. Kann ein Kind sie mit einem Finger zum
+              Schwingen bringen, wenn die Lager kaum reiben?</p>
+            <div class="wahl">
+              <button>Nein, dafür ist sie viel zu schwer</button>
+              <button data-richtig>Ja, mit vielen kleinen Stupsern im richtigen Takt</button>
+              <button>Ja, mit einem einzigen langen Druck</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Jeder
+              Stupser im richtigen Takt legt ein kleines Stück dazu, und die
+              Stücke addieren sich: Der Ausschlag wächst gleichmäßig mit der
+              Zeit. In der Rechnung steht dafür ein Faktor, der nur
+              auftaucht, wenn einer Matrix Richtungen fehlen.</p>
+          </div>
+
           <p>Der Zeiger eines Messgeräts soll nach einem Sprung der Messgröße
             schnell auf dem neuen Wert stehen. Ist er zu schwach gedämpft,
             schwingt er über den Wert hinaus und pendelt sich erst langsam ein;
-            ist er zu stark gedämpft, kriecht er heran. Am schnellsten ohne
+            ist er zu stark gedämpft, kriecht er heran.</p>
+
+          <p>Am schnellsten ohne
             Überschwingen geht es genau dazwischen, im
             <strong>aperiodischen Grenzfall</strong> (Abb. 1). Dort hat die
             Bewegung eine merkwürdige Form: Die Abweichung vom Zielwert ist
@@ -166,7 +201,7 @@
               ist $(1 + \omega_0 t)\,\mathrm e^{-\omega_0 t}$.</figcaption>
           </figure>
 
-          <h2 id="fehlen">Wenn Eigenvektoren fehlen</h2>
+          <h2 id="fehlen">Wohin verschwindet eine Eigenrichtung?</h2>
 
           <p>Diagonalisieren heißt, ein Koordinatensystem aus Eigenvektoren zu
             finden. Das gelingt nicht immer. Schiebst du einen Stapel Karten
@@ -186,7 +221,7 @@
           <figure class="interaktiv" data-modell="verschmelzen">
             <span class="titel">Zum Ausprobieren</span>
             <figcaption>Die Matrix hat die Eigenwerte $1$ und $1 + \varepsilon$,
-              ihre Eigenrichtungen sind blau und rot. Der schwarze Startvektor
+              ihre Eigenrichtungen sind blau und rot. Der Startvektor
               $x_0$ wird aus Stücken längs dieser Richtungen zusammengesetzt
               (dünne Pfeile). Schiebe $\varepsilon$ gegen null: Die Stücke
               wachsen über das Bild hinaus und heben sich fast auf. Bei
@@ -202,7 +237,7 @@
             $\mathrm e^{\lambda t}$ nach $\lambda$, nämlich
             $t\,\mathrm e^{\lambda t}$.</p>
 
-          <h2 id="ketten">Ketten statt Eigenvektoren</h2>
+          <h2 id="ketten">Was tritt an ihre Stelle?</h2>
 
           <p>An die Stelle der fehlenden Eigenvektoren treten
             <strong>Hauptvektoren</strong>. Ein Eigenvektor $v$ wird von
@@ -210,7 +245,9 @@
             $A - \lambda E$ auf den Eigenvektor $v$ geschickt, erst ein zweiter
             Schritt führt auf null. So entsteht eine Kette wie eine Reihe
             Dominosteine: Jeder Stoß mit $A - \lambda E$ wirft einen Vektor der
-            Kette auf seinen Vorgänger, und der erste fällt auf null. In der
+            Kette auf seinen Vorgänger, und der erste fällt auf null.</p>
+
+          <p>In der
             Basis aus einer solchen Kette ist die Matrix fast diagonal. Auf der
             Diagonale steht $\lambda$, direkt darüber stehen Einsen, die den
             Stoß zum Vorgänger festhalten. Diese Form heißt
@@ -232,13 +269,15 @@
             </div>
           </div>
 
-          <h2 id="normalform">Jede Matrix hat eine Jordanform</h2>
+          <h2 id="normalform">Wie sieht jede Matrix im einfachsten Fall aus?</h2>
 
           <p>Der Hauptsatz dieser Seite sagt: Rechnet man mit komplexen
             Zahlen, so findet man für jede quadratische Matrix eine Basis aus
             solchen Ketten. In dieser Basis besteht die Matrix aus
             Jordan-Blöcken entlang der Diagonale und sonst aus Nullen. Die
-            Blöcke sind bis auf ihre Reihenfolge eindeutig. Zu einem Eigenwert
+            Blöcke sind bis auf ihre Reihenfolge eindeutig.</p>
+
+          <p>Zu einem Eigenwert
             gibt es so viele Blöcke, wie es unabhängige Eigenvektoren gibt,
             denn jede Kette beginnt mit genau einem. Zusammen sind die Blöcke so
             groß, wie oft der Eigenwert als Nullstelle des charakteristischen
@@ -259,9 +298,9 @@
             </div>
           </div>
 
-          <h2 id="zeit">Woher das t kommt</h2>
+          <h2 id="zeit">Warum wächst da etwas mit der Zeit?</h2>
 
-          <p>Ein Jordan-Block ist die Summe aus $\lambda$ mal der
+          <p data-symbole='{"x": "Ort", "x_0": "Anfangsort", "v_0": "Anfangsgeschwindigkeit"}'>Ein Jordan-Block ist die Summe aus $\lambda$ mal der
             Einheitsmatrix und einem Teil $N$ mit den Einsen. Dieser Teil
             verschiebt nur entlang der Kette, und nach so vielen Schritten,
             wie die Kette lang ist, bleibt nichts mehr übrig. Deshalb bricht die
@@ -306,12 +345,12 @@
                 linear mit $t$
                 (<a href="../schwingungen-wellen/erzwungene-schwingung.html#resonanz">Amplitudenresonanz</a>,
                 Aufgabe 4).</li>
-              <li><strong>Zerfallsketten:</strong> Zerfallen Mutter und Tochter
+              <li data-symbole='{"λ": "Zerfallskonstante (beide gleich)"}'><strong>Zerfallsketten:</strong> Zerfallen Mutter und Tochter
                 gleich schnell, steht in der Lösung $t\,\mathrm e^{-\lambda t}$
                 (<a href="../kernphysik/radioaktiver-zerfall.html#zerfallsketten">Zerfallsketten</a>,
                 Beispiel 3).</li>
-              <li><strong>Stabilität:</strong> Ein Gleichgewicht mit Eigenwerten
-                auf der imaginären Achse ist nur stabil, wenn dort keine
+              <li><strong>Stabilität:</strong> Ein Gleichgewicht eines linearen
+                Systems mit Eigenwerten auf der imaginären Achse ist nur stabil, wenn dort keine
                 Jordan-Blöcke der Länge $2$ oder mehr sitzen
                 (<a href="../mechanik/hamilton.html#fixpunkte">Fixpunkte</a>).</li>
             </ul>
@@ -336,19 +375,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Eine Matrix hat einen Eigenwert, der doppelt vorkommt. Ist sie deshalb sicher nicht diagonalisierbar?</summary>
-              <p>Nein. Die Einheitsmatrix der Ebene hat den Eigenwert $1$ doppelt und ist trotzdem schon diagonal, denn jede Richtung ist bei ihr eine Eigenrichtung. Es kommt darauf an, ob es zum doppelten Eigenwert auch zwei unabhängige Eigenvektoren gibt. Bei der Scherung gibt es nur einen, deshalb klappt es dort nicht.</p>
-            </details>
-            <details class="frage">
-              <summary>Ein Messzeiger ist fast, aber nicht ganz genau auf den aperiodischen Grenzfall eingestellt. Steht in seiner Bewegung dann der Faktor, der mit der Zeit wächst?</summary>
-              <p>Streng genommen nein. Schon eine kleine Abweichung trennt die beiden gleichen Eigenwerte, die Matrix wird diagonalisierbar und die Lösung ist eine Überlagerung zweier Exponentialfunktionen. Weil deren Exponenten fast gleich sind, sieht die Bewegung aber fast so aus wie im Grenzfall. Der Faktor entsteht erst im Grenzübergang, wenn die beiden Eigenrichtungen zusammenfallen.</p>
-            </details>
-            <details class="frage">
-              <summary>Ein kräftefreies Teilchen wird als System für Ort und Geschwindigkeit durch einen Jordan-Block zum Eigenwert null beschrieben. Heißt das, dass sich der Zustand nicht ändert?</summary>
-              <p>Nein. Unverändert bleibt nur der Eigenvektor, also ein Teilchen in Ruhe. Ein Zustand mit Geschwindigkeit ist ein Hauptvektor: Die Kette schiebt die Geschwindigkeit in den Ort, und der Ort wächst wie $x_0 + v_0 t$. Der Eigenwert null sorgt nur dafür, dass vor diesem Polynom keine wachsende oder abklingende Exponentialfunktion steht.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Eine Matrix hat einen Eigenwert, der doppelt vorkommt. Ist sie deshalb sicher nicht diagonalisierbar?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, es kommt auf die Eigenvektoren an</button>
+                <button>Ja, doppelt heißt immer eine zu wenig</button>
+                <button>Ja, außer der Eigenwert ist null</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die Einheitsmatrix der Ebene hat den Eigenwert $1$ doppelt und ist trotzdem schon diagonal, denn jede Richtung ist bei ihr eine Eigenrichtung. Es kommt darauf an, ob es zum doppelten Eigenwert auch zwei unabhängige Eigenvektoren gibt. Bei der Scherung gibt es nur einen, deshalb klappt es dort nicht.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Messzeiger ist fast, aber nicht ganz genau auf den aperiodischen Grenzfall eingestellt. Steht in seiner Bewegung dann der Faktor, der mit der Zeit wächst?</p>
+              <div class="wahl">
+                <button>Ja, fast genauso groß</button>
+                <button>Ja, aber er wächst langsamer</button>
+                <button data-richtig>Nein, erst im genauen Grenzfall</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Schon eine kleine Abweichung trennt die beiden gleichen Eigenwerte, die Matrix wird diagonalisierbar und die Lösung ist eine Überlagerung zweier Exponentialfunktionen. Weil deren Exponenten fast gleich sind, sieht die Bewegung aber fast so aus wie im Grenzfall. Der Faktor entsteht erst im Grenzübergang, wenn die beiden Eigenrichtungen zusammenfallen.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein kräftefreies Teilchen wird als System für Ort und Geschwindigkeit durch einen Jordan-Block zum Eigenwert null beschrieben. Heißt das, dass sich der Zustand nicht ändert?</p>
+              <div class="wahl">
+                <button>Ja, null heißt keine Änderung</button>
+                <button data-richtig>Nein, der Ort wächst mit der Zeit</button>
+                <button>Nein, das Teilchen wird langsamer</button>
+              </div>
+              <p data-symbole='{"x_0": "Anfangsort", "v_0": "Anfangsgeschwindigkeit"}' class="aufloesung" hidden><strong class="ergebnis"></strong>Unverändert bleibt nur der Eigenvektor, also ein Teilchen in Ruhe. Ein Zustand mit Geschwindigkeit ist ein Hauptvektor: Die Kette schiebt die Geschwindigkeit in den Ort, und der Ort wächst wie $x_0 + v_0 t$. Der Eigenwert null sorgt nur dafür, dass vor diesem Polynom keine wachsende oder abklingende Exponentialfunktion steht.</p>
+            </div>
           </div>
         </section>
 
@@ -424,7 +478,7 @@
               Nullstelle, sind also teilerfremd. Nach dem Lemma von Bézout
               (euklidischer Algorithmus) gibt es Polynome $a_i$ mit
               $$ a_1(t)\,q_1(t) + \dots + a_m(t)\,q_m(t) = 1 . $$</li>
-            <li>Setze $F$ ein und nenne $P_i = a_i(F)\,q_i(F)$. Dann ist
+            <li data-symbole='{"v": "beliebiger Vektor aus V"}'>Setze $F$ ein und nenne $P_i = a_i(F)\,q_i(F)$. Dann ist
               $$ P_1 + \dots + P_m = \mathrm{id}_V , $$
               jeder Vektor zerfällt also in Stücke $v = P_1 v + \dots + P_m v$.</li>
             <li>Jedes Stück liegt im passenden Hauptraum, denn mit
@@ -440,7 +494,7 @@
 
           <p>Auf $H_i$ hat $F$ nur den Eigenwert $\lambda_i$; das
             charakteristische Polynom von $F|_{H_i}$ ist deshalb eine Potenz
-            von $t - \lambda_i$, und weil die Grade sich zu $n$ addieren, ist
+            von $t - \lambda_i$, und weil das Produkt dieser Polynome $p_F$ ergibt, ist
             $\dim H_i = r_i$.</p>
 
           <div class="merkkasten">
@@ -466,7 +520,7 @@
               Abklingen und Schwingen; der zweite ist ein Polynom in $t$, weil
               die Reihe für nilpotentes $H$ abbricht. Jede Lösung eines
               linearen Systems mit konstanten Koeffizienten ist deshalb eine
-              Summe von Termen $t^j\,\mathrm e^{\lambda_i t}$ (Beispiel 2).</p>
+              Summe von Termen $t^j\,\mathrm e^{\lambda_i t}$ (Beispiele 1 und 3).</p>
           </div>
 
           <h2 id="ketten-zaehlen">Ketten und ihre Längen</h2>
@@ -597,8 +651,9 @@
             <p>Hermitesche Matrizen, also alle Observablen der Quantenmechanik,
               haben nur Blöcke der Länge $1$; das garantiert der
               <a href="spektralsatz.html#spektralsatz">Spektralsatz</a>.
-              Jordan-Blöcke tauchen erst in Systemen mit Gewinn und Verlust auf,
-              etwa bei gekoppelten Lichtleitern, von denen einer verstärkt und
+              In der Quantenmechanik und der Optik tauchen Jordan-Blöcke
+              deshalb erst bei nicht hermiteschen Matrizen auf, also in Systemen
+              mit Gewinn und Verlust, etwa bei gekoppelten Lichtleitern, von denen einer verstärkt und
               einer dämpft. Dort heißen die Parameterwerte, an denen zwei
               Eigenwerte samt Eigenvektoren zusammenfallen,
               <em>Exceptional Points</em>.</p>
@@ -621,10 +676,17 @@
             <li>Für die Basis: Ist $d$ die größte Blocklänge, wähle Vektoren
               $a$ in $\operatorname{Ker}(A - \lambda_i E)^d$, die nicht in
               $\operatorname{Ker}(A - \lambda_i E)^{d-1}$ liegen (so viele,
-              wie es Blöcke der Länge $d$ gibt), und bilde ihre Ketten
+              wie es Blöcke der Länge $d$ gibt, und so, dass auch keine
+              nichttriviale Linearkombination von ihnen darin liegt), und
+              bilde ihre Ketten
               $$ (A - \lambda_i E)^{d-1}a, \; \dots, \; (A - \lambda_i E)a, \; a . $$</li>
-            <li>Ergänze mit kürzeren Ketten, deren Startvektoren unabhängig von
-              allem schon Gewählten sind, bis der Hauptraum gefüllt ist. Die
+            <li data-symbole='{"l": "Länge der neuen Kette"}'>Ergänze mit kürzeren Ketten, deren Startvektoren so gewählt
+              sind: Für eine Kette der Länge $l$ liegt $a$ in
+              $\operatorname{Ker}(A - \lambda_i E)^l$ und ist unabhängig von
+              $\operatorname{Ker}(A - \lambda_i E)^{l-1}$ zusammen mit allen
+              schon gewählten Kettenvektoren aus
+              $\operatorname{Ker}(A - \lambda_i E)^l$. So geht es weiter, bis
+              der Hauptraum gefüllt ist. Die
               Ketten aller Eigenwerte nebeneinander als Spalten ergeben $S$,
               und zur Probe rechnet man $AS = SJ$ nach.</li>
           </ol>
@@ -635,7 +697,7 @@
             Lehrsatz, und weil $N_k^k = 0$, bricht jede Reihe nach $k$ Gliedern
             ab.</p>
 
-          <div class="merkkasten">
+          <div class="merkkasten" data-symbole='{"n": "Exponent"}'>
             <span class="titel">Satz (Funktionen eines Jordan-Blocks)</span>
             <p>Für $J = \lambda E_k + N_k$ gilt
               $$ J^n = \sum_{j=0}^{k-1} \binom{n}{j} \lambda^{n-j} N_k^j, \qquad \mathrm e^{Jt} = \mathrm e^{\lambda t} \sum_{j=0}^{k-1} \frac{t^j}{j!}\, N_k^j . $$
@@ -663,7 +725,7 @@
 
           <div class="alltag">
             <span class="titel">In der Physik: Grenzfall und Resonanz</span>
-            <p>Beim gedämpften Oszillator mit $\gamma = \omega_0$ hat die Matrix
+            <p data-symbole='{"x": "Auslenkung des Oszillators"}'>Beim gedämpften Oszillator mit $\gamma = \omega_0$ hat die Matrix
               den Block zu $-\gamma$ der Länge $2$, also
               $x(t) = (c_1 + c_2 t)\,\mathrm e^{-\gamma t}$; die Lösung geht
               trotzdem gegen null. Beim ungedämpften Oszillator, der mit seiner
@@ -686,7 +748,7 @@
             $\varepsilon$, sondern um $\varepsilon^{1/k}$: Bei $k = 10$ und
             $\varepsilon = 10^{-10}$ sind das $0{,}1$. Die Jordanform hängt
             nicht stetig von der Matrix ab, und fast jede Matrix ist
-            diagonalisierbar. Numerische Programme berechnen deshalb nie die
+            diagonalisierbar. Numerische Programme berechnen deshalb in der Regel nicht die
             Jordanform, sondern stabile Zerlegungen mit orthonormalen Basen
             wie die Schur-Zerlegung.</p>
 
@@ -940,6 +1002,9 @@
               <li>Welche Formen lassen sich durch das Minimalpolynom allein
                 nicht unterscheiden, und was hilft dann?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Anzahl der Formen <span class="eingabe"><input data-wert="5"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Die Blockgrößen müssen sich zu $4$ addieren, zähle alle Zerlegungen von $4$ in Summanden. Für (b): Die Zahl der Blöcke ist die Dimension des Eigenraums, der größte Block bestimmt den Exponenten im Minimalpolynom. Für (c): Vergleiche für jede Form beide Kennzahlen nebeneinander.</p>
@@ -990,6 +1055,10 @@
                 Wo ist er nach $2{,}0\,\mathrm s$ und wie schnell?</li>
               <li>Welche Bewegungen gehören zu den Eigenvektoren von $N$?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Ort <span class="eingabe"><input data-wert="4.38" data-einheit="m" data-toleranz="0.02"> <span class="einheit">m</span></span></label>
+              <label>Geschwindigkeit <span class="eingabe"><input data-wert="-7.6" data-einheit="m/s"> <span class="einheit">m/s</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Die Ableitung von $x$ ist $v$, die von $v$ ist $a$, und $a$ ist konstant. Berechne die Potenzen von $N$, bis eine verschwindet. Für (b): Weil $N$ nilpotent ist, bricht die Exponentialreihe nach wenigen Gliedern ab. Für (d): Ein Eigenvektor erfüllt $Ny = 0$, frage dich, welcher Zustand sich dann gar nicht ändert.</p>
@@ -1018,7 +1087,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"A": "gegebene Matrix", "S": "Matrix aus Kette und Eigenvektor", "J": "Jordanform", "v": "Eigenvektor am Anfang der Kette", "w": "Hauptvektor", "u": "zweiter Eigenvektor", "n": "Exponent", "t": "Unbestimmte des Polynoms"}'>
+          <div class="aufgabe" data-symbole='{"A": "gegebene Matrix", "S": "Matrix aus Kette und Eigenvektor", "J": "Jordanform", "v": "Eigenvektor am Anfang der Kette", "w": "Hauptvektor", "u": "zweiter Eigenvektor", "x": "Vektor des Eigenraums", "x_1": "erste Komponente von x", "x_2": "zweite Komponente von x", "x_3": "dritte Komponente von x", "n": "Exponent", "t": "Unbestimmte des Polynoms"}'>
             <h3>Aufgabe 3
               <span class="schwierigkeit" data-stufe="mittel">mittel</span>
             </h3>
@@ -1031,9 +1100,14 @@
               <li>Gib ein $S$ mit $S^{-1}AS = J$ an.</li>
               <li>Berechne $A^5$ ohne fünfmal zu multiplizieren.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Eigenwert <span class="eingabe"><input data-wert="3"> <span class="einheit"></span></span></label>
+              <label>Dimension des Eigenraums <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+              <label>$A^5$ links oben <span class="eingabe"><input data-wert="-162"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
-              <p>Für (a): Entwickle die Determinante nach der letzten Zeile; den Rang von $A - \lambda E$ beim mehrfachen Eigenwert liefert die Dimension des Eigenraums. Für (b): Wähle einen Hauptvektor $w$ außerhalb des Eigenraums, setze $v = (A - \lambda E)w$ und ergänze einen Eigenvektor $u$, der von $v$ unabhängig ist. Für (c): Schreibe $A = \lambda E + (A - \lambda E)$ und benutze das Minimalpolynom, dann bricht der Binomialsatz früh ab.</p>
+              <p>Für (a): Entwickle die Determinante nach der letzten Zeile; beim mehrfachen Eigenwert ist die Dimension des Eigenraums $3 - \operatorname{rk}(A - \lambda E)$. Für (b): Wähle einen Hauptvektor $w$ außerhalb des Eigenraums, setze $v = (A - \lambda E)w$ und ergänze einen Eigenvektor $u$, der von $v$ unabhängig ist. Für (c): Schreibe $A = \lambda E + (A - \lambda E)$ und benutze das Minimalpolynom, dann bricht der Binomialsatz früh ab.</p>
             </details>
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
@@ -1079,6 +1153,10 @@
                 $60\,\mathrm s$ für $f = 0{,}20\,\mathrm{m/s^2}$ und
                 $\omega = 3{,}0\,\mathrm{s^{-1}}$?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Rang <span class="eingabe"><input data-wert="3"> <span class="einheit"></span></span></label>
+              <label>Amplitude <span class="eingabe"><input data-wert="2" data-einheit="m"> <span class="einheit">m</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Vier Gleichungen erster Ordnung, eine für jede Komponente von $y$. Die Matrix ist eine Block-Dreiecksmatrix, ihr charakteristisches Polynom ist das Produkt der Polynome der Diagonalblöcke. Für (b): Der Rang sagt dir, wie viele unabhängige Eigenvektoren zu $\mathrm i\omega$ es gibt, also wie viele Blöcke. Für (c): zweimal mit der Produktregel ableiten; die Amplitude ist der Vorfaktor von $\sin(\omega t)$.</p>
@@ -1130,9 +1208,14 @@
                 dasselbe charakteristische Polynom, dasselbe Minimalpolynom und
                 gleich große Eigenräume. Wodurch unterscheiden sie sich?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Rang für $k = 1$ <span class="eingabe"><input data-wert="4"> <span class="einheit"></span></span></label>
+              <label>Rang für $k = 2$ <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+              <label>höchste Potenz von $t$ <span class="eingabe"><input data-wert="3"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
-              <p>Für (a): Die Zunahme von $\dim \operatorname{Ker}(A - \lambda E)^k$ von $k - 1$ nach $k$ zählt die Blöcke mit Länge mindestens $k$. Für (b): Rang und Kerndimension ergeben zusammen $7$; die höchste Potenz von $t$ hängt an der Länge des größten Blocks. Für (c): Rechne für beide Formen die Kerndimensionen aller Potenzen aus, nicht nur der ersten.</p>
+              <p>Für (a): Die Zunahme von $\dim \operatorname{Ker}(A - \lambda E)^k$ von $k - 1$ nach $k$ zählt die Blöcke mit Länge mindestens $k$. Für (b): Rang und Kerndimension ergeben zusammen $7$; die höchste Potenz von $t$ hängt an der Länge des größten Blocks. Für (c): Rechne für beide Formen die Kerndimensionen aller Potenzen aus, auch der zweiten und dritten.</p>
             </details>
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
@@ -1176,6 +1259,10 @@
                 und vergleiche für $\delta = 0{,}01$ ihre Aufspaltung mit der
                 Änderung von $\gamma$.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Verschiebung bei $k = 10$ <span class="eingabe"><input data-wert="0.1"> <span class="einheit"></span></span></label>
+              <label>Aufspaltung <span class="eingabe"><input data-wert="0.28355" data-toleranz="0.03"> <span class="einheit">· $\omega_0$</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Löse $(t - \lambda)^2 = \varepsilon$ und vergleiche die Verschiebung für sehr kleines $\varepsilon$ mit $\varepsilon$ selbst. Für (b): Die Gleichung $(t - \lambda)^k = \varepsilon$ hat $k$ komplexe Lösungen mit gleichem Abstand von $\lambda$. Für (c): Setze $\gamma = (1 + \delta)\,\omega_0$ in die Eigenwerte $-\gamma \pm \sqrt{\gamma^2 - \omega_0^2}$ ein und behalte unter der Wurzel nur den führenden Term in $\delta$.</p>

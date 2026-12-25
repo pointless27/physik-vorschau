@@ -77,7 +77,8 @@
       });
 
       /* Kurven */
-      var n = Math.max(400, Math.round((re - li) * 2));
+      /* n durch 6 teilbar: Dann liegt bei δ = 0, 2π und 4π je ein Punkt genau auf der Spitze */
+      var n = 6 * Math.ceil(Math.max(400, (re - li) * 2) / 6);
       var pt = [], pr = [];
       for (var i = 0; i <= n; i++) {
         var d = d0 + (d1 - d0) * i / n;
@@ -88,8 +89,10 @@
       }
       s("polyline", { "class": "kurve kupfer", points: pr.join(" "), fill: "none" }, g);
       s("polyline", { "class": "kurve blau", points: pt.join(" "), fill: "none" }, g);
-      txt(g, X(Math.PI) , Y(1) + 14, "reflektiert", "klein kupfer halo", "middle");
-      txt(g, X(2 * Math.PI) + 8, Y(1) + 14, "durchgelassen", "klein blau halo", "start");
+      /* bei schwacher Spiegelung bleibt die rote Kurve unten: Wort dort statt oben */
+      txt(g, X(Math.PI), tmin > 0.5 ? Y(1 - tmin) - 8 : Y(1) + 14, "reflektiert", "klein kupfer halo", "middle");
+      if (tmin > 0.5) txt(g, X(Math.PI), Y(tmin) + 18, "durchgelassen", "klein blau halo", "middle");
+      else txt(g, X(2 * Math.PI) + 8, Y(1) + 14, "durchgelassen", "klein blau halo", "start");
 
       var p = 100 * tmin;
       werte.min.textContent = zahl(p, p < 0.01 ? 3 : p < 1 ? 2 : 0) + " %";

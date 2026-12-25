@@ -92,6 +92,7 @@ function starteFormeln() {
     dgl:           '<path d="M12 12c.6-1.1 2.3-.8 2.4.6.2 1.8-2 3-3.7 2.3-2.5-1-2.8-4.4-.9-6.2 2.6-2.4 7-1.4 8.3 1.8 1.6 4-1.4 8.2-5.6 8.4C7.3 19.1 3.6 15.2 4.2 10.5"/><path d="M2.6 12.5l1.6-2 2 1.6"/>',
     funktionentheorie: '<path d="M2.5 12h19M12 2.5v19"/><circle cx="12" cy="12" r="6.3"/><path d="M16.2 5.6l1.9 1.6-1.4 2.1"/>',
     astrophysik:   '<path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1L3.2 9.2l6.1-.8z"/>',
+    "zum-spielen": '<circle cx="12" cy="12" r="9.3"/><path d="M10 8.2l6 3.8-6 3.8z"/>',
     universum:     '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><path d="M8.6 10.2c2.2-1.1 4.6-1.1 6.8 0"/>',
     landkarte:     '<circle cx="5" cy="5.5" r="2.2"/><circle cx="18.5" cy="8" r="2.2"/><circle cx="7" cy="18.5" r="2.2"/><circle cx="17" cy="19" r="2.2"/><path d="M6.8 7l9.6 0.8M5.6 7.7l1 8.6M16.6 9.8L8.7 17M18.2 10.2l-0.9 6.6"/>',
     formelsammlung:'<path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>',
@@ -279,7 +280,7 @@ function starteFormeln() {
     marke.href = ROOT + "index.html";
     var symbol = el("span", "marke-symbol");
     symbol.innerHTML = LOGO_SVG;
-    marke.append(symbol, el("span", null, "Physik für Neugierige"));
+    marke.append(symbol, el("span", null, "Astrophysikus"));
 
     /* Menü: "Themen" klappt die Bereiche auf, daneben die Themensuche.
        Zur Startseite führt das Logo. */
@@ -322,136 +323,6 @@ function starteFormeln() {
     }
   }
 
-  /* ---------------------------------------------------------------------
-     Baum-Bausteine (2026-11-27): aufklappbare Äste mit gebogenen Linien,
-     Idee "Branched Menu" (React Bits, MIT), ohne React neu gebaut. Genutzt
-     vom Menü „Themen ▾“ (unten) und vom Themenbaum auf themen/index.html
-     (js/uebersichten.js). Die Linien sind ein SVG, das NACH dem Layout aus
-     den echten Zeilenpositionen gezeichnet wird (stimmt auch bei Umbruch
-     und anderer Schriftgröße). Beim Überfahren/Fokus zieht sich eine
-     Linie in der Bereichsfarbe zur Zeile; die Zeile der aktuellen Seite
-     (aria-current) behält ihre Linie. CSS: css/teile/uebersichten.css.
-     --------------------------------------------------------------------- */
-  var SVG_NS = "http://www.w3.org/2000/svg";
-  var STAMM = 10, BOGEN = 9, ENDE = 30;   /* Stamm-x, Bogenradius, Astende (px) */
-
-  function zeichneAst(ast) {
-    var svg = ast.querySelector(".baum-linien");
-    var liste = ast.querySelector(".baum-liste");
-    var zeilen = ast.querySelectorAll(".baum-zeile");
-    if (!svg || !zeilen.length || !liste.offsetHeight) return;
-    svg.setAttribute("height", liste.offsetHeight);
-    svg.textContent = "";
-    /* Ast auf die Mitte der ERSTEN Textzeile (bei Umbruch auf dem Handy) */
-    var ys = Array.prototype.map.call(zeilen, function (z) {
-      var cs = getComputedStyle(z.firstChild);
-      var mitte = parseFloat(cs.paddingTop) + parseFloat(cs.lineHeight) / 2;
-      return z.offsetTop + (isFinite(mitte) ? mitte : z.offsetHeight / 2);
-    });
-    function pfad(klasse, d) {
-      var p = document.createElementNS(SVG_NS, "path");
-      p.setAttribute("class", klasse);
-      p.setAttribute("d", d);
-      svg.append(p);
-      return p;
-    }
-    function bogen(y) {
-      return " A " + BOGEN + " " + BOGEN + " 0 0 0 " + (STAMM + BOGEN) + " " + y + " H " + ENDE;
-    }
-    pfad("baum-grund", "M " + STAMM + " 0 V " + (ys[ys.length - 1] - BOGEN));
-    ys.forEach(function (y) { pfad("baum-grund", "M " + STAMM + " " + (y - BOGEN) + bogen(y)); });
-    ys.forEach(function (y, i) {
-      var laenge = (y - BOGEN) + Math.PI * BOGEN / 2 + (ENDE - STAMM - BOGEN);
-      var p = pfad("baum-spur", "M " + STAMM + " 0 V " + (y - BOGEN) + bogen(y));
-      p.style.strokeDasharray = laenge;
-      p.style.strokeDashoffset = laenge;
-      if (zeilen[i].querySelector("[aria-current]") || zeilen[i].classList.contains("baum-einstieg")) p.setAttribute("data-fest", "");
-      zeilen[i].baumSpur = p;
-    });
-  }
-
-  /* Eine Zeile: Name, rechts optional Zahl/Zusatz (mit Punktlinie) */
-  function baumZeile(name, href, zusatz, klasse) {
-    var li = el("li", "baum-zeile" + (klasse ? " " + klasse : ""));
-    var a = el("a");
-    a.href = href;
-    a.append(el("span", "baum-name", name));
-    if (zusatz != null) a.append(el("span", "baum-zahl", String(zusatz)));
-    li.append(a);
-    return li;
-  }
-
-  /* Ein Ast: o.kopf (Knoten im Klappknopf), o.rechts (Knoten neben dem
-     Knopf), o.zeilen (baumZeile), o.offen, o.zweig (Farbe), o.umschalten
-     (ast, offen). ast.setzeOffen(bool) klappt von außen. */
-  function baumAst(o) {
-    var ast = el("section", "baum-ast");
-    if (o.zweig) ast.setAttribute("data-zweig", o.zweig);
-
-    var kopf = el("div", "baum-kopf");
-    var knopf = el("button", "baum-knopf");
-    knopf.type = "button";
-    var pfeil = el("span", "baum-pfeil", "›");
-    pfeil.setAttribute("aria-hidden", "true");
-    knopf.append(pfeil);
-    (o.kopf || []).forEach(function (k) { knopf.append(k); });
-    kopf.append(knopf);
-    (o.rechts || []).forEach(function (k) { kopf.append(k); });
-
-    var koerper = el("div", "baum-koerper");
-    var falte = el("div", "baum-falte");
-    var innen = el("div", "baum-innen");
-    var svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("class", "baum-linien");
-    svg.setAttribute("width", ENDE + 2);
-    svg.setAttribute("aria-hidden", "true");
-    var ul = el("ul", "baum-liste");
-    o.zeilen.forEach(function (z) { ul.append(z); });
-    innen.append(svg, ul);
-    falte.append(innen);
-    koerper.append(falte);
-    ast.append(kopf, koerper);
-
-    ast.setzeOffen = function (offen) {
-      ast.toggleAttribute("data-offen", offen);
-      knopf.setAttribute("aria-expanded", offen ? "true" : "false");
-      koerper.inert = !offen;
-    };
-    ast.setzeOffen(!!o.offen);
-    knopf.addEventListener("click", function () {
-      var offen = !ast.hasAttribute("data-offen");
-      ast.setzeOffen(offen);
-      if (offen) zeichneAst(ast);
-      if (o.umschalten) o.umschalten(ast, offen);
-    });
-
-    function spur(ev, an) {
-      var zeile = ev.target.closest(".baum-zeile");
-      if (zeile && zeile.baumSpur) zeile.baumSpur.toggleAttribute("data-an", an);
-    }
-    ul.addEventListener("mouseover", function (ev) { spur(ev, true); });
-    ul.addEventListener("mouseout", function (ev) { spur(ev, false); });
-    ul.addEventListener("focusin", function (ev) { spur(ev, true); });
-    ul.addEventListener("focusout", function (ev) { spur(ev, false); });
-    return ast;
-  }
-
-  /* Alle Äste in einem Behälter zeichnen; neu bei geänderter Breite und
-     wenn die Schriften geladen sind (Auf-/Zuklappen ändert nur die Höhe).
-     Gibt eine Funktion zurück, die alles sofort neu zeichnet. */
-  function baumBeobachten(behaelter) {
-    var breite = -1;
-    function alle(erzwingen) {
-      if (erzwingen !== true && behaelter.offsetWidth === breite) return;
-      breite = behaelter.offsetWidth;
-      Array.prototype.forEach.call(behaelter.querySelectorAll(".baum-ast"), zeichneAst);
-    }
-    alle(true);
-    if (window.ResizeObserver) new ResizeObserver(alle).observe(behaelter);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { alle(true); });
-    return function () { alle(true); };
-  }
-
   /* Aufklappmenü "Themen": öffnet per Klick/Antippen, mit Maus auch beim
      Überfahren. Schließt bei Klick daneben, Esc oder wenn der Fokus das
      Menü verlässt. */
@@ -465,98 +336,91 @@ function starteFormeln() {
     pfeil.setAttribute("aria-hidden", "true");
     knopf.append(el("span", null, "Themen"), pfeil);
 
-    /* Zwei Spalten (2026-11-25): links die Bereiche + Universum, rechts
-       „Nachschlagen“; am Handy untereinander (kopf-fuss.css) */
+    /* Inhalt (seit 2026-12-24, Wahl des Betreibers): EIN Aufbau, zwei
+       Ansichten, umgeschaltet nur im CSS (kopf-fuss.css):
+         PC und Tablet  alle Fachgebiete offen in drei Spalten, ohne Bilder
+         Handy          Bildkacheln der Bereiche, ohne Fachgebiete
+       Jeder Bereich ist ein Block: Kopf-Link (Bild, Icon, Name) zur
+       Bereichsseite, darunter die Links zu den Fachgebieten. */
     var menue = el("div", "themen-menue");
     menue.id = "themen-menue";
-    var links = el("div", "menue-spalte menue-bereiche");
-    /* Zwei Gruppen wie auf der Startseite (2026-11-29): oben die Bereiche
-       mit zweig.breit („Physik von Grund auf“), nach einer gestrichelten
-       Linie die übrigen plus Interaktives Universum („Zum Staunen und
-       Ausprobieren“). */
-    links.append(el("p", "menue-gruppe", "Physik von Grund auf"));
-    var zweiteGruppe = false;
-    /* Bereiche als Baum (Wunsch des Betreibers 2026-11-27): Kopf wie
-       bisher (Icon, Name, Untertitel) klappt die Fachgebiete auf (bei
-       Mathe-Grundlagen die Kapitel), letzte Zeile führt zur Bereichsseite.
-       Immer nur ein Ast offen; anfangs der Bereich der aktuellen Seite. */
-    var aktuell = document.body.getAttribute("data-zweig");
+    var seiteId = document.body.getAttribute("data-seite");
     var hierThema = findeThema(document.body.getAttribute("data-thema"));
-    if (hierThema) aktuell = hierThema.gebiet.zweig;
-    var aeste = [];
-    (SITE.zweige || []).forEach(function (z) {
-      var gebiete = gebieteVon(z);
-      if (gebiete.length === 0) return;
-      var zeilen = gebiete.length === 1
-        ? gebiete[0].kapitel.map(function (k) {
-            var li = baumZeile(k.name, zweigLink(z, kapitelId(gebiete[0], k)), null);
-            if (hierThema && hierThema.kapitel === k) li.firstChild.setAttribute("aria-current", "true");
-            return li;
-          })
-        : gebiete.map(function (g) {
-            var li = baumZeile(g.name, zweigLink(z, g.id), null);
-            if (hierThema && hierThema.gebiet === g) li.firstChild.setAttribute("aria-current", "true");
-            return li;
-          });
-      var ganz = baumZeile("Ganzer Bereich", zweigLink(z), "›", "baum-ganz");
-      if (z.id === document.body.getAttribute("data-zweig")) ganz.firstChild.setAttribute("aria-current", "page");
-      zeilen.push(ganz);
-      var text = el("span", "menue-text");
-      text.append(el("span", "menue-name", z.name));
-      if (z.untertitel) text.append(el("span", "menue-zeile", z.untertitel));
-      var ast = baumAst({
-        kopf: [iconElement(z.id), text], zeilen: zeilen, zweig: z.id,
-        offen: z.id === aktuell,
-        umschalten: function (dieser, offen) {
-          if (offen) aeste.forEach(function (x) { if (x !== dieser) x.setzeOffen(false); });
-        }
-      });
-      if (z.id === aktuell) ast.setAttribute("data-hier", "");
-      aeste.push(ast);
-      if (!z.breit && !zweiteGruppe) {
-        zweiteGruppe = true;
-        links.append(el("p", "menue-gruppe menue-gruppe-trenn", "Zum Staunen und Ausprobieren"));
-      }
-      links.append(ast);
-    });
-    /* Interaktives Universum: letzter Eintrag der zweiten Gruppe */
-    var uni = el("a", "menue-eintrag");
-    uni.href = ROOT + "themen/interaktives-universum.html";
-    if (document.body.getAttribute("data-seite") === "universum") uni.setAttribute("aria-current", "page");
-    var uniText = el("span", "menue-text");
-    uniText.append(el("span", "menue-name", "Interaktives Universum"),
-      el("span", "menue-zeile", "Modelle zum Ausprobieren"));
-    uni.append(iconElement("universum"), uniText);
-    links.append(uni);
-    menue.append(links);
-    /* Werkzeug-Seiten (SITE.extras): kompakt in der rechten Spalte */
-    if (SITE.extras && SITE.extras.length) {
-      var rechts = el("div", "menue-spalte menue-nachschlagen");
-      rechts.append(el("p", "menue-gruppe", "Nachschlagen"));
-      menue.append(rechts);
-      var seiteId = document.body.getAttribute("data-seite");
-      SITE.extras.forEach(function (x) {
-        var a = el("a", "menue-eintrag menue-klein");
-        a.href = ROOT + x.datei;
-        if (x.id === seiteId) a.setAttribute("aria-current", "page");
-        var t = el("span", "menue-text");
-        t.append(el("span", "menue-name", x.name), el("span", "menue-zeile", x.zeile));
-        a.append(iconElement(x.id), t);
-        rechts.append(a);
-      });
+
+    function block(id, name, href, inhalt, istHier) {
+      var b = el("section", "menue-block");
+      b.setAttribute("data-zweig", id);
+      var kopf = el("a", "menue-kopf");
+      kopf.href = href;
+      if (istHier) kopf.setAttribute("aria-current", "page");
+      var bild = el("img");
+      bild.loading = "lazy";   /* am PC ausgeblendet, wird dort also nie geladen */
+      bild.alt = "";
+      bild.src = ROOT + "bilder/menue/" + id + ".jpg";
+      kopf.append(bild, iconElement(id), el("span", "menue-name", name));
+      b.append(kopf, inhalt);
+      return b;
     }
-    var alle = el("a", "menue-alle", "Alle Bereiche im Überblick →");
+
+    /* Block eines Bereichs mit seinen Fachgebieten; hat er nur eines
+       (z. B. Mathe-Grundlagen), stehen dort dessen Kapitel */
+    function zweigBlock(id) {
+      var z = findeZweig(id), gebiete = gebieteVon(z), liste = el("ul");
+      function zeile(name, ziel, istHier) {
+        var li = el("li"), a = el("a", null, name);
+        a.href = zweigLink(z, ziel);
+        if (istHier) a.setAttribute("aria-current", "true");
+        li.append(a);
+        liste.append(li);
+      }
+      if (gebiete.length === 1) {
+        gebiete[0].kapitel.forEach(function (k) {
+          zeile(k.name, kapitelId(gebiete[0], k), hierThema && hierThema.kapitel === k);
+        });
+      } else {
+        gebiete.forEach(function (g) { zeile(g.name, g.id, hierThema && hierThema.gebiet === g); });
+      }
+      return block(id, z.name, zweigLink(z), liste, document.body.getAttribute("data-zweig") === id);
+    }
+
+    function spalte() {
+      var s = el("div", "menue-spalte");
+      Array.prototype.forEach.call(arguments, function (k) { s.append(k); });
+      return s;
+    }
+
+    /* Die Spalten sind von Hand verteilt, damit sie etwa gleich lang werden.
+       Die Gruppenköpfe (menue-gruppe) sieht man nur am Handy. */
+    var raster = el("div", "menue-raster");
+    raster.append(
+      spalte(el("p", "menue-gruppe", "Physik von Grund auf"), zweigBlock("physik"), zweigBlock("methoden")),
+      spalte(zweigBlock("mathematik"), el("p", "menue-gruppe", "Zum Staunen und Ausprobieren"), zweigBlock("kosmos")),
+      spalte(zweigBlock("alltagsphysik"),
+        block("universum", "Interaktives Universum", ROOT + "themen/interaktives-universum.html",
+          el("p", "menue-zeile", "Große 3D-Modelle, in denen du selbst steuerst"), seiteId === "universum"),
+        block(SITE.spielseite.id, SITE.spielseite.name, ROOT + SITE.spielseite.datei,
+          el("p", "menue-zeile", SITE.spielseite.zeile), seiteId === SITE.spielseite.id)));
+
+    /* Werkzeug-Seiten (SITE.extras) als schmale Zeile unten */
+    var fuss = el("div", "menue-fuss");
+    SITE.extras.forEach(function (x) {
+      var a = el("a");
+      a.href = ROOT + x.datei;
+      if (x.id === seiteId) a.setAttribute("aria-current", "page");
+      a.append(iconElement(x.id), el("span", null, x.name));
+      fuss.append(a);
+    });
+    var alle = el("a", "menue-alle", "Alle Bereiche");
     alle.href = ROOT + "themen/index.html";
-    menue.append(alle);
+    fuss.append(alle);
+    menue.append(raster, fuss);
     huelle.append(knopf, menue);
-    var zeichneMenue = baumBeobachten(links);
 
     var offen = false, perHover = false, zeit = null;
     function setze(zustand) {
       offen = zustand;
       knopf.setAttribute("aria-expanded", String(zustand));
       huelle.classList.toggle("offen", zustand);
-      if (zustand) zeichneMenue();
     }
     knopf.addEventListener("click", function () {
       /* per Maus schon geöffnet: Klick lässt es offen (statt zu schließen) */
@@ -588,21 +452,29 @@ function starteFormeln() {
   }
 
   /* ---------------------------------------------------------------------
-     Themensuche in der Kopfzeile (Lupe neben "Themen"). Sie findet nur
-     die Online-Themen aus js/daten.js: über Titel, Fachgebiet, Kapitel,
-     id und das optionale Feld "stichworte" eines Themas, NICHT über den
-     Seitentext. Groß-/Kleinschreibung und Umlaute (ä = ae) sind egal,
-     alle eingegebenen Wörter müssen vorkommen. Öffnen per Klick, mit "/"
+     Themensuche in der Kopfzeile (Lupe neben "Themen"). Sie findet die
+     Online-Themen, die Werkzeug-Seiten und die 3D-Modelle aus js/daten.js:
+     über Titel, Fachgebiet, Kapitel, id, das Feld "stichworte", die Liste
+     SITE.suchwoerter und den Suchindex (Begriffe, Überschriften und
+     häufige Hauptwörter der Seite). Groß-/Kleinschreibung und Umlaute
+     (ä = ae) sind egal. Füllwörter („warum ist der …“) zählen nicht, alle
+     übrigen Wörter müssen vorkommen. Öffnen per Klick, mit "/"
      oder Strg+K; Pfeiltasten wählen, Enter öffnet, Esc schließt.
      --------------------------------------------------------------------- */
   var SUCH_MAX = 8;   /* höchstens so viele Treffer zeigen */
 
+  /* NFKD zerlegt Buchstaben mit Akzent (é → e + Akzent) und macht aus
+     hochgestellten Ziffern normale: „mc²“ → „mc2“ */
   function normiere(text) {
     return String(text).toLowerCase()
       .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
-      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .normalize("NFKD").replace(/[̀-ͯ]/g, "")
       .replace(/[^a-z0-9]+/g, " ").trim();
   }
+
+  /* Wie normiere(), aber ganz ohne Lücken. So sind „Schwarzschildradius“
+     und „Schwarzschild-Radius“ oder „E=mc²“ und „E = mc²“ dasselbe. */
+  function eng(text) { return normiere(text).replace(/ /g, ""); }
 
   var suchBestand = null;
   function suchEintraege() {
@@ -612,23 +484,37 @@ function starteFormeln() {
       g.kapitel.forEach(function (k) {
         k.themen.forEach(function (t) {
           if (t.status !== "online") return;
+          var woerter = (t.stichworte || []).concat((SITE.suchwoerter || {})[t.id] || []);
           suchBestand.push({
-            thema: t, gebiet: g, kapitel: k,
+            thema: t, gebiet: g, kapitel: k, woerter: woerter,
             titel: " " + normiere(t.titel),
-            rest: " " + normiere([g.name, k.name, t.id].concat(t.stichworte || []).join(" "))
+            rest: " " + normiere([g.name, k.name, t.id].concat(woerter, t.suchziel || []).join(" ")),
+            stichworte: woerter.map(eng),
+            suchziel: (t.suchziel || []).map(eng)
           });
         });
       });
     });
-    /* Werkzeug-Seiten (Landkarte, Formelsammlung …) */
-    (SITE.extras || []).forEach(function (x) {
+    /* Seiten ohne Fachgebiet; bereich = Name in der Trefferliste */
+    function nimmSeite(x, bereich, datei, icon) {
       suchBestand.push({
-        thema: { id: x.id, titel: x.name, datei: x.datei, status: "online" },
-        gebiet: { id: x.id, name: "Nachschlagen" }, kapitel: { name: x.zeile },
+        thema: { id: x.id, titel: x.name, datei: datei, status: "online" },
+        gebiet: { id: icon, name: bereich }, kapitel: { name: x.zeile },
+        woerter: x.stichworte || [],
         titel: " " + normiere(x.name),
-        rest: " " + normiere([x.zeile].concat(x.stichworte || []).join(" "))
+        rest: " " + normiere([x.zeile].concat(x.stichworte || [], x.suchziel || []).join(" ")),
+        stichworte: (x.stichworte || []).map(eng),
+        suchziel: (x.suchziel || []).map(eng)
       });
+    }
+    /* Werkzeug-Seiten (Landkarte, Formelsammlung …) */
+    (SITE.extras || []).forEach(function (x) { nimmSeite(x, "Nachschlagen", x.datei, x.id); });
+    /* 3D-Modelle des Interaktiven Universums */
+    (SITE.modelle || []).forEach(function (x) {
+      nimmSeite(x, "3D-Modell", "themen/universum/" + x.id + ".html", "universum");
     });
+    /* Sammelseite „Zum Spielen“ */
+    if (SITE.spielseite) nimmSeite(SITE.spielseite, "Zum Ausprobieren", SITE.spielseite.datei, "universum");
     return suchBestand;
   }
 
@@ -649,14 +535,36 @@ function starteFormeln() {
 
   /* Die Suchwörter eines Themas, normiert wie die Anfrage:
      { text, norm, anker, art } – art b = Begriff, u = Überschrift,
-     w = Fachwort im Text. Ohne geladenen Index: leere Liste. */
+     w = Fachwort im Text, t = häufiges Hauptwort der Seite (im Index
+     stehen alle zusammen in einem Eintrag, das spart Platz).
+     Ohne geladenen Index: leere Liste. */
   function indexVon(e) {
     if (e.index) return e.index;
     if (!window.SUCHINDEX) return [];
-    e.index = (window.SUCHINDEX[e.thema.id] || []).map(function (x) {
-      return { text: x[0], norm: " " + normiere(x[0]), anker: x[1], art: x[2] };
+    e.index = [];
+    (window.SUCHINDEX[e.thema.id] || []).forEach(function (x) {
+      (x[2] === "t" ? x[0].split(" ") : [x[0]]).forEach(function (text) {
+        e.index.push({ text: text, norm: " " + normiere(text), eng: eng(text), anker: x[1], art: x[2] });
+      });
     });
     return e.index;
+  }
+
+  /* Wörter, die beim Suchen nichts sagen. Wer „Warum ist Eis glatt?“
+     eintippt, sucht „Eis glatt“. Geschrieben wie nach normiere() (ü = ue). */
+  var FUELLWOERTER = {};
+  ("warum wieso weshalb wie was wer wo wann woher wohin welche welcher welches ist sind war wird werden " +
+   "sehen sieht geht kommt hat haben kann koennen gibt macht passiert funktioniert der die das den dem des ein eine einen einem einer " +
+   "und oder von vom zum zur zu im in am an auf bei mit fuer man ich du wir es er sie sich nicht " +
+   "eigentlich einfach erklaert erklaerung bedeutet heisst").split(" ")
+    .forEach(function (w) { FUELLWOERTER[w] = true; });
+
+  /* Die Wörter der Anfrage ohne Füllwörter; besteht sie nur aus
+     Füllwörtern (oder ist sie noch nicht fertig getippt), bleiben alle */
+  function suchWoerter(anfrage) {
+    var alle = normiere(anfrage).split(" ").filter(Boolean);
+    var ohne = alle.filter(function (w) { return !FUELLWOERTER[w]; });
+    return ohne.length ? ohne : alle;
   }
 
   /* Treffer nach Punkten, je Suchwort der beste Fund:
@@ -664,15 +572,23 @@ function starteFormeln() {
        irgendwo im Titel 2, Fachgebiet/Kapitel/Stichwort 1,
        Überschrift oder Fachwort (Wortanfang) 1, Begriff mitten im
        Wort 1 („pendel“ in „Fadenpendel“), Überschrift/Fachwort mitten
-       im Wort 0,5. Jedes Suchwort muss irgendwo vorkommen.
+       im Wort 0,5, häufiges Hauptwort der Seite (Wortanfang) 0,5.
+     Jedes Suchwort muss irgendwo vorkommen. Kurze Wörter (bis 3 Zeichen)
+     zählen im Titel nur am Anfang oder Ende eines Worts, sonst fände
+     „ISS“ die Poisson-Gleichung.
      Gleichstand: mehr Funde im Index zuerst (wer „Pendel“ sucht, will
      das Thema mit Feder-, Faden- und Sekundenpendel), sonst Reihenfolge
      in daten.js.
+     Zusammen oder getrennt geschrieben ist egal (ab 4 Zeichen).
+     Steht die ganze Anfrage im Feld „suchziel“ eines Themas (js/daten.js),
+     kommt es zuerst: Wer „Quantenmechanik“ sucht, landet beim Einstieg
+     und nicht bei der Dirac-Gleichung.
      Kam ein Wort nicht im Titel vor, merkt sich der Treffer den
      Fund im Index (grund): Die Liste zeigt ihn an, und der Link springt
      direkt zum passenden Abschnitt. */
-  function sucheThemen(anfrage) {
-    var woerter = normiere(anfrage).split(" ").filter(Boolean);
+  function sucheGenau(anfrage) {
+    var woerter = suchWoerter(anfrage);
+    var ganz = woerter.join("");
     if (woerter.length === 0) return [];
     var treffer = [];
     suchEintraege().forEach(function (e, nr) {
@@ -680,12 +596,14 @@ function starteFormeln() {
       for (var i = 0; i < woerter.length; i++) {
         var w = woerter[i], beste = 0, fund = null;
         if (e.titel.indexOf(" " + w) !== -1) beste = 4;
-        else if (w.length > 1 && e.titel.indexOf(w) !== -1) beste = 2;
+        else if (w.length > 1 && (w.length > 3 ? e.titel : e.titel + " ").indexOf(w.length > 3 ? w : w + " ") !== -1) beste = 2;
         else if (e.rest.indexOf(" " + w) !== -1) beste = 1;
+        else if (w.length >= 4 && e.stichworte.some(function (s) { return s.indexOf(w) === 0; })) beste = 1;
         if (beste < 4) {
           indexVon(e).forEach(function (x) {
             var p = 0;
-            if (x.norm.indexOf(" " + w) !== -1) p = x.art === "b" ? 3 : 1;
+            if (x.art === "t") p = x.norm.indexOf(" " + w) === 0 ? 0.5 : 0;
+            else if (x.norm.indexOf(" " + w) !== -1 || (w.length >= 4 && x.eng.indexOf(w) === 0)) p = x.art === "b" ? 3 : 1;
             else if (w.length >= 4 && x.norm.indexOf(w) !== -1) p = x.art === "b" ? 1 : 0.5;
             if (p) funde++;
             if (p > beste) { beste = p; fund = x; }
@@ -695,10 +613,123 @@ function starteFormeln() {
         punkte += beste;
         if (fund && beste > grundPunkte) { grund = fund; grundPunkte = beste; }
       }
+      /* Alle Suchwörter in EINEM Begriff oder einer Überschrift („Warum fällt
+         der Mond nicht herunter?“): Das ist ein echter Treffer, auch wenn
+         einzelne Wörter nur mitten im Wort passen („runter“). Außerdem nennt
+         die Liste dann diese Stelle und nicht die erste mit einem der Wörter. */
+      if (woerter.length > 1) {
+        var amStueck = indexVon(e).filter(function (x) {
+          return x.art !== "t" && woerter.every(function (w) {
+            return x.norm.indexOf(w.length >= 4 ? w : " " + w) !== -1;
+          });
+        })[0];
+        if (amStueck) {
+          punkte = Math.max(punkte, woerter.length);
+          if (grund) grund = amStueck;
+        }
+      }
+      /* Feld suchziel: besser als jeder Titel-Treffer (höchstens 4 je Wort) */
+      if (e.suchziel.indexOf(ganz) !== -1) punkte = woerter.length * 4 + 1;
       treffer.push({ e: e, punkte: punkte, funde: funde, nr: nr, grund: grund });
     });
     treffer.sort(function (a, b) { return b.punkte - a.punkte || b.funde - a.funde || a.nr - b.nr; });
-    return treffer.map(function (t) { return { thema: t.e.thema, gebiet: t.e.gebiet, kapitel: t.e.kapitel, grund: t.grund }; });
+    var liste = treffer.map(function (t) { return { thema: t.e.thema, gebiet: t.e.gebiet, kapitel: t.e.kapitel, grund: t.grund }; });
+    /* Schwach (2026-12-24): Selbst der beste Treffer hat je Suchwort weniger als
+       einen Punkt, mindestens ein Wort kommt dort also bloß irgendwo im Text
+       vor („Flugzeug“ beim Ballwurf). Die Liste zeigt das dann an. */
+    liste.schwach = treffer.length > 0 && treffer[0].punkte < woerter.length;
+    return liste;
+  }
+
+  /* ----- Tippfehler -----
+     Nur wenn die genaue Suche nichts findet: Jedes unbekannte Wort wird
+     durch das ähnlichste bekannte ersetzt. Ähnlich heißt, wenige Buchstaben
+     müssen geändert, ergänzt, gestrichen oder mit dem Nachbarn getauscht
+     werden (Damerau-Levenshtein-Abstand). Kurze Wörter dürfen einen Fehler
+     haben, ab 7 Buchstaben zwei. */
+  var wortschatz = null, wortschatzMitIndex = false;
+  function bekannteWoerter() {
+    if (wortschatz && wortschatzMitIndex === !!window.SUCHINDEX) return wortschatz;
+    var anzahl = {}, schreibweise = {};
+    function nimm(text) {
+      String(text).split(/[^A-Za-zÀ-ž0-9]+/).forEach(function (w) {
+        var n = normiere(w);
+        if (n.length < 4) return;
+        anzahl[n] = (anzahl[n] || 0) + 1;
+        /* großgeschriebene Form bevorzugen, sie steht im Hinweis */
+        if (!schreibweise[n] || /^[A-ZÄÖÜ]/.test(w)) schreibweise[n] = w;
+      });
+    }
+    suchEintraege().forEach(function (e) {
+      nimm(e.thema.titel); nimm(e.gebiet.name); nimm(e.kapitel.name);
+      e.woerter.forEach(nimm);
+      indexVon(e).forEach(function (x) { nimm(x.text); });
+    });
+    wortschatz = Object.keys(anzahl).map(function (n) {
+      return { norm: n, text: schreibweise[n], anzahl: anzahl[n] };
+    });
+    wortschatzMitIndex = !!window.SUCHINDEX;
+    return wortschatz;
+  }
+
+  /* Zahl der Tippfehler zwischen a und b. zeile[j] = Abstand zwischen dem
+     bisher gelesenen Anfang von a und den ersten j Buchstaben von b. */
+  function tippAbstand(a, b) {
+    var davor = null, zeile = [], i, j;
+    for (j = 0; j <= b.length; j++) zeile[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var neu = [i];
+      for (j = 1; j <= b.length; j++) {
+        neu[j] = Math.min(zeile[j] + 1, neu[j - 1] + 1, zeile[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+          neu[j] = Math.min(neu[j], davor[j - 2] + 1);
+        }
+      }
+      davor = zeile; zeile = neu;
+    }
+    return zeile[b.length];
+  }
+
+  function aehnlichstes(wort) {
+    var erlaubt = wort.length >= 7 ? 2 : 1, bestes = null, besterAbstand = erlaubt + 1;
+    bekannteWoerter().forEach(function (k) {
+      if (k.norm[0] !== wort[0] || Math.abs(k.norm.length - wort.length) > erlaubt) return;
+      var d = tippAbstand(wort, k.norm);
+      if (d < besterAbstand || (d === besterAbstand && bestes && k.anzahl > bestes.anzahl)) {
+        bestes = k; besterAbstand = d;
+      }
+    });
+    return bestes;
+  }
+
+  /* Liefert { liste, statt, nur }: statt ist die verbesserte Anfrage, falls
+     erst sie etwas gefunden hat, sonst null. Passt keine Seite zu allen
+     Wörtern, zählt das seltenste bekannte Wort allein, denn es sagt am
+     meisten („Flugzeug“ in „Flugzeug fliegt“). Es steht dann in nur. */
+  function sucheThemen(anfrage) {
+    var liste = sucheGenau(anfrage);
+    if (liste.length) return { liste: liste, statt: null, nur: null };
+    var geaendert = false;
+    var besser = suchWoerter(anfrage).map(function (w) {
+      if (w.length < 4 || sucheGenau(w).length) return w;
+      var k = aehnlichstes(w);
+      if (!k) return w;
+      geaendert = true;
+      return k.text;
+    }).join(" ");
+    liste = geaendert ? sucheGenau(besser) : [];
+    if (liste.length) return { liste: liste, statt: besser, nur: null };
+    var nur = null;
+    besser.split(" ").forEach(function (w) {
+      var funde = sucheGenau(w);
+      if (funde.length && (!nur || funde.length < liste.length)) { nur = w; liste = funde; }
+    });
+    return { liste: liste, statt: null, nur: nur };
+  }
+
+  /* Ein normiertes Wort („kuehlschrank“) so, wie es eingetippt wurde */
+  function schoen(wort, anfrage) {
+    return anfrage.split(/\s+/).filter(function (w) { return normiere(w) === wort; })[0] || wort;
   }
 
   /* Titel mit hervorgehobenen Suchwörtern (<mark>) */
@@ -755,7 +786,13 @@ function starteFormeln() {
     liste.setAttribute("aria-label", "Gefundene Themen");
     var hinweis = el("p", "such-hinweis");
     hinweis.setAttribute("aria-live", "polite");
-    feld.append(eingabe, liste, hinweis);
+    /* „Vielleicht meinst du“ (2026-12-24, Testbericht Nr. 4): steht über
+       der Liste, wenn keine Seite zu allen Suchwörtern passt und die Treffer
+       nur an einem einzelnen Wort hängen. Dann sieht man vor dem Antippen,
+       dass „Schrödingers Katze“ nicht wirklich gefunden wurde. */
+    var vielleicht = el("p", "such-vielleicht");
+    vielleicht.hidden = true;
+    feld.append(eingabe, vielleicht, liste, hinweis);
     huelle.append(knopf, feld);
 
     var offen = false, links = [], gewaehlt = -1;
@@ -776,11 +813,24 @@ function starteFormeln() {
 
     function zeigeTreffer() {
       var anfrage = eingabe.value.trim();
-      var treffer = sucheThemen(anfrage);
+      var ergebnis = sucheThemen(anfrage), treffer = ergebnis.liste;
+      var eingetippt = anfrage;
+      if (ergebnis.statt) anfrage = ergebnis.statt;   /* für die Hervorhebung */
+      /* schwache Treffer: nur ein Wort der Anfrage passt. Höchstens drei
+         zeigen, sonst sieht die Liste nach einem echten Ergebnis aus. */
+      var schwach = treffer.length > 0 && (!!ergebnis.nur || !!treffer.schwach);
+      var hoechstens = schwach ? 3 : SUCH_MAX;
+      liste.classList.toggle("such-schwach", schwach);
+      vielleicht.hidden = !schwach;
+      vielleicht.textContent = "";
+      if (schwach) {
+        vielleicht.append("Zu „" + eingetippt + "“ gibt es noch keine eigene Seite. ",
+          el("strong", null, "Vielleicht meinst du:"));
+      }
       liste.textContent = "";
       hinweis.textContent = "";
       links = [];
-      treffer.slice(0, SUCH_MAX).forEach(function (e, i) {
+      treffer.slice(0, hoechstens).forEach(function (e, i) {
         var li = el("li");
         li.id = "such-treffer-" + i;
         li.setAttribute("role", "option");
@@ -806,15 +856,21 @@ function starteFormeln() {
       waehle(links.length ? 0 : -1);
 
       if (!anfrage) {
-        hinweis.textContent = "Findet jedes Thema, das schon online ist: nach Titel, Fachbegriff, Abschnitt oder Fachgebiet.";
+        hinweis.textContent = "Findet alle Themen und 3D-Modelle. Du kannst auch eine Frage eintippen, z. B. „Warum ist der Himmel blau?“";
       } else if (treffer.length === 0) {
         hinweis.append("Kein passendes Thema gefunden. ");
         var alle = el("a", null, "Alle Themen im Überblick");
         alle.href = ROOT + "themen/index.html";
         hinweis.append(alle);
-      } else if (treffer.length > SUCH_MAX) {
+      } else if (!schwach && treffer.length > SUCH_MAX) {
         hinweis.textContent = (treffer.length - SUCH_MAX) + " weitere Treffer: genauer suchen.";
       }
+      if (schwach) {
+        hinweis.textContent = ergebnis.nur
+          ? "Diese Seiten passen nur zum Wort „" + schoen(ergebnis.nur, anfrage) + "“."
+          : "Auf diesen Seiten kommt das nur am Rand vor.";
+      }
+      if (ergebnis.statt) hinweis.textContent = ("Treffer für „" + ergebnis.statt + "“. " + hinweis.textContent).trim();
     }
 
     function setze(zustand) {
@@ -857,6 +913,35 @@ function starteFormeln() {
     return huelle;
   }
 
+  /* Knopf „Fehler melden“: klappt das Formular aus js/melden.js auf. Die
+     Datei wird erst beim ersten Klick geladen. */
+  function baueMelden() {
+    var huelle = el("div", "fuss-melden");
+    var zeile = el("div", "melden-zeile");
+    var knopf = el("button", "knopf-leise", "Fehler melden");
+    knopf.type = "button";
+    knopf.setAttribute("aria-expanded", "false");
+    knopf.setAttribute("aria-controls", "melden-bereich");
+    zeile.append(el("span", null, "Fehler gefunden?"), knopf);
+    var bereich = el("div");
+    bereich.id = "melden-bereich";
+    bereich.hidden = true;
+    var geladen = false;
+    knopf.addEventListener("click", function () {
+      bereich.hidden = !bereich.hidden;
+      knopf.setAttribute("aria-expanded", String(!bereich.hidden));
+      if (geladen) return;
+      geladen = true;
+      var s = document.createElement("script");
+      s.src = ROOT + "js/melden.js";
+      s.onload = function () { Seite.baueMeldeFormular(bereich); };
+      s.onerror = function () { geladen = false; s.remove(); };   // nächster Klick versucht es neu
+      document.head.append(s);
+    });
+    huelle.append(zeile, bereich);
+    return huelle;
+  }
+
   function baueFuss() {
     var footer = el("footer", "seitenfuss");
     footer.append(el("p", null,
@@ -865,6 +950,7 @@ function starteFormeln() {
     /* Rechtliches/Credits; Impressum und Datenschutz sind noch Entwürfe
        mit Platzhaltern (vor dem Veröffentlichen ausfüllen, siehe
        _doku/lizenzen.md) */
+    footer.append(baueMelden());
     var links = el("p", "fuss-links");
     [["impressum.html", "Impressum"], ["datenschutz.html", "Datenschutz"],
      ["credits.html", "Credits & Danksagungen"]].forEach(function (l, i) {
@@ -930,6 +1016,15 @@ function starteFormeln() {
       document.dispatchEvent(new CustomEvent("tabgewechselt", { detail: sichtbar }));
     }
 
+    /* Scroll-Stelle, an der der Inhalt des Reiters direkt unter Kopfzeile
+       und Reiterleiste beginnt */
+    function inhaltOben() {
+      return Math.max(0, container.getBoundingClientRect().top + window.scrollY - 80);
+    }
+    function springeNachOben() {
+      window.scrollTo({ top: inhaltOben(), behavior: "instant" });
+    }
+
     /* Kurzformen für schmale Fenster; eine Sektion kann auch selbst
        data-kurz="..." angeben. CSS zeigt je nach Breite .lang oder .kurz. */
     var KURZ = { "Beispielrechnungen": "Beispiele" };
@@ -950,6 +1045,10 @@ function starteFormeln() {
         var landung = container.querySelector(".ebenen-landung");
         if (landung) landung.remove();
         zeige(s.id, true);
+        /* Wer schon weit unten liest, beginnt im neuen Reiter am Anfang und
+           nicht mitten im Text. Ohne "smooth": Der alte Text ist schon weg,
+           ein langes Gleiten zeigte nur vorbeirasende Zeilen. */
+        if (window.scrollY > inhaltOben()) springeNachOben();
         /* Ebene merken: Wer selbst "Verstehen" oder "Vertiefung" wählt,
            bekommt das nächste Thema auf derselben Ebene geöffnet.
            (Beispiele/Aufgaben ändern die gemerkte Ebene nicht.) */
@@ -980,8 +1079,7 @@ function starteFormeln() {
     function springeZu(ziel) {
       var reiter = leiste.querySelector('[data-ziel="' + ziel.id + '"]');
       if (reiter) reiter.click();
-      var oben = container.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo(0, Math.max(0, oben));
+      springeNachOben();
       if (reiter) reiter.focus({ preventScroll: true });
     }
     gefuellt.forEach(function (s, i) {
@@ -1134,6 +1232,23 @@ function starteFormeln() {
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape" && !handyFeld.hidden) { handySetze(false); handyKnopf.focus(); }
     });
+    /* Der Knopf lag am Handy über Text und Antwortknöpfen (Testbericht Nr. 7,
+       2026-12-24). Deshalb: Wer nach unten liest, braucht ihn nicht, dann
+       gleitet er aus dem Bild. Sobald man ein Stück zurück nach oben
+       scrollt, ist er wieder da (so machen es auch die Adressleisten der
+       Handy-Browser). Ist das Menü offen, bleibt er stehen.
+       CSS: .ivz-handy.ivz-weg in themenseite.css */
+    handyKnopf.setAttribute("aria-label", "Inhalt dieser Seite");
+    var letztesY = window.scrollY, wendeY = letztesY;
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY;
+      if ((y > letztesY) !== (letztesY > wendeY)) wendeY = letztesY;   /* Richtung gewechselt */
+      letztesY = y;
+      if (!handyFeld.hidden) return;
+      if (y - wendeY > 24 && y > 200) handy.classList.add("ivz-weg");
+      else if (wendeY - y > 24 || y <= 200) handy.classList.remove("ivz-weg");
+    }, { passive: true });
+    handyKnopf.addEventListener("focus", function () { handy.classList.remove("ivz-weg"); });
 
     function ueberschriftText(h) {
       var kopie = h.cloneNode(true);
@@ -1258,6 +1373,15 @@ function starteFormeln() {
     var main = document.querySelector("main");
     if (main) main.prepend(krume);
 
+    /* Eigener Behälter für alles unter „Auf dieser Seite“: Auf sehr breiten
+       Fenstern steht er als eigene Spalte rechts vom Text (2026-12-24,
+       themenseite.css, ab 116rem) */
+    if (leiste) {
+      var rest = el("div", "leiste-rest");
+      leiste.append(rest);
+      leiste = rest;
+    }
+
     /* Geschwister-Themen verlinken – in der Seitenleiste, sonst unten */
     var andere = fund.kapitel.themen.filter(function (t) {
       return t.id !== id && t.status === "online";
@@ -1274,6 +1398,33 @@ function starteFormeln() {
       kasten.append(ul);
       (leiste || main).append(kasten);
     }
+
+    /* Bezug zur Themen-Landkarte (2026-12-23): die direkten
+       Voraussetzungen aus dem Feld "braucht" und ein Link, der das Thema
+       auf der Landkarte als Ziel wählt. Seiten ohne Reiter kann man ohne
+       Vorwissen lesen, dort heißt die Liste „Die Physik dahinter“. */
+    var vorher = (fund.thema.braucht || []).map(function (bid) {
+      var f = findeThema(bid);
+      return f && f.thema.status === "online" ? f.thema : null;
+    }).filter(Boolean);
+    var bezug = el("aside", "weitere-themen karten-bezug");
+    var ohneReiter = zweig && !(zweig.reiter && zweig.reiter.length);
+    bezug.append(el("h2", null, !vorher.length ? "Auf der Landkarte" :
+      ohneReiter ? "Die Physik dahinter" : "Das hilft vorher"));
+    if (vorher.length) {
+      var ulV = el("ul");
+      vorher.forEach(function (t) {
+        var li = el("li");
+        li.append(themaLink(t));
+        ulV.append(li);
+      });
+      bezug.append(ulV);
+    }
+    var aKarte = el("a", "karten-bezug-link", vorher.length && !ohneReiter ?
+      "Ganzen Weg auf der Landkarte zeigen" : "Auf der Landkarte zeigen");
+    aKarte.href = ROOT + "themen/landkarte.html#" + id;
+    bezug.append(aKarte);
+    (leiste || main).append(bezug);
 
     baueBlaettern(fund);
   }
@@ -1297,6 +1448,9 @@ function starteFormeln() {
     var vorher = pos > 0 ? folge[pos - 1] : null;
     var nachher = pos < folge.length - 1 ? folge[pos + 1] : null;
     if (!vorher && !nachher) return;
+    /* Erklärseiten (Bereich ohne Reiter): Karten statt Pfeile */
+    var zweig = findeZweig(fund.gebiet.zweig);
+    if (zweig && !(zweig.reiter && zweig.reiter.length) && baueEndKarten(fund, folge, artikel)) return;
 
     var nav = el("nav", "blaettern");
     nav.setAttribute("aria-label", "Vorheriges und nächstes Thema");
@@ -1320,38 +1474,113 @@ function starteFormeln() {
     artikel.insertBefore(nav, leiste);
   }
 
+  /* Lädt js/titelbilder-daten.js (TITELBILDER, TITELTEXTE), falls noch nicht
+     geschehen, und ruft danach fertig() auf. Fehlt die Datei, passiert
+     nichts, und die Karten bleiben ohne Bild. */
+  function mitTitelbildern(fertig) {
+    if (window.TITELBILDER) { fertig(); return; }
+    var s = document.createElement("script");
+    s.src = ROOT + "js/titelbilder-daten.js";
+    s.onload = fertig;
+    document.head.append(s);
+  }
+
+  /* ---------------------------------------------------------------------
+     Karten am Seitenende der Erklärseiten (seit 2026-12-24, alle Bereiche
+     ohne Reiter: Astrophysik, Alltag): statt der zwei Blätter-Pfeile die
+     nächsten drei Themen des Fachgebiets als Karte mit ihrer
+     Titelzeichnung. Die Zeichnungen stehen in js/titelbilder-daten.js
+     (ERZEUGT von werkzeuge/titelbilder.py) und werden erst hier
+     nachgeladen; ohne die Datei bleiben die Karten ohne Bild.
+     --------------------------------------------------------------------- */
+  function baueEndKarten(fund, folge, artikel) {
+    var pos = folge.indexOf(fund.thema), wahl = [];
+    for (var i = 1; i < folge.length && wahl.length < 3; i++) {
+      var t = folge[(pos + i) % folge.length];   /* nach dem letzten Thema geht es vorn weiter */
+      if (t.status === "online") wahl.push(t);
+    }
+    if (!wahl.length) return false;
+
+    var nav = el("nav", "blaettern endkarten");
+    nav.setAttribute("aria-label", "Weitere Themen zum Weiterlesen");
+    nav.append(el("p", "blaettern-kopf", "Weiterlesen in " + fund.gebiet.name));
+    var bilder = wahl.map(function (t, i) {
+      var a = el("a", "endkarte");
+      a.href = ROOT + t.datei;
+      if (i === 0) a.rel = "next";
+      var bild = el("span", "endkarte-bild");
+      bild.setAttribute("aria-hidden", "true");
+      a.append(bild, el("span", "endkarte-titel", t.titel));
+      nav.append(a);
+      return [bild, t.id];
+    });
+    artikel.insertBefore(nav, artikel.querySelector(".seitenleiste"));
+
+    function zeichne() {
+      bilder.forEach(function (b) {
+        var striche = (window.TITELBILDER || {})[b[1]];
+        if (striche) b[0].innerHTML = '<svg class="titelbild" viewBox="0 0 240 130" focusable="false">' + striche + '</svg>';
+      });
+    }
+    mitTitelbildern(zeichne);
+    return true;
+  }
+
   
   function baueFormelTipps() {
     var quelle = document.getElementById("symbole");
     if (!quelle) return;
     var liste;
-    try { liste = JSON.parse(quelle.textContent); }
+    try { liste = gleicheSchreibweise(JSON.parse(quelle.textContent)); }
     catch (e) { console.warn("Symbolliste (#symbole) ist kein gültiges JSON:", e); return; }
+
+    /* „Û“ kann als ein Zeichen oder als U mit angehängtem Dach gespeichert
+       sein. normalize("NFC") macht daraus immer dieselbe Schreibweise. */
+    function gleicheSchreibweise(l) {
+      var neu = {};
+      Object.keys(l).forEach(function (k) { neu[k.normalize("NFC")] = l[k]; });
+      return neu;
+    }
+
+    /* Akzente: Zeichen, das KaTeX zeichnet → Zeichen für den Schlüssel,
+       Zusatz ohne eigenen Eintrag, und woran man erkennt, dass die
+       Erklärung den Akzent schon selbst berücksichtigt */
+    var AKZENTE = {
+      "\u02D9": { marke: "\u0307", zusatz: " (mit Punkt: Ableitung nach der Zeit)", erwaehnt: /mit Punkt|Zählrate|pro Zeit/ },
+      "\u00A8": { marke: "\u0308", zusatz: " (mit zwei Punkten: zweite Ableitung nach der Zeit)", erwaehnt: /zwei Punkte/ },
+      "^": { marke: "\u0302", zusatz: " (hier mit Dach)", erwaehnt: /Dach|[Oo]perator|[Ee]inheitsvektor|Basisvektor|Polarisationsrichtung|[Aa]mplitude/ },
+      "\u02C9": { marke: "\u0304", zusatz: " (hier mit Querstrich)", erwaehnt: /[Ss]trich|[Mm]ittel|[Mm]ittlere|komplex konjugiert/ },
+      "~": { marke: "\u0303", zusatz: " (hier mit Tilde)", erwaehnt: /Tilde|[Ww]ellenzahl/ }
+    };
 
     function ohneLeer(t) { return t.replace(/[​\s]/g, ""); }
     /* für werkzeuge/symbole.py: Symbole ohne Eintrag, benutzte Einträge */
-    var bericht = window.formelTippsBericht = { fehlt: {}, benutzt: {} };
+    var bericht = window.formelTippsBericht = { fehlt: {}, benutzt: {}, strich: {}, akzent: {} };
 
     /* Nur der INDEX (unten), nicht der Exponent: r^2 ist kein r_2.
        KaTeX stapelt beides in .vlist; jedes Teil hat ein style.top
        relativ zu einer Hilfslinie (.pstrut). Liegt es weniger hoch als die
-       Hilfslinie (top > −Höhe), sitzt es unter der Grundlinie = Index. */
-    function indexVon(msupsub) {
+       Hilfslinie (top > −Höhe), sitzt es unter der Grundlinie = Index.
+       Von dem, was oben steht, zählen nur Striche am Anfang: bei x'^2
+       liefert KaTeX „′2“, gemeint ist das Quadrat von x′. */
+    function indexUndStrich(msupsub) {
       var vlist = msupsub.querySelector(".vlist");
-      if (!vlist) return "";
-      var index = "";
-      Array.prototype.forEach.call(vlist.children, function (teil) {
+      var index = "", oben = "";
+      Array.prototype.forEach.call(vlist ? vlist.children : [], function (teil) {
         var stuetze = teil.querySelector(".pstrut");
         if (!stuetze || !teil.style.top) return;
-        if (parseFloat(teil.style.top) > -parseFloat(stuetze.style.height)) index += ohneLeer(teil.textContent);
+        var inhalt = ohneLeer(teil.textContent);
+        if (parseFloat(teil.style.top) > -parseFloat(stuetze.style.height)) index += inhalt;
+        else oben += inhalt;
       });
-      return index;
+      return { index: index, strich: oben.match(/^\u2032*/)[0] };
     }
+    function erwaehntStrich(text) { return /\u2032|\bStrich|gestrichen/.test(text); }
 
     /* Abschnitts-Listen (data-symbole) einmal einlesen */
     function abschnittsListe(knoten) {
       if (!knoten.__symbole) {
-        try { knoten.__symbole = JSON.parse(knoten.getAttribute("data-symbole")); }
+        try { knoten.__symbole = gleicheSchreibweise(JSON.parse(knoten.getAttribute("data-symbole"))); }
         catch (e) { console.warn("data-symbole ist kein gültiges JSON:", knoten); knoten.__symbole = {}; }
       }
       return knoten.__symbole;
@@ -1368,9 +1597,13 @@ function starteFormeln() {
       return null;
     }
 
+    /* Symbole in einem Bereich markieren. Beim Laden ist das die ganze Seite;
+       die Formelsammlung setzt ihre Formeln erst beim Scrollen und ruft
+       Seite.markiereSymbole danach für das neue Stück auf. */
+    function markiereSymbole(bereich) {
     /* KaTeX fasst benachbarte kursive Buchstaben („G M m“) zu EINEM Element
        zusammen – vorher in Einzelbuchstaben aufteilen */
-    Array.prototype.forEach.call(document.querySelectorAll(".katex-html .mathnormal"), function (sp) {
+    Array.prototype.forEach.call(bereich.querySelectorAll(".katex-html .mathnormal"), function (sp) {
       var zeichen = Array.from(ohneLeer(sp.textContent));
       if (zeichen.length < 2 || sp.children.length) return;
       zeichen.forEach(function (z, i) {
@@ -1382,7 +1615,7 @@ function starteFormeln() {
     });
 
     var symboleKandidaten = [];
-    Array.prototype.forEach.call(document.querySelectorAll(".katex-html .mathnormal, .katex-html .mord.mathrm, .katex-html .mord"), function (sp) {
+    Array.prototype.forEach.call(bereich.querySelectorAll(".katex-html .mathnormal, .katex-html .mord.mathrm, .katex-html .mord"), function (sp) {
       if (sp.children.length > 0) return;
       if (sp.classList.contains("mathnormal")) {
         symboleKandidaten.push(sp);
@@ -1402,13 +1635,20 @@ function starteFormeln() {
       var ziel = sp;
       var akzent = sp.closest(".accent");             // Akzent (z. B. Vektorpfeil)
       if (akzent && akzent.querySelectorAll(".mathnormal, .mord").length <= 2) ziel = akzent;
-      var index = ziel.nextElementSibling;
-      var schluessel = [buchstabe];
+      /* Punkt und Pfeil übereinander: Index und Strich hängen am äußersten Akzent */
+      var aussen = ziel;
+      for (var a = ziel.parentElement && ziel.parentElement.closest(".accent");
+           a && a.querySelectorAll(".mathnormal").length <= 1;
+           a = a.parentElement.closest(".accent")) aussen = a;
+      var index = aussen.nextElementSibling;
+      var schluessel = [buchstabe], strich = "";
       if (buchstabe === "\u210F" || buchstabe === "\u0127") {
         schluessel = ["\u0127", "\u210F", "hbar"];
       }
       if (index && index.classList.contains("msupsub")) {
-        var t = indexVon(index);                      // z. B. "E" bei R_\text{E}^2
+        var neben = indexUndStrich(index);
+        var t = neben.index;                          // z. B. "E" bei R_\text{E}^2
+        strich = neben.strich;                        // z. B. "′" bei f'(x)
         if (t) {
           if (buchstabe === "\u210F" || buchstabe === "\u0127") {
             schluessel.unshift("\u0127_" + t, "\u210F_" + t, "hbar_" + t);
@@ -1417,12 +1657,51 @@ function starteFormeln() {
           }
         }
         /* Buchstabe + Index liegen gemeinsam in einem .mord – den markieren */
-        var eltern = ziel.parentElement;
+        var eltern = aussen.parentElement;
         if (eltern.classList.contains("mord") && eltern.children.length === 2) ziel = eltern;
+      }
+      /* Akzente von innen nach außen einsammeln; der Vektorpfeil ist eine
+         Zeichnung ohne Text und fällt dabei heraus */
+      var akzente = [];
+      for (var h = ziel.classList.contains("accent") || aussen !== ziel ? sp.closest(".accent") : null; h;
+           h = h === aussen ? null : h.parentElement.closest(".accent")) {
+        Array.prototype.forEach.call(h.querySelectorAll(".accent-body"), function (k) {
+          var a = k.closest(".accent") === h && AKZENTE[ohneLeer(k.textContent)];
+          if (a) akzente.push(a);
+        });
+      }
+      /* Mit Strich zuerst die eigenen Einträge: „B′_z“, dann „B′“ */
+      var anzahlStrich = 0;
+      if (strich) {
+        var mitStrich = schluessel.map(function (s) { return buchstabe + strich + s.replace(/^[^_]*/, ""); });
+        anzahlStrich = mitStrich.length;
+        schluessel = mitStrich.concat(schluessel);
+      }
+      /* Mit Akzent davor noch dieselben Schlüssel mit Akzent: „Û_C“, dann „Û“ */
+      var anzahlAkzent = 0;
+      if (akzente.length) {
+        var marken = akzente.map(function (a) { return a.marke; }).join("");
+        var mitAkzent = schluessel.map(function (s) {
+          return (buchstabe + marken + s.slice(buchstabe.length)).normalize("NFC");
+        });
+        anzahlAkzent = mitAkzent.length;
+        schluessel = mitAkzent.concat(schluessel);
       }
       for (var i = 0; i < schluessel.length; i++) {
         var text = bedeutung(schluessel[i], sp);
         if (text !== null) {
+          /* Stelle in der Liste ohne die Akzent-Schlüssel davor */
+          var platz = i < anzahlAkzent ? i : i - anzahlAkzent;
+          if (i >= anzahlAkzent) akzente.forEach(function (a) {
+            if (a.erwaehnt.test(text)) return;
+            var seitenweit = bedeutung("\u25CC" + a.marke, sp);
+            text += seitenweit !== null ? " (" + seitenweit + ")" : a.zusatz;
+            if (seitenweit === null && /hier mit/.test(a.zusatz)) bericht.akzent[schluessel[0]] = text;   // meldet werkzeuge/symbole.py
+          });
+          if (strich && platz >= anzahlStrich && !erwaehntStrich(text)) {
+            text += " (hier mit Strich)";
+            bericht.strich[schluessel[0]] = text;     // meldet werkzeuge/symbole.py
+          }
           ziel.setAttribute("data-symbol", text);
           ziel.classList.add("symbol");
           return;
@@ -1443,6 +1722,9 @@ function starteFormeln() {
         f.push({ tex: tex ? tex.textContent : "", ort: ort ? ort.textContent.replace(/\s+/g, " ").replace(/\s*#$/, "").trim().slice(0, 40) : "" });
       }
     });
+    }
+    markiereSymbole(document);
+    Seite.markiereSymbole = markiereSymbole;
 
     /* KaTeX legt Bruchteile, Indizes und Akzente als Ebenen mit 3em hohen
        Hilfsstreben übereinander. Die verdecken Symbole darunter für die
@@ -1472,9 +1754,13 @@ function starteFormeln() {
     function verstecke() { aktuell = null; tipp.hidden = true; }
 
     /* Maus darf vom Zeichen auf den Tooltip wandern, ohne dass er
-       verschwindet (WCAG 1.4.13): Ausblenden erst nach kurzer Pause. */
+       verschwindet (WCAG 1.4.13): Ausblenden erst nach kurzer Pause.
+       Nur für die Maus: Nach dem Antippen meldet das Handy zusätzlich ein
+       künstliches „Maus darüber“. Das hat den Tooltip geöffnet, und das
+       „click“ direkt danach hat ihn wieder geschlossen (bis 2026-12-24). */
     var weg = null;
-    document.addEventListener("mouseover", function (ev) {
+    document.addEventListener("pointerover", function (ev) {
+      if (ev.pointerType === "touch") return;
       var t = ev.target.closest ? ev.target : null;
       var aufTipp = t && t.closest(".formel-tipp");
       var z = t && t.closest(".symbol");
@@ -1541,10 +1827,329 @@ function starteFormeln() {
     }
   }
 
+  /* Diese Seite teilen; anhang = "" oder z. B. "?stand=…#modell-…".
+     Adresse: nach dem Veröffentlichen steht die echte im <link
+     rel="canonical">, sonst die aktuelle ohne Anhängsel (?farbe=, #…).
+     navigator.share öffnet am Handy das gewohnte Teilen-Menü (WhatsApp,
+     Mail …). Am PC gibt es das meist nicht, dann landet der Link in der
+     Zwischenablage. */
+  function teile(titel, anhang) {
+    var fest = document.querySelector('link[rel="canonical"]');
+    var adresse = (fest && fest.href ? fest.href : location.href.split(/[?#]/)[0]) + anhang;
+    if (navigator.share && location.protocol !== "file:") {
+      navigator.share({ title: titel, text: titel, url: adresse }).catch(function () {});
+    } else {
+      kopiere(titel + "\n" + adresse, "Link kopiert. Jetzt kannst du ihn einfügen und verschicken.");
+    }
+  }
+
   var DRUCKER_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" ' +
     'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/>' +
     '<path d="M6 14h12v7H6z"/></svg>';
+
+  /* Schätzfrage auf Erklärseiten (2026-12-18, css/teile/erklaerseite.css):
+     <div class="schaetzfrage"> mit Knöpfen in .wahl (der richtige trägt
+     data-richtig) und der Auflösung in <p class="aufloesung" hidden>.
+     Ein Klick markiert richtig/falsch und deckt die Auflösung auf.
+     Genauso gebaut: Verständnisfragen zum Anklicken, <div class="frage-klick">
+     im Kasten .verstaendnis (2026-12-23, Muster kreisprozesse).
+     Erst raten, dann lesen (2026-12-24): Steht direkt unter der Schätzfrage
+     „Die Antwort in 30 Sekunden“ (.schnell, dazu die Zahlen-Kacheln und der
+     Sprung zum Modell), bleibt das verdeckt, bis man getippt oder auf „Ohne
+     Raten weiterlesen“ gedrückt hat. Ohne JavaScript und im Druck ist alles
+     sichtbar. Zeigt die Adresse (#...) auf etwas Verdecktes, wird gleich
+     aufgedeckt. */
+  function verdeckeAntwort(box) {
+    var teile = [];
+    var n = box.nextElementSibling;
+    if (!n || !n.classList.contains("schnell")) return null;
+    while (n && (n.classList.contains("schnell") || n.classList.contains("zahlen") ||
+                 n.classList.contains("modell-hinweis"))) {
+      teile.push(n);
+      n = n.nextElementSibling;
+    }
+    var ziel = null;
+    try { if (location.hash.length > 1) ziel = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (ziel && teile.some(function (t) { return t.contains(ziel); })) return null;
+
+    var weiter = document.createElement("button");
+    weiter.type = "button";
+    weiter.className = "ohne-raten";
+    weiter.textContent = "Ohne Raten weiterlesen";
+    box.appendChild(weiter);
+    teile.forEach(function (t) { t.classList.add("verdeckt"); });
+    function aufdecken() {
+      teile.forEach(function (t) { t.classList.remove("verdeckt"); });
+      if (weiter.parentNode) weiter.parentNode.removeChild(weiter);
+      window.removeEventListener("hashchange", beiSprung);
+    }
+    function beiSprung() {
+      var z = null;
+      try { z = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+      if (z && teile.some(function (t) { return t.contains(z); })) { aufdecken(); z.scrollIntoView(); }
+    }
+    window.addEventListener("hashchange", beiSprung);
+    weiter.addEventListener("click", aufdecken);
+    return aufdecken;
+  }
+
+  function baueSchaetzfragen() {
+    Array.prototype.forEach.call(document.querySelectorAll(".schaetzfrage, .frage-klick"), function (box) {
+      var knoepfe = box.querySelectorAll(".wahl button");
+      var aufloesung = box.querySelector(".aufloesung");
+      var aufdecken = box.classList.contains("schaetzfrage") ? verdeckeAntwort(box) : null;
+      Array.prototype.forEach.call(knoepfe, function (k) {
+        k.type = "button";
+        k.addEventListener("click", function () {
+          Array.prototype.forEach.call(knoepfe, function (x) {
+            x.disabled = true;
+            if (x.hasAttribute("data-richtig")) x.classList.add("richtig");
+            else if (x === k) x.classList.add("falsch");
+          });
+          if (aufloesung) {
+            var ok = k.hasAttribute("data-richtig");
+            var start = aufloesung.querySelector(".ergebnis");
+            if (start) start.textContent = ok ? "Richtig! " : "Nicht ganz. ";
+            aufloesung.hidden = false;
+          }
+          if (aufdecken) aufdecken();
+        });
+      });
+    });
+  }
+
+  
+  function leseZahlen(text) {
+    /* Komma und Punkt gelten beide als Dezimalzeichen: „0,785“ = „0.785“.
+       Stehen beide da, ist das hintere das Dezimalzeichen („1.234,5“).
+       Ein Punkt trennt nur dann Tausender, wenn die Zahl genau so aussieht:
+       vorn 1 bis 3 Ziffern ohne führende Null, dann Gruppen aus genau drei
+       Ziffern („21.053“, aber nicht „0.785“ oder „1.25“). Weil „21.053“
+       trotzdem auch 21,053 heißen kann, kommen dann beide Lesarten zurück;
+       „tausender“ merkt sich, welche davon die ohne Punkt ist. */
+    var t = text.replace(/[\s\u00a0\u202f'’]/g, "").replace(/[−–]/g, "-").replace(/%$/, "");
+    var GRUPPEN = /^[+-]?[1-9]\d{0,2}(\.\d{3})+$/;
+    var formen = [];
+    if (t.indexOf(",") !== -1 && t.indexOf(".") !== -1) {
+      var ende = Math.max(t.lastIndexOf(","), t.lastIndexOf("."));
+      var vorn = t.slice(0, ende).replace(/,/g, ".");
+      if (GRUPPEN.test(vorn)) formen.push({ t: vorn.replace(/\./g, "") + "." + t.slice(ende + 1) });
+    } else {
+      formen.push({ t: t.replace(",", ".") });
+      if (GRUPPEN.test(t)) formen.push({ t: t.replace(/\./g, ""), tausender: true });
+    }
+    return formen.filter(function (f) { return /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(f.t); })
+      .map(function (f) { return { x: Number(f.t), tausender: !!f.tausender }; });
+  }
+
+  /* Mitgetippte Einheit abtrennen: „300 J“ → „300“. Verglichen wird in
+     vereinfachter Schreibweise, damit auch „m/s^2“ und „m/s2“ für m/s²
+     zählen. Groß- und Kleinschreibung bleibt wichtig (mW ist nicht MW).
+     Eine andere Einheit („0,3 kJ“ im Feld J) bleibt stehen, dann ist der
+     Rest keine Zahl und die Rückmeldung nennt die verlangte Einheit. */
+  function ohneEinheit(text, einheit) {
+    var HOCH = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+    function einfach(t) {
+      return t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (z) { return HOCH.indexOf(z); }).replace(/⁻/g, "-")
+        .replace(/[−–]/g, "-").replace(/µ/g, "μ").replace(/\u2126|Ohm/g, "Ω").replace(/Grad$/, "°")
+        .replace(/[\s\u00a0\u202f·⋅*×^]/g, "");
+    }
+    var t = einfach(text), e = einfach(einheit);
+    if (!e || t.length <= e.length || t.slice(-e.length) !== e) return null;
+    return t.slice(0, -e.length);
+  }
+
+  function beurteile(text, wert, tol, einheit, periode) {
+    var rest = ohneEinheit(text, einheit), zahlen = leseZahlen(rest === null ? text : rest);
+    if (!zahlen.length) return { ok: false, text: "Bitte nur eine Zahl eingeben" + (einheit ? " (in " + einheit + ")." : ".") };
+    function nah(x, ziel, t) { return Math.abs(x - ziel) <= t * Math.abs(ziel); }
+    function eine(pruefung) { return zahlen.some(function (z) { return pruefung(z.x); }); }
+    var treffer = zahlen.filter(function (z) { return nah(z.x, wert, tol); })[0];
+    /* Zählt der Punkt als Tausenderpunkt, sagt die Rückmeldung das dazu:
+       Wer „2.494“ als 2,494 gemeint hat, merkt so den Faktor 1000. */
+    if (treffer) return { ok: true, text: treffer.tausender ? "Stimmt, gelesen als " + String(treffer.x).replace("-", "−") + "." : "Stimmt." };
+    /* gleicher Winkel, um ganze Umläufe verschoben: 3,377 statt −2,906 rad */
+    if (periode && eine(function (x) {
+      return Math.abs(x - wert - periode * Math.round((x - wert) / periode)) <= tol * Math.abs(wert);
+    })) return { ok: true, text: "Stimmt, das ist derselbe Winkel." };
+    /* Prozentwert als Anteil eingegeben: 0,375 statt 37,5 % */
+    if (einheit === "%" && rest === null && eine(function (x) { return nah(x, wert / 100, tol); })) return { ok: true, text: "Stimmt." };
+    if (eine(function (x) { return nah(-x, wert, tol); })) return { ok: false, text: "Der Betrag stimmt, prüf das Vorzeichen." };
+    if (wert !== 0 && eine(function (x) {
+      var n = Math.round(Math.log(Math.abs(x / wert)) / Math.LN10);
+      return x !== 0 && n !== 0 && nah(Math.abs(x) / Math.pow(10, n), Math.abs(wert), tol);
+    })) return { ok: false, text: "Die Ziffern stimmen, prüf Zehnerpotenz und Einheit." };
+    if (eine(function (x) { return nah(x, wert, 0.1); })) return { ok: false, text: "Knapp daneben. Hast du unterwegs zu grob gerundet?" };
+    return { ok: false, text: "Stimmt noch nicht." };
+  }
+
+  function baueErgebnisCheck() {
+    Array.prototype.forEach.call(document.querySelectorAll(".ergebnis-check"), function (box) {
+      var felder = Array.prototype.slice.call(box.querySelectorAll("input[data-wert]"));
+      var knopf = el("button", "check-knopf", "Prüfen");
+      knopf.type = "button";
+      var gesamt = el("p", "check-gesamt");
+      gesamt.setAttribute("role", "status");
+      box.prepend(el("span", "titel", "Dein Ergebnis"));
+      box.append(knopf, gesamt);
+
+      felder.forEach(function (feld) {
+        feld.type = "text";
+        feld.inputMode = "decimal";      /* Zahlentastatur am Handy */
+        feld.autocomplete = "off";
+        feld.meldung = el("span", "check-meldung");
+        /* Beschriftung in ein Element fassen, sonst bekommt jede Formel
+           darin eine eigene Spalte */
+        var label = feld.closest("label"), name = el("span", "check-name");
+        while (label.firstChild && label.firstChild !== feld.closest(".eingabe")) name.append(label.firstChild);
+        label.prepend(name);
+        label.append(feld.meldung);
+        feld.addEventListener("input", function () {
+          feld.classList.remove("richtig", "falsch");
+          feld.removeAttribute("aria-invalid");
+          feld.meldung.textContent = "";
+          gesamt.textContent = "";
+        });
+        feld.addEventListener("keydown", function (ev) { if (ev.key === "Enter") pruefe(); });
+      });
+
+      function pruefe() {
+        var richtig = 0, leer = 0;
+        felder.forEach(function (feld) {
+          feld.classList.remove("richtig", "falsch");
+          feld.removeAttribute("aria-invalid");
+          feld.meldung.textContent = "";
+          if (!feld.value.trim()) { leer++; return; }
+          var u = beurteile(feld.value, parseFloat(feld.getAttribute("data-wert")),
+            parseFloat(feld.getAttribute("data-toleranz") || "0.02"), feld.getAttribute("data-einheit") || "",
+            parseFloat(feld.getAttribute("data-periode") || "0"));
+          if (u.ok) richtig++; else feld.setAttribute("aria-invalid", "true");
+          feld.classList.add(u.ok ? "richtig" : "falsch");
+          feld.meldung.textContent = u.text;
+        });
+        gesamt.textContent = leer === felder.length ? "Trag zuerst ein Ergebnis ein."
+          : richtig === felder.length ? "Alles richtig! Vergleiche noch deinen Weg mit der Lösung."
+          : richtig + " von " + felder.length + " richtig." + (leer ? "" : " Der Tipp hilft dir weiter.");
+        gesamt.classList.toggle("fertig", richtig === felder.length);
+      }
+      knopf.addEventListener("click", pruefe);
+    });
+  }
+
+  /* Abbildungen groß ansehen (2026-12-23): Am Handy schrumpft eine Zeichnung
+     samt Beschriftung, bis man sie kaum lesen kann. Deshalb bekommt jede
+     .abbildung einen Knopf „Groß ansehen“ (CSS zeigt ihn nur auf kleinen
+     Bildschirmen), Antippen der Zeichnung geht dort auch. Das Fenster zeigt
+     eine Kopie der Zeichnung; hält man das Handy hochkant, liegt sie quer
+     darin. Hat eine Abbildung mehrere Zeichnungen, blättert „Nächste“. */
+  function baueAbbildungenGross() {
+    var klein = window.matchMedia("(max-width: 52rem)");
+    var fenster, buehne, naechste, bilder = [], nummer = 0;
+    if (!window.HTMLDialogElement) return;
+
+    /* Größe und Lage der Kopie aus dem Platz im Fenster berechnen */
+    function einpassen() {
+      var svg = buehne.firstElementChild;
+      if (!svg) return;
+      var masse = svg.viewBox.baseVal;
+      var b = masse.width, h = masse.height;
+      var platzB = buehne.clientWidth, platzH = buehne.clientHeight;
+      var quer = b > h && platzH > platzB;
+      var faktor = quer ? Math.min(platzH / b, platzB / h) : Math.min(platzB / b, platzH / h);
+      svg.style.width = b * faktor + "px";
+      svg.style.height = h * faktor + "px";
+      svg.style.transform = "translate(-50%, -50%)" + (quer ? " rotate(90deg)" : "");
+    }
+
+    function zeige(i) {
+      nummer = i % bilder.length;
+      var kopie = bilder[nummer].cloneNode(true);
+      kopie.style.removeProperty("--abb-mindest");
+      buehne.textContent = "";
+      buehne.appendChild(kopie);
+      naechste.hidden = bilder.length < 2;
+      naechste.textContent = "Nächste (" + (nummer + 1) + " von " + bilder.length + ")";
+      einpassen();
+    }
+
+    function baueFenster() {
+      fenster = el("dialog", "abb-fenster");
+      fenster.setAttribute("aria-label", "Abbildung groß");
+      buehne = el("div", "abb-buehne");
+      var leiste = el("div", "abb-leiste");
+      naechste = el("button", "", "");
+      var zu = el("button", "", "Schließen");
+      naechste.type = zu.type = "button";
+      naechste.addEventListener("click", function () { zeige(nummer + 1); });
+      zu.addEventListener("click", function () { fenster.close(); });
+      leiste.appendChild(naechste);
+      leiste.appendChild(zu);
+      fenster.appendChild(buehne);
+      fenster.appendChild(leiste);
+      fenster.addEventListener("close", function () { buehne.textContent = ""; });
+      document.body.appendChild(fenster);
+      window.addEventListener("resize", function () { if (fenster.open) einpassen(); });
+    }
+
+    function oeffne(svgs, start) {
+      if (!fenster) baueFenster();
+      bilder = svgs;
+      fenster.showModal();   /* erst öffnen, dann messen */
+      zeige(start);
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll("figure.abbildung"), function (abbildung) {
+      var svgs = Array.prototype.filter.call(abbildung.querySelectorAll("svg.abb"), function (s) {
+        return s.viewBox.baseVal && s.viewBox.baseVal.width > 0;
+      });
+      if (!svgs.length) return;
+      var knopf = el("button", "abb-gross", "Groß ansehen");
+      knopf.type = "button";
+      knopf.addEventListener("click", function () { oeffne(svgs, 0); });
+      abbildung.insertBefore(knopf, abbildung.querySelector(":scope > figcaption"));
+      svgs.forEach(function (s, i) {
+        s.addEventListener("click", function () { if (klein.matches) oeffne(svgs, i); });
+      });
+    });
+  }
+
+  /* Breite Abbildungen am Handy seitlich wischen (2026-12-24, Testbericht
+     Nr. 6). Eine Zeichnung ist für etwa 500 Pixel Breite gezeichnet. Am Handy
+     nutzt jede Abbildung schon die ganze Bildschirmbreite
+     (css/teile/formeln.css). Sehr breite Zeichnungen (viewBox ab 560 breit:
+     Zeitstrahlen, Achsen über viele Zehnerpotenzen) wären selbst dann nur
+     mit 6 bis 7 Pixel hoher Schrift zu lesen. Sie bekommen deshalb die
+     Klasse .wischen und eine Mindestbreite, bei der die kleine Schrift
+     (11 Einheiten) etwa 9,5 Pixel hoch ist. Dazu ein Hinweis unter dem
+     Bild, der beim ersten Wischen verschwindet. Über 52rem greift nichts
+     davon (die CSS-Regeln stehen in einer Medienabfrage).
+     Abschalten für eine einzelne Abbildung: <figure class="abbildung" data-wischen="aus">. */
+  function baueAbbildungenWischen() {
+    var AB_BREITE = 560, PX_JE_EINHEIT = 0.86;
+    Array.prototype.forEach.call(document.querySelectorAll("figure.abbildung"), function (abbildung) {
+      if (abbildung.getAttribute("data-wischen") === "aus") return;
+      var svg = abbildung.querySelector(":scope > svg.abb");
+      if (!svg || !svg.viewBox.baseVal || svg.viewBox.baseVal.width < AB_BREITE) return;
+      /* Der Streifen zum Wischen ist ein eigener Kasten um die Zeichnung,
+         damit Knopf und Bildunterschrift stehen bleiben */
+      var streifen = el("div", "abb-streifen");
+      streifen.tabIndex = 0;
+      streifen.setAttribute("role", "group");
+      streifen.setAttribute("aria-label", "Breite Abbildung, seitlich verschiebbar");
+      abbildung.insertBefore(streifen, svg);
+      streifen.appendChild(svg);
+      svg.style.setProperty("--abb-mindest", Math.round(svg.viewBox.baseVal.width * PX_JE_EINHEIT) + "px");
+      var hinweis = el("p", "abb-wisch-hinweis", "↔ Zum Lesen seitlich wischen");
+      hinweis.setAttribute("aria-hidden", "true");
+      abbildung.insertBefore(hinweis, streifen.nextSibling);
+      streifen.addEventListener("scroll", function weg() {
+        if (streifen.scrollLeft < 12) return;
+        hinweis.classList.add("weg");
+        streifen.removeEventListener("scroll", weg);
+      }, { passive: true });
+    });
+  }
 
   function baueLernhilfen() {
     var artikel = document.querySelector("article.thema");
@@ -1554,6 +2159,19 @@ function starteFormeln() {
     var teile = tabs
       ? Array.prototype.slice.call(tabs.querySelectorAll(":scope > section.tab"))
       : Array.prototype.slice.call(artikel.querySelectorAll(".erklaerung"));
+
+    /* --- Zuletzt gelesen: für „Weiterlesen“ auf der Startseite
+       (baueWeiterlesen() in js/uebersichten.js) -------------------------- */
+    function merkeZuletzt() {
+      var teil = tabs && teile.filter(function (s) { return !s.hidden; })[0];
+      try {
+        localStorage.setItem("zuletzt", JSON.stringify({ id: themaId, reiter: teil ? teil.id : "" }));
+      } catch (e) {}
+    }
+    if (document.body.hasAttribute("data-thema")) {
+      merkeZuletzt();
+      document.addEventListener("tabgewechselt", merkeZuletzt);
+    }
 
     /* --- 2. Aufgaben abhaken ------------------------------------------ */
     function lies() {
@@ -1629,8 +2247,11 @@ function starteFormeln() {
     drucken.append(el("span", null, "Drucken / PDF"));
     drucken.title = "Alle Teile der Seite untereinander drucken oder als PDF speichern";
     drucken.setAttribute("aria-label", "Drucken / PDF");   /* am Handy ist nur das Zeichen sichtbar */
-    drucken.addEventListener("click", function () { window.print(); });
-    meta.append(metaText, drucken);
+    var druckFeld = el("div", "druck-feld");
+    druckFeld.append(drucken);
+    if (tabs && aufgaben.length) baueDruckWahl(druckFeld, drucken);
+    else drucken.addEventListener("click", function () { window.print(); });
+    meta.append(metaText, druckFeld);
     /* in der Lesespalte direkt über der Reiter-Leiste (bzw. über dem Text
        der Erklärseite), damit sie so breit ist wie der Inhalt */
     var spalte = tabs || artikel.querySelector(".erklaerung");
@@ -1638,7 +2259,7 @@ function starteFormeln() {
 
     function lesezeit(s) {
       var kopie = s.cloneNode(true);
-      kopie.querySelectorAll(".katex, figure.interaktiv, svg, .reiter-weiter, .geloest-knopf, script")
+      kopie.querySelectorAll(".katex, figure.interaktiv, svg, .reiter-weiter, .geloest-knopf, .ergebnis-check, [hidden], script")
         .forEach(function (x) { x.remove(); });
       var text = kopie.textContent.replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, " ");
       var worte = (text.match(/[A-Za-zÄÖÜäöüß0-9]+/g) || []).length;
@@ -1664,6 +2285,10 @@ function starteFormeln() {
         var b = s.querySelectorAll(".beispiel").length;
         t = (b ? b + (b === 1 ? " durchgerechnetes Beispiel · " : " durchgerechnete Beispiele · ") : "") +
           "ca. " + lesezeit(s) + " Min.";
+      } else if (!tabs && s.querySelector(".schnell")) {
+        /* Erklärseite in zwei Stufen (2026-12-18): Kurzversion + alles */
+        t = "Kurzversion ca. " + lesezeit(s.querySelector(".schnell")) +
+          " Min. · ganze Geschichte ca. " + lesezeit(s) + " Min.";
       } else {
         t = "ca. " + lesezeit(s) + " Min. Lesezeit";
       }
@@ -1693,8 +2318,41 @@ function starteFormeln() {
     });
 
     /* --- 3. Druckansicht ---------------------------------------------- */
-    var vorDruck = null;
+    
+    var vorDruck = null, druckArt = "";
+    function drucke(art) {
+      druckArt = art;
+      window.print();
+    }
+    function baueDruckWahl(feld, knopf) {
+      var wahl = el("div", "druck-wahl");
+      wahl.id = "druck-wahl";
+      wahl.hidden = true;
+      knopf.setAttribute("aria-expanded", "false");
+      knopf.setAttribute("aria-controls", wahl.id);
+      knopf.title = "Seite oder Aufgabenblatt drucken oder als PDF speichern";
+      function zeige(an) {
+        wahl.hidden = !an;
+        knopf.setAttribute("aria-expanded", an ? "true" : "false");
+      }
+      [["", "Ganze Seite", "alle Reiter, mit Lösungen"],
+       ["blatt", "Aufgabenblatt", "nur die Aufgaben, ohne Tipps und Lösungen"],
+       ["loesung", "Aufgabenblatt mit Lösungen", "zum Kontrollieren"]].forEach(function (z) {
+        var b = el("button");
+        b.type = "button";
+        b.append(el("strong", null, z[1]), el("span", null, z[2]));
+        b.addEventListener("click", function () { zeige(false); knopf.focus(); drucke(z[0]); });
+        wahl.append(b);
+      });
+      knopf.addEventListener("click", function () { zeige(wahl.hidden); });
+      document.addEventListener("click", function (e) { if (!feld.contains(e.target)) zeige(false); });
+      feld.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !wahl.hidden) { zeige(false); knopf.focus(); }
+      });
+      feld.append(wahl);
+    }
     window.addEventListener("beforeprint", function () {
+      if (druckArt) document.documentElement.setAttribute("data-druck", druckArt);
       var html = document.documentElement;
       vorDruck = { schema: html.getAttribute("data-theme"), zu: [] };
       html.setAttribute("data-theme", "light");
@@ -1704,6 +2362,8 @@ function starteFormeln() {
       });
     });
     window.addEventListener("afterprint", function () {
+      druckArt = "";
+      document.documentElement.removeAttribute("data-druck");
       if (!vorDruck) return;
       if (vorDruck.schema) document.documentElement.setAttribute("data-theme", vorDruck.schema);
       vorDruck.zu.forEach(function (d) { d.open = false; });
@@ -1740,12 +2400,22 @@ function starteFormeln() {
         Erklärsatz darunter (Klasse .gestapelt), die Formel bekommt die
         ganze Breite.
      b) Jede abgesetzte Formel, die dann immer noch zu breit ist, wird bis
-        auf 80 % verkleinert; erst danach bleibt der Scrollbalken.
+        auf 80 % verkleinert; erst danach bleibt der Scrollbalken, und der
+        abgeschnittene Rand läuft weich aus.
      c) Kurze Formeln im Fließtext brechen nicht um (siehe unten).
      Gemessen wird neu, sobald sich eine Breite ändert (Fenster, Reiter
      wechseln: ein versteckter Reiter hat die Breite 0). Lange Formeln
      schreibt man trotzdem mehrzeilig (gathered/aligned, Skill neues-thema);
      werkzeuge/lange_formeln.py findet die, die noch zu breit sind. */
+
+  /* Ragt eine Formel trotzdem über den Rand, läuft sie dort weich aus. Sonst
+     endet sie mitten in einer Zahl und liest sich wie eine falsche Formel.
+     Am Ende der Formel verschwindet der Verlauf (CSS in formeln.css). */
+  function zeigeFormelRand(d) {
+    var rest = d.scrollWidth - d.clientWidth;
+    d.classList.toggle("rand-rechts", rest > 1 && d.scrollLeft < rest - 1);
+    d.classList.toggle("rand-links", rest > 1 && d.scrollLeft > 1);
+  }
 
   function passeFormelnEin(bereich) {
     /* Einheitlich je Kasten: muss eine Zeile gestapelt werden, dann alle */
@@ -1768,6 +2438,7 @@ function starteFormeln() {
       k.style.fontSize = "";
       var faktor = d.clientWidth / d.scrollWidth;
       if (faktor < 1) k.style.fontSize = (1.21 * Math.max(0.8, faktor - 0.01)) + "em";
+      zeigeFormelRand(d);
     });
     /* c) Formeln im Fließtext: kurze bleiben am Stück (.am-stueck, „$Q = [a,b]$“
           bricht nicht nach dem Gleichheitszeichen um); lange, die mehr als
@@ -1789,6 +2460,11 @@ function starteFormeln() {
 
   function baueFormelEinpassen() {
     if (!window.ResizeObserver) return;
+    /* „scroll“ steigt nicht auf, darum in der Fangphase (true) mithören */
+    document.addEventListener("scroll", function (ev) {
+      var d = ev.target;
+      if (d.classList && d.classList.contains("katex-display")) zeigeFormelRand(d);
+    }, { capture: true, passive: true });
     var bereiche = document.querySelectorAll("article.thema section.tab, article.thema .erklaerung");
     var breiten = new Map();
     var beobachter = new ResizeObserver(function (eintraege) {
@@ -1810,13 +2486,32 @@ function starteFormeln() {
   }
 
   /* ---------------------------------------------------------------------
+     Beruhigender Satz im ersten „Als Formel“-Kasten des Reiters „Verstehen“
+     (seit 2026-12-24, Rückmeldung einer Testperson: Der Text ist gut
+     verständlich, die große Formel mitten darin schreckt ab). Der Satz
+     steht hier und nicht in den rund 150 Themenseiten, damit er überall
+     gleich lautet und an einer Stelle geändert werden kann.
+     --------------------------------------------------------------------- */
+  function baueFormelHinweis() {
+    var kasten = document.querySelector("#verstehen .formel-blick");
+    if (!kasten || kasten.querySelector(".formel-hinweis")) return;
+    var titel = kasten.querySelector(".titel");
+    if (!titel) return;
+    titel.after(el("p", "formel-hinweis",
+      "Du musst die Formeln nicht lesen können. Was sie sagen, steht jeweils in Worten dabei."));
+  }
+
+  /* ---------------------------------------------------------------------
      Schnittstelle für js/uebersichten.js und js/effekte.js
      --------------------------------------------------------------------- */
   var Seite = window.Seite = {
     ROOT: ROOT, el: el, iconElement: iconElement, findeThema: findeThema,
     themaLink: themaLink, zaehle: zaehle, kapitelId: kapitelId,
     findeZweig: findeZweig, gebieteVon: gebieteVon, zaehleZweig: zaehleZweig,
-    zweigLink: zweigLink, baumAst: baumAst, baumZeile: baumZeile, baumBeobachten: baumBeobachten,
+    zweigLink: zweigLink,
+    normiere: normiere, sucheThemen: sucheThemen, ladeSuchIndex: ladeSuchIndex,   /* auch für js/formelsammlung.js */
+    kopiere: kopiere, teile: teile, meldung: meldung, mitTitelbildern: mitTitelbildern,
+    markiereSymbole: null,    /* setzt baueFormelTipps() nach dem Laden */
     baueUebersichten: null,   /* setzt js/uebersichten.js */
     baueEffekte: null         /* setzt js/effekte.js */
   };
@@ -1825,18 +2520,48 @@ function starteFormeln() {
      Los geht's – Reihenfolge wichtig: Effekte erst, wenn alle Karten und
      Übersichten stehen
      --------------------------------------------------------------------- */
-  document.addEventListener("DOMContentLoaded", function () {
+  function los() {
     baueKopf();
+    /* Sprungziele der Modelle (geteilte Links), bevor baueTabs() die Adresse
+       liest: „modell-keplerbahn“, das zweite gleiche „modell-keplerbahn-b“ */
+    document.querySelectorAll("figure.interaktiv[data-modell]").forEach(function (f) {
+      var id = "modell-" + f.getAttribute("data-modell");
+      while (!f.id) { if (document.getElementById(id)) id += "-b"; else f.id = id; }
+    });
     baueTabs();
+    baueFormelHinweis();
     var leiste = baueSeitenleiste();
     baueThemenRahmen(leiste);
     baueLernhilfen();
+    baueSchaetzfragen();
+    baueErgebnisCheck();
+
+    baueAbbildungenWischen();   /* vor „Groß ansehen“: verschiebt die Zeichnung in einen Streifen */
+    baueAbbildungenGross();
     if (Seite.baueUebersichten) Seite.baueUebersichten();
     baueFuss();
     if (Seite.baueEffekte) Seite.baueEffekte();
+    
+    var mit = document.createElement("script");
+    mit.src = ROOT + "js/mitmachen.js";
+    document.head.append(mit);
     /* Formeln setzt KaTeX beim Laden – Tooltips und TeX-Knöpfe erst danach */
     function nachFormeln() { baueFormelTipps(); baueFormelKopieren(); baueFormelEinpassen(); }
     if (document.readyState === "complete") nachFormeln();
     else window.addEventListener("load", nachFormeln);
-  });
+  }
+  
+  
+  function starte() {
+    try { los(); }
+    finally { document.documentElement.classList.remove("wird-gebaut"); }
+  }
+  if (document.readyState !== "loading") starte();
+  else {
+    document.documentElement.classList.add("wird-gebaut");
+    document.addEventListener("readystatechange", function bereit() {
+      document.removeEventListener("readystatechange", bereit);
+      starte();
+    });
+  }
 })();

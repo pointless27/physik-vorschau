@@ -166,7 +166,7 @@
 
       var status;
       if (r === 0) {
-        status = "P liegt im Ursprung: Dort ist r = 0, und der Winkel φ ist gar nicht festgelegt – jeder Winkel beschreibt denselben Punkt. " +
+        status = "P liegt im Ursprung: Dort ist r = 0, und der Winkel φ ist gar nicht festgelegt, jeder Winkel beschreibt denselben Punkt. " +
           "Auch ê r und ê φ haben hier keine Richtung. Zieh P ein Stück nach außen.";
       } else if (z.ansicht === 1) {
         if (r + DR > RMAX + 1e-9) {
@@ -177,12 +177,12 @@
           status = "Das getönte Stück reicht von r = " + zahl(r, 2) + " bis " + zahl(r + DR, 2) + " und von φ = " + g + "° bis " +
             (g + DPHI) + "° (Δφ = " + zahl(rad(DPHI), 3) + " im Bogenmaß). Es ist fast ein Rechteck mit den Seiten Δr und r · Δφ; " +
             "mit dem mittleren Radius " + zahl(rm, 2) + " ist seine Fläche " + zahl(rm, 2) + " · " + zahl(DR, 1) + " · " + zahl(rad(DPHI), 3) +
-            " = " + zahl(rm * DR * rad(DPHI), 3) + ". Gleiche Schritte Δr und Δφ geben weiter außen größere Stücke – " +
+            " = " + zahl(rm * DR * rad(DPHI), 3) + ". Gleiche Schritte Δr und Δφ geben weiter außen größere Stücke: " +
             "deshalb steht im Flächenelement dA = r dr dφ der Faktor r.";
         }
       } else {
         status = "ê r zeigt von P aus direkt vom Ursprung weg, ê φ in die Richtung, in die P beim Vergrößern von φ wandert (gegen den Uhrzeigersinn). " +
-          "Beide stehen senkrecht aufeinander und haben die Länge 1. Bewegst du P im Kreis, drehen sie sich mit – anders als ê x und ê y, die überall gleich sind.";
+          "Beide stehen senkrecht aufeinander und haben die Länge 1. Bewegst du P im Kreis, drehen sie sich mit, anders als ê x und ê y, die überall gleich sind.";
       }
       teil.status.textContent = status;
     }

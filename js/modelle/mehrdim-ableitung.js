@@ -99,6 +99,7 @@
       zeichnen();
       return true;
     }
+    flaeche.svg.classList.add("neu-beim-ziehen");   // Finger auf dem Griff: siehe zeichenflaeche() in interaktiv.js
     flaeche.svg.addEventListener("pointerdown", function (e) {
       if (ausEreignis(e) === true) {
         zieht = true;
@@ -140,11 +141,16 @@
       var px = X(z.x), py = Y(z.y);
 
       /* Laufrichtung als Gerade, Projektion des Gradienten darauf */
-      var lang = 2.2 * S;
-      s("line", { "class": "hilfslinie kupfer", x1: px - vx * lang * 0.35, y1: py + vy * lang * 0.35, x2: px + vx * lang, y2: py - vy * lang }, g);
+      function bis(w, ux, uy) {              /* höchstens w Einheiten, nur bis zum Kartenrand */
+        if (Math.abs(ux) > 1e-9) w = Math.min(w, ((ux > 0 ? XB : XA) - z.x) / ux);
+        if (Math.abs(uy) > 1e-9) w = Math.min(w, ((uy > 0 ? YB : YA) - z.y) / uy);
+        return w * S;
+      }
+      var vor = bis(2.2, vx, vy), zurueck = bis(0.77, -vx, -vy);
+      s("line", { "class": "hilfslinie kupfer", x1: px - vx * zurueck, y1: py + vy * zurueck, x2: px + vx * vor, y2: py - vy * vor }, g);
       var fx = px + vx * dv * k, fy = py - vy * dv * k;
       if (gl > 1e-3) s("line", { "class": "hilfslinie", x1: px + gr[0] * k, y1: py - gr[1] * k, x2: fx, y2: fy }, g);
-      s("line", { "class": "kurve kupfer", x1: px, y1: py, x2: fx, y2: fy, "stroke-width": 5, "stroke-opacity": 0.55 }, g);
+      s("line", { "class": "kurve kupfer", x1: px, y1: py, x2: fx, y2: fy, style: "stroke-width:5;stroke-opacity:0.55" }, g);
       pfeil(g, px, py, px + vx * 0.5 * S, py - vy * 0.5 * S, "kupfer");
       pfeil(g, px, py, px + gr[0] * k, py - gr[1] * k, "blau");
       s("circle", { "class": "punkt", cx: px, cy: py, r: 3.5 }, g);
@@ -207,7 +213,7 @@
       werte.winkel.textContent = isNaN(theta) ? "–" : zahl(theta, 0) + "°";
       var st;
       if (gl < 0.04) {
-        st = "Hier ist der Gradient fast null: Du stehst auf einem Gipfel oder im Pass. In keiner Richtung geht es merklich bergauf oder bergab.";
+        st = "Hier ist der Gradient fast null: Du stehst auf einem Gipfel, im Pass oder im flachen Vorland. In keiner Richtung geht es merklich bergauf oder bergab.";
       } else {
         st = "Die Laufrichtung weicht um " + zahl(theta, 0) + "° vom Gradienten ab. Die Steigung ist die Projektion des Gradienten auf die Laufrichtung (dicker roter Abschnitt): " +
           zahl(gl, 2) + " · cos " + zahl(theta, 0) + "° = " + zahl(dv, 2) + ". ";

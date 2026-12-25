@@ -71,6 +71,7 @@
       return k;
     });
     knopf(teil.knoepfe, "Zurück auf Anfang", null, function () {
+      if (z.laeuft) return;
       z.atom = [1, 2, 3]; z.gesamt = [0, 1, 2]; z.folge = []; z.winkel = null;
       zeichnen(); anzeigen();
     });
@@ -176,7 +177,7 @@
       }
       s("polyline", { "class": "kurve duenn", fill: "none", points: I.linienzug(bogen.slice(0, 22)) }, g);
       I.pfeil(g, bogen[20][0], bogen[20][1], bogen[24][0], bogen[24][1], "duenn");
-      txt(g, cx + rp * 1.25, cy - rp * 0.85, "d", "klein halo", "middle");
+      txt(g, cx + rp * 0.75, cy - rp * 1.2, "d", "klein halo", "middle");
 
       /* Atome und Dreieck */
       var pos = [];

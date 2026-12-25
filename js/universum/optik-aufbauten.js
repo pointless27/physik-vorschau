@@ -236,7 +236,7 @@
       id: "prisma", gruppe: "entdecken", titel: "Prisma: weißes Licht zerlegen",
       kurz: "Weißes Licht fächert in alle Farben auf.",
       text: "Weißes Licht enthält alle Farben. Im Glas ist Blau langsamer als Rot und wird darum stärker gebrochen. Das Prisma steht im Winkel der kleinsten Ablenkung.",
-      tipp: "Dreh das Prisma (Taste Q oder E) und sieh, wie das Spektrum wandert. Stell unter „Glas“ Schwerflint ein: Das Spektrum wird breiter.",
+      tipp: "Dreh das Prisma (am runden Griff oder mit den Tasten Q und E) und sieh, wie das Spektrum wandert. Stell unter „Glas“ Schwerflint ein: Das Spektrum wird breiter.",
       bau: function () {
         var B = new Bauleiter(-380, -60, 0);
         B.bauteil("weisslicht", -380, -60, 0, {}, { name: "Lampe" });
@@ -254,7 +254,7 @@
       id: "totalreflexion", gruppe: "entdecken", titel: "Totalreflexion im Halbzylinder",
       kurz: "Ab einem Winkel kommt kein Licht mehr aus dem Glas.",
       text: "Der Laser zielt auf die Mitte der geraden Glasfläche. Ein Teil des Lichts wird gebrochen, ein Teil gespiegelt. Ab dem Grenzwinkel (bei Kronglas 41°) kommt kein Licht mehr hinaus: Totalreflexion. So hält eine Glasfaser das Licht fest.",
-      tipp: "Dreh den Halbzylinder langsam (Q/E mit gedrückter Umschalttaste) und beobachte den gebrochenen Strahl, bis er verschwindet.",
+      tipp: "Dreh den Halbzylinder langsam (am runden Griff, mit den Tasten Q und E samt Umschalttaste in kleinen Schritten) und beobachte den gebrochenen Strahl, bis er verschwindet.",
       bau: function () {
         var B = new Bauleiter(-380, 120, 0);
         B.lam = 633;
@@ -639,7 +639,7 @@
       id: "leer", gruppe: "labor", titel: "Leerer Tisch",
       kurz: "Ein Laser, sonst nichts. Bau selbst.",
       text: "Ein leerer optischer Tisch mit einem Laser. Bau selbst.",
-      tipp: "Wähl links ein Bauteil und klick auf den Tisch, um es aufzustellen. „Auf Strahl setzen“ in der rechten Tafel stellt es genau in den Strahl.",
+      tipp: "Wähl in der Leiste ein Bauteil und klick auf den Tisch, um es aufzustellen. „Auf Strahl setzen“ in der Tafel des Bauteils stellt es genau in den Strahl.",
       bau: function () {
         var B = new Bauleiter(-400, 0, 0);
         B.bauteil("laser", -400, 0, 0, { lam: 633, P: 5 }, { name: "Laser" });

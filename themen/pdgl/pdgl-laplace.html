@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Laplace- und Poisson-Gleichung">
+  <meta property="og:description" content="Laplace- und Poisson-Gleichung als partielle Differentialgleichungen: harmonische Funktionen, Mittelwerteigenschaft, Maximumprinzip und Satz von Earnshaw, Fundamentallösung, Greensche Formeln, Eindeutigkeit bei Dirichlet- und Neumann-Rand, Poissonsche Integralformel, Dirichlet-Prinzip und Relaxationsverfahren, mit Koaxialkabel, heißer Scheibe und Ionenfalle.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Laplace- und Poisson-Gleichung</title>
   <meta name="description" content="Laplace- und Poisson-Gleichung als partielle Differentialgleichungen: harmonische Funktionen, Mittelwerteigenschaft, Maximumprinzip und Satz von Earnshaw, Fundamentallösung, Greensche Formeln, Eindeutigkeit bei Dirichlet- und Neumann-Rand, Poissonsche Integralformel, Dirichlet-Prinzip und Relaxationsverfahren, mit Koaxialkabel, heißer Scheibe und Ionenfalle.">
@@ -28,7 +35,7 @@
     "z": "Ort (Koordinate)",
     "r": "Abstand vom Mittelpunkt",
     "R": "Radius der Kugel bzw. des Kreises",
-    "n": "Raumdimension bzw. Nummer der Fourier-Mode bzw. des Iterationsschritts",
+    "n": "Raumdimension bzw. äußere Normale (n̂, ∂/∂n) bzw. Nummer der Fourier-Mode bzw. des Iterationsschritts",
     "δ": "Diracsche Deltafunktion",
     "φ": "elektrisches Potential bzw. Polarwinkel",
     "ρ": "Ladungsdichte",
@@ -38,7 +45,8 @@
     "w": "Differenz zweier Lösungen",
     "E": "Dirichlet-Energie bzw. elektrische Feldstärke",
     "M": "Mittelwert über eine Kugeloberfläche",
-    "S": "Kugeloberfläche",
+    "S": "Oberfläche (dS: Flächenelement des Randes)",
+    "S_r": "Kugeloberfläche vom Radius r",
     "a": "Innenradius",
     "b": "Außenradius",
     "a_n": "Fourierkoeffizient (Kosinus)",
@@ -65,7 +73,13 @@
     "m": "Maximalwert",
     "q": "Probeladung",
     "s": "Bogenlänge auf dem Kreis",
-    "r_0": "Bezugsradius"
+    "r_0": "Bezugsradius",
+    "e_r": "radialer Einheitsvektor",
+    "a_0": "Fourierkoeffizient (a₀/2 ist der Mittelwert der Randwerte)",
+    "M′": "Ableitung des Mittelwerts M nach dem Radius r", "φ′": "Ableitung des Potentials φ nach r",
+    "C′": "Kapazität pro Länge", "u′": "Ableitung von u (gesuchte Funktion)",
+    "u′′": "zweite Ableitung von u (gesuchte Funktion)",
+    "n̂": "äußere Normale (Einheitsvektor)"
   }
   </script>
 </head>
@@ -73,6 +87,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="b k" d="M212 20L211.7 21.7L210.9 23.8L209.5 26.4L207.5 29.4L205 32.7L202 36.4L198.4 40.3L194.4 44.4L190 48.6L185.1 52.7L179.7 56.8L174.1 60.7L168.1 64.4L161.8 67.8L155.2 70.8L148.4 73.3L141.5 75.3L134.4 76.8L127.2 77.7L120 78L112.8 77.7L105.6 76.8L98.5 75.3L91.6 73.3L84.8 70.8L78.2 67.8L71.9 64.4L65.9 60.7L60.3 56.8L54.9 52.7L50 48.6L45.6 44.4L41.6 40.3L38 36.4L35 32.7L32.5 29.4L30.5 26.4L29.1 23.8L28.3 21.7L28 20L28.3 18.8L29.1 18.2L30.5 18L32.5 18.3L35 19L38 20.1L41.6 21.5L45.6 23.2L50 25.2L54.9 27.3L60.3 29.4L65.9 31.6L71.9 33.7L78.2 35.7L84.8 37.5L91.6 39.1L98.5 40.3L105.6 41.2L112.8 41.8L120 42L127.2 41.8L134.4 41.2L141.5 40.3L148.4 39.1L155.2 37.5L161.8 35.7L168.1 33.7L174.1 31.6L179.7 29.4L185.1 27.3L190 25.2L194.4 23.2L198.4 21.5L202 20.1L205 19L207.5 18.3L209.5 18L210.9 18.2L211.7 18.8L212 20Z"/><path class="a n" d="M143 38.8L142.9 39.2L142.5 39.8L141.9 40.4L141 41L139.9 41.6L138.6 42.3L137.1 42.9L135.4 43.5L133.5 44L131.5 44.5L129.4 44.9L127.1 45.3L124.8 45.5L122.4 45.7L120 45.8L117.6 45.7L115.2 45.5L112.9 45.3L110.6 44.9L108.5 44.5L106.5 44L104.6 43.5L102.9 42.9L101.4 42.3L100.1 41.6L99 41L98.1 40.4L97.5 39.8L97.1 39.2L97 38.8L97.1 38.3L97.5 37.9L98.1 37.6L99 37.3L100.1 37.1L101.4 37L102.9 36.9L104.6 36.8L106.5 36.7L108.5 36.7L110.6 36.7L112.9 36.7L115.2 36.7L117.6 36.7L120 36.8L122.4 36.7L124.8 36.7L127.1 36.7L129.4 36.7L131.5 36.7L133.5 36.7L135.4 36.8L137.1 36.9L138.6 37L139.9 37.1L141 37.3L141.9 37.6L142.5 37.9L142.9 38.3L143 38.7Z"/><path class="a n" d="M166 35L165.7 36.1L165 37.3L163.7 38.7L162 40.3L159.8 42L157.2 43.7L154.2 45.5L150.8 47.2L147 48.8L143 50.3L138.7 51.6L134.2 52.6L129.6 53.4L124.8 53.8L120 54L115.2 53.8L110.4 53.4L105.8 52.6L101.3 51.6L97 50.3L93 48.8L89.2 47.2L85.8 45.5L82.8 43.7L80.2 42L78 40.3L76.3 38.7L75 37.3L74.3 36.1L74 35L74.3 34.2L75 33.6L76.3 33.2L78 33L80.2 33L82.8 33.2L85.8 33.5L89.2 33.8L93 34.3L97 34.7L101.3 35.1L105.8 35.5L110.4 35.8L115.2 35.9L120 36L124.8 35.9L129.6 35.8L134.2 35.5L138.7 35.1L143 34.7L147 34.3L150.8 33.8L154.2 33.5L157.2 33.2L159.8 33L162 33L163.7 33.2L165 33.6L165.7 34.2L166 35Z"/><path class="a n" d="M189 28.8L188.6 30.4L187.5 32.5L185.6 35.1L183 38L179.8 41.1L175.8 44.5L171.3 47.9L166.2 51.2L160.6 54.4L154.5 57.3L148.1 59.9L141.3 61.9L134.3 63.5L127.2 64.4L120 64.8L112.8 64.4L105.7 63.5L98.7 61.9L91.9 59.9L85.5 57.3L79.4 54.4L73.8 51.2L68.7 47.9L64.2 44.5L60.2 41.1L57 38L54.4 35.1L52.5 32.5L51.4 30.4L51 28.8L51.4 27.6L52.5 26.9L54.4 26.7L57 27L60.2 27.6L64.2 28.6L68.7 29.8L73.8 31.1L79.4 32.6L85.5 33.9L91.9 35.2L98.7 36.3L105.7 37.1L112.8 37.6L120 37.8L127.2 37.6L134.3 37.1L141.3 36.3L148.1 35.2L154.5 33.9L160.6 32.6L166.2 31.1L171.3 29.8L175.8 28.6L179.8 27.6L183 27L185.6 26.7L187.5 26.9L188.6 27.6L189 28.7Z"/><path class="a n" d="M28 20L37.2 23.8L46.4 27.2L55.6 30.2L64.8 32.8L74 35L83.2 36.8L92.4 38.2L101.6 39.2L110.8 39.8L120 40L129.2 39.8L138.4 39.2L147.6 38.2L156.8 36.8L166 35L175.2 32.8L184.4 30.2L193.6 27.2L202.8 23.8L212 20"/><path class="a n" d="M54.9 27.3L61.5 28.5L68 29.8L74.5 31.1L81 32.4L87.5 33.6L94 34.9L100.5 36.2L107 37.5L113.5 38.7L120 40L126.5 41.3L133 42.5L139.5 43.8L146 45.1L152.5 46.4L159 47.6L165.5 48.9L172 50.2L178.5 51.5L185.1 52.7"/><path class="a n" d="M120 42L120 40L120 38.4L120 37.2L120 36.4L120 36L120 36L120 36.4L120 37.2L120 38.4L120 40L120 42L120 44.4L120 47.2L120 50.4L120 54L120 58L120 62.4L120 67.2L120 72.4L120 78"/><path class="a n" d="M185.1 27.3L178.5 28.5L172 29.8L165.5 31.1L159 32.4L152.5 33.6L146 34.9L139.5 36.2L133 37.5L126.5 38.7L120 40L113.5 41.3L107 42.5L100.5 43.8L94 45.1L87.5 46.4L81 47.6L74.5 48.9L68 50.2L61.5 51.5L54.9 52.7"/><ellipse class="g d n" cx="120" cy="108" rx="92" ry="18"/></svg>
         <h1>Laplace- und Poisson-Gleichung</h1>
         <p class="untertitel">Das Potential zwischen Leitern, die Temperatur
           einer Platte im Gleichgewicht, eine Seifenhaut im Drahtrahmen: Wo sich
@@ -85,21 +100,42 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Bei einer quadratischen Metallplatte
+              hältst du eine Kante auf 100 °C und die drei anderen auf 0 °C.
+              Wie warm wird es genau in der Mitte?</p>
+            <div class="wahl">
+              <button>50 °C</button>
+              <button data-richtig>25 °C</button>
+              <button>10 °C</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Es
+              sind genau 25 °C. Der Trick: Lege vier solche Platten
+              übereinander, jede mit einer anderen heißen Kante. Dann sind
+              alle Ränder 100 °C heiß, also auch die Mitte, und jede Platte
+              trägt ein Viertel bei.</p>
+          </div>
+
           <p>Ein Koaxialkabel, eine Elektronenröhre, ein Chip mit winzigen
             Leiterbahnen: Überall will man wissen, wie das elektrische Potential
             zwischen den Leitern verläuft. Die Spannungen an den Leitern sind
-            bekannt, dazwischen ist leerer Raum oder Isolator ohne Ladung. Mit
+            bekannt, dazwischen ist leerer Raum oder Isolator ohne Ladung.</p>
+
+          <p>Mit
             dem Coulomb-Gesetz kommt man nicht weit, denn die Ladungen auf den
             Leitern ordnen sich selbst an, und wo sie sitzen, weiß man vorher
             nicht. Gesucht ist eine Gleichung, die nur das Potential selbst und
             die vorgegebenen Randwerte braucht.</p>
 
-          <h2 id="mittelwert">Jeder Punkt ist der Durchschnitt seiner Nachbarn</h2>
+          <h2 id="mittelwert">Was hat ein Punkt mit seinen Nachbarn zu tun?</h2>
 
           <p>Im ladungsfreien Raum gilt für das Potential eine einfache Regel:
             Sein Wert an jeder Stelle ist genau der Mittelwert der Werte rundum,
             auf jeder kleinen Kugel um diese Stelle. Dieselbe Regel gilt für die
-            Temperatur einer Platte, die lange genug gelegen hat. Wäre ein Punkt
+            Temperatur einer Platte, die lange genug gelegen hat.</p>
+
+          <p>Wäre ein Punkt
             wärmer als seine Umgebung im Mittel, würde Wärme abfließen, und er
             wäre nicht im Gleichgewicht. In Ableitungen ausgedrückt heißt das:
             Die Summe der Krümmungen in alle Richtungen ist null. Ist das Profil
@@ -130,21 +166,24 @@
           <figure class="interaktiv" data-modell="relaxation">
             <span class="titel">Zum Ausprobieren</span>
             <figcaption>Ein quadratisches Gebiet auf einem Gitter, die Linien
-              sind Linien gleichen Werts (blau positiv, rot negativ). Gestartet
+              sind Linien gleichen Werts (blau positiv, rot negativ; die heiße
+              Kante und die Ladung sind ebenfalls rot markiert). Gestartet
               wird mit null im Inneren. Jeder Schritt ersetzt jeden Punkt durch
               den Mittelwert seiner Nachbarn (Jacobi) oder schießt etwas darüber
               hinaus (Überrelaxation). Vergleiche, wie viele Schritte beide
               Verfahren brauchen.</figcaption>
           </figure>
 
-          <h2 id="kein-gipfel">Kein Gipfel, kein Tal</h2>
+          <h2 id="kein-gipfel">Warum gibt es innen keinen Gipfel?</h2>
 
           <p>Aus der Mittelwertregel folgt sofort: Im Inneren kann es kein
             echtes Maximum geben. Ein Gipfel wäre höher als alle seine Nachbarn,
             also höher als ihr Mittelwert. Größter und kleinster Wert liegen
             darum immer auf dem Rand. Eine harmonische Funktion sieht im Inneren
             höchstens wie ein Sattel aus (Abb. 1): in einer Richtung bergauf, in
-            der anderen bergab. Für die Physik hat das eine harte Folge, den
+            der anderen bergab.</p>
+
+          <p>Für die Physik hat das eine harte Folge, den
             <strong>Satz von Earnshaw</strong>. Ein geladenes Teilchen lässt
             sich mit festen elektrischen Feldern allein nicht stabil festhalten,
             denn es bräuchte eine Mulde der potentiellen Energie, und die gibt es
@@ -178,8 +217,8 @@
 <line class="achse" x1="180" y1="152" x2="180" y2="98" marker-end="url(#pfeil-abb1)"/>
 <text class="klein blau halo" x="216" y="176" text-anchor="middle">bergauf</text>
 <text class="klein kupfer halo" x="188" y="112">bergab</text>
-<text class="klein blau halo" x="300.9" y="161.4" text-anchor="end">+0,8</text>
-<text class="klein kupfer halo" x="186.6" y="40.5">−0,8</text>
+<text class="klein blau halo" x="314" y="106" text-anchor="start">+0,8</text>
+<text class="klein kupfer halo" x="238" y="23" text-anchor="middle">−0,8</text>
 <text class="klein" x="310" y="308" text-anchor="end">x</text>
 <text class="klein" x="50" y="22">y</text>
 </svg>
@@ -190,25 +229,30 @@
               unmöglich.</figcaption>
           </figure>
 
-          <h2 id="rand">Der Rand bestimmt alles</h2>
+          <h2 id="rand">Was legt der Rand fest?</h2>
 
           <p>Weil es im Inneren keine Gipfel geben kann, legen die Randwerte die
             Lösung vollständig fest. Zwei Lösungen mit gleichen Randwerten
             unterscheiden sich um eine harmonische Funktion, die auf dem Rand
-            null ist, und die muss dann überall null sein. Man kann am Rand
+            null ist, und die muss dann überall null sein.</p>
+
+          <p>Man kann am Rand
             statt der Werte auch die Steigung nach außen vorgeben, bei der
             Temperatur also den Wärmestrom durch die Oberfläche. Dann muss aber
             insgesamt so viel hinaus- wie hineinfließen, sonst gibt es kein
             Gleichgewicht. Die Lösung ist in diesem Fall nur bis auf eine
             Konstante bestimmt.</p>
 
-          <h2 id="quellen">Mit Quellen: die Poisson-Gleichung</h2>
+          <h2 id="quellen">Und wenn innen geheizt wird?</h2>
 
           <p>Sitzen im Gebiet Ladungen oder Wärmequellen, ist ein Punkt nicht
             mehr der Mittelwert seiner Umgebung. Um eine positive Ladung steigt
             das Potential, wie eine Zeltplane, die von einer Stange nach oben
-            gedrückt wird. Die Krümmungen summieren sich dann nicht mehr zu
-            null, sondern zur Quellendichte. Eine einzelne Punktquelle erzeugt das
+            gedrückt wird.</p>
+
+          <p>Die Krümmungen summieren sich dann nicht mehr zu
+            null, sondern (bis auf einen festen Faktor) zur negativen
+            Quellendichte. Eine einzelne Punktquelle erzeugt das
             bekannte Potential, das wie $1/r$ abfällt. Weil die Gleichung linear
             ist, setzt sich das Feld vieler Quellen aus solchen Bausteinen
             zusammen.</p>
@@ -267,19 +311,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Eine Metallplatte liegt lange im Gleichgewicht; ihr Rand wird überall auf Temperaturen zwischen 10 °C und 40 °C gehalten, innen gibt es keine Heizung. Kann irgendwo im Inneren 45 °C herrschen?</summary>
-              <p>Nein. Im Gleichgewicht ist die Temperatur harmonisch, jeder Wert ist der Mittelwert seiner Umgebung. Ein Punkt mit 45 °C wäre wärmer als alles um ihn herum und damit kein Mittelwert. Größter und kleinster Wert liegen immer auf dem Rand, hier also zwischen 10 °C und 40 °C.</p>
-            </details>
-            <details class="frage">
-              <summary>Kann man ein Elektron mit geschickt angeordneten, fest geladenen Elektroden allein in einem Punkt stabil festhalten?</summary>
-              <p>Nein. Im ladungsfreien Raum zwischen den Elektroden ist das Potential harmonisch und hat keine Mulde, sondern höchstens einen Sattel (Satz von Earnshaw). In mindestens einer Richtung läuft das Elektron weg. Ionenfallen arbeiten deshalb mit Wechselfeldern oder mit zusätzlichen Magnetfeldern.</p>
-            </details>
-            <details class="frage">
-              <summary>Eine Platte wird innen gleichmäßig beheizt, ihr Rand ist überall perfekt isoliert. Welche Temperaturverteilung stellt sich im Gleichgewicht ein?</summary>
-              <p>Keine, denn es gibt kein Gleichgewicht. Beim Neumann-Problem muss so viel Wärme durch den Rand abfließen, wie die Quellen erzeugen. Hier fließt nichts ab, also wird die Platte immer wärmer. Mathematisch hat die Poisson-Gleichung mit diesen Randdaten keine Lösung.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Eine Metallplatte liegt lange im Gleichgewicht; ihr Rand wird überall auf Temperaturen zwischen 10 °C und 40 °C gehalten, innen gibt es keine Heizung. Kann irgendwo im Inneren 45 °C herrschen?</p>
+              <div class="wahl">
+                <button>Ja, wo sich die Wärme staut</button>
+                <button>Ja, genau in der Mitte</button>
+                <button data-richtig>Nein, innen wird es nie wärmer als am Rand</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Im Gleichgewicht ist die Temperatur harmonisch, jeder Wert ist der Mittelwert seiner Umgebung. Ein Punkt mit 45 °C wäre wärmer als alles um ihn herum und damit kein Mittelwert. Größter und kleinster Wert liegen immer auf dem Rand, hier also zwischen 10 °C und 40 °C.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Kann man ein Elektron mit geschickt angeordneten, fest geladenen Elektroden allein in einem Punkt stabil festhalten?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, in einer Richtung entkommt es immer</button>
+                <button>Ja, mit genügend Elektroden</button>
+                <button>Ja, wenn die Spannung groß genug ist</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Im ladungsfreien Raum zwischen den Elektroden ist das Potential harmonisch und hat keine Mulde, sondern höchstens einen Sattel (Satz von Earnshaw). In mindestens einer Richtung läuft das Elektron weg. Ionenfallen arbeiten deshalb mit Wechselfeldern oder mit zusätzlichen Magnetfeldern.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Eine Platte wird innen gleichmäßig beheizt, ihr Rand ist überall perfekt isoliert. Welche Temperaturverteilung stellt sich im Gleichgewicht ein?</p>
+              <div class="wahl">
+                <button>Überall dieselbe Temperatur</button>
+                <button data-richtig>Gar keine, sie wird immer heißer</button>
+                <button>In der Mitte am wärmsten, am Rand kalt</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Keine, denn es gibt kein Gleichgewicht. Beim Neumann-Problem muss so viel Wärme durch den Rand abfließen, wie die Quellen erzeugen. Hier fließt nichts ab, also wird die Platte immer wärmer. Mathematisch hat die Poisson-Gleichung mit diesen Randdaten keine Lösung.</p>
+            </div>
           </div>
         </section>
 
@@ -303,7 +362,7 @@
 
           <p>Das Minuszeichen vor $\Delta$ ist Absicht: $-\Delta$ ist ein
             positiver Operator (Abschnitt über die Energie), und mit $f \ge 0$
-            als Quelle wird $u$ positiv. In der Elektrostatik ist
+            als Quelle und Randwerten null wird $u$ positiv. In der Elektrostatik ist
             $f = \rho/\varepsilon_0$ und $u = \varphi$. Die Gleichung ist
             <a href="pdgl-grundlagen.html#typen">elliptisch</a>: Es gibt keine
             Zeit, keine Ausbreitungsrichtung, jeder Randpunkt beeinflusst jeden
@@ -311,7 +370,7 @@
             <a href="pdgl-waerme.html#stab">Wärmeleitung</a>, wenn sich nichts
             mehr ändert.</p>
 
-          <p>Harmonische Funktionen gibt es viele: alle linearen Funktionen,
+          <p data-symbole='{"u": "Realteil", "v": "Imaginärteil"}'>Harmonische Funktionen gibt es viele: alle linearen Funktionen,
             $x^2 - y^2$, $xy$, $\mathrm e^x\cos y$, in der Ebene
             $\ln\sqrt{x^2 + y^2}$, im Raum $1/|\vec x|$ (jeweils ohne den
             Ursprung). In zwei Dimensionen sind Real- und Imaginärteil jeder
@@ -397,7 +456,7 @@
               ist $u(\vec x)$ der Mittelwert über die ganze Kugel.</p>
           </div>
 
-          <p><strong>Beweis.</strong> Sei $M(r)$ der Mittelwert über die
+          <p data-symbole='{"e": "Einheitsvektor (Richtung)"}'><strong>Beweis.</strong> Sei $M(r)$ der Mittelwert über die
             Kugeloberfläche. Schreibt man $\vec y = \vec x + r\hat e$ mit einem
             Einheitsvektor $\hat e$ und mittelt über alle Richtungen, so ist</p>
           $$ M'(r) = \frac{1}{|S_r|}\oint_{S_r}\frac{\partial u}{\partial n}\,\mathrm dS = \frac{1}{|S_r|}\int_{|\vec y - \vec x| \lt r}\Delta u\,\mathrm d^ny = 0 , $$
@@ -590,7 +649,7 @@
 
         <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
 
-          <div class="beispiel" data-symbole='{"C′": "Kapazität pro Länge", "E": "elektrische Feldstärke"}'>
+          <div class="beispiel" data-symbole='{"C": "Kapazität pro Länge", "r": "Abstand von der Kabelachse", "E": "elektrische Feldstärke"}'>
             <h3>Beispiel 1: Das Feld im Koaxialkabel</h3>
             <p>Ein Koaxialkabel hat einen Innenleiter mit Radius
               $a = 0{,}45\,\mathrm{mm}$ und einen Außenleiter mit Innenradius
@@ -652,7 +711,7 @@
               der Randwerte.</p>
             <p><strong>Ergebnis und Plausibilität:</strong> Der Mittelpunkt
               liegt genau in der Mitte, egal wie groß die Scheibe ist oder aus
-              welchem Metall. Der Punkt $P$ liegt dreimal so nah am heißen wie am
+              welchem Metall. Der Punkt $P$ liegt mehr als doppelt so nah am heißen wie am
               kalten Rand und ist entsprechend wärmer; der Punkt unter dem
               Mittelpunkt hat aus Symmetriegründen $20{,}5\,{}^\circ\mathrm C$.
               Die Materialkonstante kommt im Gleichgewicht gar nicht vor, sie
@@ -671,7 +730,7 @@
             <ol>
               <li>Jacobi: $\varrho_\text{J} = \cos(\pi/100) = 0{,}999\,507$. Aus
                 $\varrho^n = 10^{-6}$ folgt
-                $$ n = \frac{\ln 10^{-6}}{\ln\varrho_\text{J}} = \frac{-13{,}8}{-4{,}93 \cdot 10^{-4}} = 2{,}8 \cdot 10^4 . $$</li>
+                $$ n = \frac{\ln 10^{-6}}{\ln\varrho_\text{J}} = \frac{-13{,}8}{-4{,}94 \cdot 10^{-4}} = 2{,}8 \cdot 10^4 . $$</li>
               <li>Gauß-Seidel: $\varrho_\text{GS} = \varrho_\text{J}^2$, halb so
                 viele Schritte, $1{,}4 \cdot 10^4$.</li>
               <li>SOR: $\omega_\text{opt} = 2/(1 + \sin(\pi/100)) = 1{,}939$, also
@@ -742,6 +801,10 @@
                 Ionosphäre in $d = 60\,\mathrm{km}$ Höhe aus und vergleiche mit
                 dem Plattenkondensator $\varepsilon_0\cdot 4\pi a^2/d$.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Kapazität <span class="eingabe"><input data-wert="0.075977" data-einheit="F"> <span class="einheit">F</span></span></label>
+              <label>Plattenkondensator <span class="eingabe"><input data-wert="0.075269" data-einheit="F"> <span class="einheit">F</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Der Ansatz $\varphi = \varphi(r)$ macht aus der Laplace-Gleichung eine gewöhnliche Gleichung mit der Lösung $A/r + B$. Die Ladung der inneren Schale folgt aus dem Feld an ihrer Oberfläche mit dem Satz von Gauß. Für (b) setze $b = a + d$.</p>
@@ -774,6 +837,10 @@
               <li>Wo ist die Platte am wärmsten, und wie warm ist es dort
                 höchstens?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Mittelpunkt <span class="eingabe"><input data-wert="20" data-einheit="°C"> <span class="einheit">°C</span></span></label>
+              <label>wärmste Stelle <span class="eingabe"><input data-wert="32.941" data-einheit="°C"> <span class="einheit">°C</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) genügt die Mittelwerteigenschaft. Für (b): Jede Fourier-Mode $\cos n\theta$ oder $\sin n\theta$ auf dem Rand gehört im Inneren zu $(r/R)^n$ mal derselben Mode. Für (c) denke an das Maximumprinzip und suche das Maximum der Randfunktion.</p>
@@ -888,6 +955,9 @@
                 Unendlichen verschwindet? Was heißt das für die Arbeit, die man
                 braucht, um eine Probeladung vom Draht weit weg zu bringen?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Fluss <span class="eingabe"><input data-wert="6.2832"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) brauchst du den radialen Laplace-Operator der Ebene und $\nabla\ln r = \hat e_r/r$. Für (b) wende den Gaußschen Satz auf eine kleine Kreisscheibe an. Für (c) untersuche $\ln r$ für $r \to \infty$.</p>
@@ -907,8 +977,9 @@
                   $\varphi = -\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{r}{r_0}$
                   mit beliebigem Bezugsradius $r_0$.</li>
                 <li>$\ln r$ wächst für $r \to \infty$ unbeschränkt; keine Wahl
-                  von $r_0$ macht $\varphi(\infty)$ endlich. Die Arbeit, eine
-                  Ladung von $r_1$ nach $r_2$ zu bringen, ist
+                  von $r_0$ macht $\varphi(\infty)$ endlich. Die Arbeit, die
+                  das Feld an einer Ladung $q$ auf dem Weg von $r_1$ nach $r_2$
+                  leistet, ist
                   $\frac{q\lambda}{2\pi\varepsilon_0}\ln(r_2/r_1)$ und wächst ohne
                   Grenze. Physikalisch liegt das am unendlich langen Draht; ein
                   echter, endlicher Draht sieht aus großer Entfernung wie eine

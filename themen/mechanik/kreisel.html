@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Trägheitstensor und Kreisel">
+  <meta property="og:description" content="Rotation um freie Achsen: Trägheitstensor, Hauptträgheitsmomente, Kreiseltypen, Nutation und Präzession – verständlich erklärt und mit Herleitungen, Beispielen und Aufgaben.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trägheitstensor und Kreisel</title>
   <meta name="description" content="Rotation um freie Achsen: Trägheitstensor, Hauptträgheitsmomente, Kreiseltypen, Nutation und Präzession – verständlich erklärt und mit Herleitungen, Beispielen und Aufgaben.">
@@ -32,9 +39,9 @@
     "ω_x": "x-Komponente der Winkelgeschwindigkeit",
     "ω_y": "y-Komponente der Winkelgeschwindigkeit",
     "ω_z": "z-Komponente der Winkelgeschwindigkeit",
-    "a": "beliebiger Vektor",
-    "b": "beliebiger Vektor",
-    "c": "beliebiger Vektor",
+    "a": "Hauptträgheitsachse a",
+    "b": "Hauptträgheitsachse b",
+    "c": "Hauptträgheitsachse c (beim symmetrischen Kreisel die Figurenachse; mit Dach: Einheitsvektor in dieser Richtung)",
     "L": "Drehimpuls",
     "L_x": "x-Komponente des Drehimpulses",
     "L_y": "y-Komponente des Drehimpulses",
@@ -56,9 +63,9 @@
     "ω_j": "Komponente der Winkelgeschwindigkeit",
     "E_rot": "Rotationsenergie",
     "E": "Rotationsenergie",
-    "α": "Winkel der Drehachse gegen die x-Achse",
-    "β": "Winkel der Drehachse gegen die y-Achse",
-    "γ": "Winkel der Drehachse gegen die z-Achse",
+    "α": "Winkel der Drehachse gegen die x-Achse (im Hauptachsensystem: gegen die Hauptachse a)",
+    "β": "Winkel der Drehachse gegen die y-Achse (im Hauptachsensystem: gegen die Hauptachse b)",
+    "γ": "Winkel der Drehachse gegen die z-Achse (im Hauptachsensystem: gegen die Hauptachse c; beim geneigten Kreisel: Winkel der Kreiselachse gegen die Senkrechte)",
     "R": "Vektor zum Trägheitsellipsoid (Länge 1/√I)",
     "I_a": "Hauptträgheitsmoment a",
     "I_b": "Hauptträgheitsmoment b",
@@ -79,8 +86,9 @@
     "T_P": "Dauer eines Präzessionsumlaufs",
     "π": "Kreiszahl π ≈ 3,14159",
     "s": "Seitenlänge der Platte",
-    "φ": "Neigungswinkel der Frisbee",
-    "r_1,2": "Orte der beiden Massenpunkte"
+    "φ": "Winkel, der die Lage des Massenelements auf dem Ring angibt",
+    "r_1,2": "Orte der beiden Massenpunkte",
+    "r̂": "Einheitsvektor in Richtung von r⃗ (radial nach außen)"
   }
   </script>
 </head>
@@ -88,6 +96,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="t" d="M108 118L146 24"/><path class="a sa" d="M108 118L89 62L156 88Z"/><ellipse class="a sa" cx="122.5" cy="75" rx="36" ry="10" transform="rotate(22 122.5 75)"/><ellipse class="g d" cx="146" cy="24" rx="34" ry="9"/><circle class="fl" cx="146" cy="24" r="4"/><path class="b" d="M169.3 83.3L169.8 79.7L170 76L169.9 72.4L169.6 68.7L169 65.1L168.1 61.6L166.9 58.1L165.5 54.7"/><path class="b" d="M170.1 58.5L165.5 54.7L164.3 60.6"/><path class="g" d="M70 120L160 120"/><path class="g n z" d="M88 120L82 127"/><path class="g n z" d="M106 120L100 127"/><path class="g n z" d="M124 120L118 127"/><path class="g n z" d="M142 120L136 127"/><path class="g n z" d="M160 120L154 127"/><path class="g d n" d="M108 118L108 12"/></svg>
         <h1>Trägheitstensor und Kreisel</h1>
         <p class="untertitel">Warum ein Kreisel nicht umfällt, eine geworfene
           Frisbee taumelt und die Erdachse in 26&nbsp;000 Jahren einmal im Kreis
@@ -98,6 +107,24 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Ein Rad dreht sich schnell auf einer
+              waagerechten Achse. Ein Ende der Achse liegt auf einer Spitze,
+              das andere hältst du fest. Jetzt lässt du los. Was
+              passiert?</p>
+            <div class="wahl">
+              <button>Das Rad fällt sofort herunter</button>
+              <button>Die Achse bleibt reglos in der Luft stehen</button>
+              <button data-richtig>Die Achse wandert waagerecht im Kreis</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die
+              Achse bleibt oben und wandert langsam im Kreis um die Spitze,
+              als hinge sie an einem unsichtbaren Faden. Im Modell weiter
+              unten kannst du es ausprobieren. Dahinter steckt keine neue
+              Kraft, nur die Richtung einer bekannten.</p>
+          </div>
+
           <p>Ein Kreisel, der stillsteht, fällt sofort um. Dreht er sich schnell,
             bleibt er auf seiner Spitze stehen, und wenn er sich neigt, kippt er
             nicht, sondern beginnt, mit seiner Achse langsam im Kreis zu wandern.
@@ -105,25 +132,37 @@
             von der <a href="drehbewegung.html">Drehbewegung</a> kennst: Ein
             Drehmoment ändert den Drehimpuls.</p>
 
-          <h2>Der Drehimpuls als Pfeil</h2>
+          <h2>Was hält einen Football im Flug stabil?</h2>
 
           <p>Ein drehender Körper hat einen Drehimpuls, und der hat eine
             Richtung: Er zeigt entlang der Drehachse. Je schneller und je schwerer
             der Kreisel, desto länger ist dieser Pfeil. Ohne äußeres Drehmoment
             behält der Pfeil Länge <em>und Richtung</em>. Deshalb fliegt ein
-            Football mit Drall stabil, ein Frisbee bleibt flach in der Luft, und
+            Football mit Drall stabil, eine Frisbee bleibt flach in der Luft, und
             die Erdachse zeigt über das ganze Jahr in dieselbe Richtung zum
             Polarstern.</p>
 
-          <h2>Präzession: Ausweichen statt Umfallen</h2>
+          <h2>Warum weicht ein Kreisel zur Seite aus?</h2>
 
           <p>Neigt sich ein Kreisel, will ihn die Schwerkraft umkippen. Sie übt ein
             Drehmoment aus, aber dieses Drehmoment zeigt <em>zur Seite</em>,
-            senkrecht zur Kreiselachse. Und weil ein Drehmoment den Drehimpuls in
+            senkrecht zur Kreiselachse.</p>
+
+          <p>Und weil ein Drehmoment den Drehimpuls in
             seine eigene Richtung verändert, schiebt es die Achse seitwärts statt
             nach unten. Die Kreiselachse wandert so im Kreis herum: Das ist die
             <em>Präzession</em>. Je schneller sich der Kreisel dreht, desto
             langsamer präzediert er.</p>
+
+          <figure class="interaktiv" data-modell="praezession">
+            <span class="titel">Zum Ausprobieren</span>
+            <figcaption>Ein schnell drehendes Rad sitzt am Ende einer waagerechten
+              Achse, die nur an einem Ende auf einer Spitze gelagert ist. Statt
+              herunterzufallen, wandert die Achse im Kreis. Der rote Pfeil
+              ist der Drehimpuls, der blaue das Drehmoment der Gewichtskraft. Es zeigt immer in die Richtung, in die die Achse gerade ausweicht.
+              Lass das Rad langsamer drehen oder schieb es weiter nach
+              außen.</figcaption>
+          </figure>
 
           <div class="formel-blick">
             <span class="titel">Als Formel</span>
@@ -137,16 +176,6 @@
             </div>
           </div>
 
-          <figure class="interaktiv" data-modell="praezession">
-            <span class="titel">Zum Ausprobieren</span>
-            <figcaption>Ein schnell drehendes Rad sitzt am Ende einer waagerechten
-              Achse, die nur an einem Ende auf einer Spitze gelagert ist. Statt
-              herunterzufallen, wandert die Achse im Kreis. Der kupferfarbene Pfeil
-              ist der Drehimpuls, der blaue das Drehmoment der Gewichtskraft. Es zeigt immer in die Richtung, in die die Achse gerade ausweicht.
-              Lass das Rad langsamer drehen oder schieb es weiter nach
-              außen.</figcaption>
-          </figure>
-
           <div class="alltag">
             <span class="titel">Aus dem Alltag</span>
             <p>Auch die Erde ist ein Kreisel. Weil sie am Äquator etwas dicker ist,
@@ -157,7 +186,7 @@
               stehen.</p>
           </div>
 
-          <h2>Wie die Masse verteilt ist, bestimmt die Drehung</h2>
+          <h2>Warum überschlägt sich ein geworfenes Buch?</h2>
 
           <p>Bisher drehte sich alles um eine festgehaltene Achse. Ein frei
             fliegender Körper sucht sich seine Drehachse aber selbst. Jeder Körper
@@ -176,10 +205,16 @@
           <p>Wirf ein Buch (mit Gummiband zugebunden) hochkant in die Luft und gib
             ihm dabei Drall: einmal um die längste, einmal um die kürzeste und
             einmal um die mittlere Achse. Um die längste und die kürzeste Achse
-            dreht es sich sauber. Um die mittlere Achse überschlägt es sich
-            jedes Mal wild. Astronauten haben diesen „Tennisschläger-Effekt“ in
+            dreht es sich sauber.</p>
+
+          <p>Um die mittlere Achse überschlägt es sich
+            jedes Mal wild. Astronauten haben diesen <a href="../alltag/handy-wurf.html">„Tennisschläger-Effekt“</a> in
             der Schwerelosigkeit mit einer Flügelmutter vorgeführt, die sich alle
             paar Sekunden von selbst umdreht.</p>
+
+          <p>Das Fahrrad gilt oft als Paradebeispiel für Kreiselkräfte. Sie helfen
+            ihm beim Lenken, aber aufrecht hält es etwas anderes: siehe
+            <a href="../alltag/fahrrad.html">Fahrrad ohne Fahrer</a>.</p>
 
           <div class="merkkasten">
             <span class="titel">Das Wichtigste in Kürze</span>
@@ -196,19 +231,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Warum gibt man einer Frisbee beim Wurf viel Drall, statt sie einfach flach durch die Luft segeln zu lassen?</summary>
-              <p>Damit sie flach bleibt. Der Drall gibt ihr einen großen Drehimpuls, und der behält seine Richtung, solange kein Drehmoment wirkt. Die kleinen Drehmomente der Luft können die Achse dann nur langsam zur Seite wandern lassen, statt die Scheibe umzukippen. Ohne Drall kippt sie beim ersten Windstoß.</p>
-            </details>
-            <details class="frage">
-              <summary>Ein schräg stehender Kreisel wird durch Reibung allmählich langsamer. Wandert seine Achse dann langsamer oder schneller im Kreis?</summary>
-              <p>Schneller. Das Drehmoment der Schwerkraft bleibt gleich, aber der Drehimpuls wird kleiner. Ein kürzerer Drehimpulspfeil lässt sich vom gleichen Drehmoment schneller zur Seite schieben. Deshalb eiert ein Kreisel kurz vor dem Umfallen immer hektischer.</p>
-            </details>
-            <details class="frage">
-              <summary>Du wirfst dein Handy (in einer Hülle, über einem Bett) mit Drall in die Luft. Dreht es sich um jede Achse gleich ruhig?</summary>
-              <p>Nein. Um die Achse entlang seiner Länge und um die Achse senkrecht zum Bildschirm dreht es sich sauber. Das sind die längste und die kürzeste Achse des Handys. Um die mittlere Achse entlang der Breite überschlägt es sich nach kurzer Zeit (Tennisschläger-Effekt).</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Warum gibt man einer Frisbee beim Wurf viel Drall, statt sie einfach flach durch die Luft segeln zu lassen?</p>
+              <div class="wahl">
+                <button>Damit sie schneller fliegt</button>
+                <button data-richtig>Damit sie nicht umkippt</button>
+                <button>Damit sie leichter wird</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Damit sie flach bleibt. Der Drall gibt ihr einen großen Drehimpuls, und der behält seine Richtung, solange kein Drehmoment wirkt. Die kleinen Drehmomente der Luft können die Achse dann nur langsam zur Seite wandern lassen, statt die Scheibe umzukippen. Ohne Drall kippt sie beim ersten Windstoß.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein schräg stehender Kreisel wird durch Reibung allmählich langsamer. Wandert seine Achse dann langsamer oder schneller im Kreis?</p>
+              <div class="wahl">
+                <button data-richtig>Schneller</button>
+                <button>Langsamer</button>
+                <button>Gleich schnell</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Schneller. Das Drehmoment der Schwerkraft bleibt gleich, aber der Drehimpuls wird kleiner. Ein kürzerer Drehimpulspfeil lässt sich vom gleichen Drehmoment schneller zur Seite schieben. Deshalb eiert ein Kreisel kurz vor dem Umfallen immer hektischer.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Du wirfst dein Handy (in einer Hülle, über einem Bett) mit Drall in die Luft. Dreht es sich um jede Achse gleich ruhig?</p>
+              <div class="wahl">
+                <button>Ja, um jede</button>
+                <button>Nein, um keine</button>
+                <button data-richtig>Nein, nur um zwei von drei</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Um die Achse entlang seiner Länge und um die Achse senkrecht zum Bildschirm dreht es sich sauber. Das sind die längste und die kürzeste Achse des Handys. Um die mittlere Achse entlang der Breite überschlägt es sich nach kurzer Zeit (Tennisschläger-Effekt).</p>
+            </div>
           </div>
         </section>
 
@@ -223,13 +273,13 @@
 
           <h2>Der Trägheitstensor</h2>
 
-          <p>Für ein Massenelement $\mathrm{d}m$ am Ort $\vec{r}$ (vom Schwerpunkt
+          <p data-symbole='{"a": "beliebiger Vektor", "b": "beliebiger Vektor", "c": "beliebiger Vektor"}'>Für ein Massenelement $\mathrm{d}m$ am Ort $\vec{r}$ (vom Schwerpunkt
             aus) ist $\vec{v} = \vec{\omega} \times \vec{r}$. Mit dem doppelten
             Kreuzprodukt
             $\vec{a} \times (\vec{b} \times \vec{c}) = \vec{b}\,(\vec{a} \cdot \vec{c}) - \vec{c}\,(\vec{a} \cdot \vec{b})$
             wird</p>
 
-          $$ \mathrm{d}\vec{L} = \mathrm{d}m\,\vec{r} \times (\vec{\omega} \times \vec{r}) = \mathrm{d}m \left( r^2 \vec{\omega} - (\vec{r} \cdot \vec{\omega})\,\vec{r} \right), \qquad \vec{L} = \int \left( r^2 \vec{\omega} - (\vec{r} \cdot \vec{\omega})\,\vec{r} \right) \mathrm{d}m . $$
+          $$ \begin{gathered} \mathrm{d}\vec{L} = \mathrm{d}m\,\vec{r} \times (\vec{\omega} \times \vec{r}) = \mathrm{d}m \left( r^2 \vec{\omega} - (\vec{r} \cdot \vec{\omega})\,\vec{r} \right), \\ \vec{L} = \int \left( r^2 \vec{\omega} - (\vec{r} \cdot \vec{\omega})\,\vec{r} \right) \mathrm{d}m . \end{gathered} $$
 
           <p>Schreibt man $r^2 = x^2 + y^2 + z^2$ und
             $\vec{r} \cdot \vec{\omega} = x\omega_x + y\omega_y + z\omega_z$ aus
@@ -240,7 +290,7 @@
 
           <p>mit den Elementen</p>
 
-          $$ I_{xx} = \int (y^2 + z^2)\,\mathrm{d}m = \int (r^2 - x^2)\,\mathrm{d}m, \qquad I_{xy} = -\int x\,y\,\mathrm{d}m $$
+          $$ \begin{gathered} I_{xx} = \int (y^2 + z^2)\,\mathrm{d}m = \int (r^2 - x^2)\,\mathrm{d}m, \\ I_{xy} = -\int x\,y\,\mathrm{d}m \end{gathered} $$
 
           <p>und entsprechend für die anderen. $\tilde{I}$ ist der
             <em>Trägheitstensor</em>, ein Tensor 2. Stufe, also eine
@@ -289,7 +339,7 @@
             das skalare Trägheitsmoment um diese Achse
             ($E_\text{rot} = \tfrac{1}{2} I \omega^2$)</p>
 
-          $$ I = I_{xx}\cos^2\alpha + I_{yy}\cos^2\beta + I_{zz}\cos^2\gamma + 2 I_{xy}\cos\alpha\cos\beta + 2 I_{xz}\cos\alpha\cos\gamma + 2 I_{yz}\cos\beta\cos\gamma . $$
+          $$ \begin{aligned} I &= I_{xx}\cos^2\alpha + I_{yy}\cos^2\beta + I_{zz}\cos^2\gamma \\ &\quad + 2 I_{xy}\cos\alpha\cos\beta + 2 I_{xz}\cos\alpha\cos\gamma \\ &\quad + 2 I_{yz}\cos\beta\cos\gamma . \end{aligned} $$
 
           <h2 id="hauptachsen">Trägheitsellipsoid und Hauptachsen</h2>
 
@@ -297,7 +347,7 @@
             $\vec{R}$ der Länge $R = 1/\sqrt{I}$ ab (mit $I$ um diese Richtung),
             so gilt mit $x = R\cos\alpha$ usw.</p>
 
-          $$ I_{xx} x^2 + I_{yy} y^2 + I_{zz} z^2 + 2 I_{xy} x y + 2 I_{xz} x z + 2 I_{yz} y z = 1 . $$
+          $$ \begin{aligned} &I_{xx} x^2 + I_{yy} y^2 + I_{zz} z^2 + 2 I_{xy} x y + 2 I_{xz} x z + 2 I_{yz} y z \\ &\quad = 1 . \end{aligned} $$
 
           <p>Die Endpunkte liegen auf einem Ellipsoid, dem
             <em>Trägheitsellipsoid</em>. Es ist dort lang, wo das Trägheitsmoment
@@ -321,7 +371,7 @@
             Diagonalelementen $I_{xx}, I_{yy}, I_{zz}$ eines beliebigen
             Koordinatensystems. Im Hauptachsensystem gilt einfach</p>
 
-          $$ \vec{L} = \begin{pmatrix} I_a \omega_a \\ I_b \omega_b \\ I_c \omega_c \end{pmatrix}, \qquad E_\text{rot} = \tfrac{1}{2}\left(I_a \omega_a^2 + I_b \omega_b^2 + I_c \omega_c^2\right) = \frac{L_a^2}{2 I_a} + \frac{L_b^2}{2 I_b} + \frac{L_c^2}{2 I_c} , $$
+          $$ \begin{gathered} \vec{L} = \begin{pmatrix} I_a \omega_a \\ I_b \omega_b \\ I_c \omega_c \end{pmatrix}, \\ E_\text{rot} = \tfrac{1}{2}\left(I_a \omega_a^2 + I_b \omega_b^2 + I_c \omega_c^2\right) = \frac{L_a^2}{2 I_a} + \frac{L_b^2}{2 I_b} + \frac{L_c^2}{2 I_c} , \end{gathered} $$
 
           <p>und das Trägheitsmoment um eine Achse durch den Schwerpunkt, die mit
             den Hauptachsen die Winkel $\alpha, \beta, \gamma$ bildet, ist</p>
@@ -405,7 +455,8 @@
 
           <h2>Der kräftefreie symmetrische Kreisel: Nutation</h2>
 
-          <p>Ein symmetrischer Kreisel ($I_a = I_b = I_\perp$, Figurenachse $c$)
+          <p>Ein symmetrischer Kreisel ($I_a = I_b = I_\perp$; $c$ bezeichnet hier
+            einfach die Figurenachse, ob der Kreisel gestreckt oder abgeplattet ist)
             sei im Schwerpunkt gelagert, so dass kein Drehmoment wirkt. Dann
             gibt es drei Achsen:</p>
           <ol>
@@ -527,8 +578,8 @@
 
           <p><strong>Allgemeiner Fall.</strong> Lässt man den Kreisel einfach los,
             überlagern sich Präzession und Nutation: Von oben gesehen beschreibt
-            die Figurenachse eine Kreisbahn mit kleinen Schleifen oder Bögen
-            darauf. Reibung dämpft die Nutation meist rasch weg.</p>
+            die Figurenachse eine Kreisbahn mit kleinen Spitzen darauf (stößt man
+            die Achse beim Loslassen an, auch Schleifen oder Wellenbögen). Reibung dämpft die Nutation meist rasch weg.</p>
 
           <p><strong>Anwendungen.</strong> Atomkerne mit Spin besitzen einen
             Drehimpuls und ein magnetisches Moment. In einem Magnetfeld wirkt auf
@@ -556,10 +607,10 @@
 
             <p><strong>2. Drehmoment</strong> der Gewichtskraft um den
               Aufhängepunkt:
-              $$ D = m g r = 2{,}5\,\mathrm{kg} \cdot 9{,}81\,\mathrm{m/s^2} \cdot 0{,}20\,\mathrm{m} = 4{,}91\,\mathrm{N\,m} $$</p>
+              $$ \begin{aligned} D &= m g r = 2{,}5\,\mathrm{kg} \cdot 9{,}81\,\mathrm{m/s^2} \cdot 0{,}20\,\mathrm{m} \\ &= 4{,}91\,\mathrm{N\,m} \end{aligned} $$</p>
 
             <p><strong>3. Präzession:</strong>
-              $$ \omega_\text{P} = \frac{D}{L} = \frac{4{,}91\,\mathrm{N\,m}}{3{,}77\,\mathrm{kg\,m^2/s}} = 1{,}30\,\mathrm{s^{-1}}, \qquad T_\text{P} = \frac{2\pi}{\omega_\text{P}} = 4{,}8\,\mathrm{s} $$
+              $$ \begin{gathered} \omega_\text{P} = \frac{D}{L} = \frac{4{,}91\,\mathrm{N\,m}}{3{,}77\,\mathrm{kg\,m^2/s}} = 1{,}30\,\mathrm{s^{-1}}, \\ T_\text{P} = \frac{2\pi}{\omega_\text{P}} = 4{,}8\,\mathrm{s} \end{gathered} $$
               Einheitencheck: $\mathrm{N\,m}/(\mathrm{kg\,m^2\,s^{-1}}) = \mathrm{kg\,m^2\,s^{-2}}/(\mathrm{kg\,m^2\,s^{-1}}) = \mathrm{s^{-1}}$ ✓.</p>
 
             <p><strong>Ergebnis und Plausibilität:</strong> Das Rad wandert in
@@ -569,7 +620,7 @@
               schließlich doch herunterkippt.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"b": "Koordinatenabstand der Massenpunkte", "I_x": "Trägheitsmoment um die x-Achse"}'>
+          <div class="beispiel" data-symbole='{"b": "Koordinatenabstand der Massenpunkte", "I_xx": "Trägheitsmoment um die x-Achse"}'>
             <h3>Beispiel 2: Trägheitstensor einer schrägen Hantel</h3>
             <p><strong>Gegeben:</strong> Zwei Massenpunkte $m$ sitzen bei
               $\vec{r}_{1,2} = \pm(b, b, 0)$, verbunden durch eine masselose
@@ -579,13 +630,13 @@
 
             <p><strong>1. Elemente</strong> (Summen statt Integrale; beide Massen
               liefern dasselbe):
-              $$ I_{xx} = 2m(y^2 + z^2) = 2 m b^2, \quad I_{yy} = 2m(x^2 + z^2) = 2 m b^2, \quad I_{zz} = 2m(x^2 + y^2) = 4 m b^2 $$
+              $$ \begin{gathered} I_{xx} = 2m(y^2 + z^2) = 2 m b^2, \\ I_{yy} = 2m(x^2 + z^2) = 2 m b^2, \\ I_{zz} = 2m(x^2 + y^2) = 4 m b^2 \end{gathered} $$
               $$ I_{xy} = -2m\,x y = -2 m b^2, \qquad I_{xz} = I_{yz} = 0 $$
               $$ \tilde{I} = m b^2 \begin{pmatrix} 2 & -2 & 0 \\ -2 & 2 & 0 \\ 0 & 0 & 4 \end{pmatrix} $$</p>
 
             <p><strong>2. Hauptträgheitsmomente</strong> aus
               $\det(\tilde{I} - I\,\mathbb{1}) = 0$ (in Einheiten $m b^2$):
-              $$ (4 - I)\left[(2 - I)^2 - 4\right] = 0 \quad\Rightarrow\quad I = 4 \;\text{ oder }\; 2 - I = \pm 2 \;\Rightarrow\; I \in \{0,\, 4,\, 4\} $$
+              $$ \begin{gathered} (4 - I)\left[(2 - I)^2 - 4\right] = 0 \\ \Rightarrow\quad I = 4 \;\text{ oder }\; 2 - I = \pm 2 \; \Rightarrow \; I \in \{0,\, 4,\, 4\} \end{gathered} $$
               Die Achse mit $I_a = 0$ ist die Stange selbst (Richtung
               $(1, 1, 0)/\sqrt{2}$); senkrecht dazu ist $I = 4 m b^2 = 2 m (\sqrt{2} b)^2$:
               zwei Massen im Abstand $\sqrt{2}\,b$ ✓.</p>
@@ -598,14 +649,14 @@
 
             <p><strong>Ergebnis und Plausibilität:</strong> Kontrolle mit dem
               Abstand zur $x$-Achse: Jede Masse ist $b$ entfernt, also
-              $I_x = 2 m b^2$ ✓. Weil $\vec{L}$ nicht parallel zu $\vec{\omega}$
+              $I_{xx} = 2 m b^2$ ✓. Weil $\vec{L}$ nicht parallel zu $\vec{\omega}$
               ist und mit der Hantel umläuft, braucht man Lager, die ein
               Drehmoment aufnehmen. Genau das passiert bei Abb. 1 der
               Vertiefung. Ein Auswuchtgewicht am Autoreifen beseitigt solche
               Deviationsmomente.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"M": "Erdmasse", "R": "Erdradius"}'>
+          <div class="beispiel" data-symbole='{"M": "Erdmasse", "R": "Erdradius", "γ": "Achsneigung der Erde (gegen die Senkrechte auf der Bahnebene)"}'>
             <h3>Beispiel 3: Wie stark ziehen Sonne und Mond an der Erdachse?</h3>
             <p><strong>Gegeben:</strong> Trägheitsmoment der Erde
               $I = 0{,}331\,M R^2$ mit $M = 5{,}97 \cdot 10^{24}\,\mathrm{kg}$,
@@ -615,18 +666,19 @@
               <strong>Gesucht:</strong> das mittlere Drehmoment, das Sonne und
               Mond auf die Erde ausüben.</p>
             <p><strong>1. Drehimpuls:</strong>
-              $$ I = 0{,}331 \cdot 5{,}97 \cdot 10^{24}\,\mathrm{kg} \cdot (6{,}371 \cdot 10^6\,\mathrm{m})^2 = 8{,}02 \cdot 10^{37}\,\mathrm{kg\,m^2} $$
-              $$ L = I \cdot \frac{2\pi}{86\,164\,\mathrm{s}} = 8{,}02 \cdot 10^{37}\,\mathrm{kg\,m^2} \cdot 7{,}29 \cdot 10^{-5}\,\mathrm{s^{-1}} = 5{,}85 \cdot 10^{33}\,\mathrm{kg\,m^2/s} $$</p>
+              $$ \begin{aligned} I &= 0{,}331 \cdot 5{,}97 \cdot 10^{24}\,\mathrm{kg} \cdot (6{,}371 \cdot 10^6\,\mathrm{m})^2 \\ &= 8{,}02 \cdot 10^{37}\,\mathrm{kg\,m^2} \end{aligned} $$
+              $$ \begin{aligned} L &= I \cdot \frac{2\pi}{86\,164\,\mathrm{s}} \\ &= 8{,}02 \cdot 10^{37}\,\mathrm{kg\,m^2} \cdot 7{,}29 \cdot 10^{-5}\,\mathrm{s^{-1}} \\ &= 5{,}85 \cdot 10^{33}\,\mathrm{kg\,m^2/s} \end{aligned} $$</p>
 
             <p><strong>2. Präzessionsfrequenz:</strong>
               $$ \omega_\text{P} = \frac{2\pi}{25\,800 \cdot 3{,}156 \cdot 10^7\,\mathrm{s}} = 7{,}72 \cdot 10^{-12}\,\mathrm{s^{-1}} $$</p>
 
             <p><strong>3. Drehmoment</strong> für den geneigten Kreisel
               ($\mathrm{d}L/\mathrm{d}t = L \sin\gamma\,\omega_\text{P}$):
-              $$ D = L\,\omega_\text{P} \sin\gamma = 5{,}85 \cdot 10^{33} \cdot 7{,}72 \cdot 10^{-12} \cdot 0{,}397\,\mathrm{N\,m} = 1{,}8 \cdot 10^{22}\,\mathrm{N\,m} $$</p>
+              $$ \begin{aligned} D &= L\,\omega_\text{P} \sin\gamma \\ &= 5{,}85 \cdot 10^{33} \cdot 7{,}72 \cdot 10^{-12} \cdot 0{,}397\,\mathrm{N\,m} \\ &= 1{,}8 \cdot 10^{22}\,\mathrm{N\,m} \end{aligned} $$</p>
 
-            <p><strong>Ergebnis und Plausibilität:</strong> Eine gewaltige Zahl, aber verglichen mit dem Drehimpuls der Erde winzig: Es dauert
-              tausende Jahre, bis die Achse merklich wandert. Dass die Erde
+            <p><strong>Ergebnis und Plausibilität:</strong> Eine gewaltige Zahl, aber verglichen mit dem Drehimpuls der Erde winzig: Die Achse
+              wandert nur etwa $1°$ in 72 Jahren (ein ganzer Umlauf dauert rund
+              25 800 Jahre). Dass die Erde
               präzediert, war schon Hipparchos um 130 v. Chr. aufgefallen, als er
               Sternpositionen mit älteren Aufzeichnungen verglich.</p>
           </div>
@@ -647,7 +699,7 @@
               Bleistift, Münze, Ziegelstein, Fußball, Rugbyball.</p>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
-              <p>Vergleiche die drei Hauptträgheitsmomente: alle gleich, zwei gleich oder alle verschieden? Bei zwei gleichen entscheidet, ob das dritte größer ist (flacher Körper) oder kleiner (langer Körper). Achte auf Symmetrien: Lässt sich der Körper so drehen, dass er wieder genauso aussieht, sind die zugehörigen Hauptmomente gleich.</p>
+              <p>Vergleiche die drei Hauptträgheitsmomente: alle gleich, zwei gleich oder alle verschieden? Bei zwei gleichen entscheidet, ob das dritte größer ist (flacher Körper) oder kleiner (langer Körper). Achte auf Symmetrien: Sieht der Körper schon nach weniger als einer halben Drehung um eine Achse (etwa 90° oder 120°) wieder genauso aus, sind die beiden Hauptmomente senkrecht zu dieser Achse gleich. Eine halbe Drehung (180°) reicht dafür nicht.</p>
             </details>
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
@@ -659,7 +711,7 @@
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"R": "Radius der Scheibe"}'>
             <h3>Aufgabe 2: Der Spielzeugkreisel
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
@@ -669,6 +721,10 @@
               Umdrehungen pro Sekunde und steht leicht schräg. Wie lange dauert ein
               Präzessionsumlauf? Was ändert sich, wenn er auf die halbe Drehzahl
               abgebremst ist?</p>
+            <div class="ergebnis-check">
+              <label>Präzessionsumlauf <span class="eingabe"><input data-wert="1.4487" data-einheit="s" data-toleranz="0.04"> <span class="einheit">s</span></span></label>
+              <label>bei halber Drehzahl <span class="eingabe"><input data-wert="0.72437" data-einheit="s" data-toleranz="0.04"> <span class="einheit">s</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Behandle den Kreisel als Scheibe, bestimme ihren Drehimpuls $I\omega$ und rechne dafür die Drehzahl in $\omega$ um ($2\pi$ pro Umdrehung). Dann setzt du in die Präzessionsformel ein. Für die halbe Drehzahl brauchst du keine neue Rechnung: Schau, wo $\omega$ in der Formel steht.</p>
@@ -677,7 +733,7 @@
               <summary>Lösung anzeigen</summary>
               <p>$I = \tfrac{1}{2} m R^2 = \tfrac{1}{2} \cdot 0{,}10 \cdot 0{,}030^2\,\mathrm{kg\,m^2} = 4{,}5 \cdot 10^{-5}\,\mathrm{kg\,m^2}$,
                 $\omega = 126\,\mathrm{s^{-1}}$, $L = 5{,}65 \cdot 10^{-3}\,\mathrm{kg\,m^2/s}$.
-                $$ \omega_\text{P} = \frac{m g r}{L} = \frac{0{,}10 \cdot 9{,}81 \cdot 0{,}025}{5{,}65 \cdot 10^{-3}}\,\mathrm{s^{-1}} = 4{,}3\,\mathrm{s^{-1}}, \qquad T_\text{P} = 1{,}4\,\mathrm{s} $$
+                $$ \begin{gathered} \omega_\text{P} = \frac{m g r}{L} = \frac{0{,}10 \cdot 9{,}81 \cdot 0{,}025}{5{,}65 \cdot 10^{-3}}\,\mathrm{s^{-1}} = 4{,}3\,\mathrm{s^{-1}}, \\ T_\text{P} = 1{,}4\,\mathrm{s} \end{gathered} $$
                 Die Neigung spielt keine Rolle. Bei halber Drehzahl verdoppelt sich
                 $\omega_\text{P}$, ein Umlauf dauert nur noch 0,7 s. Kurz bevor
                 ein Kreisel umfällt, eiert er immer schneller.</p>
@@ -698,6 +754,10 @@
               <li>Wie groß ist es um eine Achse durch den Mittelpunkt, die mit der
                 Plattennormalen und mit der $a$-Achse je $45°$ bildet?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>(a) Vorfaktor vor $m s^2$ <span class="eingabe"><input data-wert="0.083333" data-toleranz="0.04"> <span class="einheit"></span></span></label>
+              <label>(b) Vorfaktor vor $m s^2$ <span class="eingabe"><input data-wert="0.125" data-toleranz="0.04"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Das Trägheitsmoment um eine beliebige Achse durch den Mittelpunkt folgt aus den Hauptmomenten und den Winkeln $\alpha$, $\beta$, $\gamma$ zwischen der Achse und den drei Hauptachsen. Bestimme für jede der beiden Achsen diese drei Winkel, eine Skizze hilft.</p>
@@ -725,6 +785,9 @@
               Fahrradkreisel aus Beispiel 1 ab ($m = 2{,}5\,\mathrm{kg}$,
               $I = 0{,}12\,\mathrm{kg\,m^2}$, $r = 0{,}20\,\mathrm{m}$). Bei welcher
               Drehzahl ist $\omega_\text{P} = \omega/10$?</p>
+            <div class="ergebnis-check">
+              <label>Winkelgeschwindigkeit <span class="eingabe"><input data-wert="20.218" data-einheit="s⁻¹"> <span class="einheit">s⁻¹</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Bilde mit der Präzessionsformel das Verhältnis $\omega_\text{P}/\omega$ und verlange, dass es klein gegen 1 ist. Löse nach $\omega$ auf. Für die zweite Frage setzt du das Verhältnis gleich $1/10$.</p>
@@ -754,6 +817,9 @@
                 Taumeln ungefähr doppelt so schnell um $\vec{L}$ läuft, wie sich die
                 Frisbee dreht. Wie oft pro Sekunde taumelt sie?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>(b) Taumeln <span class="eingabe"><input data-wert="12" data-einheit="pro Sekunde"> <span class="einheit">pro Sekunde</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Um die Figurenachse haben alle Massenelemente denselben Abstand $R$. Für eine Achse in der Ringebene mittelst du das Abstandsquadrat über den Ring, oder du nutzt eine Regel für ebene Körper, die die drei Hauptmomente verknüpft. Für (b): Bei kleinem Taumeln liegt $\vec{L}$ fast entlang der Figurenachse.</p>
@@ -801,7 +867,7 @@
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <p><strong>(a)</strong>
-                $$ \vec{D} = \vec{r} \times m\vec{g} = m g r\,(-\sin\gamma\sin\phi,\; \sin\gamma\cos\phi,\; 0) $$
+                $$ \begin{aligned} \vec{D} &= \vec{r} \times m\vec{g} \\ &= m g r\,(-\sin\gamma\sin\phi,\; \sin\gamma\cos\phi,\; 0) \end{aligned} $$
                 Betrag $m g r \sin\gamma$, Richtung waagerecht und senkrecht zur
                 Vertikalebene, in der die Kreiselachse liegt.</p>
               <p><strong>(b)</strong> Bei festem $\gamma$ und $L = I\omega$ ist

@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Drehimpuls und Spin">
+  <meta property="og:description" content="Quantenmechanischer Drehimpuls: Drehimpulsalgebra, Leiteroperatoren, Kugelflächenfunktionen, der Stern-Gerlach-Versuch, Pauli-Spinmatrizen und Drehimpulskopplung.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Drehimpuls und Spin</title>
   <meta name="description" content="Quantenmechanischer Drehimpuls: Drehimpulsalgebra, Leiteroperatoren, Kugelflächenfunktionen, der Stern-Gerlach-Versuch, Pauli-Spinmatrizen und Drehimpulskopplung.">
@@ -22,18 +29,19 @@
     "L_y": "y-Komponente des Bahndrehimpulses",
     "L_z": "z-Komponente des Bahndrehimpulses",
     "L_+": "Aufsteigeoperator des Bahndrehimpulses",
-    "L_-": "Absteigeoperator des Bahndrehimpulses",
+    "L_−": "Absteigeoperator des Bahndrehimpulses",
     "S": "Spinoperator oder Spin-Quantenzahl",
     "S_x": "x-Komponente des Spins",
     "S_y": "y-Komponente des Spins",
     "S_z": "z-Komponente des Spins",
     "S_+": "Aufsteigeoperator des Spins",
-    "S_-": "Absteigeoperator des Spins",
+    "S_−": "Absteigeoperator des Spins",
     "J": "Gesamtdrehimpulsoperator oder Gesamtdrehimpuls-Quantenzahl",
     "J_z": "z-Komponente des Gesamtdrehimpulses",
     "r": "Ortsvektor oder Abstand zum Ursprung",
     "p": "Impulsoperator oder Impuls",
     "x": "x-Koordinate",
+    "x_j": "j-te Komponente des Ortes (x, y oder z)",
     "y": "y-Koordinate",
     "z": "z-Koordinate",
     "t": "Zeit",
@@ -41,6 +49,7 @@
     "m_1": "magnetische Quantenzahl des ersten Systems",
     "m_2": "magnetische Quantenzahl des zweiten Systems",
     "s": "Spinquantenzahl",
+    "s_x": "Messwert (Eigenwert) der x-Komponente des Spins",
     "s_1": "Spinquantenzahl des ersten Teilchens",
     "s_2": "Spinquantenzahl des zweiten Teilchens",
     "j": "Gesamtdrehimpulsquantenzahl",
@@ -58,7 +67,10 @@
     "ħ": "reduzierte Plancksche Konstante",
     "i": "imaginäre Einheit",
     "e": "Elementarladung oder Eulersche Zahl",
-    "c": "Lichtgeschwindigkeit",
+    "e_z": "Einheitsvektor in z-Richtung",
+    "c": "gesuchter Eigenvektor",
+    "c_1": "Komponente des gesuchten Eigenvektors",
+    "c_2": "Komponente des gesuchten Eigenvektors",
     "g": "Landé-Faktor oder gyromagnetischer Faktor",
     "α": "Entwicklungskoeffizient oder Drehwinkel",
     "β": "Entwicklungskoeffizient",
@@ -88,7 +100,9 @@
     "u_2": "Komponente des gesuchten Eigenvektors",
     "v_1": "Komponente des gesuchten Eigenvektors",
     "v_2": "Komponente des gesuchten Eigenvektors",
-    "ξ": "Stärke der Spin-Bahn-Kopplung, hängt vom Abstand r ab"
+    "ξ": "Stärke der Spin-Bahn-Kopplung, hängt vom Abstand r ab",
+    "χ′": "Spinor nach der Drehung",
+    "◌̂": "als Operator"
   }
   </script>
 </head>
@@ -96,6 +110,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><circle class="g n" cx="108" cy="66" r="52"/><path class="a" d="M108 122L108 6M111.6 12L108 6L104.4 12"/><path class="b" d="M108 66L138.7 24M138 31L138.7 24L132.2 26.7"/><ellipse class="b n z" cx="108" cy="24" rx="30.7" ry="6"/><path class="l" d="M108 66L155.6 45M151.5 50.7L155.6 45L148.6 44.1"/><ellipse class="l n z" cx="108" cy="45" rx="47.6" ry="6"/><path class="a" d="M108 66L160 66M154 69.6L160 66L154 62.4"/><ellipse class="a n z" cx="108" cy="66" rx="52" ry="6"/><path class="l" d="M108 66L155.6 87M148.6 87.9L155.6 87L151.5 81.3"/><ellipse class="l n z" cx="108" cy="87" rx="47.6" ry="6"/><path class="b" d="M108 66L138.7 108M132.2 105.3L138.7 108L138 101"/><ellipse class="b n z" cx="108" cy="108" rx="30.7" ry="6"/><text class="fa" x="182" y="70" font-size="13">m = 0</text><text class="ft" x="94" y="16" font-size="15">z</text></svg>
         <h1>Drehimpuls und Spin</h1>
         <p class="untertitel">Wie Quantenrotoren kreisen, warum Elektronen taumeln und wie sich Quantendrehungen addieren.</p>
       </header>
@@ -104,14 +119,36 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Silberatome sind winzige Magnete, die in
+              alle möglichen Richtungen zeigen. Ein Strahl davon fliegt
+              durch einen starken, ungleichmäßigen Magneten auf einen
+              Schirm. Was siehst du dort?</p>
+            <div class="wahl">
+              <button>Ein breites, verschmiertes Band</button>
+              <button data-richtig>Zwei getrennte Flecken</button>
+              <button>Einen einzigen Fleck in der Mitte</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Nach
+              der alten Physik müsste ein breites Band entstehen, denn jede
+              Richtung ist möglich. Tatsächlich sind es genau zwei Flecken,
+              dazwischen ist nichts. Das Atom kennt offenbar nur zwei
+              Antworten.</p>
+          </div>
+
           <p>Ein rotierender Kreisel in der Alltagswelt kann jeden beliebigen Schwung haben. Er lässt sich schneller
             oder langsamer andrehen, und seine Rotationsachse kann in jede beliebige Himmelsrichtung zeigen.
             In der Welt der Atome und Elementarteilchen gilt diese Freiheit nicht mehr. Der Drehimpuls ist zweifach
             gequantelt: Sowohl sein Betrag als auch seine Ausrichtung im Raum sind auf diskrete Portionen beschränkt.</p>
 
+          <h2>Warum zeigt der Drehimpuls nie genau nach oben?</h2>
+
           <p>Versucht man die Drehachse eines Quantenteilchens im Raum festzulegen, stößt man auf eine fundamentale
             Unschärfe. Die drei räumlichen Drehachsen stehen zueinander in Konkurrenz. Misst man den Drehimpuls um die
-            vertikale z-Achse exakt, so verlieren die Drehungen um die x- und y-Achse jede Bestimmtheit. Der Drehimpulsvektor
+            vertikale z-Achse exakt, so verlieren die Drehungen um die x- und y-Achse jede Bestimmtheit.</p>
+
+          <p>Der Drehimpulsvektor
             lässt sich deshalb nicht als starrer Zeiger vorstellen. Er liegt vielmehr auf der Mantelfläche eines Kegels:
             Seine Höhe entlang der Messachse steht fest, während seine Spitze im Kreis herum unscharf verschmiert ist.
             Dieses Phänomen heißt Richtungsquantelung.</p>
@@ -126,10 +163,14 @@
             </div>
           </div>
 
+          <h2>Dreht sich ein Elektron wirklich?</h2>
+
           <p>Neben der Bewegung im Raum besitzen Teilchen noch eine weitere, tiefere Dreheigenschaft: den Spin.
             Der Spin ist ein unveränderlicher Eigendrehimpuls, der fest mit dem Teilchen verknüpft ist, genau wie
             seine Masse oder seine elektrische Ladung. Ein Elektron hört niemals auf, diesen Eigendrehimpuls zu tragen.
-            Dabei dreht sich das Elektron nicht im wörtlichen Sinn wie eine winzige Kugel um sich selbst. Stellt man sich
+            Dabei dreht sich das Elektron nicht im wörtlichen Sinn wie eine winzige Kugel um sich selbst.</p>
+
+          <p>Stellt man sich
             das Elektron als Kügelchen mit dem klassischen Elektronenradius vor, müsste seine Oberfläche bei einer echten mechanischen Drehung mit einem Vielfachen
             der Lichtgeschwindigkeit rotieren. Der Spin ist eine rein quantenmechanische Eigenschaft ohne direktes
             klassisches Gegenstück.</p>
@@ -144,10 +185,14 @@
             </div>
           </div>
 
+          <h2>Was geschah mit den Silberatomen?</h2>
+
           <p>Otto Stern und Walther Gerlach schickten 1922 in einem berühmten Experiment einen Strahl neutraler Silberatome durch ein
             inhomogenes Magnetfeld. Klassisch erwartete man ein kontinuierlich verschmiertes Band auf dem Schirm, weil die
             atomaren Magnete in alle denkbaren Richtungen zeigen sollten. Stattdessen spaltete sich der Strahl in genau zwei
-            scharfe Linien auf. Damals deutete man das als Quantelung des Bahndrehimpulses; den Spin schlugen Uhlenbeck und
+            scharfe Linien auf.</p>
+
+          <p>Damals deutete man das als Quantelung des Bahndrehimpulses; den Spin schlugen Uhlenbeck und
             Goudsmit erst 1925 vor. Heute weiß man, dass die Aufspaltung vom Spin des äußeren Elektrons im Silberatom stammt.
             Das Elektron kennt im Magnetfeld nur zwei Antworten: parallel oder antiparallel, Spin nach
             oben oder Spin nach unten.</p>
@@ -173,19 +218,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Ein Elektron im Atom hat einen Bahndrehimpuls, der nicht null ist. Kann dieser Drehimpuls genau in Richtung der z-Achse zeigen?</summary>
-              <p>Nein. Die größte mögliche z-Komponente ist $\hbar\ell$, der Betrag des Drehimpulses ist aber immer etwas größer. Ein Rest des Drehimpulses steckt also stets in der x- und y-Richtung, und diese Anteile sind unbestimmt. Der Vektor liegt deshalb auf einem Kegelmantel um die z-Achse und nie genau auf ihr.</p>
-            </details>
-            <details class="frage">
-              <summary>Könnte man ein Elektron so stark abbremsen, dass sein Spin aufhört, so wie ein Kreisel irgendwann stehen bleibt?</summary>
-              <p>Nein. Der Spin ist eine feste Eigenschaft des Elektrons wie seine Masse oder Ladung, sein Betrag ändert sich nie. Er ist auch keine echte Drehung einer kleinen Kugel, die man abbremsen könnte. Ändern kann sich nur seine Ausrichtung, etwa von „oben“ nach „unten“ in einem Magnetfeld.</p>
-            </details>
-            <details class="frage">
-              <summary>Im Stern-Gerlach-Versuch spaltet sich ein Strahl Silberatome in zwei Linien. Bekommt man ein breites Band, wenn man den Magneten schräg stellt und so längs einer anderen Achse misst?</summary>
-              <p>Nein, man sieht wieder genau zwei Linien. Der Spin eines Elektrons liefert längs jeder beliebigen Achse nur die beiden Werte $\pm\hbar/2$. Welche Achse man wählt, ändert nur, wie die Atome auf die beiden Linien verteilt werden, nicht deren Zahl.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Elektron im Atom hat einen Bahndrehimpuls, der nicht null ist. Kann dieser Drehimpuls genau in Richtung der z-Achse zeigen?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, ein Rest zeigt immer zur Seite</button>
+                <button>Ja, bei genügend starkem Magnetfeld</button>
+                <button>Ja, aber nur im Grundzustand</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die größte mögliche z-Komponente ist $\hbar\ell$, der Betrag des Drehimpulses ist aber immer etwas größer. Ein Rest des Drehimpulses steckt also stets in der x- und y-Richtung, und diese Anteile sind unbestimmt. Der Vektor liegt deshalb auf einem Kegelmantel um die z-Achse und nie genau auf ihr.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Könnte man ein Elektron so stark abbremsen, dass sein Spin aufhört, so wie ein Kreisel irgendwann stehen bleibt?</p>
+              <div class="wahl">
+                <button>Ja, bei sehr tiefer Temperatur</button>
+                <button>Ja, durch viele Stöße</button>
+                <button data-richtig>Nein, der Spin gehört fest zum Elektron</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Der Spin ist eine feste Eigenschaft des Elektrons wie seine Masse oder Ladung, sein Betrag ändert sich nie. Er ist auch keine echte Drehung einer kleinen Kugel, die man abbremsen könnte. Ändern kann sich nur seine Ausrichtung, etwa von „oben“ nach „unten“ in einem Magnetfeld.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Im Stern-Gerlach-Versuch spaltet sich ein Strahl Silberatome in zwei Linien. Bekommt man ein breites Band, wenn man den Magneten schräg stellt und so längs einer anderen Achse misst?</p>
+              <div class="wahl">
+                <button>Ein breites Band</button>
+                <button data-richtig>Wieder genau zwei Linien</button>
+                <button>Nur noch eine Linie</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Der Spin eines Elektrons liefert längs jeder beliebigen Achse nur die beiden Werte $\pm\hbar/2$. Welche Achse man wählt, ändert nur, wie die Atome auf die beiden Linien verteilt werden, nicht deren Zahl.</p>
+            </div>
           </div>
         </section>
 
@@ -203,9 +263,9 @@
             treten bei der Bildung dieser Produkte keine Reihenfolgeprobleme auf. Die Komponenten sind selbstadjungiert:
             $\hat{L}_j^\dagger = \hat{L}_j$.</p>
 
-          <p>Berechnet man den Kommutator zweier verschiedener Drehimpulskomponenten, beispielsweise $[\hat{L}_x, \hat{L}_y]$,
+          <p data-symbole='{"B": "beliebiger Operator (Rechenregel für Kommutatoren)", "C": "beliebiger Operator (Rechenregel für Kommutatoren)"}'>Berechnet man den Kommutator zweier verschiedener Drehimpulskomponenten, beispielsweise $[\hat{L}_x, \hat{L}_y]$,
             verwendet man die Produktregel $[A, BC] = [A, B]C + B[A, C]$:</p>
-          $$ [\hat{L}_x, \hat{L}_y] = [\hat{y}\hat{p}_z - \hat{z}\hat{p}_y, \; \hat{z}\hat{p}_x - \hat{x}\hat{p}_z] = [\hat{y}\hat{p}_z, \hat{z}\hat{p}_x] + [\hat{z}\hat{p}_y, \hat{x}\hat{p}_z] . $$
+          $$ \begin{aligned} [\hat{L}_x, \hat{L}_y] &= [\hat{y}\hat{p}_z - \hat{z}\hat{p}_y, \; \hat{z}\hat{p}_x - \hat{x}\hat{p}_z] \\ &= [\hat{y}\hat{p}_z, \hat{z}\hat{p}_x] + [\hat{z}\hat{p}_y, \hat{x}\hat{p}_z] . \end{aligned} $$
           <p>Die beiden Mischterme vereinfachen sich zu $\hat{y}[\hat{p}_z, \hat{z}]\hat{p}_x + \hat{x}[\hat{z}, \hat{p}_z]\hat{p}_y = -\mathrm{i}\hbar\hat{y}\hat{p}_x + \mathrm{i}\hbar\hat{x}\hat{p}_y = \mathrm{i}\hbar(\hat{x}\hat{p}_y - \hat{y}\hat{p}_x) = \mathrm{i}\hbar\hat{L}_z$.
             Zyklische Vertauschung liefert die fundamentale Drehimpulsalgebra:</p>
 
@@ -213,7 +273,7 @@
             <span class="titel">Fundamentale Drehimpulsalgebra</span>
             $$ [\hat{L}_j, \hat{L}_k] = \mathrm{i}\hbar \sum_{l=1}^3 \varepsilon_{j,k,l} \hat{L}_l . $$
             <p>Konkret lauten die drei Vertauschungsrelationen:</p>
-            $$ [\hat{L}_x, \hat{L}_y] = \mathrm{i}\hbar\hat{L}_z , \quad [\hat{L}_y, \hat{L}_z] = \mathrm{i}\hbar\hat{L}_x , \quad [\hat{L}_z, \hat{L}_x] = \mathrm{i}\hbar\hat{L}_y . $$
+            $$ \begin{gathered} [\hat{L}_x, \hat{L}_y] = \mathrm{i}\hbar\hat{L}_z , \quad [\hat{L}_y, \hat{L}_z] = \mathrm{i}\hbar\hat{L}_x , \\ [\hat{L}_z, \hat{L}_x] = \mathrm{i}\hbar\hat{L}_y . \end{gathered} $$
           </div>
 
           <p>Weil die Komponenten nicht miteinander kommutieren, stellen sie inkommensurable Observablen dar.
@@ -222,9 +282,9 @@
             für beliebige Zustände:</p>
           $$ \Delta L_x \cdot \Delta L_y \ge \frac{\hbar}{2}\,\big| \langle \hat{L}_z \rangle \big| . $$
 
-          <p>Dagegen kommutiert das Quadrat des Gesamtdrehimpulses, $\hat{\vec{L}}^2 = \hat{L}_x^2 + \hat{L}_y^2 + \hat{L}_z^2$,
+          <p data-symbole='{"B": "beliebiger Operator (Rechenregel für Kommutatoren)"}'>Dagegen kommutiert das Quadrat des Gesamtdrehimpulses, $\hat{\vec{L}}^2 = \hat{L}_x^2 + \hat{L}_y^2 + \hat{L}_z^2$,
             mit jeder einzelnen Komponente. Mit $[\hat{A}^2, \hat{B}] = \hat{A}[\hat{A}, \hat{B}] + [\hat{A}, \hat{B}]\hat{A}$ folgt:</p>
-          $$ [\hat{\vec{L}}^2, \hat{L}_z] = [\hat{L}_x^2, \hat{L}_z] + [\hat{L}_y^2, \hat{L}_z] + [\hat{L}_z^2, \hat{L}_z] = \hat{L}_x(-\mathrm{i}\hbar\hat{L}_y) + (-\mathrm{i}\hbar\hat{L}_y)\hat{L}_x + \hat{L}_y(\mathrm{i}\hbar\hat{L}_x) + (\mathrm{i}\hbar\hat{L}_x)\hat{L}_y = 0 . $$
+          $$ \begin{aligned} [\hat{\vec{L}}^2, \hat{L}_z] &= [\hat{L}_x^2, \hat{L}_z] + [\hat{L}_y^2, \hat{L}_z] + [\hat{L}_z^2, \hat{L}_z] \\ &= \hat{L}_x(-\mathrm{i}\hbar\hat{L}_y) + (-\mathrm{i}\hbar\hat{L}_y)\hat{L}_x + \hat{L}_y(\mathrm{i}\hbar\hat{L}_x) \\ &\quad + (\mathrm{i}\hbar\hat{L}_x)\hat{L}_y = 0 . \end{aligned} $$
           <p>Daher lässt sich $\hat{\vec{L}}^2$ simultan mit genau einer beliebig wählbaren Komponente (nach Konvention stets $\hat{L}_z$)
             diagonalisieren. $\hat{\vec{L}}^2$ und $\hat{L}_z$ bilden ein vollständiges System kommutierender Observablen für die Winkelbewegung.</p>
 
@@ -233,38 +293,54 @@
             völlig unabhängig von einer konkreten Ortsdarstellung. Man definiert die Leiteroperatoren:</p>
           $$ \hat{L}_+ = \hat{L}_x + \mathrm{i}\hat{L}_y , \quad \hat{L}_- = \hat{L}_x - \mathrm{i}\hat{L}_y = (\hat{L}_+)^\dagger . $$
 
-          <p>Aus der Drehimpulsalgebra folgen die grundlegenden Vertauschungsrelationen der Leiteroperatoren:</p>
-          $$ [\hat{L}_z, \hat{L}_\pm] = [\hat{L}_z, \hat{L}_x \pm \mathrm{i}\hat{L}_y] = \mathrm{i}\hbar\hat{L}_y \pm \mathrm{i}(-\mathrm{i}\hbar\hat{L}_x) = \pm\hbar(\hat{L}_x \pm \mathrm{i}\hat{L}_y) = \pm\hbar\hat{L}_\pm , $$
-          $$ [\hat{L}_+, \hat{L}_-] = [\hat{L}_x + \mathrm{i}\hat{L}_y, \hat{L}_x - \mathrm{i}\hat{L}_y] = -\mathrm{i}[\hat{L}_x, \hat{L}_y] + \mathrm{i}[\hat{L}_y, \hat{L}_x] = -2\mathrm{i}(\mathrm{i}\hbar\hat{L}_z) = 2\hbar\hat{L}_z . $$
-          <p>Zudem gilt $[\hat{\vec{L}}^2, \hat{L}_\pm] = 0$. Das Produkt der Leiteroperatoren lässt sich durch $\hat{\vec{L}}^2$ und $\hat{L}_z$ ausdrücken:</p>
-          $$ \hat{L}_\mp\hat{L}_\pm = (\hat{L}_x \mp \mathrm{i}\hat{L}_y)(\hat{L}_x \pm \mathrm{i}\hat{L}_y) = \hat{L}_x^2 + \hat{L}_y^2 \pm \mathrm{i}[\hat{L}_x, \hat{L}_y] = \hat{\vec{L}}^2 - \hat{L}_z^2 \mp \hbar\hat{L}_z . $$
-          <p>Umgestellt nach dem Betragsquadrat folgt die nützliche Identität:</p>
-          $$ \hat{\vec{L}}^2 = \hat{L}_z^2 + \hat{L}_\mp\hat{L}_\pm \pm \hbar\hat{L}_z = \hat{L}_z^2 + \frac{1}{2}(\hat{L}_+\hat{L}_- + \hat{L}_-\hat{L}_+) . $$
-
-          <p>Wir bezeichnen die gemeinsamen Eigenzustände mit $|\lambda, m\rangle$, wobei $\hat{\vec{L}}^2|\lambda, m\rangle = \hbar^2\lambda|\lambda, m\rangle$
-            und $\hat{L}_z|\lambda, m\rangle = \hbar m|\lambda, m\rangle$. Da $\hat{\vec{L}}^2 - \hat{L}_z^2 = \hat{L}_x^2 + \hat{L}_y^2$ ein positiv semidefiniter
-            Operator ist, muss gelten:</p>
-          $$ \langle\lambda, m| (\hat{\vec{L}}^2 - \hat{L}_z^2) |\lambda, m\rangle = \hbar^2(\lambda - m^2) \ge 0 \implies \lambda \ge m^2 . $$
-
-          <p>Wendet man $\hat{L}_\pm$ auf einen Eigenzustand an, zeigt die Kommutatorrelation:</p>
-          $$ \hat{L}_z(\hat{L}_\pm|\lambda, m\rangle) = (\hat{L}_\pm\hat{L}_z \pm \hbar\hat{L}_\pm)|\lambda, m\rangle = \hbar(m \pm 1)(\hat{L}_\pm|\lambda, m\rangle) . $$
-          <p>$\hat{L}_+$ erhöht den Eigenwert $m$ um $1$, $\hat{L}_-$ erniedrigt ihn um $1$. Da $m^2 \le \lambda$ beschränkt ist,
-            muss die Kette der Zustände nach oben und unten abbrechen:</p>
-          $$ \hat{L}_+|\lambda, m_\text{max}\rangle = 0 , \quad \hat{L}_-|\lambda, m_\text{min}\rangle = 0 . $$
-
-          <p>Anwendung von $\hat{L}_-\hat{L}_+$ auf den Maximalzustand liefert:</p>
-          $$ 0 = \hat{L}_-\hat{L}_+|\lambda, m_\text{max}\rangle = (\hat{\vec{L}}^2 - \hat{L}_z^2 - \hbar\hat{L}_z)|\lambda, m_\text{max}\rangle = \hbar^2(\lambda - m_\text{max}^2 - m_\text{max})|\lambda, m_\text{max}\rangle . $$
-          <p>Daraus folgt $\lambda = m_\text{max}(m_\text{max} + 1)$. Entsprechend liefert die Anwendung von $\hat{L}_+\hat{L}_-$ auf den Minimalzustand
-            $\lambda = m_\text{min}(m_\text{min} - 1)$. Gleichsetzen ergibt:</p>
-          $$ m_\text{max}(m_\text{max} + 1) = m_\text{min}(m_\text{min} - 1) \implies m_\text{min} = -m_\text{max} . $$
-          <p>Da man vom Minimalzustand zum Maximalzustand in ganzzahligen Schritten von $1$ aufsteigt, gilt
-            $m_\text{max} - m_\text{min} = 2m_\text{max} = n$ mit $n \in \mathbb{N}_0$. Setzt man $\ell = m_\text{max} = n/2$,
-            so kann $\ell$ ganzzahlig oder halbzahlig sein:</p>
-          $$ \ell \in \left\{ 0, \; \frac{1}{2}, \; 1, \; \frac{3}{2}, \; 2, \; \dots \right\} . $$
+          <ol class="herleitung">
+            <li>
+              <p>Aus der Drehimpulsalgebra folgen die grundlegenden Vertauschungsrelationen der Leiteroperatoren:</p>
+              $$ \begin{aligned} [\hat{L}_z, \hat{L}_\pm] &= [\hat{L}_z, \hat{L}_x \pm \mathrm{i}\hat{L}_y] = \mathrm{i}\hbar\hat{L}_y \pm \mathrm{i}(-\mathrm{i}\hbar\hat{L}_x) \\ &= \pm\hbar(\hat{L}_x \pm \mathrm{i}\hat{L}_y) = \pm\hbar\hat{L}_\pm , \end{aligned} $$
+              $$ \begin{aligned} [\hat{L}_+, \hat{L}_-] &= [\hat{L}_x + \mathrm{i}\hat{L}_y, \hat{L}_x - \mathrm{i}\hat{L}_y] \\ &= -\mathrm{i}[\hat{L}_x, \hat{L}_y] + \mathrm{i}[\hat{L}_y, \hat{L}_x] \\ &= -2\mathrm{i}(\mathrm{i}\hbar\hat{L}_z) = 2\hbar\hat{L}_z . \end{aligned} $$
+            </li>
+            <li>
+              <p>Zudem gilt $[\hat{\vec{L}}^2, \hat{L}_\pm] = 0$. Das Produkt der Leiteroperatoren lässt sich durch $\hat{\vec{L}}^2$ und $\hat{L}_z$ ausdrücken:</p>
+              $$ \begin{aligned} \hat{L}_\mp\hat{L}_\pm &= (\hat{L}_x \mp \mathrm{i}\hat{L}_y)(\hat{L}_x \pm \mathrm{i}\hat{L}_y) \\ &= \hat{L}_x^2 + \hat{L}_y^2 \pm \mathrm{i}[\hat{L}_x, \hat{L}_y] \\ &= \hat{\vec{L}}^2 - \hat{L}_z^2 \mp \hbar\hat{L}_z . \end{aligned} $$
+              <p>Umgestellt nach dem Betragsquadrat folgt die nützliche Identität:</p>
+              $$ \begin{aligned} \hat{\vec{L}}^2 &= \hat{L}_z^2 + \hat{L}_\mp\hat{L}_\pm \pm \hbar\hat{L}_z \\ &= \hat{L}_z^2 + \frac{1}{2}(\hat{L}_+\hat{L}_- + \hat{L}_-\hat{L}_+) . \end{aligned} $$
+            </li>
+            <li>
+              <p>Wir bezeichnen die gemeinsamen Eigenzustände mit $|\lambda, m\rangle$, wobei $\hat{\vec{L}}^2|\lambda, m\rangle = \hbar^2\lambda|\lambda, m\rangle$
+                und $\hat{L}_z|\lambda, m\rangle = \hbar m|\lambda, m\rangle$. Da $\hat{\vec{L}}^2 - \hat{L}_z^2 = \hat{L}_x^2 + \hat{L}_y^2$ ein positiv semidefiniter
+                Operator ist, muss gelten:</p>
+              $$ \begin{gathered} \langle\lambda, m| (\hat{\vec{L}}^2 - \hat{L}_z^2) |\lambda, m\rangle = \hbar^2(\lambda - m^2) \ge 0 \\ \implies \lambda \ge m^2 . \end{gathered} $$
+            </li>
+            <li>
+              <p>Wendet man $\hat{L}_\pm$ auf einen Eigenzustand an, zeigt die Kommutatorrelation:</p>
+              $$ \begin{aligned} \hat{L}_z(\hat{L}_\pm|\lambda, m\rangle) &= (\hat{L}_\pm\hat{L}_z \pm \hbar\hat{L}_\pm)|\lambda, m\rangle \\ &= \hbar(m \pm 1)(\hat{L}_\pm|\lambda, m\rangle) . \end{aligned} $$
+            </li>
+            <li>
+              <p>$\hat{L}_+$ erhöht den Eigenwert $m$ um $1$, $\hat{L}_-$ erniedrigt ihn um $1$. Da $m^2 \le \lambda$ beschränkt ist,
+                muss die Kette der Zustände nach oben und unten abbrechen:</p>
+              $$ \hat{L}_+|\lambda, m_\text{max}\rangle = 0 , \quad \hat{L}_-|\lambda, m_\text{min}\rangle = 0 . $$
+            </li>
+            <li>
+              <p>Anwendung von $\hat{L}_-\hat{L}_+$ auf den Maximalzustand liefert:</p>
+              $$ \begin{aligned} 0 &= \hat{L}_-\hat{L}_+|\lambda, m_\text{max}\rangle \\ &= (\hat{\vec{L}}^2 - \hat{L}_z^2 - \hbar\hat{L}_z)|\lambda, m_\text{max}\rangle \\ &= \hbar^2(\lambda - m_\text{max}^2 - m_\text{max})|\lambda, m_\text{max}\rangle . \end{aligned} $$
+            </li>
+            <li>
+              <p>Daraus folgt $\lambda = m_\text{max}(m_\text{max} + 1)$. Entsprechend liefert die Anwendung von $\hat{L}_+\hat{L}_-$ auf den Minimalzustand
+                $\lambda = m_\text{min}(m_\text{min} - 1)$. Gleichsetzen ergibt:</p>
+              $$ \begin{gathered} m_\text{max}(m_\text{max} + 1) = m_\text{min}(m_\text{min} - 1) \\ \implies m_\text{min} = -m_\text{max} . \end{gathered} $$
+              <p>Die zweite Lösung $m_\text{min} = m_\text{max} + 1$ scheidet aus, weil $m_\text{min} \le m_\text{max}$ sein muss.</p>
+            </li>
+            <li>
+              <p>Da man vom Minimalzustand zum Maximalzustand in ganzzahligen Schritten von $1$ aufsteigt, gilt
+                $m_\text{max} - m_\text{min} = 2m_\text{max} = n$ mit $n \in \mathbb{N}_0$. Setzt man $\ell = m_\text{max} = n/2$,
+                so kann $\ell$ ganzzahlig oder halbzahlig sein:</p>
+              $$ \ell \in \left\{ 0, \; \frac{1}{2}, \; 1, \; \frac{3}{2}, \; 2, \; \dots \right\} . $$
+            </li>
+          </ol>
 
           <div class="merkkasten">
             <span class="titel">Eigenwerte des Drehimpulses</span>
-            $$ \hat{\vec{L}}^2|\ell, m\rangle = \hbar^2 \ell(\ell + 1)|\ell, m\rangle , \quad \hat{L}_z|\ell, m\rangle = \hbar m|\ell, m\rangle . $$
+            $$ \begin{gathered} \hat{\vec{L}}^2|\ell, m\rangle = \hbar^2 \ell(\ell + 1)|\ell, m\rangle , \\ \hat{L}_z|\ell, m\rangle = \hbar m|\ell, m\rangle . \end{gathered} $$
             <p>Zu jedem Drehimpuls $\ell$ existieren genau $2\ell + 1$ verschiedene Werte der magnetischen Quantenzahl:</p>
             $$ m \in \{ -\ell, \; -\ell+1, \; \dots, \; \ell-1, \; \ell \} . $$
           </div>
@@ -288,23 +364,23 @@
 
               <ellipse class="hilfslinie kupfer" cx="230" cy="44" rx="68" ry="14"/>
               <line class="hilfslinie" x1="230" y1="44" x2="298" y2="44"/>
-              <line class="kurve blau" x1="230" y1="140" x2="288" y2="52" marker-end="url(#pfeil-drehimpuls-vektor)"/>
+              <line class="kurve blau" x1="230" y1="140" x2="298" y2="44" marker-end="url(#pfeil-drehimpuls-vektor)"/>
               <text class="kupfer" x="310" y="48">m = +2 (L<tspan dy="3" font-size="9">z</tspan><tspan dy="-3"> = +2ħ)</tspan></text>
 
               <ellipse class="hilfslinie kupfer" cx="230" cy="92" rx="107" ry="20"/>
-              <line class="kurve blau" x1="230" y1="140" x2="330" y2="97" marker-end="url(#pfeil-drehimpuls-vektor)"/>
+              <line class="kurve blau" x1="230" y1="140" x2="337" y2="92" marker-end="url(#pfeil-drehimpuls-vektor)"/>
               <text class="kupfer" x="345" y="96">m = +1 (L<tspan dy="3" font-size="9">z</tspan><tspan dy="-3"> = +ħ)</tspan></text>
 
               <ellipse class="hilfslinie kupfer" cx="230" cy="140" rx="118" ry="22"/>
-              <line class="kurve blau" x1="230" y1="140" x2="345" y2="140" marker-end="url(#pfeil-drehimpuls-vektor)"/>
-              <text class="kupfer" x="355" y="144">m = 0 (L<tspan dy="3" font-size="9">z</tspan><tspan dy="-3"> = 0)</tspan></text>
+              <line class="kurve blau" x1="230" y1="140" x2="347.5" y2="140" marker-end="url(#pfeil-drehimpuls-vektor)"/>
+              <text class="kupfer" x="355" y="160">m = 0 (L<tspan dy="3" font-size="9">z</tspan><tspan dy="-3"> = 0)</tspan></text>
 
               <ellipse class="hilfslinie kupfer" cx="230" cy="188" rx="107" ry="20"/>
-              <line class="kurve blau" x1="230" y1="140" x2="330" y2="183" marker-end="url(#pfeil-drehimpuls-vektor)"/>
+              <line class="kurve blau" x1="230" y1="140" x2="337" y2="188" marker-end="url(#pfeil-drehimpuls-vektor)"/>
               <text class="kupfer" x="345" y="192">m = −1 (L<tspan dy="3" font-size="9">z</tspan><tspan dy="-3"> = −ħ)</tspan></text>
 
               <ellipse class="hilfslinie kupfer" cx="230" cy="236" rx="68" ry="14"/>
-              <line class="kurve blau" x1="230" y1="140" x2="288" y2="228" marker-end="url(#pfeil-drehimpuls-vektor)"/>
+              <line class="kurve blau" x1="230" y1="140" x2="298" y2="236" marker-end="url(#pfeil-drehimpuls-vektor)"/>
               <text class="kupfer" x="310" y="240">m = −2 (L<tspan dy="3" font-size="9">z</tspan><tspan dy="-3"> = −2ħ)</tspan></text>
 
               <text class="blau" x="75" y="70">|L| = √6 ħ ≈ 2,45 ħ</text>
@@ -335,7 +411,7 @@
               $\Phi(\varphi + 2\pi) = \Phi(\varphi)$. Daraus folgt zwingend:</p>
             $$ \mathrm{e}^{\mathrm{i}m(\varphi + 2\pi)} = \mathrm{e}^{\mathrm{i}m\varphi} \implies \mathrm{e}^{2\pi\mathrm{i}m} = 1 \implies m \in \mathbb{Z} . $$
             <p>Für den Bahndrehimpuls eines im Raum umlaufenden Teilchens sind halbzahlige Quantenzahlen topologisch ausgeschlossen.
-              Es gilt stets $\ell \in \{0, 1, 2, 3, \dots\}$. Halbzahlige Drehimpulse existieren ausschließlich als intrinsischer Spin.</p>
+              Es gilt stets $\ell \in \{0, 1, 2, 3, \dots\}$. Halbzahlige Drehimpulse gibt es nur, wenn ein Spin beteiligt ist: als Spin selbst oder als Gesamtdrehimpuls aus Bahn und Spin.</p>
           </div>
 
           <p>Die Lösung der $\theta$-Gleichung führt auf die assoziierten Legendre-Polynome $P_\ell^m(\cos\theta)$.
@@ -403,7 +479,7 @@
 
           <div class="merkkasten">
             <span class="titel">Die drei Pauli-Matrizen</span>
-            $$ \sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} , \quad \sigma_y = \begin{pmatrix} 0 & -\mathrm{i} \\ \mathrm{i} & 0 \end{pmatrix} , \quad \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} . $$
+            $$ \begin{gathered} \sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} , \quad \sigma_y = \begin{pmatrix} 0 & -\mathrm{i} \\ \mathrm{i} & 0 \end{pmatrix} , \\ \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} . \end{gathered} $$
           </div>
 
           <p>Die Pauli-Matrizen erfüllen fundamentale Rechenregeln:</p>
@@ -437,7 +513,7 @@
               <line class="hilfslinie kupfer" x1="215" y1="88" x2="215" y2="135"/>
               <line class="hilfslinie kupfer" x1="200" y1="83" x2="195" y2="138"/>
               <line class="hilfslinie kupfer" x1="230" y1="83" x2="235" y2="138"/>
-              <text class="klein kupfer" x="272" y="80">∂B<tspan dy="3" font-size="8">z</tspan><tspan dy="-3">/∂z &lt; 0</tspan></text>
+              <text class="klein kupfer" x="272" y="58">∂B<tspan dy="3" font-size="8">z</tspan><tspan dy="-3">/∂z &lt; 0</tspan></text>
 
               <path class="kurve blau" d="M 165 105 Q 215 105 265 92 L 380 65"/>
               <path class="kurve kupfer" d="M 165 105 Q 215 105 265 118 L 380 145"/>
@@ -457,7 +533,7 @@
             <figcaption>Abb. 2: Der Stern-Gerlach-Versuch. Ein Atomstrahl mit $s = 1/2$ spaltet sich im inhomogenen Magnetfeld durch die Kraft $F_z = \mu_z \frac{\partial B_z}{\partial z}$ in zwei diskrete Teilstrahlen auf. Klassisch wäre eine kontinuierliche Verschmierung zu erwarten.</figcaption>
           </figure>
 
-          <h2>5. Kopplung von Drehimpulsen</h2>
+          <h2 id="kopplung">5. Kopplung von Drehimpulsen</h2>
           <p>Betrachtet man zwei Drehimpulse $\hat{\vec{J}}_1$ und $\hat{\vec{J}}_2$ (zwei Spins oder ein Bahndrehimpuls und ein Spin),
             wirken beide in verschiedenen Unterräumen des Gesamt-Hilbertraums $\mathcal{H} = \mathcal{H}_1 \otimes \mathcal{H}_2$.
             Sie kommutieren miteinander: $[\hat{\vec{J}}_1, \hat{\vec{J}}_2] = 0$.</p>
@@ -472,10 +548,10 @@
             <li><strong>Gekoppelte Basis:</strong> Gemeinsame Eigenzustände von $\hat{\vec{J}}_1^2, \hat{\vec{J}}_2^2, \hat{\vec{J}}^2, \hat{J}_z$, bezeichnet als $|(j_1, j_2) J, M\rangle$.</li>
           </ul>
 
-          <p>Die möglichen Gesamtdrehimpulsquantenzahlen $J$ folgen aus der Dreiecksungleichung:</p>
-          $$ |j_1 - j_2| \le J \le j_1 + j_2 , \quad M = m_1 + m_2 \in \{-J, \dots, +J\} . $$
+          <p>Die möglichen Gesamtdrehimpulsquantenzahlen $J$ folgen aus der Dreiecksungleichung und laufen in ganzen Schritten:</p>
+          $$ \begin{gathered} |j_1 - j_2| \le J \le j_1 + j_2 , \\ M = m_1 + m_2 \in \{-J, \dots, +J\} . \end{gathered} $$
           <p>Die Basistransformation zwischen beiden Darstellungen wird durch die Clebsch-Gordan-Koeffizienten vermittelt:</p>
-          $$ |(j_1, j_2) J, M\rangle = \sum_{m_1=-j_1}^{j_1} \sum_{m_2=-j_2}^{j_2} C^{JM}_{j_1 m_1 j_2 m_2}\; |j_1, m_1; j_2, m_2\rangle . $$
+          $$ \begin{aligned} &|(j_1, j_2) J, M\rangle \\ &\quad = \sum_{m_1=-j_1}^{j_1} \sum_{m_2=-j_2}^{j_2} C^{JM}_{j_1 m_1 j_2 m_2}\; |j_1, m_1; j_2, m_2\rangle . \end{aligned} $$
 
           <h3>Kopplung zweier Spins 1/2</h3>
           <p>Für zwei Elektronen mit $s_1 = 1/2$ und $s_2 = 1/2$ lautet die Dimension des Produktraums $(2s_1+1)(2s_2+1) = 2 \times 2 = 4$.
@@ -512,15 +588,15 @@
             <ol class="schritte">
               <li>
                 <p><strong>Eigenwertgleichung für $\sigma_x$ aufstellen:</strong></p>
-                $$ \det(\sigma_x - \lambda\mathbb{1}) = \det\begin{pmatrix} -\lambda & 1 \\ 1 & -\lambda \end{pmatrix} = \lambda^2 - 1 = 0 \implies \lambda = \pm 1 . $$
+                $$ \begin{gathered} \begin{aligned} \det(\sigma_x - \lambda\mathbb{1}) &= \det\begin{pmatrix} -\lambda & 1 \\ 1 & -\lambda \end{pmatrix} = \lambda^2 - 1 \\ &= 0 \end{aligned} \\ \implies \lambda = \pm 1 . \end{gathered} $$
                 <p>Die möglichen Messwerte für $\hat{S}_x$ sind $s_x = \pm\hbar/2$.</p>
               </li>
               <li>
                 <p><strong>Eigenvektoren berechnen:</strong></p>
                 <p>Für $\lambda = +1$:</p>
-                $$ \begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix} \begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies u_1 = u_2 \implies |\!\uparrow_x\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix} = \frac{1}{\sqrt{2}}(|\!\uparrow\rangle + |\!\downarrow\rangle) . $$
+                $$ \begin{gathered} \begin{pmatrix} -1 & 1 \\ 1 & -1 \end{pmatrix} \begin{pmatrix} u_1 \\ u_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies u_1 = u_2 \\ \implies |\!\uparrow_x\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix} = \frac{1}{\sqrt{2}}(|\!\uparrow\rangle + |\!\downarrow\rangle) . \end{gathered} $$
                 <p>Für $\lambda = -1$:</p>
-                $$ \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies v_1 = -v_2 \implies |\!\downarrow_x\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix} = \frac{1}{\sqrt{2}}(|\!\uparrow\rangle - |\!\downarrow\rangle) . $$
+                $$ \begin{gathered} \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies v_1 = -v_2 \\ \implies |\!\downarrow_x\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix} = \frac{1}{\sqrt{2}}(|\!\uparrow\rangle - |\!\downarrow\rangle) . \end{gathered} $$
               </li>
               <li>
                 <p><strong>Anfangszustand in der neuen Basis entwickeln:</strong></p>
@@ -534,7 +610,7 @@
               </li>
               <li>
                 <p><strong>Erwartungswert berechnen:</strong></p>
-                $$ \langle\hat{S}_x\rangle = \langle\psi|\hat{S}_x|\psi\rangle = \begin{pmatrix} 1 & 0 \end{pmatrix} \frac{\hbar}{2}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \frac{\hbar}{2}\begin{pmatrix} 1 & 0 \end{pmatrix} \begin{pmatrix} 0 \\ 1 \end{pmatrix} = 0 . $$
+                $$ \begin{aligned} \langle\hat{S}_x\rangle &= \langle\psi|\hat{S}_x|\psi\rangle = \begin{pmatrix} 1 & 0 \end{pmatrix} \frac{\hbar}{2}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 1 \\ 0 \end{pmatrix} \\ &= \frac{\hbar}{2}\begin{pmatrix} 1 & 0 \end{pmatrix} \begin{pmatrix} 0 \\ 1 \end{pmatrix} = 0 . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Einheitencheck:</strong></p>
@@ -557,23 +633,23 @@
             <ol class="schritte">
               <li>
                 <p><strong>Formel für den Neigungswinkel herleiten:</strong></p>
-                $$ \cos\theta_\text{min} = \frac{\hbar\ell}{\hbar\sqrt{\ell(\ell + 1)}} = \frac{\ell}{\sqrt{\ell(\ell + 1)}} = \frac{1}{\sqrt{1 + 1/\ell}} . $$
+                $$ \begin{aligned} \cos\theta_\text{min} &= \frac{\hbar\ell}{\hbar\sqrt{\ell(\ell + 1)}} = \frac{\ell}{\sqrt{\ell(\ell + 1)}} \\ &= \frac{1}{\sqrt{1 + 1/\ell}} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Werte für $\ell = 1$:</strong></p>
-                $$ \cos\theta_\text{min} = \frac{1}{\sqrt{1(2)}} = \frac{1}{\sqrt{2}} \approx 0{,}7071 \implies \theta_\text{min} = \arccos\left(\frac{1}{\sqrt{2}}\right) = 45{,}0^\circ . $$
+                $$ \begin{gathered} \cos\theta_\text{min} = \frac{1}{\sqrt{1(2)}} = \frac{1}{\sqrt{2}} \approx 0{,}7071 \\ \implies \theta_\text{min} = \arccos\left(\frac{1}{\sqrt{2}}\right) = 45{,}0^\circ . \end{gathered} $$
               </li>
               <li>
                 <p><strong>Werte für $\ell = 2$:</strong></p>
-                $$ \cos\theta_\text{min} = \frac{2}{\sqrt{2(3)}} = \frac{2}{\sqrt{6}} = \sqrt{\frac{2}{3}} \approx 0{,}8165 \implies \theta_\text{min} \approx 35{,}26^\circ . $$
+                $$ \begin{gathered} \cos\theta_\text{min} = \frac{2}{\sqrt{2(3)}} = \frac{2}{\sqrt{6}} = \sqrt{\frac{2}{3}} \approx 0{,}8165 \\ \implies \theta_\text{min} \approx 35{,}26^\circ . \end{gathered} $$
               </li>
               <li>
                 <p><strong>Werte für $\ell = 100$:</strong></p>
-                $$ \cos\theta_\text{min} = \frac{100}{\sqrt{100 \cdot 101}} = \frac{100}{\sqrt{10100}} \approx 0{,}9950 \implies \theta_\text{min} \approx 5{,}71^\circ . $$
+                $$ \begin{gathered} \cos\theta_\text{min} = \frac{100}{\sqrt{100 \cdot 101}} = \frac{100}{\sqrt{10100}} \approx 0{,}9950 \\ \implies \theta_\text{min} \approx 5{,}71^\circ . \end{gathered} $$
               </li>
               <li>
                 <p><strong>Grenzwert betrachten:</strong></p>
-                $$ \lim_{\ell\to\infty} \cos\theta_\text{min} = \lim_{\ell\to\infty} \frac{1}{\sqrt{1 + 1/\ell}} = 1 \implies \lim_{\ell\to\infty} \theta_\text{min} = 0^\circ . $$
+                $$ \begin{gathered} \lim_{\ell\to\infty} \cos\theta_\text{min} = \lim_{\ell\to\infty} \frac{1}{\sqrt{1 + 1/\ell}} = 1 \\ \implies \lim_{\ell\to\infty} \theta_\text{min} = 0^\circ . \end{gathered} $$
               </li>
               <li>
                 <p><strong>Einheitencheck:</strong></p>
@@ -607,16 +683,16 @@
               </li>
               <li>
                 <p><strong>Eigenwerte in der gekoppelten Basis berechnen:</strong></p>
-                $$ \langle\hat{\vec{L}}\cdot\hat{\vec{S}}\rangle = \frac{\hbar^2}{2}\big[j(j + 1) - \ell(\ell + 1) - s(s + 1)\big] . $$
+                $$ \begin{aligned} &\langle\hat{\vec{L}}\cdot\hat{\vec{S}}\rangle \\ &\quad = \frac{\hbar^2}{2}\big[j(j + 1) - \ell(\ell + 1) - s(s + 1)\big] . \end{aligned} $$
                 <p>Hier gilt stets $\ell(\ell + 1) = 1(2) = 2$ und $s(s + 1) = \frac{1}{2}\cdot\frac{3}{2} = \frac{3}{4}$. Die Summe ist $2 + \frac{3}{4} = \frac{11}{4}$.</p>
               </li>
               <li>
                 <p><strong>Zustand $2\mathrm{p}_{3/2}$ ($j = 3/2$):</strong></p>
-                $$ j(j + 1) = \frac{3}{2}\cdot\frac{5}{2} = \frac{15}{4} \implies \langle\hat{\vec{L}}\cdot\hat{\vec{S}}\rangle = \frac{\hbar^2}{2}\left(\frac{15}{4} - \frac{11}{4}\right) = \frac{\hbar^2}{2}\cdot 1 = +\frac{1}{2}\hbar^2 . $$
+                $$ \begin{gathered} j(j + 1) = \frac{3}{2}\cdot\frac{5}{2} = \frac{15}{4} \\ \implies \begin{aligned} \langle\hat{\vec{L}}\cdot\hat{\vec{S}}\rangle &= \frac{\hbar^2}{2}\left(\frac{15}{4} - \frac{11}{4}\right) = \frac{\hbar^2}{2}\cdot 1 \\ &= +\frac{1}{2}\hbar^2 . \end{aligned} \end{gathered} $$
               </li>
               <li>
                 <p><strong>Zustand $2\mathrm{p}_{1/2}$ ($j = 1/2$):</strong></p>
-                $$ j(j + 1) = \frac{1}{2}\cdot\frac{3}{2} = \frac{3}{4} \implies \langle\hat{\vec{L}}\cdot\hat{\vec{S}}\rangle = \frac{\hbar^2}{2}\left(\frac{3}{4} - \frac{11}{4}\right) = \frac{\hbar^2}{2}(-2) = -\hbar^2 . $$
+                $$ \begin{gathered} j(j + 1) = \frac{1}{2}\cdot\frac{3}{2} = \frac{3}{4} \\ \implies \begin{aligned} \langle\hat{\vec{L}}\cdot\hat{\vec{S}}\rangle &= \frac{\hbar^2}{2}\left(\frac{3}{4} - \frac{11}{4}\right) = \frac{\hbar^2}{2}(-2) \\ &= -\hbar^2 . \end{aligned} \end{gathered} $$
               </li>
               <li>
                 <p><strong>Einheitencheck:</strong></p>
@@ -633,7 +709,7 @@
 
         <section class="tab" id="aufgaben" data-titel="Aufgaben">
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"B": "beliebiger Operator (Rechenregel für Kommutatoren)"}'>
             <h3>Aufgabe 1: Kommutator der transversalen Drehimpulskomponenten
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
@@ -647,10 +723,10 @@
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <p>Wir wenden die Linearität des Kommutators und die Produktregel $[A^2, B] = A[A, B] + [A, B]A$ an:</p>
-              $$ [\hat{L}_x^2, \hat{L}_z] = \hat{L}_x[\hat{L}_x, \hat{L}_z] + [\hat{L}_x, \hat{L}_z]\hat{L}_x = \hat{L}_x(-\mathrm{i}\hbar\hat{L}_y) + (-\mathrm{i}\hbar\hat{L}_y)\hat{L}_x = -\mathrm{i}\hbar(\hat{L}_x\hat{L}_y + \hat{L}_y\hat{L}_x) . $$
-              $$ [\hat{L}_y^2, \hat{L}_z] = \hat{L}_y[\hat{L}_y, \hat{L}_z] + [\hat{L}_y, \hat{L}_z]\hat{L}_y = \hat{L}_y(\mathrm{i}\hbar\hat{L}_x) + (\mathrm{i}\hbar\hat{L}_x)\hat{L}_y = \mathrm{i}\hbar(\hat{L}_y\hat{L}_x + \hat{L}_x\hat{L}_y) . $$
+              $$ \begin{aligned} [\hat{L}_x^2, \hat{L}_z] &= \hat{L}_x[\hat{L}_x, \hat{L}_z] + [\hat{L}_x, \hat{L}_z]\hat{L}_x \\ &= \hat{L}_x(-\mathrm{i}\hbar\hat{L}_y) + (-\mathrm{i}\hbar\hat{L}_y)\hat{L}_x \\ &= -\mathrm{i}\hbar(\hat{L}_x\hat{L}_y + \hat{L}_y\hat{L}_x) . \end{aligned} $$
+              $$ \begin{aligned} [\hat{L}_y^2, \hat{L}_z] &= \hat{L}_y[\hat{L}_y, \hat{L}_z] + [\hat{L}_y, \hat{L}_z]\hat{L}_y \\ &= \hat{L}_y(\mathrm{i}\hbar\hat{L}_x) + (\mathrm{i}\hbar\hat{L}_x)\hat{L}_y \\ &= \mathrm{i}\hbar(\hat{L}_y\hat{L}_x + \hat{L}_x\hat{L}_y) . \end{aligned} $$
               <p>Addiert man beide Ausdrücke, heben sich die Terme exakt auf:</p>
-              $$ [\hat{L}_x^2 + \hat{L}_y^2, \; \hat{L}_z] = -\mathrm{i}\hbar(\hat{L}_x\hat{L}_y + \hat{L}_y\hat{L}_x) + \mathrm{i}\hbar(\hat{L}_x\hat{L}_y + \hat{L}_y\hat{L}_x) = 0 . $$
+              $$ \begin{aligned} [\hat{L}_x^2 + \hat{L}_y^2, \; \hat{L}_z] &= -\mathrm{i}\hbar(\hat{L}_x\hat{L}_y + \hat{L}_y\hat{L}_x) \\ &\quad + \mathrm{i}\hbar(\hat{L}_x\hat{L}_y + \hat{L}_y\hat{L}_x) = 0 . \end{aligned} $$
               <p>Da $\hat{\vec{L}}^2 = \hat{L}_x^2 + \hat{L}_y^2 + \hat{L}_z^2$ und $[\hat{L}_z^2, \hat{L}_z] = 0$, folgt daraus unmittelbar auch $[\hat{\vec{L}}^2, \hat{L}_z] = 0$.</p>
             </details>
           </div>
@@ -664,6 +740,12 @@
               <li>Berechne die Erwartungswerte $\langle\hat{S}_x\rangle$, $\langle\hat{S}_y\rangle$ und $\langle\hat{S}_z\rangle$.</li>
               <li>Berechne die Unschärfen $\Delta S_x$, $\Delta S_y$ und $\Delta S_z$ und prüfe die Gültigkeit der Heisenberg-Robertson-Unschärferelation.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$\langle\hat S_z\rangle$ <span class="eingabe"><input data-wert="0.5"> <span class="einheit">· $\hbar$</span></span></label>
+              <label>$\langle\hat S_x\rangle$ <span class="eingabe"><input data-wert="0"> <span class="einheit">· $\hbar$</span></span></label>
+              <label>$\Delta S_x$ <span class="eingabe"><input data-wert="0.5"> <span class="einheit">· $\hbar$</span></span></label>
+              <label>$\Delta S_z$ <span class="eingabe"><input data-wert="0"> <span class="einheit">· $\hbar$</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Schreibe $|\!\uparrow\rangle$ als Spaltenvektor und $\hat S_j = \frac{\hbar}{2}\sigma_j$ mit den Pauli-Matrizen. Für die Unschärfen brauchst du $\langle\hat S_j^2\rangle$, und das Quadrat jeder Pauli-Matrix ist besonders einfach. Für die Unschärferelation von $S_x$ und $S_y$ steht rechts der Kommutator $[\hat S_x, \hat S_y]$.</p>
@@ -702,6 +784,10 @@
                 Filter 3 misst erneut die z-Komponente. Welcher Bruchteil der Atome, die Filter 2 verlassen haben, passiert Filter 3 mit $S_z = +\hbar/2$,
                 und welcher Bruchteil mit $S_z = -\hbar/2$?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Anteil mit $S_z = +\hbar/2$ <span class="eingabe"><input data-wert="50" data-einheit="%"> <span class="einheit">%</span></span></label>
+              <label>Anteil mit $S_z = -\hbar/2$ <span class="eingabe"><input data-wert="50" data-einheit="%"> <span class="einheit">%</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) löst du $(\sigma_y - \lambda\mathbb{1})\,c = 0$ für beide Eigenwerte und normierst. Bei komplexen Einträgen zählen die Betragsquadrate. Für (b): Nach Filter 2 ist jedes Atom im Eigenzustand von $\hat S_y$, was Filter 1 vorher ausgewählt hat, spielt keine Rolle mehr. Die Wahrscheinlichkeiten folgen aus der Bornschen Regel.</p>
@@ -711,15 +797,15 @@
               <p><strong>Teil a:</strong></p>
               <p>Die Matrix von $\sigma_y$ lautet $\begin{pmatrix} 0 & -\mathrm{i} \\ \mathrm{i} & 0 \end{pmatrix}$ mit Eigenwerten $\pm 1$.</p>
               <p>Für $\lambda = +1$:</p>
-              $$ \begin{pmatrix} -1 & -\mathrm{i} \\ \mathrm{i} & -1 \end{pmatrix} \begin{pmatrix} c_1 \\ c_2 \end{pmatrix} = 0 \implies c_1 = -\mathrm{i}c_2 \implies |\!\uparrow_y\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \mathrm{i} \end{pmatrix} = \frac{1}{\sqrt{2}}(|\!\uparrow\rangle + \mathrm{i}|\!\downarrow\rangle) . $$
+              $$ \begin{gathered} \begin{pmatrix} -1 & -\mathrm{i} \\ \mathrm{i} & -1 \end{pmatrix} \begin{pmatrix} c_1 \\ c_2 \end{pmatrix} = 0 \implies c_1 = -\mathrm{i}c_2 \\ \implies |\!\uparrow_y\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \mathrm{i} \end{pmatrix} = \frac{1}{\sqrt{2}}(|\!\uparrow\rangle + \mathrm{i}|\!\downarrow\rangle) . \end{gathered} $$
               <p>Für $\lambda = -1$:</p>
-              $$ \begin{pmatrix} 1 & -\mathrm{i} \\ \mathrm{i} & 1 \end{pmatrix} \begin{pmatrix} d_1 \\ d_2 \end{pmatrix} = 0 \implies d_1 = \mathrm{i}d_2 \implies |\!\downarrow_y\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -\mathrm{i} \end{pmatrix} = \frac{1}{\sqrt{2}}(|\!\uparrow\rangle - \mathrm{i}|\!\downarrow\rangle) . $$
+              $$ \begin{gathered} \begin{pmatrix} 1 & -\mathrm{i} \\ \mathrm{i} & 1 \end{pmatrix} \begin{pmatrix} d_1 \\ d_2 \end{pmatrix} = 0 \implies d_1 = \mathrm{i}d_2 \\ \implies |\!\downarrow_y\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -\mathrm{i} \end{pmatrix} = \frac{1}{\sqrt{2}}(|\!\uparrow\rangle - \mathrm{i}|\!\downarrow\rangle) . \end{gathered} $$
 
               <p><strong>Teil b:</strong></p>
               <p>Nach Filter 2 befinden sich alle Atome im Zustand $|\psi_2\rangle = |\!\uparrow_y\rangle$.</p>
               <p>Um die Wahrscheinlichkeiten für die erneute z-Messung in Filter 3 zu bestimmen, bildet man das Skalarprodukt:</p>
-              $$ P\left(S_z = +\frac{\hbar}{2}\right) = \big| \langle\uparrow|\uparrow_y\rangle \big|^2 = \left| \begin{pmatrix} 1 & 0 \end{pmatrix} \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \mathrm{i} \end{pmatrix} \right|^2 = \left|\frac{1}{\sqrt{2}}\right|^2 = \frac{1}{2} = 50\,\% , $$
-              $$ P\left(S_z = -\frac{\hbar}{2}\right) = \big| \langle\downarrow|\uparrow_y\rangle \big|^2 = \left| \begin{pmatrix} 0 & 1 \end{pmatrix} \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \mathrm{i} \end{pmatrix} \right|^2 = \left|\frac{\mathrm{i}}{\sqrt{2}}\right|^2 = \frac{1}{2} = 50\,\% . $$
+              $$ \begin{aligned} P\left(S_z = +\frac{\hbar}{2}\right) &= \big| \langle\uparrow|\uparrow_y\rangle \big|^2 \\ &= \left| \begin{pmatrix} 1 & 0 \end{pmatrix} \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \mathrm{i} \end{pmatrix} \right|^2 = \left|\frac{1}{\sqrt{2}}\right|^2 \\ &= \frac{1}{2} = 50\,\% , \end{aligned} $$
+              $$ \begin{aligned} P\left(S_z = -\frac{\hbar}{2}\right) &= \big| \langle\downarrow|\uparrow_y\rangle \big|^2 \\ &= \left| \begin{pmatrix} 0 & 1 \end{pmatrix} \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ \mathrm{i} \end{pmatrix} \right|^2 = \left|\frac{\mathrm{i}}{\sqrt{2}}\right|^2 \\ &= \frac{1}{2} = 50\,\% . \end{aligned} $$
               <p>Obwohl Filter 1 zuvor ausschließlich Atome mit $S_z = +\hbar/2$ selektiert hatte, treten nach der Zwischenmessung von $S_y$
                 wieder zu $50\,\%$ Atome mit $S_z = -\hbar/2$ auf. Die Messung von $S_y$ hat die Information über $S_z$ vollständig zerstört.</p>
             </details>
@@ -732,11 +818,15 @@
             <p>In der Quantenmechanik wird die endliche Drehung eines Spinzustands um einen Winkel $\theta$ um eine Achse mit Einheitsvektor $\vec{n}$
               durch den unitären Operator $\hat{U}(\vec{n}, \theta) = \exp\left(-\frac{\mathrm{i}}{\hbar}\theta\,\vec{n}\cdot\hat{\vec{S}}\right) = \exp\left(-\frac{\mathrm{i}\theta}{2}\,\vec{n}\cdot\vec{\sigma}\right)$ beschrieben.</p>
             <ol type="a">
-              <li>Zeige durch Reihenentwicklung, dass für jeden Einheitsvektor $(\vec{n}\cdot\vec{\sigma})^2 = \mathbb{1}$ gilt und beweise die Formel:
+              <li>Zeige, dass für jeden Einheitsvektor $(\vec{n}\cdot\vec{\sigma})^2 = \mathbb{1}$ gilt, und beweise damit durch Reihenentwicklung die Formel:
                 $$ \hat{U}(\vec{n}, \theta) = \cos\left(\frac{\theta}{2}\right)\mathbb{1} - \mathrm{i}\sin\left(\frac{\theta}{2}\right)(\vec{n}\cdot\vec{\sigma}) . $$
               </li>
               <li>Was geschieht mit einem Spinor bei einer Drehung um $2\pi$ ($\theta = 2\pi$) und um welchen Winkel muss gedreht werden, damit der Spinor exakt in seinen Ursprungszustand zurückkehrt?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Vorfaktor nach $360°$ <span class="eingabe"><input data-wert="-1"> <span class="einheit"></span></span></label>
+              <label>Drehwinkel bis zum Ursprung <span class="eingabe"><input data-wert="720" data-einheit="°"> <span class="einheit">°</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Berechne $(\vec n\cdot\vec\sigma)^2$, indem du ausmultiplizierst: Die Quadrate der Pauli-Matrizen sind die Einheitsmatrix, die gemischten Produkte heben sich paarweise weg. Dann zerfällt die Exponentialreihe in gerade und ungerade Potenzen, die du mit den Reihen von Cosinus und Sinus vergleichst. Für (b) setzt du in die fertige Formel ein.</p>
@@ -747,13 +837,13 @@
               <p>Wegen der Produktidentität $(\vec{a}\cdot\vec{\sigma})(\vec{b}\cdot\vec{\sigma}) = (\vec{a}\cdot\vec{b})\mathbb{1} + \mathrm{i}(\vec{a}\times\vec{b})\cdot\vec{\sigma}$ gilt mit $\vec{a} = \vec{b} = \vec{n}$ und $|\vec{n}|^2 = 1$:</p>
               $$ (\vec{n}\cdot\vec{\sigma})^2 = |\vec{n}|^2\mathbb{1} + \mathrm{i}(\vec{n}\times\vec{n})\cdot\vec{\sigma} = \mathbb{1} . $$
               <p>Entwickelt man die Exponentialfunktion in eine Taylor-Reihe, zerfällt die Summe in gerade und ungerade Potenzen:</p>
-              $$ \exp\left(-\mathrm{i}\frac{\theta}{2}\vec{n}\cdot\vec{\sigma}\right) = \sum_{k=0}^\infty \frac{(-\mathrm{i}\theta/2)^{2k}}{(2k)!}(\vec{n}\cdot\vec{\sigma})^{2k} + \sum_{k=0}^\infty \frac{(-\mathrm{i}\theta/2)^{2k+1}}{(2k+1)!}(\vec{n}\cdot\vec{\sigma})^{2k+1} . $$
+              $$ \begin{aligned} &\exp\left(-\mathrm{i}\frac{\theta}{2}\vec{n}\cdot\vec{\sigma}\right) \\ &\quad = \sum_{k=0}^\infty \frac{(-\mathrm{i}\theta/2)^{2k}}{(2k)!}(\vec{n}\cdot\vec{\sigma})^{2k} \\ &\qquad + \sum_{k=0}^\infty \frac{(-\mathrm{i}\theta/2)^{2k+1}}{(2k+1)!}(\vec{n}\cdot\vec{\sigma})^{2k+1} . \end{aligned} $$
               <p>Da $(\vec{n}\cdot\vec{\sigma})^{2k} = \mathbb{1}$ und $(\vec{n}\cdot\vec{\sigma})^{2k+1} = \vec{n}\cdot\vec{\sigma}$, folgt:</p>
-              $$ \hat{U}(\vec{n}, \theta) = \left( \sum_{k=0}^\infty \frac{(-1)^k}{(2k)!}\left(\frac{\theta}{2}\right)^{2k} \right)\mathbb{1} - \mathrm{i}\left( \sum_{k=0}^\infty \frac{(-1)^k}{(2k+1)!}\left(\frac{\theta}{2}\right)^{2k+1} \right)(\vec{n}\cdot\vec{\sigma}) = \cos\left(\frac{\theta}{2}\right)\mathbb{1} - \mathrm{i}\sin\left(\frac{\theta}{2}\right)(\vec{n}\cdot\vec{\sigma}) . $$
+              $$ \begin{aligned} \hat{U}(\vec{n}, \theta) &= \left( \sum_{k=0}^\infty \frac{(-1)^k}{(2k)!}\left(\frac{\theta}{2}\right)^{2k} \right)\mathbb{1} \\ &\quad - \mathrm{i}\left( \sum_{k=0}^\infty \frac{(-1)^k}{(2k+1)!}\left(\frac{\theta}{2}\right)^{2k+1} \right)(\vec{n}\cdot\vec{\sigma}) \\ &= \cos\left(\frac{\theta}{2}\right)\mathbb{1} - \mathrm{i}\sin\left(\frac{\theta}{2}\right)(\vec{n}\cdot\vec{\sigma}) . \end{aligned} $$
 
               <p><strong>Teil b:</strong></p>
               <p>Für eine Drehung um eine volle Umdrehung $\theta = 2\pi$ gilt:</p>
-              $$ \hat{U}(\vec{n}, 2\pi) = \cos(\pi)\mathbb{1} - \mathrm{i}\sin(\pi)(\vec{n}\cdot\vec{\sigma}) = -1\cdot\mathbb{1} = -\mathbb{1} . $$
+              $$ \begin{aligned} \hat{U}(\vec{n}, 2\pi) &= \cos(\pi)\mathbb{1} - \mathrm{i}\sin(\pi)(\vec{n}\cdot\vec{\sigma}) = -1\cdot\mathbb{1} \\ &= -\mathbb{1} . \end{aligned} $$
               <p>Ein Spinor wechselt bei einer vollständigen Drehung um $360^\circ$ sein Vorzeichen: $|\chi'\rangle = -|\chi\rangle$.
                 Damit der Zustand exakt in sich selbst übergeht ($\hat{U} = +\mathbb{1}$), muss der Drehwinkel $\theta = 4\pi = 720^\circ$ betragen.
                 Diese Eigenschaft unterscheidet Spinoren fundamental von gewöhnlichen Vektoren und wurde in Neutroneninterferometrie-Experimenten
@@ -768,11 +858,14 @@
             <p>Zwei Spins $s_1 = 1/2$ und $s_2 = 1/2$ werden gekoppelt. Konstruiere alle vier gemeinsamen Eigenzustände von $\hat{\vec{S}}^2$
               und $\hat{S}_z$ ausgehend vom Maximalzustand $|1, 1\rangle = |\!\uparrow\uparrow\rangle$ mittels des Gesamtabsteigers
               $\hat{S}_- = \hat{S}_{1,-} + \hat{S}_{2,-}$ und Orthogonalisierung.</p>
+            <div class="ergebnis-check">
+              <label>Vorfaktor in $|1, 0\rangle$ <span class="eingabe"><input data-wert="0.70711"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Wende $\hat S_-$ auf $|1, 1\rangle$ zweimal an: einmal mit der Formel für den Gesamtabsteiger, $\hat S_-|S, M\rangle = \hbar\sqrt{S(S+1) - M(M-1)}\,|S, M-1\rangle$, und einmal als Summe der Einzelabsteiger. Gleichsetzen liefert den nächsten Zustand. Den vierten Zustand mit $M = 0$ findest du als normierten Zustand, der zum Triplett-Zustand mit $M = 0$ orthogonal ist.</p>
             </details>
-            <details class="loesung">
+            <details class="loesung" data-symbole='{"a": "Koeffizient im Ansatz", "b": "Koeffizient im Ansatz"}'>
               <summary>Lösung anzeigen</summary>
               <p><strong>1. Zustand mit maximalem $M = +1$ ($S = 1$):</strong></p>
               <p>Da $M = m_1 + m_2 = 1/2 + 1/2 = 1$ nur durch $m_1 = 1/2, m_2 = 1/2$ realisierbar ist, lautet der Zustand:</p>
@@ -782,13 +875,13 @@
               <p>Auf der linken Seite gilt $\hat{S}_-|S, M\rangle = \hbar\sqrt{S(S + 1) - M(M - 1)}|S, M - 1\rangle$. Für $S = 1, M = 1$ liefert das:</p>
               $$ \hat{S}_-|1, 1\rangle = \hbar\sqrt{1(2) - 1(0)}|1, 0\rangle = \sqrt{2}\hbar|1, 0\rangle . $$
               <p>Auf der rechten Seite wendet man $\hat{S}_- = \hat{S}_{1,-} + \hat{S}_{2,-}$ an mit $\hat{S}_{i,-}|\!\uparrow\rangle_i = \hbar|\!\downarrow\rangle_i$ und $\hat{S}_{i,-}|\!\downarrow\rangle_i = 0$:</p>
-              $$ (\hat{S}_{1,-} + \hat{S}_{2,-})|\!\uparrow\uparrow\rangle = \hat{S}_{1,-}|\!\uparrow\rangle|\!\uparrow\rangle + |\!\uparrow\rangle\hat{S}_{2,-}|\!\uparrow\rangle = \hbar|\!\downarrow\uparrow\rangle + \hbar|\!\uparrow\downarrow\rangle . $$
+              $$ \begin{aligned} (\hat{S}_{1,-} + \hat{S}_{2,-})|\!\uparrow\uparrow\rangle &= \hat{S}_{1,-}|\!\uparrow\rangle|\!\uparrow\rangle + |\!\uparrow\rangle\hat{S}_{2,-}|\!\uparrow\rangle \\ &= \hbar|\!\downarrow\uparrow\rangle + \hbar|\!\uparrow\downarrow\rangle . \end{aligned} $$
               <p>Gleichsetzen und Teilen durch $\sqrt{2}\hbar$ ergibt:</p>
               $$ |1, 0\rangle = \frac{1}{\sqrt{2}}\big(|\!\uparrow\downarrow\rangle + |\!\downarrow\uparrow\rangle\big) . $$
 
               <p><strong>3. Absteigen auf $M = -1$ ($S = 1$):</strong></p>
               <p>Erneute Anwendung von $\hat{S}_-$ auf $|1, 0\rangle$ liefert links $\hbar\sqrt{2 - 0(-1)}|1, -1\rangle = \sqrt{2}\hbar|1, -1\rangle$. Rechts:</p>
-              $$ (\hat{S}_{1,-} + \hat{S}_{2,-})\frac{1}{\sqrt{2}}(|\!\uparrow\downarrow\rangle + |\!\downarrow\uparrow\rangle) = \frac{1}{\sqrt{2}}(\hbar|\!\downarrow\downarrow\rangle + \hbar|\!\downarrow\downarrow\rangle) = \frac{2\hbar}{\sqrt{2}}|\!\downarrow\downarrow\rangle = \sqrt{2}\hbar|\!\downarrow\downarrow\rangle . $$
+              $$ \begin{aligned} &(\hat{S}_{1,-} + \hat{S}_{2,-})\frac{1}{\sqrt{2}}(|\!\uparrow\downarrow\rangle + |\!\downarrow\uparrow\rangle) \\ &\quad = \frac{1}{\sqrt{2}}(\hbar|\!\downarrow\downarrow\rangle + \hbar|\!\downarrow\downarrow\rangle) = \frac{2\hbar}{\sqrt{2}}|\!\downarrow\downarrow\rangle \\ &\quad = \sqrt{2}\hbar|\!\downarrow\downarrow\rangle . \end{aligned} $$
               <p>Daraus folgt $|1, -1\rangle = |\!\downarrow\downarrow\rangle$. Damit ist das Spin-Triplett vollständig.</p>
 
               <p><strong>4. Singulettzustand $S = 0, M = 0$:</strong></p>
@@ -813,6 +906,10 @@
               <li>Berechne den zeitabhängigen Zustand $|\psi(t)\rangle$ im Schrödinger-Bild.</li>
               <li>Berechne die Erwartungswerte $\langle\hat{S}_x\rangle(t)$, $\langle\hat{S}_y\rangle(t)$ und $\langle\hat{S}_z\rangle(t)$ als Funktion der Zeit.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>größter Wert von $\langle\hat S_x\rangle$ <span class="eingabe"><input data-wert="0.5"> <span class="einheit">· $\hbar$</span></span></label>
+              <label>$\langle\hat S_z\rangle$ <span class="eingabe"><input data-wert="0"> <span class="einheit">· $\hbar$</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Die Zustände $|\!\uparrow\rangle$ und $|\!\downarrow\rangle$ sind Eigenzustände von $\hat H = \omega_L\hat S_z$. Jeder bekommt seinen eigenen Phasenfaktor $\mathrm{e}^{-\mathrm{i}Et/\hbar}$. Für (b) bildest du die Erwartungswerte mit den Pauli-Matrizen. Eine gemeinsame Phase vor dem ganzen Zustand fällt dabei heraus, nur die relative Phase zählt.</p>
@@ -821,23 +918,19 @@
               <summary>Lösung anzeigen</summary>
               <p><strong>Teil a:</strong></p>
               <p>Die Zustände $|\!\uparrow\rangle$ und $|\!\downarrow\rangle$ sind Eigenzustände des Hamilton-Operators $\hat{H} = \omega_L \hat{S}_z$ mit den Energien:</p>
-              $$ E_\uparrow = \omega_L\left(+\frac{\hbar}{2}\right) = +\frac{\hbar\omega_L}{2} , \quad E_\downarrow = \omega_L\left(-\frac{\hbar}{2}\right) = -\frac{\hbar\omega_L}{2} . $$
+              $$ \begin{gathered} E_\uparrow = \omega_L\left(+\frac{\hbar}{2}\right) = +\frac{\hbar\omega_L}{2} , \\ E_\downarrow = \omega_L\left(-\frac{\hbar}{2}\right) = -\frac{\hbar\omega_L}{2} . \end{gathered} $$
               <p>Die Zeitentwicklung jedes Eigenzustands erfolgt über den Phasenfaktor $\mathrm{e}^{-\mathrm{i}E_n t/\hbar}$:</p>
-              $$ |\psi(t)\rangle = \frac{1}{\sqrt{2}}\mathrm{e}^{-\mathrm{i}E_\uparrow t/\hbar}|\!\uparrow\rangle + \frac{1}{\sqrt{2}}\mathrm{e}^{-\mathrm{i}E_\downarrow t/\hbar}|\!\downarrow\rangle = \frac{1}{\sqrt{2}}\mathrm{e}^{-\mathrm{i}\omega_L t/2}|\!\uparrow\rangle + \frac{1}{\sqrt{2}}\mathrm{e}^{+\mathrm{i}\omega_L t/2}|\!\downarrow\rangle . $$
+              $$ \begin{aligned} |\psi(t)\rangle &= \frac{1}{\sqrt{2}}\mathrm{e}^{-\mathrm{i}E_\uparrow t/\hbar}|\!\uparrow\rangle + \frac{1}{\sqrt{2}}\mathrm{e}^{-\mathrm{i}E_\downarrow t/\hbar}|\!\downarrow\rangle \\ &= \frac{1}{\sqrt{2}}\mathrm{e}^{-\mathrm{i}\omega_L t/2}|\!\uparrow\rangle + \frac{1}{\sqrt{2}}\mathrm{e}^{+\mathrm{i}\omega_L t/2}|\!\downarrow\rangle . \end{aligned} $$
               <p>Klammert man einen globalen Phasenfaktor aus, lässt sich der Zustand schreiben als:</p>
               $$ |\psi(t)\rangle = \frac{\mathrm{e}^{-\mathrm{i}\omega_L t/2}}{\sqrt{2}}\begin{pmatrix} 1 \\ \mathrm{e}^{\mathrm{i}\omega_L t} \end{pmatrix} . $$
 
               <p><strong>Teil b:</strong></p>
               <p>Für die z-Komponente $\hat{S}_z$ gilt:</p>
-              $$ \langle\hat{S}_z\rangle(t) = \frac{\hbar}{2}\left( \left|\frac{1}{\sqrt{2}}\mathrm{e}^{-\mathrm{i}\omega_L t/2}\right|^2 - \left|\frac{1}{\sqrt{2}}\mathrm{e}^{+\mathrm{i}\omega_L t/2}\right|^2 \right) = \frac{\hbar}{2}\left(\frac{1}{2} - \frac{1}{2}\right) = 0 . $$
+              $$ \begin{aligned} \langle\hat{S}_z\rangle(t) &= \frac{\hbar}{2}\left( \left|\frac{1}{\sqrt{2}}\mathrm{e}^{-\mathrm{i}\omega_L t/2}\right|^2 - \left|\frac{1}{\sqrt{2}}\mathrm{e}^{+\mathrm{i}\omega_L t/2}\right|^2 \right) \\ &= \frac{\hbar}{2}\left(\frac{1}{2} - \frac{1}{2}\right) = 0 . \end{aligned} $$
               <p>Für die x-Komponente $\hat{S}_x = \frac{\hbar}{2}\sigma_x$:</p>
-              $$ \begin{aligned} \langle\hat{S}_x\rangle(t) &= \frac{\hbar}{4}\begin{pmatrix} \mathrm{e}^{\mathrm{i}\omega_L t/2} & \mathrm{e}^{-\mathrm{i}\omega_L t/2} \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} \mathrm{e}^{-\mathrm{i}\omega_L t/2} \\ \mathrm{e}^{\mathrm{i}\omega_L t/2} \end{pmatrix} \\
-                 &= \frac{\hbar}{4}\begin{pmatrix} \mathrm{e}^{\mathrm{i}\omega_L t/2} & \mathrm{e}^{-\mathrm{i}\omega_L t/2} \end{pmatrix} \begin{pmatrix} \mathrm{e}^{\mathrm{i}\omega_L t/2} \\ \mathrm{e}^{-\mathrm{i}\omega_L t/2} \end{pmatrix} \\
-                 &= \frac{\hbar}{4}\big(\mathrm{e}^{\mathrm{i}\omega_L t} + \mathrm{e}^{-\mathrm{i}\omega_L t}\big) = \frac{\hbar}{2}\cos(\omega_L t) . \end{aligned} $$
+              $$ \begin{aligned} &\langle\hat{S}_x\rangle(t) \\ &\quad = \frac{\hbar}{4}\begin{pmatrix} \mathrm{e}^{\mathrm{i}\omega_L t/2} & \mathrm{e}^{-\mathrm{i}\omega_L t/2} \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} \mathrm{e}^{-\mathrm{i}\omega_L t/2} \\ \mathrm{e}^{\mathrm{i}\omega_L t/2} \end{pmatrix} \\ &\quad = \frac{\hbar}{4}\begin{pmatrix} \mathrm{e}^{\mathrm{i}\omega_L t/2} & \mathrm{e}^{-\mathrm{i}\omega_L t/2} \end{pmatrix} \begin{pmatrix} \mathrm{e}^{\mathrm{i}\omega_L t/2} \\ \mathrm{e}^{-\mathrm{i}\omega_L t/2} \end{pmatrix} \\ &\quad = \frac{\hbar}{4}\big(\mathrm{e}^{\mathrm{i}\omega_L t} + \mathrm{e}^{-\mathrm{i}\omega_L t}\big) = \frac{\hbar}{2}\cos(\omega_L t) . \end{aligned} $$
               <p>Für die y-Komponente $\hat{S}_y = \frac{\hbar}{2}\sigma_y$:</p>
-              $$ \begin{aligned} \langle\hat{S}_y\rangle(t) &= \frac{\hbar}{4}\begin{pmatrix} \mathrm{e}^{\mathrm{i}\omega_L t/2} & \mathrm{e}^{-\mathrm{i}\omega_L t/2} \end{pmatrix} \begin{pmatrix} 0 & -\mathrm{i} \\ \mathrm{i} & 0 \end{pmatrix} \begin{pmatrix} \mathrm{e}^{-\mathrm{i}\omega_L t/2} \\ \mathrm{e}^{\mathrm{i}\omega_L t/2} \end{pmatrix} \\
-                 &= \frac{\hbar}{4}\begin{pmatrix} \mathrm{e}^{\mathrm{i}\omega_L t/2} & \mathrm{e}^{-\mathrm{i}\omega_L t/2} \end{pmatrix} \begin{pmatrix} -\mathrm{i}\mathrm{e}^{\mathrm{i}\omega_L t/2} \\ \mathrm{i}\mathrm{e}^{-\mathrm{i}\omega_L t/2} \end{pmatrix} \\
-                 &= \frac{\hbar}{4}\big(-\mathrm{i}\mathrm{e}^{\mathrm{i}\omega_L t} + \mathrm{i}\mathrm{e}^{-\mathrm{i}\omega_L t}\big) = \frac{\hbar}{2}\sin(\omega_L t) . \end{aligned} $$
+              $$ \begin{aligned} &\langle\hat{S}_y\rangle(t) \\ &\quad = \frac{\hbar}{4}\begin{pmatrix} \mathrm{e}^{\mathrm{i}\omega_L t/2} & \mathrm{e}^{-\mathrm{i}\omega_L t/2} \end{pmatrix} \begin{pmatrix} 0 & -\mathrm{i} \\ \mathrm{i} & 0 \end{pmatrix} \begin{pmatrix} \mathrm{e}^{-\mathrm{i}\omega_L t/2} \\ \mathrm{e}^{\mathrm{i}\omega_L t/2} \end{pmatrix} \\ &\quad = \frac{\hbar}{4}\begin{pmatrix} \mathrm{e}^{\mathrm{i}\omega_L t/2} & \mathrm{e}^{-\mathrm{i}\omega_L t/2} \end{pmatrix} \begin{pmatrix} -\mathrm{i}\mathrm{e}^{\mathrm{i}\omega_L t/2} \\ \mathrm{i}\mathrm{e}^{-\mathrm{i}\omega_L t/2} \end{pmatrix} \\ &\quad = \frac{\hbar}{4}\big(-\mathrm{i}\mathrm{e}^{\mathrm{i}\omega_L t} + \mathrm{i}\mathrm{e}^{-\mathrm{i}\omega_L t}\big) = \frac{\hbar}{2}\sin(\omega_L t) . \end{aligned} $$
               <p>Zusammenfassend präzediert der Spin-Erwartungsvektor in der xy-Ebene mit konstanter Kreisfrequenz $\omega_L$ senkrecht zum Magnetfeld:</p>
               $$ \langle\hat{\vec{S}}\rangle(t) = \frac{\hbar}{2}\begin{pmatrix} \cos(\omega_L t) \\ \sin(\omega_L t) \\ 0 \end{pmatrix} . $$
               <p>Dies ist die exakte quantenmechanische Entsprechung der klassischen Larmor-Präzession eines Kreisels im Schwerefeld bzw. eines magnetischen Moments im Magnetfeld.</p>

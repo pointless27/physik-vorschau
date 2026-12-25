@@ -123,10 +123,15 @@
 
       var satz;
       if (z.fall === 0) {
-        satz = t < 1 ? "Die beiden halbhohen Dreiecke liegen noch teilweise übereinander." :
-          "Zwei halbhohe Dreiecke laufen mit c auseinander, dazwischen ist die Saite in Ruhe.";
+        // die Dreiecke belegen t − 1 ≤ |x| ≤ t + 1, zu sehen ist |x| ≤ 6
+        satz = t === 0 ? "Die beiden halbhohen Dreiecke liegen genau übereinander." :
+          t < 1 ? "Die beiden halbhohen Dreiecke liegen noch teilweise übereinander." :
+          t < XMAX + 1 ? "Zwei halbhohe Dreiecke laufen mit c auseinander, dazwischen ist die Saite in Ruhe." :
+          "Beide Dreiecke haben den gezeigten Ausschnitt verlassen, die Saite ist hier wieder in Ruhe.";
       } else if (z.fall === 1) {
-        satz = "Das Mittelstück hat zu Beginn nur Geschwindigkeit. Zwei gegenläufige Stufen (grau) bilden ein Trapez, das sich mit c verbreitert; seine Höhe bleibt " + zahl(A, 1) + ". Die Saite bleibt angehoben.";
+        satz = "Das Mittelstück hat zu Beginn nur Geschwindigkeit. Zwei gegenläufige Stufen (grau) bilden ein Trapez, das sich mit c verbreitert. " + (t < A ?
+          "Noch hebt sich die Mitte, bis sie bei t = " + zahl(A, 1) + " die Höhe " + zahl(A, 1) + " erreicht." :
+          "Seine Höhe bleibt jetzt " + zahl(A, 1) + ", die Saite bleibt angehoben.");
       } else if (z.fall === 2) {
         satz = "Festes Ende: Hinter der Wand läuft ein umgedrehter Spiegelpuls heran. Am Ende (roter Punkt) heben sich beide auf, und der Puls kommt umgedreht zurück.";
       } else {

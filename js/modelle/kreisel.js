@@ -134,7 +134,7 @@
       werte.tp.textContent = zahl(2 * Math.PI / wp, 1) + " s";
       teil.status.textContent = (q > 0.1
         ? "Achtung: Das Rad dreht so langsam, dass die Formel nur noch grob stimmt (Präzession " + zahl(q * 100, 0) +
-          " % der Drehung) – ein echtes Rad würde merklich absacken und taumeln. "
+          " % der Drehung). Ein echtes Rad würde merklich absacken und taumeln. "
         : "") + "Das Drehmoment der Gewichtskraft zeigt waagerecht zur Seite. Es verändert nur die Richtung des Drehimpulses, nicht seine Länge: Die Achse weicht seitlich aus, statt herunterzufallen. Halbe Drehzahl heißt doppelt so schnelle Präzession.";
     }
     zeichne();

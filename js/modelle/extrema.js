@@ -113,7 +113,7 @@
       var fx = px + t[0] * ft * k, fy = py - t[1] * ft * k;
       if (Math.abs(ft) > 0.02) {
         s("line", { "class": "hilfslinie", x1: px + gf[0] * k, y1: py - gf[1] * k, x2: fx, y2: fy }, g);
-        s("line", { "class": "kurve kupfer", x1: px, y1: py, x2: fx, y2: fy, "stroke-width": 5, "stroke-opacity": 0.55 }, g);
+        s("line", { "class": "kurve kupfer", x1: px, y1: py, x2: fx, y2: fy, style: "stroke-width:5", "stroke-opacity": 0.55 }, g);
       }
       pfeil(g, px, py, px + gg[0] * k, py - gg[1] * k, "");
       pfeil(g, px, py, px + gf[0] * k, py - gf[1] * k, "blau");

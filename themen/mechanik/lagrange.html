@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Der Lagrange-Formalismus">
+  <meta property="og:description" content="Zwangsbedingungen, generalisierte Koordinaten, d'Alembert-Prinzip, Lagrange-Gleichungen erster und zweiter Art und das Hamiltonsche Prinzip – verständlich erklärt und mit Herleitungen, Beispielen und Aufgaben.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Der Lagrange-Formalismus</title>
   <meta name="description" content="Zwangsbedingungen, generalisierte Koordinaten, d'Alembert-Prinzip, Lagrange-Gleichungen erster und zweiter Art und das Hamiltonsche Prinzip – verständlich erklärt und mit Herleitungen, Beispielen und Aufgaben.">
@@ -29,7 +36,7 @@
     "r": "Ortsvektor",
     "r_1": "Ort von Massenpunkt 1",
     "r_N": "Ort von Massenpunkt N",
-    "r_i": "Ort des i-ten Massenpunkts",
+    "r_i": "Ort des i-ten Massenpunkts (mit Punkten: seine Geschwindigkeit bzw. Beschleunigung)",
     "t": "Zeit",
     "q": "generalisierte Koordinate",
     "q_1": "erste generalisierte Koordinate",
@@ -50,11 +57,11 @@
     "x": "x-Koordinate (in der Variationsrechnung: unabhängige Variable)",
     "y": "y-Koordinate (in der Variationsrechnung: gesuchte Funktion y(x))",
     "z": "Höhe",
-    "x_1": "Ort des Wagens",
+    "x_1": "Ort des Wagens (in der Variationsrechnung: linker Rand)",
     "y_1": "y-Koordinate des Wagens bzw. Randwert",
-    "x_2": "x-Koordinate des Pendelkörpers",
-    "y_2": "y-Koordinate des Pendelkörpers",
-    "y_i": "Stützwert der Funktion",
+    "x_2": "x-Koordinate des Pendelkörpers (in der Variationsrechnung: rechter Rand)",
+    "y_2": "y-Koordinate des Pendelkörpers bzw. Randwert",
+    "y_i": "i-te gesuchte Funktion",
     "F_i": "eingeprägte Kraft auf Massenpunkt i",
     "Z": "Zwangskraft",
     "Z_i": "Zwangskraft auf Massenpunkt i",
@@ -106,7 +113,11 @@
     "x_A": "Ort der Aufhängung",
     "a_r": "radiale Komponente des Koeffizientenvektors",
     "a_θ": "Winkelkomponente des Koeffizientenvektors",
-    "e_r": "radialer Einheitsvektor"
+    "e_r": "radialer Einheitsvektor",
+    "v′": "Geschwindigkeit, über die integriert wird",
+    "y′": "Ableitung von y nach x, also die Steigung der Kurve", "y′′": "zweite Ableitung von y nach x",
+    "η′": "Ableitung von η (Abweichungsfunktion)",
+    "L′": "andere Lagrange-Funktion mit denselben Bewegungsgleichungen"
   }
   </script>
 </head>
@@ -114,6 +125,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="g" d="M70 14L170 14"/><path class="g n z" d="M70 14L76 7"/><path class="g n z" d="M84.3 14L90.3 7"/><path class="g n z" d="M98.6 14L104.6 7"/><path class="g n z" d="M112.9 14L118.9 7"/><path class="g n z" d="M127.1 14L133.1 7"/><path class="g n z" d="M141.4 14L147.4 7"/><path class="g n z" d="M155.7 14L161.7 7"/><path class="t" d="M120 14L172 92"/><path class="g d n" d="M120 14L120 112"/><circle class="a sa" cx="172" cy="92" r="12"/><path class="g d n" d="M60.2 85.2L71 93L82.7 99.2L95.2 103.6L108.2 106.3L121.5 107L134.7 105.8L147.6 102.8L160 98L171.5 91.4L182 83.3L191.2 73.8"/><path class="b" d="M120 56L123.1 55.9L126.2 55.5L129.3 55L132.3 54.2L135.2 53.1L138.1 51.9L140.8 50.5L143.5 48.8"/><text class="fb" x="136" y="74" font-size="15">φ</text><text class="fl" x="52" y="72" font-size="34">L</text><text class="ft" x="208" y="40" font-size="13">δS=0</text></svg>
         <h1>Der Lagrange-Formalismus</h1>
         <p class="untertitel">Statt Kräfte zu zerlegen, zwei Energien aufschreiben: wie man
           Bewegungsgleichungen für Pendel, Perlen und Wagen in wenigen Zeilen findet, und
@@ -123,6 +135,24 @@
       <div class="tabs">
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Eine Kugel soll möglichst schnell von
+              einem Punkt zu einem tieferen Punkt schräg gegenüber rollen
+              (ohne Reibung). Welche Rampe gewinnt?</p>
+            <div class="wahl">
+              <button>Die gerade, sie ist am kürzesten</button>
+              <button data-richtig>Die, die erst steil und dann flach verläuft</button>
+              <button>Die, die erst flach und dann steil verläuft</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die
+              erst steile, obwohl ihr Weg länger ist. Die Kugel holt sich
+              gleich am Anfang Tempo und behält es bis zum Ziel. Um solche
+              Fragen nach dem besten aller Wege geht es auch auf dieser
+              Seite, und die Natur beantwortet sie bei jedem Wurf. (Die
+              genaue Form findest du in Aufgabe 5.)</p>
+          </div>
 
           <p>Ein Wagen der Achterbahn rast durch Loopings und Steilkurven. Wer seine
             Bewegung mit <a href="newton-axiome.html">Newton</a> berechnen will, muss
@@ -136,7 +166,7 @@
             eine einzige Zahl: wie weit er schon entlang der Strecke gefahren ist. Die
             Schienen tauchen in seiner Rechnung gar nicht mehr auf.</p>
 
-          <h2>So wenige Zahlen wie möglich</h2>
+          <h2>Wie viele Zahlen braucht ein Pendel?</h2>
 
           <p>Ein Pendel hängt an einer Stange. Seine Kugel bewegt sich in der Ebene,
             man könnte sie also mit zwei Koordinaten beschreiben, nach rechts und
@@ -156,7 +186,7 @@
               Ketten.</p>
           </div>
 
-          <h2>Zwei Energien statt vieler Kräfte</h2>
+          <h2>Geht es auch ganz ohne Kräfte?</h2>
 
           <p>Lagranges Rezept ist erstaunlich mechanisch. Man schreibt die
             Bewegungsenergie und die Lageenergie auf, beide ausgedrückt durch die
@@ -183,7 +213,9 @@
           <p>Wie mächtig das ist, zeigt eine Perle, die auf einem drehenden Ring
             gleiten kann. Mit Kräften ist das knifflig: Der Ring drückt in
             wechselnde Richtungen, und alles dreht sich. Mit Lagrange sind es zwei
-            Zeilen. Und das Ergebnis überrascht: Dreht sich der Ring schnell genug,
+            Zeilen.</p>
+
+          <p>Und das Ergebnis überrascht: Dreht sich der Ring schnell genug,
             bleibt die Perle nicht mehr unten liegen, sondern wandert seitlich
             hinauf.</p>
 
@@ -198,13 +230,14 @@
               Perle um ihre Ruhelage.</figcaption>
           </figure>
 
-          <h2>Der Weg der kleinsten Wirkung</h2>
+          <h2>Woher kennt ein Ball seine Flugbahn?</h2>
 
           <p>Hinter Lagranges Rezept steckt ein noch tieferes Prinzip. Wirf einen
             Ball senkrecht hoch, er landet nach zwei Sekunden wieder in deiner Hand.
             Man kann sich unzählige andere Flugbahnen ausdenken, die zur selben Zeit
-            starten und landen, etwa höher, flacher oder mit Schlenkern. Für jede davon kann
-            man eine Zahl ausrechnen, die <em>Wirkung</em>: Man zählt über die ganze
+            starten und landen, etwa höher, flacher oder mit Schlenkern.</p>
+
+          <p>Für jede davon kann man eine Zahl ausrechnen, die <em>Wirkung</em>: Man zählt über die ganze
             Flugzeit auf, wie viel Bewegungsenergie minus Lageenergie der Ball in
             jedem Moment hat. Die echte Bahn ist die, deren Wirkung am kleinsten
             ist.</p>
@@ -216,7 +249,7 @@
               <p><strong>Prinzip der stationären Wirkung.</strong> Die Wirkung $S$ zählt die
                 Lagrange-Funktion über die ganze Zeit vom Start $t_1$ bis zur Landung $t_2$ zusammen.
                 Die echte Bahn macht $S$ am kleinsten (genauer: stationär). Kleine Verbiegungen der
-                Bahn, geschrieben $\delta$, ändern den Wert von $S$ dann nicht.</p>
+                Bahn, geschrieben $\delta$, ändern den Wert von $S$ dann fast nicht (genauer: nicht in erster Ordnung).</p>
             </div>
           </div>
 
@@ -232,7 +265,9 @@
           <p>Die Natur probiert natürlich nicht alle Bahnen aus. Aber das Prinzip ist
             gleichwertig mit Newtons Gesetzen, und es gilt weit über die Mechanik
             hinaus. Licht wählt zwischen zwei Punkten den Weg, der am wenigsten Zeit
-            braucht. Auch die Gleichungen des Elektromagnetismus und der
+            braucht.</p>
+
+          <p>Auch die Gleichungen des Elektromagnetismus und der
             Quantenphysik lassen sich aus einem solchen Prinzip gewinnen. Deshalb ist
             Lagranges Sicht heute die Sprache der theoretischen Physik.</p>
 
@@ -254,19 +289,33 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Eine Perle gleitet auf einem Draht, der sich wie eine Spirale durch den Raum windet. Braucht man drei Zahlen, um ihre Lage anzugeben, weil sie sich ja im Raum bewegt?</summary>
-              <p>Nein, eine Zahl reicht: wie weit die Perle schon am Draht entlanggerutscht ist. Wie kompliziert der Draht im Raum liegt, ist damit schon festgelegt. Die Perle hat also nur einen Freiheitsgrad, genau wie der Wagen auf der Achterbahn.</p>
-            </details>
-            <details class="frage">
-              <summary>Ein Ingenieur will wissen, wie stark die Schienen einer Achterbahn im Looping belastet werden. Bekommt er diese Kraft mit Lagranges Rezept gleich mitgeliefert?</summary>
-              <p>Nein. Lagranges Rezept beschreibt nur den Weg entlang der Strecke, die Kraft der Schienen kommt in der Rechnung gar nicht vor. Genau das macht die Bewegungsgleichung so einfach. Die Schienenkraft muss er danach eigens ausrechnen, etwa mit Newton aus der nun bekannten Bewegung.</p>
-            </details>
-            <details class="frage">
-              <summary>Probiert ein hochgeworfener Ball unterwegs alle möglichen Flugbahnen aus und nimmt dann die mit der kleinsten Wirkung?</summary>
-              <p>Nein. Der Ball folgt einfach in jedem Moment seiner Bewegungsgleichung. Das Prinzip der kleinsten Wirkung ist eine andere, gleichwertige Art, dieselbe Bahn zu beschreiben: Man vergleicht im Nachhinein alle denkbaren Bahnen mit gleichem Start und gleicher Landung, und die echte ist die mit der stationären (hier kleinsten) Wirkung.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Eine Perle gleitet auf einem Draht, der sich wie eine Spirale durch den Raum windet. Braucht man drei Zahlen, um ihre Lage anzugeben, weil sie sich ja im Raum bewegt?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, eine reicht</button>
+                <button>Ja, drei</button>
+                <button>Nein, zwei reichen</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Eine Zahl reicht: wie weit die Perle schon am Draht entlanggerutscht ist. Wie kompliziert der Draht im Raum liegt, ist damit schon festgelegt. Die Perle hat also nur einen Freiheitsgrad, genau wie der Wagen auf der Achterbahn.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Ingenieur will wissen, wie stark die Schienen einer Achterbahn im Looping belastet werden. Bekommt er diese Kraft mit Lagranges Rezept gleich mitgeliefert?</p>
+              <div class="wahl">
+                <button>Ja, sie steht in der Bewegungsgleichung</button>
+                <button data-richtig>Nein, die muss er eigens ausrechnen</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Lagranges Rezept beschreibt nur den Weg entlang der Strecke, die Kraft der Schienen kommt in der Rechnung gar nicht vor. Genau das macht die Bewegungsgleichung so einfach. Die Schienenkraft muss er danach eigens ausrechnen, etwa mit Newton aus der nun bekannten Bewegung.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Probiert ein hochgeworfener Ball unterwegs alle möglichen Flugbahnen aus und nimmt dann die mit der kleinsten Wirkung?</p>
+              <div class="wahl">
+                <button>Ja, blitzschnell</button>
+                <button>Ja, aber nur kleine Abweichungen</button>
+                <button data-richtig>Nein, er folgt einfach seiner Bewegungsgleichung</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Das Prinzip der kleinsten Wirkung ist eine andere, gleichwertige Art, dieselbe Bahn zu beschreiben: Man vergleicht im Nachhinein alle denkbaren Bahnen mit gleichem Start und gleicher Landung, und die echte ist die mit der stationären (hier kleinsten) Wirkung.</p>
+            </div>
           </div>
         </section>
 
@@ -399,10 +448,11 @@
           <p>Das <em>d'Alembertsche Prinzip</em> postuliert, dass die Zwangskräfte
             in ihrer Gesamtheit keine virtuelle Arbeit leisten:</p>
 
-          $$ \sum_{i=1}^N \vec{Z}_i \cdot \delta\vec{r}_i = 0 \qquad\Longrightarrow\qquad \sum_{i=1}^N \left( m_i \ddot{\vec{r}}_i - \vec{F}_i \right) \cdot \delta\vec{r}_i = 0 . $$
+          $$ \begin{gathered} \sum_{i=1}^N \vec{Z}_i \cdot \delta\vec{r}_i = 0 \\ \Longrightarrow\qquad \sum_{i=1}^N \left( m_i \ddot{\vec{r}}_i - \vec{F}_i \right) \cdot \delta\vec{r}_i = 0 . \end{gathered} $$
 
-          <p>Das ist ein eigenständiges Axiom. Es gilt für <em>ideale</em>, also
-            reibungsfreie Zwangsbedingungen, und zwei Feinheiten sind wichtig: Die
+          <p>Das ist ein eigenständiges Axiom. Es gilt für <em>ideale</em>
+            Zwangsbedingungen, also ohne Gleitreibung (Haftreibung beim Rollen ohne
+            Schlupf ist erlaubt, sie leistet keine Arbeit). Zwei Feinheiten sind wichtig: Die
             einzelnen Summanden $\vec{Z}_i \cdot \delta\vec{r}_i$ verschwinden im
             Allgemeinen <em>nicht</em> einzeln, nur ihre Summe. Und bei rheonomen
             Zwangsbedingungen ist nur die virtuelle, nicht aber die reale Arbeit der
@@ -427,7 +477,7 @@
             <li>
               <p>Die eingeprägten Kräfte fasst man zu
                 <em>generalisierten Kräften</em> zusammen,</p>
-              $$ \sum_i \vec{F}_i \cdot \delta\vec{r}_i = \sum_j Q_j\,\delta q_j, \qquad Q_j = \sum_i \vec{F}_i \cdot \frac{\partial\vec{r}_i}{\partial q_j} . $$
+              $$ \begin{gathered} \sum_i \vec{F}_i \cdot \delta\vec{r}_i = \sum_j Q_j\,\delta q_j, \\ Q_j = \sum_i \vec{F}_i \cdot \frac{\partial\vec{r}_i}{\partial q_j} . \end{gathered} $$
             </li>
             <li>
               <p>Für den Trägheitsterm braucht man zwei Hilfsgleichungen. Aus
@@ -439,7 +489,7 @@
             <li>
               <p>Mit der Produktregel und der kinetischen Energie
                 $T = \sum_i \tfrac{1}{2} m_i \dot{\vec{r}}_i^{\,2}$ wird daraus</p>
-              $$ \sum_i m_i \ddot{\vec{r}}_i \cdot \frac{\partial\vec{r}_i}{\partial q_j} = \frac{\mathrm{d}}{\mathrm{d}t}\left( \sum_i m_i \dot{\vec{r}}_i \cdot \frac{\partial\dot{\vec{r}}_i}{\partial\dot{q}_j} \right) - \sum_i m_i \dot{\vec{r}}_i \cdot \frac{\partial\dot{\vec{r}}_i}{\partial q_j} = \frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial T}{\partial\dot{q}_j} - \frac{\partial T}{\partial q_j} . $$
+              $$ \begin{aligned} &\sum_i m_i \ddot{\vec{r}}_i \cdot \frac{\partial\vec{r}_i}{\partial q_j} \\ &\quad = \frac{\mathrm{d}}{\mathrm{d}t}\left( \sum_i m_i \dot{\vec{r}}_i \cdot \frac{\partial\dot{\vec{r}}_i}{\partial\dot{q}_j} \right) - \sum_i m_i \dot{\vec{r}}_i \cdot \frac{\partial\dot{\vec{r}}_i}{\partial q_j} \\ &\quad = \frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial T}{\partial\dot{q}_j} - \frac{\partial T}{\partial q_j} . \end{aligned} $$
             </li>
             <li>
               <p>Die d'Alembert-Gleichung lautet damit
@@ -454,7 +504,7 @@
 
           <div class="merkkasten">
             <span class="titel">Lagrange-Gleichungen zweiter Art</span>
-            $$ L(q, \dot{q}, t) = T - V, \qquad \frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{q}_j} - \frac{\partial L}{\partial q_j} = 0, \quad j = 1, \dots, f . $$
+            $$ \begin{gathered} L(q, \dot{q}, t) = T - V, \qquad \frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{q}_j} - \frac{\partial L}{\partial q_j} = 0, \\ j = 1, \dots, f . \end{gathered} $$
             <p>Voraussetzungen: holonome Zwangsbedingungen und Kräfte, die sich aus
               einem (generalisierten) Potential ableiten lassen. Die Gleichungen
               haben in jedem Satz generalisierter Koordinaten dieselbe Form (sie sind
@@ -545,7 +595,7 @@
             $\dot{x}_2 = \dot{x}_1 + \ell\dot{\varphi}\cos\varphi$,
             $\dot{y}_2 = \ell\dot{\varphi}\sin\varphi$ und</p>
 
-          $$ L = \frac{m_1 + m_2}{2}\,\dot{x}_1^2 + m_2 \ell\,\dot{x}_1 \dot{\varphi}\cos\varphi + \frac{m_2}{2}\,\ell^2 \dot{\varphi}^2 + m_2 g \ell\cos\varphi . $$
+          $$ \begin{aligned} L &= \frac{m_1 + m_2}{2}\,\dot{x}_1^2 + m_2 \ell\,\dot{x}_1 \dot{\varphi}\cos\varphi + \frac{m_2}{2}\,\ell^2 \dot{\varphi}^2 \\ &\quad + m_2 g \ell\cos\varphi . \end{aligned} $$
 
           <p>Die beiden Lagrange-Gleichungen lauten</p>
 
@@ -578,7 +628,7 @@
 
           $$ \frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{q}_j} - \frac{\partial L}{\partial q_j} = \sum_{i=1}^k \lambda_i\,a_{ij}, \qquad j = 1, \dots, 3N . $$
 
-          <p>Zusammen mit den $k$ Zwangsbedingungen sind das $3N + k$ Gleichungen für
+          <p data-symbole='{"r": "Abstand vom Aufhängepunkt (Polarkoordinate)", "f": "Zwangsbedingung"}'>Zusammen mit den $k$ Zwangsbedingungen sind das $3N + k$ Gleichungen für
             $3N$ Koordinaten und $k$ Multiplikatoren. Die rechte Seite ist die
             generalisierte Zwangskraft. Beispiel ebenes Pendel in Polarkoordinaten
             $(r, \varphi)$ mit $f = r - \ell = 0$, also $a = (1, 0)$: Die
@@ -605,7 +655,7 @@
             Rändern null ist ($\eta(x_1) = \eta(x_2) = 0$). Die Variation
             $\delta y = \varepsilon\eta$ vertauscht mit der Ableitung. Notwendig ist</p>
 
-          $$ \left.\frac{\mathrm{d}I}{\mathrm{d}\varepsilon}\right|_{\varepsilon = 0} = \int_{x_1}^{x_2} \left( \frac{\partial F}{\partial y}\,\eta + \frac{\partial F}{\partial y'}\,\eta' \right) \mathrm{d}x = \int_{x_1}^{x_2} \left( \frac{\partial F}{\partial y} - \frac{\mathrm{d}}{\mathrm{d}x}\frac{\partial F}{\partial y'} \right) \eta\,\mathrm{d}x = 0 , $$
+          $$ \begin{aligned} \left.\frac{\mathrm{d}I}{\mathrm{d}\varepsilon}\right|_{\varepsilon = 0} &= \int_{x_1}^{x_2} \left( \frac{\partial F}{\partial y}\,\eta + \frac{\partial F}{\partial y'}\,\eta' \right) \mathrm{d}x \\ &= \int_{x_1}^{x_2} \left( \frac{\partial F}{\partial y} - \frac{\mathrm{d}}{\mathrm{d}x}\frac{\partial F}{\partial y'} \right) \eta\,\mathrm{d}x = 0 , \end{aligned} $$
 
           <p>wobei der Randterm der partiellen Integration wegen
             $\eta(x_1) = \eta(x_2) = 0$ wegfällt. Weil $\eta$ beliebig ist, muss nach
@@ -634,8 +684,8 @@
               <path class="kurve kupfer" d="M40 180Q180 -60 320 180"/>
               <circle class="punkt" cx="40" cy="180" r="4"/>
               <circle class="punkt" cx="320" cy="180" r="4"/>
-              <path class="achse" d="M236 79.2V52"/>
-              <text x="242" y="70" font-size="12">δq</text>
+              <path class="achse" d="M180 60V26.4"/>
+              <text x="174" y="47" font-size="12" text-anchor="end">δq</text>
               <text x="40" y="198" text-anchor="middle">t₁</text>
               <text x="320" y="198" text-anchor="middle">t₂</text>
               <text class="kupfer" x="172" y="112" font-size="12">echte Bahn</text>
@@ -656,7 +706,7 @@
 
           <div class="merkkasten">
             <span class="titel">Hamiltonsches Prinzip (Prinzip der stationären Wirkung)</span>
-            $$ S[q] = \int_{t_1}^{t_2} L(q, \dot{q}, t)\,\mathrm{d}t, \qquad \delta S = 0 \quad \text{bei festen } q(t_1),\ q(t_2) . $$
+            $$ \begin{gathered} S[q] = \int_{t_1}^{t_2} L(q, \dot{q}, t)\,\mathrm{d}t, \qquad \delta S = 0 \\ \text{bei festen } q(t_1),\ q(t_2) . \end{gathered} $$
             <p>Die Bewegung eines mechanischen Systems zwischen $t_1$ und $t_2$
               verläuft so, dass die Wirkung stationär ist. Daraus folgen die
               Lagrange-Gleichungen zweiter Art. Die Wirkung hat die Einheit
@@ -689,7 +739,7 @@
 
         <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
 
-          <div class="beispiel" data-symbole='{"S_1": "Seilkraft auf der Seite von Masse 1", "S_2": "Seilkraft auf der Seite von Masse 2", "m_1": "Masse des ersten Gewichts", "m_2": "Masse des zweiten Gewichts", "I": "Trägheitsmoment der Rolle"}'>
+          <div class="beispiel" data-symbole='{"S_1": "Seilkraft auf der Seite von Masse 1", "S_2": "Seilkraft auf der Seite von Masse 2", "m_1": "Masse des ersten Gewichts", "m_2": "Masse des zweiten Gewichts", "I": "Trägheitsmoment der Rolle", "r": "Radius der Rolle"}'>
             <h3>Beispiel 1: Fallmaschine mit schwerer Rolle</h3>
             <p><strong>Gegeben:</strong> Über eine Rolle (homogene Scheibe, Masse
               $M = 0{,}40\,\mathrm{kg}$, Radius $r$) läuft ein masseloses Seil ohne
@@ -704,22 +754,22 @@
               $\varphi = x/r$.</p>
 
             <p><strong>2. Lagrange-Funktion</strong> mit $I = \tfrac{1}{2} M r^2$:
-              $$ T = \tfrac{1}{2} m_1 \dot{x}^2 + \tfrac{1}{2} m_2 \dot{x}^2 + \tfrac{1}{2} I \frac{\dot{x}^2}{r^2} = \tfrac{1}{2}\left( m_1 + m_2 + \tfrac{1}{2} M \right) \dot{x}^2, \qquad V = -m_1 g x + m_2 g x $$
+              $$ \begin{gathered} \begin{aligned} T &= \tfrac{1}{2} m_1 \dot{x}^2 + \tfrac{1}{2} m_2 \dot{x}^2 + \tfrac{1}{2} I \frac{\dot{x}^2}{r^2} \\ &= \tfrac{1}{2}\left( m_1 + m_2 + \tfrac{1}{2} M \right) \dot{x}^2, \end{aligned} \\ V = -m_1 g x + m_2 g x \end{gathered} $$
               $$ L = \tfrac{1}{2}\left( m_1 + m_2 + \tfrac{1}{2} M \right) \dot{x}^2 + (m_1 - m_2)\,g x $$</p>
 
             <p><strong>3. Lagrange-Gleichung:</strong>
               $\partial L/\partial\dot{x} = (m_1 + m_2 + \tfrac{1}{2}M)\,\dot{x}$,
               $\partial L/\partial x = (m_1 - m_2)\,g$, also
-              $$ \ddot{x} = \frac{(m_1 - m_2)\,g}{m_1 + m_2 + \tfrac{1}{2} M} = \frac{0{,}20\,\mathrm{kg} \cdot 9{,}81\,\mathrm{m/s^2}}{1{,}20\,\mathrm{kg}} = 1{,}635\,\mathrm{m/s^2} . $$
+              $$ \begin{aligned} \ddot{x} &= \frac{(m_1 - m_2)\,g}{m_1 + m_2 + \tfrac{1}{2} M} = \frac{0{,}20\,\mathrm{kg} \cdot 9{,}81\,\mathrm{m/s^2}}{1{,}20\,\mathrm{kg}} \\ &= 1{,}635\,\mathrm{m/s^2} . \end{aligned} $$
               Einheitencheck: $\mathrm{kg} \cdot \mathrm{m/s^2} / \mathrm{kg} = \mathrm{m/s^2}$ ✓.
               Der Radius $r$ kürzt sich heraus.</p>
 
             <p><strong>4. Fallzeit:</strong>
-              $$ t = \sqrt{\frac{2 \cdot 1{,}00\,\mathrm{m}}{1{,}635\,\mathrm{m/s^2}}} = 1{,}11\,\mathrm{s}, \qquad v = \ddot{x}\,t = 1{,}81\,\mathrm{m/s} . $$</p>
+              $$ \begin{gathered} t = \sqrt{\frac{2 \cdot 1{,}00\,\mathrm{m}}{1{,}635\,\mathrm{m/s^2}}} = 1{,}11\,\mathrm{s}, \\ v = \ddot{x}\,t = 1{,}81\,\mathrm{m/s} . \end{gathered} $$</p>
 
             <p><strong>5. Seilkräfte</strong> (jetzt doch mit Newton für jede Masse
               einzeln, die Beschleunigung ist ja bekannt):
-              $$ S_1 = m_1 (g - \ddot{x}) = 0{,}60\,\mathrm{kg} \cdot 8{,}175\,\mathrm{m/s^2} = 4{,}91\,\mathrm{N}, \qquad S_2 = m_2 (g + \ddot{x}) = 0{,}40\,\mathrm{kg} \cdot 11{,}445\,\mathrm{m/s^2} = 4{,}58\,\mathrm{N} . $$</p>
+              $$ \begin{gathered} \begin{aligned} S_1 &= m_1 (g - \ddot{x}) = 0{,}60\,\mathrm{kg} \cdot 8{,}175\,\mathrm{m/s^2} \\ &= 4{,}91\,\mathrm{N}, \end{aligned} \\ \begin{aligned} S_2 &= m_2 (g + \ddot{x}) = 0{,}40\,\mathrm{kg} \cdot 11{,}445\,\mathrm{m/s^2} \\ &= 4{,}58\,\mathrm{N} . \end{aligned} \end{gathered} $$</p>
 
             <p><strong>Ergebnis und Plausibilität:</strong> Ohne Rolle wäre
               $\ddot{x} = 0{,}2\,g = 1{,}96\,\mathrm{m/s^2}$; die träge Rolle bremst
@@ -729,7 +779,7 @@
               Lagrange-Rechnung kamen die Seilkräfte gar nicht vor.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"T": "Schwingungsdauer"}'>
+          <div class="beispiel" data-symbole='{"T": "Schwingungsdauer", "ε": "kleine Abweichung von der Ruhelage θ*"}'>
             <h3>Beispiel 2: Wo bleibt die Perle auf dem drehenden Ring?</h3>
             <p><strong>Gegeben:</strong> Ein Drahtring mit $R = 0{,}25\,\mathrm{m}$
               dreht sich mit $n = 80\,\mathrm{U/min}$ um seinen senkrechten
@@ -756,7 +806,7 @@
               $\theta = 0$, $\theta = \pi$ und $\cos\theta^* = g/(\omega^2 R)$, falls
               $\omega^2 \gt g/R$. Zahlen:
               $\omega = 2\pi \cdot 80/(60\,\mathrm{s}) = 8{,}378\,\mathrm{s^{-1}}$,
-              $$ \cos\theta^* = \frac{9{,}81\,\mathrm{m/s^2}}{(8{,}378\,\mathrm{s^{-1}})^2 \cdot 0{,}25\,\mathrm{m}} = \frac{9{,}81}{17{,}55} = 0{,}559 \quad\Rightarrow\quad \theta^* = \pm 56{,}0° . $$
+              $$ \begin{gathered} \cos\theta^* = \frac{9{,}81\,\mathrm{m/s^2}}{(8{,}378\,\mathrm{s^{-1}})^2 \cdot 0{,}25\,\mathrm{m}} = \frac{9{,}81}{17{,}55} = 0{,}559 \\ \Rightarrow\quad \theta^* = \pm 56{,}0° . \end{gathered} $$
               Die kritische Winkelgeschwindigkeit ist
               $\omega_\text{k} = \sqrt{g/R} = 6{,}26\,\mathrm{s^{-1}}$, also
               $59{,}8\,\mathrm{U/min}$. Einheitencheck:
@@ -767,7 +817,7 @@
               $\theta = \theta^* + \varepsilon$ und Taylor-Entwicklung der rechten
               Seite ergibt sich
               $\ddot{\varepsilon} = -\left( \omega^2 - \frac{g^2}{R^2\omega^2} \right) \varepsilon = -\omega^2 \sin^2\theta^*\,\varepsilon$:
-              $$ \Omega = \omega\sin\theta^* = 8{,}378\,\mathrm{s^{-1}} \cdot 0{,}829 = 6{,}95\,\mathrm{s^{-1}}, \qquad T = \frac{2\pi}{\Omega} = 0{,}905\,\mathrm{s} . $$</p>
+              $$ \begin{gathered} \Omega = \omega\sin\theta^* = 8{,}378\,\mathrm{s^{-1}} \cdot 0{,}829 = 6{,}95\,\mathrm{s^{-1}}, \\ T = \frac{2\pi}{\Omega} = 0{,}905\,\mathrm{s} . \end{gathered} $$</p>
 
             <p><strong>Ergebnis und Plausibilität:</strong> Unterhalb von rund
               60 U/min bleibt der tiefste Punkt stabil ($\Omega^2 = g/R - \omega^2 \gt 0$),
@@ -794,17 +844,17 @@
               $z(T/2) = gT^2/8 = 4{,}91\,\mathrm{m}$.</p>
 
             <p><strong>2. Wirkung der echten Bahn:</strong>
-              $$ \int_0^T \tfrac{1}{2} m \dot{z}^2\,\mathrm{d}t = \frac{m g^2}{8} \int_0^T (T - 2t)^2\,\mathrm{d}t = \frac{m g^2 T^3}{24}, \qquad \int_0^T m g z\,\mathrm{d}t = \frac{m g^2}{2} \int_0^T t\,(T - t)\,\mathrm{d}t = \frac{m g^2 T^3}{12} $$
-              $$ S = \frac{m g^2 T^3}{24} - \frac{m g^2 T^3}{12} = -\frac{m g^2 T^3}{24} = -\frac{1{,}0\,\mathrm{kg} \cdot 96{,}24\,\mathrm{m^2/s^4} \cdot 8{,}0\,\mathrm{s^3}}{24} = -32{,}1\,\mathrm{J\,s} . $$
+              $$ \begin{gathered} \begin{aligned} \int_0^T \tfrac{1}{2} m \dot{z}^2\,\mathrm{d}t &= \frac{m g^2}{8} \int_0^T (T - 2t)^2\,\mathrm{d}t \\ &= \frac{m g^2 T^3}{24}, \end{aligned} \\ \int_0^T m g z\,\mathrm{d}t = \frac{m g^2}{2} \int_0^T t\,(T - t)\,\mathrm{d}t = \frac{m g^2 T^3}{12} \end{gathered} $$
+              $$ \begin{aligned} S &= \frac{m g^2 T^3}{24} - \frac{m g^2 T^3}{12} = -\frac{m g^2 T^3}{24} \\ &= -\frac{1{,}0\,\mathrm{kg} \cdot 96{,}24\,\mathrm{m^2/s^4} \cdot 8{,}0\,\mathrm{s^3}}{24} = -32{,}1\,\mathrm{J\,s} . \end{aligned} $$
               Einheitencheck: $\mathrm{kg\,m^2\,s^{-4}\,s^3} = \mathrm{kg\,m^2\,s^{-1}} = \mathrm{J\,s}$ ✓.</p>
 
             <p><strong>3. Probebahn:</strong> Mit $\eta = a\sin(\pi t/T)$ ist
-              $$ S[z + \eta] = S[z] + \underbrace{\int_0^T \left( m\dot{z}\dot{\eta} - m g \eta \right) \mathrm{d}t}_{=\,0} + \tfrac{1}{2} m \int_0^T \dot{\eta}^2\,\mathrm{d}t . $$
+              $$ \begin{aligned} S[z + \eta] &= S[z] + \underbrace{\int_0^T \left( m\dot{z}\dot{\eta} - m g \eta \right) \mathrm{d}t}_{=\,0} \\ &\quad + \tfrac{1}{2} m \int_0^T \dot{\eta}^2\,\mathrm{d}t . \end{aligned} $$
               Der mittlere Term verschwindet: Partielle Integration ergibt
               $-\int (m\ddot{z} + mg)\,\eta\,\mathrm{d}t = 0$, weil die echte Bahn die
               Bewegungsgleichung erfüllt und $\eta$ an den Rändern null ist. Der
               letzte Term ist
-              $$ \tfrac{1}{2} m\,\frac{\pi^2 a^2}{T^2} \int_0^T \cos^2\!\frac{\pi t}{T}\,\mathrm{d}t = \frac{m \pi^2 a^2}{4T} = \frac{1{,}0\,\mathrm{kg} \cdot 9{,}87 \cdot 1{,}0\,\mathrm{m^2}}{8{,}0\,\mathrm{s}} = 1{,}23\,\mathrm{J\,s} . $$</p>
+              $$ \begin{aligned} \tfrac{1}{2} m\,\frac{\pi^2 a^2}{T^2} \int_0^T \cos^2\!\frac{\pi t}{T}\,\mathrm{d}t &= \frac{m \pi^2 a^2}{4T} \\ &= \frac{1{,}0\,\mathrm{kg} \cdot 9{,}87 \cdot 1{,}0\,\mathrm{m^2}}{8{,}0\,\mathrm{s}} \\ &= 1{,}23\,\mathrm{J\,s} . \end{aligned} $$</p>
 
             <p><strong>Ergebnis und Plausibilität:</strong>
               $S_\text{echt} = -32{,}1\,\mathrm{J\,s}$,
@@ -822,7 +872,7 @@
             gesagt ist, gilt $g = 9{,}81\,\mathrm{m/s^2}$, und alle Bewegungen sind
             reibungsfrei.</p>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"r": "momentane Fadenlänge (Abstand vom Aufhängepunkt)"}'>
             <h3>Aufgabe 1: Freiheitsgrade zählen
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
@@ -836,6 +886,11 @@
               <li>Ein Pendel, dessen Fadenlänge von einem Motor mit konstanter
                 Geschwindigkeit $u$ verkürzt wird.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>(a) Hantel <span class="eingabe"><input data-wert="5" data-einheit="Freiheitsgrade"> <span class="einheit">Freiheitsgrade</span></span></label>
+              <label>(b) Doppelpendel <span class="eingabe"><input data-wert="2" data-einheit="Freiheitsgrade"> <span class="einheit">Freiheitsgrade</span></span></label>
+              <label>(c) Pendel mit Motor <span class="eingabe"><input data-wert="1" data-einheit="Freiheitsgrad"> <span class="einheit">Freiheitsgrad</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Zähle zuerst alle Koordinaten der Massenpunkte (drei je Punkt im Raum, zwei in der Ebene) und zieh für jede Zwangsbedingung eine ab. Für die Einteilung skleronom oder rheonom: Prüfe, ob die Zeit ausdrücklich in der Zwangsbedingung steht.</p>
@@ -854,7 +909,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"T": "Schwingungsdauer"}'>
+          <div class="aufgabe" data-symbole='{"T": "Schwingungsdauer", "k": "Federkonstante", "ω": "Kreisfrequenz der Schwingung"}'>
             <h3>Aufgabe 2: Federpendel mit Lagrange
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
@@ -863,6 +918,9 @@
               Auslenkung $z$ aus der Ruhelage ($z$-Achse nach oben) die
               Lagrange-Funktion auf, leite die Bewegungsgleichung her und berechne die
               Schwingungsdauer. Warum taucht $g$ am Ende nicht auf?</p>
+            <div class="ergebnis-check">
+              <label>Schwingungsdauer <span class="eingabe"><input data-wert="0.99346" data-einheit="s"> <span class="einheit">s</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Schreib die Dehnung der Feder als Dehnung in der Ruhelage minus $z$; die Lageenergie hat dann einen Feder- und einen Schwereanteil. Nutze am Ende, dass sich in der Ruhelage Federkraft und Gewicht aufheben.</p>
@@ -896,6 +954,10 @@
               <li>Berechne die Beschleunigungen $\ddot{s}$ und $\ddot{X}$.</li>
               <li>Welche Größe bleibt erhalten, und warum?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>(b) $\ddot{s}$ <span class="eingabe"><input data-wert="6.0369" data-einheit="m/s²"> <span class="einheit">m/s²</span></span></label>
+              <label>(b) $\ddot{X}$ (Betrag) <span class="eingabe"><input data-wert="1.307" data-einheit="m/s²"> <span class="einheit">m/s²</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Schreib die Koordinaten des Klotzes als Keilposition plus den Anteil entlang der Schräge, leite nach der Zeit ab und quadriere für die Bewegungsenergie. Die Lageenergie hängt nur von $s$ ab. Für (c): Kommt $X$ selbst in $L$ vor oder nur $\dot X$?</p>
@@ -904,11 +966,11 @@
               <summary>Lösung anzeigen</summary>
               <p><strong>(a)</strong> Die Schräge falle nach rechts ab. Klotz:
                 $x = X + s\cos\alpha$, $y = -s\sin\alpha$ ($y$-Achse nach oben).
-                $$ L = \tfrac{1}{2} M \dot{X}^2 + \tfrac{1}{2} m \left[ (\dot{X} + \dot{s}\cos\alpha)^2 + \dot{s}^2 \sin^2\alpha \right] + m g s\sin\alpha $$</p>
+                $$ \begin{aligned} L &= \tfrac{1}{2} M \dot{X}^2 + \tfrac{1}{2} m \left[ (\dot{X} + \dot{s}\cos\alpha)^2 + \dot{s}^2 \sin^2\alpha \right] \\ &\quad + m g s\sin\alpha \end{aligned} $$</p>
               <p><strong>(b)</strong> Gleichungen:
-                $$ X: \ (M + m)\ddot{X} + m\cos\alpha\,\ddot{s} = 0, \qquad s: \ \ddot{X}\cos\alpha + \ddot{s} = g\sin\alpha . $$
+                $$ \begin{gathered} X: \ (M + m)\ddot{X} + m\cos\alpha\,\ddot{s} = 0, \\ s: \ \ddot{X}\cos\alpha + \ddot{s} = g\sin\alpha . \end{gathered} $$
                 Einsetzen von $\ddot{X} = -m\cos\alpha\,\ddot{s}/(M + m)$:
-                $$ \ddot{s} = \frac{(M + m)\,g\sin\alpha}{M + m\sin^2\alpha} = \frac{4{,}0 \cdot 9{,}81 \cdot 0{,}5}{3{,}0 + 0{,}25}\,\mathrm{m/s^2} = 6{,}04\,\mathrm{m/s^2}, $$
+                $$ \begin{aligned} \ddot{s} &= \frac{(M + m)\,g\sin\alpha}{M + m\sin^2\alpha} = \frac{4{,}0 \cdot 9{,}81 \cdot 0{,}5}{3{,}0 + 0{,}25}\,\mathrm{m/s^2} \\ &= 6{,}04\,\mathrm{m/s^2}, \end{aligned} $$
                 $$ \ddot{X} = -\frac{1{,}0 \cdot 0{,}866 \cdot 6{,}04}{4{,}0}\,\mathrm{m/s^2} = -1{,}31\,\mathrm{m/s^2} . $$
                 Der Keil weicht nach links aus. Kontrolle: Für $M \to \infty$ folgt
                 $\ddot{s} = g\sin\alpha = 4{,}91\,\mathrm{m/s^2}$; hier ist der Klotz
@@ -937,10 +999,10 @@
               <summary>Lösung anzeigen</summary>
               <p>Kugel: $x = x_\text{A} + \ell\sin\varphi$,
                 $y = -\ell\cos\varphi$. Mit $\dot{x}_\text{A} = -A\Omega\sin\Omega t$:
-                $$ L = \tfrac{1}{2} m \left( \dot{x}_\text{A}^2 + 2\dot{x}_\text{A}\ell\dot{\varphi}\cos\varphi + \ell^2\dot{\varphi}^2 \right) + m g \ell\cos\varphi . $$
+                $$ \begin{aligned} L &= \tfrac{1}{2} m \left( \dot{x}_\text{A}^2 + 2\dot{x}_\text{A}\ell\dot{\varphi}\cos\varphi + \ell^2\dot{\varphi}^2 \right) \\ &\quad + m g \ell\cos\varphi . \end{aligned} $$
                 Der Term $\tfrac{1}{2} m\dot{x}_\text{A}^2$ hängt nur von $t$ ab und
                 fällt aus der Gleichung heraus. Es folgt
-                $$ m\ell^2\ddot{\varphi} + m\ell\ddot{x}_\text{A}\cos\varphi + m g \ell\sin\varphi = 0 \quad\Rightarrow\quad \ell\ddot{\varphi} + g\sin\varphi = A\Omega^2 \cos(\Omega t)\cos\varphi . $$
+                $$ \begin{gathered} m\ell^2\ddot{\varphi} + m\ell\ddot{x}_\text{A}\cos\varphi + m g \ell\sin\varphi = 0 \\ \Rightarrow\quad \ell\ddot{\varphi} + g\sin\varphi = A\Omega^2 \cos(\Omega t)\cos\varphi . \end{gathered} $$
                 Die rechte Seite ist eine periodische Antriebskraft: Im
                 mitbeschleunigten System der Aufhängung wirkt die Trägheitskraft
                 $-m\ddot{x}_\text{A}$. Für kleine Winkel ist das ein angetriebener
@@ -950,7 +1012,7 @@
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"ϕ": "Parameter der Zykloide (Drehwinkel des rollenden Rades)", "a": "Konstante (Radius des rollenden Rades)", "s": "Bogenlänge entlang des Drahts"}'>
             <h3>Aufgabe 5: Schnellste Rutsche (Brachistochrone)
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -983,7 +1045,7 @@
                 Erhaltungssätze</a>.) Mit
                 $F = \sqrt{(1 + y'^2)/(2gy)}$ und
                 $\partial F/\partial y' = y'/\sqrt{2gy(1 + y'^2)}$:
-                $$ F - y'\frac{\partial F}{\partial y'} = \frac{1 + y'^2 - y'^2}{\sqrt{2gy(1 + y'^2)}} = \frac{1}{\sqrt{2gy(1 + y'^2)}} = \text{konst.} $$
+                $$ \begin{aligned} F - y'\frac{\partial F}{\partial y'} &= \frac{1 + y'^2 - y'^2}{\sqrt{2gy(1 + y'^2)}} = \frac{1}{\sqrt{2gy(1 + y'^2)}} \\ &= \text{konst.} \end{aligned} $$
                 also $y\,(1 + y'^2) = \text{konst.} =: 2a$.</p>
               <p><strong>(c)</strong>
                 $y' = \frac{\mathrm{d}y/\mathrm{d}\phi}{\mathrm{d}x/\mathrm{d}\phi} = \frac{\sin\phi}{1 - \cos\phi}$,
@@ -1001,7 +1063,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"R": "Radius der Halbkugel"}'>
+          <div class="aufgabe" data-symbole='{"R": "Radius der Halbkugel", "θ": "Winkel vom höchsten Punkt aus", "r": "Abstand vom Mittelpunkt der Halbkugel", "f": "Zwangsbedingung"}'>
             <h3>Aufgabe 6: Wann hebt der Schlitten vom Iglu ab?
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -1016,6 +1078,10 @@
               <li>Bei welchem Winkel und in welcher Höhe verliert der Schlitten den
                 Kontakt?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>(c) Winkel <span class="eingabe"><input data-wert="48.19" data-einheit="°"> <span class="einheit">°</span></span></label>
+              <label>(c) Höhe <span class="eingabe"><input data-wert="0.66667"> <span class="einheit">· $R$</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Bei Lagrange erster Art behältst du $r$ und $\theta$ als Koordinaten und hängst die Zwangsbedingung mit $\lambda$ an die Gleichung für $r$. Für (b): $\dot\theta^2$ liefert dir der Energiesatz ab dem höchsten Punkt. Für (c): Eine Unterlage kann nur drücken, nicht ziehen.</p>
@@ -1025,7 +1091,7 @@
               <p><strong>(a)</strong> Mit Höhe $r\cos\theta$:
                 $L = \tfrac{1}{2} m (\dot{r}^2 + r^2\dot{\theta}^2) - m g r\cos\theta$,
                 Zwangsbedingung $f = r - R$, also $a_r = 1$, $a_\theta = 0$:
-                $$ r: \ m\ddot{r} - m r\dot{\theta}^2 + m g\cos\theta = \lambda, \qquad \theta: \ \frac{\mathrm{d}}{\mathrm{d}t}(m r^2\dot{\theta}) - m g r\sin\theta = 0 . $$</p>
+                $$ \begin{gathered} r: \ m\ddot{r} - m r\dot{\theta}^2 + m g\cos\theta = \lambda, \\ \theta: \ \frac{\mathrm{d}}{\mathrm{d}t}(m r^2\dot{\theta}) - m g r\sin\theta = 0 . \end{gathered} $$</p>
               <p><strong>(b)</strong> Mit $r = R$: $\lambda = m g\cos\theta - m R\dot{\theta}^2$.
                 Energiesatz ab dem höchsten Punkt:
                 $\tfrac{1}{2} m R^2\dot{\theta}^2 = m g R(1 - \cos\theta)$, also

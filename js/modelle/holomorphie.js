@@ -71,6 +71,7 @@
       zeichnen();
       return true;
     }
+    flaeche.svg.classList.add("neu-beim-ziehen");   // Finger auf dem Griff: siehe zeichenflaeche() in interaktiv.js
     flaeche.svg.addEventListener("pointerdown", function (e) {
       if (ausEreignis(e) === true) {
         zieht = true;
@@ -186,9 +187,9 @@
         } else {
           var grad = Math.atan2(d[1], d[0]) * 180 / Math.PI;
           werte.dreh.textContent = "× " + zahl(betrag, 2) + ", " + zahl(grad, 0) + "°";
-          if (z.k === 0) st = "Das F wird um " + zahl(grad, 0) + "° gedreht und um den Faktor " + zahl(betrag, 2) + " gestreckt, aber nicht verzerrt. Die Gitterlinien werden zu Parabeln, die sich weiter rechtwinklig kreuzen. Ziehe den Punkt in die Ecke bei 0.";
+          if (z.k === 0) st = "Das F wird um " + zahl(grad, 0) + "° gedreht und um den Faktor " + zahl(betrag, 2) + " gestreckt" + (betrag < 1 ? ". Exakt gilt das nur für ein winziges F, so nah an 0 wird dieses hier sichtbar verzerrt." : ", aber kaum verzerrt.") + " Die Gitterlinien werden zu Parabeln, die sich weiter rechtwinklig kreuzen. Ziehe den Punkt in die Ecke bei 0.";
           else if (z.k === 1) st = "eᶻ streckt um eˣ = " + zahl(betrag, 2) + " und dreht um y (hier " + zahl(grad, 0) + "°). Waagrechte Linien werden zu Strahlen, senkrechte zu Kreisbögen; beide Scharen kreuzen sich rechtwinklig.";
-          else st = "1/z macht aus Geraden Kreisbögen durch den Nullpunkt. Das F wird um den Faktor 1/|z₀|² = " + zahl(betrag, 2) + " gestreckt und um " + zahl(grad, 0) + "° gedreht; es bleibt lesbar, nicht gespiegelt.";
+          else st = "1/z macht aus Geraden, die nicht durch 0 gehen, Bögen von Kreisen durch den Nullpunkt. Das F wird um den Faktor 1/|z₀|² = " + zahl(betrag, 2) + " gestreckt und um " + zahl(grad, 0) + "° gedreht; es bleibt lesbar, nicht gespiegelt.";
         }
       }
       teil.status.textContent = st;

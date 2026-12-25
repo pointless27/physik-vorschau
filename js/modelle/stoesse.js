@@ -49,7 +49,7 @@
     function zeichneBuehne() {
       var f = flaeche, p = zustand(z.f * dauer());
       f.leeren();
-      var bahn = bahnMitTeilung(f, -0.1, BAHN + 0.2, 14, 10, 26), X = bahn.X, yS = bahn.y;
+      var bahn = bahnMitTeilung(f, -0.1, BAHN + 0.1, 14, 10, 26), X = bahn.X, yS = bahn.y;
       [[p.x1, z.m1, p.u1, "1"], [p.x2, z.m2, p.u2, "2"]].forEach(function (g, i) {
         var hoehe = 14 + 10 * g[1];
         s("rect", { "class": "wagen", x: X(g[0] - W / 2), y: yS - hoehe, width: X(W) - X(0), height: hoehe, rx: 2 }, f.svg);
@@ -130,6 +130,10 @@
         (z.e === 1 ? "Beim elastischen Stoß bleibt auch die Bewegungsenergie vollständig erhalten."
           : z.e === 0 ? "Beim vollständig inelastischen Stoß bleiben die Gleiter aneinander hängen, und der größtmögliche Teil der Energie wird zu Wärme."
             : "Ein Teil der Bewegungsenergie wird beim Stoß zu Wärme und Verformung (graue Säule rechts).");
+      var ort = X2 + z.v2 * stossZeit();               // Gleiter 2 beim Stoß, Gleiter 1 liegt W links davon
+      if (ort - W < 0 || ort > BAHN) {
+        teil.status.textContent += " Der Stoß passiert hier erst außerhalb der gezeigten Bahn. Wähle einen größeren Tempounterschied, dann siehst du ihn.";
+      }
     }
     zeichne();
   }
@@ -173,9 +177,9 @@
       }
       s("line", { "class": "hilfslinie", x1: X(START), y1: Y(st.yc), x2: X(Math.min(p1[0], st.xc)), y2: Y(st.yc) }, f.svg);
       /* Stoßnormale zum Zeitpunkt der Berührung */
-      s("line", { "class": "gitter", x1: X(-st.n[0] * 3), y1: Y(-st.n[1] * 3), x2: X(st.n[0] * 5), y2: Y(st.n[1] * 5) }, f.svg);
+      s("line", { "class": "kurve duenn", x1: X(-st.n[0] * 3), y1: Y(-st.n[1] * 3), x2: X(st.n[0] * 5), y2: Y(st.n[1] * 5) }, f.svg);
       s("circle", { "class": "ball", cx: X(p1[0]), cy: Y(p1[1]), r: R * S }, f.svg);
-      s("circle", { "class": "ball blau", cx: X(p2[0]), cy: Y(p2[1]), r: R * S * Math.min(1.6, Math.max(0.7, Math.cbrt(z.verh))) }, f.svg);
+      s("circle", { "class": "ball blau", cx: X(p2[0]), cy: Y(p2[1]), r: R * S }, f.svg);
       txt(f.svg, X(p1[0]), Y(p1[1]) + 4, "1", "klein auf-ball", "middle");
       txt(f.svg, X(p2[0]), Y(p2[1]) + 4, "2", "klein auf-ball", "middle");
     }

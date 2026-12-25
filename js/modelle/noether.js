@@ -29,12 +29,13 @@
      Die Energie ist immer erhalten (V hängt nicht von der Zeit ab).
      ======================================================================= */
   function symmetrielabor(fig) {
-    var OM = 2 * Math.PI / 5, V0 = 0.25, X0 = -0.5, Y0 = 0.35, DAUER = 5, XW = 1.6, YW = 1;
+    var OM = 2 * Math.PI / 5, Y0 = 0.35, DAUER = 5, XW = 1.6, YW = 1;
+    /* Startort x0 und Tempo v0 so, dass der Puck in jeder Richtung 5 s im Bild bleibt */
     var LAND = [
-      { name: "Ebene", wx: 0, wy: 0 },
-      { name: "Rinne", wx: 0, wy: OM },
-      { name: "Runde Mulde", wx: OM, wy: OM },
-      { name: "Ovale Mulde", wx: OM, wy: 2 * OM }
+      { name: "Ebene", wx: 0, wy: 0, x0: -0.5, v0: 0.12 },
+      { name: "Rinne", wx: 0, wy: OM, x0: -0.25, v0: 0.25 },
+      { name: "Runde Mulde", wx: OM, wy: OM, x0: -0.5, v0: 0.25 },
+      { name: "Ovale Mulde", wx: OM, wy: 2 * OM, x0: -0.5, v0: 0.25 }
     ];
     var z = { land: 1, alpha: 30, f: 0 };
     var teil = geruest(fig);
@@ -54,7 +55,7 @@
     }
     function zustand(t) {
       var la = LAND[z.land], a = z.alpha * Math.PI / 180;
-      var X = achse(X0, V0 * Math.cos(a), la.wx, t), Y = achse(Y0, V0 * Math.sin(a), la.wy, t);
+      var X = achse(la.x0, la.v0 * Math.cos(a), la.wx, t), Y = achse(Y0, la.v0 * Math.sin(a), la.wy, t);
       return { x: X[0], vx: X[1], y: Y[0], vy: Y[1] };
     }
     function px(t) { return zustand(t).vx; }
@@ -101,7 +102,8 @@
       /* Kraft (kupfer) und Impuls (blau) */
       var fx = -la.wx * la.wx * qj.x, fy = -la.wy * la.wy * qj.y;
       pfeil(bild, X(qj.x), Y(qj.y), X(qj.x + fx * 0.25), Y(qj.y + fy * 0.25), "kupfer");
-      pfeil(bild, X(qj.x), Y(qj.y), X(qj.x + qj.vx * 0.7), Y(qj.y + qj.vy * 0.7), "blau");
+      var kv = 0.175 / la.v0;                          // Impulspfeil startet in jeder Landschaft gleich lang
+      pfeil(bild, X(qj.x), Y(qj.y), X(qj.x + qj.vx * kv), Y(qj.y + qj.vy * kv), "blau");
       s("circle", { "class": "ball", cx: X(qj.x), cy: Y(qj.y), r: 7 }, bild);
       txt(f.svg, X(-XW) + 6, Y(-YW) - 7, "Impuls", "blau klein halo");
       txt(f.svg, X(-XW) + 58, Y(-YW) - 7, "Kraft", "kupfer klein halo");

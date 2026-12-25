@@ -271,12 +271,23 @@
       werte.nk.textContent = zahl(nk, 1) + " U/min";
       werte.gg.textContent = ts > 0 ? "± " + zahl(ts * 180 / Math.PI, 0) + "°" : "ganz unten (0°)";
       werte.T.textContent = O2 > 1e-3 ? zahl(2 * Math.PI / Math.sqrt(O2), 2) + " s" : "sehr lang";
-      teil.status.textContent = ts === 0
-        ? "Unterhalb von " + zahl(nk, 0) + " U/min ist der tiefste Punkt die Ruhelage: Die Perle pendelt um den Boden " +
+      var grad = zahl(ts * 180 / Math.PI, 0) + "°", oberhalb = "Oberhalb von " + zahl(nk, 1) + " U/min wird der Boden zum Buckel: ";
+      /* Energie reicht nicht über den Buckel, solange U(θ0) ≤ U(0), also 1 + cos θ0 ≥ 2g/(ω²R) */
+      var einseitig = 1 + Math.cos(z.th0 * Math.PI / 180) >= 2 * G / (w * w * R);
+      teil.status.textContent = ts === 0 && z.th0 === 0
+        ? "Unterhalb von " + zahl(nk, 1) + " U/min ist der tiefste Punkt die Ruhelage: Genau dort bleibt die Perle liegen, " +
+          "und zwar stabil. Nach einem kleinen Stoß würde sie um den Boden pendeln."
+        : ts === 0
+        ? "Unterhalb von " + zahl(nk, 1) + " U/min ist der tiefste Punkt die Ruhelage: Die Perle pendelt um den Boden " +
           "des Rings. Je näher an der kritischen Drehzahl, desto träger."
-        : "Oberhalb von " + zahl(nk, 0) + " U/min wird der Boden zum Buckel: Die Perle wandert hinauf und pendelt um eine " +
-          "neue Ruhelage bei " + zahl(ts * 180 / Math.PI, 0) + "°. Je schneller der Ring, desto höher. Die Mitte (90°) " +
-          "erreicht sie aber nie.";
+        : z.th0 === 0
+        ? oberhalb + "Genau dort bleibt die Perle zwar liegen, aber nur labil. Der kleinste Stoß lässt sie zu einer Seite " +
+          "wegrutschen. Die neuen Ruhelagen liegen bei ± " + grad + "."
+        : einseitig
+        ? oberhalb + "Die Perle pendelt jetzt um eine neue, höher gelegene Ruhelage bei " + grad + ". Je schneller der Ring, " +
+          "desto höher liegt sie. 90° (die Höhe des Mittelpunkts) erreicht diese Ruhelage aber nie."
+        : oberhalb + "Die neuen Ruhelagen liegen bei ± " + grad + ". Die Perle startet hier aber so hoch, dass ihre Energie " +
+          "reicht, um über den Buckel hinweg auf die andere Seite zu schwingen.";
     }
     rechne();
     zeichne();

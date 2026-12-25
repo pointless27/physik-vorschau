@@ -65,13 +65,14 @@
   }
 
   function planckkurve(fig) {
+    var einfach = fig.hasAttribute("data-einfach");   // Fassung für „Verstehen“: Alltagsnamen, weniger Knöpfe
     var STRAHLER = [
       { T: 2.725, name: "2,7 K", wer: "Kosmischer Hintergrund (2,7 K)" },
       { T: 300, name: "300 K", wer: "Zimmer, Mensch (300 K)" },
       { T: 800, name: "800 K", wer: "Herdplatte, dunkelrot (800 K)" },
       { T: 2800, name: "2800 K", wer: "Glühlampe (2800 K)" },
       { T: 5800, name: "5800 K", wer: "Sonnenoberfläche (5800 K)" },
-      { T: 10000, name: "10 000 K", wer: "heißer Stern wie Sirius (10 000 K)" }
+      { T: 10000, name: "10 000 K", wer: "Heißer Stern wie Sirius (10 000 K)" }
     ];
     var VERGLEICH = ["nur Planck", "mit Rayleigh-Jeans", "mit Wien"];
     var ANSICHT = ["angepasst", "alle (logarithmisch)"];
@@ -83,13 +84,15 @@
       function (b) { return Math.round(begrenze(b * 0.55, 230, 340)); }, zeichne);
 
     var knT = auswahl(teil.bedienung, "Strahler", "Temperatur des Strahlers",
-      STRAHLER.map(function (q) { return q.name; }), function (i) { z.t = i; zeichne(); });
-    var knV = auswahl(teil.bedienung, "Vergleich", "klassische Näherung einblenden",
+      STRAHLER.map(function (q, i) {
+        return einfach ? ["Weltall", "Mensch", "Herdplatte", "Glühlampe", "Sonne", "Sirius"][i] : q.name;
+      }), function (i) { z.t = i; zeichne(); });
+    var knV = einfach ? [] : auswahl(teil.bedienung, "Vergleich", "klassische Näherung einblenden",
       VERGLEICH, function (i) { z.v = i; zeichne(); });
-    var knA = auswahl(teil.bedienung, "Ansicht", "Achsen",
+    var knA = einfach ? [] : auswahl(teil.bedienung, "Ansicht", "Achsen",
       ANSICHT, function (i) { z.a = i; zeichne(); });
     var werte = werteLeiste(teil.bedienung, [
-      ["lmax", "Maximum bei λ"], ["aus", "Abstrahlung σT⁴"], ["sicht", "davon sichtbar"]
+      ["lmax", "Maximum bei λ"], ["aus", einfach ? "Abstrahlung" : "Abstrahlung σT⁴"], ["sicht", "davon sichtbar"]
     ]);
 
     function zeichne() {

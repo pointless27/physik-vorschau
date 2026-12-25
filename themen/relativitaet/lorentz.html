@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Relativitätsprinzip und Lorentz-Transformation">
+  <meta property="og:description" content="Warum Galilei-Transformation und konstante Lichtgeschwindigkeit nicht zusammenpassen: Michelson-Morley-Experiment, Einsteins Postulate, Herleitung der Lorentz-Transformation, Rapidität und Relativität der Gleichzeitigkeit.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Relativitätsprinzip und Lorentz-Transformation</title>
   <meta name="description" content="Warum Galilei-Transformation und konstante Lichtgeschwindigkeit nicht zusammenpassen: Michelson-Morley-Experiment, Einsteins Postulate, Herleitung der Lorentz-Transformation, Rapidität und Relativität der Gleichzeitigkeit.">
@@ -21,14 +28,16 @@
   <script type="application/json" id="symbole">
   {
       "v": "Relativgeschwindigkeit der beiden Systeme",
+      "v_Ball": "Geschwindigkeit des Balls (ohne Strich vom Bahnsteig aus, mit Strich im Zug gemessen)",
+      "v_Zug": "Geschwindigkeit des Zuges gegenüber dem Bahnsteig",
       "c": "Lichtgeschwindigkeit im Vakuum",
       "β": "Geschwindigkeit in Einheiten von c, β = v/c",
       "γ": "Lorentzfaktor 1/√(1 − β²)",
       "χ": "Rapidität, tanh χ = β",
-      "x": "Ortskoordinate in Bewegungsrichtung im System Σ",
+      "x": "Ortskoordinate in Bewegungsrichtung (x in Σ, x′ in Σ′); mit Pfeil: Ortsvektor; mit hochgestelltem Index: Komponente des Vierervektors (ct, x, y, z)",
       "y": "Ortskoordinate quer zur Bewegung",
-      "z": "dritte Ortskoordinate (bzw. Bewegungsrichtung im Michelson-Morley-Abschnitt)",
-      "t": "Zeit im System Σ",
+      "z": "zweite Ortskoordinate quer zur Bewegung",
+      "t": "Zeit (t im System Σ, t′ im bewegten System Σ′)",
       "L": "Matrix der Lorentz-Transformation",
       "g": "Metrik des Minkowski-Raums, g = diag(1, −1, −1, −1)",
       "s": "Intervall (Längenquadrat s² = c²t² − x²−y²−z²) bzw. Weg",
@@ -43,7 +52,10 @@
       "λ": "Wellenlänge des Lichts",
       "r": "Ortsvektor (im Michelson-Morley-Abschnitt: Verschiebung des Interferenzmusters in Streifenbreiten)",
       "S": "Änderung des Gangunterschieds beim Drehen um 90°",
-      "m": "Masse des Teilchens bzw. ganze Zahl",
+      "S_0": "halbdurchlässiger Spiegel (Strahlteiler)",
+      "S_1": "Spiegel am Ende des Längsarms",
+      "S_2": "Spiegel am Ende des Querarms",
+      "m": "Masse des Teilchens",
       "E": "Ereignis",
       "P": "Ereignis im Minkowski-Diagramm",
       "t_1": "Zeitpunkt des ersten Ereignisses",
@@ -63,7 +75,14 @@
       "e": "Eulersche Zahl",
       "e_r": "Einheitsvektor in radialer Richtung",
       "l": "Armlänge des Interferometers",
-      "φ": "Neigungswinkel der gekippten Achsen im Minkowski-Diagramm"
+      "φ": "Neigungswinkel der gekippten Achsen im Minkowski-Diagramm",
+      "r′": "Ortsvektor im bewegten System Σ′",
+      "y′": "Ortskoordinate quer zur Bewegung, im bewegten System Σ′",
+      "z′": "zweite Ortskoordinate quer zur Bewegung, im bewegten System Σ′",
+      "δ′": "Gangunterschied nach der Drehung um 90°",
+      "t′_1": "Zeitpunkt des ersten Ereignisses im bewegten System Σ′",
+      "t′_2": "Zeitpunkt des zweiten Ereignisses im bewegten System Σ′",
+      "s′": "Intervall, berechnet im bewegten System Σ′"
   }
   </script>
 </head>
@@ -71,6 +90,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="a" d="M60 112L205 112M199 115.6L205 112L199 108.4"/><path class="a" d="M60 112L60 10M63.6 16L60 10L56.4 16"/><path class="l d" d="M60 112L158 14"/><path class="a k" d="M60 112L192 72M187.3 77.2L192 72L185.2 70.3"/><path class="a k" d="M60 112L93 16M94.5 22.8L93 16L87.6 20.5"/><text class="ft" x="212" y="108" font-size="15">x</text><text class="ft" x="46" y="20" font-size="15">ct</text><text class="fa" x="203" y="72" font-size="15">x′</text><text class="fa" x="110" y="20" font-size="15">ct′</text></svg>
         <h1><span class="betont">Relativitätsprinzip</span> und Lorentz-Transformation</h1>
         <p class="untertitel">Warum das Licht die einfache Rechnung mit Geschwindigkeiten durchkreuzt und was an ihre Stelle tritt.</p>
       </header>
@@ -78,6 +98,24 @@
       <div class="tabs">
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Eine Rakete fliegt mit 90 Prozent der
+              Lichtgeschwindigkeit von der Erde weg. Nach vorn schießt sie
+              eine Sonde ab, wieder mit 90 Prozent, gemessen von der Rakete.
+              Wie schnell ist die Sonde von der Erde aus gesehen?</p>
+            <div class="wahl">
+              <button>1,8-fache Lichtgeschwindigkeit</button>
+              <button>Genau Lichtgeschwindigkeit</button>
+              <button data-richtig>99,4 Prozent der Lichtgeschwindigkeit</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Sie
+              erreicht 99,4 Prozent und bleibt damit langsamer als das
+              Licht. Bei solchen Geschwindigkeiten darfst du nicht mehr
+              einfach addieren. Wie es stattdessen geht, zeigt diese
+              Seite.</p>
+          </div>
 
           <p>Du sitzt in einem Zug, der mit $10\,\mathrm{m/s}$ fährt, und wirfst einen Ball mit $30\,\mathrm{m/s}$ nach vorn.
             Wer am Bahnsteig steht, sieht den Ball mit $40\,\mathrm{m/s}$ vorbeifliegen. Geschwindigkeiten
@@ -91,19 +129,29 @@
               nur mit $c$.</figcaption>
           </figure>
 
+          <h2>Wo versagt die einfache Rechnung?</h2>
+
           <p>Bei Licht geht diese Rechnung nicht auf. Im 19. Jahrhundert glaubte man, Licht sei eine Welle in einem
-            unsichtbaren Stoff, dem Äther, der das ganze Weltall füllt. Dann müsste das Licht in Richtung der
+            unsichtbaren Stoff, dem Äther, der das ganze Weltall füllt.</p>
+
+          <p>Dann müsste das Licht in Richtung der
             Erdbewegung etwas anders laufen als quer dazu, denn die Erde rast mit rund $30\,\mathrm{km/s}$ um die Sonne.
             1887 baten Michelson und Morley das Licht, genau das zu zeigen. Sie schickten zwei Lichtstrahlen auf
-            zwei senkrechte Wege und verglichen sie. Der Unterschied war nicht zu finden. Das Licht war in
+            zwei senkrechte Wege und verglichen sie.</p>
+
+          <p>Der Unterschied war nicht zu finden. Das Licht war in
             alle Richtungen gleich schnell.</p>
 
           <p>Einstein hat daraus 1905 eine Konsequenz gezogen, die zwei einfache Sätze umfasst. Erstens: Die
             Naturgesetze sind in allen Systemen, die sich gleichförmig und geradlinig gegeneinander bewegen,
-            dieselben (<strong>Relativitätsprinzip</strong>). Zweitens: Das Licht hat in allen diesen Systemen
+            dieselben (<strong>Relativitätsprinzip</strong>).</p>
+
+          <p>Zweitens: Das Licht hat in allen diesen Systemen
             dieselbe Geschwindigkeit $c$, egal wie schnell die Lichtquelle oder der Beobachter sich bewegt.
             Der zweite Satz verträgt sich nicht mit dem Addieren von Geschwindigkeiten. Eine der beiden Seiten
             muss nachgeben, und das ist unsere Vorstellung von Raum und Zeit.</p>
+
+          <h2>Ist gleichzeitig immer gleichzeitig?</h2>
 
           <div class="alltag">
             <span class="titel">Ein Blitz in der Wagenmitte</span>
@@ -117,9 +165,13 @@
           <p>Dasselbe kannst du mit einer Rakete, die an einer Raumstation vorbeifliegt, im Reiter Vertiefung
             <a href="#rakete">selbst ausprobieren</a> und dabei zwischen beiden Sichten hin- und herschalten.</p>
 
+          <h2>Was tritt an die Stelle der alten Regel?</h2>
+
           <p>Wer von einem System ins andere wechselt, muss deshalb Ort und Zeit gemeinsam umrechnen. Die Regel dafür
             heißt <strong>Lorentz-Transformation</strong>. Ein Zahlenwert, der <strong>Lorentzfaktor</strong> $\gamma$,
-            sagt, wie stark sie vom Alltag abweicht. Bei $100\,\mathrm{km/h}$ liegt $\gamma$ nur um vier
+            sagt, wie stark sie vom Alltag abweicht.</p>
+
+          <p>Bei $100\,\mathrm{km/h}$ liegt $\gamma$ nur um vier
             Billiardstel über $1$; für die Erdbahn um fünf Milliardstel. Erst bei $60\,\%$ der Lichtgeschwindigkeit
             wird es mit $\gamma = 1{,}25$ deutlich, bei $99\,\%$ ist $\gamma \approx 7$. Das alte Rechnen mit
             Geschwindigkeiten bleibt für langsame Bewegungen als Näherung bestehen.</p>
@@ -136,6 +188,8 @@
             </div>
           </div>
 
+          <p class="modell-hinweis">Lass eine Rakete an einer Raumstation vorbeifliegen und sieh zu, wie sich „gleichzeitig“ verschiebt: <a href="#modell-minkowski">zum Modell in der Vertiefung</a>.</p>
+
           <div class="merkkasten">
             <span class="titel">Das Wichtigste in Kürze</span>
             <p>Licht hat in jedem gleichförmig bewegten System dieselbe Geschwindigkeit. Dann können Raum und Zeit
@@ -146,26 +200,40 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Zwei Blitze schlagen an verschiedenen Orten für dich gleichzeitig ein. Sind sie für jeden Beobachter gleichzeitig?</summary>
-              <p>Nein. Für einen Beobachter, der sich längs der Verbindungslinie bewegt, schlägt einer der beiden früher ein. Weil das Licht für alle gleich schnell ist, kommen die Signale bei ihm anders an, und er schließt zu Recht auf eine andere Reihenfolge. Gleichzeitigkeit an verschiedenen Orten hängt vom Bezugssystem ab.</p>
-            </details>
-            <details class="frage">
-              <summary>Ein Zug fährt mit halber Lichtgeschwindigkeit, und vorn im Zug wird eine Taschenlampe nach vorn eingeschaltet. Wie schnell ist das Licht für jemanden auf dem Bahnsteig?</summary>
-              <p>Genau Lichtgeschwindigkeit, nicht anderthalbmal so viel. Geschwindigkeiten addieren sich nicht einfach, wenn sie in die Nähe von $c$ kommen. Die Lichtgeschwindigkeit ist für jeden gleichförmig bewegten Beobachter dieselbe, und aus genau dieser Forderung folgt die Lorentz-Transformation.</p>
-            </details>
-            <details class="frage">
-              <summary>Warum merkst du im Alltag nichts davon, dass Raum und Zeit sich beim Wechsel des Bezugssystems vermischen?</summary>
-              <p>Weil die Effekte vom Verhältnis der Geschwindigkeit zur Lichtgeschwindigkeit abhängen, und das ist im Alltag winzig. Selbst bei einem Flugzeug weicht der Lorentzfaktor erst in der dreizehnten Nachkommastelle von eins ab. Dann geht die Lorentz-Transformation praktisch in die gewohnte Galilei-Rechnung über.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Zwei Blitze schlagen an verschiedenen Orten für dich gleichzeitig ein. Sind sie für jeden Beobachter gleichzeitig?</p>
+              <div class="wahl">
+                <button>Ja, gleichzeitig ist gleichzeitig</button>
+                <button data-richtig>Nein, das hängt von der Bewegung ab</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Für einen Beobachter, der sich längs der Verbindungslinie bewegt, schlägt einer der beiden früher ein. Weil das Licht für alle gleich schnell ist, kommen die Signale bei ihm anders an, und er schließt zu Recht auf eine andere Reihenfolge. Gleichzeitigkeit an verschiedenen Orten hängt vom Bezugssystem ab.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Zug fährt mit halber Lichtgeschwindigkeit, und vorn im Zug wird eine Taschenlampe nach vorn eingeschaltet. Wie schnell ist das Licht für jemanden auf dem Bahnsteig?</p>
+              <div class="wahl">
+                <button>Anderthalbfache Lichtgeschwindigkeit</button>
+                <button>Halbe Lichtgeschwindigkeit</button>
+                <button data-richtig>Genau Lichtgeschwindigkeit</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Geschwindigkeiten addieren sich nicht einfach, wenn sie in die Nähe von $c$ kommen. Die Lichtgeschwindigkeit ist für jeden gleichförmig bewegten Beobachter dieselbe, und aus genau dieser Forderung folgt die Lorentz-Transformation.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Warum merkst du im Alltag nichts davon, dass Raum und Zeit sich beim Wechsel des Bezugssystems vermischen?</p>
+              <div class="wahl">
+                <button data-richtig>Wir sind viel zu langsam</button>
+                <button>Die Luft gleicht die Effekte aus</button>
+                <button>Die Effekte gibt es nur im Weltall</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Weil die Effekte vom Verhältnis der Geschwindigkeit zur Lichtgeschwindigkeit abhängen, und das ist im Alltag winzig. Selbst bei einem Flugzeug weicht der Lorentzfaktor erst in der dreizehnten Nachkommastelle von eins ab. Dann geht die Lorentz-Transformation praktisch in die gewohnte Galilei-Rechnung über.</p>
+            </div>
           </div>
         </section>
 
         <section class="tab" id="vertiefung" data-titel="Vertiefung">
 
           <h2>Inertialsysteme und die Galilei-Transformation</h2>
-          <p>Ein <strong>Inertialsystem</strong> ist ein Bezugssystem, in dem das Newtonsche Trägheitsgesetz
+          <p>Ein <strong>Inertialsystem</strong> ist ein Bezugssystem, in dem die Newtonsche Bewegungsgleichung
             $\vec{F} = m\ddot{\vec{r}}$ ohne Scheinkräfte gilt. Ein System, das relativ zu einem Inertialsystem
             rotiert oder beschleunigt, ist keines (Zentrifugal- und Corioliskraft). Bewegt sich $\Sigma'$ mit
             konstanter Geschwindigkeit $\vec{v}$ relativ zu einem Inertialsystem $\Sigma$, dann ist auch $\Sigma'$ eines:
@@ -186,13 +254,13 @@
             Richtung abhängt. Das lässt sich messen.</p>
 
           <h2>Das Michelson-Morley-Experiment</h2>
-          <p>Michelson (1881, mit Morley 1887) baute dafür ein Interferometer (Abb. 2). Das Licht der Quelle $L$
+          <p data-symbole='{"L": "Lichtquelle"}'>Michelson (1881, mit Morley 1887) baute dafür ein Interferometer (Abb. 2). Das Licht der Quelle $L$
             wird am halbdurchlässigen Spiegel $S_0$ geteilt. Ein Teilstrahl läuft zum Spiegel $S_1$ im Arm der Länge $l_1$ in
             Bewegungsrichtung der Erde, der andere zum Spiegel $S_2$ im Arm $l_2$ senkrecht dazu. Nach Reflexion
             treffen beide bei $B$ zusammen und interferieren. Eine Kompensationsplatte im Querarm sorgt für gleiche Glaswege.</p>
 
           <figure class="abbildung">
-            <svg class="abb" viewBox="0 0 360 200" role="img" aria-label="Schema des Michelson-Interferometers. Eine Lichtquelle L strahlt auf einen halbdurchlässigen Spiegel S0. Ein Teilstrahl läuft in Bewegungsrichtung zum Spiegel S1, der andere senkrecht dazu zum Spiegel S2. Beide Strahlen treffen sich am Beobachter B."><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><path class="kurve blau duenn" d="M26 110L128 110" marker-end="url(#pfeil-abb2)"/><text x="12" y="100">L</text><path class="kurve kupfer duenn" d="M130 125L170 95" /><text x="138" y="150" class="kupfer">S₀</text><path class="kurve blau duenn" d="M170 110L312 110" /><path class="kurve kupfer" d="M312 92L312 128" /><text x="318" y="98" class="kupfer">S₁</text><path class="kurve blau duenn" d="M150 110L150 34" /><path class="kurve kupfer" d="M132 34L168 34" /><text x="172" y="38" class="kupfer">S₂</text><path class="kurve blau duenn" d="M150 110L150 176" /><rect class="wagen" x="136" y="176" width="28" height="14" rx="2"/><text x="172" y="188">B</text><text x="232" y="128" class="klein" text-anchor="middle">Arm l₁</text><text x="104" y="76" class="klein" text-anchor="end">Arm l₂</text><path class="kurve duenn" d="M210 22L290 22" marker-end="url(#pfeil-abb2)"/><text x="250" y="16" class="klein" text-anchor="middle">Bewegung der Erde v</text></svg>
+            <svg class="abb" viewBox="0 0 360 200" role="img" aria-label="Schema des Michelson-Interferometers. Eine Lichtquelle L strahlt auf einen halbdurchlässigen Spiegel S0. Ein Teilstrahl läuft in Bewegungsrichtung zum Spiegel S1, der andere senkrecht dazu zum Spiegel S2. Beide Strahlen treffen sich am Beobachter B."><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><path class="kurve blau duenn" d="M26 110L128 110" marker-end="url(#pfeil-abb2)"/><text x="12" y="100">L</text><path class="kurve kupfer duenn" d="M130 125L170 95" /><text x="126" y="140" class="kupfer" text-anchor="end">S₀</text><path class="kurve blau duenn" d="M170 110L312 110" /><path class="kurve kupfer" d="M312 92L312 128" /><text x="318" y="98" class="kupfer">S₁</text><path class="kurve blau duenn" d="M150 110L150 34" /><path class="kurve kupfer" d="M132 34L168 34" /><text x="172" y="38" class="kupfer">S₂</text><path class="kurve blau duenn" d="M150 110L150 176" /><rect class="wagen" x="136" y="176" width="28" height="14" rx="2"/><text x="172" y="188">B</text><text x="232" y="128" class="klein" text-anchor="middle">Arm l₁</text><text x="104" y="76" class="klein" text-anchor="end">Arm l₂</text><path class="kurve duenn" d="M210 22L290 22" marker-end="url(#pfeil-abb2)"/><text x="250" y="16" class="klein" text-anchor="middle">Bewegung der Erde v</text></svg>
             <figcaption>Abb. 2: Aufbau des Michelson-Interferometers. Die Erde (und mit ihr die Apparatur)
               bewegt sich mit $v$ durch den vermuteten Äther.</figcaption>
           </figure>
@@ -203,7 +271,7 @@
           <p>Im Querarm wandert der Spiegel $S_0$ während der Laufzeit mit, das Licht läuft schräg (Abb. 3).
             Für den Hinweg gilt $(c\Delta_{20})^2 = l_2^2 + (v\Delta_{20})^2$, für den Rückweg dasselbe mit $\Delta_{02} = \Delta_{20}$.
             Daraus folgt</p>
-          $$ \Delta_{20} = \frac{l_2}{c\sqrt{1 - v^2/c^2}}, \qquad \Delta_2 = \Delta_{02} + \Delta_{20} = \frac{2l_2}{c}\,\frac{1}{\sqrt{1 - v^2/c^2}} . $$
+          $$ \begin{gathered} \Delta_{20} = \frac{l_2}{c\sqrt{1 - v^2/c^2}}, \\ \Delta_2 = \Delta_{02} + \Delta_{20} = \frac{2l_2}{c}\,\frac{1}{\sqrt{1 - v^2/c^2}} . \end{gathered} $$
 
           <figure class="abbildung">
             <svg class="abb" viewBox="0 0 360 224" role="img" aria-label="Dreieck aus der Sicht des Äthers: Der Spiegel S0 wandert von x nach z, während das Licht von S0 hoch zu S2 und zurück läuft. Die beiden Lichtwege sind länger als die Armlänge l2."><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><path class="hilfslinie" d="M79.9 170L280.1 170" /><path class="kurve blau duenn" d="M104.9 170L180 40" marker-end="url(#pfeil-abb3)"/><path class="kurve blau duenn" d="M180 40L255.1 170" marker-end="url(#pfeil-abb3)"/><path class="hilfslinie" d="M180 40L180 170" /><circle class="punkt" cx="104.9" cy="170" r="3.5"/><circle class="punkt" cx="255.1" cy="170" r="3.5"/><circle class="punkt kupfer" cx="180" cy="40" r="3.5"/><text x="104.9" y="186" class="klein" text-anchor="middle">S₀ bei x</text><text x="255.1" y="186" class="klein" text-anchor="middle">S₀ bei z</text><text x="180" y="32" class="klein" text-anchor="middle">S₂ bei y</text><text x="186" y="105" class="klein">l₂</text><text x="110.9" y="101" class="klein blau halo">cΔ₂₀</text><text x="249.1" y="101" class="klein blau halo" text-anchor="end">cΔ₀₂</text><path class="achse" d="M104.9 198L255.1 198" marker-start="url(#pfeil-abb3)" marker-end="url(#pfeil-abb3)"/><text x="180" y="214" class="klein" text-anchor="middle">v (Δ₀₂ + Δ₂₀)</text></svg>
@@ -213,7 +281,7 @@
 
           <p>Der Gangunterschied der beiden Teilstrahlen beträgt $\delta = c(\Delta_2 - \Delta_1)$. Dreht man die
             Apparatur um $90°$, vertauschen $l_1$ und $l_2$ ihre Rollen. Die Differenz der beiden Gangunterschiede ist</p>
-          $$ S = \delta' - \delta = 2(l_1 + l_2)\left(\frac{1}{1 - v^2/c^2} - \frac{1}{\sqrt{1 - v^2/c^2}}\right) \approx (l_1 + l_2)\,\frac{v^2}{c^2} , $$
+          $$ \begin{aligned} S &= \delta' - \delta = 2(l_1 + l_2)\left(\frac{1}{1 - v^2/c^2} - \frac{1}{\sqrt{1 - v^2/c^2}}\right) \\ &\approx (l_1 + l_2)\,\frac{v^2}{c^2} , \end{aligned} $$
           <p>wobei $\frac{1}{1-\beta^2} \approx 1 + \beta^2$ und $\frac{1}{\sqrt{1-\beta^2}} \approx 1 + \tfrac12\beta^2$ benutzt wurde. Das
             Interferenzmuster müsste sich beim Drehen um $r = S/\lambda$ Streifen verschieben:</p>
           $$ r = \frac{(l_1 + l_2)\,v^2}{\lambda\,c^2} . $$
@@ -223,8 +291,8 @@
             erwartet waren etwa $0{,}4$ Streifen, gesehen wurde sicher weniger als $0{,}02$, wahrscheinlich weniger als $0{,}01$. In späteren Wiederholungen, auch im Abstand eines halben Jahres, wenn die Erde
             in die andere Richtung unterwegs ist, blieb der Effekt aus. Das Kennedy-Thorndike-Experiment von 1932 (Arme ungleich
             lang, über Monate stabil) prüfte zusätzlich, ob die Laufzeitdifferenz von der Geschwindigkeit des Labors abhängt, und fand keinen Einfluss. Beide Versuche zusammen lassen sich nicht allein mit einer Längenkontraktion retten.</p>
-          <p>Das Ergebnis lautet: Die Lichtgeschwindigkeit ist in allen Richtungen gleich und hängt nicht von der gleichförmigen
-            Bewegung von Beobachter, Medium und Quelle ab. Bezweifelt wird dadurch nicht die Gleichwertigkeit der Inertialsysteme,
+          <p>Das Ergebnis lautet: Die Lichtgeschwindigkeit im Vakuum ist in allen Richtungen gleich und hängt nicht von der gleichförmigen
+            Bewegung von Beobachter und Quelle ab. Bezweifelt wird dadurch nicht die Gleichwertigkeit der Inertialsysteme,
             sondern die Galilei-Transformation selbst.</p>
 
           <h2>Einsteins Postulate und die Synchronisation von Uhren</h2>
@@ -237,7 +305,7 @@
           </div>
           <p>Das erste Postulat ist gegenüber Newton nur eine genauere Fassung. Neu ist das zweite, das heute experimentell
             bestens gesichert ist. Man nimmt zusätzlich an, dass die Raum-Zeit homogen und isotrop ist.</p>
-          <p>Wie schwerwiegend das zweite Postulat ist, zeigt die Uhrensynchronisation. Um die Geschwindigkeit
+          <p data-symbole='{"v": "zu messende Geschwindigkeit eines Körpers, der sich zwischen den Orten a und b bewegt"}'>Wie schwerwiegend das zweite Postulat ist, zeigt die Uhrensynchronisation. Um die Geschwindigkeit
             $\vec{v} = (\vec{r}_a - \vec{r}_b)/(t_a - t_b)$ zu messen, braucht man gleich gehende Uhren an verschiedenen Orten. Man stellt
             sie mit Lichtsignalen ein: Ein Signal läuft von $a$ nach $b$, wird dort reflektiert und kommt zurück. Die Uhr bei $b$ muss
             beim Eintreffen die Hälfte der Gesamtlaufzeit nach der Abfahrtszeit zeigen. Das ist nur dann sinnvoll, wenn das Licht in beide
@@ -266,13 +334,13 @@
             Identität herauskommen.</p>
           <div class="merkkasten">
             <span class="titel">Lorentz-Transformation (spezielle, Bewegung in $x$-Richtung)</span>
-            $$ x' = \gamma\,(x - vt), \quad y' = y, \quad z' = z, \quad t' = \gamma\left(t - \frac{v\,x}{c^2}\right), \qquad \gamma = \frac{1}{\sqrt{1 - v^2/c^2}} \ge 1 . $$
+            $$ \begin{gathered} x' = \gamma\,(x - vt), \quad y' = y, \quad z' = z, \\ t' = \gamma\left(t - \frac{v\,x}{c^2}\right), \qquad \gamma = \frac{1}{\sqrt{1 - v^2/c^2}} \ge 1 . \end{gathered} $$
             <p>Mit $\beta = v/c$ lautet das in der Form $ct' = \gamma(ct - \beta x)$. Für $v \ll c$ geht sie in die Galilei-Transformation über.
               Die Umkehrung bekommt man mit $v \to -v$.</p>
           </div>
           <p>Für eine Bewegung in beliebiger Richtung zerlegt man den Ort in Anteile parallel und senkrecht zu $\vec{v}$. Nur der
             parallele Anteil wird gestreckt:</p>
-          $$ \vec{x}' = \vec{x} + (\gamma - 1)\,\frac{\vec{x}\cdot\vec{v}}{v^2}\,\vec{v} - \gamma\,\vec{v}\,t, \qquad t' = \gamma\left(t - \frac{\vec{x}\cdot\vec{v}}{c^2}\right) . $$
+          $$ \begin{gathered} \vec{x}' = \vec{x} + (\gamma - 1)\,\frac{\vec{x}\cdot\vec{v}}{v^2}\,\vec{v} - \gamma\,\vec{v}\,t, \\ t' = \gamma\left(t - \frac{\vec{x}\cdot\vec{v}}{c^2}\right) . \end{gathered} $$
           <p>Das Verhalten für wachsendes $v$ zeigt Abb. 4. Bis etwa $v \approx 0{,}3\,c$ weicht $\gamma$ um weniger als $5\,\%$ von $1$ ab,
             danach wächst es immer schneller und strebt für $v \to c$ gegen unendlich. Für $v \gt c$ wäre $\gamma$ nicht mehr reell. Die Lichtgeschwindigkeit ist
             deshalb eine Grenzgeschwindigkeit für die Relativbewegung zweier Inertialsysteme.</p>
@@ -289,15 +357,24 @@
             zu einem <strong>Vierervektor</strong> zusammen, einem Punkt im vierdimensionalen <strong>Minkowski-Raum</strong> (ausführlich: <a href="vierervektoren.html">Vierervektoren und Minkowski-Raum</a>).
             Die Lorentz-Transformation ist gerade die lineare Abbildung, die das Quadrat</p>
           $$ s^2 = (ct)^2 - x^2 - y^2 - z^2 $$
-          <p>unverändert lässt. Das ist die zweite Möglichkeit, sie herzuleiten: Aus $x'^\mu = L^\mu{}_\nu x^\nu$ mit $y' = y$, $z' = z$ bleibt nur
-            der Block aus $ct$ und $x$ mit der Forderung $(x'^0)^2 - (x'^1)^2 = (x^0)^2 - (x^1)^2$. Mit den Koeffizienten
-            $L_{00}$ bis $L_{11}$ folgen $L_{00}^2 - L_{10}^2 = 1$, $L_{11}^2 - L_{01}^2 = 1$ und $L_{00}L_{01} - L_{10}L_{11} = 0$, und das löst man
-            mit hyperbolischen Funktionen:</p>
-          $$ L = \begin{pmatrix} \cosh\chi & -\sinh\chi & 0 & 0 \\ -\sinh\chi & \cosh\chi & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}
-             = \begin{pmatrix} \gamma & -\beta\gamma & 0 & 0 \\ -\beta\gamma & \gamma & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} . $$
-          <p>Die Spalten gehören zu $(ct, x, y, z)$. Der Ursprung von $\Sigma'$ ($x' = 0$) wandert nach $x = vt$, also
-            $0 = \cosh\chi\,\beta ct - \sinh\chi\,ct$ und damit $\tanh\chi = \beta$. Daraus folgen $\cosh\chi = \gamma$ und $\sinh\chi = \beta\gamma$. Der Parameter
-            $\chi$ heißt <strong>Rapidität</strong>. Es gilt $\det L = \gamma^2 - \beta^2\gamma^2 = 1$ und $L^{-1}(v) = L(-v)$. Die Matrix erhält
+          <p>unverändert lässt.</p>
+          <ol class="herleitung">
+            <li>
+              <p>Das ist die zweite Möglichkeit, sie herzuleiten: Aus $x'^\mu = L^\mu{}_\nu x^\nu$ mit $y' = y$, $z' = z$ bleibt nur
+                der Block aus $ct$ und $x$ mit der Forderung $(x'^0)^2 - (x'^1)^2 = (x^0)^2 - (x^1)^2$.</p>
+            </li>
+            <li>
+              <p>Mit den Koeffizienten $L_{00}$ bis $L_{11}$ folgen $L_{00}^2 - L_{10}^2 = 1$, $L_{11}^2 - L_{01}^2 = 1$ und $L_{00}L_{01} - L_{10}L_{11} = 0$, und das löst man
+                mit hyperbolischen Funktionen:</p>
+              $$ \begin{aligned} L &= \begin{pmatrix} \cosh\chi & -\sinh\chi & 0 & 0 \\ -\sinh\chi & \cosh\chi & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} \\ &= \begin{pmatrix} \gamma & -\beta\gamma & 0 & 0 \\ -\beta\gamma & \gamma & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} . \end{aligned} $$
+            </li>
+            <li>
+              <p>Die Spalten gehören zu $(ct, x, y, z)$. Der Ursprung von $\Sigma'$ ($x' = 0$) wandert nach $x = vt$, also
+                $0 = \cosh\chi\,\beta ct - \sinh\chi\,ct$ und damit $\tanh\chi = \beta$. Daraus folgen $\cosh\chi = \gamma$ und $\sinh\chi = \beta\gamma$.</p>
+            </li>
+          </ol>
+
+          <p>Der Parameter $\chi$ heißt <strong>Rapidität</strong>. Es gilt $\det L = \gamma^2 - \beta^2\gamma^2 = 1$ und $L^{-1}(v) = L(-v)$. Die Matrix erhält
             die Metrik $g = \mathrm{diag}(1, -1, -1, -1)$, das heißt $L^{\mathsf T} g L = g$. Man nennt sie eine
             <strong>hyperbolische Drehung</strong>: Wie bei einer gewöhnlichen Drehung bleibt eine Länge erhalten, aber statt $\cos^2 + \sin^2 = 1$
             gilt $\cosh^2 - \sinh^2 = 1$ (Abb. 5). Die Spalten von $L$ sind nicht orthogonal im üblichen Sinn, $\det L = 1$ allein macht noch
@@ -306,7 +383,7 @@
 
           <figure class="abbildung">
             <div class="abb-reihe">
-              <svg class="abb" viewBox="0 0 240 170" role="img" aria-label="Hyperbel, deren Punkte die Werte cosh chi und sinh chi mit cosh zum Quadrat minus sinh zum Quadrat gleich eins zeigen. Markiert ist der Punkt für beta gleich 0,6."><marker id="pfeil-abb6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><path class="achse" d="M30 150L220 150" marker-end="url(#pfeil-abb6)"/><path class="achse" d="M30 150L30 15" marker-end="url(#pfeil-abb6)"/><text x="220" y="166" class="klein" text-anchor="end">cosh χ</text><text x="36" y="22" class="klein">sinh χ</text><path class="hilfslinie" d="M30 150L196.4 -16.4" /><polyline class="kurve blau" points="98,172.9 95.5,164.1 94.2,155.6 94,150 94.2,144.4 95.5,135.9 97,130.1 99,124.1 103,114.8 108.3,104.9 112.5,97.9 126,78.4 132.6,69.8 148.3,50.5 167.7,28.1"/><path class="hilfslinie" d="M110 150L110 102" /><path class="hilfslinie" d="M30 102L110 102" /><circle class="punkt kupfer" cx="110" cy="102" r="3.5"/><text x="118" y="98" class="klein halo">β = 0,6</text><text x="110" y="164" class="klein" text-anchor="middle">γ</text><text x="25" y="106" class="klein" text-anchor="end">βγ</text><text x="134" y="128" class="klein halo">cosh² − sinh² = 1</text></svg>
+              <svg class="abb" viewBox="0 0 240 170" role="img" aria-label="Hyperbel, deren Punkte die Werte cosh chi und sinh chi mit cosh zum Quadrat minus sinh zum Quadrat gleich eins zeigen. Markiert ist der Punkt für beta gleich 0,6."><marker id="pfeil-abb6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><path class="achse" d="M30 150L220 150" marker-end="url(#pfeil-abb6)"/><path class="achse" d="M30 150L30 15" marker-end="url(#pfeil-abb6)"/><text x="220" y="166" class="klein" text-anchor="end">cosh χ</text><text x="36" y="22" class="klein">sinh χ</text><path class="hilfslinie" d="M30 150L172 8" /><polyline class="kurve blau" points="98,172.9 95.5,164.1 94.2,155.6 94,150 94.2,144.4 95.5,135.9 97,130.1 99,124.1 103,114.8 108.3,104.9 112.5,97.9 126,78.4 132.6,69.8 148.3,50.5 167.7,28.1"/><path class="hilfslinie" d="M110 150L110 102" /><path class="hilfslinie" d="M30 102L110 102" /><circle class="punkt kupfer" cx="110" cy="102" r="3.5"/><text x="118" y="98" class="klein halo">β = 0,6</text><text x="110" y="164" class="klein" text-anchor="middle">γ</text><text x="25" y="106" class="klein" text-anchor="end">βγ</text><text x="134" y="128" class="klein halo">cosh² − sinh² = 1</text></svg>
               <svg class="abb" viewBox="0 0 240 170" role="img" aria-label="Kurve beta gleich tanh chi: Sie steigt zunächst linear an und nähert sich der Lichtgeschwindigkeit, beta gleich 1, ohne sie zu erreichen. Markiert ist chi gleich ln 2 für beta gleich 0,6."><marker id="pfeil-abb6b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><path class="achse" d="M30 150L220 150" marker-end="url(#pfeil-abb6b)"/><path class="achse" d="M30 150L30 15" marker-end="url(#pfeil-abb6b)"/><text x="220" y="166" class="klein" text-anchor="end">χ</text><text x="36" y="22" class="klein">β = tanh χ</text><path class="hilfslinie" d="M30 35L215 35" /><text x="25" y="39" class="klein" text-anchor="end">1</text><path class="hilfslinie" d="M30 150L71.8 40.8" /><polyline class="kurve blau" points="30,150 37.9,129.5 45.8,110.3 49.8,101.5 57.7,85.8 65.6,73 69.6,67.6 77.5,58.8 85.4,52.1 93.4,47.2 101.3,43.7 109.2,41.1 121.1,38.6 129,37.5 144.8,36.2 168.6,35.4 188.4,35.2"/><circle class="punkt kupfer" cx="60.5" cy="81" r="3.5"/><text x="68.5" y="95" class="klein halo">χ = ln 2 ≈ 0,69</text><text x="114" y="120" class="klein">gestrichelt: β = χ</text></svg>
             </div>
             <figcaption>Abb. 5: Links die Hyperbel $\cosh^2\chi - \sinh^2\chi = 1$: Die Einträge $(\gamma, \beta\gamma)$ der Lorentz-Matrix
@@ -357,7 +434,7 @@
             Drehung aus dem vorigen Abschnitt, diesmal zum Zusehen. Achte auf die gestrichelten Linien: Die blauen verbinden, was
             für die Station gleichzeitig ist, die rote Linie, was für die Rakete gleichzeitig ist.</p>
 
-          <figure class="interaktiv" data-modell="minkowski">
+          <figure class="interaktiv" id="modell-minkowski" data-modell="minkowski">
             <span class="titel">Zum Ausprobieren</span>
             <figcaption>Oben eine Momentaufnahme zur Zeit $t$ der gewählten Sicht: Rakete (rot), Raumstation (blau) und die
               beiden Lichtpulse; ein Kreis zeigt, dass das Licht ein Ende erreicht hat. Darunter das Minkowski-Diagramm mit den
@@ -386,10 +463,10 @@
               <strong>Gesucht:</strong> Gangunterschied $S$ beim Drehen um $90°$ und die erwartete Streifenverschiebung $r$.</p>
 
             <p><strong>1. Verhältnis $\beta$.</strong>
-              $$ \beta = \frac{v}{c} = \frac{2{,}98\cdot 10^{4}\,\mathrm{m/s}}{2{,}998\cdot 10^{8}\,\mathrm{m/s}} = 9{,}94\cdot 10^{-5}, \qquad \beta^2 = 9{,}88\cdot 10^{-9} . $$</p>
+              $$ \begin{gathered} \beta = \frac{v}{c} = \frac{2{,}98\cdot 10^{4}\,\mathrm{m/s}}{2{,}998\cdot 10^{8}\,\mathrm{m/s}} = 9{,}94\cdot 10^{-5}, \\ \beta^2 = 9{,}88\cdot 10^{-9} . \end{gathered} $$</p>
 
             <p><strong>2. Gangunterschied.</strong> Die Näherung für kleine $\beta$ liefert
-              $$ S \approx (l_1 + l_2)\,\beta^2 = 22{,}0\,\mathrm{m}\cdot 9{,}88\cdot 10^{-9} = 2{,}17\cdot 10^{-7}\,\mathrm{m} . $$</p>
+              $$ \begin{aligned} S &\approx (l_1 + l_2)\,\beta^2 = 22{,}0\,\mathrm{m}\cdot 9{,}88\cdot 10^{-9} \\ &= 2{,}17\cdot 10^{-7}\,\mathrm{m} . \end{aligned} $$</p>
 
             <p><strong>3. Streifenverschiebung.</strong>
               $$ r = \frac{S}{\lambda} = \frac{2{,}17\cdot 10^{-7}\,\mathrm{m}}{5{,}50\cdot 10^{-7}\,\mathrm{m}} = 0{,}395 . $$</p>
@@ -398,7 +475,7 @@
 
             <p><strong>Ergebnis und Plausibilität:</strong> Erwartet war eine Verschiebung von rund $0{,}4$ Streifenbreiten. Das ist mit
               einem Interferometer gut messbar, denn schon wenige Hundertstel Streifen lassen sich erkennen. Gesehen wurde sicher weniger als $0{,}02$, wahrscheinlich weniger als $0{,}01$.
-              Der Effekt ist proportional zu $v^2$. Für $r \le 0{,}01$ wäre ein Äthertrift unter $v_E \sqrt{0{,}01/0{,}395} \approx 4{,}7\,\mathrm{km/s}$ wäre damit
+              Der Effekt ist proportional zu $v^2$. Mit $r \le 0{,}01$ wäre eine Ätherdrift unter $v_E \sqrt{0{,}01/0{,}395} \approx 4{,}7\,\mathrm{km/s}$
               noch vereinbar gewesen, die Erdbahn mit $30\,\mathrm{km/s}$ aber nicht.</p>
           </div>
 
@@ -412,14 +489,14 @@
               $$ \gamma = \frac{1}{\sqrt{1 - 0{,}600^2}} = \frac{1}{\sqrt{0{,}640}} = 1{,}250 . $$</p>
 
             <p><strong>2. Ort.</strong> Es ist $vt = 0{,}600\cdot 2{,}998\cdot 10^{8}\,\mathrm{m/s}\cdot 2{,}00\cdot 10^{-6}\,\mathrm{s} = 359{,}8\,\mathrm{m}$.
-              $$ x' = \gamma\,(x - vt) = 1{,}250\cdot (900 - 359{,}8)\,\mathrm{m} = 675{,}3\,\mathrm{m} . $$</p>
+              $$ \begin{aligned} x' &= \gamma\,(x - vt) = 1{,}250\cdot (900 - 359{,}8)\,\mathrm{m} \\ &= 675{,}3\,\mathrm{m} . \end{aligned} $$</p>
 
             <p><strong>3. Zeit.</strong> Es ist $vx/c^2 = 0{,}600\cdot 900\,\mathrm{m}/(2{,}998\cdot 10^{8}\,\mathrm{m/s}) = 1{,}801\cdot 10^{-6}\,\mathrm{s}$.
-              $$ t' = \gamma\left(t - \frac{vx}{c^2}\right) = 1{,}250\cdot (2{,}000 - 1{,}801)\cdot 10^{-6}\,\mathrm{s} = 0{,}248\,\mu\mathrm{s} . $$</p>
+              $$ \begin{aligned} t' &= \gamma\left(t - \frac{vx}{c^2}\right) \\ &= 1{,}250\cdot (2{,}000 - 1{,}801)\cdot 10^{-6}\,\mathrm{s} = 0{,}248\,\mu\mathrm{s} . \end{aligned} $$</p>
 
             <p><strong>4. Probe mit dem Intervall.</strong> In $\Sigma$ ist $ct = 599{,}6\,\mathrm{m}$, also
               $s^2 = (ct)^2 - x^2 = (359\,500 - 810\,000)\,\mathrm{m}^2 = -4{,}505\cdot 10^{5}\,\mathrm{m}^2$.
-              In $\Sigma'$ ist $ct' = 74{,}48\,\mathrm{m}$ und $s'^2 = (74{,}48^2 - 675{,}3^2)\,\mathrm{m}^2 = -4{,}505\cdot 10^{5}\,\mathrm{m}^2$ ✓</p>
+              In $\Sigma'$ ist $ct' = 74{,}50\,\mathrm{m}$ und $s'^2 = (74{,}50^2 - 675{,}3^2)\,\mathrm{m}^2 = -4{,}505\cdot 10^{5}\,\mathrm{m}^2$ ✓</p>
 
             <p>Einheitencheck: $vt$ und $x$ haben die Einheit $\mathrm{m}$; $vx/c^2$ hat $\mathrm{m/s}\cdot\mathrm{m}/(\mathrm{m^2/s^2}) = \mathrm{s}$ ✓</p>
 
@@ -435,10 +512,10 @@
               <strong>Gesucht:</strong> Zeit- und Ortsabstand in $\Sigma'$ und die Probe mit $s^2$.</p>
 
             <p><strong>1. Zeitabstand.</strong> Aus der Transformation von Differenzen mit $\gamma = 1{,}250$:
-              $$ \Delta t' = \gamma\left(\Delta t - \frac{v\,\Delta x}{c^2}\right) = -\gamma\,\beta\,\frac{\Delta x}{c} = -1{,}250\cdot 0{,}600\cdot\frac{1500\,\mathrm{m}}{2{,}998\cdot 10^{8}\,\mathrm{m/s}} = -3{,}75\,\mu\mathrm{s} . $$</p>
+              $$ \begin{aligned} \Delta t' &= \gamma\left(\Delta t - \frac{v\,\Delta x}{c^2}\right) = -\gamma\,\beta\,\frac{\Delta x}{c} \\ &= -1{,}250\cdot 0{,}600\cdot\frac{1500\,\mathrm{m}}{2{,}998\cdot 10^{8}\,\mathrm{m/s}} \\ &= -3{,}75\,\mu\mathrm{s} . \end{aligned} $$</p>
 
             <p><strong>2. Ortsabstand.</strong>
-              $$ \Delta x' = \gamma\,(\Delta x - v\,\Delta t) = 1{,}250\cdot 1500\,\mathrm{m} = 1875\,\mathrm{m} . $$</p>
+              $$ \begin{aligned} \Delta x' &= \gamma\,(\Delta x - v\,\Delta t) = 1{,}250\cdot 1500\,\mathrm{m} \\ &= 1875\,\mathrm{m} . \end{aligned} $$</p>
 
             <p><strong>3. Probe.</strong> $s^2 = (c\Delta t)^2 - \Delta x^2 = -(1500\,\mathrm{m})^2 = -2{,}25\cdot 10^{6}\,\mathrm{m}^2$ und
               $s'^2 = (c\Delta t')^2 - \Delta x'^2 = (1125^2 - 1875^2)\,\mathrm{m}^2 = -2{,}25\cdot 10^{6}\,\mathrm{m}^2$ ✓</p>
@@ -466,6 +543,12 @@
               <li>Bei welchem $\beta$ ist $\gamma = 2$?</li>
               <li>Die Erde bewegt sich mit $v = 29{,}8\,\mathrm{km/s}$ um die Sonne. Bestimme $\gamma - 1$ mit der Näherung $\gamma \approx 1 + \beta^2/2$.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$\gamma(0{,}80)$ <span class="eingabe"><input data-wert="1.6667"> <span class="einheit"></span></span></label>
+              <label>$\gamma(0{,}99)$ <span class="eingabe"><input data-wert="7.0888"> <span class="einheit"></span></span></label>
+              <label>$\beta$ für $\gamma = 2$ <span class="eingabe"><input data-wert="0.86603"> <span class="einheit"></span></span></label>
+              <label>$\gamma - 1$ der Erde <span class="eingabe"><input data-wert="4.9401" data-einheit="· 10⁻⁹"> <span class="einheit">· 10⁻⁹</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Setze $\beta$ direkt in $\gamma = 1/\sqrt{1 - \beta^2}$ ein. Für $\gamma = 2$ löst du nach $\beta$ auf. Für die Erde rechnest du zuerst $\beta = v/c$ aus und benutzt die Näherung; mit $1/\sqrt{1 - \beta^2}$ bekämst du $\gamma - 1$ nur mit wenigen gültigen Stellen.</p>
@@ -489,6 +572,11 @@
               <li>Zeige, dass $s^2 = (ct)^2 - x^2$ in beiden Systemen denselben Wert hat.</li>
               <li>Was fällt am Vorzeichen von $t'$ auf?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$x'$ <span class="eingabe"><input data-wert="600.27" data-einheit="m"> <span class="einheit">m</span></span></label>
+              <label>$t'$ <span class="eingabe"><input data-wert="-1.0018" data-einheit="μs"> <span class="einheit">μs</span></span></label>
+              <label>$s^2$ <span class="eingabe"><input data-wert="-2.7012" data-einheit="· 10⁵ m²"> <span class="einheit">· 10⁵ m²</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Setze in die Lorentz-Transformation $x' = \gamma(x - vt)$ und $t' = \gamma(t - vx/c^2)$ ein; rechne $vt$ und $vx/c^2$ vorher einzeln aus. Für (b) berechnest du $(ct)^2 - x^2$ in beiden Systemen mit genug Stellen. Für das Vorzeichen fragst du dich, welche Art von Abstand das Ereignis vom Ursprung hat.</p>
@@ -516,6 +604,11 @@
               <li>Berechne die Geschwindigkeit von B relativ zur Erde über die Rapidität.</li>
               <li>Prüfe das Ergebnis mit $\beta = (\beta_1 + \beta_2)/(1 + \beta_1\beta_2)$. Wie groß wäre die Galilei-Summe?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Rapidität <span class="eingabe"><input data-wert="0.69315"> <span class="einheit"></span></span></label>
+              <label>$v/c$ von B <span class="eingabe"><input data-wert="0.88235" data-toleranz="0.005"> <span class="einheit"></span></span></label>
+              <label>Galilei-Summe <span class="eingabe"><input data-wert="1.2"> <span class="einheit">· $c$</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Die Rapidität ist $\operatorname{artanh}\beta = \tfrac12\ln\frac{1+\beta}{1-\beta}$. Bei Geschwindigkeiten in dieselbe Richtung addieren sich die Rapiditäten, und die neue Geschwindigkeit ist der $\tanh$ der Summe. Zur Probe setzt du in das Additionstheorem ein.</p>
@@ -523,7 +616,7 @@
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <p>(a) $\chi = \operatorname{artanh} 0{,}6 = \tfrac12\ln\frac{1 + 0{,}6}{1 - 0{,}6} = \tfrac12\ln 4 = \ln 2 = 0{,}693$.<br>
-                (b) Die Rapiditäten addieren sich: $\chi = 2\ln 2 = 1{,}386$. Mit $\tanh x = (e^{2x} - 1)/(e^{2x} + 1)$ und $e^{4\ln 2} = 16$ folgt
+                (b) Die Rapiditäten addieren sich: $\chi = 2\ln 2 = 1{,}386$. Mit $\tanh\chi = (e^{2\chi} - 1)/(e^{2\chi} + 1)$ und $e^{4\ln 2} = 16$ folgt
                 $\beta = \tanh(2\ln 2) = 15/17 = 0{,}882$.<br>
                 (c) $\beta = 1{,}2/(1 + 0{,}36) = 1{,}2/1{,}36 = 0{,}882$ ✓. Galilei würde $1{,}2\,c$ liefern, also mehr als $c$.</p>
             </details>
@@ -541,6 +634,12 @@
               <li>Um wie viele Streifen verschiebt sich das Muster, wenn man die Apparatur um $90°$ dreht?</li>
               <li>Man sah wahrscheinlich weniger als $0{,}01$ Streifen. Wie groß kann die Geschwindigkeit der Erde im Äther höchstens gewesen sein?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Laufzeitdifferenz <span class="eingabe"><input data-wert="3.6252" data-einheit="· 10⁻¹⁶ s"> <span class="einheit">· 10⁻¹⁶ s</span></span></label>
+              <label>Gangunterschied <span class="eingabe"><input data-wert="0.19761"> <span class="einheit">· $\lambda$</span></span></label>
+              <label>Verschiebung <span class="eingabe"><input data-wert="0.39521" data-einheit="Streifen"> <span class="einheit">Streifen</span></span></label>
+              <label>Höchstgeschwindigkeit <span class="eingabe"><input data-wert="4.7403" data-einheit="km/s"> <span class="einheit">km/s</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Berechne die Laufzeit im Längsarm getrennt für Hin- und Rückweg (relativ zum Äther einmal mit $c - v$, einmal mit $c + v$), im Querarm über ein rechtwinkliges Dreieck. Entwickle beide bis zur Ordnung $\beta^2$. Der Gangunterschied ist $c$ mal Zeitdifferenz, und beim Drehen um $90^\circ$ tauschen die Arme ihre Rollen. Für die Obergrenze kehrst du die Rechnung um: Die Verschiebung wächst mit $v^2$.</p>
@@ -555,7 +654,7 @@
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"c_1": "Abkürzung cosh χ₁", "c_2": "Abkürzung cosh χ₂", "c_i": "Abkürzung cosh χᵢ (i = 1, 2)", "s_1": "Abkürzung sinh χ₁", "s_2": "Abkürzung sinh χ₂", "s_i": "Abkürzung sinh χᵢ (i = 1, 2)"}'>
             <h3>Aufgabe 5
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -566,6 +665,9 @@
               <li>Zwei Raumschiffe nähern sich einander mit je $0{,}900\,c$ gegenüber der Erde, entlang einer Geraden. Wie schnell sieht eines das andere?</li>
               <li>Zeige: Ist $\beta_1 = 1$, so ist $\beta = 1$, unabhängig von $\beta_2$.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>(c) $v/c$ <span class="eingabe"><input data-wert="0.99448" data-toleranz="0.002"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Schreib die Boost-Matrix mit $\cosh\chi$ auf der Diagonale und $-\sinh\chi$ daneben und multipliziere zwei davon; die Additionstheoreme von $\cosh$ und $\sinh$ fassen das Produkt zusammen. Teile dann $\sinh$ durch $\cosh$ der Summe und kürze durch $\cosh\chi_1\cosh\chi_2$. Für die Raumschiffe rechnest du im Ruhesystem des einen.</p>
@@ -573,7 +675,7 @@
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <p>(a) $L(\chi) = \begin{pmatrix} \cosh\chi & -\sinh\chi \\ -\sinh\chi & \cosh\chi \end{pmatrix}$. Das Produkt ist
-                $$ L(\chi_1)L(\chi_2) = \begin{pmatrix} c_1c_2 + s_1s_2 & -(c_1s_2 + s_1c_2) \\ -(s_1c_2 + c_1s_2) & s_1s_2 + c_1c_2 \end{pmatrix}, $$
+                $$ \begin{aligned} &L(\chi_1)L(\chi_2) \\ &\quad = \begin{pmatrix} c_1c_2 + s_1s_2 & -(c_1s_2 + s_1c_2) \\ -(s_1c_2 + c_1s_2) & s_1s_2 + c_1c_2 \end{pmatrix}, \end{aligned} $$
                 wobei $c_i = \cosh\chi_i$, $s_i = \sinh\chi_i$. Mit den Additionstheoremen steht dort $L(\chi_1 + \chi_2)$.<br>
                 (b) Es ist $\tanh(\chi_1 + \chi_2) = \dfrac{\sinh(\chi_1 + \chi_2)}{\cosh(\chi_1 + \chi_2)} = \dfrac{s_1c_2 + c_1s_2}{c_1c_2 + s_1s_2}$. Teilt man Zähler und Nenner durch
                 $c_1c_2$, entsteht $(\beta_1 + \beta_2)/(1 + \beta_1\beta_2)$ mit $\beta_i = \tanh\chi_i$.<br>
@@ -593,6 +695,11 @@
               <li>Berechne die Geschwindigkeitskomponenten $\mathrm{d}x'/\mathrm{d}t'$ und $\mathrm{d}y'/\mathrm{d}t'$ und den Betrag der Geschwindigkeit.</li>
               <li>Unter welchem Winkel $\alpha$ zur $y'$-Achse läuft das Licht in $\Sigma'$?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$\mathrm{d}x'/\mathrm{d}t'$ <span class="eingabe"><input data-wert="-0.6"> <span class="einheit">· $c$</span></span></label>
+              <label>$\mathrm{d}y'/\mathrm{d}t'$ <span class="eingabe"><input data-wert="0.8"> <span class="einheit">· $c$</span></span></label>
+              <label>Winkel <span class="eingabe"><input data-wert="36.87" data-einheit="°"> <span class="einheit">°</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Setze den Strahl mit $x = 0$ und $y = ct$ in die Lorentz-Transformation ein; $y$ bleibt quer zur Bewegung unverändert. Die Geschwindigkeitskomponenten in $\Sigma'$ bekommst du, indem du $\mathrm{d}x'/\mathrm{d}t$ und $\mathrm{d}y'/\mathrm{d}t$ jeweils durch $\mathrm{d}t'/\mathrm{d}t$ teilst. Den Winkel liest du aus den Komponenten ab.</p>
@@ -604,7 +711,7 @@
                 $\sqrt{0{,}36 + 0{,}64}\,c = c$ ✓: Das Licht bleibt auch in $\Sigma'$ genau so schnell, obwohl es schräg läuft.<br>
                 (c) $\sin\alpha = |\mathrm{d}x'/\mathrm{d}t'|/c = \beta = 0{,}600$, also $\alpha = 36{,}87°$.</p>
               <p><strong>Zum Nachdenken:</strong> Die Neigung des Lichtstrahls im bewegten System heißt Aberration. Mit $\beta = 9{,}94\cdot 10^{-5}$ für die
-                Erdbahn ergibt sich $\alpha \approx \beta \approx 20{,}5''$. Um bis zu diesen Winkel nach jeder Seite schwankt die scheinbare Richtung
+                Erdbahn ergibt sich $\alpha \approx \beta \approx 20{,}5''$. Um bis zu diesem Winkel nach jeder Seite schwankt die scheinbare Richtung
                 der Sterne im Lauf eines Jahres. Bradley hat ihn 1728 gemessen, und er lässt sich auch ohne Relativitätstheorie
                 als Näherung für kleine $\beta$ verstehen. Was ändert sich bei $\beta \to 1$?</p>
             </details>

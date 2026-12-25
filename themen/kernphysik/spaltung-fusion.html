@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Kernspaltung und Kernfusion">
+  <meta property="og:description" content="Kernreaktionen, Q-Wert und Schwelle; Kernspaltung im Tröpfchenmodell, Spaltbarriere, Energiebilanz, Kettenreaktion und Reaktor; Kernfusion mit Coulomb-Wall, Gamow-Fenster, pp-Kette der Sonne, Lawson-Kriterium, Tokamak und Laserfusion.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kernspaltung und Kernfusion</title>
   <meta name="description" content="Kernreaktionen, Q-Wert und Schwelle; Kernspaltung im Tröpfchenmodell, Spaltbarriere, Energiebilanz, Kettenreaktion und Reaktor; Kernfusion mit Coulomb-Wall, Gamow-Fenster, pp-Kette der Sonne, Lawson-Kriterium, Tokamak und Laserfusion.">
@@ -31,7 +38,7 @@
     "d": "Deuteron (Kern des Deuteriums)",
     "π": "Kreiszahl",
     "ε_0": "elektrische Feldkonstante",
-    "B": "Bindungsenergie des Kerns",
+    "B": "Bindungsenergie des Kerns; in A(a,b)B: Restkern",
     "E": "Energie",
     "E_0": "Lage des Gamow-Maximums",
     "E_C": "Coulomb-Energie des Kerns",
@@ -47,7 +54,7 @@
     "Q": "Q-Wert: bei der Reaktion frei werdende Energie",
     "R": "Kernradius",
     "S_n": "Neutronen-Separationsenergie (Bindung des letzten Neutrons)",
-    "T": "Temperatur bzw. thermische Energie kT des Plasmas",
+    "T": "Temperatur bzw. thermische Energie kT des Plasmas; als T(E): Tunnelwahrscheinlichkeit",
     "T_th": "Schwellenenergie (kinetische Energie des Geschosses)",
     "Z": "Ordnungszahl (Zahl der Protonen)",
     "Z_1": "Ladungszahl des ersten Stoßpartners",
@@ -55,8 +62,8 @@
     "a_C": "Coulomb-Koeffizient der Massenformel (0,71 MeV)",
     "a_S": "Oberflächen-Koeffizient der Massenformel (17,7 MeV)",
     "c": "Lichtgeschwindigkeit",
-    "e": "Elementarladung; in Exponenten Eulersche Zahl",
-    "f": "Faktor der schnellen Spaltung",
+    "e": "Elementarladung; als e⁺: Positron; in Exponenten und als Faktor: Eulersche Zahl",
+    "f": "thermischer Nutzungsfaktor (Anteil der thermischen Neutronen, die im Brennstoff absorbiert werden)",
     "k": "Multiplikationsfaktor (Neutronen der nächsten Generation pro Neutron); in kT: Boltzmann-Konstante",
     "m": "Masse",
     "m_1": "Masse des Geschosses",
@@ -80,7 +87,8 @@
     "σ_f": "Wirkungsquerschnitt für Spaltung",
     "σ_γ": "Wirkungsquerschnitt für Neutroneneinfang",
     "τ": "Generationszeit; beim Plasma: Energieeinschlusszeit",
-    "τ_E": "Energieeinschlusszeit des Plasmas"
+    "τ_E": "Energieeinschlusszeit des Plasmas",
+    "p′": "gestreutes Proton, nach dem Stoß"
   }
   </script>
 </head>
@@ -88,6 +96,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><circle class="fa" cx="22" cy="66" r="4.5"/><path class="a" d="M29 66L46 66M40 69.6L46 66L40 62.4"/><ellipse class="l sl" cx="78" cy="66" rx="27" ry="22"/><path class="t" d="M108 66L124 66M118 69.6L124 66L118 62.4"/><circle class="b sb" cx="152" cy="36" r="17"/><circle class="b sb" cx="152" cy="96" r="14"/><circle class="fa" cx="176" cy="66" r="4.5"/><path class="a" d="M184 66L222 66M216 69.6L222 66L216 62.4"/><circle class="fa" cx="174" cy="53" r="4.5"/><path class="a" d="M182 48L216 28M212.7 34.2L216 28L209 27.9"/><circle class="fa" cx="174" cy="79" r="4.5"/><path class="a" d="M182 84L216 104M209 104.1L216 104L212.7 97.8"/></svg>
         <h1>Kernspaltung und <span class="betont">Kernfusion</span></h1>
         <p class="untertitel">Ein Kilogramm Uran ersetzt fast dreitausend Tonnen Kohle, und die Sonne leuchtet seit viereinhalb Milliarden Jahren
           aus demselben Grund. Hier geht es darum, warum man schwere Kerne spalten und leichte verschmelzen muss, um Energie zu gewinnen,
@@ -98,14 +107,37 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Die Sonne ist riesig heiß. Wie viel Wärme
+              erzeugt ein Kubikmeter mitten in der Sonne im Vergleich zu
+              einem Kubikmeter voller Menschen?</p>
+            <div class="wahl">
+              <button>Milliardenfach mehr</button>
+              <button>Etwa tausendmal mehr</button>
+              <button data-richtig>Weniger</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Tatsächlich
+              weniger: Im Sonneninneren sind es rund 280 Watt pro
+              Kubikmeter, dicht gedrängte Menschen bringen über tausend. Die
+              Sonne leuchtet nur deshalb so hell, weil sie so groß ist.
+              Fusion ist dort also erstaunlich langsam.</p>
+          </div>
+
           <p>Ein einziges Neutron trifft auf einen Kern von Uran-235. Der Kern wackelt, schnürt sich ein wie ein Wassertropfen, der vom
-            Wasserhahn fällt, und reißt in zwei mittelschwere Stücke, etwa Barium und Krypton. Die beiden Bruchstücke sind stark positiv geladen
-            und stoßen sich mit voller Wucht ab. Sie fliegen mit rund 200&nbsp;MeV Energie auseinander. Das ist fünfzig Millionen Mal mehr als
+            Wasserhahn fällt, und reißt in zwei mittelschwere Stücke, etwa Barium und Krypton.</p>
+
+          <p>Die beiden Bruchstücke sind stark positiv geladen
+            und stoßen sich mit voller Wucht ab. Insgesamt werden rund 200&nbsp;MeV frei, das meiste als Bewegungsenergie der Bruchstücke. Das ist fünfzig Millionen Mal mehr als
             bei der Verbrennung eines Kohlenstoffatoms. Dazu werden zwei oder drei neue Neutronen frei.</p>
 
-          <p>Woher kommt diese Energie? Aus der Masse. Die Bruchstücke wiegen zusammen ein knappes Promille weniger als das Uran mit dem Neutron.
+          <h2>Woher kommt die Energie?</h2>
+
+          <p>Woher kommt diese Energie? Aus der Masse. Die Bruchstücke und die neuen Neutronen wiegen zusammen ein knappes Promille weniger als das Uran mit dem Neutron.
             Die fehlende Masse wird nach Einstein zu Energie. Dahinter steckt die Kurve der <a href="bindungsenergie.html">Bindungsenergie</a>
-            (Abb. 1): Wie fest ein Nukleon gebunden ist, hängt davon ab, in welchem Kern es sitzt. Am festesten halten Eisen und Nickel ihre
+            (Abb. 1): Wie fest ein Nukleon gebunden ist, hängt davon ab, in welchem Kern es sitzt.</p>
+
+          <p>Am festesten halten Eisen und Nickel ihre
             Bausteine zusammen. Wer von den schweren Kernen rechts aus Richtung Eisen geht, gewinnt Energie, indem er spaltet. Wer von den leichten
             Kernen links kommt, gewinnt Energie, indem er verschmilzt. Links ist die Kurve viel steiler, deshalb liefert die Fusion pro Kilogramm
             Brennstoff noch einmal viermal mehr als die Spaltung.</p>
@@ -237,9 +269,13 @@
             </div>
           </div>
 
+          <h2>Wie hält man eine Kettenreaktion im Zaum?</h2>
+
           <p>Die neuen Neutronen sind der Schlüssel. Jedes kann den nächsten Urankern spalten, und so entsteht eine
             <strong>Kettenreaktion</strong>. Alles hängt an einer einzigen Zahl: wie viele der Neutronen einer Spaltung im Mittel wieder eine
-            Spaltung auslösen. Ist es weniger als eins, erlischt die Kette. Ist es genau eins, brennt sie gleichmäßig, wie im Reaktor. Ist es mehr,
+            Spaltung auslösen. Ist es weniger als eins, erlischt die Kette.</p>
+
+          <p>Ist es genau eins, brennt sie gleichmäßig, wie im Reaktor. Ist es mehr,
             wächst sie lawinenartig an. In einem kleinen Brocken Uran entkommen die meisten Neutronen durch die Oberfläche, bevor sie etwas
             treffen. Erst ab einer <strong>kritischen Masse</strong> reicht es für eine Kette.</p>
 
@@ -247,13 +283,18 @@
             <span class="titel">Zum Ausprobieren</span>
             <figcaption>Blaue Punkte sind spaltbare Kerne, kleine Punkte Neutronen. Ein Neutron, das einen Kern trifft, spaltet ihn (rot
               aufblitzend, danach hell) und setzt zwei oder drei neue Neutronen frei. Wähle die Größe des Brennstoffs und wie tief die Steuerstäbe
-              (graue Balken) stecken, und schieße ein Neutron hinein. Rechts siehst du, wie viele Neutronen gerade unterwegs sind; die Zahl $k$ unten sagt, wie viele neue Spaltungen ein Neutron in dieser Anordnung im Mittel auslöst. Ein Spielzeugmodell:
+              (graue Balken) stecken, und schieße ein Neutron hinein. Rechts siehst du, wie viele Neutronen gerade unterwegs sind; die Zahl $k$ unten sagt, wie viele Neutronen in frischem Brennstoff im Mittel auf jedes Neutron der vorigen Generation folgen.
+              Sind viele Kerne gespalten, sinkt $k$. Ein Spielzeugmodell:
               Abstände und Zeiten sind nicht maßstäblich.</figcaption>
           </figure>
 
+          <h2>Warum ist Fusion so schwer?</h2>
+
           <p>Fusion ist das Gegenteil und viel schwieriger. Zwei Wasserstoffkerne sind beide positiv geladen und stoßen sich ab. Damit sie
             sich nahe genug kommen, um zu verschmelzen, müssen sie mit enormer Geschwindigkeit aufeinander zufliegen. Das gelingt nur bei
-            Temperaturen von vielen Millionen Grad. Selbst dann reicht die Energie nach der klassischen Physik nicht aus. Die Kerne
+            Temperaturen von vielen Millionen Grad. Selbst dann reicht die Energie nach der klassischen Physik nicht aus.</p>
+
+          <p>Die Kerne
             <a href="../quantenphysik/potentialtopf.html#tunnel">tunneln</a> durch den Wall aus Abstoßung, und das gelingt nur sehr selten. In
             der Sonne wartet ein Proton im Mittel Milliarden Jahre, bis es fusioniert. Weil es dort so unvorstellbar viele davon gibt, verwandelt
             sie trotzdem jede Sekunde 600 Millionen Tonnen Wasserstoff in Helium.</p>
@@ -265,15 +306,18 @@
               <p><strong>Deuterium-Tritium-Fusion.</strong> Die Reaktion, mit der Fusionskraftwerke arbeiten sollen. Vier Fünftel der Energie
                 trägt das Neutron davon.</p>
             </div>
-            <div class="formel-zeile">
+            <div class="formel-zeile" data-symbole='{"e": "Positron (e⁺)"}'>
               $$ 4\,p \;\to\; {}^{4}\mathrm{He} + 2\,\mathrm{e}^+ + 2\,\nu_e + 26{,}7\,\mathrm{MeV} $$
               <p><strong>Wasserstoffbrennen der Sonne.</strong> Über mehrere Zwischenschritte werden aus vier Protonen ein Heliumkern, zwei
-                Positronen und zwei Neutrinos.</p>
+                Positronen und zwei Neutrinos. In den 26,7&nbsp;MeV steckt auch die Energie, die frei wird, wenn sich die Positronen mit Elektronen
+                  vernichten.</p>
             </div>
           </div>
 
           <p>Auf der Erde will man das nachbauen. Man heizt ein dünnes Gas aus Deuterium und Tritium auf 150 Millionen Grad, zehnmal heißer als
-            im Sonneninneren, und hält es mit Magnetfeldern in einem Ring, ohne dass es die Wand berührt. Das funktioniert, aber noch verbraucht
+            im Sonneninneren, und hält es mit Magnetfeldern in einem Ring, ohne dass es die Wand berührt.</p>
+
+          <p>Das funktioniert, aber noch verbraucht
             die Heizung mehr Energie, als die Fusion liefert. 2022 gelang es in den USA zum ersten Mal, mit Laserstrahlen ein Kügelchen
             Brennstoff so stark zusammenzupressen, dass mehr Fusionsenergie herauskam, als das Laserlicht hineingesteckt hatte.</p>
 
@@ -296,19 +340,33 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Bei der Spaltung von Uran wird Masse zu Energie. Sind nach der Spaltung also weniger Protonen und Neutronen da als vorher?</summary>
-              <p>Nein. Zählt man alle Nukleonen in den Bruchstücken und den freien Neutronen zusammen, kommt man auf genau so viele wie vorher. Leichter wird das Ganze, weil die Nukleonen in den mittelschweren Bruchstücken fester gebunden sind als im Uran. Die zusätzliche Bindungsenergie ist als Bewegungsenergie davongeflogen und hat Masse mitgenommen.</p>
-            </details>
-            <details class="frage">
-              <summary>Auf einem Labortisch liegt ein kleiner Würfel aus reinem Uran-235, weit unterhalb der kritischen Masse. Ein einzelnes Neutron aus der Umgebung spaltet einen Kern darin. Kann der Würfel dadurch explodieren?</summary>
-              <p>Nein. Die zwei oder drei neuen Neutronen entkommen in einem so kleinen Stück meist durch die Oberfläche, bevor sie einen weiteren Kern treffen. Im Mittel löst eine Spaltung dann weniger als eine neue aus, und die Kette erlischt nach wenigen Schritten. Erst ab der kritischen Masse bleiben genug Neutronen im Material, damit die Kette sich hält oder anwächst.</p>
-            </details>
-            <details class="frage">
-              <summary>Fusion liefert pro Kilogramm Brennstoff sogar mehr Energie als Spaltung. Warum verschmilzt ein Gemisch aus Deuterium und Tritium dann nicht einfach von selbst, wenn es in einem Behälter bei Zimmertemperatur steht?</summary>
-              <p>Weil sich die positiv geladenen Kerne abstoßen. Bei Zimmertemperatur kommen sie sich nicht annähernd nahe genug, damit die Kernkraft greifen kann. Erst bei vielen Millionen Grad prallen sie so heftig aufeinander, dass einige durch den Wall aus Abstoßung tunneln. Die Energie ist also da, aber hinter einer hohen Schwelle eingesperrt.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Bei der Spaltung von Uran wird Masse zu Energie. Sind nach der Spaltung also weniger Protonen und Neutronen da als vorher?</p>
+              <div class="wahl">
+                <button>Ja, einige lösen sich in Energie auf</button>
+                <button data-richtig>Nein, es sind genauso viele</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Zählt man alle Nukleonen in den Bruchstücken und den freien Neutronen zusammen, kommt man auf genau so viele wie vorher. Leichter wird das Ganze, weil die Nukleonen in den mittelschweren Bruchstücken fester gebunden sind als im Uran. Die zusätzliche Bindungsenergie ist als Bewegungsenergie davongeflogen und hat Masse mitgenommen.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Auf einem Labortisch liegt ein kleiner Würfel aus reinem Uran-235, weit unterhalb der kritischen Masse. Ein einzelnes Neutron aus der Umgebung spaltet einen Kern darin. Kann der Würfel dadurch explodieren?</p>
+              <div class="wahl">
+                <button>Ja, ein Neutron genügt</button>
+                <button>Ja, aber nur ganz schwach</button>
+                <button data-richtig>Nein, zu viele Neutronen entkommen</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die zwei oder drei neuen Neutronen entkommen in einem so kleinen Stück meist durch die Oberfläche, bevor sie einen weiteren Kern treffen. Im Mittel löst eine Spaltung dann weniger als eine neue aus, und die Kette erlischt nach wenigen Schritten. Erst ab der kritischen Masse bleiben genug Neutronen im Material, damit die Kette sich hält oder anwächst.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Fusion liefert pro Kilogramm Brennstoff sogar mehr Energie als Spaltung. Warum verschmilzt ein Gemisch aus Deuterium und Tritium dann nicht einfach von selbst, wenn es in einem Behälter bei Zimmertemperatur steht?</p>
+              <div class="wahl">
+                <button data-richtig>Die Kerne stoßen sich ab</button>
+                <button>Es fehlt der Sauerstoff</button>
+                <button>Tritium zerfällt vorher</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Weil sich die positiv geladenen Kerne abstoßen. Bei Zimmertemperatur kommen sie sich nicht annähernd nahe genug, damit die Kernkraft greifen kann. Erst bei vielen Millionen Grad prallen sie so heftig aufeinander, dass einige durch den Wall aus Abstoßung tunneln. Die Energie ist also da, aber hinter einer hohen Schwelle eingesperrt.</p>
+            </div>
           </div>
         </section>
 
@@ -318,19 +376,18 @@
           <p>Spaltung und Fusion sind Sonderfälle von <strong>Kernreaktionen</strong>: Ein Geschoss $a$ trifft einen Zielkern $A$, heraus kommen
             ein leichtes Teilchen $b$, das man misst, und ein Restkern $B$. Kurz schreibt man</p>
           $$ A + a \;\to\; B + b \qquad\text{oder}\qquad A(a,b)B . $$
-          <p>So ist $^{197}\mathrm{Au}(n,\gamma)^{198}\mathrm{Au}$ ein Neutroneneinfang, bei dem ein Gammaquant den Impuls übernimmt, und
+          <p>So ist $^{197}\mathrm{Au}(n,\gamma)^{198}\mathrm{Au}$ ein Neutroneneinfang, bei dem die frei werdende Energie als Gammaquant abgegeben wird, und
             $^{40}\mathrm{Ca}(p,p')^{40}\mathrm{Ca}^*$ eine inelastische Streuung, die den Kern anregt (Stern). Erhalten bleiben Energie, Impuls,
-            Drehimpuls, Parität und Ladung. Solange keine schwache Wechselwirkung beteiligt ist und keine Mesonen entstehen, bleiben auch
-            Protonen- und Neutronenzahl getrennt erhalten. Die Energiebilanz fasst der <strong>Q-Wert</strong> zusammen:</p>
-          $$ Q = \Big(\sum m_\text{vorher} - \sum m_\text{nachher}\Big)c^2 = \sum E_\text{kin,nachher} - \sum E_\text{kin,vorher} . $$
+            Drehimpuls und Ladung. Solange keine schwache Wechselwirkung beteiligt ist und keine Mesonen entstehen, bleiben auch
+            die Parität sowie Protonen- und Neutronenzahl getrennt erhalten. Die Energiebilanz fasst der <strong>Q-Wert</strong> zusammen:</p>
+          $$ \begin{aligned} Q &= \Big(\sum m_\text{vorher} - \sum m_\text{nachher}\Big)c^2 \\ &= \sum E_\text{kin,nachher} - \sum E_\text{kin,vorher} . \end{aligned} $$
           <p>Bleiben Protonen- und Neutronenzahl erhalten, darf man statt der Kernmassen die tabellierten Massenexzesse der Atome einsetzen;
             die Elektronenmassen fallen heraus. Ebenso gilt $Q = \sum B_\text{nachher} - \sum B_\text{vorher}$: Die Reaktion liefert genau
             die Bindungsenergie, die dazugewonnen wird. Bei $Q \gt 0$ heißt die Reaktion exotherm, bei $Q \lt 0$ endotherm.</p>
           <p>Eine endotherme Reaktion braucht mehr als nur $|Q|$ an Bewegungsenergie. Ruht der Zielkern im Labor, muss der Schwerpunkt
             nämlich auch nach der Reaktion weiterfliegen, und diese Bewegungsenergie ist für die Reaktion verloren. Aus der
             <a href="../relativitaet/relativistische-dynamik.html#schwelle">invarianten Masse</a> folgt die <strong>Schwellenenergie</strong></p>
-          $$ T_\text{th} = \frac{\big(\sum m_\text{nachher}\big)^2 - \big(\sum m_\text{vorher}\big)^2}{2m_2}\,c^2
-             = -Q\,\frac{\sum m_\text{vorher} + \sum m_\text{nachher}}{2m_2} \approx -Q\left(1 + \frac{m_1}{m_2}\right) , $$
+          $$ \begin{aligned} T_\text{th} &= \frac{\big(\sum m_\text{nachher}\big)^2 - \big(\sum m_\text{vorher}\big)^2}{2m_2}\,c^2 \\ &= -Q\,\frac{\sum m_\text{vorher} + \sum m_\text{nachher}}{2m_2} \\ &\approx -Q\left(1 + \frac{m_1}{m_2}\right) , \end{aligned} $$
           <p>mit der Masse $m_1$ des Geschosses und $m_2$ des Zielkerns. Ein leichtes Geschoss auf einen schweren Kern braucht kaum mehr als
             $|Q|$, ein schweres Geschoss auf einen leichten Kern viel mehr.</p>
 
@@ -359,7 +416,7 @@
             <table>
               <thead><tr><th>Vorgang</th><th>Energie pro Reaktion</th><th>Energie pro Kilogramm Brennstoff</th></tr></thead>
               <tbody>
-                <tr><td>Verbrennung von Kohle ($\mathrm{C} + \mathrm{O_2}$)</td><td>$4\,\mathrm{eV}$</td><td>$2{,}9 \cdot 10^{7}\,\mathrm{J}$</td></tr>
+                <tr><td>Verbrennung von Steinkohle (im Wesentlichen $\mathrm{C} + \mathrm{O_2}$)</td><td>$4\,\mathrm{eV}$</td><td>$2{,}9 \cdot 10^{7}\,\mathrm{J}$</td></tr>
                 <tr><td>Spaltung von $^{235}\mathrm{U}$</td><td>$200\,\mathrm{MeV}$</td><td>$8{,}2 \cdot 10^{13}\,\mathrm{J}$</td></tr>
                 <tr><td>Fusion D + T</td><td>$17{,}6\,\mathrm{MeV}$</td><td>$3{,}4 \cdot 10^{14}\,\mathrm{J}$</td></tr>
                 <tr><td>Wasserstoffbrennen (4 p → He)</td><td>$26{,}7\,\mathrm{MeV}$</td><td>$6{,}4 \cdot 10^{14}\,\mathrm{J}$</td></tr>
@@ -372,17 +429,28 @@
 
           <h2 id="spaltung">Spaltung im Tröpfchenmodell</h2>
           <p>Warum zerfällt Uran nicht sofort von selbst, wenn die Spaltung doch $200\,\mathrm{MeV}$ freisetzt? Weil der Weg dorthin über einen
-            Berg führt. Bohr und Wheeler beschrieben 1939 den Kern als geladenen Flüssigkeitstropfen. Verformt man eine Kugel vom Radius $R$
-            bei gleichem Volumen zu einem Ellipsoid mit den Halbachsen $R(1+\varepsilon)$ und $R/\sqrt{1+\varepsilon}$, ändern sich die beiden
-            formabhängigen Terme der Massenformel:</p>
-          $$ E_S(\varepsilon) = E_S^{(0)}\left(1 + \tfrac{2}{5}\varepsilon^2 + \ldots\right), \qquad
-             E_C(\varepsilon) = E_C^{(0)}\left(1 - \tfrac{1}{5}\varepsilon^2 + \ldots\right) , $$
-          <p>mit $E_S^{(0)} = a_S A^{2/3}$ und $E_C^{(0)} = a_C Z^2 A^{-1/3}$ für die Kugel. Die Oberfläche wächst und kostet Energie, die
-            Ladungen rücken auseinander und sparen Energie. Die Summe ändert sich um</p>
-          $$ \Delta E = \frac{\varepsilon^2}{5}\left(2E_S^{(0)} - E_C^{(0)}\right) . $$
-          <p>Solange $E_C^{(0)} \lt 2E_S^{(0)}$ ist, kostet jede kleine Verformung Energie, und die Kugel ist stabil. Das Verhältnis heißt
-            <strong>Spaltbarkeitsparameter</strong></p>
-          $$ x = \frac{E_C^{(0)}}{2E_S^{(0)}} = \frac{a_C}{2a_S}\,\frac{Z^2}{A} \approx \frac{1}{50}\,\frac{Z^2}{A} . $$
+            Berg führt. Bohr und Wheeler beschrieben 1939 den Kern als geladenen Flüssigkeitstropfen.</p>
+
+          <ol class="herleitung">
+            <li>
+              <p>Verformt man eine Kugel vom Radius $R$
+                bei gleichem Volumen zu einem Ellipsoid mit den Halbachsen $R(1+\varepsilon)$ und $R/\sqrt{1+\varepsilon}$, ändern sich die beiden
+                formabhängigen Terme der Massenformel:</p>
+              $$ \begin{gathered} E_S(\varepsilon) = E_S^{(0)}\left(1 + \tfrac{2}{5}\varepsilon^2 + \ldots\right), \\ E_C(\varepsilon) = E_C^{(0)}\left(1 - \tfrac{1}{5}\varepsilon^2 + \ldots\right) , \end{gathered} $$
+              <p>mit $E_S^{(0)} = a_S A^{2/3}$ und $E_C^{(0)} = a_C Z^2 A^{-1/3}$ für die Kugel. Die Oberfläche wächst und kostet Energie, die
+                Ladungen rücken auseinander und sparen Energie.</p>
+            </li>
+            <li>
+              <p>Die Summe ändert sich um</p>
+              $$ \Delta E = \frac{\varepsilon^2}{5}\left(2E_S^{(0)} - E_C^{(0)}\right) . $$
+            </li>
+            <li>
+              <p>Solange $E_C^{(0)} \lt 2E_S^{(0)}$ ist, kostet jede kleine Verformung Energie, und die Kugel ist stabil. Das Verhältnis heißt
+                <strong>Spaltbarkeitsparameter</strong></p>
+              $$ x = \frac{E_C^{(0)}}{2E_S^{(0)}} = \frac{a_C}{2a_S}\,\frac{Z^2}{A} \approx \frac{1}{50}\,\frac{Z^2}{A} . $$
+            </li>
+          </ol>
+
           <div class="merkkasten">
             <span class="titel">Spaltbarkeit im Tröpfchenmodell</span>
             $$ x = \frac{a_C}{2a_S}\,\frac{Z^2}{A}, \qquad \left(\frac{Z^2}{A}\right)_\text{krit} = \frac{2a_S}{a_C} \approx 50 $$
@@ -450,7 +518,7 @@
           </figure>
           <p>Unterhalb der Barriere bleibt nur Tunneln, die <strong>spontane Spaltung</strong>. Wie beim Alphazerfall hängt die Rate
             exponentiell von Höhe und Breite der Barriere ab: Für $^{238}\mathrm{U}$ beträgt die partielle Halbwertszeit $8 \cdot 10^{15}$ Jahre,
-            für $^{252}\mathrm{Cf}$ nur 85 Jahre. Bei den schwersten künstlichen Elementen wird die spontane Spaltung zum wichtigsten Zerfall.</p>
+            für $^{252}\mathrm{Cf}$ nur 85 Jahre. Bei manchen künstlichen Kernen, etwa $^{258}\mathrm{Fm}$, ist die spontane Spaltung sogar der wichtigste Zerfall.</p>
 
           <h2 id="u235">Warum Uran-235 und nicht Uran-238</h2>
           <p>Ein langsames Neutron bringt kaum Bewegungsenergie mit. Den Zwischenkern regt vor allem seine Bindungsenergie an, also die
@@ -460,13 +528,12 @@
             $^{236}\mathrm{U}$, in dem sich das neue Neutron mit dem ungepaarten zu einem Paar verbindet: $S_n = 6{,}55\,\mathrm{MeV}$, mehr als
             die Barriere. Fängt dagegen $^{238}\mathrm{U}$ ein Neutron ein, bleibt das neue in $^{239}\mathrm{U}$ ungepaart:
             $S_n = 4{,}81\,\mathrm{MeV}$, gut ein MeV unter der Barriere. Uran-238 spaltet deshalb erst mit schnellen Neutronen über etwa
-            $1\,\mathrm{MeV}$. Thermisch spaltbar sind nur Kerne mit ungerader Neutronenzahl: $^{233}\mathrm{U}$, $^{235}\mathrm{U}$,
+            $1\,\mathrm{MeV}$. Gut thermisch spaltbar sind vor allem Kerne mit ungerader Neutronenzahl, etwa $^{233}\mathrm{U}$, $^{235}\mathrm{U}$,
             $^{239}\mathrm{Pu}$ und $^{241}\mathrm{Pu}$. Davon kommt nur Uran-235 in der Natur vor, mit $0{,}72\,\%$ Anteil am natürlichen Uran.</p>
 
           <h2 id="energiebilanz">Energiebilanz und Spaltprodukte</h2>
           <p>Die Spaltung von $^{235}\mathrm{U}$ hat viele Ausgänge; der Q-Wert hängt vom Paar ab, etwa</p>
-          $$ {}^{235}\mathrm{U} + n \to {}^{141}\mathrm{Ba} + {}^{92}\mathrm{Kr} + 3n \quad (Q = 173\,\mathrm{MeV}), \qquad
-             {}^{235}\mathrm{U} + n \to {}^{140}\mathrm{Xe} + {}^{94}\mathrm{Sr} + 2n \quad (Q = 185\,\mathrm{MeV}) . $$
+          $$ \begin{gathered} {}^{235}\mathrm{U} + n \to {}^{141}\mathrm{Ba} + {}^{92}\mathrm{Kr} + 3n \quad (Q = 173\,\mathrm{MeV}), \\ {}^{235}\mathrm{U} + n \to {}^{140}\mathrm{Xe} + {}^{94}\mathrm{Sr} + 2n \quad (Q = 185\,\mathrm{MeV}) . \end{gathered} $$
           <p>Die Bruchstücke haben fast dasselbe Verhältnis $N/Z$ wie das Uran, also viel zu viele Neutronen für ihre Masse. Sie dampfen in
             $10^{-14}\,\mathrm{s}$ einige <strong>prompte Neutronen</strong> ab, im Mittel $\nu = 2{,}43$, und zerfallen dann über Ketten von
             Betazerfällen in stabile Kerne. Gemittelt über alle Ausgänge verteilt sich die Energie so:</p>
@@ -541,13 +608,13 @@
               (logarithmische Skala, Summe 200&nbsp;%, weil jede Spaltung zwei Bruchstücke hat; die Ränder fallen noch weiter ab). Zwei Höcker bei 95 und 139, eine symmetrische
               Teilung ist einige hundert Mal seltener. Näherung an Lehrbuchdaten.</figcaption>
           </figure>
-          <p>Unter den Spaltprodukten sind die, die den Atommüll so gefährlich machen: $^{131}\mathrm{I}$ (8 Tage), $^{137}\mathrm{Cs}$ (30 Jahre)
+          <p>Unter den Spaltprodukten sind die, die Reaktorunfälle und Atommüll so gefährlich machen: $^{131}\mathrm{I}$ (8 Tage), $^{137}\mathrm{Cs}$ (30 Jahre)
             und $^{90}\mathrm{Sr}$ (29 Jahre). Dazu kommen schwere Kerne, die aus $^{238}\mathrm{U}$ durch Neutroneneinfang entstehen, vor allem
             Plutonium mit Halbwertszeiten von Zehntausenden Jahren.</p>
 
           <h2 id="kettenreaktion">Die Kettenreaktion</h2>
           <p>Der <strong>Multiplikationsfaktor</strong> $k$ ist die Zahl der Neutronen einer Generation, geteilt durch die der vorigen. Nach
-            $n$ Generationen der Dauer $\tau$ ist</p>
+            der Zeit $t$, also $t/\tau$ Generationen der Dauer $\tau$, ist</p>
           $$ N(t) = N_0\,k^{t/\tau} = N_0\,\mathrm{e}^{(k-1)\,t/\tau} \quad\text{für } k \approx 1 . $$
           <p>Bei $k \lt 1$ heißt die Anordnung unterkritisch, bei $k = 1$ kritisch, bei $k \gt 1$ überkritisch. Für einen unendlich großen
             thermischen Reaktor zerlegt man $k$ in vier Faktoren, die nacheinander das Schicksal eines Neutrons verfolgen:</p>
@@ -566,7 +633,7 @@
             <strong>Moderator</strong> bremst sie in elastischen Stößen ab. Pro Stoß sinkt der Logarithmus der Energie im Mittel um</p>
           $$ \xi = 1 + \frac{(A-1)^2}{2A}\,\ln\frac{A-1}{A+1} , $$
           <p>für Wasserstoff um $\xi = 1$, für Deuterium $0{,}73$, für Kohlenstoff $0{,}16$. Von $2\,\mathrm{MeV}$ auf $0{,}025\,\mathrm{eV}$ sind
-            es $\ln(8 \cdot 10^7) = 18{,}2$ Einheiten, also 18 Stöße in Wasser, 25 in schwerem Wasser und 115 in Graphit (siehe auch
+            es $\ln(8 \cdot 10^7) = 18{,}2$ Einheiten, also 18 Stöße an Wasserstoff, 25 an Deuterium und 115 in Graphit (siehe auch
             <a href="strahlung-materie.html#neutronen">Strahlung in Materie</a>). Normales Wasser bremst am besten, fängt aber selbst Neutronen
             ein; deshalb braucht ein Leichtwasserreaktor auf 3 bis 5&nbsp;% angereichertes Uran, während Schwerwasser- und Graphitreaktoren mit
             Natururan auskommen.</p>
@@ -579,7 +646,7 @@
             1986 in Tschernobyl.</p>
           <p>Abschalten beendet die Spaltung, nicht aber die Zerfälle der Spaltprodukte. Die <strong>Nachzerfallswärme</strong> folgt grob
             der Näherung von Way und Wigner</p>
-          $$ \frac{P(t)}{P_0} \approx 0{,}062\;t^{-0{,}2} \qquad (t \text{ in Sekunden, nach langem Betrieb}) : $$
+          $$ \begin{gathered} \frac{P(t)}{P_0} \approx 0{,}062\;t^{-0{,}2} \\ (t \text{ in Sekunden, nach langem Betrieb}) : \end{gathered} $$
           <p>gut 6&nbsp;% direkt nach dem Abschalten, gut 1&nbsp;% nach einer Stunde, gut ein halbes Prozent nach einem Tag. Bei einem Reaktor mit
             $3\,\mathrm{GW}$ Wärmeleistung sind das nach einem Tag noch $20\,\mathrm{MW}$. Fällt die Kühlung aus, schmilzt der Kern, wie 2011 in
             Fukushima.</p>
@@ -598,14 +665,14 @@
             Kraftwerk und $1{,}6 \cdot 10^7\,\mathrm{K}$ ($kT = 1{,}35\,\mathrm{keV}$) für die Sonne. Zwei Effekte wirken zusammen. Erstens
             hat die Maxwell-Boltzmann-Verteilung einen Schwanz zu hohen Energien, der wie $\mathrm{e}^{-E/kT}$ abfällt. Zweitens tunneln die Kerne
             durch den Wall; für $E \ll V_C$ ist die Wahrscheinlichkeit (wie beim <a href="radioaktiver-zerfall.html#alphazerfall">Alphazerfall</a>)</p>
-          $$ T(E) \approx \exp\!\left(-\sqrt{\frac{E_G}{E}}\right), \qquad E_G = 2m_rc^2\left(\pi\alpha Z_1 Z_2\right)^2 , $$
+          $$ \begin{gathered} T(E) \approx \exp\!\left(-\sqrt{\frac{E_G}{E}}\right), \\ E_G = 2m_rc^2\left(\pi\alpha Z_1 Z_2\right)^2 , \end{gathered} $$
           <p>mit der reduzierten Masse $m_r$ und der Feinstrukturkonstante $\alpha$. Die <strong>Gamow-Energie</strong> $E_G$ ist für zwei
             Protonen $493\,\mathrm{keV}$, für D + T $1{,}18\,\mathrm{MeV}$. Der eine Faktor fällt mit der Energie, der andere steigt. Ihr Produkt
             hat ein scharfes Maximum, das <strong>Gamow-Fenster</strong> (Abb. 4), bei</p>
           $$ E_0 = \left(\frac{E_G\,(kT)^2}{4}\right)^{1/3} . $$
           <div class="merkkasten">
             <span class="titel">Gamow-Fenster</span>
-            $$ \sigma v \;\propto\; \exp\!\left(-\frac{E}{kT} - \sqrt{\frac{E_G}{E}}\right), \qquad E_0 = \left(\frac{E_G\,(kT)^2}{4}\right)^{1/3} $$
+            $$ \begin{gathered} \text{Beitrag zur Rate} \;\propto\; \exp\!\left(-\frac{E}{kT} - \sqrt{\frac{E_G}{E}}\right), \\ E_0 = \left(\frac{E_G\,(kT)^2}{4}\right)^{1/3} \end{gathered} $$
             <p>Fusion geschieht fast nur in einem schmalen Energiebereich um $E_0$, weit über der mittleren thermischen Energie und weit unter
               dem Coulomb-Wall.</p>
           </div>
@@ -614,7 +681,7 @@
             in der Sonne etwa wie $T^4$, im CNO-Zyklus schwerer Sterne wie $T^{18}$.</p>
 
           <figure class="abbildung">
-            <svg class="abb" viewBox="0 0 640 330" role="img" aria-label="Drei Kurven über der Energie von 0 bis 20 keV: Die Maxwell-Boltzmann-Verteilung fällt von links steil ab, die Tunnelwahrscheinlichkeit steigt nach rechts steil an, ihr Produkt bildet einen schmalen Höcker um 6 keV, das Gamow-Fenster.">
+            <svg class="abb" viewBox="0 0 640 330" role="img" aria-label="Drei Kurven über der Energie von 0 bis 20 keV: Der Boltzmann-Faktor fällt von links steil ab, die Tunnelwahrscheinlichkeit steigt nach rechts steil an, ihr Produkt bildet einen schmalen Höcker um 6 keV, das Gamow-Fenster.">
 <defs><marker id="pfeil-sf4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker></defs>
 <path class="achse" d="M56 272L622 272" marker-end="url(#pfeil-sf4)"/>
 <path class="achse" d="M56 272L56 14" marker-end="url(#pfeil-sf4)"/>
@@ -638,13 +705,13 @@
 <text x="233" y="112.2" class="klein kupfer halo" text-anchor="start">Gamow-Fenster um E₀ = 6,1 keV</text>
 <path class="hilfslinie" d="M93.5 122L93.5 272"/>
 <text x="98.5" y="120" class="klein halo" text-anchor="start">kT = 1,35 keV</text>
-<text x="117.2" y="221.8" class="klein halo" text-anchor="start">Maxwell-Boltzmann</text>
+<text x="117.2" y="221.8" class="klein halo" text-anchor="start">Boltzmann-Faktor</text>
 <text x="486.9" y="138" class="klein blau halo" text-anchor="end">Tunnelwahrscheinlichkeit</text>
 <text x="486.9" y="154" class="klein halo" text-anchor="end">(bei 20 keV erst 0,7 %)</text>
 </svg>
-<figcaption>Abb. 4: Das Gamow-Fenster für zwei Protonen im Sonnenkern ($kT = 1{,}35\,\mathrm{keV}$). Grau: Anteil der Teilchenpaare
-              mit der Energie $E$ (Maxwell-Boltzmann), er fällt steil ab. Blau: Tunnelwahrscheinlichkeit, sie steigt steil an. Rot: ihr Produkt,
-              für die Darstellung stark vergrößert. Fusion findet fast nur zwischen etwa 3 und 10&nbsp;keV statt.</figcaption>
+<figcaption>Abb. 4: Das Gamow-Fenster für zwei Protonen im Sonnenkern ($kT = 1{,}35\,\mathrm{keV}$). Grau: der Boltzmann-Faktor
+              $\mathrm{e}^{-E/kT}$ aus der Maxwell-Boltzmann-Verteilung, er fällt steil ab. Blau: Tunnelwahrscheinlichkeit, sie steigt steil an. Rot: ihr Produkt,
+              für die Darstellung stark vergrößert. Gut 80&nbsp;% der Fusionen finden zwischen etwa 3 und 10&nbsp;keV statt.</figcaption>
           </figure>
 
           <h2 id="sonne">Fusion in der Sonne</h2>
@@ -657,7 +724,7 @@
             $^{3}\mathrm{He} + {}^{3}\mathrm{He} \to {}^{4}\mathrm{He} + 2p$. Insgesamt wandelt diese <strong>pp-Kette</strong> vier Protonen in
             einen Heliumkern um und setzt $26{,}73\,\mathrm{MeV}$ frei, wovon die zwei Neutrinos im Mittel $0{,}6\,\mathrm{MeV}$ mitnehmen. In
             schwereren Sternen überwiegt der <strong>CNO-Zyklus</strong>, in dem Kohlenstoff, Stickstoff und Sauerstoff als Katalysatoren dienen:
-            Sie fangen nacheinander vier Protonen ein, machen zwei Betazerfälle und spalten am Ende ein Heliumkern ab. Mehr dazu auf der Seite
+            Sie fangen nacheinander vier Protonen ein, machen zwei Betazerfälle und spalten am Ende einen Heliumkern ab. Mehr dazu auf der Seite
             <a href="../astrophysik/sternentwicklung.html#hauptreihe">Sternentwicklung</a>.</p>
           <p>Die Leuchtkraft der Sonne von $3{,}83 \cdot 10^{26}\,\mathrm{W}$ verlangt $9 \cdot 10^{37}$ Heliumkerne pro Sekunde. Dabei entstehen
             doppelt so viele Neutrinos; auf der Erde kommen davon $6{,}5 \cdot 10^{10}$ pro Quadratzentimeter und Sekunde an, auch nachts, denn
@@ -674,7 +741,7 @@
             bleibt geladen im Plasma und heizt es, das Neutron fliegt hinaus und gibt seine Energie in der Wand ab.</p>
           <p>Ein Plasma der Dichte $n$ verliert Energie durch Wärmeleitung und Strahlung; die <strong>Energieeinschlusszeit</strong> $\tau_E$ misst,
             wie lange es seine Wärme hält. Zündung, also Heizung allein durch die Alphateilchen, verlangt nach Lawson</p>
-          $$ n\,T\,\tau_E \gtrsim 3 \cdot 10^{21}\,\mathrm{keV\,s\,m^{-3}} \qquad (\text{D-T bei } T \approx 10 \text{ bis } 20\,\mathrm{keV}) . $$
+          $$ \begin{gathered} n\,T\,\tau_E \gtrsim 3 \cdot 10^{21}\,\mathrm{keV\,s\,m^{-3}} \\ (\text{D-T bei } T \approx 10 \text{ bis } 20\,\mathrm{keV}) . \end{gathered} $$
           <div class="merkkasten">
             <span class="titel">Lawson-Kriterium (Tripelprodukt)</span>
             $$ n\,T\,\tau_E \gtrsim 3 \cdot 10^{21}\,\mathrm{keV\,s\,m^{-3}} $$
@@ -691,7 +758,7 @@
 
         <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
 
-          <div class="beispiel">
+          <div class="beispiel" data-symbole='{"N": "Zahl der Kerne", "N_A": "Avogadro-Konstante"}'>
             <h3>Beispiel 1: Wie viel Energie steckt in einem Kilogramm Uran-235?</h3>
             <p>Berechne den Q-Wert der Spaltung $^{235}\mathrm{U} + n \to {}^{141}\mathrm{Ba} + {}^{92}\mathrm{Kr} + 3n$ aus Massenexzessen.
               Wie viel Energie liefert ein Kilogramm $^{235}\mathrm{U}$, wenn jede Spaltung im Mittel $200\,\mathrm{MeV}$ Wärme bringt? Vergleiche
@@ -703,16 +770,16 @@
             <ol class="schritte">
               <li>
                 <p><strong>Q-Wert.</strong> Protonen- und Neutronenzahl bleiben erhalten, also dürfen die Massenexzesse statt der Massen stehen:</p>
-                $$ Q = \Delta(^{235}\mathrm{U}) + \Delta(n) - \Delta(^{141}\mathrm{Ba}) - \Delta(^{92}\mathrm{Kr}) - 3\Delta(n) $$
-                $$ Q = (40{,}92 + 8{,}07 + 79{,}73 + 68{,}77 - 24{,}21)\,\mathrm{MeV} = 173{,}3\,\mathrm{MeV} . $$
+                $$ \begin{aligned} Q &= \Delta(^{235}\mathrm{U}) + \Delta(n) - \Delta(^{141}\mathrm{Ba}) \\ &\quad - \Delta(^{92}\mathrm{Kr}) - 3\Delta(n) \end{aligned} $$
+                $$ \begin{aligned} Q &= (40{,}92 + 8{,}07 + 79{,}73 + 68{,}77 \\ &\quad - 24{,}21)\,\mathrm{MeV} = 173{,}3\,\mathrm{MeV} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Zahl der Kerne</strong> in einem Kilogramm:</p>
-                $$ N = \frac{1000\,\mathrm{g}}{235\,\mathrm{g/mol}} \cdot 6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}} = 2{,}56 \cdot 10^{24} . $$
+                $$ \begin{aligned} N &= \frac{1000\,\mathrm{g}}{235\,\mathrm{g/mol}} \cdot 6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}} \\ &= 2{,}56 \cdot 10^{24} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Energie</strong> mit $200\,\mathrm{MeV}$ pro Spaltung:</p>
-                $$ E = 2{,}56 \cdot 10^{24} \cdot 200\,\mathrm{MeV} \cdot 1{,}602 \cdot 10^{-13}\,\mathrm{J/MeV} = 8{,}2 \cdot 10^{13}\,\mathrm{J} . $$
+                $$ \begin{aligned} E &= 2{,}56 \cdot 10^{24} \cdot 200\,\mathrm{MeV} \\ &\quad \cdot 1{,}602 \cdot 10^{-13}\,\mathrm{J/MeV} = 8{,}2 \cdot 10^{13}\,\mathrm{J} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Vergleich:</strong></p>
@@ -728,7 +795,7 @@
               das sind $2{,}3 \cdot 10^7\,\mathrm{kWh}$ Wärme. Die verschwundene Masse ist $E/c^2 = 0{,}9\,\mathrm{g}$, knapp ein Promille.</p>
           </div>
 
-          <div class="beispiel">
+          <div class="beispiel" data-symbole='{"p": "Impuls"}'>
             <h3>Beispiel 2: Wie die Energie der D-T-Fusion verteilt wird</h3>
             <p>Bei der Reaktion $^{2}\mathrm{H} + {}^{3}\mathrm{H} \to {}^{4}\mathrm{He} + n$ seien die Ausgangskerne fast in Ruhe. Berechne $Q$
               und die Energien von Neutron und Alphateilchen. Wie hoch ist der Coulomb-Wall, wenn sich die Kerne bis auf $3\,\mathrm{fm}$
@@ -740,13 +807,12 @@
             <ol class="schritte">
               <li>
                 <p><strong>Q-Wert:</strong></p>
-                $$ Q = (13{,}136 + 14{,}950 - 2{,}425 - 8{,}071)\,\mathrm{MeV} = 17{,}59\,\mathrm{MeV} . $$
+                $$ \begin{aligned} Q &= (13{,}136 + 14{,}950 - 2{,}425 \\ &\quad - 8{,}071)\,\mathrm{MeV} = 17{,}59\,\mathrm{MeV} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Impulserhaltung.</strong> Der Anfangsimpuls ist null, also haben Neutron und Alphateilchen entgegengesetzt gleiche
                   Impulse $p$. Nichtrelativistisch gilt $E = p^2/(2m)$, die Energien verhalten sich umgekehrt wie die Massen:</p>
-                $$ \frac{E_n}{E_\alpha} = \frac{m_\alpha}{m_n}, \qquad E_n = Q\,\frac{m_\alpha}{m_\alpha + m_n}
-                   = 17{,}59\,\mathrm{MeV} \cdot \frac{3727}{4667} = 14{,}05\,\mathrm{MeV} . $$
+                $$ \begin{gathered} \frac{E_n}{E_\alpha} = \frac{m_\alpha}{m_n}, \\ \begin{aligned} E_n &= Q\,\frac{m_\alpha}{m_\alpha + m_n} = 17{,}59\,\mathrm{MeV} \cdot \frac{3727}{4667} \\ &= 14{,}05\,\mathrm{MeV} . \end{aligned} \end{gathered} $$
               </li>
               <li>
                 <p><strong>Alphateilchen:</strong> $E_\alpha = Q - E_n = 3{,}54\,\mathrm{MeV}$.</p>
@@ -759,14 +825,14 @@
                 <p><strong>Einheitencheck:</strong> Das Massenverhältnis ist einheitenlos, MeV mal fm durch fm ergibt MeV.</p>
               </li>
             </ol>
-            <p><strong>Ergebnis und Plausibilität:</strong> Das Neutron trägt $14{,}1\,\mathrm{MeV}$ davon, genau vier Fünftel; das leichte
+            <p><strong>Ergebnis und Plausibilität:</strong> Das Neutron trägt $14{,}05\,\mathrm{MeV}$ davon, fast genau vier Fünftel; das leichte
               Teilchen bekommt beim Zweikörperzerfall immer den Löwenanteil. Für die Heizung des Plasmas bleibt nur das Fünftel des
               Alphateilchens. Der Wall ist mit $0{,}5\,\mathrm{MeV}$ fünfzigmal höher als die thermische Energie $kT = 10\,\mathrm{keV}$ eines
               Fusionsplasmas, und die Gesamtenergie $Q$ ist rund 37-mal höher als der Wall: Man investiert wenig und gewinnt viel, wenn man nur
               hinüberkommt.</p>
           </div>
 
-          <div class="beispiel">
+          <div class="beispiel" data-symbole='{"N": "Zahl der Heliumkerne (mit Punkt: pro Sekunde)", "N_He": "Zahl der Heliumkerne (mit Punkt: pro Sekunde)"}'>
             <h3>Beispiel 3: Was die Sonne jede Sekunde umsetzt</h3>
             <p>Die Sonne strahlt $L = 3{,}83 \cdot 10^{26}\,\mathrm{W}$ ab. Wie viele Heliumkerne entstehen pro Sekunde, wie viel Masse verliert
               sie, und wie viele Sonnenneutrinos treffen pro Sekunde einen Quadratzentimeter auf der Erde?</p>
@@ -776,7 +842,7 @@
             <ol class="schritte">
               <li>
                 <p><strong>Wärme pro Heliumkern</strong> (ohne Neutrinos):</p>
-                $$ (26{,}73 - 0{,}59)\,\mathrm{MeV} = 26{,}14\,\mathrm{MeV} = 4{,}19 \cdot 10^{-12}\,\mathrm{J} . $$
+                $$ \begin{aligned} (26{,}73 - 0{,}59)\,\mathrm{MeV} &= 26{,}14\,\mathrm{MeV} \\ &= 4{,}19 \cdot 10^{-12}\,\mathrm{J} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Rate:</strong></p>
@@ -784,13 +850,11 @@
               </li>
               <li>
                 <p><strong>Massenverlust</strong> durch die Abstrahlung:</p>
-                $$ \dot m = \frac{L}{c^2} = \frac{3{,}83 \cdot 10^{26}\,\mathrm{W}}{(2{,}998 \cdot 10^8\,\mathrm{m/s})^2}
-                   = 4{,}3 \cdot 10^{9}\,\mathrm{kg/s} . $$
+                $$ \begin{aligned} \dot m &= \frac{L}{c^2} = \frac{3{,}83 \cdot 10^{26}\,\mathrm{W}}{(2{,}998 \cdot 10^8\,\mathrm{m/s})^2} \\ &= 4{,}3 \cdot 10^{9}\,\mathrm{kg/s} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Neutrinofluss.</strong> Zwei Neutrinos pro Heliumkern verteilen sich auf eine Kugel mit dem Radius der Erdbahn:</p>
-                $$ \Phi = \frac{2 \cdot 9{,}1 \cdot 10^{37}\,\mathrm{s^{-1}}}{4\pi\,(1{,}496 \cdot 10^{13}\,\mathrm{cm})^2}
-                   = 6{,}5 \cdot 10^{10}\,\mathrm{cm^{-2}\,s^{-1}} . $$
+                $$ \begin{aligned} \Phi &= \frac{2 \cdot 9{,}1 \cdot 10^{37}\,\mathrm{s^{-1}}}{4\pi\,(1{,}496 \cdot 10^{13}\,\mathrm{cm})^2} \\ &= 6{,}5 \cdot 10^{10}\,\mathrm{cm^{-2}\,s^{-1}} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Einheitencheck:</strong> W durch J ergibt $\mathrm{s^{-1}}$; $\mathrm{W}/(\mathrm{m/s})^2 = \mathrm{kg\,m^2\,s^{-3}}
@@ -806,7 +870,7 @@
 
         <section class="tab" id="aufgaben" data-titel="Aufgaben">
 
-          <p>Konstanten: $1\,\mathrm{MeV} = 1{,}602 \cdot 10^{-13}\,\mathrm{J}$, $N_A = 6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}}$,
+          <p data-symbole='{"N_A": "Avogadro-Konstante"}'>Konstanten: $1\,\mathrm{MeV} = 1{,}602 \cdot 10^{-13}\,\mathrm{J}$, $N_A = 6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}}$,
             $e^2/(4\pi\varepsilon_0) = 1{,}44\,\mathrm{MeV\,fm}$, $1\,\mathrm{a} = 3{,}156 \cdot 10^7\,\mathrm{s}$. Pro Spaltung von
             $^{235}\mathrm{U}$ werden $200\,\mathrm{MeV}$ Wärme frei. Massenexzesse aus AME2020, gerundet.</p>
 
@@ -820,20 +884,26 @@
               <li>Wie viel Uran-235 wird in einem Jahr Volllast gespalten?</li>
               <li>Wie viele Neutronen pro Sekunde entstehen dabei ($\nu = 2{,}43$)? Wie viele davon dürfen im Mittel verloren gehen?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Spaltungen je Sekunde <span class="eingabe"><input data-wert="9.4579" data-einheit="· 10¹⁹"> <span class="einheit">· 10¹⁹</span></span></label>
+              <label>Uran im Jahr <span class="eingabe"><input data-wert="1.1648" data-einheit="t"> <span class="einheit">t</span></span></label>
+              <label>Neutronen je Sekunde <span class="eingabe"><input data-wert="2.2983" data-einheit="· 10²⁰"> <span class="einheit">· 10²⁰</span></span></label>
+              <label>dürfen verloren gehen <span class="eingabe"><input data-wert="1.43" data-einheit="je Spaltung"> <span class="einheit">je Spaltung</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Wie viel Wärmeleistung muss der Reaktor bei diesem Wirkungsgrad liefern, und wie viel Energie bringt eine Spaltung in Joule? Für (b) brauchst du die Sekunden eines Jahres und die Avogadro-Konstante. Für (c): Wie viele Neutronen jeder Spaltung müssen im Mittel eine weitere Spaltung auslösen, damit die Kette gleichmäßig läuft?</p>
             </details>
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
-              <p><strong>Teil a:</strong> Wärmeleistung $P = 1{,}0\,\mathrm{GW}/0{,}33 = 3{,}0\,\mathrm{GW}$. Pro Spaltung
-                $200\,\mathrm{MeV} = 3{,}20 \cdot 10^{-11}\,\mathrm{J}$, also $3{,}0 \cdot 10^9\,\mathrm{W}/3{,}20 \cdot 10^{-11}\,\mathrm{J}
-                = 9{,}4 \cdot 10^{19}$ Spaltungen pro Sekunde.</p>
-              <p><strong>Teil b:</strong> In einem Jahr $9{,}4 \cdot 10^{19}\,\mathrm{s^{-1}} \cdot 3{,}156 \cdot 10^7\,\mathrm{s} = 2{,}95 \cdot 10^{27}$
-                Kerne, das sind $2{,}95 \cdot 10^{27}/6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}} \cdot 235\,\mathrm{g/mol} = 1{,}15 \cdot 10^{6}\,\mathrm{g}$,
+              <p><strong>Teil a:</strong> Wärmeleistung $P = 1{,}0\,\mathrm{GW}/0{,}33 = 3{,}03\,\mathrm{GW}$. Pro Spaltung
+                $200\,\mathrm{MeV} = 3{,}20 \cdot 10^{-11}\,\mathrm{J}$, also $3{,}03 \cdot 10^9\,\mathrm{W}/3{,}20 \cdot 10^{-11}\,\mathrm{J}
+                = 9{,}46 \cdot 10^{19}$ Spaltungen pro Sekunde.</p>
+              <p><strong>Teil b:</strong> In einem Jahr $9{,}46 \cdot 10^{19}\,\mathrm{s^{-1}} \cdot 3{,}156 \cdot 10^7\,\mathrm{s} = 2{,}98 \cdot 10^{27}$
+                Kerne, das sind $2{,}98 \cdot 10^{27}/6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}} \cdot 235\,\mathrm{g/mol} = 1{,}16 \cdot 10^{6}\,\mathrm{g}$,
                 also gut eine Tonne. Weil im Reaktor zusätzlich Uran-235 Neutronen einfängt, ohne zu spalten, und Plutonium mitbrennt, ist der
                 echte Verbrauch etwas anders; die Größenordnung stimmt.</p>
-              <p><strong>Teil c:</strong> $2{,}43 \cdot 9{,}4 \cdot 10^{19} = 2{,}3 \cdot 10^{20}$ Neutronen pro Sekunde. Für $k = 1$ muss genau
+              <p><strong>Teil c:</strong> $2{,}43 \cdot 9{,}46 \cdot 10^{19} = 2{,}3 \cdot 10^{20}$ Neutronen pro Sekunde. Für $k = 1$ muss genau
                 eines pro Spaltung die nächste auslösen; im Mittel dürfen also $1{,}43$ von $2{,}43$ verloren gehen, durch Einfang in Uran-238,
                 Wasser, Steuerstäben und Struktur oder durch Entweichen.</p>
             </details>
@@ -845,19 +915,25 @@
             </h3>
             <p>Ergänze das fehlende Teilchen bzw. den fehlenden Kern und gib an, um welche Art von Reaktion es sich handelt.</p>
             <ol type="a">
-              <li>$^{235}\mathrm{U} + n \to {}^{144}\mathrm{Ba} + {}^{89}\mathrm{Kr} + \;?$</li>
+              <li>$^{235}\mathrm{U} + n \to {}^{140}\mathrm{Xe} + {}^{94}\mathrm{Sr} + \;?$</li>
               <li>$^{2}\mathrm{H}(d,n)\,?$</li>
               <li>$^{6}\mathrm{Li}(n,\alpha)\,?$</li>
               <li>$^{238}\mathrm{U}(n,\gamma)\,?$, und was wird aus dem Produkt nach zwei Betazerfällen?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Neutronen in Teil a <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+              <label>Massenzahl in Teil b <span class="eingabe"><input data-wert="3"> <span class="einheit"></span></span></label>
+              <label>Massenzahl in Teil c <span class="eingabe"><input data-wert="3"> <span class="einheit"></span></span></label>
+              <label>Massenzahl in Teil d <span class="eingabe"><input data-wert="239"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
-              <p>Zähle auf beiden Seiten Nukleonen und Ladungen, beide müssen erhalten bleiben. Die Kurzschreibweise $a(b,c)d$ bedeutet $a + b \to c + d$, also Target, Geschoss, leichtes Produkt und schweres Produkt. Für (d): Ein Betazerfall lässt $A$ gleich und erhöht $Z$ um eins.</p>
+              <p data-symbole='{"a": "Zielkern (Target)", "b": "Geschoss", "c": "leichtes Produkt", "d": "schweres Produkt"}'>Zähle auf beiden Seiten Nukleonen und Ladungen, beide müssen erhalten bleiben. Die Kurzschreibweise $a(b,c)d$ bedeutet $a + b \to c + d$, also Target, Geschoss, leichtes Produkt und schweres Produkt. Für (d): Ein Betazerfall lässt $A$ gleich und erhöht $Z$ um eins.</p>
             </details>
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
-              <p><strong>Teil a:</strong> Nukleonen $235 + 1 = 236$, die Kerne haben $144 + 89 = 233$, Ladung $56 + 36 = 92$ stimmt bereits. Es
-                fehlen drei Neutronen: $3n$. Induzierte Spaltung.</p>
+              <p><strong>Teil a:</strong> Nukleonen $235 + 1 = 236$, die Kerne haben $140 + 94 = 234$, Ladung $54 + 38 = 92$ stimmt bereits. Es
+                fehlen zwei Neutronen: $2n$. Induzierte Spaltung.</p>
               <p><strong>Teil b:</strong> $^{2}\mathrm{H} + {}^{2}\mathrm{H} \to n + {}^{A}_{Z}X$ mit $A = 3$, $Z = 2$: Helium-3. Eine der beiden
                 D-D-Fusionsreaktionen ($Q = 3{,}27\,\mathrm{MeV}$).</p>
               <p><strong>Teil c:</strong> $^{6}\mathrm{Li} + n \to {}^{4}\mathrm{He} + {}^{3}_{1}X$: Tritium. Das ist die Brutreaktion, mit der
@@ -879,6 +955,11 @@
               <li>Welche Schwelle hätte die umgekehrte Kinematik: ein Strahl aus $^{7}\mathrm{Li}$ auf ruhenden Wasserstoff? Warum nutzt man sie
                 trotzdem manchmal?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Q-Wert <span class="eingabe"><input data-wert="-1.644" data-einheit="MeV"> <span class="einheit">MeV</span></span></label>
+              <label>Schwelle <span class="eingabe"><input data-wert="1.8802" data-einheit="MeV"> <span class="einheit">MeV</span></span></label>
+              <label>Schwelle umgekehrt <span class="eingabe"><input data-wert="13.087" data-einheit="MeV"> <span class="einheit">MeV</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Der Q-Wert ist die Summe der Massenexzesse vorher minus nachher. Für (b): Die Schwelle ist größer als $-Q$, weil wegen der Impulserhaltung der Schwerpunkt Bewegungsenergie behalten muss, die nicht für die Reaktion zur Verfügung steht. Nimm die Formel für $T_\text{th}$ aus der Vertiefung oder ihre Näherung mit dem Massenverhältnis. Für (c) vertauschst du die Rollen von Geschoss und ruhendem Kern.</p>
@@ -907,6 +988,13 @@
               <li>Thermische Neutronen fängt Wasserstoff mit $0{,}33\,\mathrm{b}$ ein, Deuterium mit $0{,}0005\,\mathrm{b}$. Was folgt daraus für
                 Reaktoren mit Natururan?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Verlust bei Kohlenstoff <span class="eingabe"><input data-wert="28.402" data-einheit="%"> <span class="einheit">%</span></span></label>
+              <label>Verlust bei Uran <span class="eingabe"><input data-wert="1.6666" data-einheit="%"> <span class="einheit">%</span></span></label>
+              <label>Stöße in Wasserstoff <span class="eingabe"><input data-wert="18.2"> <span class="einheit"></span></span></label>
+              <label>Stöße in Kohlenstoff <span class="eingabe"><input data-wert="115.19"> <span class="einheit"></span></span></label>
+              <label>Stöße in Uran <span class="eingabe"><input data-wert="2166.7"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Rechne den zentralen elastischen Stoß mit Impuls- und Energieerhaltung, die Masse des Kerns ist $A$ Neutronenmassen. Für (b): Weil das Neutron pro Stoß im Mittel denselben Bruchteil verliert, zählt der Logarithmus des Energieverhältnisses, geteilt durch $\xi$. Für (c): Wie viele Neutronen pro Spaltung bleiben bei Natururan übrig, die der Moderator noch schlucken dürfte?</p>
@@ -918,7 +1006,7 @@
                 nur $1{,}7\,\%$.</p>
               <p><strong>Teil b:</strong> $\ln(2 \cdot 10^6/0{,}025) = 18{,}2$. Wasserstoff ($\xi = 1$): 18 Stöße. Kohlenstoff ($\xi = 0{,}158$):
                 115 Stöße. Uran ($\xi = 0{,}0084$): über 2000 Stöße, und lange vorher wäre das Neutron in einer Resonanz eingefangen.</p>
-              <p><strong>Teil c:</strong> Wasserstoff fängt pro Stoß mehr als sechshundertmal öfter ein als Deuterium. Mit Natururan ist $\eta = 1{,}35$
+              <p><strong>Teil c:</strong> Wasserstoff fängt pro Kern mehr als sechshundertmal öfter ein als Deuterium. Mit Natururan ist $\eta = 1{,}35$
                 knapp; da darf der Moderator kaum Neutronen schlucken. Deshalb brauchen Natururan-Reaktoren schweres Wasser oder sehr reinen
                 Graphit, Leichtwasserreaktoren dagegen angereichertes Uran.</p>
             </details>
@@ -937,6 +1025,12 @@
               <li>Vergleiche beide Zahlen. Was folgt daraus für die Form der Bruchstücke beim Abreißen?</li>
               <li>Berechne den Spaltbarkeitsparameter $x$ für $^{236}\mathrm{U}$ und für das superschwere $^{298}\mathrm{Fl}$ ($Z = 114$).</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Q-Wert <span class="eingabe"><input data-wert="188.23" data-einheit="MeV"> <span class="einheit">MeV</span></span></label>
+              <label>Coulomb-Energie <span class="eingabe"><input data-wert="258.84" data-einheit="MeV"> <span class="einheit">MeV</span></span></label>
+              <label>$x$ für Uran <span class="eingabe"><input data-wert="0.71931"> <span class="einheit"></span></span></label>
+              <label>$x$ für Flerovium <span class="eingabe"><input data-wert="0.87468"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Berechne $B$ für Uran und Palladium mit allen fünf Termen der Massenformel (beide sind gg-Kerne, der Paarungsterm zählt positiv); $Q$ ist die Bindungsenergie nachher minus vorher. Für (b): Zwei kugelförmige Ladungen wirken nach außen wie Punktladungen in ihren Mittelpunkten. Für (c): Überlege, was es hieße, wenn die Abstoßung beim Berühren größer wäre als die verfügbare Energie. Für (d) nimm $x$ aus der Vertiefung.</p>
@@ -972,6 +1066,14 @@
                 ($m_rc^2 = 1125\,\mathrm{MeV}$, $\alpha = 1/137$).</li>
               <li>Wie viel Leistung heizt das Plasma über die Alphateilchen?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Reaktionsrate <span class="eingabe"><input data-wert="2.75" data-einheit="· 10¹⁷ m⁻³ s⁻¹"> <span class="einheit">· 10¹⁷ m⁻³ s⁻¹</span></span></label>
+              <label>Fusionsleistung <span class="eingabe"><input data-wert="650.94" data-einheit="MW"> <span class="einheit">MW</span></span></label>
+              <label>Einschlusszeit <span class="eingabe"><input data-wert="3" data-einheit="s"> <span class="einheit">s</span></span></label>
+              <label>Gamow-Energie <span class="eingabe"><input data-wert="1.1832" data-einheit="MeV"> <span class="einheit">MeV</span></span></label>
+              <label>$E_0$ <span class="eingabe"><input data-wert="30.926" data-einheit="keV"> <span class="einheit">keV</span></span></label>
+              <label>Heizung durch Alphateilchen <span class="eingabe"><input data-wert="131" data-einheit="MW"> <span class="einheit">MW</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Nur je die Hälfte der Ionen ist Deuterium bzw. Tritium, und jede Reaktion braucht einen Partner von jeder Sorte. Für (b) setzt du in das Lawson-Kriterium ein, das ein Produkt aus Dichte, Temperatur und Einschlusszeit verlangt. Für (c): Beide Kerne tragen eine Ladung, $Z_1 = Z_2 = 1$. Für (d): Welcher Teil der Reaktionsenergie bleibt im Plasma, wenn das ungeladene Neutron das Magnetfeld einfach verlässt?</p>

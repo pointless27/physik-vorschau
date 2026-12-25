@@ -89,11 +89,11 @@
       var st;
       if (fehlt.length) {
         st = "Gezupft bei " + zahl(p, 2) + " L: Dort " + (fehlt.length > 1 ? "haben die Schwingungsformen " + fehlt.join(", ") : "hat die " + fehlt[0] + ". Schwingungsform") +
-          " einen Knoten. Das Skalarprodukt der Saitenform mit " + (fehlt.length > 1 ? "ihnen" : "ihr") + " ist null, sie fehlen im Klang.";
+          " einen Knoten. Das Skalarprodukt der Saitenform mit " + (fehlt.length > 1 ? "ihnen ist null, sie fehlen" : "ihr ist null, sie fehlt") + " im Klang.";
       } else {
-        st = "Bei p = " + zahl(p, 2) + " L fehlt bis zur 10. Schwingungsform keine. Jede Säule ist das Skalarprodukt der Saitenform mit einer Sinusform.";
+        st = "Bei p = " + zahl(p, 2) + " L fehlt bis zur 10. Schwingungsform keine. Jede Säule ist bis auf einen festen Faktor das Skalarprodukt der Saitenform mit einer Sinusform.";
       }
-      if (N >= 6) st += " Mit " + N + " Gliedern liegt die rote Kurve fast auf dem Dreieck; nur die Spitze rundet sie ab.";
+      if (N >= 6 && N * p > 0.99) st += " Mit " + N + " Gliedern liegt die rote Kurve fast auf dem Dreieck; nur die Spitze rundet sie ab.";
       teil.status.textContent = st;
     }
     zeichnen();

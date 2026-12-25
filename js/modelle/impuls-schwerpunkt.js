@@ -31,7 +31,7 @@
 
     function v1() { return -Math.sqrt(2 * z.E * z.m2 / (z.m1 * (z.m1 + z.m2))); }
     function v2() { return Math.sqrt(2 * z.E * z.m1 / (z.m2 * (z.m1 + z.m2))); }
-    function dauer() { return Math.min((1 - W / 2 - 0.05 - W / 2) / -v1(), (1 - W / 2 - 0.05 - W / 2) / v2()); }
+    function dauer() { return Math.min((0.75 - W / 2) / -v1(), (0.75 - W / 2) / v2()); }
 
     function zeichneBuehne() {
       var f = flaeche, t = z.f * dauer();
@@ -50,7 +50,7 @@
       if (t < 0.02) {
         s("path", { "class": "kurve kupfer duenn", d: "M" + X(x1 + W / 2) + " " + (yS - 10) + "l3 -5l3 10l3 -10l3 10l3 -5" }, f.svg);
       } else {
-        var kv = 50;
+        var kv = (X(0.25) - 4) / 4.3;                    // größte Geschwindigkeit 4,26 m/s passt noch ins Bild
         pfeil(f.svg, X(x1), yS - 50, X(x1) + v1() * kv, yS - 50, "blau");
         pfeil(f.svg, X(x2), yS - 50, X(x2) + v2() * kv, yS - 50, "blau");
       }
@@ -80,7 +80,7 @@
     });
 
     var werte = werteLeiste(teil.bedienung, [
-      ["v", "Geschwindigkeiten"], ["p", "Impulse"], ["e", "Energie links / rechts"]
+      ["v", "Geschwindigkeiten nachher"], ["p", "Impulse nachher"], ["e", "Energie nachher links / rechts"]
     ]);
 
     function zeichne() {
@@ -89,8 +89,8 @@
       werte.v.textContent = zahl(v1(), 2) + " | " + zahl(v2(), 2) + " m/s";
       werte.p.textContent = zahl(z.m1 * v1(), 3) + " | " + zahl(z.m2 * v2(), 3) + " kg·m/s";
       werte.e.textContent = zahl(0.5 * z.m1 * v1() * v1(), 2) + " | " + zahl(0.5 * z.m2 * v2() * v2(), 2) + " J";
-      teil.status.textContent = "Vorher ruhen beide, der Gesamtimpuls ist null – und das bleibt er: Beide Impulse sind gleich groß und entgegengesetzt. " +
-        (z.m1 === z.m2 ? "Bei gleichen Massen sind auch die Geschwindigkeiten gleich."
+      teil.status.textContent = "Vorher ruhen beide, der Gesamtimpuls ist null, und das bleibt er: Beide Impulse sind gleich groß und entgegengesetzt. " +
+        (z.m1 === z.m2 ? "Bei gleichen Massen sind auch die Geschwindigkeiten gleich groß."
           : "Der leichtere Gleiter ist schneller und bekommt auch den größeren Teil der Federenergie.");
     }
     zeichne();
@@ -163,8 +163,8 @@
       zeitDiagramm(dV, geschw, "Geschwindigkeit v in km/s", TB, z.t, { linie: [7.9, "Kreisbahn um die Erde: 7,9 km/s"] });
       werte.v.textContent = zahl(geschw(z.t), 2) + " km/s";
       werte.dv.textContent = zahl(geschw(TB), 2) + " km/s";
-      teil.status.textContent = "Die Rakete wird immer schneller, weil sie leichter wird. Aber: Doppelt so viel Treibstoff bringt nicht " +
-        "doppelt so viel Tempo – die Endgeschwindigkeit wächst nur mit dem Logarithmus des Massenverhältnisses. " +
+      teil.status.textContent = "Der Schub macht die Rakete immer schneller, und weil sie dabei leichter wird, wächst auch ihre Beschleunigung. Aber: Doppelt so viel Treibstoff bringt nicht " +
+        "doppelt so viel Tempo. Die Endgeschwindigkeit wächst nur mit dem Logarithmus des Massenverhältnisses. " +
         (geschw(TB) < 7.9 ? "Für eine Erdumlaufbahn reicht das noch nicht." : "Das reicht (ohne Luft und Schwerkraft gerechnet) für eine Erdumlaufbahn.");
     }
     zeichne();

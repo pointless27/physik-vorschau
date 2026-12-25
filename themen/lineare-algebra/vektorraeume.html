@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Vektorräume, Basis und Dimension">
+  <meta property="og:description" content="Was Pfeile, Schwingungen, Polynome und Polarisationszustände gemeinsam haben: Vektorraumaxiome, Unterräume, lineare Unabhängigkeit, Basis und Koordinaten, Dimension, Summen und direkte Summen, mit Anwendungen auf Superposition, Kristallgitter und Quantenzustände.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vektorräume, Basis und Dimension</title>
   <meta name="description" content="Was Pfeile, Schwingungen, Polynome und Polarisationszustände gemeinsam haben: Vektorraumaxiome, Unterräume, lineare Unabhängigkeit, Basis und Koordinaten, Dimension, Summen und direkte Summen, mit Anwendungen auf Superposition, Kristallgitter und Quantenzustände.">
@@ -31,7 +38,7 @@
     "K": "Körper der Skalare (meist ℝ oder ℂ)",
     "X": "Menge (Definitionsbereich der Funktionen)",
     "M": "Menge von Vektoren",
-    "L": "Länge des Basisvektors b₂ bzw. Länge der Saite",
+    "L": "Länge der Saite",
     "v": "Vektor",
     "u": "Vektor",
     "w": "Vektor",
@@ -42,7 +49,7 @@
     "v_n": "n-ter Vektor",
     "v_r": "letzter ergänzter Basisvektor von W₁",
     "v_m+1": "Basisvektor mit Nummer m + 1",
-    "w_1": "erster unabhängiger Vektor",
+    "w_1": "Vektor (aus W₁ bzw. einer unabhängigen Familie)",
     "w_2": "zweiter Vektor",
     "w_i": "Vektor aus Wᵢ",
     "w_k": "k-ter Vektor",
@@ -58,7 +65,7 @@
     "b_2": "zweiter Basisvektor",
     "b_n": "n-ter Basisvektor",
     "b": "rechte Seite der Geradengleichung",
-    "e": "Einheitsvektor",
+    "e": "Eulersche Zahl",
     "e_1": "erster Einheitsvektor",
     "e_k": "k-ter Einheitsvektor",
     "e_n": "n-ter Einheitsvektor",
@@ -98,7 +105,7 @@
     "l": "Dimension des Durchschnitts",
     "r": "Anzahl ergänzter Vektoren",
     "s": "Anzahl ergänzter Vektoren",
-    "i": "Index",
+    "i": "imaginäre Einheit bzw. Index",
     "j": "Index",
     "k": "Index",
     "A": "Matrix",
@@ -106,7 +113,8 @@
     "E_x": "x-Komponente des elektrischen Feldes",
     "E_y": "y-Komponente des elektrischen Feldes",
     "c_1": "Koeffizient",
-    "n_i": "Koordinate bezüglich der Gitterbasis"
+    "n_i": "Koordinate bezüglich der Gitterbasis",
+    "W′": "zweiter Untervektorraum", "W′′": "dritter Untervektorraum"
   }
   </script>
 </head>
@@ -114,6 +122,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="a sa" d="M30 96L150 112L214 62L94 46Z"/><path class="a k" d="M108 80L166 87M159.6 89.9L166 87L160.5 82.7"/><path class="l k" d="M108 80L140 56M137.4 62.5L140 56L133 56.7"/><path class="b k" d="M108 80L96 14M100.6 19.3L96 14L93.5 20.5"/><circle class="ft" cx="108" cy="80" r="3.5"/><text class="fa" x="200" y="100" font-size="18">U</text></svg>
         <h1>Vektorräume, Basis und Dimension</h1>
         <p class="untertitel">Warum zwei Zahlen genügen, um jede Bewegung
           eines Federpendels festzulegen, und was Pfeile, Schwingungen und
@@ -124,6 +133,22 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Dein Bildschirm zeigt eine leuchtend gelbe
+              Banane. Wie viel gelbes Licht kommt aus dem Bildschirm?</p>
+            <div class="wahl">
+              <button data-richtig>Praktisch keines</button>
+              <button>Etwa ein Drittel des Lichts</button>
+              <button>Fast nur gelbes</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Ein
+              Bildschirm hat nur rote, grüne und blaue Leuchtpunkte. Rot und
+              Grün zusammen sehen für dein Auge gelb aus. Aus drei
+              Bausteinen in passender Menge mischt er Millionen Farben, und
+              genau so funktioniert ein Vektorraum.</p>
+          </div>
+
           <p>Ein Wagen an einer Feder kann auf unendlich viele Arten
             schwingen: weit oder eng, mit Anstoß oder ohne, zu jedem
             Startzeitpunkt. Trotzdem genügen zwei Zahlen, um jede dieser
@@ -133,20 +158,23 @@
             <strong>Vektorraum</strong> nennt, und an der Zahl, die sie
             <strong>Dimension</strong> nennt.</p>
 
-          <h2 id="addieren">Dinge, die man addieren und strecken kann</h2>
+          <h2 id="addieren">Was kann man alles addieren und strecken?</h2>
 
           <p>Nimm zwei Bewegungen, die die Gleichung des Federpendels
             erfüllen, zum Beispiel eine, die aus der Auslenkung startet
             (Kosinus), und eine, die aus der Ruhelage angestoßen wird (Sinus).
             Zählst du die Auslenkungen zu jedem Zeitpunkt zusammen, erhältst du
-            wieder eine erlaubte Bewegung. Verdoppelst du eine Bewegung, ist
+            wieder eine erlaubte Bewegung.</p>
+
+          <p>Verdoppelst du eine Bewegung, ist
             auch das eine (Abb. 1). Das ist das
             <strong>Superpositionsprinzip</strong>, und es gilt, weil in der
             Gleichung die Auslenkung und ihre Ableitungen nur einfach
-            vorkommen, nie im Quadrat oder unter einem Sinus.</p>
+            vorkommen, nie im Quadrat oder unter einem Sinus, und
+            weil jedes Glied eine von ihnen enthält.</p>
 
           <figure class="abbildung">
-            <svg class="abb" viewBox="0 0 600 230" role="img" aria-label="Drei Schwingungen über der Zeit: Kosinus in Blau, Sinus in Rot und ihre Summe in Schwarz mit größerer Amplitude und verschobener Phase.">
+            <svg class="abb" viewBox="0 0 600 230" role="img" aria-label="Drei Schwingungen über der Zeit: Kosinus in Blau, Sinus in Rot und ihre Summe mit größerer Amplitude und verschobener Phase.">
 <defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 <path class="achse" d="M40 115L585 115" marker-end="url(#pfeil-abb1)"/>
 <path class="achse" d="M40 220L40 12" marker-end="url(#pfeil-abb1)"/>
@@ -159,13 +187,13 @@
 <polyline class="kurve blau" fill="none" points="40,55 46.5,55.7 53,57.9 61.7,63 68.2,68.4 74.7,74.9 79,79.7 87.7,90.6 122.3,139.4 128.8,147.7 135.3,155.1 144,163.5 148.3,167 152.7,169.8 157,172.1 161.3,173.7 165.7,174.7 170,175 176.5,174.3 180.8,173 185.2,171 191.7,167 200.3,159.6 209,150.3 217.7,139.4 252.3,90.6 263.2,77.2 271.8,68.4 278.3,63 284.8,59 291.3,56.3 295.7,55.3 300,55 304.3,55.3 308.7,56.3 313,57.9 317.3,60.2 321.7,63 326,66.5 332.5,72.6 341.2,82.3 354.2,99.5 369.3,121.3 382.3,139.4 388.8,147.7 397.5,157.4 401.8,161.6 408.3,167 414.8,171 419.2,173 423.5,174.3 430,175 434.3,174.7 438.7,173.7 443,172.1 447.3,169.8 451.7,167 456,163.5 464.7,155.1 471.2,147.7 477.7,139.4 512.3,90.6 521,79.7 525.3,74.9 531.8,68.4 538.3,63 547,57.9 553.5,55.7 560,55"/>
 <polyline class="kurve kupfer" fill="none" points="40,115 50.8,99.5 63.8,82.3 70.3,74.9 76.8,68.4 83.3,63 92,57.9 98.5,55.7 105,55 111.5,55.7 118,57.9 126.7,63 133.2,68.4 139.7,74.9 144,79.7 152.7,90.6 187.3,139.4 193.8,147.7 200.3,155.1 206.8,161.6 215.5,168.5 219.8,171 224.2,173 230.7,174.7 235,175 239.3,174.7 245.8,173 250.2,171 254.5,168.5 263.2,161.6 269.7,155.1 274,150.3 282.7,139.4 317.3,90.6 323.8,82.3 330.3,74.9 336.8,68.4 345.5,61.5 349.8,59 354.2,57 360.7,55.3 365,55 369.3,55.3 375.8,57 380.2,59 384.5,61.5 393.2,68.4 399.7,74.9 404,79.7 412.7,90.6 447.3,139.4 458.2,152.8 466.8,161.6 473.3,167 479.8,171 486.3,173.7 490.7,174.7 495,175 501.5,174.3 508,172.1 516.7,167 525.3,159.6 529.7,155.1 536.2,147.7 549.2,130.5 560,115"/>
 <polyline class="kurve " fill="none" points="40,55 46.5,46.4 53,39.4 59.5,34.3 61.7,33 66,31.2 68.2,30.6 72.5,30.1 76.8,30.6 79,31.2 83.3,33 85.5,34.3 92,39.4 96.3,43.8 102.8,51.9 107.2,58.2 113.7,68.8 126.7,93 148.3,137 154.8,149.5 163.5,164.9 170,175 174.3,180.9 178.7,186.2 183,190.6 187.3,194.2 193.8,198 198.2,199.4 202.5,199.9 206.8,199.4 211.2,198 217.7,194.2 224.2,188.5 232.8,178.1 237.2,171.8 241.5,164.9 250.2,149.5 256.7,137 278.3,93 284.8,80.5 293.5,65.1 297.8,58.2 302.2,51.9 310.8,41.5 317.3,35.8 323.8,32 328.2,30.6 332.5,30.1 336.8,30.6 341.2,32 347.7,35.8 352,39.4 356.3,43.8 360.7,49.1 367.2,58.2 371.5,65.1 380.2,80.5 386.7,93 408.3,137 414.8,149.5 421.3,161.2 427.8,171.8 436.5,183.6 440.8,188.5 445.2,192.5 447.3,194.2 451.7,197 456,198.8 460.3,199.7 462.5,199.9 464.7,199.7 469,198.8 473.3,197 477.7,194.2 482,190.6 486.3,186.2 490.7,180.9 495,175 501.5,164.9 510.2,149.5 516.7,137 538.3,93 544.8,80.5 553.5,65.1 560,55"/>
-<text class="blau halo" x="306" y="47">cos ωt</text>
+<text class="blau halo" x="300" y="47" text-anchor="end">cos ωt</text>
 <text class="kupfer halo" x="113" y="47">sin ωt</text>
 <text class="halo" x="346.5" y="34.1">Summe</text>
 </svg>
             <figcaption>Abb. 1: Zwei Lösungen der Schwingungsgleichung, aus der
               Auslenkung gestartet ($\cos$, blau) und aus der Ruhelage
-              angestoßen ($\sin$, rot). Ihre Summe (schwarz) ist wieder eine
+              angestoßen ($\sin$, rot). Ihre Summe (die höchste Kurve) ist wieder eine
               Schwingung derselben Frequenz, nur mit anderer Amplitude und
               Phase.</figcaption>
           </figure>
@@ -173,7 +201,7 @@
           <p>Alles, was man so addieren und mit Zahlen strecken kann, ohne die
             Menge zu verlassen, ist ein Vektorraum, wenn dabei die vertrauten
             Rechenregeln gelten. Pfeile im Raum sind das bekannteste Beispiel.
-            Genauso gut passen die Lösungen der Pendelgleichung, Polynome,
+            Genauso gut passen die Schwingungen des Federpendels, Polynome,
             Wellenfunktionen der Quantenmechanik oder die
             Polarisationszustände des Lichts. Ein „Vektor“ ist also nicht
             unbedingt ein Pfeil, sondern einfach ein Element eines solchen
@@ -183,7 +211,8 @@
             <span class="titel">Als Formel</span>
             <div class="formel-zeile">
               $$ x_1, x_2 \text{ Lösungen} \;\Longrightarrow\; \lambda x_1 + \mu x_2 \text{ Lösung} $$
-              <p><strong>Superposition.</strong> Bei einer linearen Gleichung
+              <p><strong>Superposition.</strong> Bei einer homogenen linearen
+                Gleichung (rechte Seite null, kein äußerer Antrieb)
                 ist jede Linearkombination von Lösungen wieder eine Lösung;
                 die Lösungen bilden einen Vektorraum.</p>
             </div>
@@ -196,7 +225,7 @@
             ihrer Punkte liegt nicht mehr auf ihr. Jeder Vektorraum enthält die
             Null.</p>
 
-          <h2 id="basis">Bausteine: die Basis</h2>
+          <h2 id="basis">Welche Bausteine braucht man?</h2>
 
           <p>Jede Schwingung des Federpendels lässt sich aus Kosinus und Sinus
             zusammensetzen. Die Höhe des Kosinus-Anteils ist die
@@ -222,7 +251,7 @@
 
           <figure class="interaktiv" data-modell="koordinaten">
             <span class="titel">Zum Ausprobieren</span>
-            <figcaption>Der schwarze Pfeil $v$ wird aus den Basisvektoren
+            <figcaption>Der Pfeil $v$ wird aus den Basisvektoren
               zusammengesetzt: ein Stück entlang $b_1$ (blau), dann ein Stück
               entlang $b_2$ (rot). Die grauen Linien zeigen das schiefe
               Koordinatengitter der Basis. Dreh $b_2$ langsam auf $b_1$ zu: Die
@@ -240,13 +269,13 @@
             </div>
           </div>
 
-          <h2 id="dimension">Wie viele Bausteine: die Dimension</h2>
+          <h2 id="dimension">Und wie viele davon?</h2>
 
           <p>So viele Basen es auch gibt, sie sind alle gleich lang. Diese Zahl
             heißt <strong>Dimension</strong>. Die Ebene hat die Dimension 2, der
-            Raum 3, und der Raum der Pendelschwingungen wieder 2: Das ist der
+            Raum 3, und der Raum der Federpendel-Schwingungen wieder 2: Das ist der
             Grund, warum zwei Anfangswerte genügen. Allgemein hat der
-            Lösungsraum einer linearen Bewegungsgleichung so viele Dimensionen,
+            Lösungsraum einer homogenen linearen Bewegungsgleichung so viele Dimensionen,
             wie man Anfangswerte vorgeben muss.</p>
 
           <p>Dass alle Basen gleich lang sind, ist nicht selbstverständlich,
@@ -294,7 +323,8 @@
           <div class="merkkasten">
             <span class="titel">Das Wichtigste in Kürze</span>
             <p>Ein Vektorraum ist eine Menge, in der man addieren und mit Zahlen
-              strecken kann; die Lösungen jeder linearen Gleichung bilden einen.
+              strecken kann; die Lösungen jeder homogenen linearen
+              Gleichung bilden einen.
               Eine Basis ist ein Satz unabhängiger Bausteine, aus denen sich
               jedes Element eindeutig mischen lässt. Alle Basen sind gleich lang,
               diese Länge ist die Dimension. Sie sagt, wie viele Zahlen nötig
@@ -303,19 +333,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Ein echtes Fadenpendel schwingt mit großem Ausschlag. Ist die Summe zweier solcher erlaubter Bewegungen wieder eine erlaubte Bewegung?</summary>
-              <p>Im Allgemeinen nein. Bei großen Ausschlägen steht in der Bewegungsgleichung der Sinus des Winkels, die Gleichung ist also nicht linear. Das Superpositionsprinzip gilt nur, solange Auslenkung und Ableitungen einfach vorkommen, beim Pendel also für kleine Ausschläge.</p>
-            </details>
-            <details class="frage">
-              <summary>Du hast drei Pfeile in einer Ebene, von denen keine zwei in dieselbe Richtung zeigen. Bilden sie eine Basis der Ebene?</summary>
-              <p>Nein. Drei Pfeile in einer Ebene sind immer linear abhängig, einer lässt sich aus den beiden anderen mischen. Dann ist die Mischung für einen Vektor nicht mehr eindeutig. Die Ebene hat die Dimension 2, jede Basis besteht aus genau zwei Pfeilen.</p>
-            </details>
-            <details class="frage">
-              <summary>Zwei Ebenen im Raum gehen beide durch den Ursprung. Können sie sich nur im Ursprung treffen?</summary>
-              <p>Nein. Zusammen spannen sie höchstens den dreidimensionalen Raum auf. Nach der Dimensionsformel hat ihr gemeinsamer Teil deshalb mindestens die Dimension $2 + 2 - 3 = 1$. Sie schneiden sich also immer mindestens in einer Geraden.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Ein echtes Fadenpendel schwingt mit großem Ausschlag. Ist die Summe zweier solcher erlaubter Bewegungen wieder eine erlaubte Bewegung?</p>
+              <div class="wahl">
+                <button>Ja, zwei Lösungen ergeben immer eine</button>
+                <button>Ja, wenn beide gleich weit ausschlagen</button>
+                <button data-richtig>Nein, das geht nur bei kleinen Ausschlägen</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Bei großen Ausschlägen steht in der Bewegungsgleichung der Sinus des Winkels, die Gleichung ist also nicht linear. Das Superpositionsprinzip gilt nur, solange Auslenkung und Ableitungen einfach vorkommen, beim Pendel also für kleine Ausschläge.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Du hast drei Pfeile in einer Ebene, von denen keine zwei in dieselbe Richtung zeigen. Bilden sie eine Basis der Ebene?</p>
+              <div class="wahl">
+                <button>Ja, mehr Pfeile sind sicherer</button>
+                <button data-richtig>Nein, einer ist überflüssig</button>
+                <button>Nein, es müssten vier sein</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Drei Pfeile in einer Ebene sind immer linear abhängig, einer lässt sich aus den beiden anderen mischen. Dann ist die Mischung für einen Vektor nicht mehr eindeutig. Die Ebene hat die Dimension 2, jede Basis besteht aus genau zwei Pfeilen.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Zwei Ebenen im Raum gehen beide durch den Ursprung. Können sie sich nur im Ursprung treffen?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, mindestens eine ganze Gerade</button>
+                <button>Ja, wenn sie senkrecht stehen</button>
+                <button>Ja, wenn sie fast parallel sind</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Zusammen spannen sie höchstens den dreidimensionalen Raum auf. Nach der Dimensionsformel hat ihr gemeinsamer Teil deshalb mindestens die Dimension $2 + 2 - 3 = 1$. Sie schneiden sich also immer mindestens in einer Geraden.</p>
+            </div>
           </div>
         </section>
 
@@ -455,12 +500,12 @@
             $(1, 1, 1)$ unabhängig (aus der dritten Komponente folgt
             $\lambda_3 = 0$, dann aus der zweiten $\lambda_2 = 0$, dann
             $\lambda_1 = 0$). Die Polynome $1, t, t^2, \dots$ sind unabhängig,
-            denn ein Polynom ist null, wenn alle Koeffizienten null sind. Ob
+            denn ein Polynom ist nur dann null, wenn alle Koeffizienten null sind. Ob
             Vektoren unabhängig sind, kann vom Körper abhängen: $1$ und
             $\mathrm i$ sind in $\mathbb C$ über $\mathbb R$ unabhängig, über
             $\mathbb C$ nicht, denn $\mathrm i \cdot 1 - 1 \cdot \mathrm i = 0$.</p>
 
-          <div class="alltag">
+          <div class="alltag" data-symbole='{"λ_1": "erste der verschiedenen Zahlen im Exponenten", "λ_n": "letzte der verschiedenen Zahlen im Exponenten"}'>
             <span class="titel">In der Physik: unabhängige Exponentialfunktionen</span>
             <p>Für paarweise verschiedene $\lambda_1, \dots, \lambda_n \in \mathbb C$
               sind die Funktionen $\mathrm e^{\lambda_1 t}, \dots, \mathrm e^{\lambda_n t}$
@@ -512,8 +557,7 @@
               $$ \mu\lambda_j\,v_j + \sum_{i\ne j}(\mu\lambda_i + \mu_i)\,v_i = 0 . $$</li>
             <li>Die $v_i$ sind unabhängig, also sind alle Koeffizienten null.
               Aus $\mu\lambda_j = 0$ und $\lambda_j \ne 0$ folgt $\mu = 0$, dann
-              $\mu_i = 0$ für alle $i \ne j$:
-              $$ \mu = \mu_1 = \dots = \mu_n = 0 . $$</li>
+              $\mu_i = 0$ für alle $i \ne j$.</li>
           </ol>
 
           <div class="merkkasten">
@@ -551,7 +595,7 @@
                 <tr><td>$K[t]_d$</td><td>$1, t, \dots, t^d$</td><td>$d + 1$</td></tr>
                 <tr><td>$\mathbb C$ über $\mathbb R$</td><td>$1, \mathrm i$</td><td>$2$</td></tr>
                 <tr><td>$\mathbb C^n$ über $\mathbb R$</td><td>$e_k, \mathrm i e_k$</td><td>$2n$</td></tr>
-                <tr><td>$n \times m$-Matrizen</td><td>Matrizen mit einer 1, sonst 0</td><td>$nm$</td></tr>
+                <tr data-symbole='{"n": "Anzahl der Zeilen", "m": "Anzahl der Spalten"}'><td>$n \times m$-Matrizen</td><td>Matrizen mit einer 1, sonst 0</td><td>$nm$</td></tr>
                 <tr><td>Lösungen von $\ddot x + \omega^2 x = 0$</td><td>$\cos\omega t, \sin\omega t$</td><td>$2$</td></tr>
                 <tr><td>$K[t]$</td><td>$1, t, t^2, \dots$</td><td>$\infty$</td></tr>
               </tbody>
@@ -591,21 +635,21 @@
           <div class="merkkasten">
             <span class="titel">Dimensionsformel</span>
             <p>Für endlichdimensionale Untervektorräume $W_1, W_2$ gilt
-              $$ \dim(W_1 + W_2) = \dim W_1 + \dim W_2 - \dim(W_1 \cap W_2) . $$</p>
+              $$ \begin{aligned} &\dim(W_1 + W_2) \\ &\quad = \dim W_1 + \dim W_2 - \dim(W_1 \cap W_2) . \end{aligned} $$</p>
           </div>
 
           <ol class="herleitung">
             <li>Wähle eine Basis $u_1, \dots, u_l$ des Durchschnitts und ergänze
               sie (Basisergänzungssatz) zu Basen beider Räume:
-              $$ W_1 = \mathrm{span}(u_1, \dots, u_l, v_1, \dots, v_r), \quad W_2 = \mathrm{span}(u_1, \dots, u_l, w_1, \dots, w_s) . $$</li>
+              $$ \begin{gathered} W_1 = \mathrm{span}(u_1, \dots, u_l, v_1, \dots, v_r), \\ W_2 = \mathrm{span}(u_1, \dots, u_l, w_1, \dots, w_s) . \end{gathered} $$</li>
             <li>Die Familie $(u, v, w)$ aller dieser Vektoren erzeugt
               $W_1 + W_2$. Zur Unabhängigkeit sei
               $\sum\alpha_iu_i + \sum\beta_jv_j + \sum\gamma_kw_k = 0$. Dann ist
-              $$ x := \sum\gamma_k w_k = -\sum\alpha_iu_i - \sum\beta_jv_j \in W_1 \cap W_2 . $$</li>
+              $$ \begin{aligned} x &:= \sum\gamma_k w_k \\ &= -\sum\alpha_iu_i - \sum\beta_jv_j \in W_1 \cap W_2 . \end{aligned} $$</li>
             <li>Also ist $x$ eine Kombination der $u_i$ allein. Weil
               $(u, w)$ unabhängig ist, folgt $\gamma_k = 0$, also $x = 0$, und
               weil $(u, v)$ unabhängig ist, $\alpha_i = \beta_j = 0$. Abzählen:
-              $$ \dim(W_1 + W_2) = l + r + s = (l + r) + (l + s) - l . $$</li>
+              $$ \begin{aligned} \dim(W_1 + W_2) &= l + r + s \\ &= (l + r) + (l + s) - l . \end{aligned} $$</li>
           </ol>
 
           <div class="merkkasten">
@@ -629,7 +673,7 @@
             in der Ebene zeigen.</p>
 
           <figure class="abbildung">
-            <svg class="abb" viewBox="0 0 420 300" role="img" aria-label="Eine schwarze Gerade W durch den Ursprung, dazu zwei verschiedene Komplemente W-Strich in Blau und W-Zwei-Strich in Rot. Ein Vektor v wird zweimal zerlegt: einmal mit einem blauen, einmal mit einem roten Parallelogramm; die Anteile auf W sind verschieden lang.">
+            <svg class="abb" viewBox="0 0 420 300" role="img" aria-label="Eine Gerade W durch den Ursprung, dazu zwei verschiedene Komplemente W-Strich in Blau und W-Zwei-Strich in Rot. Ein Vektor v wird zweimal zerlegt: einmal mit einem blauen, einmal mit einem roten Parallelogramm; die Anteile auf W sind verschieden lang.">
 <defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2-blau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2-kupfer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
 <line class="kurve  duenn" x1="17" y1="249.9" x2="387.5" y2="138.8"/>
 <text class=" halo" x="381.5" y="156.8" font-style="italic">W</text>
@@ -648,14 +692,14 @@
 <circle class="punkt" cx="150" cy="210" r="3"/>
 <text class="klein halo" x="142" y="226" text-anchor="end">0</text>
 </svg>
-            <figcaption>Abb. 2: Zur Geraden $W$ (schwarz) in der Ebene passt
+            <figcaption>Abb. 2: Zur Geraden $W$ in der Ebene passt
               jede andere Ursprungsgerade als Komplement, hier $W'$ (blau) und
               $W''$ (rot). Derselbe Vektor $v$ zerfällt je nach Wahl in
               verschiedene Teile: Auch der Anteil in $W$ hängt vom Komplement
               ab.</figcaption>
           </figure>
 
-          <div class="alltag">
+          <div class="alltag" data-symbole='{"V": "Potential"}'>
             <span class="titel">In der Physik: gerade und ungerade Anteile</span>
             <p>Jede Funktion $f\colon\mathbb R \to \mathbb R$ zerfällt eindeutig
               in einen geraden und einen ungeraden Teil,
@@ -669,7 +713,7 @@
           </div>
 
           <figure class="abbildung">
-            <svg class="abb" viewBox="0 0 420 300" role="img" aria-label="Die Kurven e hoch x in Schwarz, Kosinus hyperbolicus in Blau und Sinus hyperbolicus in Rot zwischen x gleich minus 2 und 2.">
+            <svg class="abb" viewBox="0 0 420 300" role="img" aria-label="Die Kurven e hoch x, Kosinus hyperbolicus in Blau und Sinus hyperbolicus in Rot zwischen x gleich minus 2 und 2.">
 <defs><marker id="pfeil-abb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 <path class="achse" d="M20 190L408 190" marker-end="url(#pfeil-abb3)"/>
 <path class="achse" d="M210 290L210 10" marker-end="url(#pfeil-abb3)"/>
@@ -695,7 +739,7 @@
 <text class="blau halo" x="34" y="45" text-anchor="middle">cosh x</text>
 <text class="kupfer halo" x="92" y="265.3">sinh x</text>
 </svg>
-            <figcaption>Abb. 3: Die Exponentialfunktion $\mathrm e^x$ (schwarz)
+            <figcaption>Abb. 3: Die Exponentialfunktion $\mathrm e^x$
               als Summe ihres geraden Teils $\cosh x$ (blau) und ihres ungeraden
               Teils $\sinh x$ (rot). Spiegelt man an der senkrechten Achse,
               bleibt der blaue Teil gleich, der rote wechselt das
@@ -755,14 +799,14 @@
               die halbe Amplitude, ihr Winkel $\mp 45°$ die Phase.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"a": "Gitterkonstante des kubischen Würfels", "a_1": "erster primitiver Gittervektor", "a_2": "zweiter primitiver Gittervektor", "a_3": "dritter primitiver Gittervektor", "n_1": "Koordinate zu a₁", "n_2": "Koordinate zu a₂", "n_3": "Koordinate zu a₃", "r": "Gittervektor", "λ_1": "Koeffizient", "λ_2": "Koeffizient", "λ_3": "Koeffizient"}'>
+          <div class="beispiel" data-symbole='{"a": "Gitterkonstante des kubischen Würfels", "a_1": "erster primitiver Gittervektor", "a_2": "zweiter primitiver Gittervektor", "a_3": "dritter primitiver Gittervektor", "a_i": "i-ter primitiver Gittervektor", "n_1": "Koordinate zu a₁", "n_2": "Koordinate zu a₂", "n_3": "Koordinate zu a₃", "r": "Gittervektor", "λ_1": "Koeffizient", "λ_2": "Koeffizient", "λ_3": "Koeffizient"}'>
             <h3>Beispiel 2: Eine Basis für das Kupfergitter</h3>
             <p>Kupfer kristallisiert kubisch flächenzentriert
               (<a href="../festkoerper/kristallgitter.html#strukturen">Kristallstrukturen</a>):
               Atome sitzen an den Ecken und Flächenmitten eines Würfels der
               Kantenlänge $a$. Als primitive Gittervektoren nimmt man drei
               Vektoren vom Eckatom zu Flächenmitten:</p>
-            $$ \vec a_1 = \tfrac a2(0, 1, 1), \quad \vec a_2 = \tfrac a2(1, 0, 1), \quad \vec a_3 = \tfrac a2(1, 1, 0) . $$
+            $$ \begin{gathered} \vec a_1 = \tfrac a2(0, 1, 1), \quad \vec a_2 = \tfrac a2(1, 0, 1), \\ \vec a_3 = \tfrac a2(1, 1, 0) . \end{gathered} $$
             <p><strong>Gegeben:</strong> $a = 0{,}361\,\mathrm{nm}$.
               <strong>Gesucht:</strong> Nachweis, dass $\vec a_1, \vec a_2, \vec a_3$
               eine Basis des $\mathbb R^3$ bilden, und die Koordinaten der
@@ -840,7 +884,7 @@
             Unterräume genügt es, die Abgeschlossenheit unter Addition und
             Skalarmultiplikation und $0 \in W$ zu prüfen.</p>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"A": "Koeffizient zu cos 3t", "B": "Koeffizient zu sin 3t"}'>
             <h3>Aufgabe 1
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
@@ -854,6 +898,10 @@
               <li>die Lösungen von $\ddot x + 9x = 9$ (Federpendel unter
                 konstanter Zusatzkraft)</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Dimension bei a <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+              <label>Dimension bei d <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Prüfe zuerst, ob die Null dazugehört; fehlt sie, bist du schon fertig. Sonst teste, ob Summen und Vielfache die Bedingung wieder erfüllen, und für ein „Nein“ genügt ein Gegenbeispiel. Für (d) und (e): Ist die Gleichung linear, und steht auf der rechten Seite null?</p>
@@ -890,6 +938,9 @@
               <li>Sind die Funktionen $1$, $\cos^2 t$, $\sin^2 t$ linear
                 unabhängig? Welche Dimension hat ihr Aufspann?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Dimension <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Setze $\alpha u + \beta v + \gamma w = 0$ an und schreibe die drei Komponentengleichungen auf. Für (b): Geh dieselbe Rechnung modulo 2 durch und achte darauf, ob du irgendwo durch eine Zahl teilst, die dort null ist. Für (c): Denk an eine bekannte Beziehung zwischen $\cos^2 t$ und $\sin^2 t$.</p>
@@ -935,6 +986,9 @@
                 beschreiben trotzdem nur zwei reelle Zahlen die Form der
                 Polarisationsellipse?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>reelle Dimension <span class="eingabe"><input data-wert="4"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Zwei Vektoren in $\mathbb C^2$ bilden eine Basis, sobald sie linear unabhängig sind; setze $\alpha R + \beta L = 0$ komponentenweise an. Für (b): Löse $\alpha R + \beta L = H$ bzw. $= D$ ebenso; Addieren und Subtrahieren der beiden Komponentengleichungen hilft. Für (c): Jede komplexe Komponente hat Real- und Imaginärteil. Welche Änderungen des Jones-Vektors lassen die Form der Ellipse unberührt?</p>
@@ -979,6 +1033,9 @@
                 Ebenen).</li>
               <li>Ist $\mathbb R^3 = U + W$? Ist die Summe direkt?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Dimension des Schnitts <span class="eingabe"><input data-wert="1"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): In jeder Ebenengleichung kannst du zwei Koordinaten frei wählen; jede freie Wahl liefert einen Basisvektor. Für (b): $U + W$ liegt im $\mathbb R^3$. Für den Schnitt müssen beide Gleichungen zugleich gelten. Für (c): Eine Summe ist direkt, wenn der Schnitt nur die Null enthält.</p>
@@ -1051,7 +1108,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"G": "Raum der geraden Funktionen", "U": "Raum der ungeraden Funktionen", "f": "Funktion", "g": "gerader Anteil", "u": "ungerader Anteil", "n": "höchster Grad", "V": "Potential", "ψ": "Wellenfunktion"}'>
+          <div class="aufgabe" data-symbole='{"G": "Raum der geraden Funktionen", "U": "Raum der ungeraden Funktionen", "f": "Funktion", "g": "gerade Funktion bzw. gerader Anteil", "u": "ungerader Anteil", "n": "höchster Grad", "V": "Potential", "ψ": "Wellenfunktion"}'>
             <h3>Aufgabe 6
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -1065,6 +1122,9 @@
                 $U \cap \mathbb R[x]_n$? Prüfe, dass sie sich zu
                 $\dim\mathbb R[x]_n$ addieren.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Faktor vor $x^2$ im geraden Teil <span class="eingabe"><input data-wert="3"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Bilde aus $f(x)$ und $f(-x)$ einen geraden und einen ungeraden Ausdruck, die zusammen $f$ ergeben. Für „direkt“ prüfe, welche Funktion zugleich gerade und ungerade sein kann. Für (b): Multipliziere aus und sortiere nach Potenzen. Für (c): Zähle die geraden und die ungeraden Potenzen von $x$ bis zum Grad $n$ und unterscheide gerades und ungerades $n$.</p>

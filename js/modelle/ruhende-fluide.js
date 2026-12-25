@@ -61,7 +61,7 @@
     }
 
     var rT = regler(teil.regler, {
-      name: "Tauchtiefe", min: 0, max: TMAX, schritt: 0.5, wert: z.t,
+      name: "Tauchtiefe", min: 0, max: TMAX, schritt: 0.1, wert: z.t,
       anzeige: function (w) { return zahl(w, 1) + " m"; }
     }, function (w) { spieler.stopp(); z.t = w; zeichne(); });
     var spieler = abspieler({

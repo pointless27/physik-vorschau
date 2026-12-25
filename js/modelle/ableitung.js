@@ -25,13 +25,13 @@
   var FUNKTIONEN = [
     { name: "Fallweg", f: function (x) { return 0.5 * G * x * x; },
       ab: function (x) { return G * x; }, dmin: 0,
-      xa: -0.15, xb: 2.6, ya: -1.5, yb: 26, xn: "t", yn: "s", einheit: " m/s", x0: 1 },
+      xa: -0.15, xb: 3.1, ya: -2.6, yb: 46, xn: "t", yn: "s", einheit: " m/s", x0: 1 },
     { name: "Knick", f: function (x) { return Math.abs(x - 1); },
       ab: function (x) { return x === 1 ? null : (x > 1 ? 1 : -1); }, dmin: -Infinity,
-      xa: -0.15, xb: 2.6, ya: -0.4, yb: 1.9, xn: "x", yn: "f", einheit: "", x0: 1 },
+      xa: -0.15, xb: 3.1, ya: -0.4, yb: 2.2, xn: "x", yn: "f", einheit: "", x0: 1 },
     { name: "Wurzel", f: function (x) { return Math.sqrt(x); },
       ab: function (x) { return x === 0 ? null : 0.5 / Math.sqrt(x); }, dmin: 0,
-      xa: -0.15, xb: 2.6, ya: -0.3, yb: 1.9, xn: "x", yn: "f", einheit: "", x0: 0 }
+      xa: -0.15, xb: 3.1, ya: -0.3, yb: 1.9, xn: "x", yn: "f", einheit: "", x0: 0 }
   ];
 
   function sekante(fig) {
@@ -121,7 +121,8 @@
       if (h === 0) {
         st = "Bei h = 0 gibt es keine Sekante, denn durch einen einzigen Punkt geht keine eindeutige Gerade. Die Ableitung ist der Grenzwert für h → 0, nicht der Wert bei h = 0.";
       } else if (!ok) {
-        st = "x₀ + h liegt links von der Null, wo die Wurzel nicht definiert ist. Wähle h > 0.";
+        st = z.wahl === 0 ? "Vor t = 0 fällt der Stein noch nicht. Wähle h > 0 oder ein größeres x₀."
+                          : "x₀ + h liegt links von der Null, wo die Wurzel nicht definiert ist. Wähle h > 0.";
       } else if (z.wahl === 0) {
         st = "Die Sekantensteigung ist die Durchschnittsgeschwindigkeit zwischen t = " + zahl(Math.min(x0, x1), 2) +
              " s und t = " + zahl(Math.max(x0, x1), 2) + " s. Sie weicht um genau ½·g·|h| von der Momentangeschwindigkeit ab.";

@@ -36,6 +36,16 @@
      und Doppler (Lorentz-Transformation) im Shader; Körper und
      Spaghettifizierung in js/universum/schwarzes-loch-fall.js.
 
+   - Hinter dem Horizont (Schritt 381): Für den frei fallenden Beobachter
+     gilt in Painlevé-Gullstrand-Koordinaten Strahlrichtung d + β·n0,
+     Stoßparameter b = r sin α / (1 + β cos α), Frequenzfaktor
+     1 / (1 + β cos α), β = √(1/r) auch für r < 1 (dann β > 1). Außen
+     identisch mit ruhendem Beobachter + Lorentz-Transformation (in Node
+     verglichen). Probe: Schatten am Horizont cot(θ/2) = 3√3/2 → θ = 42°.
+   - Ansichten „Der Weg des Lichts“ (Bahn eines angetippten Bildpunkts,
+     dieselbe Funktion verfolge() wie für die Schilder) und „Ein Glutfleck
+     kreist“ (heller Fleck auf der Kreisbahn r = 4,5).
+
    Darstellung: HDR-Zielbild (halbe Gleitkommazahlen) → Bloom (Dual-
    Filter) → ACES-Filmkurve. Die Auflösung passt sich der Bildrate an.
    Ohne Gleitkomma-Zielbilder: direkte Ausgabe ohne Bloom.
@@ -57,6 +67,8 @@
   var TAN = Math.tan(FOV * Math.PI / 360);
   var TAN_FALL = Math.tan(35 * Math.PI / 180); // beim Hineinfallen 70°
   var F = window.LochFall;
+  var R_INNEN = 0.03;                        // bis hierhin wird das Bild hinter dem Horizont gerechnet
+  var FLECK_R = 4.5;                         // Bahnradius des Glutflecks (r_s)
   /* Fallrichtung: 22° über der Scheibe */
   var FALL_N = [Math.cos(0.384) * Math.sin(0.5), Math.sin(0.384), Math.cos(0.384) * Math.cos(0.5)];
 
@@ -91,6 +103,11 @@
       kurz: "Leuchtende Scheibe aus Gas, in der Mitte der Schatten",
       text: "Heißes Gas kreist in einer flachen Scheibe um das Loch. Seltsam ist, dass du auch die Rückseite der Scheibe siehst: Sie erscheint als Bogen über dem Loch, und darunter taucht die Unterseite auf. Beides ist Licht, das auf dem Weg zu dir um das Loch herumgebogen wurde. Schalte unten links die Lichtablenkung aus und vergleiche.",
       fakt: "Ohne Lichtablenkung bliebe nur eine flache Scheibe vor einer kleinen schwarzen Kugel übrig." },
+    { id: "strahl", titel: "Der Weg des Lichts", r: 22, hoehe: 9, dreh: 20, strahl: true,
+      an: { scheibe: true, galaxie: false, hilfe: true }, schilder: ["rueck", "unter", "ring", "schatten"],
+      kurz: "Tippe ins Bild: Woher kommt dieses Licht?",
+      text: "Jeder Punkt im Bild ist ein Lichtstrahl, der bei dir ankommt. Tippe auf eine Stelle, zum Beispiel auf den Bogen über dem Loch. Die Tafel „Der Weg des Lichts“ zeigt dann von der Seite, welchen Weg genau dieses Licht genommen hat: geradeaus, um das Loch herumgebogen oder gar nicht, weil es im Loch verschwunden wäre.",
+      fakt: "Nahe am Rand des Schattens läuft das Licht eine ganze Runde oder mehr um das Loch, bevor es entkommt." },
     { id: "schatten", titel: "Der Schatten", r: 14, hoehe: 22, dreh: 40,
       an: { scheibe: false, galaxie: false, hilfe: true }, schilder: ["schatten", "horizont", "ring", "kreise"],
       kurz: "Schatten 2,6-mal so groß wie der Horizont",
@@ -103,6 +120,16 @@
       text: "Die linke Seite der Scheibe kommt auf dich zu, die rechte fliegt von dir weg. Darum leuchtet die eine Seite viel heller und bläulicher als die andere (Dopplereffekt). Außerdem verliert alles Licht Energie, wenn es aus der Nähe des Lochs herausklettert. Schalte beides aus, dann leuchtet die Scheibe ringsum gleich.",
       aktion: { schalter: "verschiebung", an: "Rot-/Blauverschiebung aus", aus: "Rot-/Blauverschiebung an" },
       fakt: "Echte Scheiben leuchten vor allem im Ultravioletten oder im Röntgenlicht." },
+    /* Glutfleck: r = 4,5 r_s (9 GM/c²). Nachgerechnet: β = √(0,5/(r − 1)) = 0,38
+       gegen ruhende Beobachter, Umlauf 2π√(2r³) t_s = 84,8 t_s, bei Sgr A*
+       (t_s = 42,4 s) 60 min. GRAVITY (2018, A&A 618, L10) maß an Ausbrüchen
+       von Sgr A* Umläufe von 45 bis 60 min bei 6 bis 10 GM/c², rund 30 % von c. */
+    { id: "fleck", titel: "Ein Glutfleck kreist", r: 24, hoehe: 17, dreh: 50, fleck: true,
+      an: { scheibe: true, galaxie: false, hilfe: false }, schilder: [],
+      kurz: "Heißer Gasklumpen, 38 % der Lichtgeschwindigkeit",
+      text: "Dicht am Innenrand kreist ein besonders heißer Klumpen Gas. Verfolge ihn eine Runde lang: Kommt er auf dich zu, blitzt er hell auf, fliegt er weg, verblasst er. Verschwindet er hinter dem Loch, ist er trotzdem nicht weg. Sein Bild wandert über den Schatten, und am Rand des Schattens erscheint kurz ein zweites, schwaches Bild.",
+      aktion: { schalter: "verschiebung", an: "Rot-/Blauverschiebung aus", aus: "Rot-/Blauverschiebung an" },
+      fakt: "Solche Glutflecken wurden 2018 am Loch der Milchstraße verfolgt: eine Runde in etwa einer Stunde." },
     { id: "umlauf", titel: "Auf der Umlaufbahn", kamera: "umlauf", r: 16, neigung: 30, gier: 0, nick: 0,
       an: { scheibe: true, galaxie: false, hilfe: false }, schilder: [],
       kurz: "Du kreist mit 18 % der Lichtgeschwindigkeit um das Loch",
@@ -136,11 +163,11 @@
     { id: "fallen", titel: "Hineinfallen", fall: true, r: 400, hoehe: 22, dreh: 29,
       an: { scheibe: true, galaxie: false, hilfe: false }, schilder: [],
       kurz: "Freier Fall bis zum Horizont und, bei großen Löchern, darüber hinaus",
-      text: "Jetzt fällst du selbst hinein. Vor dir wird alles heller und blauer, hinter dir röter, und der Schatten wächst. Die Tafel „Dein Körper“ zeigt, was die Gezeitenkräfte mit dir machen. Wähle rechts die Masse: Ein kleines Loch zerreißt dich weit vor dem Horizont, bei einem großen fällst du unversehrt hinein und zerreißt erst innen.",
+      text: "Jetzt fällst du selbst hinein. Vor dir wird alles heller und blauer, hinter dir röter, und der Schatten wächst. Die Tafel „Dein Körper“ zeigt, was die Gezeitenkräfte mit dir machen. Wähle die Masse: Ein kleines Loch zerreißt dich weit vor dem Horizont. Bei einem großen fällst du unversehrt hinein und siehst, was hinter dem Horizont vom Himmel übrig bleibt.",
       fakt: "Für einen fernen Beobachter erreichst du den Horizont nie: Dein Bild wird immer langsamer und röter." }
   ];
 
-  var KNOPF_NAME = { scheibe: "Überblick", schatten: "Der Schatten", doppler: "Hell und dunkel", umlauf: "Auf der Umlaufbahn",
+  var KNOPF_NAME = { scheibe: "Überblick", strahl: "Der Weg des Lichts", fleck: "Ein Glutfleck kreist", schatten: "Der Schatten", doppler: "Hell und dunkel", umlauf: "Auf der Umlaufbahn",
     rand: "Am Rand des Abgrunds", oben: "Foto von M87*", linse: "Gravitationslinse", groesse: "Wie groß ist es?", fallen: "Hineinfallen" };
 
   /* ---------------------------------------------------------------------
@@ -283,7 +310,8 @@
       direkt ? "#define DIREKT" : "",
       "uniform vec2 uAufl;",
       "uniform vec3 uKamPos, uKamR, uKamO, uKamV, uBeta;",
-      "uniform float uGamma, uMessen;",
+      "uniform float uGamma, uMessen, uRegen;",
+      "uniform vec3 uFleck;",
       "uniform float uPix, uTanH, uZeit, uScheibe, uLinse, uVerschiebung, uTemp, uGalaxie, uGenau, uHell, uBelichtung;",
       "uniform vec3 uGalRicht, uGalE1, uGalE2, uGalKern, uGalArm, uGalHii;",
       "uniform samplerCube uHimmel;",
@@ -340,6 +368,16 @@
       "  float dd = dichte(r, phi);",
       "  float f = pow(r, -0.75) * pow(max(1.0 - sqrt(R_IN / r), 0.0), 0.25);",
       "  float T = uTemp * (f / F_MAX) * (0.82 + 0.18 * dd);",
+      /* Glutfleck (Ansicht „fleck“): heißer Gasklumpen, der auf seiner
+         Kreisbahn mitläuft; uFleck = (Bahnradius, Bahnwinkel, Stärke).
+         Längs der Bahn etwas länger als quer (Scherung) */
+      "  float fl = 0.0;",
+      "  if (uFleck.z > 0.0) {",
+      "    float drf = r - uFleck.x;",
+      "    float d2 = r * r + uFleck.x * uFleck.x - 2.0 * r * uFleck.x * cos(phi - uFleck.y);",
+      "    fl = uFleck.z * exp(-(drf * drf / 0.2 + max(d2 - drf * drf, 0.0) / 0.7));",
+      "    T *= 1.0 + 0.55 * fl;",
+      "  }",
       "  float g = 1.0;",
       "  if (uVerschiebung > 0.5) {",
       "    float om = sqrt(0.5 / (r * r * r));",
@@ -347,9 +385,9 @@
       "    g = gKam / (ut * (1.0 - om * by));",
       "  }",
       "  float To = T * g;",
-      "  float I = sicht(To) / sicht(0.72 * uTemp) * uHell * (0.55 + 0.45 * dd);",
+      "  float I = sicht(To) / sicht(0.72 * uTemp) * uHell * (0.55 + 0.45 * dd) * (1.0 + 2.0 * fl);",
       "  float rand = smoothstep(R_IN * 0.98, R_IN * 1.12, r) * (1.0 - smoothstep(R_AUS * 0.55, R_AUS, r + 2.2 * (dd - 0.85)));",
-      "  float tau = 1.6 * dd * rand;",
+      "  float tau = (1.6 * dd + 4.0 * fl) * rand;",
       "  float a = 1.0 - exp(-tau / max(abs(rd.y), 0.06));",
       "  return vec4(planck(To) * I, a);",
       "}",
@@ -424,7 +462,7 @@
       /* fallende Kamera: Richtung und Frequenz in das System eines ruhenden
          Beobachters umrechnen (Aberration, Doppler; uBeta = Geschwindigkeit) */
       "  float gAb = 1.0;",
-      "  if (uGamma > 1.00001) {",
+      "  if (uGamma > 1.00001 && uRegen <= 0.0) {",
       "    vec3 nf = -d;",
       "    float vn = dot(uBeta, nf);",
       "    vec3 ns = normalize((nf / uGamma + uBeta * (1.0 + uGamma / (uGamma + 1.0) * vn)) / (1.0 + vn));",
@@ -444,15 +482,36 @@
       "  float bWahr = uLinse > 0.5 ? r0 * sinA / lapse : r0 * sinA;",
       "  float by = -bWahr * L.y / max(sqrt(h2), 1e-6);",       // L_y des Photons (läuft zur Kamera)
       "  float gKam = (uLinse > 0.5 ? 1.0 / lapse : 1.0) * gAb;",
+      /* Frei fallender Beobachter (aus der Ruhe im Unendlichen, uRegen =
+         β = √(1/r)): In Painlevé-Gullstrand-Koordinaten ist die Richtung
+         des Strahls einfach d + β·n0, der Stoßparameter r sin α / W und
+         der Frequenzfaktor 1 / W mit W = 1 + β cos α (α = Blickwinkel
+         gegen „nach außen“). Außerhalb des Horizonts ist das dieselbe
+         Rechnung wie ruhender Beobachter + Lorentz-Transformation (in
+         Node verglichen, Abweichung 10⁻¹⁵), sie gilt aber auch innen.
+         W ≤ 0: von dort kann kein Licht aus dem Außenraum kommen. */
+      "  float zu = 0.0;",
+      "  if (uRegen > 0.0) {",
+      "    float W = 1.0 + uRegen * dr;",
+      "    if (W < 1e-3) zu = 1.0;",
+      "    W = max(W, 1e-3);",
+      "    v = normalize(d + uRegen * n0);",
+      "    L = cross(p, v); h2 = dot(L, L);",
+      "    bWahr = r0 * sinA / W;",
+      "    by = -bWahr * L.y / max(sqrt(h2), 1e-9);",
+      "    gKam = 1.0 / W;",
+      "  }",
       "  float kk = 1.5 * h2 * uLinse;",
       "  float rEsc = max(2.0 * r0, 60.0);",
       "  vec3 farbe = vec3(0.0);",
       "  float A = 0.0, frei = 0.0;",
       "  for (int i = 0; i < SCHRITTE; i++) {",
       "    float r = length(p);",
-      "    if (r < 1.0 || (uLinse > 0.5 && r < 1.5 && dot(p, v) < 0.0)) break;",
+      /* Kamera hinter dem Horizont (uRegen > 1): der Strahl läuft rückwärts
+         nach außen; kehrt er vorher um, kommt von dort kein Licht */
+      "    if (zu > 0.5 || (r < 1.0 && uRegen <= 1.0) || (uLinse > 0.5 && r < 1.5 && dot(p, v) < 0.0)) break;",
       "    if (r > rEsc && dot(p, v) > 0.0) { frei = 1.0; break; }",
-      "    float dt = uGenau * max(0.05 * r, 0.03);",
+      "    float dt = uGenau * max(0.05 * r, 0.002);",
       "    vec3 k1v = beschleunigung(p, kk), k1p = v;",
       "    vec3 k2v = beschleunigung(p + 0.5 * dt * k1p, kk), k2p = v + 0.5 * dt * k1v;",
       "    vec3 k3v = beschleunigung(p + 0.5 * dt * k2p, kk), k3p = v + 0.5 * dt * k2v;",
@@ -596,6 +655,9 @@
     var v = linse ? norm(add(d, mul(n0, (lapse - 1) * dr))) : d;
     var L = cross(p, v), kk = linse ? 1.5 * dot(L, L) : 0;
     var rEsc = Math.max(2 * r0, 60), treffer = [], frei = false;
+    /* opt.weg: Bahnpunkte, kleinster Abstand und gesamte Richtungsänderung
+       (rad) mitschreiben, für die Tafel „Der Weg des Lichts“ */
+    var weg = opt && opt.weg ? [p.slice()] : null, minR = r0, biegung = 0, v0 = v.slice();
     function acc(q) { var r2 = dot(q, q); return mul(q, -kk / (r2 * r2 * Math.sqrt(r2))); }
     for (var i = 0; i < 3000; i++) {
       var r = len(p);
@@ -611,14 +673,22 @@
       if (opt && opt.scheibe && p[1] * pn[1] < 0) {
         var t = p[1] / (p[1] - pn[1]);
         var q = add(p, mul(add(pn, mul(p, -1)), t)), rq = Math.hypot(q[0], q[2]);
-        if (rq > R_IN && rq < R_AUS) {
+        /* opt.klar: der dünne Außenrand der Scheibe ist im Bild fast durchsichtig,
+           der Strahl läuft dort weiter (grobe Grenze bei 0,7 · Außenradius) */
+        if (rq > R_IN && rq < (opt.klar ? 0.7 * R_AUS : R_AUS)) {
           treffer.push({ r: rq, oben: v[1] < 0, fern: q[0] * kam.pos[0] + q[2] * kam.pos[2] < 0 });
+          if (weg) weg.push(q);
           if (treffer.length >= (opt.max || 1)) break;
         }
       }
+      if (weg) {
+        var cw = dot(v, vn) / (len(v) * len(vn));
+        biegung += Math.acos(Math.max(-1, Math.min(1, cw)));
+        weg.push(pn); minR = Math.min(minR, len(pn));
+      }
       p = pn; v = vn;
     }
-    return { treffer: treffer, frei: frei, richtung: norm(v) };
+    return { treffer: treffer, frei: frei, richtung: norm(v), weg: weg, minR: minR, biegung: biegung, start: v0 };
   }
 
   /* Winkelradius (rad) des Schattens bzw. des Horizonts ohne Ablenkung */
@@ -751,6 +821,7 @@
       uKamPos: { value: new THREE.Vector3() }, uKamR: { value: new THREE.Vector3() },
       uKamO: { value: new THREE.Vector3() }, uKamV: { value: new THREE.Vector3() },
       uBeta: { value: new THREE.Vector3() }, uGamma: { value: 1 }, uMessen: { value: 0 },
+      uRegen: { value: 0 }, uFleck: { value: new THREE.Vector3(4.5, 0, 0) },
       uPix: { value: 0.001 }, uTanH: { value: TAN }, uZeit: { value: 37 }, uScheibe: { value: 1 }, uLinse: { value: 1 },
       uVerschiebung: { value: 1 }, uTemp: { value: 4000 }, uGalaxie: { value: 0 }, uGenau: { value: grob ? 1.3 : 1 },
       uHell: { value: 0.6 }, uBelichtung: { value: 1.0 },
@@ -778,7 +849,8 @@
       scheibe: true, linse: true, verschiebung: true, galaxie: false, hilfe: true, vergleich: false,
       temp: 4000, versatz: 0, eht: false, unschaerfe: 0, zeitraffer: false, phi: 0.6, letzteEingabe: performance.now(), rundflug: null, zeit: 37,
       qual: grob ? 0.6 : 0.8, drehV: 0, galBasis: null, autoBel: 1,
-      fall: { r: F.R_START, laeuft: false, masse: 0, gier: 0, nick: 0, drehung: 0.6, zieht: false }
+      fall: { r: F.R_START, laeuft: false, masse: 0, gier: 0, nick: 0, drehung: 0.6, zieht: false, selbst: false },
+      strahl: { nx: 0, ny: 0.5, gesetzt: false }
     };
     var tabellen = {}, koerper = null;
     function fallModus() { return !!ANSICHTEN[Z.ansicht].fall; }
@@ -901,6 +973,7 @@
     var tDock = neueTafel("spiel-dock loch-dock");
     var tMasse = neueTafel("loch-rechts loch-masse", "Schwarzes Loch");
     var tKoerper = neueTafel("loch-koerper");
+    var tStrahl = neueTafel("loch-rechts loch-strahl", "Der Weg des Lichts");
     tDock.setAttribute("role", "group");
     tDock.setAttribute("aria-label", "Ansichten");
     rahmen.append(leiste);
@@ -1086,7 +1159,7 @@
       if (!Z.fall.laeuft && amEndeFall()) Z.fall.r = F.R_START;
       Z.fall.laeuft = !Z.fall.laeuft; fallKnoepfe();
     });
-    bNeu.addEventListener("click", function () { eingabe(); Z.fall.r = F.R_START; Z.fall.laeuft = false; Z.fall.gier = 0; Z.fall.nick = 0; fallKnoepfe(); });
+    bNeu.addEventListener("click", function () { eingabe(); Z.fall.r = F.R_START; Z.fall.laeuft = false; Z.fall.gier = 0; Z.fall.nick = 0; Z.fall.selbst = false; fallKnoepfe(); });
     fallRegler.addEventListener("input", function () {
       Z.fall.zieht = true; Z.fall.laeuft = false; eingabe();
       Z.fall.r = Math.exp(LN_A + (Math.log(rEnde()) - LN_A) * fallRegler.value / 1000); fallKnoepfe();
@@ -1124,6 +1197,154 @@
     var kInhalt = el("div", "loch-koerper-inhalt");
     kInhalt.append(kKopf, koerperBild, koerperRest);
     tKoerper.append(kInhalt);
+
+    /* Der Weg des Lichts: Schnitt durch die Ebene, in der der gewählte
+       Strahl läuft (jede Lichtbahn um ein nicht rotierendes Loch bleibt in
+       einer Ebene durch die Mitte). Links stehst du, in der Mitte das Loch.
+       Zeichenfläche 260 × 150, Maßstab je nach Abstand der Kamera. */
+    var wSvg = document.createElementNS(svgNS, "svg");
+    wSvg.setAttribute("viewBox", "0 0 260 150");
+    wSvg.setAttribute("role", "img");
+    wSvg.setAttribute("class", "loch-strahl-bild");
+    function ws(tag, klasse, attr) {
+      var e = document.createElementNS(svgNS, tag);
+      if (klasse) e.setAttribute("class", klasse);
+      Object.keys(attr || {}).forEach(function (k) { e.setAttribute(k, attr[k]); });
+      wSvg.appendChild(e);
+      return e;
+    }
+    var wScheibeA = ws("line", "loch-strahl-scheibe"), wScheibeB = ws("line", "loch-strahl-scheibe");
+    var wSphaere = ws("circle", "loch-strahl-sphaere"), wLoch = ws("circle", "loch-strahl-loch");
+    var wWeg = ws("polyline", "loch-strahl-weg"), wPfeil = ws("path", "loch-strahl-pfeil");
+    var wEnde = ws("circle", "loch-strahl-ende", { r: 3 }), wDu = ws("circle", "loch-strahl-du", { r: 3.5 });
+    var wDuText = ws("text", "loch-strahl-text"), wLochText = ws("text", "loch-strahl-text");
+    wDuText.textContent = "du"; wLochText.textContent = "Loch";
+    var strahlSatz = el("p", "loch-strahl-satz");
+    strahlSatz.setAttribute("aria-live", "polite");
+    var strahlWerte = el("dl", "loch-steckbrief loch-strahl-werte");
+    function swZeile(name) { var dt = el("dt", "", name), dd = el("dd"); strahlWerte.append(dt, dd); return dd; }
+    var swBiegung = swZeile("Umgelenkt um"), swNah = swZeile("Dichtester Punkt");
+    /* Beispiele zum Antippen: springen an die beschrifteten Stellen im Bild */
+    var strahlWahl = el("div", "uni-wahl loch-strahl-wahl");
+    strahlWahl.setAttribute("role", "group");
+    strahlWahl.setAttribute("aria-label", "Beispiele");
+    [["rueck", "Bogen oben"], ["unter", "Bogen unten"], ["ring", "Photonenring"], ["schatten", "Schatten"], ["himmel", "Sterne"]].forEach(function (b) {
+      var k = el("button", "uni-wahl-knopf", b[1]);
+      k.type = "button";
+      k.addEventListener("click", function () { eingabe(); stoppeRundflug(); strahlBeispiel(b[0]); });
+      strahlWahl.append(k);
+    });
+    tStrahl.append(wSvg, el("p", "loch-strahl-legende", "Blick von der Seite auf die Bahn des Lichts. Orange: Schnitt durch die Scheibe, gestrichelt: Photonensphäre."),
+      strahlSatz, strahlWerte, el("p", "spiel-tafel-titel", "Beispiele"), strahlWahl);
+    /* Fadenkreuz im Bild an der gewählten Stelle */
+    var strahlZiel = el("span", "loch-ziel");
+    strahlZiel.setAttribute("aria-hidden", "true");
+    buehne.append(strahlZiel);
+
+    function grad(rad) { var g = rad * 180 / Math.PI; return (g < 10 ? zahl(g, 1) : String(Math.round(g))) + "°"; }
+    function zeichneStrahl(kam) {
+      var st = Z.strahl, e = verfolge(kam, breite / hoehe, st.nx, st.ny, Z.linse, { scheibe: Z.scheibe, max: 1, weg: true, klar: true });
+      var e1 = norm(kam.pos), q = add(e.start, mul(e1, -dot(e.start, e1)));
+      var e2 = len(q) > 1e-6 ? norm(q) : kam.oben;
+      /* du am linken Rand, das Loch rechts der Mitte; rechts davon bleibt Platz für die Scheibe */
+      var cx = Math.min(150, 14 + 0.47 * 246), cy = 75, m = Math.min((cx - 14) / kam.r, (246 - cx) / 16);
+      cx = 14 + kam.r * m;
+      function X(pt) { return cx - dot(pt, e1) * m; }
+      function Y(pt) { return cy - dot(pt, e2) * m; }
+      var pkt = [], n = e.weg.length, schritt = Math.max(1, Math.floor(n / 400));
+      for (var i = 0; i < n; i += schritt) pkt.push(X(e.weg[i]).toFixed(1) + "," + Y(e.weg[i]).toFixed(1));
+      var letzter = e.weg[n - 1];
+      pkt.push(X(letzter).toFixed(1) + "," + Y(letzter).toFixed(1));
+      wWeg.setAttribute("points", pkt.join(" "));
+      /* Pfeilspitze kurz vor der Kamera: das Licht läuft auf dich zu */
+      var ia = Math.min(n - 1, Math.max(1, Math.round(n * 0.12))), ax = X(e.weg[ia]), ay = Y(e.weg[ia]);
+      var wk = Math.atan2(Y(e.weg[0]) - ay, X(e.weg[0]) - ax) * 180 / Math.PI;
+      wPfeil.setAttribute("d", "M-5,-3.5 L3,0 L-5,3.5 Z");
+      wPfeil.setAttribute("transform", "translate(" + ax.toFixed(1) + "," + ay.toFixed(1) + ") rotate(" + wk.toFixed(1) + ")");
+      wLoch.setAttribute("cx", cx); wLoch.setAttribute("cy", cy); wLoch.setAttribute("r", Math.max(2, m).toFixed(1));
+      wSphaere.setAttribute("cx", cx); wSphaere.setAttribute("cy", cy); wSphaere.setAttribute("r", (1.5 * m).toFixed(1));
+      wSphaere.style.display = Z.linse ? "" : "none";
+      wDu.setAttribute("cx", X(kam.pos)); wDu.setAttribute("cy", cy);
+      wDuText.setAttribute("x", X(kam.pos)); wDuText.setAttribute("y", cy + 14);
+      wLochText.setAttribute("x", cx); wLochText.setAttribute("y", cy + 1.5 * m + 12);
+      /* Scheibe: Schnittgerade ihrer Ebene (y = 0) mit der Bahnebene */
+      var s3 = cross(cross(e1, e2), [0, 1, 0]), da = Z.scheibe && len(s3) > 0.02;
+      wScheibeA.style.display = wScheibeB.style.display = da ? "" : "none";
+      if (da) {
+        s3 = norm(s3);
+        [[wScheibeA, 1], [wScheibeB, -1]].forEach(function (z) {
+          var a = mul(s3, z[1] * R_IN), b = mul(s3, z[1] * R_AUS);
+          z[0].setAttribute("x1", X(a).toFixed(1)); z[0].setAttribute("y1", Y(a).toFixed(1));
+          z[0].setAttribute("x2", X(b).toFixed(1)); z[0].setAttribute("y2", Y(b).toFixed(1));
+        });
+      }
+      var t = e.treffer[0], satz, art;
+      wEnde.style.display = t ? "" : "none";
+      if (t) { wEnde.setAttribute("cx", X(letzter).toFixed(1)); wEnde.setAttribute("cy", Y(letzter).toFixed(1)); }
+      if (t) {
+        art = "scheibe";
+        var flaeche = t.oben ? "Oberseite" : "Unterseite", wo = zahl(t.r, 1) + " Schwarzschild-Radien von der Mitte";
+        if (e.biegung > 1.75 * Math.PI) satz = "Dieses Licht kommt von der " + flaeche + " der Scheibe und ist einmal ganz um das Loch gelaufen, bevor es zu dir kam. Solche Strahlen bilden den Photonenring.";
+        else if (e.biegung > 0.6 * Math.PI) satz = "Dieses Licht kommt von der " + flaeche + " der Scheibe, " + wo + ". Es ist auf der anderen Seite des Lochs gestartet und wurde ganz um das Loch herumgebogen.";
+        else if (t.fern && e.biegung > 0.12) satz = "Dieses Licht kommt von der " + flaeche + " der Scheibe hinter dem Loch, " + wo + ". Auf geradem Weg hätte es dich verfehlt, das Loch hat es " + (t.oben === (kam.pos[1] > 0) ? "über sich hinweg" : "unter sich hindurch") + " zu dir gebogen.";
+        else satz = "Dieses Licht kommt von der " + flaeche + " der Scheibe, " + wo + ", und läuft fast gerade zu dir.";
+      } else if (e.frei) {
+        art = "himmel";
+        if (e.biegung > 1.75 * Math.PI) satz = "Sternenlicht, das eine ganze Runde um das Loch gedreht hat, bevor es bei dir ankam.";
+        else if (e.biegung > 0.6 * Math.PI) satz = "Sternenlicht, das fast umgekehrt ist: Du siehst hier Sterne, die in Wahrheit neben oder hinter dir stehen.";
+        else if (e.biegung > 0.035) satz = "Sternenlicht von hinter dem Loch. Der Stern steht in Wahrheit woanders, als du ihn siehst: Das Loch hat sein Licht umgelenkt.";
+        else satz = "Sternenlicht, das weit am Loch vorbeiläuft und fast gerade bei dir ankommt.";
+      } else {
+        art = "loch";
+        satz = Z.linse ? "Auf diesem Weg kommt nichts bei dir an: Licht, das so nah am Loch vorbeizielt, wird hineingezogen. Darum ist dieser Punkt schwarz."
+          : "Ohne Lichtablenkung trifft dieser gerade Strahl den Horizont. Der Punkt ist schwarz.";
+      }
+      setze(strahlSatz, satz);
+      tStrahl.dataset.art = art;
+      setze(swBiegung, art === "loch" ? "–" : grad(e.biegung));
+      setze(swNah, art === "loch" ? "fällt hinein" : zahl(e.minR, 1) + "&nbsp;r<sub>s</sub>");
+      wSvg.setAttribute("aria-label", satz);
+      strahlZiel.classList.add("an");
+      strahlZiel.style.transform = "translate(" + ((st.nx + 1) / 2 * breite).toFixed(1) + "px," + ((1 - st.ny) / 2 * hoehe).toFixed(1) + "px)";
+    }
+    function setzeStrahl(nx, ny) {
+      Z.strahl.nx = Math.max(-0.99, Math.min(0.99, nx)); Z.strahl.ny = Math.max(-0.99, Math.min(0.99, ny));
+      Z.strahl.gesetzt = true; strahlStand = "";
+    }
+    /* Beispiel-Stellen aus den Beschriftungen (Bildpunkte → −1 … 1); steht die
+       Kamera so, dass es die Stelle nicht gibt, zurück zur Ausgangslage */
+    function strahlBeispiel(was) {
+      var a = ANSICHTEN[Z.ansicht], kam = kameraAus(Z.r, Z.hoehe, Z.dreh);
+      berechneHilfe(kam);
+      if (was !== "himmel" && was !== "schatten" && !SCH[was].an) {
+        fliegeKamera(a, true);
+        kam = kameraAus(Z.r, Z.hoehe, Z.dreh);
+        berechneHilfe(kam);
+      }
+      hilfeNeu = true;
+      var nS = Math.tan(schattenWinkel(Z.r)) / TAN, s = SCH[was], aspekt = breite / hoehe, pt = null;
+      var o = { scheibe: Z.scheibe, max: 1, weg: true, klar: true };
+      if (was === "himmel") setzeStrahl(0.1, 0.88);
+      else if (was === "schatten") setzeStrahl(0, 0.3 * nS);
+      else if (was === "ring" && Z.linse) {
+        /* knapp außerhalb des Schattenrands (oben rechts): erster Strahl, der
+           entkommt und dabei höchstens gut eine Runde gedreht hat */
+        var cw = Math.cos(0.65) / aspekt, sw = Math.sin(0.65);
+        pt = suche(kam, aspekt, [nS * cw * 0.995, nS * sw * 0.995], [nS * cw * 1.06, nS * sw * 1.06], 160, function (e) {
+          return (e.frei || e.treffer.length) && e.biegung < 3.3 * Math.PI;
+        }, o);
+        if (pt) setzeStrahl(pt[0], pt[1]); else setzeStrahl(nS * cw * 1.01, nS * sw * 1.01);
+      } else if (was === "unter" && Z.linse && Z.scheibe) {
+        /* Unterseite: erster Punkt unter dem Schatten, an dem der Strahl die
+           abgewandte Seite der Scheibe hinter dem Loch trifft */
+        pt = suche(kam, aspekt, [0, -nS * 0.6], [0, -0.98], 140, function (e) {
+          var t = e.treffer[0]; return t && t.fern && t.oben !== (Z.hoehe > 0) && t.r > 4;
+        }, o);
+        if (pt) setzeStrahl(pt[0], pt[1] - 0.015); else setzeStrahl(0, -nS * 1.25);
+      }
+      else if (!s.an) setzeStrahl(0, Math.min(0.9, nS * 1.3));
+      else setzeStrahl(s.x / breite * 2 - 1, 1 - s.y / hoehe * 2 + (was === "rueck" ? 0.03 : -0.02));
+    }
 
     function aktualisiereSchalter() {
       Object.keys(schalterListe).forEach(function (k) {
@@ -1202,9 +1423,12 @@
       Z.linse = true; Z.verschiebung = true; Z.eht = false; Z.zeitraffer = false;
       Z.vergleich = !!a.groesse;
       Z.fall.gier = (a.gier || 0) * Math.PI / 180; Z.fall.nick = (a.nick || 0) * Math.PI / 180;
+      Z.fall.selbst = false;
+      Z.strahl.gesetzt = false; strahlStand = ""; strahlZiel.classList.remove("an");
       rahmen.setAttribute("data-ansicht", a.id);
       rahmen.classList.toggle("loch-blick-modus", !!a.kamera);
       hinweis.textContent = a.kamera ? (grob ? "Wischen: umsehen" : "Ziehen: umsehen") :
+        a.strahl ? (grob ? "Tippen: Lichtstrahl wählen · Wischen: drehen" : "Klicken: Lichtstrahl wählen · Ziehen: drehen") :
         grob ? "Wischen: drehen · zwei Finger: näher/weiter" : "Ziehen: drehen · Mausrad: näher/weiter";
       if (a.id === "linse") {
         Z.versatz = 0; linsenRegler.value = "0";
@@ -1279,8 +1503,8 @@
     mitteKnopf.addEventListener("click", function () { stoppeRundflug(); eingabe(); fliegeKamera(ANSICHTEN[Z.ansicht]); });
     /* hinter dem Horizont: das Bild bleibt am Horizont stehen, ein Hinweis erklärt es */
     var innenHinweis = el("div", "loch-innen");
-    innenHinweis.innerHTML = '<div><p class="loch-innen-titel">Hinter dem Horizont</p><p>Kein Licht und kein Funkspruch kommt von hier noch nach draußen. ' +
-      'Was du hier sehen würdest, rechnet das Modell nicht mehr. Deine Uhr und dein Körper laufen weiter.</p></div>';
+    innenHinweis.innerHTML = '<div><p class="loch-innen-titel">Hinter dem Horizont</p><p>Von hier kommt nichts mehr nach draußen, aber Licht von draußen fällt dir weiter hinterher. ' +
+      'Vor dir wächst das Schwarz, das Weltall siehst du nur noch seitlich und hinter dir. Zieh, um dich umzusehen.</p></div>';
     buehne.insertBefore(innenHinweis, info);   // unter Infotafel und Knöpfen
 
     /* ----- Vollbild: Rahmen (Bühne + Leiste) wie beim Spielplatz ----- */
@@ -1338,7 +1562,7 @@
           tKoerper.style.maxHeight = Math.max(180, m.top - k.top - 12) + "px";
         }
       }
-      hindernisse = [info, vollEcke, zoomEcke, links, tDock, tMasse].map(rechteck).filter(function (h) {
+      hindernisse = [info, vollEcke, zoomEcke, links, tDock, tMasse, tStrahl].map(rechteck).filter(function (h) {
         return h && h.o < hoehe && h.u > 0;
       });
       hilfeNeu = true; vergleichNeu = true;
@@ -1365,7 +1589,7 @@
     }
     cv.addEventListener("pointerdown", function (ev) {
       cv.setPointerCapture(ev.pointerId);
-      zeiger[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+      zeiger[ev.pointerId] = { x: ev.clientX, y: ev.clientY, x0: ev.clientX, y0: ev.clientY, t0: performance.now(), weit: false };
       ziehen = true; stoppeRundflug(); eingabe(); Z.flug = null; Z.drehV = 0;
       var ids = Object.keys(zeiger);
       if (ids.length === 2) {
@@ -1386,8 +1610,12 @@
       }
       var dx = ev.clientX - z.x, dy = ev.clientY - z.y;
       z.x = ev.clientX; z.y = ev.clientY;
+      if (Math.hypot(z.x - z.x0, z.y - z.y0) > 7) z.weit = true;
+      /* erst ab einer kleinen Strecke zählt es als Ziehen (sonst verwackelt das Tippen) */
+      if (!z.weit && ANSICHTEN[Z.ansicht].strahl) return;
       var k = 3.2 / Math.max(300, buehne.clientHeight);
       if (blickModus()) {   /* umsehen */
+        if (fallModus() && !Z.fall.selbst) { Z.fall.gier += blickAuto(); Z.fall.selbst = true; }
         Z.fall.gier -= dx * k * 0.8;
         Z.fall.nick = Math.max(-1.35, Math.min(1.35, Z.fall.nick + dy * k * 0.8));
         eingabe(); return;
@@ -1398,6 +1626,12 @@
       eingabe(); hilfeNeu = true;
     });
     function los(ev) {
+      var z = zeiger[ev.pointerId];
+      /* kurzes Antippen in „Der Weg des Lichts“: Lichtstrahl wählen */
+      if (z && ev.type === "pointerup" && !z.weit && performance.now() - z.t0 < 600 && ANSICHTEN[Z.ansicht].strahl && Object.keys(zeiger).length === 1) {
+        var re = cv.getBoundingClientRect();
+        setzeStrahl((ev.clientX - re.left) / re.width * 2 - 1, 1 - (ev.clientY - re.top) / re.height * 2);
+      }
       delete zeiger[ev.pointerId];
       if (Object.keys(zeiger).length < 2) pinchAbstand = 0;
       if (!Object.keys(zeiger).length) ziehen = false;
@@ -1417,6 +1651,7 @@
       if (k === "f" || k === "F") { vollbild(); return; }
       if (k === "Escape" && rahmen.classList.contains("spiel-vollbild")) { ersatzVollbild(false); return; }
       if (blickModus()) {
+        if (fallModus() && !Z.fall.selbst && /^Arrow/.test(k)) { Z.fall.gier += blickAuto(); Z.fall.selbst = true; }
         if (k === "ArrowLeft") Z.fall.gier -= 0.08;
         else if (k === "ArrowRight") Z.fall.gier += 0.08;
         else if (k === "ArrowUp") Z.fall.nick = Math.min(1.35, Z.fall.nick + 0.06);
@@ -1486,7 +1721,15 @@
     }
 
     /* ----- Hilfslinien und Schilder ----- */
-    var hilfeNeu = true, hilfeZeit = 0, hilfeStand = "", vergleichNeu = true, vergleichStand = "";
+    var hilfeNeu = true, hilfeZeit = 0, hilfeStand = "", vergleichNeu = true, vergleichStand = "", strahlStand = "";
+    /* Beim Fall durch den Horizont schwenkt der Blick von selbst zur Seite
+       (75°), weil vorn nur noch Schwarz ist. Gleichmäßig in ln r zwischen
+       1,5 und 0,75 r_s; sobald du dich selbst umsiehst, gilt nur noch dein Blick. */
+    function blickAuto() {
+      if (Z.fall.selbst || !Z.linse) return 0;
+      var x = Math.max(0, Math.min(1, (Math.log(1.5) - Math.log(Z.fall.r)) / Math.log(2)));
+      return 1.31 * x * x * (3 - 2 * x);
+    }
     function setzeSchild(s, x, y) { s.an = true; s.x = x; s.y = y; }
     function zuPx(nx, ny) { return [(nx + 1) / 2 * breite, (1 - ny) / 2 * hoehe]; }
     function suche(kam, aspekt, von, nach, n, pruef, opt) {
@@ -1742,7 +1985,8 @@
         /* Zeitraffer: gleichmäßig in ln r, am Ende etwas langsamer;
            hinter dem Horizont schneller (dort ändert sich das Bild nicht) */
         var lr = Math.log(Z.fall.r), re = rEnde();
-        Z.fall.r = Math.exp(lr - dt * (lr > 0 ? 0.24 * (0.4 + 0.6 * Math.min(1, lr / 3)) : 0.9));
+        /* innen: solange sich das Bild noch ändert (bis R_INNEN) gemächlich, danach zügig */
+        Z.fall.r = Math.exp(lr - dt * (lr > 0 ? 0.24 * (0.4 + 0.6 * Math.min(1, lr / 3)) : lr > Math.log(R_INNEN) ? 0.32 : 0.9));
         if (Z.fall.r <= re) { Z.fall.r = re; Z.fall.laeuft = false; fallKnoepfe(); }
       }
       buehne.classList.toggle("loch-ist-innen", imFall && Z.fall.r < 1);
@@ -1767,11 +2011,13 @@
 
       /* Kamera und ihre Geschwindigkeit gegenüber ruhenden Beobachtern
          (Fall: β = √(1/r), Kreisbahn: β = √(0,5/(r − 1)), Rand: steht) */
-      var kam, beta = 0, bRicht = [0, 0, 0];
+      var kam, beta = 0, bRicht = [0, 0, 0], regen = 0;
       if (imFall) {
-        var rKam = Math.max(Z.fall.r, F.R_ENDE);   // hinter dem Horizont bleibt das Bild am Horizont stehen
-        kam = fallKamera(rKam, Z.fall.gier, Z.fall.nick);
-        beta = Z.linse ? Math.sqrt(1 / rKam) : 0; bRicht = mul(FALL_N, -1);
+        /* Das Bild wird auch hinter dem Horizont gerechnet (bis R_INNEN, danach
+           bleibt es stehen). Formel für den frei fallenden Beobachter im Shader (uRegen) */
+        var rKam = Math.max(Z.fall.r, Z.linse ? R_INNEN : F.R_ENDE);
+        kam = fallKamera(rKam, Z.fall.gier + blickAuto(), Z.fall.nick);
+        regen = Z.linse ? Math.sqrt(1 / rKam) : 0;
       } else if (ansicht.kamera === "umlauf") {
         Z.phi -= Math.sqrt(0.5 / Math.pow(ansicht.r, 3)) * dZeit;
         var u = umlaufOrt(ansicht, Z.phi);
@@ -1784,6 +2030,10 @@
       var gamma = 1 / Math.sqrt(1 - beta * beta);
       uniforms.uBeta.value.set(bRicht[0] * beta, bRicht[1] * beta, bRicht[2] * beta);
       uniforms.uGamma.value = gamma;
+      uniforms.uRegen.value = regen;
+      /* Glutfleck läuft mit dem Gas um (wie das Muster: Bahnwinkel nimmt ab) */
+      var om = Math.sqrt(0.5 / Math.pow(FLECK_R, 3));
+      uniforms.uFleck.value.set(FLECK_R, -((om * Z.zeit) % (2 * Math.PI)), ansicht.fleck ? 1 : 0);
       uniforms.uKamPos.value.fromArray(kam.pos);
       uniforms.uKamR.value.fromArray(kam.rechts);
       uniforms.uKamO.value.fromArray(kam.oben);
@@ -1874,6 +2124,12 @@
       zeigeSchilder();
       zeigeVergleich();
       aktualisiereAnzeige();
+      if (ansicht.strahl) {
+        /* Startpunkt: der Bogen über dem Loch (Rückseite der Scheibe) */
+        if (!Z.strahl.gesetzt && !Z.flug) strahlBeispiel("rueck");
+        var sStand = [stand, Z.strahl.nx.toFixed(4), Z.strahl.ny.toFixed(4)].join("|");
+        if (Z.strahl.gesetzt && sStand !== strahlStand) { strahlStand = sStand; zeichneStrahl(kam); }
+      }
     }
 
     /* Startansicht aus der Adresse (#scheibe, #linse …) */

@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Gradient, Divergenz und Rotation">
+  <meta property="og:description" content="Vektoranalysis anschaulich: Skalar- und Vektorfelder, partielle Ableitungen, Gradient, Nabla-Operator, Divergenz, Rotation und Laplace-Operator, mit Abbildungen, Beispielen aus der Physik und Aufgaben.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gradient, Divergenz und Rotation</title>
   <meta name="description" content="Vektoranalysis anschaulich: Skalar- und Vektorfelder, partielle Ableitungen, Gradient, Nabla-Operator, Divergenz, Rotation und Laplace-Operator, mit Abbildungen, Beispielen aus der Physik und Aufgaben.">
@@ -61,7 +68,11 @@
     "p": "Druck",
     "s": "zurückgelegte Strecke",
     "π": "Kreiszahl 3,14159…",
-    "e": "Eulersche Zahl"
+    "e": "Eulersche Zahl",
+    "g′": "Ableitung von g nach r", "f′′": "zweite Ableitung von f (Funktion)",
+    "V′": "Ableitung der potentiellen Energie V nach r",
+    "A′": "zweites Vektorpotential zum selben Magnetfeld",
+    "A′_y": "y-Komponente des zweiten Vektorpotentials A′"
   }
   </script>
 </head>
@@ -69,6 +80,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><text class="ft" x="40" y="85" font-size="52">∇</text><path class="a" d="M129 66L154 66M148.9 69.1L154 66L148.9 62.9"/><path class="a" d="M126.4 72.4L144 90M138.2 88.6L144 90L142.6 84.2"/><path class="a" d="M120 75L120 100M116.9 94.9L120 100L123.1 94.9"/><path class="a" d="M113.6 72.4L96 90M97.4 84.2L96 90L101.8 88.6"/><path class="a" d="M111 66L86 66M91.1 62.9L86 66L91.1 69.1"/><path class="a" d="M113.6 59.6L96 42M101.8 43.4L96 42L97.4 47.8"/><path class="a" d="M120 57L120 32M123.1 37.1L120 32L116.9 37.1"/><path class="a" d="M126.4 59.6L144 42M142.6 47.8L144 42L138.2 43.4"/><circle class="fa" cx="120" cy="66" r="4"/><path class="b" d="M212 66L211.9 64.3L211.5 62.6L210.9 61.1L210.1 59.6L209.1 58.2L207.9 57L206.6 56L205.1 55.1L203.5 54.5L201.9 54.1L200.2 54L198.5 54.1L196.8 54.4L195.2 55L193.7 55.8L192.3 56.8L191.1 57.9L190.1 59.3L189.2 60.7L188.6 62.3L188.2 64L188 65.7L188.1 67.4L188.4 69L188.9 70.6L189.7 72.1L190.7 73.5L191.8 74.8L193.1 75.8L194.6 76.7L196.2 77.4L197.8 77.8L199.5 78L201.2 77.9L202.9 77.7L204.5 77.1L206 76.4"/><path class="b" d="M202 80.9L206 76.4L200.2 75"/><path class="b" d="M219.2 49.9L216.7 47.4L213.8 45.2L210.7 43.4L207.3 42.1L203.8 41.3L200.3 41L196.7 41.2L193.2 42L189.8 43.2L186.6 44.9L183.7 47L181.2 49.5L179 52.4L177.3 55.6L176 58.9L175.3 62.4L175 66"/><path class="b" d="M173.1 60.3L175 66L179.1 61.7"/><path class="b" d="M180.8 82.1L183.3 84.6L186.2 86.8L189.3 88.6L192.7 89.9L196.2 90.7L199.7 91L203.3 90.8L206.8 90L210.2 88.8L213.4 87.1L216.3 85L218.8 82.5L221 79.6L222.7 76.4L224 73.1L224.7 69.6L225 66"/><path class="b" d="M226.9 71.7L225 66L220.9 70.3"/><circle class="fb" cx="200" cy="66" r="2.5"/></svg>
         <h1>Gradient, Divergenz und Rotation</h1>
         <p class="untertitel">Wie man Felder ableitet: wohin es am steilsten
           bergauf geht, wo etwas herausquillt und wo sich etwas dreht.</p>
@@ -78,11 +90,31 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Ein Hang ist dir zu steil. Du willst
+              schräg hinauf, sodass dein Weg nur noch halb so steil ist. Um
+              welchen Winkel musst du vom geraden Weg nach oben
+              abweichen?</p>
+            <div class="wahl">
+              <button>Um etwa 30 Grad</button>
+              <button>Um 45 Grad</button>
+              <button data-richtig>Um etwa 60 Grad</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Um
+              etwa 60 Grad, dann läuft der Weg schon eher quer zum Hang als
+              hinauf. Kleine Abweichungen
+              bringen erstaunlich wenig: Bei 30 Grad ist der Weg immer noch
+              gut 85 Prozent so steil. Deshalb haben Bergstraßen so viele
+              lange Kehren.</p>
+          </div>
+
           <p>Schau dir eine Wetterkarte an. An jedem Ort gibt es eine
             Temperatur, eine einzelne Zahl. Und an jedem Ort weht der Wind mit
-            einer bestimmten Stärke in eine bestimmte Richtung, ein Pfeil. Drei
-            Fragen liegen nahe: In welche Richtung wird es am schnellsten
-            wärmer? Wo strömt Luft auseinander, wie bei einem Hoch? Und wo
+            einer bestimmten Stärke in eine bestimmte Richtung, ein Pfeil.</p>
+
+          <p>Drei Fragen liegen nahe: In welche Richtung wird es am
+            schnellsten wärmer? Wo strömt Luft auseinander, wie bei einem Hoch? Und wo
             dreht sie sich, wie in einem Tief? Für jede dieser Fragen gibt es
             eine Rechenvorschrift: <strong>Gradient</strong>,
             <strong>Divergenz</strong> und <strong>Rotation</strong>. Sie
@@ -190,7 +222,6 @@
             nach jeder Koordinate einzeln ab und hält die anderen fest. Das
             heißt <strong>partielle Ableitung</strong> und wird mit einem runden
             $\partial$ geschrieben. Für $f(x, y) = x^2 y$:</p>
-
           $$ \frac{\partial f}{\partial x} = 2xy \quad (y \text{ fest}), \qquad \frac{\partial f}{\partial y} = x^2 \quad (x \text{ fest}) $$
 
           <p>Mehr ist es nicht: Die anderen Variablen behandelst du wie
@@ -203,10 +234,9 @@
           <p>Gehst du in alle Richtungen ein winziges Stück
             $\mathrm{d}\vec r = (\mathrm{d}x, \mathrm{d}y, \mathrm{d}z)$, addieren
             sich die Änderungen. Das ist das <strong>totale Differential</strong>:</p>
-
           $$ \mathrm{d}f = \frac{\partial f}{\partial x}\,\mathrm{d}x + \frac{\partial f}{\partial y}\,\mathrm{d}y + \frac{\partial f}{\partial z}\,\mathrm{d}z $$
 
-          <div class="alltag">
+          <div class="alltag" data-symbole='{"V": "Volumen des Gases"}'>
             <span class="titel">Beispiel: Gas, Temperatur und Druck</span>
             <p>Beim idealen Gas hängt das Volumen von Temperatur und Druck ab,
               $V \propto T/p$. Steigt die Temperatur um 1&nbsp;% und der Druck
@@ -221,7 +251,6 @@
 
           <p>Die drei partiellen Ableitungen fasst man zu einem Vektor
             zusammen, dem <strong>Gradienten</strong>:</p>
-
           $$ \operatorname{grad} f = \begin{pmatrix} \partial f/\partial x \\ \partial f/\partial y \\ \partial f/\partial z \end{pmatrix} = \frac{\partial f}{\partial x}\,\hat e_x + \frac{\partial f}{\partial y}\,\hat e_y + \frac{\partial f}{\partial z}\,\hat e_z $$
 
           <p>Aus einem Skalarfeld wird so ein Vektorfeld. Was bedeutet der
@@ -230,7 +259,6 @@
             $\mathrm{d}f = \operatorname{grad} f\cdot\mathrm{d}\vec r$. Gehst du
             einen kleinen Schritt der Länge $\mathrm{d}s$ in Richtung des
             Einheitsvektors $\hat n$, ändert sich $f$ also um</p>
-
           $$ \frac{\mathrm{d}f}{\mathrm{d}s} = \operatorname{grad} f\cdot\hat n = |\operatorname{grad} f|\cos\alpha $$
 
           <p>Diese <strong>Richtungsableitung</strong> ist am größten für
@@ -355,7 +383,6 @@
           <p>Man kann den Gradienten so lesen, als würde ein „Vektor aus
             Ableitungen“ mit der Zahl $f$ multipliziert. Dieser Vektor heißt
             <strong>Nabla</strong>:</p>
-
           $$ \nabla = \begin{pmatrix} \partial/\partial x \\ \partial/\partial y \\ \partial/\partial z \end{pmatrix}, \qquad \operatorname{grad} f = \nabla f $$
 
           <p>Nabla allein ist keine Zahl und kein Pfeil, sondern eine
@@ -364,7 +391,6 @@
             kann man eine Zahl multiplizieren, aber auch ein
             Skalarprodukt und ein Kreuzprodukt bilden. Genau das sind die
             beiden anderen Operatoren dieser Seite:</p>
-
           $$ \nabla f = \operatorname{grad} f, \qquad \nabla\cdot\vec F = \operatorname{div}\vec F, \qquad \nabla\times\vec F = \operatorname{rot}\vec F $$
 
           <h2 id="potential">Kräfte als Gradient eines Potentials</h2>
@@ -373,7 +399,6 @@
             potentiellen Energie $V(\vec r)$ zur Kraft. Für viele Kräfte
             (Gravitation, Federkraft, elektrische Kraft zwischen Ladungen)
             gilt</p>
-
           $$ \vec F = -\nabla V $$
 
           <p>Die Kraft zeigt also in die Richtung, in der die potentielle
@@ -387,7 +412,6 @@
           <p>Ein wichtiger Baustein dafür ist der Abstand
             $r = \sqrt{x^2 + y^2 + z^2}$ vom Ursprung. Mit der Kettenregel ist
             $\partial r/\partial x = x/r$, für $y$ und $z$ ebenso, also</p>
-
           $$ \nabla r = \frac{\vec r}{r} = \hat e_r, \qquad \nabla g(r) = g'(r)\,\hat e_r $$
 
           <p>Der Abstand wächst am schnellsten, wenn du direkt vom Ursprung
@@ -402,7 +426,6 @@
 
           <p>Das Skalarprodukt von Nabla mit einem Vektorfeld heißt
             <strong>Divergenz</strong>:</p>
-
           $$ \operatorname{div}\vec F = \nabla\cdot\vec F = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z} $$
 
           <p>Aus einem Vektorfeld wird wieder ein Skalarfeld. Stell dir
@@ -605,7 +628,6 @@
           <p>Das Kreuzprodukt von Nabla mit einem Vektorfeld heißt
             <strong>Rotation</strong>. Ausgeschrieben, wie beim
             <a href="vektoren.html#kreuzprodukt">Kreuzprodukt</a>:</p>
-
           $$ \operatorname{rot}\vec F = \nabla\times\vec F = \begin{pmatrix} \partial F_z/\partial y - \partial F_y/\partial z \\ \partial F_x/\partial z - \partial F_z/\partial x \\ \partial F_y/\partial x - \partial F_x/\partial y \end{pmatrix} $$
 
           <p>Das Ergebnis ist wieder ein Vektorfeld. Anschaulich: Setz ein
@@ -615,7 +637,6 @@
             wie die Winkelgeschwindigkeit des Rädchens. Für die Strömung eines
             starr rotierenden Körpers, $\vec v = \vec\omega\times\vec r$, ergibt
             sich genau</p>
-
           $$ \nabla\times(\vec\omega\times\vec r) = 2\vec\omega $$
 
           <p>Vorsicht, die Anschauung täuscht leicht (Abb. 4): Eine Strömung,
@@ -818,20 +839,19 @@
             zeigt, warum diese Bedingung nötig ist: Um seine Mitte herum ist er
             überall wirbelfrei, und trotzdem strömt er im Kreis. In der
             Elektrodynamik erzeugen Ströme Magnetfeldwirbel,
-            $\nabla\times\vec B = \mu_0\vec j$.</p>
+            $\nabla\times\vec B = \mu_0\vec j$ (bei zeitlich konstanten
+            Feldern).</p>
 
           <h2 id="laplace">Der Laplace-Operator</h2>
 
           <p>Bildest du erst den Gradienten und davon die Divergenz, erhältst
             du den <strong>Laplace-Operator</strong>:</p>
-
           $$ \Delta f = \nabla\cdot\nabla f = \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2} $$
 
           <p>Er macht aus einem Skalarfeld wieder ein Skalarfeld und vergleicht
             den Wert an einem Punkt mit seiner Umgebung. In einer Dimension ist
             er die zweite Ableitung, und die misst, wie stark der Mittelwert der
             beiden Nachbarn vom Wert in der Mitte abweicht (Abb. 5):</p>
-
           $$ f''(x) \approx \frac{f(x+d) + f(x-d) - 2f(x)}{d^2} $$
 
           <figure class="abbildung">
@@ -875,12 +895,13 @@
 
           <p>Zwei Kombinationen sind immer null, für jedes glatte Feld. Beide
             folgen daraus, dass gemischte Ableitungen vertauschbar sind:</p>
-
           $$ \nabla\times(\nabla f) = \vec 0, \qquad \nabla\cdot(\nabla\times\vec F) = 0 $$
 
           <p>Die erste sagt: Ein Gradientenfeld ist immer wirbelfrei:
             Bergauf-Pfeile laufen nie im Kreis. Die zweite: Ein Wirbelfeld hat
-            nie Quellen. Umgekehrt lässt sich (in einem Gebiet ohne Löcher)
+            nie Quellen. Umgekehrt lässt sich (im ganzen Raum oder in
+            einem Gebiet, in dem sich auch jede geschlossene Fläche
+            zusammenziehen lässt)
             jedes quellenfreie Feld als Rotation eines anderen Feldes
             schreiben, so auch das Magnetfeld mit $\nabla\cdot\vec B = 0$
             (Aufgabe 6). Für Produkte gelten Produktregeln, die man sich mit
@@ -914,7 +935,7 @@
               <tbody>
                 <tr><td>$\operatorname{grad} f = \nabla f$</td><td>Skalarfeld → Vektorfeld</td><td>Richtung und Betrag des steilsten Anstiegs</td><td>$\vec F = -\nabla V$</td></tr>
                 <tr><td>$\operatorname{div}\vec F = \nabla\cdot\vec F$</td><td>Vektorfeld → Skalarfeld</td><td>Quellstärke: Ausfluss pro Volumen</td><td>$\nabla\cdot\vec E = \rho/\varepsilon_0$</td></tr>
-                <tr><td>$\operatorname{rot}\vec F = \nabla\times\vec F$</td><td>Vektorfeld → Vektorfeld</td><td>Wirbelstärke: Drehachse eines Schaufelrads</td><td>$\nabla\times\vec B = \mu_0\vec j$</td></tr>
+                <tr><td>$\operatorname{rot}\vec F = \nabla\times\vec F$</td><td>Vektorfeld → Vektorfeld</td><td>Wirbelstärke: Drehachse eines Schaufelrads</td><td>$\nabla\times\vec B = \mu_0\vec j$ (zeitlich konstant)</td></tr>
                 <tr><td>$\Delta f = \nabla\cdot\nabla f$</td><td>Skalarfeld → Skalarfeld</td><td>Abweichung vom Mittel der Umgebung</td><td>$\partial T/\partial t = D\,\Delta T$</td></tr>
               </tbody>
             </table>
@@ -943,19 +964,33 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Auf einer Wanderkarte liegen die Höhenlinien an einer Stelle dicht beieinander, an einer anderen weit auseinander. Wo ist der Gradient der Höhe größer?</summary>
-              <p>Dort, wo die Linien dicht liegen. Der Betrag des Gradienten ist die größte Steigung, und dicht liegende Höhenlinien heißen: Auf kurzem Weg geht es viele Meter hinauf. Die Richtung des Gradienten steht dabei senkrecht auf den Höhenlinien und zeigt bergauf.</p>
-            </details>
-            <details class="frage">
-              <summary>Eine Strömung fließt überall geradeaus nach rechts, oben aber schneller als unten. Kann sie trotzdem eine Rotation haben?</summary>
-              <p>Ja. Ein kleines Schaufelrad in dieser Strömung wird oben stärker angeschoben als unten und dreht sich deshalb. Rotation heißt nicht, dass die Strömung im Kreis läuft, sondern dass sie ein winziges Rädchen an diesem Ort in Drehung versetzt.</p>
-            </details>
-            <details class="frage">
-              <summary>Wasser fließt durch ein Rohr, das sich verengt, und wird in der Engstelle schneller. Hat die Strömung dort eine Quelle, also eine positive Divergenz?</summary>
-              <p>Nein. Wasser ist praktisch nicht zusammendrückbar, deshalb fließt aus jedem kleinen Volumen genauso viel heraus wie hinein, und es gilt $\nabla\cdot\vec v = 0$. Schneller wird es, weil dieselbe Wassermenge durch einen kleineren Querschnitt muss. Dabei laufen die Strömungslinien zusammen, und dieser Zufluss von der Seite gleicht die Zunahme in Flussrichtung genau aus.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Auf einer Wanderkarte liegen die Höhenlinien an einer Stelle dicht beieinander, an einer anderen weit auseinander. Wo ist der Gradient der Höhe größer?</p>
+              <div class="wahl">
+                <button data-richtig>Wo die Linien dicht liegen</button>
+                <button>Wo die Linien weit auseinander liegen</button>
+                <button>Überall gleich</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Dort, wo die Linien dicht liegen. Der Betrag des Gradienten ist die größte Steigung, und dicht liegende Höhenlinien heißen: Auf kurzem Weg geht es viele Meter hinauf. Die Richtung des Gradienten steht dabei senkrecht auf den Höhenlinien und zeigt bergauf.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Eine Strömung fließt überall geradeaus nach rechts, oben aber schneller als unten. Kann sie trotzdem eine Rotation haben?</p>
+              <div class="wahl">
+                <button>Nein, dafür müsste sie im Kreis laufen</button>
+                <button>Nur, wenn sie irgendwo umkehrt</button>
+                <button data-richtig>Ja, ein Schaufelrad würde sich drehen</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Ein kleines Schaufelrad in dieser Strömung wird oben stärker angeschoben als unten und dreht sich deshalb. Rotation heißt nicht, dass die Strömung im Kreis läuft, sondern dass sie ein winziges Rädchen an diesem Ort in Drehung versetzt.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Wasser fließt durch ein Rohr, das sich verengt, und wird in der Engstelle schneller. Hat die Strömung dort eine Quelle, also eine positive Divergenz?</p>
+              <div class="wahl">
+                <button>Ja, es kommt ja Tempo dazu</button>
+                <button data-richtig>Nein, es fließt gleich viel hinein wie heraus</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Wasser ist praktisch nicht zusammendrückbar, deshalb fließt aus jedem kleinen Volumen genauso viel heraus wie hinein, und es gilt $\nabla\cdot\vec v = 0$. Schneller wird es, weil dieselbe Wassermenge durch einen kleineren Querschnitt muss. Dabei laufen die Strömungslinien zusammen, und dieser Zufluss von der Seite gleicht die Zunahme in Flussrichtung genau aus.</p>
+            </div>
           </div>
         </section>
 
@@ -975,14 +1010,14 @@
               direkt auf den Gipfel zugeht.</p>
 
             <p><strong>1. Höhe:</strong>
-              $$ h(P) = 500\,\mathrm{m}\cdot\mathrm{e}^{-(1{,}5^2/9 + 1{,}0^2/4)} = 500\,\mathrm{m}\cdot\mathrm{e}^{-0{,}5} = 303{,}3\,\mathrm{m} $$</p>
+              $$ \begin{aligned} h(P) &= 500\,\mathrm{m}\cdot\mathrm{e}^{-(1{,}5^2/9 + 1{,}0^2/4)} \\ &= 500\,\mathrm{m}\cdot\mathrm{e}^{-0{,}5} = 303{,}3\,\mathrm{m} \end{aligned} $$</p>
 
             <p><strong>2. Partielle Ableitungen</strong> mit der Kettenregel:
               $$ \frac{\partial h}{\partial x} = -\frac{2x}{a^2}\,h, \qquad \frac{\partial h}{\partial y} = -\frac{2y}{b^2}\,h $$
-              $$ \nabla h(P) = 303{,}3\,\mathrm{m}\cdot\begin{pmatrix} -2\cdot 1{,}5/9 \\ -2\cdot 1{,}0/4 \end{pmatrix}\,\mathrm{km^{-1}} = \begin{pmatrix} -101{,}1 \\ -151{,}6 \end{pmatrix}\frac{\mathrm{m}}{\mathrm{km}} $$</p>
+              $$ \begin{aligned} \nabla h(P) &= 303{,}3\,\mathrm{m}\cdot\begin{pmatrix} -2\cdot 1{,}5/9 \\ -2\cdot 1{,}0/4 \end{pmatrix}\,\mathrm{km^{-1}} \\ &= \begin{pmatrix} -101{,}1 \\ -151{,}6 \end{pmatrix}\frac{\mathrm{m}}{\mathrm{km}} \end{aligned} $$</p>
 
             <p><strong>3. Steilster Anstieg.</strong> Der Betrag ist
-              $$ |\nabla h| = \sqrt{101{,}1^2 + 151{,}6^2}\;\frac{\mathrm{m}}{\mathrm{km}} = 182{,}2\,\frac{\mathrm{m}}{\mathrm{km}} = 0{,}182 $$
+              $$ \begin{aligned} |\nabla h| &= \sqrt{101{,}1^2 + 151{,}6^2}\;\frac{\mathrm{m}}{\mathrm{km}} \\ &= 182{,}2\,\frac{\mathrm{m}}{\mathrm{km}} = 0{,}182 \end{aligned} $$
               also 18,2&nbsp;% Steigung bzw. ein Hangwinkel von
               $\arctan 0{,}182 = 10{,}3^\circ$. Die Richtung ist
               $\nabla h/|\nabla h| = (-0{,}555;\ -0{,}832)$.
@@ -992,7 +1027,7 @@
             <p><strong>4. Direkt zum Gipfel.</strong> Die Richtung zum Gipfel
               ist $\hat n = -P/|P| = (-1{,}5;\ -1{,}0)/1{,}803 = (-0{,}832;\ -0{,}555)$.
               Richtungsableitung:
-              $$ \nabla h\cdot\hat n = (101{,}1\cdot 0{,}832 + 151{,}6\cdot 0{,}555)\,\frac{\mathrm{m}}{\mathrm{km}} = 168{,}2\,\frac{\mathrm{m}}{\mathrm{km}} $$</p>
+              $$ \begin{aligned} \nabla h\cdot\hat n &= (101{,}1\cdot 0{,}832 + 151{,}6\cdot 0{,}555)\,\frac{\mathrm{m}}{\mathrm{km}} \\ &= 168{,}2\,\frac{\mathrm{m}}{\mathrm{km}} \end{aligned} $$</p>
 
             <p><strong>Ergebnis und Plausibilität:</strong> Die Wanderin
               steht auf 303&nbsp;m. Am steilsten (18,2&nbsp;%) geht es
@@ -1103,6 +1138,12 @@
               <li>Prüfe für $\partial^2 f/\partial y\,\partial z$, dass die
                 Reihenfolge der Ableitungen egal ist.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$x$-Anteil im Punkt <span class="eingabe"><input data-wert="4"> <span class="einheit"></span></span></label>
+              <label>$y$-Anteil im Punkt <span class="eingabe"><input data-wert="4"> <span class="einheit"></span></span></label>
+              <label>$z$-Anteil im Punkt <span class="eingabe"><input data-wert="-12"> <span class="einheit"></span></span></label>
+              <label>größte Steigung <span class="eingabe"><input data-wert="13.266"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Beim partiellen Ableiten behandelst du die jeweils anderen Variablen wie Zahlen. Für (b): Welche Größe legt im Punkt $(1;\ 2;\ -1)$ Richtung und Stärke des stärksten Anstiegs fest? Für (c): Leite einmal erst nach $y$, dann nach $z$ ab, und einmal umgekehrt.</p>
@@ -1133,6 +1174,12 @@
               <li>$\nabla\cdot\vec G$ und $\nabla\times\vec G$. Beschreibe in
                 Worten, was $\vec G$ tut.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Divergenz von $\vec F$ <span class="eingabe"><input data-wert="0"> <span class="einheit"></span></span></label>
+              <label>Faktor vor $y$ in der Rotation von $\vec F$ <span class="eingabe"><input data-wert="-2"> <span class="einheit"></span></span></label>
+              <label>Divergenz von $\vec G$ <span class="eingabe"><input data-wert="1"> <span class="einheit"></span></span></label>
+              <label>$z$-Anteil der Rotation von $\vec G$ <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für die Divergenz leitest du jede Komponente nach ihrer eigenen Koordinate ab und addierst. Die Rotation rechnest du wie ein Kreuzprodukt von $\nabla$ mit dem Feld; hängt eine Komponente gar nicht von einer Variablen ab, fallen die zugehörigen Ableitungen weg. Für die Beschreibung von $\vec G$ schau getrennt auf die Bewegung in der $xy$-Ebene und in $z$-Richtung.</p>
@@ -1170,6 +1217,11 @@
                 schnell ändert sich die Temperatur, die sie spürt?</li>
               <li>Wie sehen die Flächen gleicher Temperatur aus?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Betrag des Gradienten <span class="eingabe"><input data-wert="0.72111" data-einheit="K/m"> <span class="einheit">K/m</span></span></label>
+              <label>Winkel <span class="eingabe"><input data-wert="56.31" data-einheit="°"> <span class="einheit">°</span></span></label>
+              <label>Änderung für die Fliege <span class="eingabe"><input data-wert="0.14142" data-einheit="K/s"> <span class="einheit">K/s</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Die partiellen Ableitungen stehen direkt als Faktoren vor $x$, $y$ und $z$; den Winkel bekommst du aus dem Verhältnis von senkrechtem zu waagerechtem Anteil. Für (b): Wie ändert sich die Temperatur, wenn du dich um ein kleines Stück $\mathrm{d}\vec r$ bewegst, und wie hängt $\mathrm{d}\vec r/\mathrm{d}t$ mit der Fluggeschwindigkeit zusammen? Für (c): Setze $T$ gleich einer Konstanten.</p>
@@ -1195,7 +1247,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"A": "Startpunkt", "B": "Zielpunkt", "W": "Arbeit der Kraft"}'>
+          <div class="aufgabe" data-symbole='{"c": "Integrationskonstante, darf noch von y und z abhängen", "A": "Startpunkt", "B": "Zielpunkt", "W": "Arbeit der Kraft"}'>
             <h3>Aufgabe 4: Gibt es ein Potential?
               <span class="schwierigkeit" data-stufe="mittel">mittel</span>
             </h3>
@@ -1207,6 +1259,9 @@
               <li>Welche Arbeit verrichtet $\vec F$ auf einem beliebigen Weg von
                 $A = (0;\ 0;\ 0)$ nach $B = (1;\ 2;\ 3)$?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Arbeit <span class="eingabe"><input data-wert="5"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) rechnest du alle drei Komponenten der Rotation aus. Für (b) integrierst du $-F_x$ nach $x$; die Integrationskonstante darf noch von $y$ und $z$ abhängen und wird durch Vergleich mit $F_y$ und $F_z$ festgelegt. Für (c): Bei einer konservativen Kraft ist die Arbeit eine Differenz der potentiellen Energie zwischen Start und Ziel. Achte auf die Reihenfolge.</p>
@@ -1245,6 +1300,9 @@
               <li>Berechne $\nabla\cdot\vec E$ für $r \ne 0$.</li>
               <li>Folgere $\Delta(1/r) = 0$ für $r \ne 0$.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Divergenz <span class="eingabe"><input data-wert="0"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) hilft die Kettenregel, $\nabla g(r) = g'(r)\,\nabla r$, und danach die Rechenregel für die Rotation eines Gradienten. Für (b) leitest du $x/r^3$ mit der Produktregel und $\partial r/\partial x = x/r$ nach $x$ ab; die Terme für $y$ und $z$ folgen durch Vertauschen der Buchstaben. Für (c): $\Delta$ ist die Divergenz des Gradienten, und beide Schritte hast du schon.</p>
@@ -1295,7 +1353,7 @@
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <p>(a)
-                $$ \nabla\cdot(\nabla\times\vec A) = \frac{\partial}{\partial x}\Big(\frac{\partial A_z}{\partial y} - \frac{\partial A_y}{\partial z}\Big) + \frac{\partial}{\partial y}\Big(\frac{\partial A_x}{\partial z} - \frac{\partial A_z}{\partial x}\Big) + \frac{\partial}{\partial z}\Big(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}\Big) $$
+                $$ \begin{aligned} \nabla\cdot(\nabla\times\vec A) &= \frac{\partial}{\partial x}\Big(\frac{\partial A_z}{\partial y} - \frac{\partial A_y}{\partial z}\Big) \\ &\quad + \frac{\partial}{\partial y}\Big(\frac{\partial A_x}{\partial z} - \frac{\partial A_z}{\partial x}\Big) \\ &\quad + \frac{\partial}{\partial z}\Big(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}\Big) \end{aligned} $$
                 Jede zweite Ableitung kommt zweimal vor, einmal mit Plus und
                 einmal mit Minus, z.&nbsp;B.
                 $\partial^2 A_z/\partial x\,\partial y$ und

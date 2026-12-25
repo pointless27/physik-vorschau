@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Extremwerte mit und ohne Nebenbedingungen">
+  <meta property="og:description" content="Extrema von Funktionen mehrerer Variablen: kritische Punkte, Sattelpunkte, Hesse-Matrix und Definitheit, globale Extrema, Lagrange-Multiplikatoren und Eigenwerte als Extrema, mit Anwendungen von der Stabilität eines Gleichgewichts bis zur Boltzmann-Verteilung.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Extremwerte mit und ohne Nebenbedingungen</title>
   <meta name="description" content="Extrema von Funktionen mehrerer Variablen: kritische Punkte, Sattelpunkte, Hesse-Matrix und Definitheit, globale Extrema, Lagrange-Multiplikatoren und Eigenwerte als Extrema, mit Anwendungen von der Stabilität eines Gleichgewichts bis zur Boltzmann-Verteilung.">
@@ -27,17 +34,17 @@
     "y": "zweite Koordinate",
     "z": "dritte Koordinate",
     "x_0": "betrachteter (kritischer) Punkt",
+    "x_1": "Eigenvektor zum größten Eigenwert",
     "h": "kleine Verschiebung vom Punkt x₀",
     "v": "Richtungsvektor",
     "w": "zweiter Richtungsvektor",
     "d": "Zahl der Variablen",
     "m": "Zahl der Nebenbedingungen bzw. Masse",
     "j": "Index",
-    "k": "Index bzw. Federkonstante",
     "c": "vorgegebener Wert der Nebenbedingung",
     "λ": "Lagrange-Multiplikator bzw. Eigenwert",
     "λ_j": "j-ter Lagrange-Multiplikator bzw. Eigenwert",
-    "λ_1": "größter Eigenwert",
+    "λ_1": "größter Eigenwert bzw. erster Lagrange-Multiplikator",
     "λ_d": "kleinster Eigenwert",
     "A": "symmetrische Matrix",
     "H": "Hesse-Matrix",
@@ -56,15 +63,14 @@
     "ω_j": "Eigenkreisfrequenz",
     "e": "Eulersche Zahl",
     "π": "Kreiszahl 3,14…",
-    "a": "Steigung der Ausgleichsgeraden bzw. Länge",
-    "S": "Summe der Fehlerquadrate bzw. Entropie",
-    "n": "Zahl der Messpunkte",
     "q": "quadratische Form",
     "B": "Matrix nahe bei A",
-    "C": "C²: zweimal stetig differenzierbare Funktionen",
+    "C": "C¹ bzw. C²: einmal bzw. zweimal stetig differenzierbare Funktionen",
     "I": "Trägheitstensor",
     "J": "J g: Jacobi-Matrix von g",
-    "ψ": "Wellenfunktion (Zustand)"
+    "ψ": "Wellenfunktion (Zustand)",
+    "e_j": "j-ter Einheitsvektor",
+    "F′": "Ableitung von F nach c: wie stark sich der beste Wert ändert, wenn man die Bedingung verschiebt"
   }
   </script>
 </head>
@@ -72,6 +78,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><ellipse class="a" cx="76" cy="66" rx="14" ry="10" transform="rotate(-20 76 66)"/><ellipse class="a" cx="76" cy="66" rx="28" ry="20" transform="rotate(-20 76 66)"/><ellipse class="a" cx="76" cy="66" rx="42" ry="30" transform="rotate(-20 76 66)"/><ellipse class="a" cx="76" cy="66" rx="56" ry="40" transform="rotate(-20 76 66)"/><ellipse class="b" cx="180" cy="60" rx="10" ry="12" transform="rotate(15 180 60)"/><ellipse class="b" cx="180" cy="60" rx="20" ry="24" transform="rotate(15 180 60)"/><ellipse class="b" cx="180" cy="60" rx="30" ry="36" transform="rotate(15 180 60)"/><circle class="fa" cx="76" cy="66" r="4"/><circle class="fb" cx="180" cy="60" r="4"/><path class="l k" d="M134 54L142 74"/><path class="l k" d="M128 68L148 60"/></svg>
         <h1>Extremwerte mit und ohne Nebenbedingungen</h1>
         <p class="untertitel">Gipfel, Mulden und Pässe in mehreren
           Dimensionen, wie die zweiten Ableitungen sie unterscheiden und wie
@@ -82,33 +89,32 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Eine Getränkedose soll möglichst wenig
+              Blech brauchen. Welche Form wäre die beste?</p>
+            <div class="wahl">
+              <button>Hoch und schmal</button>
+              <button data-richtig>Genau so hoch wie breit</button>
+              <button>Flach wie eine Thunfischdose</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Am
+              wenigsten Blech braucht die Dose, die so hoch wie breit ist.
+              Echte Dosen sind schlanker und kosten nur gut ein Prozent
+              mehr: Rund um das Optimum macht eine kleine Abweichung fast
+              nichts aus.</p>
+          </div>
+
           <p>Eine Murmel rollt in einer unebenen Schale herum und kommt
             irgendwann zur Ruhe. Wo? Dort, wo keine Kraft mehr auf sie wirkt,
-            wo die Schale also waagerecht ist. Ob sie dort liegen bleibt, wenn
+            wo die Schale also waagerecht ist.</p>
+
+          <p>Ob sie dort liegen bleibt, wenn
             du sie leicht anstößt, ist eine zweite Frage: In einer Mulde rollt
             sie zurück, auf einer Kuppe rollt sie davon. Gleichgewichtslagen
             und ihre Stabilität sind Extremwertprobleme der potentiellen
             Energie, und weil die Lage der Murmel zwei Koordinaten hat, braucht
             man dafür die Analysis mehrerer Variablen.</p>
-
-          <h2 id="kritisch">Waagerecht reicht nicht</h2>
-
-          <p>Wo eine glatte Funktion $f(x, y)$ einen höchsten oder tiefsten
-            Punkt hat, ist ihre Fläche waagerecht: In keiner Richtung geht es
-            bergauf oder bergab, der
-            <a href="mehrdim-ableitung.html#gradient">Gradient</a> ist null.
-            Solche Punkte heißen <strong>kritische Punkte</strong>. Die
-            Begründung ist dieselbe wie in einer Variablen. Gäbe es eine
-            Richtung, in der es bergauf geht, käme man von dort aus höher, und
-            der Punkt wäre kein Gipfel.</p>
-
-          <p>Umgekehrt ist nicht jeder kritische Punkt ein Gipfel oder eine
-            Mulde. Auf einem Pferdesattel geht es nach vorn und hinten bergauf,
-            zu den Seiten bergab, und in der Mitte ist es trotzdem waagerecht
-            (Abb. 1). Wanderer kennen dasselbe als Pass: der tiefste Punkt des
-            Übergangs und zugleich der höchste Punkt quer dazu. Ein solcher
-            <strong>Sattelpunkt</strong> ist für die Murmel ein Gleichgewicht,
-            aber ein wackliges, denn zu den Seiten rollt sie weg.</p>
 
           <figure class="abbildung">
             <div class="abb-reihe">
@@ -1103,6 +1109,25 @@
               oben, in der anderen nach unten gekrümmt.</figcaption>
           </figure>
 
+          <h2 id="kritisch">Wo bleibt eine Murmel liegen?</h2>
+
+          <p>Wo eine glatte Funktion $f(x, y)$ einen höchsten oder tiefsten
+            Punkt hat, ist ihre Fläche waagerecht: In keiner Richtung geht es
+            bergauf oder bergab, der
+            <a href="mehrdim-ableitung.html#gradient">Gradient</a> ist null.
+            Solche Punkte heißen <strong>kritische Punkte</strong>. Die
+            Begründung ist dieselbe wie in einer Variablen. Gäbe es eine
+            Richtung, in der es bergauf geht, käme man von dort aus höher, und
+            der Punkt wäre kein Gipfel.</p>
+
+          <p>Umgekehrt ist nicht jeder kritische Punkt ein Gipfel oder eine
+            Mulde. Auf einem Pferdesattel geht es nach vorn und hinten bergauf,
+            zu den Seiten bergab, und in der Mitte ist es trotzdem waagerecht
+            (Abb. 1). Wanderer kennen dasselbe als Pass: der tiefste Punkt des
+            Übergangs und zugleich der höchste Punkt quer dazu. Ein solcher
+            <strong>Sattelpunkt</strong> ist für die Murmel ein Gleichgewicht,
+            aber ein wackliges, denn zu den Seiten rollt sie weg.</p>
+
           <div class="formel-blick">
             <span class="titel">Als Formel</span>
             <div class="formel-zeile">
@@ -1113,7 +1138,7 @@
             </div>
           </div>
 
-          <h2 id="kruemmung">Die Krümmung entscheidet</h2>
+          <h2 id="kruemmung">Mulde, Gipfel oder Sattel?</h2>
 
           <p>In einer Variablen hilft die zweite Ableitung: Ist sie positiv,
             ist die Kurve nach oben gekrümmt, und ein waagerechter Punkt ist ein
@@ -1126,7 +1151,9 @@
           <p>Nahe einem kritischen Punkt sieht jede glatte Fläche aus wie eine
             Schüssel, eine umgedrehte Schüssel oder ein Sattel. Ist die Krümmung
             in allen Richtungen positiv, liegt ein Minimum vor, und die Murmel
-            ist stabil. Ist sie überall negativ, ein Maximum. Gibt es beides,
+            ist stabil. Ist sie überall negativ, ein Maximum.</p>
+
+          <p>Gibt es beides,
             einen Sattel. Es gibt immer zwei besondere, zueinander senkrechte
             Richtungen, in denen die Krümmung am stärksten und am schwächsten
             ist; mathematisch sind es die Eigenvektoren der Hesse-Matrix. Für
@@ -1152,13 +1179,15 @@
             </div>
           </div>
 
-          <h2 id="nebenbedingung">Das Beste auf vorgegebenem Weg</h2>
+          <h2 id="nebenbedingung">Was ist das Beste, wenn du nicht frei wählen darfst?</h2>
 
           <p>Oft darf man nicht frei wählen. Eine Dose soll ein bestimmtes
             Volumen fassen, ein Gas hat eine feste Gesamtenergie, eine Perle
             gleitet auf einem Draht. Gesucht ist dann das Extremum einer
             Funktion unter einer <strong>Nebenbedingung</strong>. Stell dir einen
-            Wanderweg vor, der quer durch ein Gelände führt. Wo ist er am
+            Wanderweg vor, der quer durch ein Gelände führt.</p>
+
+          <p>Wo ist er am
             höchsten? Nicht dort, wo das Gelände einen Gipfel hat, denn der
             liegt meist abseits. Sondern dort, wo der Weg eine Höhenlinie
             gerade berührt, ohne sie zu kreuzen. Würde er sie kreuzen, käme man
@@ -1167,8 +1196,9 @@
           <p>An dieser Stelle steht der Gradient des Geländes senkrecht auf
             dem Weg. Beschreibt man den Weg durch eine Gleichung $g(x, y) = c$,
             steht auch deren Gradient senkrecht auf dem Weg. Also sind die
-            beiden Gradienten parallel, einer ist ein Vielfaches des anderen.
-            Der Faktor heißt <strong>Lagrange-Multiplikator</strong>. Er ist
+            beiden Gradienten parallel, einer ist ein Vielfaches des anderen.</p>
+
+          <p>Der Faktor heißt <strong>Lagrange-Multiplikator</strong>. Er ist
             mehr als eine Hilfsgröße: Er gibt an, um wie viel der beste Wert
             wächst, wenn man die Nebenbedingung ein wenig lockert. In der
             Physik taucht er als Zwangskraft auf und, bei der Verteilung von
@@ -1195,7 +1225,7 @@
             </div>
           </div>
 
-          <div class="alltag">
+          <div class="alltag" data-symbole='{"k_B": "Boltzmann-Konstante", "T": "Temperatur"}'>
             <span class="titel">Wo du das in der Physik brauchst</span>
             <ul>
               <li><strong>Gleichgewicht und Schwingungen:</strong> Stabile
@@ -1235,19 +1265,33 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Eine Murmel liegt genau in der Mitte eines Pferdesattels und bewegt sich nicht. Die Fläche ist dort waagerecht. Ist das eine stabile Lage?</summary>
-              <p>Nein. Die Murmel ist zwar im Gleichgewicht, weil an einem kritischen Punkt keine Kraft wirkt. Aber ein Sattel ist nach vorn und hinten nach oben, zu den Seiten nach unten gekrümmt. Ein kleiner Stoß zur Seite genügt, und sie rollt davon. Stabil ist nur eine Mulde, die in allen Richtungen nach oben gekrümmt ist.</p>
-            </details>
-            <details class="frage">
-              <summary>In einer Berglandschaft stehen zwei Gipfel. Muss zwischen ihnen irgendwo eine Mulde liegen, also ein tiefster Punkt in ihrer Umgebung?</summary>
-              <p>Nein. Die beiden Gipfel können über einen Pass verbunden sein. Dort ist die Fläche waagerecht, aber es ist ein Sattelpunkt, kein Minimum: Quer zum Übergang geht es nach unten. Auf einer Zahlengeraden liegt zwischen zwei Gipfeln immer ein Tal, in zwei Dimensionen nicht.</p>
-            </details>
-            <details class="frage">
-              <summary>Ein Wanderweg führt an einem Berg vorbei, nicht über den Gipfel. Liegt der höchste Punkt des Wegs immer dort, wo der Weg dem Gipfel am nächsten kommt?</summary>
-              <p>Nicht unbedingt. Am höchsten Punkt berührt der Weg eine Höhenlinie, ohne sie zu kreuzen. Nur wenn die Höhenlinien Kreise um den Gipfel sind und das Gelände ringsum gleich abfällt, ist das auch der Punkt mit dem kleinsten Abstand zum Gipfel. Bei einem länglichen Bergrücken kann der höchste Wegpunkt woanders liegen.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Eine Murmel liegt genau in der Mitte eines Pferdesattels und bewegt sich nicht. Die Fläche ist dort waagerecht. Ist das eine stabile Lage?</p>
+              <div class="wahl">
+                <button>Ja, sie liegt ja still</button>
+                <button>Ja, wenn die Murmel schwer genug ist</button>
+                <button data-richtig>Nein, zur Seite rollt sie weg</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die Murmel ist zwar im Gleichgewicht, weil an einem kritischen Punkt keine Kraft wirkt. Aber ein Sattel ist nach vorn und hinten nach oben, zu den Seiten nach unten gekrümmt. Ein kleiner Stoß zur Seite genügt, und sie rollt davon. Stabil ist nur eine Mulde, die in allen Richtungen nach oben gekrümmt ist.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">In einer Berglandschaft stehen zwei Gipfel. Muss zwischen ihnen irgendwo eine Mulde liegen, also ein tiefster Punkt in ihrer Umgebung?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, ein Pass genügt</button>
+                <button>Ja, sonst wäre es nur ein Gipfel</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die beiden Gipfel können über einen Pass verbunden sein. Dort ist die Fläche waagerecht, aber es ist ein Sattelpunkt, kein Minimum: Quer zum Übergang geht es nach unten. Auf einer Zahlengeraden liegt zwischen zwei Gipfeln immer ein Tal, in zwei Dimensionen nicht.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Wanderweg führt an einem Berg vorbei, nicht über den Gipfel. Liegt der höchste Punkt des Wegs immer dort, wo der Weg dem Gipfel am nächsten kommt?</p>
+              <div class="wahl">
+                <button>Ja, dort ist man dem Gipfel am nächsten</button>
+                <button data-richtig>Nicht immer, es kommt auf die Höhenlinien an</button>
+                <button>Nein, er liegt immer am Anfang oder Ende</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Nicht unbedingt. Am höchsten Punkt berührt der Weg eine Höhenlinie, ohne sie zu kreuzen. Nur wenn die Höhenlinien Kreise um den Gipfel sind und das Gelände ringsum gleich abfällt, ist das auch der Punkt mit dem kleinsten Abstand zum Gipfel. Bei einem länglichen Bergrücken kann der höchste Wegpunkt woanders liegen.</p>
+            </div>
           </div>
         </section>
 
@@ -1287,7 +1331,7 @@
             <a href="mehrdim-ableitung.html#taylor-rn">Taylorformel</a> der
             lineare Term:</p>
 
-          $$ f(x_0 + h) - f(x_0) = \tfrac12\,h^{\mathsf T}\,Hf(\xi)\,h, \qquad \xi \text{ auf der Strecke von } x_0 \text{ nach } x_0 + h . $$
+          $$ \begin{gathered} f(x_0 + h) - f(x_0) = \tfrac12\,h^{\mathsf T}\,Hf(\xi)\,h, \\ \xi \text{ auf der Strecke von } x_0 \text{ nach } x_0 + h . \end{gathered} $$
 
           <p>Das Vorzeichen der quadratischen Form entscheidet. Eine symmetrische
             Matrix $A$ heißt <strong>positiv definit</strong>, wenn
@@ -1298,7 +1342,7 @@
           <div class="merkkasten">
             <span class="titel">Satz (hinreichende Bedingung)</span>
             <p>Sei $f \in C^2(G)$ und $\nabla f(x_0) = 0$.</p>
-            <ol>
+            <ol type="a">
               <li>$Hf(x_0)$ positiv definit $\Rightarrow$ striktes lokales
                 Minimum.</li>
               <li>$Hf(x_0)$ negativ definit $\Rightarrow$ striktes lokales
@@ -1336,7 +1380,7 @@
             </li>
           </ol>
 
-          <div class="merkkasten">
+          <div class="merkkasten" data-symbole='{"a": "Eintrag der Matrix A (Zeile j, Spalte k)", "m": "Größe des Hauptminors (die ersten m Zeilen und Spalten)"}'>
             <span class="titel">Definitheit prüfen</span>
             <p>Eine symmetrische Matrix $A = (a_{jk})$ ist</p>
             <ul>
@@ -1391,7 +1435,7 @@
 <text class="klein halo" x="154.2" y="24" text-anchor="start">y</text>
 </svg>
             <figcaption>Abb. 2: Höhenlinien von $f(x, y) = x^3 + y^3 - 3xy$,
-              blau die Linien unter null, grau die darüber, schwarz die
+              blau die Linien unter null, grau die darüber, kräftig die
               Nulllinie. Sie kreuzt sich im Sattelpunkt $(0, 0)$; um das lokale Minimum
               $(1, 1)$ liegen geschlossene Ringe.</figcaption>
           </figure>
@@ -2084,7 +2128,7 @@
             <p>Daraus folgt ein überraschendes Verbot. Im ladungsfreien Raum
               erfüllt das elektrostatische Potential $\Delta V = 0$, die Spur
               der Hesse-Matrix ist null. Ihre Eigenwerte können dann nicht alle
-              positiv sein: Mit statischen Feldern lässt sich keine Ladung
+              positiv sein: Mit elektrostatischen Feldern allein lässt sich keine Ladung
               stabil festhalten (<strong>Earnshaw-Theorem</strong>, Aufgabe&nbsp;5).
               Die Paul-Falle umgeht das mit einem Sattelpotential, das schnell
               umgepolt wird. Rotierende Systeme sind eine Ausnahme der anderen
@@ -2203,12 +2247,12 @@
               innerhalb des Kreises.</figcaption>
           </figure>
 
-          <div class="alltag" data-symbole='{"F": "bester Wert von f unter der Bedingung g = c", "c": "Wert der Nebenbedingung"}'>
+          <div class="alltag" data-symbole='{"F": "bester Wert von f unter der Bedingung g = c", "c": "Wert der Nebenbedingung", "S": "Entropie", "U": "Energie", "T": "Temperatur"}'>
             <span class="titel">Was der Multiplikator bedeutet</span>
             <p>Ändert man den Wert $c$ der Nebenbedingung, verschiebt sich das
               Extremum $x^*(c)$, und der beste Wert $F(c) = f(x^*(c))$ ändert
               sich mit
-              $$ F'(c) = \nabla f \cdot \frac{\mathrm d x^*}{\mathrm d c} = \lambda\,\nabla g \cdot \frac{\mathrm d x^*}{\mathrm d c} = \lambda\,\frac{\mathrm d}{\mathrm d c}\,g(x^*(c)) = \lambda . $$
+              $$ \begin{aligned} F'(c) &= \nabla f \cdot \frac{\mathrm d x^*}{\mathrm d c} = \lambda\,\nabla g \cdot \frac{\mathrm d x^*}{\mathrm d c} = \lambda\,\frac{\mathrm d}{\mathrm d c}\,g(x^*(c)) \\ &= \lambda . \end{aligned} $$
               $\lambda$ ist also die Empfindlichkeit des Optimums gegenüber der
               Nebenbedingung (in der Wirtschaft „Schattenpreis“). Im Beispiel
               ist auf dem Kreis $x^2 + y^2 = c$ das Maximum $c + \sqrt c$, mit
@@ -2254,7 +2298,7 @@
             der Sphäre. Gleichwertig ist der Rayleigh-Quotient
             $x^{\mathsf T}Ax/x^{\mathsf T}x$ über alle $x \ne 0$.</p>
 
-          <div class="alltag">
+          <div class="alltag" data-symbole='{"n": "Einheitsvektor der Drehachse", "H": "Hamiltonoperator (Energie)"}'>
             <span class="titel">In der Physik: Hauptachsen und Variationsverfahren</span>
             <p>Das Trägheitsmoment um eine Achse $\vec n$ ist
               $\vec n^{\mathsf T}I\vec n$; seine Extrema über alle Richtungen
@@ -2270,7 +2314,7 @@
 
         <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
 
-          <div class="beispiel" data-symbole='{"x_i": "gemessene Verlängerung", "F_i": "Gewichtskraft der i-ten Masse", "m_i": "angehängte Masse", "i": "Nummer der Messung", "a": "Steigung der Geraden", "b": "Achsenabschnitt", "S": "Summe der Fehlerquadrate", "k": "Federkonstante", "n": "Zahl der Messungen", "g": "Fallbeschleunigung"}'>
+          <div class="beispiel" data-symbole='{"x": "Verlängerung der Feder", "F": "Gewichtskraft an der Feder", "x_i": "gemessene Verlängerung", "F_i": "Gewichtskraft der i-ten Masse", "m_i": "angehängte Masse", "i": "Nummer der Messung", "a": "Steigung der Geraden", "b": "Achsenabschnitt", "S": "Summe der Fehlerquadrate", "k": "Federkonstante", "n": "Zahl der Messungen", "g": "Fallbeschleunigung"}'>
             <h3>Beispiel 1: Die beste Gerade durch Messpunkte</h3>
             <p>An eine Feder werden Massen gehängt und die Verlängerungen
               gemessen. Gesucht ist die Gerade $x = aF + b$, für die die Summe
@@ -2334,7 +2378,7 @@
               <li>Mit $u = e^{-\beta\varepsilon}$:
                 $\frac{U}{\varepsilon} = \frac{u + 2u^2}{1 + u + u^2} = 0{,}5$, also
                 $3u^2 + u - 1 = 0$ und $u = \frac{-1 + \sqrt{13}}{6} = 0{,}4343$.</li>
-              <li>Wahrscheinlichkeiten: $Z = 1 + u + u^2 = 1{,}6229$,
+              <li>Wahrscheinlichkeiten: $Z = 1 + u + u^2 = 1{,}6228$,
                 $p_0 = 0{,}616$, $p_1 = 0{,}268$, $p_2 = 0{,}116$. Probe:
                 $p_1 + 2p_2 = 0{,}500$.</li>
               <li>Multiplikator: $\beta\varepsilon = -\ln u = 0{,}834$; mit
@@ -2395,7 +2439,7 @@
           <p>Alle Funktionen sind glatt; „Extremum“ heißt lokales Extremum,
             sofern nicht „global“ dasteht.</p>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"g": "zweite Funktion, die untersucht wird"}'>
             <h3>Aufgabe 1
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
@@ -2405,9 +2449,15 @@
               <li>Zeige, dass $g(x, y) = x^2 + 4xy + y^2$ in $0$ einen Sattel hat,
                 und gib eine Richtung an, in der $g$ abnimmt.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$x$ <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+              <label>$y$ <span class="eingabe"><input data-wert="-1"> <span class="einheit"></span></span></label>
+              <label>$f$ dort <span class="eingabe"><input data-wert="-3"> <span class="einheit"></span></span></label>
+              <label>Determinante von $Hg$ <span class="eingabe"><input data-wert="-12"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
-              <p>Setze den Gradienten null und löse das lineare Gleichungssystem; die Art des Punkts entscheidest du mit Determinante und $f_{xx}$ der Hesse-Matrix. Zur Frage „global“: Bei einer quadratischen Funktion ist die Entwicklung um den kritischen Punkt exakt, nicht nur genähert. Für (b): Eine fallende Richtung findest du über die Eigenvektoren der Hesse-Matrix oder durch Ausprobieren von Geraden durch den Ursprung.</p>
+              <p>Setze den Gradienten null und löse das lineare Gleichungssystem; die Art des Punkts entscheidest du mit Determinante und $f_{xx}$ der Hesse-Matrix. Zur Frage „global“: Bei einer quadratischen Funktion ist die Entwicklung um den kritischen Punkt exakt. Für (b): Eine fallende Richtung findest du über die Eigenvektoren der Hesse-Matrix oder durch Ausprobieren von Geraden durch den Ursprung.</p>
             </details>
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
@@ -2440,6 +2490,12 @@
               <li>Echte Dosen haben etwa $r = 3{,}3\,\mathrm{cm}$. Wie viel Blech
                 kostet diese Form mehr?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$r$ <span class="eingabe"><input data-wert="3.7449" data-einheit="cm"> <span class="einheit">cm</span></span></label>
+              <label>$h$ <span class="eingabe"><input data-wert="7.4899" data-einheit="cm"> <span class="einheit">cm</span></span></label>
+              <label>$A$ <span class="eingabe"><input data-wert="264.36" data-einheit="cm²"> <span class="einheit">cm²</span></span></label>
+              <label>Mehrverbrauch <span class="eingabe"><input data-wert="1.5385" data-einheit="%" data-toleranz="0.05"> <span class="einheit">%</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Minimiere $A$ unter der Nebenbedingung $V = \pi r^2 h$: Bilde beide Gradienten nach $(r, h)$ und setze $\nabla A = \lambda\nabla V$ an. Aus der $h$-Komponente bekommst du $\lambda$ schnell. Für (b) und (c) rechne mit $1\,\mathrm{ml} = 1\,\mathrm{cm^3}$.</p>
@@ -2478,6 +2534,12 @@
               <li>Berechne die Quadrate der Schwingungsfrequenzen
                 $\omega^2 = \lambda_j/m$ in einer Mulde (mit $m = 1$).</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$x$ der rechten Mulde <span class="eingabe"><input data-wert="1.118"> <span class="einheit"></span></span></label>
+              <label>Barriere <span class="eingabe"><input data-wert="1.5625"> <span class="einheit"></span></span></label>
+              <label>größeres $\omega^2$ <span class="eingabe"><input data-wert="11.531"> <span class="einheit"></span></span></label>
+              <label>kleineres $\omega^2$ <span class="eingabe"><input data-wert="3.4689"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Aus der $y$-Komponente des Gradienten bekommst du $y$ als Funktion von $x$; eingesetzt bleibt eine Gleichung nur in $x$. Klassifiziere jeden Punkt mit der Hesse-Matrix. Für (b): Die Barriere ist der Höhenunterschied zwischen einer Mulde und dem niedrigsten Übergang. Für (c): Die $\lambda_j$ sind die Eigenwerte der Hesse-Matrix in der Mulde.</p>
@@ -2504,7 +2566,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"a": "Abstand des Startpunkts von der Grenzlinie", "b": "Abstand des Zielpunkts von der Grenzlinie", "s": "Strecke entlang der Grenze bis zum Übergang (im ersten Medium)", "u": "Strecke entlang der Grenze ab dem Übergang (im zweiten Medium)", "L": "Abstand von Start und Ziel entlang der Grenze", "v_1": "Geschwindigkeit im ersten Medium", "v_2": "Geschwindigkeit im zweiten Medium", "α": "Einfallswinkel", "β": "Brechungswinkel", "t": "Laufzeit"}'>
+          <div class="aufgabe" data-symbole='{"a": "Abstand des Startpunkts von der Grenzlinie", "b": "Abstand des Zielpunkts von der Grenzlinie", "s": "Strecke entlang der Grenze bis zum Übergang (im ersten Medium)", "u": "Strecke entlang der Grenze ab dem Übergang (im zweiten Medium)", "L": "Abstand von Start und Ziel entlang der Grenze", "v_1": "Geschwindigkeit im ersten Medium", "v_2": "Geschwindigkeit im zweiten Medium", "α": "Einfallswinkel", "β": "Brechungswinkel", "t": "Laufzeit", "v": "Lichtgeschwindigkeit im Medium", "c": "Lichtgeschwindigkeit im Vakuum", "n": "Brechzahl", "n_1": "Brechzahl des ersten Mediums", "n_2": "Brechzahl des zweiten Mediums"}'>
             <h3>Aufgabe 4
               <span class="schwierigkeit" data-stufe="mittel">mittel</span>
             </h3>
@@ -2548,7 +2610,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"V": "elektrostatisches Potential", "K": "Konstante (Stärke des Quadrupols)", "Δ": "Laplace-Operator", "H": "Hesse-Matrix des Potentials"}'>
+          <div class="aufgabe" data-symbole='{"V": "elektrostatisches Potential", "K": "Konstante (Stärke des Quadrupols)", "Δ": "Laplace-Operator", "H": "Hesse-Matrix des Potentials", "q": "elektrische Ladung"}'>
             <h3>Aufgabe 5
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -2593,13 +2655,13 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"I": "Trägheitstensor", "n": "Einheitsvektor der Drehachse", "I_n": "Trägheitsmoment um die Achse n", "λ": "Lagrange-Multiplikator (Eigenwert)"}'>
+          <div class="aufgabe" data-symbole='{"I": "Trägheitstensor", "n": "Einheitsvektor der Drehachse", "I_n": "Trägheitsmoment um die Achse n", "λ": "Lagrange-Multiplikator (Eigenwert)", "λ_1": "Multiplikator der Normierung (hier das mittlere Hauptträgheitsmoment)", "λ_2": "Multiplikator der Orthogonalität"}'>
             <h3>Aufgabe 6
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
             <p>Ein starrer Körper hat (in Einheiten von $0{,}01\,\mathrm{kg\,m^2}$)
               den Trägheitstensor
-              $I = \begin{pmatrix} 3 &amp; 1 &amp; 0 \\ 1 &amp; 3 &amp; 0 \\ 0 &amp; 0 &amp; 1\end{pmatrix}$.
+              $I = \begin{pmatrix} 3 &amp; 1 &amp; 0 \\ 1 &amp; 3 &amp; 0 \\ 0 &amp; 0 &amp; 3\end{pmatrix}$.
               Das Trägheitsmoment um eine Achse in Richtung des Einheitsvektors
               $n$ ist $I_n = n^{\mathsf T}In$
               (<a href="../mechanik/kreisel.html">Kreisel</a>).</p>
@@ -2611,6 +2673,11 @@
               <li>Maximiere $I_n$ zusätzlich unter $n \perp n_\text{max}$ (zwei
                 Nebenbedingungen). Was kommt heraus?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>größtes <span class="eingabe"><input data-wert="0.04" data-einheit="kg m²"> <span class="einheit">kg m²</span></span></label>
+              <label>kleinstes <span class="eingabe"><input data-wert="0.02" data-einheit="kg m²"> <span class="einheit">kg m²</span></span></label>
+              <label>senkrecht zu $n_\text{max}$ <span class="eingabe"><input data-wert="0.03" data-einheit="kg m²"> <span class="einheit">kg m²</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Bilde die Gradienten von $n^{\mathsf T}In$ und $\|n\|^2$ (nutze, dass $I$ symmetrisch ist) und multipliziere die Bedingung skalar mit $n$. Für (b): Die Matrix zerfällt in einen $2\times 2$-Block und die $z$-Richtung; bestimme die Eigenwerte getrennt. Für (c): Multipliziere die Lagrange-Gleichung skalar mit $n_\text{max}$ und nutze, dass $n_\text{max}$ ein Eigenvektor ist.</p>
@@ -2621,19 +2688,19 @@
                 <li>$\nabla(n^{\mathsf T}In) = 2In$, $\nabla\|n\|^2 = 2n$; die
                   Bedingung $2In = \lambda\cdot 2n$ heißt: $n$ ist Eigenvektor. Dann
                   ist $I_n = n^{\mathsf T}\lambda n = \lambda$.</li>
-                <li>Eigenwerte: Der $z$-Block gibt $1$ mit $(0, 0, 1)$; der
+                <li>Eigenwerte: Der $z$-Block gibt $3$ mit $(0, 0, 1)$; der
                   $2\times 2$-Block $\begin{pmatrix} 3 &amp; 1 \\ 1 &amp; 3\end{pmatrix}$
                   gibt $4$ mit $(1, 1, 0)/\sqrt2$ und $2$ mit $(1, -1, 0)/\sqrt2$.
                   Größtes Trägheitsmoment $0{,}04\,\mathrm{kg\,m^2}$ um die
-                  Diagonale $(1, 1, 0)/\sqrt2$, kleinstes $0{,}01\,\mathrm{kg\,m^2}$
-                  um die $z$-Achse. Die Sphäre ist kompakt, also werden beide
+                  Diagonale $(1, 1, 0)/\sqrt2$, kleinstes $0{,}02\,\mathrm{kg\,m^2}$
+                  um die andere Diagonale $(1, -1, 0)/\sqrt2$. Die Sphäre ist kompakt, also werden beide
                   angenommen.</li>
                 <li>Nebenbedingungen $\|n\|^2 = 1$ und $n \cdot n_\text{max} = 0$:
                   $2In = 2\lambda_1 n + \lambda_2 n_\text{max}$. Skalarprodukt mit
                   $n_\text{max}$ gibt wegen $I n_\text{max} = 4n_\text{max}$ und
                   $n \perp n_\text{max}$ sofort $\lambda_2 = 0$, also wieder
                   $In = \lambda_1 n$. Unter den Eigenvektoren senkrecht zu
-                  $n_\text{max}$ ist $(1, -1, 0)/\sqrt2$ mit $I_n = 2$ der beste:
+                  $n_\text{max}$ ist $(0, 0, 1)$ mit $I_n = 3$ der beste:
                   das mittlere Hauptträgheitsmoment. So erhält man der Reihe nach
                   alle drei Hauptachsen, das ist der Beweisgang des
                   Spektralsatzes.</li>

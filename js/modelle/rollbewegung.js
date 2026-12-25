@@ -77,7 +77,7 @@
       s("circle", { "class": "punkt", cx: mx, cy: my, r: 3 }, f.svg);
       s("circle", { "class": "punkt kupfer", cx: px, cy: py, r: 5 }, f.svg);
       s("circle", { "class": "punkt", cx: ax, cy: ay, r: 3 }, f.svg);
-      txtIndex(f.svg, mx + vS * k + 4, my + 4, "v", "S", "blau");
+      txtIndex(f.svg, mx + R + 6, my + 4, "v", "S", "blau");
       txt(f.svg, ax, ay + 16, "A", "klein", "middle");
     }
 
@@ -107,7 +107,7 @@
       werte.v.textContent = zahl(vRel, 2) + " × Tempo der Achse";
       werte.h.textContent = zahl(1 - z.rho * Math.cos(phi), 2) + " · R";
       teil.status.textContent = vRel < 0.03
-        ? "Der Punkt berührt gerade den Boden und steht in diesem Augenblick still – ganz ohne zu schleifen."
+        ? "Der Punkt berührt gerade den Boden und steht in diesem Augenblick still, ganz ohne zu schleifen."
         : "Der Punkt ist " + zahl(vRel, 2) + "-mal so schnell wie die Radachse. Sein Pfeil steht immer senkrecht auf der gestrichelten Linie zum Auflagepunkt A: Das Rad dreht sich in jedem Moment um A." +
           (z.rho === 1 ? " Ganz oben wird er doppelt so schnell wie die Achse." : "");
     }
@@ -128,6 +128,24 @@
     ];
     var z = { alpha: 15, r: 0.05, t: 0 };
     var teil = geruest(fig);
+    /* Aufgabe: vor dem ersten Rennen tippen, wer gewinnt. Bis dahin bleiben
+       die Laufzeiten verdeckt (gelaufen = false), sonst wäre der Tipp witzlos. */
+    var tipp = -1, gelaufen = false;
+    var aufgabe = I.ziel(fig, "Tippe, wer zuerst unten ankommt, und starte dann das Rennen.");
+    var tippKnoepfe = KOERPER.map(function (kp, i) {
+      return knopf(aufgabe.extra, kp.kurz, null, function () {
+        tipp = i; I.markiere(tippKnoepfe, i);
+        if (!gelaufen) aufgabe.hinweis("Dein Tipp: " + kp.kurz + ". Jetzt auf „Start“ drücken.");
+      });
+    });
+    function werteAus() {
+      gelaufen = true;
+      var text = "Der Klotz gewinnt, weil er nur rutscht. Bei allem, was rollt, steckt ein Teil der Energie in der Drehung und fehlt für das Tempo. " +
+        "Unter den rollenden Körpern ist die Vollkugel vorn und der Hohlzylinder hinten: Es entscheidet die Form, nicht Gewicht oder Größe.";
+      if (tipp === 0) aufgabe.geschafft("Richtig getippt. " + text);
+      else if (tipp > 0) aufgabe.hinweis("Daneben: " + KOERPER[tipp].kurz + " war nicht vorn. " + text);
+      else aufgabe.hinweis(text);
+    }
     var flaeche = zeichenflaeche(teil.buehne, null,
       "Vier Körper rollen bzw. rutschen gleichzeitig eine schiefe Ebene hinunter, in getrennten Bahnen dargestellt",
       function (b) { return begrenze(b * 0.5, 280, 340); }, zeichne);
@@ -141,7 +159,10 @@
       f.leeren();
       var links = 14, rechts = 26, S = (B - links - rechts) / (L + 0.2);
       var bahnH = (H - 30) / 4;
-      txt(f.svg, links, 16, "Rampe " + L + " m lang, Neigung " + z.alpha + "° (Bahnen nebeneinander gezeichnet)", "klein");
+      /* Auf schmalen Bildschirmen passt der Zusatz in Klammern nicht in die Zeile
+         und würde rechts abgeschnitten (Testbericht 2026-12-24) */
+      txt(f.svg, links, 16, "Rampe " + L + " m lang, Neigung " + z.alpha + "°" +
+        (B >= 440 ? " (Bahnen nebeneinander gezeichnet)" : ""), "klein");
 
       KOERPER.forEach(function (kp, i) {
         var yB = 30 + (i + 1) * bahnH - 8;
@@ -150,7 +171,7 @@
         s("line", { "class": "hilfslinie", x1: X(L), y1: yB - bahnH + 14, x2: X(L), y2: yB + 4 }, f.svg);
         var tA = ankunft(kp.k), tt = Math.min(z.t, tA);
         var sW = 0.5 * beschl(kp.k) * tt * tt;
-        txt(f.svg, links + 2, yB - bahnH + 22, kp.kurz + (z.t >= tA ? " – im Ziel nach " + zahl(tA, 2) + " s" : ""), "klein");
+        txt(f.svg, links + 2, yB - bahnH + 22, kp.kurz + (z.t >= tA ? ", im Ziel nach " + zahl(tA, 2) + " s" : ""), "klein");
         var rp = z.r * S, cx, cy = yB - rp;
         if (kp.art === "klotz") {
           s("rect", { "class": "wagen", x: X(sW) - 2 * rp, y: yB - 2 * rp, width: 2 * rp, height: 2 * rp, rx: 2 }, f.svg);
@@ -181,7 +202,8 @@
       knopf: knopf(teil.knoepfe, "", "haupt", function () {}), text: "▶ Start", faktor: 1, vonVorn: true,
       hole: function () { return z.t; },
       setze: function (t) { z.t = t; zeichne(); },
-      ende: dauer
+      ende: dauer,
+      amEnde: function () { werteAus(); zeichne(); }
     });
     knopf(teil.knoepfe, "Zurück an den Start", null, function () { spieler.stopp(); z.t = 0; zeichne(); });
 
@@ -190,10 +212,10 @@
     function zeichne() {
       zeichneBuehne();
       KOERPER.forEach(function (kp, i) {
-        werte["k" + i].textContent = zahl(ankunft(kp.k), 2) + " s · " + zahl(Math.sqrt(2 * beschl(kp.k) * L), 2) + " m/s";
+        werte["k" + i].textContent = gelaufen ? zahl(ankunft(kp.k), 2) + " s · " + zahl(Math.sqrt(2 * beschl(kp.k) * L), 2) + " m/s" : "?";
       });
-      teil.status.textContent = "Laufzeit und Endgeschwindigkeit auf " + L + " m Rampe. Der Hohlzylinder braucht " +
-        zahl((ankunft(1) / ankunft(0.4) - 1) * 100, 0) + " % länger als die Vollkugel – bei jeder Neigung und jeder Größe, denn in a = g·sin α/(1 + k) kommen weder Masse noch Radius vor.";
+      teil.status.textContent = !gelaufen ? "Die Laufzeiten erscheinen nach dem ersten Rennen." : "Laufzeit und Endgeschwindigkeit auf " + L + " m Rampe. Der Hohlzylinder braucht " +
+        zahl((ankunft(1) / ankunft(0.4) - 1) * 100, 0) + " % länger als die Vollkugel, bei jeder Neigung und jeder Größe, denn in a = g·sin α/(1 + k) kommen weder Masse noch Radius vor.";
     }
     zeichne();
   }

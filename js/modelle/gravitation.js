@@ -37,6 +37,7 @@
     var z = { v: 6, f: 0 };       // v in km/s, f = Anteil der Flugzeit
     var spuren = [];
     var teil = geruest(fig);
+    var aufgabe = I.ziel(fig, "Bring die Kugel in eine Umlaufbahn: Sie soll weder aufschlagen noch davonfliegen.");
     var flaeche = zeichenflaeche(teil.buehne, null,
       "Erde mit sehr hohem Berg, von dem eine Kanonenkugel waagerecht abgeschossen wird; je nach Tempo schlägt sie auf, umkreist die Erde oder entkommt",
       function (b) { return begrenze(b * 0.62, 300, 460); }, zeichne);
@@ -242,6 +243,15 @@
           spuren.push(z.v);
           if (spuren.length > 5) spuren.shift();
         }
+        
+        var art = bahn().art;
+        if (art === "kreis" || art === "ellipse") {
+          aufgabe.geschafft("Mit " + zahl(z.v, 1) + " km/s kommt die Kugel einmal ganz herum. Sie fällt die ganze Zeit, verfehlt dabei aber ständig die Erde. Genau das ist eine Umlaufbahn.");
+        } else if (art === "aufschlag") {
+          aufgabe.hinweis("Aufgeschlagen. Die Kugel war zu langsam, der Boden hat sich nicht schnell genug unter ihr weggekrümmt.");
+        } else {
+          aufgabe.hinweis("Zu schnell: Die Kugel fliegt davon und kommt nie zurück.");
+        }
         zeichne();
       }
     };
@@ -260,7 +270,7 @@
       rZeit.auffrischen();
       zeichneBuehne();
       var vJetzt = Math.sqrt(GM * (2 / r - (2 - b.q) / R0)) / 1000;           // Vis-viva
-      werte.bahn.textContent = { aufschlag: "Aufschlag", kreis: "Kreis", ellipse: "Ellipse", flucht: "Hyperbel" }[b.art];
+      werte.bahn.textContent = { aufschlag: "Aufschlag", kreis: "fast ein Kreis", ellipse: "Ellipse", flucht: "Hyperbel" }[b.art];
       werte.zeit.textContent = b.art === "flucht" ? "kommt nie zurück"
         : zeitText(b.ende) + (b.art === "aufschlag" ? "" : " pro Umlauf");
       werte.hoehe.textContent = b.art === "flucht" ? "unbegrenzt"
@@ -275,8 +285,8 @@
             ? "Schneller geschossen fliegt sie weiter, denn der Boden krümmt sich unter ihr weg."
             : "Knapp! Etwas schneller, und der Boden krümmt sich schneller weg, als die Kugel fällt.");
       } else if (b.art === "kreis") {
-        satz = "Kreisbahn: Die Kugel fällt ununterbrochen, aber der Boden krümmt sich genauso schnell unter ihr weg. " +
-          "Nach " + zeitText(b.T) + " ist sie wieder am Berg – genau wie die Raumstation ISS, die in dieser Höhe kreist.";
+        satz = "Fast genau eine Kreisbahn: Die Kugel fällt ununterbrochen, aber der Boden krümmt sich ungefähr genauso schnell unter ihr weg. " +
+          "Nach " + zeitText(b.T) + " ist sie wieder am Berg, ähnlich wie die Raumstation ISS, die in etwa dieser Höhe kreist.";
       } else if (b.art === "ellipse" && b.q < 1) {
         satz = "Gerade noch vorbei: Auf der anderen Seite kommt die Kugel der Erde bis auf " + km(b.rPeri - R) +
           " nahe und ist nach " + zeitText(b.T) + " wieder am Berg.";

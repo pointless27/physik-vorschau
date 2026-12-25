@@ -19,27 +19,113 @@
      Übersichten aus den Daten erzeugen (falls die Behälter existieren)
      --------------------------------------------------------------------- */
 
-  /* Startseite: Zahlenleiste im Hero */
+  /* Startseite: kleine Zeile unter dem Hero-Knopf, die sagt, wie groß die
+     Seite ist: „198 Themen · 11 3D-Modelle · vom Alltag bis zur
+     Quantenphysik“ (seit 2026-12-24, vorher ein eigener Satz weiter unten).
+     Die Zahlen stehen in .zahl b, damit der Count-Up sie hochzählt. */
   function baueZahlen() {
     var ziel = document.getElementById("site-zahlen");
     if (!ziel) return;
-
-    /* Ein Satz statt drei Kennzahlen (Wunsch des Betreibers 2026-11-29):
-       wie viele Themen schon lesbar sind und wie viele noch kommen. Die
-       Zahlen stehen in .zahl b, damit der Count-Up sie hochzählt. */
-    var online = 0, gesamt = 0;
-    SITE.fachgebiete.forEach(function (g) {
-      var z = zaehle(g); online += z.online; gesamt += z.gesamt;
-    });
-    function zahl(n) { var s = el("span", "zahl"); s.append(el("b", null, String(n))); return s; }
-    var satz = el("p", "zahlensatz");
-    if (gesamt > online) {
-      satz.append(zahl(online), " Themen kannst du schon lesen, ",
-        zahl(gesamt - online), " weitere kommen nach und nach dazu.");
-    } else {
-      satz.append("Alle ", zahl(online), " Themen kannst du schon lesen.");
+    var online = 0;
+    SITE.fachgebiete.forEach(function (g) { online += zaehle(g).online; });
+    function zahl(n, wort) {
+      var s = el("span", "zahl");
+      s.append(el("b", null, String(n)), " " + wort);
+      return s;
     }
-    ziel.append(satz);
+    ziel.append(zahl(online, "Themen"), " · ", zahl(SITE.modelle.length, "3D\u2011Modelle"),
+      " · ", el("span", "zahl", "vom Alltag bis zur Quantenphysik"));
+  }
+
+  /* ---------------------------------------------------------------------
+     Lernstand (2026-12-22)
+     ---------------------------------------------------------------------
+     Der Fortschritt der Leserin oder des Lesers, nur in diesem Browser:
+       "geloest"    { themen-id: [Titel gelöster Aufgaben] }  (js/seite.js)
+       "karte-kann" { themen-id: true }  Häkchen der Landkarte
+       "zuletzt"    { id, reiter }       zuletzt gelesenes Thema
+       "gelesen"    { themen-id: true }  Erklärseite bis zum Ende gelesen (js/mitmachen.js)
+       "geschaetzt" { themen-id: 1|0 }   erste Antwort auf die Schätzfrage (js/mitmachen.js)
+     AUFGABEN (js/aufgaben-daten.js) sagt, wie viele Aufgaben es gibt.
+     Geschafft ist ein Thema, wenn alle Aufgaben gelöst sind oder es auf
+     der Landkarte abgehakt ist. Ohne Einträge ist nichts zu sehen.
+     --------------------------------------------------------------------- */
+  function lies(schluessel) {
+    try { return JSON.parse(localStorage.getItem(schluessel)) || {}; } catch (e) { return {}; }
+  }
+  var geloest = {}, kann = {}, gelesen = {}, geschaetzt = {};
+  function ladeLernstand() {
+    geloest = lies("geloest"); kann = lies("karte-kann");
+    gelesen = lies("gelesen"); geschaetzt = lies("geschaetzt");
+  }
+
+  function standVon(thema) {
+    var gesamt = (window.AUFGABEN || {})[thema.id] || 0;
+    var fertig = Math.min((geloest[thema.id] || []).length, gesamt);
+    return { fertig: fertig, gesamt: gesamt, geschafft: !!kann[thema.id] || (gesamt > 0 && fertig === gesamt) };
+  }
+
+  /* Marke hinter einem Thema: „✓“ oder „2/6“; null, wenn nichts zu zeigen ist */
+  function standMarke(thema) {
+    var s = standVon(thema);
+    /* Erklärseiten haben keine Aufgaben: dort zählt „bis zum Ende gelesen“ */
+    var nurGelesen = !s.geschafft && !s.fertig && !!gelesen[thema.id];
+    if (!s.geschafft && !s.fertig && !nurGelesen) return null;
+    var text = nurGelesen ? "gelesen" : s.geschafft ? "geschafft" : s.fertig + " von " + s.gesamt + " Aufgaben gelöst";
+    var marke = el("span", "stand-marke" + (s.geschafft || nurGelesen ? " ist-geschafft" : ""));
+    marke.title = text;
+    var zeichen = el("span", null, s.geschafft || nurGelesen ? "✓" : s.fertig + "/" + s.gesamt);
+    zeichen.setAttribute("aria-hidden", "true");
+    marke.append(zeichen, el("span", "nur-vorlesen", " (" + text + ")"));
+    return marke;
+  }
+
+  /* Stand eines Fachgebiets: „3 Themen geschafft · 12 von 120 Aufgaben gelöst“ */
+  function standGebiet(gebiet) {
+    var themen = 0, fertig = 0, gesamt = 0, lesen = 0, fragen = 0, richtig = 0;
+    gebiet.kapitel.forEach(function (k) {
+      k.themen.forEach(function (t) {
+        var s = standVon(t);
+        if (s.geschafft) themen++;
+        else if (gelesen[t.id]) lesen++;
+        fertig += s.fertig; gesamt += s.gesamt;
+        if (t.id in geschaetzt) { fragen++; if (geschaetzt[t.id]) richtig++; }
+      });
+    });
+    var teile = [];
+    if (themen) teile.push(themenText(themen) + " geschafft");
+    if (lesen) teile.push(themenText(lesen) + " gelesen");
+    if (fertig) teile.push(fertig + " von " + gesamt + " Aufgaben gelöst");
+    if (fragen) teile.push(richtig + " von " + fragen + (fragen === 1 ? " Schätzfrage" : " Schätzfragen") + " richtig");
+    return teile.length ? el("span", "gebiet-stand", teile.join(" · ")) : null;
+  }
+
+  /* derselbe Stand als eigene Zeile über den Kapiteln */
+  function standZeile(gebiet) {
+    var stand = standGebiet(gebiet);
+    if (!stand) return null;
+    var p = el("p", "gebiet-stand-zeile");
+    p.append(stand);
+    return p;
+  }
+
+  /* Startseite: „Weiterlesen: …“ als ruhige Textzeile unter dem Knopf */
+  function baueWeiterlesen() {
+    var ziel = document.getElementById("weiterlesen");
+    if (!ziel) return;
+    var zuletzt = lies("zuletzt"), thema = null;
+    SITE.fachgebiete.forEach(function (g) {
+      g.kapitel.forEach(function (k) {
+        k.themen.forEach(function (t) {
+          if (t.id === zuletzt.id && t.status === "online") thema = t;
+        });
+      });
+    });
+    if (!thema) return;
+    var a = themaLink(thema);
+    if (/^[a-z-]+$/.test(zuletzt.reiter || "")) a.href += "#" + zuletzt.reiter;
+    ziel.append("Weiterlesen: ", a);
+    ziel.hidden = false;
   }
 
   /* Themenzahl "103 Themen" (Wunsch des Betreibers 2026-11-13: nur die
@@ -67,7 +153,7 @@
 
   /* Welche Reiter haben die Themenseiten des Bereichs? Der erklärende
      Satz (zweig.seitenart) fehlt auf den Bereichs-Karten bei Bereichen mit
-     Reitern, weil "Jedes Thema auf zwei Ebenen" darüber das schon erklärt
+     Reitern, weil "… auf zwei Ebenen" darüber das schon erklärt
      (Wunsch 2026-11-14); kurz = true. Erklärseiten behalten ihn. */
   function seitenartElement(zweig, kurz) {
     var box = el("div", "bereich-seitenart");
@@ -75,7 +161,7 @@
     var reiter = (zweig.reiter && zweig.reiter.length) ? zweig.reiter : ["erklaerung"];
     /* Karten der Startseite (kurz): mehrere Reiter nur als Icon-Zeile,
        die Namen stehen im Tooltip und für Vorlese-Programme (2026-11-27,
-       die Reiter sind direkt darüber in „Jedes Thema auf zwei Ebenen“ erklärt) */
+       die Reiter sind direkt darüber in „… auf zwei Ebenen“ erklärt) */
     var nurIcons = kurz && reiter.length > 1;
     if (nurIcons) liste.classList.add("nur-icons");
     reiter.forEach(function (r) {
@@ -118,8 +204,21 @@
     weiter.setAttribute("aria-hidden", "true");
     fuss.append(weiter);
 
+    if (zweig.bild) karte.append(bereichBild(zweig.bild));
     karte.append(titel, el("p", "bereich-text", zweig.kartentext || zweig.untertitel || zweig.beschreibung), fuss);
     return karte;
+  }
+
+  /* Titelbild einer Karte (2026-12-23, seit 2026-12-24 alle Bereiche). Reiner Schmuck, der Name
+     steht daneben: darum leerer alt-Text. */
+  function bereichBild(datei) {
+    var bild = el("img", "bereich-bild");
+    bild.src = ROOT + datei;
+    bild.alt = "";
+    bild.width = 1000;
+    bild.height = 500;
+    bild.loading = "lazy";   /* erst laden, wenn die Karte in die Nähe kommt */
+    return bild;
   }
 
   /* Startseite und Themenübersicht: alle Bereiche untereinander */
@@ -130,6 +229,13 @@
        feste Karte „Interaktives Universum“ */
     var reihe = document.getElementById("bereiche-entdecken");
     var universum = reihe && reihe.querySelector(".universum-start");
+    /* Zahl der 3D-Modelle aus js/daten.js, damit sie nicht veraltet */
+    var modellZahl = universum && universum.querySelector(".bereich-zahl");
+    if (modellZahl) modellZahl.textContent = SITE.modelle.length + " Modelle";
+    /* Hinweis auf „Zum Spielen“ unter den drei Karten (Text aus js/daten.js) */
+    var spielLink = document.querySelector(".start-spieltipp a");
+    var spielZahl = spielLink && SITE.spielseite && /\d+/.exec(SITE.spielseite.zeile);
+    if (spielZahl) spielLink.textContent = spielLink.textContent.replace(/\d+/, spielZahl[0]);
     SITE.zweige.forEach(function (zweig) {
       if (gebieteVon(zweig).length === 0) return;
       var karte = bereichKarte(zweig);
@@ -171,6 +277,8 @@
           var a = themaLink(t);
           a.classList.add("skript-link");
           li.append(a);
+          var marke = standMarke(t);
+          if (marke) li.append(marke);
         } else {
           li.classList.add("skript-geplant");
           li.append(el("span", "skript-titel", t.titel), el("span", "geplant-marke", "geplant"));
@@ -206,6 +314,8 @@
       sum.append(el("span", "skript-zahl", themenText(zaehle(g).gesamt)));
       d.append(sum);
       var innen = el("div", "skript-gebiet-innen");
+      var stand = standZeile(g);
+      if (stand) innen.append(stand);
       g.kapitel.forEach(function (k, ki) {
         innen.append(kapitelBlock(k, (gi + 1) + "." + (ki + 1)));
       });
@@ -275,8 +385,52 @@
       });
       return ul;
     }
-    ziel.append(bereichBlock("universum", "Interaktives Universum", "Modelle zum Ausprobieren", "",
-      [linkZeilen([{ name: "Alle 3D-Modelle", href: ROOT + "themen/interaktives-universum.html" }])], null));
+    /* Interaktives Universum: die großen 3D-Modelle (SITE.modelle) und die
+       kleinen Modelle der Seite „Zum Spielen“ (SITE.spiele), beide als
+       Kapitel mit Bildkacheln (Wahl des Betreibers 2026-12-24). */
+    var grosse = (SITE.modelle || []).map(function (m) {
+      return { name: m.name, zeile: m.zeile, href: ROOT + "themen/universum/" + m.id + ".html",
+               bild: m.bild ? ROOT + "themen/universum/" + m.bild : "" };
+    });
+    var kleine = SITE.spielseite ? (SITE.spiele || []).map(function (x) {
+      return { name: x.kurz || x.frage, zeile: x.frage, href: ROOT + SITE.spielseite.datei + "#" + x.modell,
+               bild: ROOT + "bilder/spielen/" + x.modell + ".jpg" };
+    }) : [];
+
+    function modellKopf(nummer, name, anzahl, alleHref, alleText) {
+      var kopf = el("div", "skript-kapitel-kopf");
+      kopf.append(nr(nummer), el("span", "skript-kapitel-name", name), el("span", "skript-punkte"));
+      var alle = el("a", "skript-alle", alleText);
+      alle.href = alleHref;
+      kopf.append(alle, el("span", "skript-zahl", String(anzahl)));
+      return kopf;
+    }
+    function modellKapitel(nummer, name, liste, alleHref) {
+      var block = el("div", "skript-kapitel skript-modelle");
+      block.append(modellKopf(nummer, name, liste.length, alleHref, "alle ansehen ›"));
+      var ol = el("ol", "skript-modell-liste");
+      liste.forEach(function (m) {
+        var li = el("li", "skript-modell");
+        var a = el("a", "skript-modell-link");
+        a.href = m.href;
+        a.title = m.zeile;
+        /* loading = "lazy": das Bild wird erst geholt, wenn der Bereich
+           aufgeklappt und die Kachel in Sichtweite ist */
+        var img = el("img", "skript-modell-bild");
+        img.src = m.bild; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+        a.append(img, el("span", "skript-modell-name", m.name));
+        li.append(a);
+        ol.append(li);
+      });
+      block.append(ol);
+      return block;
+    }
+    var uniInhalt = [modellKapitel("1", "Große 3D-Modelle", grosse,
+      ROOT + "themen/interaktives-universum.html")];
+    if (kleine.length) uniInhalt.push(modellKapitel("2", "Kleine Modelle zum Spielen", kleine,
+      ROOT + SITE.spielseite.datei));
+    ziel.append(bereichBlock("universum", "Interaktives Universum", "Modelle zum Ausprobieren",
+      (grosse.length + kleine.length) + " Modelle", uniInhalt, null));
     if (SITE.extras && SITE.extras.length) {
       var nach = bereichBlock("landkarte", "Nachschlagen", "", "",
         [linkZeilen(SITE.extras.map(function (x) {
@@ -341,9 +495,11 @@
       el("p", "hero-text seitenkopf-text", zweig.beschreibung),
       seitenartElement(zweig));
     ziel.append(krume, kopf);
+    var stand = zaehleZweig(zweig);
     var hinweis = el("p", "bereich-hinweis", (theorie
       ? "Kapitel mit der Notiz „Theorie“ gehören zur theoretischen Physik. " : "") +
-      "Als „geplant“ markierte Themen kommen nach und nach dazu.");
+      (stand.gesamt > stand.online ? "Als „geplant“ markierte Themen kommen nach und nach dazu." : ""));
+    if (!hinweis.textContent) hinweis.hidden = true;
 
     if (gebiete.length > 1) {
       /* Fachgebiete als EINE Liste (2026-11-25): jede Zeile (Icon, Name,
@@ -386,6 +542,8 @@
       /* Nur ein Fachgebiet: Kapitel direkt zeigen, ohne Aufklappen */
       var flach = el("div", "gebiet-abschnitt gebiet-flach einblenden");
       flach.id = gebiete[0].id;
+      var stand = standZeile(gebiete[0]);
+      if (stand) flach.append(stand);
       flach.append(baueKapitelInhalt(gebiete[0]));
       ziel.append(flach, hinweis);
     }
@@ -422,6 +580,20 @@
 
   /* Kapitel und Themen eines Fachgebiets; auf breiten Bildschirmen zweispaltig */
   function baueKapitelInhalt(gebiet) {
+    /* Bereiche mit Erklärseiten (Astrophysik, Alltag; zweig.reiter ist leer)
+       zeigen dieselbe Liste, dazu vor jedem Titel die Titelzeichnung der
+       Themenseite als Mini-Bild (seit 2026-12-24, vorher große Karten). Die
+       Zeichnungen stehen in js/titelbilder-daten.js und werden erst am Ende
+       nachgeladen; fehlt eine, bleibt ihr Platz leer. */
+    var zw = findeZweig(gebiet.zweig);
+    var mitBild = !!(zw && zw.reiter && zw.reiter.length === 0);
+    var offen = [];   // [Bild-Platz, Themen-id] zum späteren Füllen
+    function miniBild(t) {
+      var platz = el("span", "thema-mini");
+      platz.setAttribute("aria-hidden", "true");
+      offen.push([platz, t.id]);
+      return platz;
+    }
     var inhalt = el("div", "gebiet-inhalt");
     gebiet.kapitel.forEach(function (kap) {
       var gruppe = el("div", "kapitel-gruppe");
@@ -442,16 +614,26 @@
              lang sein wie der Text (2026-11-28) */
           var a = themaLink(t);
           a.textContent = "";
+          if (mitBild) a.append(miniBild(t));
           a.append(el("span", "thema-titel", t.titel));
+          var marke = standMarke(t);
+          if (marke) a.append(marke);
           li.append(a);
         } else {
           var span = el("span", "geplant-eintrag");
+          if (mitBild) span.append(miniBild(t));
           span.append(el("span", null, t.titel), el("span", "geplant-marke", "geplant"));
           li.append(span);
         }
         ul.append(li);
       });
       gruppe.append(ul);
+    });
+    if (mitBild) Seite.mitTitelbildern(function () {
+      var bilder = window.TITELBILDER || {};
+      offen.forEach(function (o) {
+        if (bilder[o[1]]) o[0].innerHTML = '<svg class="titelbild" viewBox="0 0 240 130" focusable="false">' + bilder[o[1]] + '</svg>';
+      });
     });
     return inhalt;
   }
@@ -478,6 +660,8 @@
       titel.append(el("span", "einstieg-marke", "hier anfangen"));
       kasten.classList.add("gebiet-einstieg");
     }
+    var stand = standGebiet(gebiet);
+    if (stand) titel.append(stand);
     var pfeil = el("span", "aufklapp-pfeil");
     pfeil.setAttribute("aria-hidden", "true");
     kopf.append(iconElement(gebiet.id), titel, pfeil);
@@ -495,6 +679,8 @@
 
   /* Aufruf aus js/seite.js (DOMContentLoaded), in dieser Reihenfolge */
   Seite.baueUebersichten = function () {
+    ladeLernstand();
+    baueWeiterlesen();
     baueZahlen();
     leiteAlteAdressenUm();
     baueBereiche();

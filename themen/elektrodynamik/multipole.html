@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Multipolentwicklung">
+  <meta property="og:description" content="Warum jede Ladungsverteilung von weitem wie eine Punktladung, ein Dipol oder ein Quadrupol aussieht, wie man das Potential danach ordnet und was Dipole im äußeren Feld tun.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Multipolentwicklung</title>
   <meta name="description" content="Warum jede Ladungsverteilung von weitem wie eine Punktladung, ein Dipol oder ein Quadrupol aussieht, wie man das Potential danach ordnet und was Dipole im äußeren Feld tun.">
@@ -23,7 +30,7 @@
     "ρ": "Raumladungsdichte",
     "ε_0": "elektrische Feldkonstante, 8,854·10⁻¹² A s/(V m)",
     "μ_0": "magnetische Feldkonstante, 1,257·10⁻⁶ V s/(A m)",
-    "r": "Ort bzw. Abstand des Aufpunkts vom Ursprung",
+    "r": "Ort bzw. Abstand vom Ursprung: r für den Aufpunkt, r′ für die Ladung",
     "r_i": "Ort der Ladung Nummer i",
     "r_<": "kleinerer der beiden Abstände r und r'",
     "r_>": "größerer der beiden Abstände r und r'",
@@ -31,12 +38,18 @@
     "Q": "Gesamtladung (Monopolmoment)",
     "Q_ij": "Quadrupoltensor",
     "Q_zz": "zz-Komponente des Quadrupoltensors",
+    "Q_11": "Diagonaleintrag des Quadrupoltensors (xx)",
+    "Q_22": "Diagonaleintrag des Quadrupoltensors (yy)",
+    "Q_33": "Diagonaleintrag des Quadrupoltensors (zz)",
     "Q_xx": "xx-Komponente des Quadrupoltensors",
     "Q_yy": "yy-Komponente des Quadrupoltensors",
     "q": "Ladung",
     "q_i": "Ladung Nummer i",
+    "q_00": "sphärisches Multipolmoment für l = 0, m = 0",
+    "q_10": "sphärisches Multipolmoment für l = 1, m = 0",
+    "q_20": "sphärisches Multipolmoment für l = 2, m = 0",
     "q_lm": "sphärisches Multipolmoment",
-    "p": "elektrisches Dipolmoment",
+    "p": "elektrisches Dipolmoment (mit Strich: um den verschobenen Ursprung berechnet)",
     "p_z": "z-Komponente des Dipolmoments",
     "p_M": "magnetisches Dipolmoment",
     "d": "Abstand der beiden Dipolladungen",
@@ -51,19 +64,21 @@
     "W": "potentielle Energie des Dipols",
     "D": "Drehmoment",
     "F": "Kraft",
-    "j": "Stromdichte",
+    "j": "Index der Koordinate; mit Vektorpfeil: Stromdichte",
     "x": "Ortskoordinate",
     "y": "Ortskoordinate",
     "z": "Ortskoordinate bzw. Abstand auf der Achse",
     "x_i": "Komponente i des Ortsvektors",
     "x_j": "Komponente j des Ortsvektors",
-    "a": "Abstand bzw. Radius",
+    "a": "Abstand, Radius bzw. Halbachse; mit Vektorpfeil: Verschiebung des Ursprungs",
     "c": "Halbachse in z-Richtung",
     "l": "Ordnung des Multipols (0 Monopol, 1 Dipol, 2 Quadrupol)",
     "m": "Index der Kugelflächenfunktion, von −l bis l",
     "i": "Index der Ladung bzw. Koordinate",
     "k": "Coulomb-Konstante 1/(4π ε₀) = 8,988·10⁹ N m²/C²",
     "e": "Elementarladung, 1,602·10⁻¹⁹ C",
+    "e_r": "Einheitsvektor vom Ursprung weg",
+    "e_z": "Einheitsvektor in z-Richtung",
     "k_B": "Boltzmann-Konstante, 1,381·10⁻²³ J/K",
     "T": "Temperatur",
     "Y_lm": "Kugelflächenfunktion",
@@ -74,7 +89,6 @@
     "δ_ij": "Kronecker-Delta (1 für i = j, sonst 0)",
     "J_2": "Abplattungskoeffizient des Schwerefelds",
     "M": "Masse",
-    "V": "Volumen",
     "I": "Strom in der Leiterschleife",
     "K": "reguläre Lösung der Laplace-Gleichung",
     "K_00": "reguläre Lösung für l = 0, m = 0",
@@ -93,7 +107,12 @@
     "δ_m0": "Kronecker-Delta (1 für m = 0, sonst 0)",
     "Δ": "Laplace-Operator",
     "∇": "Nabla-Operator",
-    "π": "Kreiszahl"
+    "π": "Kreiszahl",
+    "V′": "Volumen, in dem die Ladungen sitzen (Integration über r′)",
+    "x′_i": "Komponente i des Ladungsorts r′", "x′_j": "Komponente j des Ladungsorts r′",
+    "ϑ′": "Polarwinkel des Ladungsorts r′", "ϕ′": "Azimutwinkel des Ladungsorts r′",
+    "x′": "x-Koordinate des Ladungsorts r′", "y′": "y-Koordinate des Ladungsorts r′",
+    "z′": "z-Koordinate des Ladungsorts r′"
   }
   </script>
 </head>
@@ -101,6 +120,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><circle class="fb" cx="38" cy="66" r="13"/><circle class="fb" cx="98" cy="46" r="11"/><circle class="fa" cx="98" cy="86" r="11"/><path class="g" d="M98 57L98 75"/><circle class="fb" cx="166" cy="46" r="11"/><circle class="fb" cx="206" cy="86" r="11"/><circle class="fa" cx="206" cy="46" r="11"/><circle class="fa" cx="166" cy="86" r="11"/><path class="g" d="M177 46L195 46"/><path class="g" d="M177 86L195 86"/><path class="g" d="M166 57L166 75"/><path class="g" d="M206 57L206 75"/><text class="ft" x="38" y="120" font-size="14">1/r</text><text class="ft" x="98" y="120" font-size="14">1/r²</text><text class="ft" x="186" y="120" font-size="14">1/r³</text></svg>
         <h1>Multipol<span class="betont">entwicklung</span></h1>
         <p class="untertitel">Von weitem sieht jede Ladungswolke einfach aus. Wie man ihr Feld Stufe für Stufe schärfer stellt und warum Wassermoleküle sich im Feld drehen.</p>
       </header>
@@ -108,6 +128,24 @@
       <div class="tabs">
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Ein Wassermolekül trägt keine Ladung, hat
+              aber eine leicht negative und eine leicht positive Seite.
+              Deshalb haften die Moleküle aneinander. Bei welcher Temperatur
+              würde Wasser sieden, wenn es das nicht täte?</p>
+            <div class="wahl">
+              <button>Bei etwa 80 °C</button>
+              <button>Bei etwa 0 °C</button>
+              <button data-richtig>Bei etwa −80 °C</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Bei
+              etwa minus 80 °C, so schätzt man es aus verwandten Stoffen ab.
+              Auf der Erde gäbe es dann keine Meere, nur Wasserdampf. Ein
+              bisschen verschobene Ladung in einem neutralen Molekül macht
+              also viel aus.</p>
+          </div>
 
           <p>Aus dem Flugzeug siehst du eine Stadt zuerst nur als hellen Fleck.
             Beim Sinkflug erkennst du, dass sie länglich ist, dann einzelne
@@ -144,10 +182,12 @@
               vorige.</figcaption>
           </figure>
 
-          <h2 id="monopol-dipol">Erst die Gesamtladung, dann der Dipol</h2>
+          <h2 id="monopol-dipol">Was bleibt aus der Ferne übrig?</h2>
+
           <p>Die erste Stufe ist der <em>Monopol</em>: Die Wolke wirkt wie eine
             einzige Punktladung $Q$ in ihrer Mitte, mit dem Potential</p>
           $$ \varphi \approx \frac{1}{4\pi\varepsilon_0}\,\frac{Q}{r}. $$
+
           <p>Was aber, wenn sich die Ladungen gerade aufheben, wie in einem
             Wassermolekül? Dann verschwindet diese Stufe, und das Feld ist
             trotzdem nicht null. Im Wassermolekül sitzt die negative Ladung etwas
@@ -157,6 +197,7 @@
             beschrieben, einen Pfeil von der negativen zur positiven Ladung mit
             dem Betrag</p>
           $$ p = q\,d. $$
+
           <p>Von weitem heben sich die beiden Ladungen fast auf, aber nicht ganz:
             Die nähere wirkt ein bisschen stärker. Darum fällt das
             Dipolpotential schneller ab, wie $1/r^2$, das Feld sogar wie $1/r^3$.
@@ -194,6 +235,12 @@
 <path class="punkt blau" d="M167.2 123.4 L166.7 113.8 L160.3 116.7 z"/>
 <path class="kurve blau duenn" d="M155.3 104.1L160.2 105.4L164.9 107.1L169.4 109.4L173.5 112.4L175.3 114.1L178.2 118.2L179.9 123L180.2 125.5L180.1 128L178.7 132.8L176 137.1L174.3 138.9L172.4 140.6L168.2 143.3L163.6 145.4L156.4 147.6" fill="none"/>
 <path class="punkt blau" d="M179.4 119.4 L176.7 110.1 L171.2 114.4 z"/>
+<path class="kurve blau duenn" d="M234.3 251.3L226.2 245.3L218.4 238.9L205.3 227.1L194.8 216.3L184.8 204.9L177 195L167 180.5L159.3 167.5L152.4 154" fill="none"/>
+<path class="punkt blau" d="M172.2 188.4 L180.3 193.6 L174.7 197.6 z"/>
+<path class="kurve blau duenn" d="M150 250.3L150 154.6" fill="none"/>
+<path class="punkt blau" d="M150 183.3 L153.5 192.3 L146.5 192.3 z"/>
+<path class="kurve blau duenn" d="M65.7 251.3L73.8 245.3L81.6 238.9L94.7 227.1L105.2 216.3L115.2 204.9L123 195L133 180.5L140.7 167.5L147.6 154" fill="none"/>
+<path class="punkt blau" d="M127.8 188.4 L125.3 197.6 L119.7 193.6 z"/>
 <circle class="punkt kupfer" cx="150" cy="102.9" r="8"/><text x="150" y="106.9" text-anchor="middle" style="fill:#fff;font-weight:700">+</text>
 <circle class="punkt blau" cx="150" cy="149.1" r="8"/><text x="150" y="153.1" text-anchor="middle" style="fill:#fff;font-weight:700">−</text>
 <text x="150" y="264" text-anchor="middle" class="klein">Dipol: +q oben, −q unten</text>
@@ -268,7 +315,8 @@
               übrig bleibt ein Feld, das noch schneller abfällt.</figcaption>
           </figure>
 
-          <h2 id="quadrupol-kurz">Wenn auch der Dipol fehlt</h2>
+          <h2 id="quadrupol-kurz">Und wenn auch der Dipol fehlt?</h2>
+
           <p>Ein Kohlendioxid-Molekül ist gerade gebaut: Sauerstoff, Kohlenstoff,
             Sauerstoff. Es trägt keine Ladung und hat auch kein Dipolmoment, weil
             die beiden Hälften genau entgegengesetzt zeigen. Übrig bleibt die
@@ -322,15 +370,17 @@
               Quadrupolpotential auf ein Tausendstel.</figcaption>
           </figure>
 
-          <h2 id="dipol-im-feld-kurz">Dipole im elektrischen Feld</h2>
+          <h2 id="dipol-im-feld-kurz">Was macht ein Feld mit einem Dipol?</h2>
+
           <p>In einem gleichmäßigen Feld wird die positive Ladung eines Dipols in
             Feldrichtung gezogen, die negative entgegen. Die beiden Kräfte heben
             sich auf, aber sie greifen an verschiedenen Stellen an. Das ergibt ein
             Drehmoment, das den Dipol parallel zum Feld dreht. Am tiefsten ist
             seine Energie, wenn er genau in Feldrichtung zeigt:</p>
           $$ W = -p\,E\cos\alpha, $$
+
           <p>mit $\alpha$ als Winkel zwischen Dipol und Feld. Ist das Feld
-            ungleichmäßig, kommt noch eine Kraft dazu: Der Dipol wird dorthin
+            ungleichmäßig, kommt noch eine Kraft dazu: Der ausgerichtete Dipol wird dorthin
             gezogen, wo das Feld stärker ist.</p>
 
           <div class="alltag">
@@ -340,7 +390,7 @@
               aber vor allem an Influenz: Der Ballon zieht Ladung mit dem anderen
               Vorzeichen über die Wasserleitung in den Strahl. Dass sich die
               Wassermoleküle als Dipole im Feld drehen, trägt nur wenig dazu bei.
-              Ganz auf die Dipole kommt es dagegen im Mikrowellenherd an. Dort
+              Vor allem auf die Dipole kommt es dagegen im Mikrowellenherd an. Dort
               schwingt das Feld 2,45 Milliarden Mal pro Sekunde hin und her: Die Wassermoleküle
               versuchen ständig mitzudrehen und erwärmen dabei das Essen.</p>
           </div>
@@ -356,19 +406,33 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Ein Molekül ist insgesamt elektrisch neutral. Kann es trotzdem ein elektrisches Feld um sich herum erzeugen?</summary>
-              <p>Ja, wenn seine positive und negative Ladung nicht genau am selben Ort sitzen. Beim Wassermolekül zum Beispiel ist die Sauerstoffseite etwas negativ und die Wasserstoffseite etwas positiv. Von außen sieht man dann ein Dipolfeld, das zwar schneller abfällt als das einer einzelnen Ladung, aber in der Nähe sehr kräftig ist.</p>
-            </details>
-            <details class="frage">
-              <summary>Warum spürt man in großer Entfernung von einem Dipol viel weniger als von einer einzelnen Ladung gleicher Größe?</summary>
-              <p>Von weit weg sitzen positive und negative Ladung des Dipols fast am selben Ort. Ihre Felder sind dann fast gleich groß und entgegengesetzt, und es bleibt nur ein kleiner Rest übrig. Dieser Rest fällt mit dem Abstand eine Potenz schneller ab als das Feld einer einzelnen Ladung.</p>
-            </details>
-            <details class="frage">
-              <summary>Ein Dipol sitzt in einem überall gleich starken Feld. Wird er in eine Richtung gezogen?</summary>
-              <p>Nein. Auf die positive Seite wirkt eine Kraft in Feldrichtung, auf die negative eine gleich große in Gegenrichtung, in der Summe also null. Die beiden Kräfte drehen den Dipol aber, bis er in Feldrichtung zeigt. Gezogen wird er nur in einem ungleichmäßigen Feld, und zwar dorthin, wo das Feld stärker ist.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Molekül ist insgesamt elektrisch neutral. Kann es trotzdem ein elektrisches Feld um sich herum erzeugen?</p>
+              <div class="wahl">
+                <button data-richtig>Ja</button>
+                <button>Nein</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Wenn seine positive und negative Ladung nicht genau am selben Ort sitzen. Beim Wassermolekül zum Beispiel ist die Sauerstoffseite etwas negativ und die Wasserstoffseite etwas positiv. Von außen sieht man dann ein Dipolfeld, das zwar schneller abfällt als das einer einzelnen Ladung, aber in der Nähe sehr kräftig ist.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Warum spürt man in großer Entfernung von einem Dipol viel weniger als von einer einzelnen Ladung gleicher Größe?</p>
+              <div class="wahl">
+                <button>Der Dipol verliert unterwegs Ladung</button>
+                <button>Die Luft schirmt ihn ab</button>
+                <button data-richtig>Die Felder von Plus und Minus heben sich fast auf</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Von weit weg sitzen positive und negative Ladung des Dipols fast am selben Ort. Ihre Felder sind dann fast gleich groß und entgegengesetzt, und es bleibt nur ein kleiner Rest übrig. Dieser Rest fällt mit dem Abstand eine Potenz schneller ab als das Feld einer einzelnen Ladung.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Dipol sitzt in einem überall gleich starken Feld. Wird er in eine Richtung gezogen?</p>
+              <div class="wahl">
+                <button>Ja, in Feldrichtung</button>
+                <button data-richtig>Nein, er dreht sich nur</button>
+                <button>Ja, gegen die Feldrichtung</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Auf die positive Seite wirkt eine Kraft in Feldrichtung, auf die negative eine gleich große in Gegenrichtung, in der Summe also null. Die beiden Kräfte drehen den Dipol aber, bis er in Feldrichtung zeigt. Gezogen wird er nur in einem ungleichmäßigen Feld, und zwar dorthin, wo das Feld stärker ist.</p>
+            </div>
           </div>
         </section>
 
@@ -423,9 +487,7 @@
              + \frac{\vec p \cdot \vec r}{r^3}
              + \frac{1}{2}\sum_{i,j=1}^{3}\frac{Q_{ij}\,x_i x_j}{r^5} + \dots\right] $$
           <p>mit den <em>Multipolmomenten</em></p>
-          $$ Q = \int \rho\,\mathrm{d}V', \qquad
-             \vec p = \int \rho(\vec r')\,\vec r'\,\mathrm{d}V', \qquad
-             Q_{ij} = \int \rho(\vec r')\,\bigl(3x_i' x_j' - r'^2\delta_{ij}\bigr)\,\mathrm{d}V'. $$
+          $$ \begin{gathered} Q = \int \rho\,\mathrm{d}V', \qquad \vec p = \int \rho(\vec r')\,\vec r'\,\mathrm{d}V', \\ Q_{ij} = \int \rho(\vec r')\,\bigl(3x_i' x_j' - r'^2\delta_{ij}\bigr)\,\mathrm{d}V'. \end{gathered} $$
           <p>Die Gesamtladung $Q$ ist eine Zahl, das Dipolmoment $\vec p$ ein
             Vektor, der Quadrupoltensor $Q_{ij}$ eine symmetrische
             $3 \times 3$-Matrix. Das Glied $-r'^2\delta_{ij}$ stammt direkt aus der
@@ -442,7 +504,7 @@
 
           <div class="merkkasten">
             <span class="titel">Merke: Multipolentwicklung</span>
-            $$ \varphi(\vec r) = \frac{1}{4\pi\varepsilon_0}\left[\frac{Q}{r} + \frac{\vec p \cdot \hat{e}_r}{r^2} + \frac{1}{2}\sum_{i,j}\frac{Q_{ij}\,x_i x_j}{r^5} + \dots\right] $$
+            $$ \begin{aligned} &\varphi(\vec r) \\ &\quad = \frac{1}{4\pi\varepsilon_0}\left[\frac{Q}{r} + \frac{\vec p \cdot \hat{e}_r}{r^2} + \frac{1}{2}\sum_{i,j}\frac{Q_{ij}\,x_i x_j}{r^5} + \dots\right] \end{aligned} $$
             <p>Gültig außerhalb einer Kugel, die alle Ladungen enthält. Die
               Glieder fallen wie $1/r$, $1/r^2$, $1/r^3$ ab; weit weg bestimmt
               das erste nicht verschwindende Moment das Feld.</p>
@@ -451,25 +513,33 @@
           <h2 id="dipol">Der elektrische Dipol</h2>
           <p>Zwei Ladungen $+q$ bei $\vec d/2$ und $-q$ bei $-\vec d/2$ bilden
             einen Dipol mit dem Moment $\vec p = q\,\vec d$; $\vec d$ zeigt von
-            $-q$ nach $+q$. Exakt ist</p>
-          $$ \varphi(\vec r) = \frac{q}{4\pi\varepsilon_0}\left[\frac{1}{|\vec r - \vec d/2|} - \frac{1}{|\vec r + \vec d/2|}\right]. $$
-          <p>Für $r \gg d$ liefert die Entwicklung erster Ordnung,
-            $1/|\vec r \mp \vec d/2| \approx 1/r \pm \vec r \cdot \vec d/(2r^3)$,</p>
-          $$ \varphi(\vec r) = \frac{\vec p \cdot \vec r}{4\pi\varepsilon_0\,r^3} = \frac{p\cos\vartheta}{4\pi\varepsilon_0\,r^2}, $$
-          <p>mit $\vartheta$ als Winkel zwischen Aufpunkt und Dipolachse. In der
-            Symmetrieebene $\vartheta = 90^\circ$ ist das Potential null, und das
-            gilt sogar ohne Näherung: Dort sind beide Ladungen gleich weit
-            entfernt. Mit $\vec E = -\nabla\varphi$ in Kugelkoordinaten folgen die
-            Feldkomponenten</p>
-          $$ E_r = \frac{2p\cos\vartheta}{4\pi\varepsilon_0\,r^3}, \qquad
-             E_\vartheta = \frac{p\sin\vartheta}{4\pi\varepsilon_0\,r^3}, \qquad
-             E_\phi = 0. $$
-          <p>Das Feld ist zylindersymmetrisch um die Dipolachse. Auf der Achse
-            ($\vartheta = 0$) ist es doppelt so stark wie in der Äquatorebene
-            ($\vartheta = 90^\circ$). Auf der Achse zeigt es in Richtung von
-            $\vec p$, in der Äquatorebene entgegen. Ohne
-            Koordinaten geschrieben:</p>
-          $$ \vec E(\vec r) = \frac{1}{4\pi\varepsilon_0}\,\frac{3(\vec p \cdot \hat{e}_r)\,\hat{e}_r - \vec p}{r^3}. $$
+            $-q$ nach $+q$.</p>
+          <ol class="herleitung">
+            <li>
+              <p>Exakt ist</p>
+              $$ \varphi(\vec r) = \frac{q}{4\pi\varepsilon_0}\left[\frac{1}{|\vec r - \vec d/2|} - \frac{1}{|\vec r + \vec d/2|}\right]. $$
+            </li>
+            <li>
+              <p>Für $r \gg d$ liefert die Entwicklung erster Ordnung,
+                $1/|\vec r \mp \vec d/2| \approx 1/r \pm \vec r \cdot \vec d/(2r^3)$,</p>
+              $$ \varphi(\vec r) = \frac{\vec p \cdot \vec r}{4\pi\varepsilon_0\,r^3} = \frac{p\cos\vartheta}{4\pi\varepsilon_0\,r^2}, $$
+              <p>mit $\vartheta$ als Winkel zwischen Aufpunkt und Dipolachse. In der
+                Symmetrieebene $\vartheta = 90^\circ$ ist das Potential null, und das
+                gilt sogar ohne Näherung: Dort sind beide Ladungen gleich weit
+                entfernt.</p>
+            </li>
+            <li>
+              <p>Mit $\vec E = -\nabla\varphi$ in Kugelkoordinaten folgen die
+                Feldkomponenten</p>
+              $$ \begin{gathered} E_r = \frac{2p\cos\vartheta}{4\pi\varepsilon_0\,r^3}, \qquad E_\vartheta = \frac{p\sin\vartheta}{4\pi\varepsilon_0\,r^3}, \\ E_\phi = 0. \end{gathered} $$
+              <p>Das Feld ist zylindersymmetrisch um die Dipolachse. Auf der Achse
+                ($\vartheta = 0$) ist es doppelt so stark wie in der Äquatorebene
+                ($\vartheta = 90^\circ$). Auf der Achse zeigt es in Richtung von
+                $\vec p$, in der Äquatorebene entgegen. Ohne
+                Koordinaten geschrieben:</p>
+              $$ \vec E(\vec r) = \frac{1}{4\pi\varepsilon_0}\,\frac{3(\vec p \cdot \hat{e}_r)\,\hat{e}_r - \vec p}{r^3}. $$
+            </li>
+          </ol>
           <p>Diese Formel gilt außerhalb des Dipols. Für einen idealen
             Punktdipol kommt am Ort des Dipols selbst noch ein Deltaterm hinzu,
             der für Mittelungen über das Innere wichtig ist, für das Feld außen
@@ -479,8 +549,7 @@
           <p>Im homogenen Feld $\vec E$ wirken auf die beiden Ladungen die Kräfte
             $+q\vec E$ und $-q\vec E$. Die Summe ist null, der Schwerpunkt bleibt
             in Ruhe. Bezogen auf die Mitte ergeben die Kräfte aber das Drehmoment</p>
-          $$ \vec D = \frac{\vec d}{2} \times q\vec E + \left(-\frac{\vec d}{2}\right) \times (-q\vec E) = \vec p \times \vec E,
-             \qquad D = pE\sin\alpha. $$
+          $$ \begin{gathered} \vec D = \frac{\vec d}{2} \times q\vec E + \left(-\frac{\vec d}{2}\right) \times (-q\vec E) = \vec p \times \vec E, \\ D = pE\sin\alpha. \end{gathered} $$
 
           <figure class="abbildung">
             <svg class="abb" viewBox="0 0 360 180" role="img" aria-label="Dipol schräg in einem homogenen Feld; die Kraft auf die positive Ladung zeigt in Feldrichtung, die auf die negative entgegen, zusammen ein Drehmoment">
@@ -505,7 +574,7 @@
               verschieben.</figcaption>
           </figure>
 
-          <p>Die Arbeit, die das Feld beim Drehen verrichtet, liefert die
+          <p>Die Arbeit, die du beim Drehen gegen das Feld verrichtest, liefert die
             potentielle Energie. Mit dem Nullpunkt bei $\alpha = 90^\circ$ ist</p>
           $$ W = \int pE\sin\alpha\,\mathrm{d}\alpha = -pE\cos\alpha = -\vec p \cdot \vec E. $$
           <p>Sie ist minimal, wenn $\vec p$ parallel zu $\vec E$ steht. Dazu ein
@@ -514,9 +583,9 @@
             verschiedenen Lagen einen Dipol, und dessen Energie verschiebt sich
             im angelegten Feld linear, je nach Ausrichtung nach oben oder unten
             (Stark-Effekt). Genau das sagt $W = -\vec p \cdot \vec E$ voraus.</p>
-          <p>Im inhomogenen Feld sind die Kräfte auf die beiden Ladungen
+          <p data-symbole='{"r": "Ort der Dipolmitte"}'>Im inhomogenen Feld sind die Kräfte auf die beiden Ladungen
             verschieden groß. Sitzt die Mitte des Dipols bei $\vec r$, bleibt für kleine $d$ die Nettokraft</p>
-          $$ \vec F = q\bigl[\vec E(\vec r + \vec d/2) - \vec E(\vec r - \vec d/2)\bigr] \approx (\vec p \cdot \nabla)\,\vec E = \nabla(\vec p \cdot \vec E), $$
+          <div data-symbole='{"r": "Ort der Dipolmitte"}'>$$ \begin{aligned} \vec F &= q\bigl[\vec E(\vec r + \vec d/2) - \vec E(\vec r - \vec d/2)\bigr] \approx (\vec p \cdot \nabla)\,\vec E \\ &= \nabla(\vec p \cdot \vec E), \end{aligned} $$</div>
           <p>wobei der letzte Schritt für ein festes $\vec p$ und ein wirbelfreies
             elektrostatisches Feld gilt. Die Energie $W = -\vec p \cdot \vec E$
             gilt also auch lokal, und $\vec F = -\nabla W$. Ein Dipol dreht sich
@@ -527,7 +596,7 @@
             <span class="titel">Merke: Dipol im Feld</span>
             $$ W = -\vec p \cdot \vec E, \qquad \vec D = \vec p \times \vec E, \qquad \vec F = (\vec p \cdot \nabla)\,\vec E $$
             <p>Im homogenen Feld wirkt nur ein Drehmoment, im inhomogenen zusätzlich
-              eine Kraft zum stärkeren Feld.</p>
+              eine Kraft. Zeigt der Dipol in Feldrichtung, zieht sie ihn zum stärkeren Feld.</p>
           </div>
 
           <h2 id="ursprung">Wann hängen die Momente vom Ursprung ab?</h2>
@@ -544,33 +613,39 @@
             Aufteilung des Potentials auf die Glieder.</p>
 
           <h2 id="kugelflaechenfunktionen">Sphärische Multipolentwicklung</h2>
-          <p>Die kartesischen Momente werden ab dem Quadrupol unhandlich. In der
-            theoretischen Physik geht man darum einen anderen Weg und löst die
-            Laplace-Gleichung $\Delta\varphi = 0$ außerhalb der Ladungen in
-            Kugelkoordinaten. Der Separationsansatz
-            $\varphi = \frac{u(r)}{r}\,Y_{lm}(\vartheta, \phi)$ mit den
-            <em>Kugelflächenfunktionen</em> $Y_{lm}$, den Eigenfunktionen des
-            Winkelanteils, führt auf die Radialgleichung</p>
-          $$ \left(\frac{\mathrm{d}^2}{\mathrm{d}r^2} - \frac{l(l+1)}{r^2}\right)u(r) = 0
-             \quad\Rightarrow\quad u(r) = r^{l+1} \ \text{oder}\ u(r) = r^{-l}. $$
-          <p>Der Term $l(l+1)/r^2$ wirkt wie ein abstoßendes Zentrifugalpotential.
-            Es gibt also zu jedem $l = 0, 1, 2, \dots$ und $m = -l, \dots, l$
-            eine reguläre Lösung, die im Ursprung endlich bleibt, und eine
-            irreguläre, die im Unendlichen verschwindet. In der hier
-            verwendeten Normierung:</p>
-          $$ K_{lm}(\vec r) = \frac{r^l}{\sqrt{2l+1}}\,Y_{lm}(\vartheta, \phi), \qquad
-             I_{lm}(\vec r) = \frac{r^{-(l+1)}}{\sqrt{2l+1}}\,Y_{lm}(\vartheta, \phi). $$
-          <p>Mit ihnen lässt sich die Coulomb-Funktion für $r \gt r'$ als
-            Summe von Produkten schreiben, in denen Aufpunkt und Ladungsort
-            getrennt vorkommen:</p>
-          $$ \frac{1}{4\pi|\vec r - \vec r'|} = \sum_{l=0}^{\infty}\sum_{m=-l}^{l} K_{lm}^{*}(\vec r')\,I_{lm}(\vec r)
-             = \sum_{l,m}\frac{1}{2l+1}\,\frac{r_{\lt}^{\,l}}{r_{\gt}^{\,l+1}}\,Y_{lm}^{*}(\vartheta', \phi')\,Y_{lm}(\vartheta, \phi), $$
-          <p>wobei $r_{\lt}$ und $r_{\gt}$ der kleinere und der größere der beiden
-            Abstände sind. Für $r \lt r'$ tauschen $K$ und $I$ die Rollen.
-            Summiert über alle Ladungen der Verteilung folgt</p>
-          $$ \varphi(\vec r) = \frac{1}{\varepsilon_0}\sum_{l,m} q_{lm}\,I_{lm}(\vec r)
-             = \frac{1}{\varepsilon_0}\sum_{l,m}\frac{q_{lm}}{\sqrt{2l+1}}\,\frac{Y_{lm}(\vartheta, \phi)}{r^{l+1}},
-             \qquad q_{lm} = \int \rho(\vec r')\,K_{lm}^{*}(\vec r')\,\mathrm{d}V'. $$
+          <p>Die kartesischen Momente werden ab dem Quadrupol unhandlich.</p>
+          <ol class="herleitung">
+            <li>
+              <p>In der
+                theoretischen Physik geht man darum einen anderen Weg und löst die
+                Laplace-Gleichung $\Delta\varphi = 0$ außerhalb der Ladungen in
+                Kugelkoordinaten. Der Separationsansatz
+                $\varphi = \frac{u(r)}{r}\,Y_{lm}(\vartheta, \phi)$ mit den
+                <em>Kugelflächenfunktionen</em> $Y_{lm}$, den Eigenfunktionen des
+                Winkelanteils, führt auf die Radialgleichung</p>
+              $$ \begin{gathered} \left(\frac{\mathrm{d}^2}{\mathrm{d}r^2} - \frac{l(l+1)}{r^2}\right)u(r) = 0 \\ \Rightarrow\quad u(r) = r^{l+1} \ \text{oder}\ u(r) = r^{-l}. \end{gathered} $$
+            </li>
+            <li>
+              <p>Der Term $l(l+1)/r^2$ wirkt wie ein abstoßendes Zentrifugalpotential.
+                Es gibt also zu jedem $l = 0, 1, 2, \dots$ und $m = -l, \dots, l$
+                eine reguläre Lösung, die im Ursprung endlich bleibt, und eine
+                irreguläre, die im Unendlichen verschwindet. In der hier
+                verwendeten Normierung:</p>
+              $$ \begin{gathered} K_{lm}(\vec r) = \frac{r^l}{\sqrt{2l+1}}\,Y_{lm}(\vartheta, \phi), \\ I_{lm}(\vec r) = \frac{r^{-(l+1)}}{\sqrt{2l+1}}\,Y_{lm}(\vartheta, \phi). \end{gathered} $$
+            </li>
+            <li>
+              <p>Mit ihnen lässt sich die Coulomb-Funktion für $r \gt r'$ als
+                Summe von Produkten schreiben, in denen Aufpunkt und Ladungsort
+                getrennt vorkommen:</p>
+              $$ \begin{aligned} &\frac{1}{4\pi|\vec r - \vec r'|} = \sum_{l=0}^{\infty}\sum_{m=-l}^{l} K_{lm}^{*}(\vec r')\,I_{lm}(\vec r) \\ &\quad = \sum_{l,m}\frac{1}{2l+1}\,\frac{r_{\lt}^{\,l}}{r_{\gt}^{\,l+1}}\,Y_{lm}^{*}(\vartheta', \phi')\,Y_{lm}(\vartheta, \phi), \end{aligned} $$
+              <p data-symbole='{"I": "irreguläre Lösung der Laplace-Gleichung"}'>wobei $r_{\lt}$ und $r_{\gt}$ der kleinere und der größere der beiden
+                Abstände sind. Für $r \lt r'$ tauschen $K$ und $I$ die Rollen.</p>
+            </li>
+            <li>
+              <p>Summiert über alle Ladungen der Verteilung folgt</p>
+              $$ \begin{gathered} \begin{aligned} \varphi(\vec r) &= \frac{1}{\varepsilon_0}\sum_{l,m} q_{lm}\,I_{lm}(\vec r) \\ &= \frac{1}{\varepsilon_0}\sum_{l,m}\frac{q_{lm}}{\sqrt{2l+1}}\,\frac{Y_{lm}(\vartheta, \phi)}{r^{l+1}}, \end{aligned} \\ q_{lm} = \int \rho(\vec r')\,K_{lm}^{*}(\vec r')\,\mathrm{d}V'. \end{gathered} $$
+            </li>
+          </ol>
           <p>Die <em>sphärischen Multipolmomente</em> $q_{lm}$ hängen nur von der
             Verteilung ab, die Winkel- und Abstandsabhängigkeit nur vom Aufpunkt.
             Das ist der Kern der Methode. Der Zusammenhang mit den kartesischen
@@ -587,25 +662,24 @@
             Unabhängig davon fasst das Additionstheorem der Kugelflächenfunktionen
             die Summe über $m$ in der Entwicklung von $1/|\vec r - \vec r'|$ zu
             Legendre-Polynomen $P_l$ des Zwischenwinkels $\gamma$ zusammen:</p>
-          $$ \frac{1}{|\vec r - \vec r'|} = \sum_{l=0}^{\infty}\frac{r_{\lt}^{\,l}}{r_{\gt}^{\,l+1}}\,P_l(\cos\gamma), \qquad
-             P_0 = 1,\ P_1 = \cos\gamma,\ P_2 = \tfrac{1}{2}(3\cos^2\gamma - 1). $$
+          $$ \begin{gathered} \frac{1}{|\vec r - \vec r'|} = \sum_{l=0}^{\infty}\frac{r_{\lt}^{\,l}}{r_{\gt}^{\,l+1}}\,P_l(\cos\gamma), \\ P_0 = 1,\ P_1 = \cos\gamma,\ P_2 = \tfrac{1}{2}(3\cos^2\gamma - 1). \end{gathered} $$
 
           <figure class="abbildung">
             <svg class="abb" viewBox="0 0 360 210" role="img" aria-label="Polardiagramme der Legendre-Polynome: l gleich null ist ein Kreis, l gleich eins zwei Keulen mit entgegengesetztem Vorzeichen, l gleich zwei zwei Keulen entlang der Achse und ein Gürtel mit entgegengesetztem Vorzeichen">
 <path class="hilfslinie" d="M60 26 L60 158" fill="none"/>
-<path class="flaeche kupfer" d="M60 92L60 40L68.1 40.6L76.1 42.5L81.2 44.5L89.5 49.1L96.8 55.2L102.9 62.5L107.5 70.8L109.9 77.2L111.4 83.9L112 93.4L111.6 98.8L110.9 102.8L109.5 108.1L107.5 113.2L102.9 121.5L96.8 128.8L93.8 131.5L89.5 134.9L84.8 137.7L77.4 141L72.1 142.6L66.8 143.6L58.6 144L51.9 143.4L43.9 141.5L38.8 139.5L30.5 134.9L23.2 128.8L20.5 125.8L17.1 121.5L14.3 116.8L11 109.4L9.4 104.1L8.4 98.8L8 90.6L8.6 83.9L10.1 77.2L12.5 70.8L15.7 64.8L18.7 60.3L23.2 55.2L28.3 50.7L35.2 46.3L42.6 43L47.9 41.4L53.2 40.4L60 40z"/><path class="kurve kupfer duenn" d="M60 92L60 40L68.1 40.6L76.1 42.5L81.2 44.5L89.5 49.1L96.8 55.2L102.9 62.5L107.5 70.8L109.9 77.2L111.4 83.9L112 93.4L111.6 98.8L110.9 102.8L109.5 108.1L107.5 113.2L102.9 121.5L96.8 128.8L93.8 131.5L89.5 134.9L84.8 137.7L77.4 141L72.1 142.6L66.8 143.6L58.6 144L51.9 143.4L43.9 141.5L38.8 139.5L30.5 134.9L23.2 128.8L20.5 125.8L17.1 121.5L14.3 116.8L11 109.4L9.4 104.1L8.4 98.8L8 90.6L8.6 83.9L10.1 77.2L12.5 70.8L15.7 64.8L18.7 60.3L23.2 55.2L28.3 50.7L35.2 46.3L42.6 43L47.9 41.4L53.2 40.4L60 40z" fill="none"/>
+<path class="flaeche kupfer" d="M60 92L60 40L68.1 40.6L76.1 42.5L81.2 44.5L89.5 49.1L96.8 55.2L102.9 62.5L107.5 70.8L109.9 77.2L111.4 83.9L112 93.4L111.6 98.8L110.9 102.8L109.5 108.1L107.5 113.2L102.9 121.5L96.8 128.8L93.8 131.5L89.5 134.9L84.8 137.7L77.4 141L72.1 142.6L66.8 143.6L58.6 144L51.9 143.4L43.9 141.5L38.8 139.5L30.5 134.9L23.2 128.8L20.5 125.8L17.1 121.5L14.3 116.8L11 109.4L9.4 104.1L8.4 98.8L8 90.6L8.6 83.9L10.1 77.2L12.5 70.8L15.7 64.8L18.7 60.3L23.2 55.2L28.3 50.7L35.2 46.3L42.6 43L47.9 41.4L53.2 40.4L60 40z"/><path class="kurve kupfer duenn" d="M60 40L68.1 40.6L76.1 42.5L81.2 44.5L89.5 49.1L96.8 55.2L102.9 62.5L107.5 70.8L109.9 77.2L111.4 83.9L112 93.4L111.6 98.8L110.9 102.8L109.5 108.1L107.5 113.2L102.9 121.5L96.8 128.8L93.8 131.5L89.5 134.9L84.8 137.7L77.4 141L72.1 142.6L66.8 143.6L58.6 144L51.9 143.4L43.9 141.5L38.8 139.5L30.5 134.9L23.2 128.8L20.5 125.8L17.1 121.5L14.3 116.8L11 109.4L9.4 104.1L8.4 98.8L8 90.6L8.6 83.9L10.1 77.2L12.5 70.8L15.7 64.8L18.7 60.3L23.2 55.2L28.3 50.7L35.2 46.3L42.6 43L47.9 41.4L53.2 40.4L60 40z" fill="none"/>
 <text x="60" y="174" text-anchor="middle" class="klein">l = 0</text>
 <text x="60" y="189" text-anchor="middle" class="klein">Monopol</text>
 <path class="hilfslinie" d="M180 26 L180 158" fill="none"/>
-<path class="flaeche kupfer" d="M180 92L180 40L184.1 40.3L190.6 42.2L194.2 44.2L198.4 47.6L201.8 51.8L203.8 55.4L205.1 59.3L206 64.6L205.7 70.1L204.3 75.3L203.2 77.8L200.2 82.4L196.4 86.2L191.8 89.2L186.7 91.1L181.4 92z"/><path class="kurve kupfer duenn" d="M180 92L180 40L184.1 40.3L190.6 42.2L194.2 44.2L198.4 47.6L201.8 51.8L203.8 55.4L205.1 59.3L206 64.6L205.7 70.1L204.3 75.3L203.2 77.8L200.2 82.4L196.4 86.2L191.8 89.2L186.7 91.1L181.4 92z" fill="none"/>
-<path class="flaeche kupfer" d="M180 92L175.9 91.7L169.4 89.8L165.8 87.8L161.6 84.4L158.2 80.2L156.2 76.6L154.9 72.7L154 67.4L154.3 61.9L155.7 56.7L158.2 51.8L161.6 47.6L165.8 44.2L169.4 42.2L175.9 40.3L180 40z"/><path class="kurve kupfer duenn" d="M180 92L175.9 91.7L169.4 89.8L165.8 87.8L161.6 84.4L158.2 80.2L156.2 76.6L154.9 72.7L154 67.4L154.3 61.9L155.7 56.7L158.2 51.8L161.6 47.6L165.8 44.2L169.4 42.2L175.9 40.3L180 40z" fill="none"/>
+<path class="flaeche kupfer" d="M180 92L180 40L184.1 40.3L190.6 42.2L194.2 44.2L198.4 47.6L201.8 51.8L203.8 55.4L205.1 59.3L206 64.6L205.7 70.1L204.3 75.3L203.2 77.8L200.2 82.4L196.4 86.2L191.8 89.2L186.7 91.1L181.4 92z"/><path class="kurve kupfer duenn" d="M180 40L184.1 40.3L190.6 42.2L194.2 44.2L198.4 47.6L201.8 51.8L203.8 55.4L205.1 59.3L206 64.6L205.7 70.1L204.3 75.3L203.2 77.8L200.2 82.4L196.4 86.2L191.8 89.2L186.7 91.1L181.4 92L180 92" fill="none"/>
+<path class="flaeche kupfer" d="M180 92L175.9 91.7L169.4 89.8L165.8 87.8L161.6 84.4L158.2 80.2L156.2 76.6L154.9 72.7L154 67.4L154.3 61.9L155.7 56.7L158.2 51.8L161.6 47.6L165.8 44.2L169.4 42.2L175.9 40.3L180 40z"/><path class="kurve kupfer duenn" d="M180 92L175.9 91.7L169.4 89.8L165.8 87.8L161.6 84.4L158.2 80.2L156.2 76.6L154.9 72.7L154 67.4L154.3 61.9L155.7 56.7L158.2 51.8L161.6 47.6L165.8 44.2L169.4 42.2L175.9 40.3L180 40" fill="none"/>
 <path class="flaeche blau" d="M180 92L184.1 92.3L190.6 94.2L194.2 96.2L198.4 99.6L201.8 103.8L203.8 107.4L205.1 111.3L206 116.6L205.7 122.1L204.3 127.3L203.2 129.8L200.2 134.4L196.4 138.2L191.8 141.2L186.7 143.1L181.4 144L175.9 143.7L170.7 142.3L168.2 141.2L163.6 138.2L159.8 134.4L156.8 129.8L154.9 124.7L154 119.4L154.3 113.9L155.7 108.7L156.8 106.2L159.8 101.6L163.6 97.8L168.2 94.8L173.3 92.9L178.6 92z"/><path class="kurve blau duenn" d="M180 92L184.1 92.3L190.6 94.2L194.2 96.2L198.4 99.6L201.8 103.8L203.8 107.4L205.1 111.3L206 116.6L205.7 122.1L204.3 127.3L203.2 129.8L200.2 134.4L196.4 138.2L191.8 141.2L186.7 143.1L181.4 144L175.9 143.7L170.7 142.3L168.2 141.2L163.6 138.2L159.8 134.4L156.8 129.8L154.9 124.7L154 119.4L154.3 113.9L155.7 108.7L156.8 106.2L159.8 101.6L163.6 97.8L168.2 94.8L173.3 92.9L178.6 92z" fill="none"/>
 <text x="180" y="174" text-anchor="middle" class="klein">l = 1</text>
 <text x="180" y="189" text-anchor="middle" class="klein">Dipol</text>
 <path class="hilfslinie" d="M300 26 L300 158" fill="none"/>
-<path class="flaeche kupfer" d="M300 92L300 40L304 40.6L306.6 41.8L310.1 44.4L312.1 46.8L314.5 51.2L315.9 56.3L316.3 60L316.2 63.9L315.3 69.8L314.1 73.7L312.4 77.5L310.4 81.1L307.9 84.5L303.8 88.9L300.8 91.4z"/><path class="kurve kupfer duenn" d="M300 92L300 40L304 40.6L306.6 41.8L310.1 44.4L312.1 46.8L314.5 51.2L315.9 56.3L316.3 60L316.2 63.9L315.3 69.8L314.1 73.7L312.4 77.5L310.4 81.1L307.9 84.5L303.8 88.9L300.8 91.4z" fill="none"/>
+<path class="flaeche kupfer" d="M300 92L300 40L304 40.6L306.6 41.8L310.1 44.4L312.1 46.8L314.5 51.2L315.9 56.3L316.3 60L316.2 63.9L315.3 69.8L314.1 73.7L312.4 77.5L310.4 81.1L307.9 84.5L303.8 88.9L300.8 91.4z"/><path class="kurve kupfer duenn" d="M300 40L304 40.6L306.6 41.8L310.1 44.4L312.1 46.8L314.5 51.2L315.9 56.3L316.3 60L316.2 63.9L315.3 69.8L314.1 73.7L312.4 77.5L310.4 81.1L307.9 84.5L303.8 88.9L300.8 91.4L300 92" fill="none"/>
 <path class="flaeche kupfer" d="M300 92L303.8 95.1L307.9 99.5L310.4 102.9L312.4 106.5L314.1 110.3L315.3 114.2L316.3 122.1L316.2 125.9L315.5 129.5L313.8 134.4L312.1 137.2L310.1 139.6L306.6 142.2L304 143.4L300 144L296 143.4L293.4 142.2L291 140.6L287.9 137.2L285.5 132.8L284.1 127.7L283.7 124L283.8 120.1L284.7 114.2L285.9 110.3L287.6 106.5L289.6 102.9L292.1 99.5L296.2 95.1L299.2 92.6z"/><path class="kurve kupfer duenn" d="M300 92L303.8 95.1L307.9 99.5L310.4 102.9L312.4 106.5L314.1 110.3L315.3 114.2L316.3 122.1L316.2 125.9L315.5 129.5L313.8 134.4L312.1 137.2L310.1 139.6L306.6 142.2L304 143.4L300 144L296 143.4L293.4 142.2L291 140.6L287.9 137.2L285.5 132.8L284.1 127.7L283.7 124L283.8 120.1L284.7 114.2L285.9 110.3L287.6 106.5L289.6 102.9L292.1 99.5L296.2 95.1L299.2 92.6z" fill="none"/>
-<path class="flaeche kupfer" d="M300 92L296.2 88.9L292.1 84.5L289.6 81.1L287.6 77.5L285.9 73.7L284.7 69.8L283.7 61.9L283.8 58.1L284.5 54.5L286.2 49.6L287.9 46.8L289.9 44.4L293.4 41.8L296 40.6L300 40z"/><path class="kurve kupfer duenn" d="M300 92L296.2 88.9L292.1 84.5L289.6 81.1L287.6 77.5L285.9 73.7L284.7 69.8L283.7 61.9L283.8 58.1L284.5 54.5L286.2 49.6L287.9 46.8L289.9 44.4L293.4 41.8L296 40.6L300 40z" fill="none"/>
+<path class="flaeche kupfer" d="M300 92L296.2 88.9L292.1 84.5L289.6 81.1L287.6 77.5L285.9 73.7L284.7 69.8L283.7 61.9L283.8 58.1L284.5 54.5L286.2 49.6L287.9 46.8L289.9 44.4L293.4 41.8L296 40.6L300 40z"/><path class="kurve kupfer duenn" d="M300 92L296.2 88.9L292.1 84.5L289.6 81.1L287.6 77.5L285.9 73.7L284.7 69.8L283.7 61.9L283.8 58.1L284.5 54.5L286.2 49.6L287.9 46.8L289.9 44.4L293.4 41.8L296 40.6L300 40" fill="none"/>
 <path class="flaeche blau" d="M300 92L304 89.5L308.8 87.5L313.5 86.4L316.3 86.2L320.1 86.6L323 87.7L325 89.4L325.8 90.7L326 92L325.8 93.3L325 94.6L323 96.3L320.1 97.4L316.3 97.8L313.5 97.6L308.8 96.5L305.6 95.3L300.8 92.6z"/><path class="kurve blau duenn" d="M300 92L304 89.5L308.8 87.5L313.5 86.4L316.3 86.2L320.1 86.6L323 87.7L325 89.4L325.8 90.7L326 92L325.8 93.3L325 94.6L323 96.3L320.1 97.4L316.3 97.8L313.5 97.6L308.8 96.5L305.6 95.3L300.8 92.6z" fill="none"/>
 <path class="flaeche blau" d="M300 92L296 94.5L291.2 96.5L286.5 97.6L283.7 97.8L279.9 97.4L277 96.3L275 94.6L274.2 93.3L274 92L274.2 90.7L275 89.4L277 87.7L279.9 86.6L283.7 86.2L286.5 86.4L291.2 87.5L296 89.5L299.2 91.4z"/><path class="kurve blau duenn" d="M300 92L296 94.5L291.2 96.5L286.5 97.6L283.7 97.8L279.9 97.4L277 96.3L275 94.6L274.2 93.3L274 92L274.2 90.7L275 89.4L277 87.7L279.9 86.6L283.7 86.2L286.5 86.4L291.2 87.5L296 89.5L299.2 91.4z" fill="none"/>
 <text x="300" y="174" text-anchor="middle" class="klein">l = 2</text>
@@ -627,8 +701,7 @@
 
           <div class="merkkasten">
             <span class="titel">Merke: sphärische Multipole</span>
-            $$ \varphi(\vec r) = \frac{1}{\varepsilon_0}\sum_{l=0}^{\infty}\sum_{m=-l}^{l}\frac{q_{lm}}{\sqrt{2l+1}}\,\frac{Y_{lm}(\vartheta, \phi)}{r^{l+1}}, \qquad
-               q_{lm} = \int \rho(\vec r')\,\frac{r'^{\,l}}{\sqrt{2l+1}}\,Y_{lm}^{*}(\vartheta', \phi')\,\mathrm{d}V' $$
+            $$ \begin{gathered} \varphi(\vec r) = \frac{1}{\varepsilon_0}\sum_{l=0}^{\infty}\sum_{m=-l}^{l}\frac{q_{lm}}{\sqrt{2l+1}}\,\frac{Y_{lm}(\vartheta, \phi)}{r^{l+1}}, \\ q_{lm} = \int \rho(\vec r')\,\frac{r'^{\,l}}{\sqrt{2l+1}}\,Y_{lm}^{*}(\vartheta', \phi')\,\mathrm{d}V' \end{gathered} $$
             <p>Außerhalb der Ladungen. Zu jedem $l$ gibt es $2l + 1$ Momente.</p>
           </div>
 
@@ -643,7 +716,7 @@
             ist der magnetische Dipol mit dem Moment</p>
           $$ \vec p_M = \frac{1}{2}\int \vec r' \times \vec j(\vec r')\,\mathrm{d}V', \qquad
              \vec A(\vec r) = \frac{\mu_0}{4\pi}\,\frac{\vec p_M \times \vec r}{r^3}. $$
-          <p>In der theoretischen Physik heißt dieses Moment meist $\vec m$; auf dieser
+          <p data-symbole='{"m": "magnetisches Dipolmoment (andere Schreibweise für p_M)", "A": "in I A: Flächenvektor der Schleife, in ∇ × A: Vektorpotential"}'>In der theoretischen Physik heißt dieses Moment meist $\vec m$; auf dieser
             Website steht dafür $\vec p_M$, wie auf den Seiten zum Magnetfeld. Für
             eine ebene Leiterschleife ist $\vec p_M = I\vec A$, Strom mal
             Flächenvektor. Das Feld $\vec B = \nabla \times \vec A$ hat außerhalb
@@ -657,8 +730,8 @@
 
           <h2 id="diskussion">Gültigkeit und Anwendungen</h2>
           <p>Die äußere Entwicklung konvergiert für Aufpunkte außerhalb der
-            kleinsten Kugel um den Ursprung, die alle Ladungen enthält. Im
-            Inneren einer ladungsfreien Kugelschale, deren Ladungen weiter
+            kleinsten Kugel um den Ursprung, die alle Ladungen enthält. Innerhalb einer
+            ladungsfreien Kugel um den Ursprung, wenn alle Ladungen weiter
             außen liegen, braucht man die innere Entwicklung mit den regulären
             Funktionen $K_{lm}$. Abgebrochen wird nach dem ersten Glied, das nicht
             verschwindet, oder dem nächsten, wenn man es genauer braucht; der
@@ -679,7 +752,7 @@
             <li><strong>Strahlung:</strong> Schwingende Multipole strahlen. Der
               schwingende Dipol ist die einfachste Antenne, siehe
               <a href="dipolstrahlung.html">Wie Antennen strahlen</a>.</li>
-            <li><strong>Ebene Anordnungen:</strong> Bei langen parallelen Drähten
+            <li data-symbole='{"i": "imaginäre Einheit, i² = −1"}'><strong>Ebene Anordnungen:</strong> Bei langen parallelen Drähten
               hängt das Feld nur von $x$ und $y$ ab. Dann fasst man den Ort als
               komplexe Zahl $x + \mathrm iy$ auf, und die Multipolentwicklung
               wird zu einer Reihe in negativen Potenzen dieser Zahl, einer
@@ -699,15 +772,15 @@
               Äquatorebene in Dipolnäherung und exakt.</p>
 
             <p><strong>1. Dipolmoment.</strong>
-              $$ p = q\,d = 1{,}0 \cdot 10^{-9}\,\mathrm{C} \cdot 2{,}0 \cdot 10^{-3}\,\mathrm{m} = 2{,}0 \cdot 10^{-12}\,\mathrm{C\,m} $$</p>
+              $$ \begin{aligned} p &= q\,d = 1{,}0 \cdot 10^{-9}\,\mathrm{C} \cdot 2{,}0 \cdot 10^{-3}\,\mathrm{m} \\ &= 2{,}0 \cdot 10^{-12}\,\mathrm{C\,m} \end{aligned} $$</p>
 
             <p><strong>2. Feld auf der Achse in Näherung</strong> ($\vartheta = 0$, nur $E_r$):
-              $$ E = \frac{2kp}{r^3} = \frac{2 \cdot 8{,}988 \cdot 10^{9}\,\mathrm{N\,m^2/C^2} \cdot 2{,}0 \cdot 10^{-12}\,\mathrm{C\,m}}{(0{,}10\,\mathrm{m})^3} = 35{,}95\,\mathrm{V/m} $$
+              $$ \begin{aligned} E &= \frac{2kp}{r^3} \\ &= \frac{2 \cdot 8{,}988 \cdot 10^{9}\,\mathrm{N\,m^2/C^2} \cdot 2{,}0 \cdot 10^{-12}\,\mathrm{C\,m}}{(0{,}10\,\mathrm{m})^3} \\ &= 35{,}95\,\mathrm{V/m} \end{aligned} $$
               Einheitencheck: $\mathrm{N\,m^2/C^2 \cdot C\,m / m^3 = N/C = V/m}$ ✓</p>
 
             <p><strong>3. Exakt auf der Achse.</strong> Die Abstände zu den Ladungen sind
               $r \mp d/2 = 9{,}9\,\mathrm{cm}$ und $10{,}1\,\mathrm{cm}$:
-              $$ E = kq\left[\frac{1}{(0{,}099\,\mathrm{m})^2} - \frac{1}{(0{,}101\,\mathrm{m})^2}\right] = 35{,}96\,\mathrm{V/m} $$</p>
+              $$ \begin{aligned} E &= kq\left[\frac{1}{(0{,}099\,\mathrm{m})^2} - \frac{1}{(0{,}101\,\mathrm{m})^2}\right] \\ &= 35{,}96\,\mathrm{V/m} \end{aligned} $$</p>
 
             <p><strong>4. Äquatorebene.</strong> Näherung $E = kp/r^3 = 17{,}98\,\mathrm{V/m}$, also
               halb so viel wie auf der Achse. Exakt: Jede Ladung ist
@@ -731,15 +804,14 @@
               paralleler und antiparalleler Stellung, Vergleich mit der Wärmeenergie $k_B T$.</p>
 
             <p><strong>1. Drehmoment</strong> (maximal bei $\alpha = 90^\circ$):
-              $$ D_\text{max} = pE = 6{,}2 \cdot 10^{-30}\,\mathrm{C\,m} \cdot 3{,}0 \cdot 10^{6}\,\mathrm{V/m} = 1{,}9 \cdot 10^{-23}\,\mathrm{N\,m} $$
+              $$ \begin{aligned} D_\text{max} &= pE = 6{,}2 \cdot 10^{-30}\,\mathrm{C\,m} \cdot 3{,}0 \cdot 10^{6}\,\mathrm{V/m} \\ &= 1{,}9 \cdot 10^{-23}\,\mathrm{N\,m} \end{aligned} $$
               Einheitencheck: $\mathrm{C\,m \cdot V/m = C\,V = J = N\,m}$ ✓</p>
 
             <p><strong>2. Energieunterschied.</strong> Mit $W = -pE\cos\alpha$:
               $$ W(180^\circ) - W(0^\circ) = 2pE = 3{,}7 \cdot 10^{-23}\,\mathrm{J} $$</p>
 
             <p><strong>3. Wärmeenergie.</strong>
-              $$ k_B T = 1{,}381 \cdot 10^{-23}\,\mathrm{J/K} \cdot 300\,\mathrm{K} = 4{,}1 \cdot 10^{-21}\,\mathrm{J}, \qquad
-                 \frac{pE}{k_B T} = 0{,}0045 $$</p>
+              $$ \begin{gathered} \begin{aligned} k_B T &= 1{,}381 \cdot 10^{-23}\,\mathrm{J/K} \cdot 300\,\mathrm{K} \\ &= 4{,}1 \cdot 10^{-21}\,\mathrm{J}, \end{aligned} \\ \frac{pE}{k_B T} = 0{,}0045 \end{gathered} $$</p>
 
             <p><strong>Ergebnis und Plausibilität:</strong> Selbst bei diesem starken Feld
               ist die Ausrichtungsenergie rund 200-mal kleiner als die Wärmeenergie. Die
@@ -763,15 +835,15 @@
 
             <p><strong>2. Quadrupolmoment.</strong> Für Ladungen auf der $z$-Achse ist
               $3z_i^2 - r_i^2 = 2z_i^2$:
-              $$ Q_{zz} = \sum_i q_i\,(3z_i^2 - r_i^2) = 2 \cdot q \cdot 2a^2 = 4qa^2 = 4{,}0 \cdot 10^{-13}\,\mathrm{C\,m^2} $$</p>
+              $$ \begin{aligned} Q_{zz} &= \sum_i q_i\,(3z_i^2 - r_i^2) = 2 \cdot q \cdot 2a^2 = 4qa^2 \\ &= 4{,}0 \cdot 10^{-13}\,\mathrm{C\,m^2} \end{aligned} $$</p>
 
             <p><strong>3. Potential in Näherung.</strong> Auf der Achse ist
               $\sum_{ij} Q_{ij} x_i x_j = Q_{zz} z^2$, also
-              $$ \varphi = \frac{k}{2}\,\frac{Q_{zz}}{z^3} = \frac{8{,}988 \cdot 10^{9}\,\mathrm{N\,m^2/C^2} \cdot 4{,}0 \cdot 10^{-13}\,\mathrm{C\,m^2}}{2 \cdot (0{,}10\,\mathrm{m})^3} = 1{,}80\,\mathrm{V} $$
+              $$ \begin{aligned} \varphi &= \frac{k}{2}\,\frac{Q_{zz}}{z^3} \\ &= \frac{8{,}988 \cdot 10^{9}\,\mathrm{N\,m^2/C^2} \cdot 4{,}0 \cdot 10^{-13}\,\mathrm{C\,m^2}}{2 \cdot (0{,}10\,\mathrm{m})^3} \\ &= 1{,}80\,\mathrm{V} \end{aligned} $$
               Einheitencheck: $\mathrm{N\,m^2/C^2 \cdot C\,m^2/m^3 = N\,m/C = V}$ ✓</p>
 
             <p><strong>4. Exakt.</strong>
-              $$ \varphi = kq\left[\frac{1}{0{,}09\,\mathrm{m}} - \frac{2}{0{,}10\,\mathrm{m}} + \frac{1}{0{,}11\,\mathrm{m}}\right] = \frac{2kq\,a^2}{z(z^2 - a^2)} = 1{,}82\,\mathrm{V} $$</p>
+              $$ \begin{aligned} \varphi &= kq\left[\frac{1}{0{,}09\,\mathrm{m}} - \frac{2}{0{,}10\,\mathrm{m}} + \frac{1}{0{,}11\,\mathrm{m}}\right] \\ &= \frac{2kq\,a^2}{z(z^2 - a^2)} = 1{,}82\,\mathrm{V} \end{aligned} $$</p>
 
             <p><strong>Ergebnis und Plausibilität:</strong> $Q_{zz} = 4{,}0 \cdot 10^{-13}\,\mathrm{C\,m^2}$,
               $\varphi \approx 1{,}8\,\mathrm{V}$. Die Näherung liegt um $1\,\%$ daneben,
@@ -797,6 +869,10 @@
               wenn das Natrium sein Elektron vollständig an das Chlor abgegeben hätte?
               Gib es auch in Debye an. (b) Gemessen werden $9{,}0\,\mathrm{D}$. Was sagt
               das über die Ladungsverteilung?</p>
+            <div class="ergebnis-check">
+              <label>(a) Dipolmoment <span class="eingabe"><input data-wert="3.7807" data-einheit="· 10⁻²⁹ Cm"> <span class="einheit">· 10⁻²⁹ Cm</span></span></label>
+              <label>(a) in Debye <span class="eingabe"><input data-wert="11.333" data-einheit="D"> <span class="einheit">D</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) ist das Dipolmoment Ladung mal Abstand, mit einer Elementarladung auf jeder Seite; ein Debye sind $3{,}336 \cdot 10^{-30}\,\mathrm{C\,m}$. Für (b) vergleichst du den gemessenen Wert mit deinem Ergebnis und fragst, welche wirksame Ladung dazu passen würde.</p>
@@ -818,6 +894,12 @@
               Quadrupol, wenn du den Abstand verdoppelst, und um welchen beim
               Zehnfachen? (b) Ein neutrales Molekül hat ein Dipolmoment und ein
               Quadrupolmoment. Welches Glied bestimmt das Feld weit weg?</p>
+            <div class="ergebnis-check">
+              <label>(a) Dipol, doppelter Abstand <span class="eingabe"><input data-wert="4"> <span class="einheit"></span></span></label>
+              <label>(a) Quadrupol, doppelter Abstand <span class="eingabe"><input data-wert="8"> <span class="einheit"></span></span></label>
+              <label>(a) Dipol, zehnfacher Abstand <span class="eingabe"><input data-wert="100"> <span class="einheit"></span></span></label>
+              <label>(a) Quadrupol, zehnfacher Abstand <span class="eingabe"><input data-wert="1000"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Schreib für jede Stufe auf, mit welcher Potenz des Abstands ihr Potential fällt, und setze dann den Faktor 2 bzw. 10 ein. Für (b) überlegst du, welches der beiden Glieder bei großem Abstand langsamer abfällt.</p>
@@ -858,7 +940,7 @@
                 Das ist der Ladungsschwerpunkt $\sum_i q_i z_i / Q = (-qa)/(2q) = -a/2$.</p>
               <p>(d) Nein. Das Potential an einem festen Punkt bleibt gleich, nur seine
                 Aufteilung auf die Glieder ändert sich. Weil $Q \neq 0$ ist, dominiert
-                weit weg ohnehin das Monopolglied, und das hängt nicht vom Ursprung ab.</p>
+                weit weg ohnehin das Monopolglied, und die Gesamtladung $Q$ darin hängt nicht vom Ursprung ab.</p>
             </details>
           </div>
 
@@ -874,6 +956,12 @@
               <li>Berechne die Energie $W$ des Dipols und vergleiche sie mit $k_B T$ bei $300\,\mathrm{K}$.</li>
               <li>Wie groß ist die Kraft auf das Molekül, und wohin zeigt sie?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Feldstärke <span class="eingabe"><input data-wert="5.7595" data-einheit="· 10⁹ V/m"> <span class="einheit">· 10⁹ V/m</span></span></label>
+              <label>Energie <span class="eingabe"><input data-wert="-0.2229" data-einheit="eV"> <span class="einheit">eV</span></span></label>
+              <label>$|W|/k_BT$ <span class="eingabe"><input data-wert="8.6191" data-toleranz="0.03"> <span class="einheit"></span></span></label>
+              <label>Kraft <span class="eingabe"><input data-wert="1.4284" data-einheit="· 10⁻¹⁰ N"> <span class="einheit">· 10⁻¹⁰ N</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Das Feld des Ions ist das einer Punktladung. Die Energie eines Dipols im Feld ist $-\vec{p}\cdot\vec{E}$; überleg, ob Dipol und Feld hier parallel oder antiparallel stehen. Für die Kraft brauchst du, wie sich das Feld mit dem Abstand ändert: Bei radialer Ausrichtung ist ihr Betrag $p\,|\mathrm{d}E/\mathrm{d}r|$.</p>
@@ -907,6 +995,11 @@
               <li>Rechne für $Q = 1{,}0\,\mathrm{nC}$, $a = 5{,}0\,\mathrm{cm}$, $z = 20\,\mathrm{cm}$
                 exakt, nur mit dem Monopol und mit Monopol plus Quadrupol.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>exakt <span class="eingabe"><input data-wert="43.598" data-einheit="V" data-toleranz="0.005"> <span class="einheit">V</span></span></label>
+              <label>nur Monopol <span class="eingabe"><input data-wert="44.94" data-einheit="V" data-toleranz="0.005"> <span class="einheit">V</span></span></label>
+              <label>mit Quadrupol <span class="eingabe"><input data-wert="43.536" data-einheit="V" data-toleranz="0.005"> <span class="einheit">V</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Nutze die Symmetrie des Rings: Zu jedem Punkt gibt es einen gegenüberliegenden, das legt das Dipolmoment fest. Für den Quadrupoltensor setzt du ein, dass auf dem Ring $z' = 0$ und $r' = a$ gilt und die Mittelwerte von $x'^2$ und $y'^2$ gleich sind. Zum Vergleich entwickelst du $1/\sqrt{z^2 + a^2}$ für kleines $a/z$.</p>
@@ -947,6 +1040,9 @@
                 enthält den Abplattungsterm $J_2 = -Q_{zz}/(2Ma^2)$, gemessen
                 $J_2 = 1{,}08 \cdot 10^{-3}$. Berechne $J_2$ für eine homogene Erde.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$J_2$ <span class="eingabe"><input data-wert="1.3336" data-einheit="· 10⁻³"> <span class="einheit">· 10⁻³</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) schreibst du das Moment als Produkt aus einem Radialintegral und einem Winkelintegral über $Y_{lm}^{*}$. Das Winkelintegral lässt sich mit der konstanten Funktion $Y_{00}$ und der Orthonormalität der Kugelflächenfunktionen auswerten. Für (b) setzt du die angegebenen Mittelwerte in $Q_{zz} = Q\,(3\langle z'^2\rangle - \langle r'^2\rangle)$ ein.</p>

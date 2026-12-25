@@ -54,9 +54,9 @@
       var g = s("g", null, F.svg);
 
       /* Abtasten: gleichmäßig plus dichter an den Sprüngen */
-      var n = 900, xs = [];
+      var n = 4 * K * Math.ceil(225 / K), xs = [];   /* trifft alle Extremstellen jπ/(2K) */
       for (var i = 0; i <= n; i++) xs.push(xa + (xb - xa) * i / n);
-      var feine = [1e-4, 1e-3, 3e-3, 0.01];
+      var feine = [1e-6, 1e-4, 1e-3, 3e-3, 0.01, 0.3];
       feine.forEach(function (d) { xs.push(d, -d, PI - d, -PI + d); });
       xs.sort(function (a, b) { return a - b; });
       var sN = xs.map(function (x) { return S(K, x); });
@@ -78,12 +78,12 @@
       s("line", { "class": "achse", x1: X(0), y1: U + 4, x2: X(0), y2: O }, g);
       [[-PI, "−π"], [-PI / 2, "−π/2"], [PI / 2, "π/2"], [PI, "π"]].forEach(function (t) {
         s("line", { "class": "achse", x1: X(t[0]), y1: Y(0) - 3, x2: X(t[0]), y2: Y(0) + 3 }, g);
-        txt(g, X(t[0]) + (t[0] === PI ? -2 : t[0] === -PI ? 2 : 0), Y(0) + 15, t[1], "klein",
+        txt(g, X(t[0]) + (t[0] === PI ? -2 : t[0] === -PI ? 2 : 0), Y(0) + (t[0] === -PI ? -7 : 15), t[1], "klein",
           t[0] === PI ? "end" : t[0] === -PI ? "start" : "middle");
       });
       [1, -1].forEach(function (v) {
         s("line", { "class": "achse", x1: X(0) - 3, y1: Y(v), x2: X(0) + 3, y2: Y(v) }, g);
-        txt(g, X(0) - 6, Y(v) + 4, v > 0 ? "1" : "−1", "klein", "end");
+        txt(g, X(0) + (v > 0 ? -6 : 6), Y(v) + 4, v > 0 ? "1" : "−1", "klein", v > 0 ? "end" : "start");
       });
 
       /* Rechteck (blau, mit senkrechten Sprüngen gezeichnet) und Teilsumme (rot) */

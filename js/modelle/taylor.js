@@ -160,10 +160,11 @@
       var st;
       if (n === 0) st = "Grad 0: nur der Funktionswert bei x₀, eine waagerechte Gerade. ";
       else if (n === 1) st = "Grad 1: die Tangente bei x₀. ";
+      else if (z.wahl === 0 && x0 === 0 && n % 2 === 0) st = "Grad " + n + ": dasselbe Polynom wie bei Grad " + (n - 1) + ", denn beim Sinus fallen um x₀ = 0 alle geraden Potenzen weg. ";
       else if (n === 2) st = "Grad 2: die Parabel, die zusätzlich die Krümmung bei x₀ trifft. ";
       else st = "Grad " + n + ": Wert und die ersten " + n + " Ableitungen bei x₀ stimmen überein. ";
       if (z.wahl <= 1) {
-        st += "Die Taylorreihe konvergiert überall: Mit jeder Ordnung wächst der getönte Bereich, und nach genug Termen reicht er über das ganze Bild.";
+        st += "Die Taylorreihe konvergiert überall: Mit wachsender Ordnung wird der getönte Bereich immer größer, und bei Ordnung 20 reicht er fast über das ganze Bild.";
       } else if (z.wahl === 2) {
         st += "Konvergenzradius 1 + x₀ = " + zahl(r, 1) + ": Links endet die Funktion bei x = −1, und rechts von x = " +
           zahl(x0 + r, 1) + " laufen die Polynome bei hoher Ordnung immer heftiger davon.";

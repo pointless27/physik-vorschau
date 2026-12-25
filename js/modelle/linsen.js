@@ -20,7 +20,7 @@
   /* =======================================================================
      MODELL: LINSENBILD  (optik/linsen)
      Dünne Linse (Brennweite f = +10 cm oder −10 cm), Gegenstand der Höhe
-     G = 5 cm im Abstand a links der Linse. Vorzeichen wie auf der Seite:
+     G = 6 cm im Abstand a links der Linse. Vorzeichen wie auf der Seite:
      Licht von links, b > 0 = reelles Bild rechts, b < 0 = virtuell links,
      Höhen nach oben positiv.
        Abbildungsgleichung  1/a + 1/b = 1/f   →  b = a f / (a − f)
@@ -30,7 +30,7 @@
        2 Mittelpunktstrahl: an der Linse Höhe 0,           danach Steigung −G/a
        3 Brennpunktstrahl:  an der Linse Höhe −G f/(a − f), danach parallel
      Alle drei gehen (bzw. ihre Verlängerungen gehen) durch (b, B).
-     Gleicher Maßstab in x und y; Bildausschnitt −55 cm … +65 cm.
+     Gleicher Maßstab in x und y; Bildausschnitt −45 cm … +55 cm.
      ======================================================================= */
   function linsenbild(fig) {
     var LINSEN = [

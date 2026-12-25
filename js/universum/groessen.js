@@ -64,8 +64,14 @@
   var MARS = plus(SONNE, bahn(1.524 * AE, MARS_WINKEL));
   var LICHTTAG = 2.998e8 * 86400;                       // 173 AE – Voyager 1 Ende 2026
   var VOYAGER = plus(SONNE, mal(einheitV(plus(bahn(1, 2.6), mal(N_EKL, 0.7))), LICHTTAG));
+  var D_GAL = einheitV([-0.8, 0, -0.6]);                // Richtung zum Zentrum der Milchstraße
   var PROXIMA = plus(SONNE, mal(himmelsRichtung(14.495, -62.68), 4.24 * LJ));
-  var D_GAL = einheitV([-0.8, 0, -0.6]);
+  var C_LICHT = 2.998e8;
+  var HOEHE = plus(MENSCH, [0, 2.1e5, 0]);              // Blickpunkt der Station „Rand des Weltraums“
+  /* Orion liegt von der Sonne aus fast genau gegenüber dem Zentrum der
+     Milchstraße; die Station „Sterne am Nachthimmel“ schaut dorthin */
+  var D_ORION = himmelsRichtung(5.6, -1.2);
+  var ORION_MITTE = plus(SONNE, mal(D_ORION, 1000 * LJ));
   var GALAXIS = plus(SONNE, mal(D_GAL, 2.46e20));       // 26 000 Lj zum Zentrum
   var D_AND = einheitV([0.55, 0.35, 0.76]);
   var ANDROMEDA = plus(GALAXIS, mal(D_AND, 2.37e22));   // 2,5 Mio. Lj
@@ -90,60 +96,75 @@
   var STATIONEN = [
     { id: "proton", titel: "Proton", reich: "Mikrokosmos", z: -14.55, fokus: O, neigung: 18,
       groesse: 1.7e-15, groesseText: "Durchmesser ≈ 1,7 Femtometer",
-      text: "Ganz unten auf der Leiter: ein Proton, der Kern des Wasserstoffatoms. Es besteht aus drei Quarks – zwei up-Quarks und einem down-Quark –, die von der starken Kernkraft zusammengehalten werden. Die Kugeln sind nur ein Bild: Quarks sind, soweit wir wissen, punktförmig.",
-      fakt: "Die drei Quarks bringen nur rund 1 % der Protonmasse mit. Der Rest steckt in der Bewegungs- und Feldenergie im Inneren – E = mc² in Aktion." },
+      text: "Ganz unten auf der Leiter: ein Proton, der Kern des Wasserstoffatoms. Es besteht aus drei Quarks (zwei up-Quarks und einem down-Quark), die von der starken Kernkraft zusammengehalten werden. Die Kugeln sind nur ein Bild: Quarks sind, soweit wir wissen, punktförmig.",
+      fakt: "Die drei Quarks bringen nur rund 1 % der Protonmasse mit. Der Rest steckt in der Bewegungs- und Feldenergie im Inneren: E = mc² in Aktion." },
     { id: "atom", titel: "Wasserstoffatom", reich: "Mikrokosmos", z: -9.55, fokus: O, neigung: 20,
       groesse: 1.06e-10, groesseText: "Durchmesser ≈ 0,1 Nanometer",
-      text: "Das Proton ist jetzt ein winziger Punkt in der Mitte einer Wolke. Sie zeigt, wo man das Elektron antreffen kann – einen festen Ort hat es nicht. Das Atom ist rund 60 000-mal so breit wie sein Kern.",
-      fakt: "Wäre der Atomkern so groß wie ein Fußball, wäre das Atom fast 14 km breit – und dazwischen nichts als leerer Raum." },
+      text: "Das Proton ist jetzt ein winziger Punkt in der Mitte einer Wolke. Sie zeigt, wo man das Elektron antreffen kann, einen festen Ort hat es nicht. Das Atom ist rund 60 000-mal so breit wie sein Kern.",
+      fakt: "Wäre der Atomkern so groß wie ein Fußball, wäre das Atom fast 14 km breit, und dazwischen wäre nichts als leerer Raum." },
     { id: "dna", titel: "DNA-Doppelhelix", reich: "Mikrokosmos", z: -8.05, fokus: O, neigung: 12,
       groesse: 2e-9, groesseText: "Breite ≈ 2 Nanometer",
-      text: "Atome bilden Moleküle. In der DNA steht der Bauplan deines Körpers: zwei Stränge, zur Doppelhelix verdreht und durch Basenpaare verbunden. Unser Wasserstoffatom ist Teil einer Wasserstoffbrücke zwischen zwei Basen – solche Brücken halten die Stränge zusammen.",
-      fakt: "Die DNA einer einzigen Zelle wäre ausgerollt rund 2 Meter lang – und passt doch in einen Zellkern von wenigen Mikrometern." },
+      text: "Atome bilden Moleküle. In der DNA steht der Bauplan deines Körpers: zwei Stränge, zur Doppelhelix verdreht und durch Basenpaare verbunden. Unser Wasserstoffatom ist Teil einer Wasserstoffbrücke zwischen zwei Basen. Solche Brücken halten die Stränge zusammen.",
+      fakt: "Die DNA einer einzigen Zelle wäre ausgerollt rund 2 Meter lang und passt doch in einen Zellkern von wenigen Mikrometern." },
     { id: "virus", titel: "Virus", reich: "Mikrokosmos", z: -6.75, fokus: VIRUS, neigung: 18,
       groesse: 1e-7, groesseText: "Durchmesser ≈ 100 Nanometer",
       text: "Zum Vergleich schwebt hier ein Coronavirus mit seinen Stacheln. Viren sind so klein, dass ein Lichtmikroskop sie nicht mehr scharf zeigt: Seine Auflösungsgrenze liegt bei etwa 200 nm, rund der halben Wellenlänge des sichtbaren Lichts.",
-      fakt: "Ein Virus ist rund 50-mal so breit wie die DNA-Doppelhelix – und etwa 200-mal kleiner als eine menschliche Zelle." },
+      fakt: "Ein Virus ist rund 50-mal so breit wie die DNA-Doppelhelix und etwa 200-mal kleiner als eine menschliche Zelle." },
     { id: "zelle", titel: "Menschliche Zelle", reich: "Unsere Welt", z: -4.35, fokus: ZELLE, neigung: 24,
       groesse: 2e-5, groesseText: "Durchmesser ≈ 20 Mikrometer",
       text: "Die DNA liegt im Zellkern, der Kommandozentrale der Zelle. Drumherum schwimmen Mitochondrien, die Kraftwerke der Zelle, alles umhüllt von der Zellmembran. Diese Zelle sitzt in der Haut deiner Fingerspitze.",
       fakt: "Dein Körper besteht aus rund 30 Billionen Zellen. Eine Zelle ist etwa 10 000-mal so breit wie die DNA-Doppelhelix." },
     { id: "sandkorn", titel: "Sandkorn", reich: "Unsere Welt", z: -2.85, fokus: SAND, neigung: 30,
       groesse: 5e-4, groesseText: "Durchmesser ≈ 0,5 Millimeter",
-      text: "Ein Sandkorn auf deiner Haut – darunter liegen Hunderte Hautzellen. Sandkörner sind zwischen 0,06 und 2 mm groß. Das bloße Auge erkennt Dinge ab etwa 0,1 mm: ein Sandkorn siehst du gerade noch, eine Zelle nicht mehr.",
+      text: "Ein Sandkorn auf deiner Haut, darunter liegen Hunderte Hautzellen. Sandkörner sind zwischen 0,06 und 2 mm groß. Das bloße Auge erkennt Dinge ab etwa 0,1 mm: ein Sandkorn siehst du gerade noch, eine Zelle nicht mehr.",
       fakt: "Ein Sandkorn dieser Größe ist rund 25 Hautzellen breit." },
     { id: "mensch", titel: "Du", reich: "Unsere Welt", z: 0.55, fokus: MENSCH_MITTE, neigung: 9,
       groesse: 1.75, groesseText: "Größe ≈ 1,75 Meter",
-      text: "Das bist du – ungefähr in der Mitte der Leiter. Bis zum Proton sind es rund 15 Zehnerpotenzen nach unten, bis zum Rand des beobachtbaren Universums knapp 27 nach oben. Zoom heraus und schau zu, wie aus der Wiese unter dir eine Landschaft und schließlich ein Planet wird.",
-      fakt: "Ein Mensch besteht aus etwa 7 · 10²⁷ Atomen – mehr als es Sterne im beobachtbaren Universum gibt." },
+      text: "Das bist du, ungefähr in der Mitte der Leiter. Bis zum Proton sind es rund 15 Zehnerpotenzen nach unten, bis zum Rand des beobachtbaren Universums knapp 27 nach oben. Zoom heraus und schau zu, wie aus der Wiese unter dir eine Landschaft und schließlich ein Planet wird.",
+      fakt: "Ein Mensch besteht aus etwa 7 · 10²⁷ Atomen. Das sind mehr, als es Sterne im beobachtbaren Universum gibt." },
+    { id: "weltraum", titel: "Rand des Weltraums", reich: "Unsere Welt", z: 5.9, fokus: HOEHE, neigung: 5,
+      groesse: 1e5, groesseText: "Höhe = 100 km",
+      text: "Senkrecht über dir: die Höhenleiter. Verkehrsflugzeuge fliegen in 11 km Höhe, kaum höher als der Mount Everest. Bei 100 km liegt die Kármán-Linie, ab der man vom Weltraum spricht. Die Raumstation ISS kreist in 400 km Höhe. Die blaue Schicht am Horizont ist die Lufthülle.",
+      fakt: "Der Weltraum ist näher als die nächste Großstadt: Könnte dein Auto senkrecht nach oben fahren, wärst du mit 100 km/h in einer Stunde dort." },
     { id: "erde", titel: "Erde", reich: "Sonnensystem", z: 7.5, fokus: ERDE, neigung: 18,
       groesse: 1.2742e7, groesseText: "Durchmesser = 12 742 km",
-      text: "Von weit oben werden aus Feldern und Wäldern Kontinente, und der Horizont krümmt sich zur Kugel. Die Luftschicht, in der alles Wetter passiert, ist nur gut 10 km dick – im Vergleich zur Erde dünner als die Schale eines Apfels.",
-      fakt: "Die Internationale Raumstation fliegt nur rund 400 km hoch – gerade einmal 3 % des Erddurchmessers über dem Boden.",
+      text: "Von weit oben werden aus Feldern und Wäldern Kontinente, und der Horizont krümmt sich zur Kugel. Die Luftschicht, in der alles Wetter passiert, ist nur gut 10 km dick, im Vergleich zur Erde dünner als die Schale eines Apfels.",
+      fakt: "Die Internationale Raumstation fliegt nur rund 400 km hoch, gerade einmal 3 % des Erddurchmessers über dem Boden.",
       link: { id: "gravitation", text: "Gravitation" } },
     { id: "mond", titel: "Mond", reich: "Sonnensystem", z: 8.75, fokus: mische(ERDE, MOND, 0.5), neigung: 55,
       groesse: 3.844e8, groesseText: "Abstand ≈ 384 400 km",
-      text: "Der Mond ist im Mittel 384 400 km entfernt – rund 30 Erddurchmesser. Er hat etwa ein Viertel des Erddurchmessers. Im richtigen Maßstab liegen die beiden viel weiter auseinander, als die meisten Bilder es zeigen.",
-      fakt: "Licht braucht knapp 1,3 Sekunden bis zum Mond – die Apollo-Astronauten waren etwa drei Tage unterwegs.",
+      text: "Der Mond ist im Mittel 384 400 km entfernt, das sind rund 30 Erddurchmesser. Er hat etwa ein Viertel des Erddurchmessers. Im richtigen Maßstab liegen die beiden viel weiter auseinander, als die meisten Bilder es zeigen.",
+      fakt: "Licht braucht knapp 1,3 Sekunden bis zum Mond, die Apollo-Astronauten waren etwa drei Tage unterwegs.",
       link: { id: "gravitation", text: "Gravitation" } },
+    { id: "sonne", titel: "Sonne", reich: "Sonnensystem", z: 9.62, fokus: SONNE, neigung: 12,
+      groesse: 2 * R_SONNE, groesseText: "Durchmesser ≈ 1,39 Mio. km",
+      text: "Unser Stern: eine Kugel aus heißem Gas, in deren Kern Wasserstoff zu Helium verschmilzt. Die Sonne ist 109-mal so breit wie die Erde und enthält 99,86 % der Masse des ganzen Sonnensystems. Rechts daneben schweben Erde und Jupiter im gleichen Maßstab. Der Lichtpunkt, der sich von der Sonne löst, ist Sonnenlicht in Echtzeit auf dem Weg zur Erde.",
+      fakt: "In die Sonne würden rund 1,3 Millionen Erden passen. Ihr Licht braucht 8 Minuten und 19 Sekunden bis zu dir: Du siehst die Sonne immer so, wie sie vor gut 8 Minuten war.",
+      link: { id: "sonne", text: "Die Sonne" } },
     { id: "mars", titel: "Mars", reich: "Sonnensystem", z: 11.72, fokus: SONNE, neigung: 55,
       groesse: 2.25e11, groesseText: "Abstand ≈ 225 Mio. km (im Mittel)",
-      text: "Mars ist im Mittel rund 225 Millionen km von der Erde entfernt – je nachdem, wo die beiden auf ihren Bahnen stehen, zwischen etwa 55 und 400 Millionen km. Hier taucht auch die Sonne auf: 109-mal so breit wie die Erde und 150 Millionen km entfernt (1 Astronomische Einheit, AE).",
+      text: "Mars ist im Mittel rund 225 Millionen km von der Erde entfernt, je nachdem, wo die beiden auf ihren Bahnen stehen, zwischen etwa 55 und 400 Millionen km. Hier taucht auch die Sonne auf: 109-mal so breit wie die Erde und 150 Millionen km entfernt (1 Astronomische Einheit, AE).",
       fakt: "Ein Funksignal zum Mars ist je nach Stellung der Planeten 3 bis 22 Minuten unterwegs.",
       link: { id: "kepler", text: "Keplersche Gesetze" } },
     { id: "voyager", titel: "Voyager 1", reich: "Sonnensystem", z: 13.5, fokus: mische(SONNE, VOYAGER, 0.5), neigung: 30,
       groesse: LICHTTAG, groesseText: "Abstand ≈ 173 AE (1 Lichttag)",
-      text: "Die Raumsonde Voyager 1 ist das am weitesten entfernte Objekt, das Menschen je gebaut haben. 1977 gestartet, fliegt sie mit rund 17 km/s aus dem Sonnensystem hinaus. 2012 hat sie die Heliopause durchquert – die Grenze, an der der Sonnenwind endet.",
-      fakt: "Ende 2026 ist Voyager 1 einen Lichttag von uns entfernt: Ein Funkbefehl ist 24 Stunden unterwegs – und die Antwort noch einmal 24." },
+      text: "Die Raumsonde Voyager 1 ist das am weitesten entfernte Objekt, das Menschen je gebaut haben. 1977 gestartet, fliegt sie mit rund 17 km/s aus dem Sonnensystem hinaus. 2012 hat sie die Heliopause durchquert, die Grenze, an der der Sonnenwind endet.",
+      fakt: "Ende 2026 ist Voyager 1 einen Lichttag von uns entfernt: Ein Funkbefehl ist 24 Stunden unterwegs, und die Antwort noch einmal 24." },
     { id: "proxima", titel: "Proxima Centauri", reich: "Milchstraße", z: 16.72, fokus: mische(SONNE, PROXIMA, 0.5), neigung: 20,
       groesse: 4.24 * LJ, groesseText: "Abstand = 4,24 Lichtjahre",
-      text: "Proxima Centauri ist der Stern, der der Sonne am nächsten liegt: 4,24 Lichtjahre oder rund 40 Billionen km. Ein kleiner roter Zwerg, der zum Alpha-Centauri-System gehört. Um die Sonne liegt die Oortsche Wolke, eine riesige Hülle aus eisigen Brocken – die Heimat vieler Kometen.",
+      text: "Proxima Centauri ist der Stern, der der Sonne am nächsten liegt: 4,24 Lichtjahre oder rund 40 Billionen km. Ein kleiner roter Zwerg, der zum Alpha-Centauri-System gehört. Um die Sonne liegt die Oortsche Wolke, eine riesige Hülle aus eisigen Brocken, die Heimat vieler Kometen.",
       fakt: "Wäre die Sonne ein Sandkorn von 0,5 mm, läge Proxima Centauri rund 14 km entfernt. Voyager 1 bräuchte für die Strecke etwa 75 000 Jahre.",
       link: { id: "sternentwicklung", text: "Sternentwicklung" } },
+    { id: "nachthimmel", titel: "Die Sterne am Nachthimmel", reich: "Milchstraße", z: 19.36, fokus: ORION_MITTE, neigung: 14,
+      gier: Math.atan2(-D_ORION[0], -D_ORION[2]) + 1.57,   // Blick von der Seite: Orion ist in der Tiefe lang gezogen
+      groesse: 2000 * LJ, groesseText: "Umkreis ≈ 1 000 Lichtjahre",
+      text: "Fast alle Sterne, die du mit bloßem Auge siehst, liegen in dieser kleinen Blase um die Sonne, die meisten näher als 1 000 Lichtjahre. Sternbilder sind dabei reiner Zufall der Blickrichtung: Die sieben hellen Sterne des Orion sind zwischen rund 250 und 2 000 Lichtjahre entfernt. Im Kästchen siehst du Orion, wie er am Himmel steht. Im Raum ist er eine lang gezogene Zickzacklinie. Dreh das Bild und schau ihn dir von allen Seiten an.",
+      fakt: "Beim Großen Wagen ist es anders: Fünf seiner sieben Sterne gehören wirklich zusammen. Sie sind gemeinsam entstanden und ziehen rund 80 Lichtjahre von uns nebeneinander durch die Milchstraße.",
+      link: { id: "entfernungen", text: "Die kosmische Entfernungsleiter" } },
     { id: "milchstrasse", titel: "Milchstraße", reich: "Milchstraße", z: 21.12, fokus: GALAXIS, neigung: 50,
       groesse: 1e5 * LJ, groesseText: "Durchmesser: über 100 000 Lichtjahre",
-      text: "Unsere Galaxie: eine flache Scheibe aus 100 bis 400 Milliarden Sternen mit Spiralarmen und einem Balken in der Mitte. Die Sonne liegt etwa 26 000 Lichtjahre vom Zentrum entfernt. Dort sitzt ein Schwarzes Loch mit rund 4 Millionen Sonnenmassen.",
-      fakt: "Für einen Umlauf um das Zentrum braucht die Sonne rund 230 Millionen Jahre – seit es Dinosaurier gibt, ungefähr einmal.",
+      text: "Unsere Galaxie: eine flache Scheibe aus 100 bis 400 Milliarden Sternen mit Spiralarmen und einem Balken in der Mitte. Die Sonne liegt etwa 26 000 Lichtjahre vom Zentrum entfernt. Dort sitzt ein Schwarzes Loch mit rund 4 Millionen Sonnenmassen. Der kleine Kreis um „Du bist hier“ umfasst fast alle Sterne, die du nachts mit bloßem Auge siehst.",
+      fakt: "Für einen Umlauf um das Zentrum braucht die Sonne rund 230 Millionen Jahre. Seit es Dinosaurier gibt, hat sie das ungefähr einmal geschafft.",
       link: { id: "sternleichen", text: "Sternleichen und Schwarze Löcher" } },
     { id: "lokale-gruppe", titel: "Lokale Gruppe", reich: "Kosmos", z: 22.5, fokus: LOKAL, neigung: 42,
       groesse: 1e7 * LJ, groesseText: "Durchmesser ≈ 10 Mio. Lichtjahre",
@@ -152,20 +173,20 @@
     { id: "virgo", titel: "Virgo-Superhaufen", reich: "Kosmos", z: 24.15, fokus: VIRGO, neigung: 30,
       groesse: 1.1e8 * LJ, groesseText: "Durchmesser ≈ 110 Mio. Lichtjahre",
       text: "Die Lokale Gruppe ist nur ein kleines Grüppchen am Rand eines viel größeren Verbunds: des Virgo-Superhaufens mit über 100 Galaxiengruppen und -haufen. In seiner Mitte liegt der Virgo-Haufen mit weit über 1 000 Galaxien, rund 54 Millionen Lichtjahre entfernt. Jeder Punkt ist hier eine ganze Galaxie (stark vergrößert).",
-      fakt: "Licht vom Virgo-Haufen ist 54 Millionen Jahre zu uns unterwegs – es startete gut 10 Millionen Jahre nach dem Aussterben der Dinosaurier." },
+      fakt: "Licht vom Virgo-Haufen ist 54 Millionen Jahre zu uns unterwegs. Es startete gut 10 Millionen Jahre nach dem Aussterben der Dinosaurier." },
     { id: "laniakea", titel: "Laniakea-Superhaufen", reich: "Kosmos", z: 25.0, fokus: NETZ_MITTE, neigung: 24,
       groesse: 5.2e8 * LJ, groesseText: "Durchmesser ≈ 520 Mio. Lichtjahre",
-      text: "Galaxien sammeln sich in Haufen, die durch lange Fäden verbunden sind; dazwischen liegen riesige, fast leere Blasen. Der Virgo-Superhaufen ist Teil von Laniakea. Seine Grenze ist durch die Bewegung der Galaxien festgelegt: Innerhalb von Laniakea strömen alle auf den „Großen Attraktor“ zu – die wandernden Lichtpunkte zeigen diese Strömung, stark beschleunigt. Die Fäden sind ein Modell, keine Karte.",
+      text: "Galaxien sammeln sich in Haufen, die durch lange Fäden verbunden sind; dazwischen liegen riesige, fast leere Blasen. Der Virgo-Superhaufen ist Teil von Laniakea. Seine Grenze ist durch die Bewegung der Galaxien festgelegt: Innerhalb von Laniakea strömen alle auf den „Großen Attraktor“ zu. Die wandernden Lichtpunkte zeigen diese Strömung, stark beschleunigt. Die Fäden sind ein Modell, keine Karte.",
       fakt: "„Laniakea“ ist Hawaiianisch und bedeutet „unermesslicher Himmel“." },
     { id: "universum", titel: "Beobachtbares Universum", reich: "Kosmos", z: 27.25, fokus: ERDE, neigung: 18,
       groesse: 2 * R_UNIVERSUM, groesseText: "Durchmesser ≈ 93 Mrd. Lichtjahre",
       text: "Weiter können wir nicht sehen: Licht von noch weiter weg hatte seit dem Urknall vor 13,8 Milliarden Jahren nicht genug Zeit, uns zu erreichen. Weil sich das Universum seitdem ausgedehnt hat, liegt dieser Rand heute rund 46 Milliarden Lichtjahre entfernt. Die leuchtende Hülle steht für die kosmische Hintergrundstrahlung, das älteste Licht, das wir sehen.",
-      fakt: "Das beobachtbare Universum ist eine Kugel mit dir im Mittelpunkt – für jeden Beobachter eine andere. Dahinter geht es vermutlich weiter." }
+      fakt: "Das beobachtbare Universum ist eine Kugel mit dir im Mittelpunkt, für jeden Beobachter eine andere. Dahinter geht es vermutlich weiter." }
   ];
 
   /* Zusätzliche Blickwinkel zwischen den Stationen: beim Herauszoomen vom
      Menschen schaut die Kamera schräg auf die Landschaft (wie beim Steigflug) */
-  var BLICKE = [{ z: 3.6, neigung: 22 }, { z: 5.6, neigung: 30 }];
+  var BLICKE = [{ z: 3.6, neigung: 22 }, { z: 6.6, neigung: 24 }];
 
   /* Vergleiche für die Bildbreite: [Name, Größe als Text, Meter] */
   var VERGLEICHE = [
@@ -217,9 +238,41 @@
     ["61 Cygni", 21.12, 38.75, 11.40, "stern-k"], ["Tau Ceti", 1.73, -15.94, 11.91, "stern-g"],
     ["Epsilon Indi", 22.05, -56.79, 11.87, "stern-k"]
   ];
+  
+  var HELLE = [
+    ["Wega", 18.62, 38.78, 25, "stern-a"], ["Arktur", 14.26, 19.18, 37, "stern-k"],
+    ["Capella", 5.28, 46.00, 43, "stern-g"], ["Aldebaran", 4.60, 16.51, 65, "stern-k"],
+    ["Regulus", 10.14, 11.97, 79, "stern-a"], ["Spica", 13.42, -11.16, 250, "stern-a"],
+    ["Canopus", 6.40, -52.70, 310, "stern-f"], ["Polarstern", 2.53, 89.26, 430, "stern-f"],
+    ["Plejaden", 3.79, 24.12, 444, "stern-a"], ["Antares", 16.49, -26.43, 550, "stern-m"],
+    ["Orionnebel", 5.59, -5.39, 1344, "galaxie-hii"]
+  ];
+  var ORION = [   // Reihenfolge: Schultern, Gürtel, Füße
+    ["Beteigeuze", 5.92, 7.41, 550, "stern-m"], ["Bellatrix", 5.42, 6.35, 250, "stern-a"],
+    ["Alnitak", 5.68, -1.94, 1200, "stern-a"], ["Alnilam", 5.60, -1.20, 2000, "stern-a"], ["Mintaka", 5.53, -0.30, 1200, "stern-a"],
+    ["Saiph", 5.80, -9.67, 650, "stern-a"], ["Rigel", 5.24, -8.20, 860, "stern-a"]
+  ];
+  var ORION_LINIEN = [[0, 1], [0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6], [5, 6]];
+  var WAGEN = [   // Kasten (Dubhe, Merak, Phecda, Megrez), dann die Deichsel
+    ["Dubhe", 11.06, 61.75, 124, "stern-k"], ["Merak", 11.03, 56.38, 79, "stern-a"],
+    ["Phecda", 11.90, 53.69, 83, "stern-a"], ["Megrez", 12.26, 57.03, 81, "stern-a"],
+    ["Alioth", 12.90, 55.96, 83, "stern-a"], ["Mizar", 13.40, 54.93, 83, "stern-a"], ["Alkaid", 13.79, 49.31, 104, "stern-a"]
+  ];
+  var WAGEN_LINIEN = [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [4, 5], [5, 6]];
+  function sternOrt(s) { return mal(himmelsRichtung(s[1], s[2]), s[3]); }   // in Lichtjahren, Sonne = Ursprung
+
+  /* Richtung am Himmel → Richtung im Modell. Erst von Rektaszension und
+     Deklination in galaktische Koordinaten (feste Drehmatrix, J2000), dann
+     so ins Modell gelegt, dass die Scheibe der Milchstraße waagerecht liegt
+     und ihr Zentrum in Richtung D_GAL. So stimmen die Sternrichtungen auch
+     relativ zur Milchstraße. */
   function himmelsRichtung(ra, dek) {
     var a = ra / 24 * 2 * Math.PI, d = dek * Math.PI / 180;
-    return [Math.cos(d) * Math.cos(a), Math.sin(d), -Math.cos(d) * Math.sin(a)];
+    var e = [Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d)];
+    var gx = -0.0548755604 * e[0] - 0.8734370902 * e[1] - 0.4838350155 * e[2];   // zum Zentrum
+    var gy = 0.4941094279 * e[0] - 0.4448296300 * e[1] + 0.7469822445 * e[2];    // in Drehrichtung
+    var gz = -0.8676661490 * e[0] - 0.1980763734 * e[1] + 0.4559837762 * e[2];   // zum galaktischen Nordpol
+    return [gx * D_GAL[0] + gy * D_GAL[2], gz, gx * D_GAL[2] - gy * D_GAL[0]];
   }
 
   /* ---------------------------------------------------------------------
@@ -1052,6 +1105,136 @@
     };
   }
 
+  /* ---------- Höhenleiter über dem Menschen: Everest, Flugzeug, Weltraum, ISS ---------- */
+  var HOEHEN = [8.849, 11, 41, 100, 400];   // km über dem Boden
+  function bauHoehenleiter() {   // Einheit: Kilometer, Ursprung = Füße des Menschen
+    var g = new THREE.Group();
+    var geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 400, 0)]);
+    var l = new THREE.Line(geo, new THREE.LineDashedMaterial({ color: F("kupfer"), dashSize: 4, gapSize: 3, transparent: true, opacity: 0.85, depthWrite: false, depthTest: false }));
+    l.computeLineDistances(); l.frustumCulled = false; l.renderOrder = 5;
+    g.add(l);
+    var p = U.punkteWolke(HOEHEN.length * 2, { fest: true });
+    HOEHEN.forEach(function (h) {
+      p.userData.setze(0, h, 0, F("kupfer"), h === 100 ? 9 : 7, 0);
+      p.userData.setze(0, h, 0, new THREE.Color(1, 1, 1), 3, 0);
+    });
+    p.userData.fertig();
+    p.material.depthTest = false; p.renderOrder = 6;
+    g.add(p);
+    return g;
+  }
+
+  /* ---------- Erde und Jupiter neben der Sonne, im gleichen Maßstab ---------- */
+  var VGL_JUPITER = mal(E2, 1.55);   // Ort in Sonnenradien; jedesBild legt ihn rechts neben die Sonne
+  function bauSonnenVergleich() {   // Einheit: Sonnenradius, Mitte = Sonne
+    var g = new THREE.Group();
+    var erde = new THREE.Mesh(new THREE.SphereGeometry(R_ERDE / R_SONNE, 24, 16), standard(F("erde"), { leuchten: 0.55 }));
+    var jupiter = new THREE.Mesh(new THREE.SphereGeometry(6.9911e7 / R_SONNE, 48, 32), standard(F("jupiter"), { leuchten: 0.35, rau: 0.8 }));
+    g.add(erde, jupiter);
+    var rechts = new THREE.Vector3(), oben = new THREE.Vector3();
+    g.userData.jedesBild = function (ctx) {   // immer rechts von der Sonne, egal wie das Bild gedreht ist
+      rechts.setFromMatrixColumn(ctx.kamera.matrixWorld, 0);
+      jupiter.position.copy(rechts).multiplyScalar(1.55);
+      erde.position.copy(rechts).multiplyScalar(1.3);
+      oben.setFromMatrixColumn(ctx.kamera.matrixWorld, 1);   // Schild unter die beiden Kugeln
+      var sr = schmal ? 0.6 : 1.5, so = schmal ? 1.3 : 0.26;   // am Handy unter die Sonne, sonst läuft der Text aus dem Bild
+      VGL_JUPITER[0] = rechts.x * sr - oben.x * so; VGL_JUPITER[1] = rechts.y * sr - oben.y * so; VGL_JUPITER[2] = rechts.z * sr - oben.z * so;
+    };
+    return g;
+  }
+
+  /* ---------- Licht in Echtzeit: ein Leuchtpunkt, der mit c von a nach b läuft ----------
+     anteil(zeit) liefert, wie weit das Licht gerade ist (0 = Start, 1 = Ziel) */
+  function bauLicht(a, b, anteil) {
+    return function () {
+      var d = einheitV(plus(b, mal(a, -1)));
+      var g = new THREE.Group(), p = U.punkteWolke(2, { fest: true });
+      p.userData.setze(0, 0, 0, F("warp"), 11, 0);
+      p.userData.setze(0, 0, 0, new THREE.Color(1, 1, 1), 4.5, 0);
+      p.userData.fertig();
+      p.material.depthTest = false; p.renderOrder = 6;
+      g.add(p);
+      g.userData.jedesBild = function (ctx) {
+        var t = anteil(ctx.zeit);
+        p.position.set(d[0] * t, d[1] * t, d[2] * t);
+      };
+      return g;
+    };
+  }
+  var T_MOND = 3.844e8 / C_LICHT, T_SONNE = AE / C_LICHT;   // 1,28 s und 499 s
+  function lichtMond(zeit) { var u = (zeit / T_MOND) % 2; return u < 1 ? u : 2 - u; }   // hin und zurück
+  function lichtSonne(zeit) { return (zeit % T_SONNE) / T_SONNE; }
+
+  /* ---------- Die hellen Sterne des Nachthimmels mit Orion und Großem Wagen ---------- */
+  function bauNachthimmel() {   // Einheit: Lichtjahr, Mitte = Sonne
+    var g = new THREE.Group(), r = U.zufall(71), nFeld = anzahl(2600);
+    var alle = HELLE.concat(ORION, WAGEN);
+    var w = U.punkteWolke(nFeld + alle.length, { max: 15 });
+    alle.forEach(function (s) {
+      var o = sternOrt(s);
+      w.userData.setze(o[0], o[1], o[2], F(s[4]), s[3] < 130 ? 9 : 55, 0);
+    });
+    var klassen = ["stern-m", "stern-k", "stern-k", "stern-g", "stern-f", "stern-a", "stern-a"];
+    for (var i = 0; i < nFeld; i++) {   // gewürfelte Sterne der Scheibe, damit die Blase nicht leer wirkt
+      var rad = 40 + 3200 * Math.sqrt(r()), phi = r() * 2 * Math.PI;
+      w.userData.setze(rad * Math.cos(phi), U.gauss(r) * 260, rad * Math.sin(phi),
+        F(klassen[Math.floor(r() * klassen.length)]), 5 + 9 * r() * r(), r());
+    }
+    w.userData.fertig();
+    g.add(w);
+    function linien(sterne, paare, farbe, deckkraft) {
+      var pkt = [];
+      paare.forEach(function (pa) {
+        pkt.push(new THREE.Vector3().fromArray(sternOrt(sterne[pa[0]])), new THREE.Vector3().fromArray(sternOrt(sterne[pa[1]])));
+      });
+      var l = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pkt),
+        new THREE.LineBasicMaterial({ color: farbe, transparent: true, opacity: deckkraft, depthWrite: false }));
+      l.frustumCulled = false;
+      return l;
+    }
+    g.add(linien(ORION, ORION_LINIEN, F("blau"), 0.75), linien(WAGEN, WAGEN_LINIEN, F("blau"), 0.75));
+    /* Sichtlinien von der Sonne zu den Orion-Sternen: von hier aus sieht man die Figur */
+    var strahlen = [];
+    ORION.forEach(function (s) { strahlen.push(new THREE.Vector3(0, 0, 0), new THREE.Vector3().fromArray(sternOrt(s))); });
+    var sl = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(strahlen),
+      new THREE.LineBasicMaterial({ color: F("kupfer"), transparent: true, opacity: 0.22, depthWrite: false }));
+    sl.frustumCulled = false;
+    g.add(sl);
+    return g;
+  }
+  /* Kästchen „Orion am Himmel“: die sieben Sterne so, wie man sie von der
+     Erde aus sieht (Norden oben, Osten links), als kleine SVG-Zeichnung */
+  function orionKaestchen() {
+    var f = D_ORION, n = himmelsRichtung(0, 90);
+    var k = n[0] * f[0] + n[1] * f[1] + n[2] * f[2];
+    var oben = einheitV(plus(n, mal(f, -k))), rechts = kreuz(f, oben);
+    function skalar(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    var pkt = ORION.map(function (s) {
+      var d = himmelsRichtung(s[1], s[2]), t = skalar(d, f);
+      return [60 + skalar(d, rechts) / t * 300, 68 - skalar(d, oben) / t * 300];
+    });
+    var svg = '<svg viewBox="0 0 120 136" aria-hidden="true">';
+    ORION_LINIEN.forEach(function (pa) {
+      svg += '<line x1="' + pkt[pa[0]][0].toFixed(1) + '" y1="' + pkt[pa[0]][1].toFixed(1) + '" x2="' + pkt[pa[1]][0].toFixed(1) + '" y2="' + pkt[pa[1]][1].toFixed(1) + '"/>';
+    });
+    pkt.forEach(function (q, i) {
+      svg += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (i === 0 || i === 6 ? 3.2 : 2.3) + '"' + (i === 0 ? ' class="rot"' : "") + "/>";
+    });
+    var kasten = el("figure", "uni-sternbild");
+    kasten.innerHTML = svg + "</svg><figcaption>Orion am Himmel</figcaption>";
+    kasten.setAttribute("aria-hidden", "true");
+    return kasten;
+  }
+  /* Kreis um die Sonne in der Scheibe der Milchstraße (Radius 1 000 Lj) */
+  function bauSichtkreis() {   // Einheit: Lichtjahr
+    var pkt = [];
+    for (var i = 0; i < 128; i++) pkt.push(new THREE.Vector3(1000 * Math.cos(i / 128 * 2 * Math.PI), 0, 1000 * Math.sin(i / 128 * 2 * Math.PI)));
+    var l = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pkt),
+      new THREE.LineBasicMaterial({ color: F("kupfer"), transparent: true, opacity: 0.7, depthWrite: false }));
+    l.frustumCulled = false;
+    var g = new THREE.Group(); g.add(l); return g;
+  }
+
   /* ---------- Heliopause (Grenze des Sonnenwinds, ~120 AE, schematisch rund) ---------- */
   function bauHeliopause() {   // Einheit: AE
     var g = new THREE.Group();
@@ -1160,6 +1343,7 @@
     { id: "sand", pos: SAND, einheit: 0.25e-3, sicht: [-4.4, -3.7, -1.3, -0.7], bau: bauSand },
     { id: "mensch", pos: MENSCH, einheit: 1, sicht: [-0.95, -0.6, 2.4, 3.2], bau: bauMensch },
     { id: "erde", pos: MENSCH, einheit: 1, sicht: [-1.0, -0.4, 10.3, 11.0], bau: bauErde },
+    { id: "hoehenleiter", pos: MENSCH, einheit: 1000, sicht: [3.3, 3.9, 6.5, 7.0], bau: bauHoehenleiter },
     { id: "erdhuelle", pos: ERDE, einheit: R_ERDE, sicht: [4.8, 5.8, 10.3, 11.0], bau: bauErdhuelle },
     { id: "mond", pos: MOND, einheit: R_MOND, sicht: [6.8, 7.5, 10.3, 11.0], bau: bauMond },
     { id: "mondbahn", pos: ERDE, einheit: 3.844e8, sicht: [8.0, 8.6, 10.4, 11.2], bau: bauMondbahn },
@@ -1167,6 +1351,9 @@
     { id: "erde-marke", pos: ERDE, einheit: 1, sicht: [8.3, 8.9, 10.6, 11.2], bau: bauMarke("erde", 6) },
     { id: "mond-marke", pos: MOND, einheit: 1, sicht: [8.3, 8.9, 10.6, 11.2], bau: bauMarke("mond", 4) },
     { id: "sonne", pos: SONNE, einheit: R_SONNE, sicht: [8.5, 9.5, 14.0, 15.0], bau: bauSonne },
+    { id: "sonne-vergleich", pos: SONNE, einheit: R_SONNE, sicht: [8.9, 9.3, 10.0, 10.4], bau: bauSonnenVergleich },
+    { id: "licht-mond", pos: ERDE, einheit: weg(ERDE, MOND), sicht: [7.9, 8.4, 9.6, 10.1], bau: bauLicht(ERDE, MOND, lichtMond), bewegt: true },
+    { id: "licht-sonne", pos: SONNE, einheit: AE, sicht: [9.1, 9.4, 12.4, 12.9], bau: bauLicht(SONNE, ERDE, lichtSonne), bewegt: true },
     { id: "sonne-marke", pos: SONNE, einheit: 1, sicht: [10.0, 10.7, 19.0, 19.6], bau: bauMarke("sonne-2", 10) },
     { id: "bahnen", pos: SONNE, einheit: AE, sicht: [10.6, 11.2, 14.4, 15.3], bau: bauBahnen },
     { id: "strecke-mars", pos: ERDE, einheit: weg(ERDE, MARS), sicht: [10.8, 11.3, 12.4, 12.9], bau: bauStrecke(ERDE, MARS) },
@@ -1177,7 +1364,9 @@
     { id: "oort", pos: SONNE, einheit: AE, sicht: [14.8, 15.6, 17.4, 18.2], bau: bauOort },
     { id: "nachbarn", pos: SONNE, einheit: LJ, sicht: [16.0, 16.7, 18.8, 19.6], bau: bauNachbarn },
     { id: "strecke-proxima", pos: SONNE, einheit: weg(SONNE, PROXIMA), sicht: [15.8, 16.3, 17.4, 17.9], bau: bauStrecke(SONNE, PROXIMA) },
-    { id: "milchstrasse", pos: GALAXIS, einheit: 4.75e20, sicht: [19.0, 19.8, 23.6, 24.4],
+    { id: "nachthimmel", pos: SONNE, einheit: LJ, sicht: [17.3, 17.9, 20.3, 20.9], bau: bauNachthimmel },
+    { id: "sichtkreis", pos: SONNE, einheit: LJ, sicht: [18.8, 19.3, 21.7, 22.2], bau: bauSichtkreis },
+    { id: "milchstrasse", pos: GALAXIS, einheit: 4.75e20, sicht: [19.9, 20.5, 23.6, 24.4],
       bau: bauGalaxie({ saat: 101, n: 95000, arme: 4, steigung: 13, balken: 0.18, versatz: 0.644 - Math.log(0.518 / 0.18) / Math.tan(13 * Math.PI / 180), punkt: 0.0055 }) },
     { id: "andromeda", pos: ANDROMEDA, einheit: 1.04e21, sicht: [21.0, 21.7, 24.4, 25.2],
       bau: bauGalaxie({ saat: 102, n: 60000, arme: 2, steigung: 10, balken: 0.08, versatz: 0.3, punkt: 0.006, normale: [0.45, 0.75, 0.5] }) },
@@ -1196,36 +1385,55 @@
   /* Schilder: Text, Lage in Metern, sicht wie oben. klasse "hier" = orange
      („Du bist hier“), "mass" = Entfernungsangabe, "links" = Text links */
   var SCHILDER = [
-    { text: "Atomkern (Proton)", pos: O, sicht: [-13.2, -12.6, -9.3, -8.7] },
+    { text: "Atomkern (Proton)", pos: O, sicht: [-13.2, -12.6, -9.3, -8.7], ziel: "proton" },
+    /* wandert mit dem Bildausschnitt mit: immer ein Stück unter der Mitte */
+    { text: "Dazwischen: nichts als leerer Raum", posFn: function (zeit, W) { return [0, -0.17 * W, 0]; }, sicht: [-12.5, -12.1, -10.9, -10.5], klasse: "mass" },
     { text: "Elektronenwolke", pos: [A0 * 1.9, A0 * 1.4, 0], sicht: [-10.8, -10.3, -8.9, -8.4] },
     { text: "DNA-Strang", pos: [8e-9, 1.1e-9, 0], sicht: [-8.7, -8.3, -7.1, -6.6] },
-    { text: "Virus", pos: plus(VIRUS, [0, 62e-9, 0]), sicht: [-7.5, -7.1, -5.7, -5.2] },
+    { text: "Virus", pos: plus(VIRUS, [0, 62e-9, 0]), sicht: [-7.5, -7.1, -5.7, -5.2], ziel: "virus" },
     { text: "Zellkern", pos: [0, 3.3e-6, 0], sicht: [-5.8, -5.3, -4.0, -3.5] },
     { text: "Mitochondrium", pos: plus(ZELLE, mal(MITO_MARKE, 1e-6)), sicht: [-5.1, -4.7, -4.0, -3.6] },
     { text: "Zellmembran", pos: plus(ZELLE, [0, 10.3e-6, 0]), sicht: [-5.0, -4.6, -3.7, -3.2] },
     { text: "Hautzellen", pos: plus(ZELLE, [-0.42e-3, 0, 0.3e-3]), sicht: [-3.6, -3.2, -2.4, -1.9] },
-    { text: "Sandkorn", pos: plus(SAND, [0, 0.3e-3, 0]), sicht: [-3.6, -3.2, -1.8, -1.3] },
+    { text: "Sandkorn", pos: plus(SAND, [0, 0.3e-3, 0]), sicht: [-3.6, -3.2, -1.8, -1.3], ziel: "sandkorn" },
     { text: "Du", pos: plus(MENSCH, [0, 1.86, 0]), sicht: [-0.5, -0.1, 2.3, 2.9], klasse: "hier" },
-    { text: "Erde", pos: plus(ERDE, [0, R_ERDE * 1.12, 0]), sicht: [6.4, 6.9, 9.6, 10.1] },
-    { text: "Mond", pos: plus(MOND, [0, R_MOND * 1.3, 0]), sicht: [8.0, 8.4, 10.6, 11.1] },
-    { text: "384 400 km", pos: mische(ERDE, MOND, 0.5), sicht: [8.2, 8.6, 9.6, 10.1], klasse: "mass" },
-    { text: "Sonne", pos: SONNE, sicht: [10.3, 10.8, 17.6, 18.1] },
+    { text: schmal ? "Everest · 8,8 km" : "Mount Everest · 8,8 km", pos: plus(MENSCH, [0, 8849, 0]), sicht: [3.7, 4.0, 4.8, 5.1], klasse: "links" },
+    { text: schmal ? "Flugzeug · 11 km" : "Verkehrsflugzeug · 11 km", pos: plus(MENSCH, [0, 11000, 0]), sicht: [3.7, 4.0, 5.1, 5.4] },
+    { text: schmal ? "Rekordsprung · 41 km" : "Rekordsprung mit Fallschirm · 41 km", pos: plus(MENSCH, [0, 41000, 0]), sicht: [4.4, 4.7, 5.5, 5.8], klasse: "links" },
+    { text: schmal ? "Weltraum · 100 km" : "Hier beginnt der Weltraum · 100 km", pos: plus(MENSCH, [0, 1e5, 0]), sicht: [4.8, 5.1, 6.4, 6.8] },
+    { text: schmal ? "ISS · 400 km" : "Raumstation ISS · 400 km", pos: plus(MENSCH, [0, 4e5, 0]), sicht: [5.3, 5.6, 6.5, 6.9] },
+    { text: "Erde", pos: plus(ERDE, [0, R_ERDE * 1.12, 0]), sicht: [6.9, 7.2, 9.6, 10.1], ziel: "erde" },
+    { text: "Mond", pos: plus(MOND, [0, R_MOND * 1.3, 0]), sicht: [8.0, 8.4, 10.6, 11.1], ziel: "mond" },
+    { text: schmal ? "384 400 km · Licht: 1,3 s" : "384 400 km · Licht braucht 1,3 s", pos: mische(ERDE, MOND, 0.5), sicht: [8.2, 8.6, 9.6, 10.1], klasse: "mass" },
+    { text: "Sonne", pos: SONNE, sicht: [10.3, 10.8, 17.6, 18.1], ziel: "sonne" },
+    { text: schmal ? "Erde und Jupiter zum Vergleich" : "Erde und Jupiter im gleichen Maßstab", posFn: function () { return plus(SONNE, mal(VGL_JUPITER, R_SONNE)); }, sicht: [9.1, 9.4, 9.9, 10.2], klasse: schmal ? "mass" : "ohne-punkt" },
+    { text: "Sonnenlicht in Echtzeit", bewegt: true,
+      posFn: function (zeit) { return plus(SONNE, mal(E1, AE * lichtSonne(zeit))); },
+      textFn: function (zeit) {
+        var rest = Math.ceil(T_SONNE * (1 - lichtSonne(zeit)));
+        return (schmal ? "Sonnenlicht · noch " : "Sonnenlicht in Echtzeit · noch ") + (rest >= 60 ? Math.floor(rest / 60) + " min " : "") + (rest % 60) + " s" + (schmal ? "" : " bis zur Erde");
+      }, sicht: [9.2, 9.5, 12.3, 12.7] },
     { text: "225 Mio. km", pos: mische(ERDE, MARS, 0.5), sicht: [11.0, 11.4, 12.4, 12.9], klasse: "mass" },
     { text: "Kuipergürtel", pos: plus(SONNE, bahn(44 * AE, 2.0)), sicht: [12.6, 13.0, 14.4, 14.9] },
     { text: "Heliopause", pos: plus(SONNE, bahn(121 * AE, 4.4)), sicht: [12.9, 13.3, 14.4, 14.9] },
-    { text: "Voyager 1", pos: VOYAGER, sicht: [12.6, 13.0, 15.0, 15.5] },
+    { text: "Voyager 1", pos: VOYAGER, sicht: [12.6, 13.0, 15.0, 15.5], ziel: "voyager" },
     { text: "≈ 173 AE = 1 Lichttag", pos: mische(SONNE, VOYAGER, 0.5), sicht: [12.9, 13.2, 14.4, 14.9], klasse: "mass" },
     { text: "Oortsche Wolke", pos: plus(SONNE, bahn(7e4 * AE, 0.6)), sicht: [15.4, 15.9, 17.0, 17.5] },
     { text: "4,24 Lichtjahre", pos: mische(SONNE, PROXIMA, 0.5), sicht: [16.0, 16.4, 17.4, 17.9], klasse: "mass" },
+    { text: "Großer Wagen", pos: plus(SONNE, mal(sternOrt(WAGEN[3]), LJ)), sicht: [17.7, 18.0, 18.9, 19.2] },
+    { text: "Beteigeuze · 550 Lj", pos: plus(SONNE, mal(sternOrt(ORION[0]), LJ)), sicht: [18.9, 19.2, 19.9, 20.2] },
+    { text: "Rigel · 860 Lj", pos: plus(SONNE, mal(sternOrt(ORION[6]), LJ)), sicht: [18.9, 19.2, 19.9, 20.2] },
+    { text: "Alnilam · 2 000 Lj", pos: plus(SONNE, mal(sternOrt(ORION[3]), LJ)), sicht: [19.0, 19.3, 20.3, 20.7], ziel: "nachthimmel" },
+    { text: "1 000 Lichtjahre", pos: plus(SONNE, mal(einheitV([D_ORION[0], 0, D_ORION[2]]), 1000 * LJ)), sicht: [19.0, 19.2, 20.3, 20.7], klasse: "mass" },
     { text: "Du bist hier", pos: SONNE, sicht: [18.9, 19.3, 23.3, 23.9], klasse: "hier" },
     { text: "Sagittarius A*", pos: GALAXIS, sicht: [20.2, 20.6, 21.8, 22.3] },
-    { text: "Milchstraße", pos: GALAXIS, sicht: [21.8, 22.2, 23.2, 23.6] },
+    { text: "Milchstraße", pos: GALAXIS, sicht: [21.8, 22.2, 23.2, 23.6], ziel: "milchstrasse" },
     { text: "Große Magellansche Wolke", pos: LMC, sicht: [21.0, 21.4, 21.9, 22.2] },
-    { text: "Andromeda-Galaxie", pos: ANDROMEDA, sicht: [21.7, 22.1, 23.2, 23.6] },
+    { text: "Andromeda-Galaxie", pos: ANDROMEDA, sicht: [21.7, 22.1, 23.2, 23.6], ziel: "lokale-gruppe" },
     { text: "Dreiecksgalaxie", pos: M33, sicht: [22.0, 22.3, 23.0, 23.4] },
     { text: "Lokale Gruppe", pos: LOKAL, sicht: [23.2, 23.6, 25.0, 25.4], klasse: "hier" },
-    { text: "Virgo-Haufen", pos: VIRGO, sicht: [23.3, 23.7, 25.0, 25.4], klasse: "links" },
-    { text: "Großer Attraktor", pos: ATTRAKTOR, sicht: [24.4, 24.8, 25.9, 26.3] },
+    { text: "Virgo-Haufen", pos: VIRGO, sicht: [23.3, 23.7, 25.0, 25.4], klasse: "links", ziel: "virgo" },
+    { text: "Großer Attraktor", pos: ATTRAKTOR, sicht: [24.4, 24.8, 25.9, 26.3], ziel: "laniakea" },
     { text: "Grenze von Laniakea", pos: plus(ATTRAKTOR, [0, 2.7e24, 0]), sicht: [24.5, 24.9, 25.7, 26.1] },
     { text: "Du bist hier", pos: ERDE, sicht: [26.1, 26.5, 99, 100], klasse: "hier" },
     { text: "Kosmische Hintergrundstrahlung", pos: plus(ERDE, [0, R_UNIVERSUM, 0]), sicht: [26.4, 26.8, 99, 100] }
@@ -1233,14 +1441,25 @@
   PLANETEN.forEach(function (pl) {
     var lg = Math.log10(pl[1] * AE);
     SCHILDER.push({ text: pl[0], pos: plus(SONNE, bahn(pl[1] * AE, pl[3])),
-      sicht: pl[0] === "Erde" ? [10.1, 10.5, 12.8, 13.2] : pl[0] === "Mars" ? [10.9, 11.2, 13.0, 13.4] : [lg - 0.3, lg + 0.1, lg + 0.9, lg + 1.3] });
+      sicht: pl[0] === "Erde" ? [10.1, 10.5, 12.8, 13.2] : pl[0] === "Mars" ? [10.9, 11.2, 13.0, 13.4] : [lg - 0.3, lg + 0.1, lg + 0.9, lg + 1.3],
+      ziel: pl[0] === "Erde" ? "erde" : pl[0] === "Mars" ? "mars" : undefined });
   });
   STERNE.forEach(function (s) {
     var nah = s[0] === "Proxima Centauri";
     SCHILDER.push({ text: s[0], pos: plus(SONNE, mal(himmelsRichtung(s[1], s[2]), s[3] * LJ)),
-      sicht: nah ? [15.9, 16.3, 18.4, 18.9] : s[0] === "Alpha Centauri" ? [16.3, 16.6, 18.6, 19.1] : [17.0, 17.4, 18.6, 19.1],
-      klasse: s[0] === "Alpha Centauri" ? "links" : undefined });
+      sicht: nah ? [15.9, 16.3, 17.9, 18.3] : s[0] === "Alpha Centauri" ? [16.3, 16.6, 17.9, 18.3] : [17.0, 17.4, 17.9, 18.3],
+      klasse: s[0] === "Alpha Centauri" ? "links" : undefined, ziel: nah ? "proxima" : undefined });
   });
+  HELLE.forEach(function (s) {
+    if (s[0] === "Regulus" || s[0] === "Spica" || s[0] === "Capella" || s[0] === "Orionnebel") return;   // nur als Punkt, sonst wird es zu voll
+    var nah = s[3] < 130;
+    SCHILDER.push({ text: s[0], pos: plus(SONNE, mal(sternOrt(s), LJ)),
+      sicht: nah ? [17.9, 18.2, 18.9, 19.2] : s[0] === "Polarstern" || s[0] === "Canopus" ? [18.4, 18.7, 19.1, 19.35] : [18.5, 18.75, 19.05, 19.2] });
+  });
+  if (U && U.wenigBewegung) {   // ohne Bewegung keine wandernden Lichtpunkte
+    KOERPER = KOERPER.filter(function (k) { return !k.bewegt; });
+    SCHILDER = SCHILDER.filter(function (sch) { return !sch.bewegt; });
+  }
 
   /* ---------------------------------------------------------------------
      Zahlen und Einheiten
@@ -1261,6 +1480,23 @@
       if (m < tabelle[i][0]) return zahl(m / tabelle[i][1]) + " " + tabelle[i][2];
     }
     return zahl(m / (1e9 * LJ)) + " Mrd. Lichtjahre";
+  }
+  /* Wie lange Licht für die Strecke m braucht, als Text */
+  function lichtzeit(m) {
+    var t = m / C_LICHT, JAHR = 3.156e7;
+    if (t < 1e-9) {
+      var e = Math.floor(Math.log10(t) + 1e-9), man = t / Math.pow(10, e);
+      if (man >= 9.5) { man = 1; e++; }
+      return zahl(man, 1) + " · 10<sup>" + String(e).replace("-", "−") + "</sup> s";
+    }
+    var tabelle = [[1e-6, 1e-9, "Nanosekunden"], [1e-3, 1e-6, "Mikrosekunden"], [1, 1e-3, "Millisekunden"],
+      [120, 1, "Sekunden"], [7200, 60, "Minuten"], [172800, 3600, "Stunden"], [2 * JAHR, 86400, "Tage"],
+      [1e6 * JAHR, JAHR, "Jahre"], [1e9 * JAHR, 1e6 * JAHR, "Mio. Jahre"]];
+    for (var i = 0; i < tabelle.length; i++) {
+      if (t < tabelle[i][0]) return zahl(t / tabelle[i][1]) + " " + tabelle[i][2];
+    }
+    if (t > 13.8e9 * JAHR) return "länger, als das Universum alt ist";
+    return zahl(t / (1e9 * JAHR)) + " Mrd. Jahre";
   }
   function rundeSchoen(x) {   // 1, 2 oder 5 · 10^n, höchstens x
     var e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e;
@@ -1436,7 +1672,8 @@
     var breiteText = el("p", "uni-bildbreite");
     var vergleichText = el("p", "uni-vergleich");
     var anzeige = el("div", "uni-anzeige");
-    anzeige.append(mass, breiteText, vergleichText);
+    var lichtText = el("p", "uni-lichtzeit");
+    anzeige.append(mass, breiteText, lichtText, vergleichText);
     /* Schieber für die Größe (nur auf dem Handy sichtbar, Wunsch 2026-11-13):
        links klein (Proton), rechts groß (Universum); Wert = z */
     var schieberZeile = el("div", "uni-schieber");
@@ -1448,12 +1685,21 @@
     unten.append(knoepfe, schieberZeile, anzeige);
     var hinweis = el("p", "uni-hinweis", "Mausrad: zoomen · Ziehen: drehen");
     if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) hinweis.textContent = "Zwei Finger: zoomen · Wischen: drehen";
-    buehne.append(schilderEbene, info, leiter, unten, hinweis);
+    var sternbild = orionKaestchen();
+    buehne.append(schilderEbene, sternbild, info, leiter, unten, hinweis);
 
     function posProzent(z) { return ((Z_MAX - z) / (Z_MAX - Z_MIN) * 100).toFixed(3); }
 
     var schilder = new U.Beschriftungen(schilderEbene);
-    SCHILDER.forEach(function (s) { s.schild = schilder.neu(s.text, s.klasse); });
+    SCHILDER.forEach(function (s) {
+      s.schild = schilder.neu(s.text, s.klasse);
+      if (!s.ziel) return;
+      /* Schilder von Stationen lassen sich anklicken: Flug dorthin */
+      var station = STATIONEN.filter(function (st) { return st.id === s.ziel; })[0];
+      s.schild.el.classList.add("uni-schild-klick");
+      s.schild.el.title = "Hinfliegen: " + station.titel;
+      s.schild.el.addEventListener("click", function () { stoppeRundflug(); eingabe(); fliege(station.z); });
+    });
 
     /* ----- Hintergrund: Sternhimmel, Mikro-Staub, Warp-Streifen ----- */
     var himmel = (function () {
@@ -1576,10 +1822,11 @@
     }
 
     /* ----- Zustand ----- */
-    var Z = { z: STATIONEN[6].z, ziel: STATIONEN[6].z, v: 0, gier: 0.75, gierV: 0, neigungNutzer: 0,
+    var START = STATIONEN.filter(function (st) { return st.id === "mensch"; })[0];
+    var Z = { z: START.z, ziel: START.z, v: 0, gier: 0.75, gierV: 0, neigungNutzer: 0,
       letzteEingabe: -1e9, flug: null, rundflug: null, station: -1, laeuft: true, sichtbar: true };
     var hash = decodeURIComponent((location.hash || "").slice(1));
-    STATIONEN.forEach(function (s) { if (s.id === hash) Z.z = Z.ziel = s.z; });
+    STATIONEN.forEach(function (s) { if (s.id === hash) { Z.z = Z.ziel = s.z; if (s.gier !== undefined) Z.gier = s.gier; } });
     var zMatch = /^z=(-?[\d.]+)$/.exec(hash);
     if (zMatch) Z.z = Z.ziel = Math.min(Z_MAX, Math.max(Z_MIN, parseFloat(zMatch[1])));
 
@@ -1589,6 +1836,14 @@
       ziel = begrenze(ziel);
       if (U.wenigBewegung) { Z.z = Z.ziel = ziel; Z.flug = null; return; }
       Z.flug = { von: Z.z, nach: ziel, start: performance.now(), dauer: dauer || Math.max(1200, Math.abs(ziel - Z.z) * 520) };
+      /* Stationen mit eigener Blickrichtung (gier): das Bild dreht sich im Flug dorthin */
+      var st = STATIONEN.filter(function (x) { return x.z === ziel && x.gier !== undefined; })[0];
+      if (st) {
+        var dw = (st.gier - Z.gier) % (2 * Math.PI);
+        if (dw > Math.PI) dw -= 2 * Math.PI;
+        if (dw < -Math.PI) dw += 2 * Math.PI;
+        Z.flug.gierVon = Z.gier; Z.flug.gierUm = dw; Z.flug.neigVon = Z.neigungNutzer;
+      }
     }
     function schrittStation(richt) {
       stoppeRundflug(); eingabe();
@@ -1751,6 +2006,8 @@
         b.classList.toggle("aktiv", j === i);
         if (j === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
       });
+      bKleiner.title = i > 0 ? "Zur nächstkleineren Station: " + STATIONEN[i - 1].titel : "Kleiner geht es nicht";
+      bGroesser.title = i < STATIONEN.length - 1 ? "Zur nächstgrößeren Station: " + STATIONEN[i + 1].titel : "Größer geht es nicht";
       info.classList.remove("uni-neu"); void info.offsetWidth; info.classList.add("uni-neu");
     }
     var altText = {};
@@ -1769,6 +2026,9 @@
       massBalken.style.width = (m / mProPx).toFixed(1) + "px";
       setzeText(massText, lesbar(m), "mass");
       setzeText(breiteText, "Bildausschnitt ≈ " + lesbar(W) + " <span class=\"uni-hoch\">(" + hochzahl(W) + ")</span>", "breite");
+      setzeText(lichtText, "Licht braucht dafür " + lichtzeit(W), "licht");
+      var sb = U.band(Z.z, 18.9, 19.15, 19.8, 20.1).toFixed(2);
+      if (sb !== altText.sternbild) { altText.sternbild = sb; sternbild.style.opacity = sb; sternbild.style.visibility = sb > 0 ? "visible" : "hidden"; }
       var best = null, bestD = 0.55;
       VERGLEICHE.forEach(function (v) { var d = Math.abs(Math.log10(v[2] / W)); if (d < bestD) { bestD = d; best = v; } });
       setzeText(vergleichText, best ? "etwa so groß wie " + best[0] + " (" + best[1] + ")" : "", "vergleich");
@@ -1787,6 +2047,10 @@
         var p = Math.min(1, (t - Z.flug.start) / Z.flug.dauer);
         var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
         Z.ziel = Z.flug.von + (Z.flug.nach - Z.flug.von) * e;
+        if (Z.flug.gierVon !== undefined && !ziehen) {
+          Z.gier = Z.flug.gierVon + Z.flug.gierUm * e; Z.gierV = 0;
+          Z.neigungNutzer = Z.flug.neigVon * (1 - e);
+        }
         if (p >= 1) Z.flug = null;
       }
       var zVorher = Z.z;
@@ -1807,7 +2071,7 @@
       kamera.lookAt(0, 0, 0);
       kamera.updateMatrixWorld();
 
-      var ctx = { zeit: zeit, z: z, s: s };
+      var ctx = { zeit: zeit, z: z, s: s, kamera: kamera };
       for (var i = 0; i < KOERPER.length; i++) {
         var k = KOERPER[i], a = U.band(z, k.sicht[0], k.sicht[1], k.sicht[2], k.sicht[3]);
         if (a <= 0.003) { if (k.obj) k.obj.visible = false; continue; }
@@ -1860,7 +2124,14 @@
       for (i = 0; i < SCHILDER.length; i++) {
         var sch = SCHILDER[i];
         sch.schild.alpha = U.band(z, sch.sicht[0], sch.sicht[1], sch.sicht[2], sch.sicht[3]);
-        if (sch.schild.alpha > 0.02) sch.schild.welt.set((sch.pos[0] - f[0]) * s, (sch.pos[1] - f[1]) * s, (sch.pos[2] - f[2]) * s);
+        if (sch.schild.alpha > 0.02) {
+          var sp = sch.posFn ? sch.posFn(zeit, W) : sch.pos;
+          sch.schild.welt.set((sp[0] - f[0]) * s, (sp[1] - f[1]) * s, (sp[2] - f[2]) * s);
+          if (sch.textFn) {
+            var neu = sch.textFn(zeit);
+            if (neu !== sch.textAlt) { sch.textAlt = neu; sch.schild.el.lastChild.textContent = neu; }
+          }
+        }
       }
       schilder.aktualisiere(kamera, breite, hoehe);
       aktualisiereAnzeige(W, s, abstand);

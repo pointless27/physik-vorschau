@@ -76,7 +76,7 @@
       var x0 = [0, 1];
       /* Eigengeraden */
       s("line", { "class": "hilfslinie blau", x1: 0, y1: Y(0), x2: B, y2: Y(0) }, Fl.svg);
-      var st, l2 = Math.sqrt(1 + e * e);
+      var st;
       if (e > 0) {
         var r = xg * 1.1;
         s("line", { "class": "hilfslinie kupfer", x1: X(-r), y1: Y(-r * e), x2: X(r), y2: Y(r * e) }, Fl.svg);
@@ -86,18 +86,18 @@
         zeigePfeil([0, 0], b, "kupfer duenn");
         zeigePfeil(b, x0, "blau duenn");
         pfeil(Fl.svg, X(0), Y(0), X(x0[0]), Y(x0[1]), "text");
-        /* Einheitsvektoren der Eigenrichtungen */
+        /* Eigenvektoren v₁ = (1, 0) und v₂ = (1, ε) */
         pfeil(Fl.svg, X(0), Y(0), X(1), Y(0), "blau");
-        pfeil(Fl.svg, X(0), Y(0), X(1 / l2), Y(e / l2), "kupfer");
+        pfeil(Fl.svg, X(0), Y(0), X(1), Y(e), "kupfer");
         txt(Fl.svg, X(1) + 4, Y(0) + 16, "v₁", "blau halo", "middle");
-        txt(Fl.svg, X(1 / l2) + 10, Y(e / l2) - 6, "v₂", "kupfer halo", "start");
+        txt(Fl.svg, X(1) + 10, Y(e) - 6, "v₂", "kupfer halo", "start");
         werte.lam.textContent = "1 und " + zahl(1 + e, 2);
         werte.winkel.textContent = zahl(Math.atan(e) * 180 / Math.PI, 1) + "°";
         werte.anteile.textContent = zahl(c1, 1) + " und +" + zahl(c2, 1);
         st = e >= 0.5 ?
-          "Der Startvektor x₀ (schwarz) ist die Summe eines Stücks längs v₂ (rot) und eines Stücks längs v₁ (blau). Verkleinere ε." :
+          "Der Startvektor x₀ ist die Summe eines Stücks längs v₂ (rot) und eines Stücks längs v₁ (blau). Verkleinere ε." :
           "Die Eigenrichtungen liegen nur noch " + zahl(Math.atan(e) * 180 / Math.PI, 1) +
-          "° auseinander. Um x₀ zu bilden, braucht man zwei riesige, fast entgegengesetzte Anteile (±" + zahl(c2, 0) + "), die sich fast aufheben.";
+          "° auseinander. Um x₀ zu bilden, braucht man zwei " + (e <= 0.2 ? "riesige, " : "immer größere, ") + "fast entgegengesetzte Anteile (±" + zahl(c2, 1) + "), die sich fast aufheben.";
       } else {
         pfeil(Fl.svg, X(0), Y(0), X(1), Y(0), "blau");
         pfeil(Fl.svg, X(0), Y(0), X(x0[0]), Y(x0[1]), "kupfer");

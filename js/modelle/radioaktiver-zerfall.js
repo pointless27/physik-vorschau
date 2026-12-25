@@ -167,7 +167,7 @@
       if (t === 0) satz = "Alle " + tausender(n) + " Kerne sind noch da. Jeder hat schon „gewürfelt“, wann er zerfällt; starte die Zeit. ";
       else if (n === 20) satz += "Bei so wenigen Kernen ist die relative Abweichung groß: Wann genau die Hälfte zerfallen ist, schwankt von Wurf zu Wurf stark.";
       else if (n === 400) satz += "Die typische Abweichung wächst nur mit der Wurzel der Anzahl, relativ wird sie kleiner.";
-      else satz += "Bei 2500 Kernen ist die Treppe kaum noch von der Kurve zu unterscheiden. Eine echte Probe enthält 10²⁰ Kerne und mehr.";
+      else satz += "Bei 2500 Kernen ist die Treppe kaum noch von der Kurve zu unterscheiden. Eine echte Probe kann 10²⁰ Kerne und mehr enthalten.";
       teil.status.textContent = satz;
     }
 
@@ -263,7 +263,7 @@
         pot.push([X(rr), Y(Math.min(2 * r.Zy * E2 / rr, EMAX))]);
       }
       s("polyline", { "class": "kurve", points: linienzug(pot), fill: "none" }, g);
-      txt(g, X(r.R) + 6, Y(-6), "← Topf, 35 MeV tief", "klein", "start");
+      txt(g, X(r.R) + 6, Y(-6), "← Topf (reicht bis −35 MeV)", "klein", "start");
       txt(g, X(r.R) + 6, Y(Math.min(r.Vmax, EMAX)) + 4, "Coulomb-Wall " + zahl(r.Vmax, 1) + " MeV", "klein halo", "start");
 
       /* Q-Linie: innen und außen durchgezogen, im Wall gepunktet */

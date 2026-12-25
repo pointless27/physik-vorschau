@@ -332,6 +332,23 @@
     return glatt(a, b, z) * (1 - glatt(c, d, z));
   }
 
+  /* Lesetext unter den Modellen: Die Abschnitte sind zugeklappt
+     (<details class="qlab-mehr">, seit 2026-12-23 auf allen Seiten des
+     Interaktiven Universums). Ein Link auf eine Überschrift darin klappt
+     den Abschnitt auf, ebenso eine Adresse mit #id beim Laden. */
+  function oeffneAbschnitt(id) {
+    var ziel = id && document.getElementById(id);
+    var d = ziel && ziel.closest && ziel.closest("details");
+    if (d) d.open = true;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) oeffneAbschnitt(a.getAttribute("href").slice(1));
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    try { oeffneAbschnitt(decodeURIComponent((location.hash || "").slice(1))); } catch (fehler) { /* kaputte Adresse: nichts öffnen */ }
+  });
+
   window.Universum3D = {
     farbe: farbe, zufall: zufall, gauss: gauss, rauschen: rauschen,
     GLSL_RAUSCHEN: GLSL_RAUSCHEN, punkteWolke: punkteWolke,

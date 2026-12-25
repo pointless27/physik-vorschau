@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Vierervektoren und Minkowski-Raum">
+  <meta property="og:description" content="Rechnen im Minkowski-Raum: Vierervektoren, Metrik, ko- und kontravariante Komponenten, invariantes Skalarprodukt, Lichtkegel und Kausalität, Tensoren und der Vierergradient.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vierervektoren und Minkowski-Raum</title>
   <meta name="description" content="Rechnen im Minkowski-Raum: Vierervektoren, Metrik, ko- und kontravariante Komponenten, invariantes Skalarprodukt, Lichtkegel und Kausalität, Tensoren und der Vierergradient.">
@@ -58,7 +65,16 @@
       "θ": "Winkel zwischen Ausbreitungsrichtung des Lichts und Bewegungsrichtung",
       "Q": "Ereignis Q",
       "P": "Ereignis P bzw. Raumspiegelung",
-      "O": "Ereignis im Ursprung"
+      "O": "Ereignis im Ursprung",
+      "a′_j": "linke Seite des Gesetzes im gedrehten Koordinatensystem",
+      "b′_j": "rechte Seite des Gesetzes im gedrehten Koordinatensystem",
+      "s′": "invarianter Abstand, berechnet in Σ′", "ω′": "Kreisfrequenz im bewegten System Σ′",
+      "t′": "Zeit im bewegten System Σ′", "x′": "Ortskoordinate im bewegten System Σ′",
+      "x′_min": "kleinster räumlicher Abstand der Ereignisse im bewegten System Σ′",
+      "T′": "Tensor zweiter Stufe, Komponenten in Σ′", "E′": "Energie im bewegten System Σ′",
+      "p′_x": "Impuls in x-Richtung im bewegten System Σ′", "λ′": "Wellenlänge im bewegten System Σ′",
+      "θ′": "Winkel zwischen Licht und Bewegungsrichtung, im bewegten System Σ′",
+      "k′": "Wellenvektor im bewegten System Σ′"
   }
   </script>
 </head>
@@ -66,6 +82,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="l sl" d="M56 10L120 66L184 10"/><path class="l sl" d="M56 122L120 66L184 122"/><ellipse class="l" cx="120" cy="10" rx="64" ry="6"/><path class="g" d="M120 124L120 8M123.6 14L120 8L116.4 14"/><path class="a" d="M22 66L220 66M214 69.6L220 66L214 62.4"/><path class="b k" d="M120 66L144 20M144.4 27L144 20L138 23.6"/><circle class="ft" cx="120" cy="66" r="3.5"/><text class="ft" x="214" y="60" font-size="15">x</text><text class="ft" x="104" y="26" font-size="15">ct</text></svg>
         <h1><span class="betont">Vierervektoren</span> und Minkowski-Raum</h1>
         <p class="untertitel">Was alle Beobachter gleich messen, und wie man Naturgesetze so schreibt, dass sie in jedem Bezugssystem gelten.</p>
       </header>
@@ -74,21 +91,38 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Während du diesen Satz liest, kippt auf
+              dem Mars ein Stein um. Wann kannst du frühestens davon
+              erfahren?</p>
+            <div class="wahl">
+              <button>Sofort, wenn dort eine Kamera steht</button>
+              <button>Nach ein paar Sekunden</button>
+              <button data-richtig>Nach mindestens drei Minuten</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Selbst
+              wenn Mars und Erde sich ganz nahe sind, braucht jedes Signal
+              rund drei Minuten, oft sogar über zwanzig. Kein noch so guter
+              Sender ändert daran etwas. Bis dahin hat der umgekippte Stein
+              mit deinem Jetzt nichts zu tun.</p>
+          </div>
+
           <p>Zwei Wanderer stehen am Gipfelkreuz und beschreiben den Weg zur Hütte. Die eine hat ihre Karte nach Norden ausgerichtet und
             liest ab: drei Kilometer nach Osten, zwei nach Norden. Der andere hat die Karte am Tal ausgerichtet und bekommt ganz andere Zahlen.
-            Beide haben recht, denn die Zahlen hängen davon ab, wie man die Achsen legt. Die Entfernung hängt davon nicht ab: Mit dem Satz
+            Beide haben recht, denn die Zahlen hängen davon ab, wie man die Achsen legt.</p>
+
+          <p>Die Entfernung hängt davon nicht ab: Mit dem Satz
             des Pythagoras kommen beide auf $3{,}6\,\mathrm{km}$. Dreht man die Karte, wandern die Koordinaten der Hütte auf einem Kreis um
             den Gipfel (Abb. 1 links).</p>
+
+          <h2>Worauf einigen sich alle Beobachter?</h2>
 
           <p>In der Relativitätstheorie geht es um <strong>Ereignisse</strong>, also um etwas, das an einem bestimmten Ort zu einer bestimmten
             Zeit geschieht, etwa ein Blitz. Zwei Beobachter, die sich gegeneinander bewegen, messen zwischen zwei Blitzen verschiedene
             Zeitabstände und verschiedene Entfernungen (<a href="zeitdilatation.html">Zeitdilatation und Längenkontraktion</a>). Eine
             Kombination aus beiden messen aber alle gleich:</p>
           $$ s^2 = (c\,\Delta t)^2 - (\Delta x)^2 - (\Delta y)^2 - (\Delta z)^2 . $$
-          <p>Das sieht aus wie Pythagoras, nur steht vor den Ortsanteilen ein Minus. Deshalb wandert ein Ereignis beim Wechsel des
-            Beobachters nicht auf einem Kreis, sondern auf einer Hyperbel (Abb. 1 rechts). Die Zeit wird dabei mit $c$ multipliziert,
-            damit sie wie eine Länge in Metern gemessen wird; eine Nanosekunde entspricht so knapp $30\,\mathrm{cm}$. Raum und Zeit
-            bilden zusammen den vierdimensionalen <strong>Minkowski-Raum</strong>.</p>
 
           <figure class="abbildung">
             <div class="abb-reihe"><svg class="abb" viewBox="0 0 240 190" role="img" aria-label="Euklidische Ebene: Alle Punkte mit gleichem Abstand vom Punkt A liegen auf einem Kreis. Der Punkt B und seine Lagen in gedrehten Koordinatensystemen liegen auf diesem Kreis."><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><path class="achse" d="M19 150L226.4 150" marker-end="url(#pfeil-abb1)"/><path class="achse" d="M70 180.6L70 17.4" marker-end="url(#pfeil-abb1)"/><text x="223" y="165.3" text-anchor="end">x</text><text x="76" y="23.1">y</text><polyline class="kurve blau" points="188.8,180.3 190.8,170.9 192.1,161.4 192.6,148.5 191.8,135.7 190.3,126.2 188,116.8 183.9,104.6 181.4,98.7 177,90.1 171.9,81.9 166.3,74.1 157.8,64.5 150.8,57.8 145.9,53.7 138.1,48.1 132.6,44.6 124.2,40 118.3,37.3 109.3,33.9 103.2,32 93.8,29.7 84.3,28.2 71.5,27.4 58.6,27.9 49.1,29.2 39.7,31.2"/><circle class="punkt kupfer" cx="190.7" cy="128.7" r="2.5"/><circle class="punkt kupfer" cx="135" cy="46" r="2.5"/><circle class="punkt kupfer" cx="91.3" cy="29.3" r="2.5"/><path class="hilfslinie" d="M70 150L172 82"/><circle class="punkt blau" cx="172" cy="82" r="3.5"/><text x="179" y="86">B</text><circle class="punkt" cx="70" cy="150" r="3"/><text x="64" y="165" text-anchor="end">A</text><text x="232" y="186" class="klein blau halo" text-anchor="end">gleicher Abstand</text></svg><svg class="abb" viewBox="0 0 240 190" role="img" aria-label="Raum-Zeit-Diagramm mit x waagerecht und ct senkrecht: Alle Ereignisse mit gleichem Quadrat s² zum Ereignis A liegen auf einer Hyperbel. Das Ereignis B und seine Lagen in anderen Bezugssystemen liegen auf dieser Hyperbel."><marker id="pfeil-abb1b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><path class="achse" d="M7.8 170L235.6 170" marker-end="url(#pfeil-abb1b)"/><path class="achse" d="M120 183.6L120 13.6" marker-end="url(#pfeil-abb1b)"/><text x="232.2" y="185.3" text-anchor="end">x</text><text x="126" y="19.3">ct</text><path class="hilfslinie" d="M120 170L228.8 61.2"/><path class="hilfslinie" d="M120 170L11.2 61.2"/><text x="40.1" y="115.6" class="klein" text-anchor="end">Licht</text><polyline class="kurve blau" points="26.5,54.4 45.4,69.1 54.9,75.9 69.1,85.1 80.9,91.6 92.8,96.8 99.9,99.1 109.3,101.2 118.8,102 128.3,101.5 137.8,99.7 147.2,96.8 159.1,91.6 170.9,85.1 185.1,75.9 194.6,69.1 213.5,54.4"/><circle class="punkt kupfer" cx="200.2" cy="64.9" r="2.5"/><circle class="punkt kupfer" cx="146.7" cy="96.9" r="2.5"/><circle class="punkt kupfer" cx="120" cy="102" r="2.5"/><circle class="punkt kupfer" cx="79.7" cy="90.9" r="2.5"/><path class="hilfslinie" d="M120 170L171 85"/><circle class="punkt blau" cx="171" cy="85" r="3.5"/><text x="178" y="97">B</text><circle class="punkt" cx="120" cy="170" r="3"/><text x="126" y="185">A</text><text x="26.5" y="46.4" class="klein blau halo">gleiches s²</text></svg></div>
@@ -97,14 +131,23 @@
               einer Hyperbel, und die Koordinaten von B wandern beim Wechsel des Beobachters auf ihr.</figcaption>
           </figure>
 
+          <p>Das sieht aus wie Pythagoras, nur steht vor den Ortsanteilen ein Minus. Deshalb wandert ein Ereignis beim Wechsel des
+            Beobachters nicht auf einem Kreis, sondern auf einer Hyperbel (Abb. 1 rechts). Die Zeit wird dabei mit $c$ multipliziert,
+            damit sie wie eine Länge in Metern gemessen wird; eine Nanosekunde entspricht so knapp $30\,\mathrm{cm}$. Raum und Zeit
+            bilden zusammen den vierdimensionalen <strong>Minkowski-Raum</strong>.</p>
+
+          <h2>Was kann was verursacht haben?</h2>
+
           <p>Durch das Minus kann $s^2$ positiv, null oder negativ sein, und jeder Fall bedeutet etwas anderes (Abb. 2). Ist $s^2$ positiv,
             heißt der Abstand <strong>zeitartig</strong>: Ein Körper, langsamer als das Licht, kann bei beiden Ereignissen dabei sein, und alle
-            Beobachter sehen sie in derselben Reihenfolge. Ist $s^2 = 0$, verbindet sie genau ein Lichtstrahl. Ist $s^2$ negativ, heißt der
+            Beobachter sehen sie in derselben Reihenfolge.</p>
+
+          <p>Ist $s^2 = 0$, verbindet sie genau ein Lichtstrahl. Ist $s^2$ negativ, heißt der
             Abstand <strong>raumartig</strong>: Nichts kommt rechtzeitig vom einen zum anderen, keines kann das andere verursacht haben, und
             welches zuerst geschah, hängt vom Beobachter ab.</p>
 
           <figure class="abbildung">
-            <svg class="abb" viewBox="0 0 360 250" role="img" aria-label="Lichtkegel im Raum-Zeit-Diagramm: Vom Ereignis hier und jetzt gehen zwei Lichtgeraden unter 45 Grad aus. Der Bereich darüber ist die Zukunft, darunter die Vergangenheit, beide zeitartig. Links und rechts liegt das raumartige Anderswo. Das Ereignis Q liegt in der Zukunft, R im Anderswo."><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><polygon class="flaeche" points="180,128 294.4,13.6 65.6,13.6"/><polygon class="flaeche" points="180,128 285.6,233.6 74.4,233.6"/><path class="achse" d="M8.4 128L351.6 128" marker-end="url(#pfeil-abb2)"/><path class="achse" d="M180 238L180 9.2" marker-end="url(#pfeil-abb2)"/><text x="349.4" y="144.7" text-anchor="end">x</text><text x="186" y="17.4">ct</text><path class="hilfslinie" d="M65.6 242.4L296.6 11.4"/><path class="hilfslinie" d="M285.6 233.6L63.4 11.4"/><text x="299.7" y="22.4" class="klein">Licht</text><text x="140.4" y="51" class="halo" text-anchor="middle">Zukunft</text><text x="140.4" y="65.5" class="klein halo" text-anchor="middle">zeitartig</text><text x="133.8" y="196.2" class="halo" text-anchor="middle">Vergangenheit</text><text x="133.8" y="210.7" class="klein halo" text-anchor="middle">zeitartig</text><text x="54.6" y="100.7" class="halo" text-anchor="middle">Anderswo</text><text x="54.6" y="114.8" class="klein halo" text-anchor="middle">raumartig</text><text x="305.4" y="100.7" class="halo" text-anchor="middle">Anderswo</text><text x="305.4" y="114.8" class="klein halo" text-anchor="middle">raumartig</text><circle class="punkt" cx="180" cy="128" r="3.5"/><text x="186" y="142" class="klein halo">hier und jetzt</text><circle class="punkt blau" cx="210.8" cy="35.6" r="3.5"/><text x="217.8" y="39.6" class="blau halo">Q</text><circle class="punkt kupfer" cx="290" cy="172" r="3.5"/><text x="297" y="176" class="kupfer halo">R</text></svg><figcaption>Abb. 2: Der Lichtkegel eines Ereignisses (Zeit nach oben). Was in der Zukunft liegt (etwa Q), kann es noch beeinflussen;
+            <svg class="abb" viewBox="0 0 360 250" role="img" aria-label="Lichtkegel im Raum-Zeit-Diagramm: Vom Ereignis hier und jetzt gehen zwei Lichtgeraden unter 45 Grad aus. Der Bereich darüber ist die Zukunft, darunter die Vergangenheit, beide zeitartig. Links und rechts liegt das raumartige Anderswo. Das Ereignis Q liegt in der Zukunft, R im Anderswo."><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><polygon class="flaeche" points="180,128 294.4,13.6 65.6,13.6"/><polygon class="flaeche" points="180,128 285.6,233.6 74.4,233.6"/><path class="achse" d="M8.4 128L351.6 128" marker-end="url(#pfeil-abb2)"/><path class="achse" d="M180 238L180 9.2" marker-end="url(#pfeil-abb2)"/><text x="349.4" y="144.7" text-anchor="end">x</text><text x="186" y="17.4">ct</text><path class="hilfslinie" d="M65.6 242.4L296.6 11.4"/><path class="hilfslinie" d="M285.6 233.6L63.4 11.4"/><text x="299.7" y="22.4" class="klein">Licht</text><text x="140.4" y="51" class="halo" text-anchor="middle">Zukunft</text><text x="140.4" y="65.5" class="klein halo" text-anchor="middle">zeitartig</text><text x="129" y="214" class="halo" text-anchor="middle">Vergangenheit</text><text x="129" y="228" class="klein halo" text-anchor="middle">zeitartig</text><text x="54.6" y="100.7" class="halo" text-anchor="middle">Anderswo</text><text x="54.6" y="114.8" class="klein halo" text-anchor="middle">raumartig</text><text x="305.4" y="100.7" class="halo" text-anchor="middle">Anderswo</text><text x="305.4" y="114.8" class="klein halo" text-anchor="middle">raumartig</text><circle class="punkt" cx="180" cy="128" r="3.5"/><text x="186" y="142" class="klein halo">hier und jetzt</text><circle class="punkt blau" cx="210.8" cy="35.6" r="3.5"/><text x="217.8" y="39.6" class="blau halo">Q</text><circle class="punkt kupfer" cx="290" cy="172" r="3.5"/><text x="297" y="176" class="kupfer halo">R</text></svg><figcaption>Abb. 2: Der Lichtkegel eines Ereignisses (Zeit nach oben). Was in der Zukunft liegt (etwa Q), kann es noch beeinflussen;
               was in der Vergangenheit liegt, kann es verursacht haben. Mit allem im Anderswo (etwa R) hat es nichts zu tun.</figcaption>
           </figure>
 
@@ -115,9 +158,13 @@
               nach deinem Jetzt passiert, ist keine Tatsache, sondern hängt davon ab, wie schnell sich der Beobachter bewegt, der es beurteilt.
               Für die Steuerung eines Mars-Rovers heißt das ganz praktisch: Er muss allein entscheiden, wenn er einem Stein ausweichen soll.</p>
           </div>
+
+          <h2>Woran erkennt man ein gutes Naturgesetz?</h2>
+
           <p>Ein <strong>Vierervektor</strong> ist eine Gruppe aus vier Größen, die sich beim Wechsel des Bezugssystems genau so umrechnet wie
-            Zeit und Ort $(ct, x, y, z)$. Dazu gehören Energie und Impuls, Frequenz und Wellenvektor einer Lichtwelle, Ladungs- und Stromdichte.
-            Jeder hat ein eigenes „Längenquadrat“ wie $s^2$, das alle Beobachter gleich messen; beim Impuls ist es die Masse. Schreibt man ein
+            Zeit und Ort $(ct, x, y, z)$. Dazu gehören Energie und Impuls, Frequenz und Wellenvektor einer Lichtwelle, Ladungs- und Stromdichte.</p>
+
+          <p>Jeder hat ein eigenes „Längenquadrat“ wie $s^2$, das alle Beobachter gleich messen; beim Impuls ist es die Masse. Schreibt man ein
             Naturgesetz als Gleichung zwischen Vierervektoren, gilt es automatisch in jedem Inertialsystem, denn die Umrechnung ändert beide
             Seiten auf dieselbe Weise. So prüft man, ob eine Theorie zur Relativitätstheorie passt.</p>
 
@@ -141,31 +188,46 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Kann ein Beobachter, der nur schnell genug fliegt, die Reihenfolge von Ursache und Wirkung umdrehen?</summary>
-              <p>Nein. Wenn ein Ereignis ein anderes beeinflussen kann, ist ihr Abstand zeitartig, und dann ist die Reihenfolge für alle Beobachter dieselbe. Umdrehen lässt sich die Reihenfolge nur bei raumartigem Abstand, und solche Ereignisse liegen so weit auseinander, dass nicht einmal Licht von einem zum anderen kommt. Sie können sich also gar nicht beeinflussen.</p>
-            </details>
-            <details class="frage">
-              <summary>Zwei Beobachter messen für dieselben zwei Ereignisse verschiedene Zeitabstände und verschiedene Ortsabstände. Gibt es etwas, worauf sie sich trotzdem einigen?</summary>
-              <p>Ja, auf das Abstandsquadrat $s^2 = (c\,\Delta t)^2 - \Delta x^2$. Zeit- und Ortsabstand ändern sich beim Wechsel des Systems so, dass diese Kombination gleich bleibt. Sie spielt in der Raumzeit die Rolle, die die gewöhnliche Länge im Raum spielt.</p>
-            </details>
-            <details class="frage">
-              <summary>Bei einem Lichtsignal ist das Abstandsquadrat zwischen Aussenden und Ankommen null. Heißt das, dass dazwischen keine Zeit vergeht?</summary>
-              <p>Für jeden Beobachter vergeht Zeit: Das Licht braucht eine Sekunde für rund 300 000 Kilometer. Null ist nur die Kombination aus Zeit- und Ortsabstand, weil das Licht in der Zeit $\Delta t$ genau die Strecke $c\,\Delta t$ zurücklegt. Eine Uhr, die mit dem Licht mitfliegt und null anzeigen würde, gibt es nicht, denn kein Körper mit Masse erreicht $c$.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Kann ein Beobachter, der nur schnell genug fliegt, die Reihenfolge von Ursache und Wirkung umdrehen?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, diese Reihenfolge gilt für alle</button>
+                <button>Ja, ab halber Lichtgeschwindigkeit</button>
+                <button>Ja, aber nur im leeren Raum</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Wenn ein Ereignis ein anderes beeinflussen kann, ist ihr Abstand zeitartig, und dann ist die Reihenfolge für alle Beobachter dieselbe. Umdrehen lässt sich die Reihenfolge nur bei raumartigem Abstand, und solche Ereignisse liegen so weit auseinander, dass nicht einmal Licht von einem zum anderen kommt. Sie können sich also gar nicht beeinflussen.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Zwei Beobachter messen für dieselben zwei Ereignisse verschiedene Zeitabstände und verschiedene Ortsabstände. Gibt es etwas, worauf sie sich trotzdem einigen?</p>
+              <div class="wahl">
+                <button>Ja, auf den Ortsabstand</button>
+                <button data-richtig>Ja, auf eine Kombination aus beiden</button>
+                <button>Nein, auf gar nichts</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Alle messen dasselbe Abstandsquadrat $s^2 = (c\,\Delta t)^2 - \Delta x^2$. Zeit- und Ortsabstand ändern sich beim Wechsel des Systems so, dass diese Kombination gleich bleibt. Sie spielt in der Raumzeit die Rolle, die die gewöhnliche Länge im Raum spielt.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Bei einem Lichtsignal ist das Abstandsquadrat zwischen Aussenden und Ankommen null. Heißt das, dass dazwischen keine Zeit vergeht?</p>
+              <div class="wahl">
+                <button>Ja, Licht ist sofort da</button>
+                <button>Ja, aber nur im Vakuum</button>
+                <button data-richtig>Nein, für jeden Beobachter vergeht Zeit</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Für jeden Beobachter vergeht Zeit: Das Licht braucht eine Sekunde für rund 300 000 Kilometer. Null ist nur die Kombination aus Zeit- und Ortsabstand, weil das Licht in der Zeit $\Delta t$ genau die Strecke $c\,\Delta t$ zurücklegt. Eine Uhr, die mit dem Licht mitfliegt und null anzeigen würde, gibt es nicht, denn kein Körper mit Masse erreicht $c$.</p>
+            </div>
           </div>
         </section>
 
         <section class="tab" id="vertiefung" data-titel="Vertiefung">
 
           <h2>Kovarianz: Gesetze in jedem System gleich</h2>
-          <p>Das <a href="lorentz.html">Relativitätsprinzip</a> verlangt, dass jedes Naturgesetz in allen Inertialsystemen dieselbe Form
+          <p data-symbole='{"j": "räumlicher Index 1 bis 3", "a": "linke Seite des Gesetzes (Skalar bzw. Vektor im Raum)", "b": "rechte Seite des Gesetzes (Skalar bzw. Vektor im Raum)"}'>Das <a href="lorentz.html">Relativitätsprinzip</a> verlangt, dass jedes Naturgesetz in allen Inertialsystemen dieselbe Form
             hat. Man sagt, es soll <strong>forminvariant</strong> oder <strong>kovariant</strong> unter Lorentz-Transformationen sein. Wie man
             das sicherstellt, zeigt schon die gewöhnliche Mechanik bei Drehungen des Koordinatensystems. Ein skalares Gesetz $a = b$ ändert
             sich nicht, weil $a$ und $b$ sich nicht ändern. Ein vektorielles Gesetz $\vec{a} = \vec{b}$, also $a_j = b_j$ für $j = 1, 2, 3$,
             ändert seine Komponenten, aber beide Seiten werden mit derselben Drehmatrix umgerechnet, und $a'_j = b'_j$ bleibt richtig.</p>
-          <p>Daraus folgt das Rezept dieses Themas: <em>Ein Gesetz ist forminvariant unter Lorentz-Transformationen, wenn alle seine Terme
+          <p data-symbole='{"F": "Kraft", "v": "Geschwindigkeit des Körpers"}'>Daraus folgt das Rezept dieses Themas: <em>Ein Gesetz ist forminvariant unter Lorentz-Transformationen, wenn alle seine Terme
             Vierer-Tensoren derselben Stufe und Indexstellung sind.</em> Die Newtonsche Gleichung $m\ddot{\vec{x}} = \vec{F}$ ist das nicht; sie
             ist nur unter Galilei-Transformationen forminvariant und gilt deshalb nur für $v \ll c$. Zur Vorsicht: Das Wort „kovariant“
             bezeichnet unten auch eine Sorte von Komponenten (mit unteren Indizes). Beide Bedeutungen sind gebräuchlich und haben nichts
@@ -179,8 +241,7 @@
             steht, wird von 0 bis 3 summiert. Die Basisvektoren sind $\underline{e}_\mu = \partial\underline{x}/\partial x^\mu$. Ein zweites
             Inertialsystem $\Sigma'$ hat eigene Koordinaten und eine eigene Basis; den Strich schreibt man an den Index,
             $\underline{x} = x^{\mu'}\underline{e}_{\mu'}$. Die <a href="lorentz.html">Lorentz-Transformation</a> ist linear,</p>
-          $$ x^{\mu'} = \Lambda^{\mu'}{}_{\nu}\,x^\nu , \qquad \Lambda^{\mu'}{}_{\nu} = \frac{\partial x^{\mu'}}{\partial x^\nu} , \qquad
-             \Lambda = \begin{pmatrix} \gamma & -\beta\gamma & 0 & 0 \\ -\beta\gamma & \gamma & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} , $$
+          $$ \begin{gathered} x^{\mu'} = \Lambda^{\mu'}{}_{\nu}\,x^\nu , \qquad \Lambda^{\mu'}{}_{\nu} = \frac{\partial x^{\mu'}}{\partial x^\nu} , \\ \Lambda = \begin{pmatrix} \gamma & -\beta\gamma & 0 & 0 \\ -\beta\gamma & \gamma & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} , \end{gathered} $$
           <p>und ihre Matrix ist die Jacobi-Matrix des Koordinatenwechsels; ausgeschrieben steht sie für einen Boost in $x$-Richtung da (im
             Thema Lorentz-Transformation heißt sie $L$). Setzt man das in $\underline{x} = x^{\mu'}\underline{e}_{\mu'}$ ein, folgt
             $x^\nu\underline{e}_\nu = x^\nu\,\underline{e}_{\mu'}\Lambda^{\mu'}{}_\nu$ für beliebige $x^\nu$, also</p>
@@ -206,8 +267,7 @@
 
           <h2>Metrik und Längenquadrat</h2>
           <p>Das invariante Abstandsquadrat eines Ereignisses vom Ursprung schreibt man als quadratische Form,</p>
-          $$ s^2 = (x^0)^2 - \sum_{i=1}^{3}(x^i)^2 = g_{\mu\nu}\,x^\mu x^\nu , \qquad
-             g_{\mu\nu} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & -1 \end{pmatrix} . $$
+          $$ \begin{gathered} s^2 = (x^0)^2 - \sum_{i=1}^{3}(x^i)^2 = g_{\mu\nu}\,x^\mu x^\nu , \\ g_{\mu\nu} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & -1 \end{pmatrix} . \end{gathered} $$
           <p>$g_{\mu\nu}$ ist die <strong>Metrik</strong> des Minkowski-Raums (oft auch $\eta_{\mu\nu}$ genannt), ihre Vorzeichenfolge
             $(+,-,-,-)$ heißt Signatur. Anders als die euklidische Metrik, die Einheitsmatrix, ist sie nicht positiv definit: $s^2$ kann negativ
             sein, und auch Vektoren $\ne 0$ können $s^2 = 0$ haben. Eine Norm im üblichen Sinn ist $s^2$ deshalb nicht.</p>
@@ -266,16 +326,16 @@
               <thead><tr><th>Größe</th><th>Komponenten</th><th>Quadrat</th><th>Thema</th></tr></thead>
               <tbody>
                 <tr><td>Ort</td><td>$x^\mu = (ct, \vec{x})$</td><td>$s^2$</td><td><a href="lorentz.html">Lorentz-Transformation</a></td></tr>
-                <tr><td>Vierergeschwindigkeit</td><td>$u^\mu = \gamma\,(c, \vec{v})$</td><td>$c^2$</td><td><a href="relativistische-dynamik.html">Energie und Impuls</a></td></tr>
+                <tr data-symbole='{"v": "Geschwindigkeit des Teilchens", "u": "Vierergeschwindigkeit des Teilchens"}'><td>Vierergeschwindigkeit</td><td>$u^\mu = \gamma\,(c, \vec{v})$</td><td>$c^2$</td><td><a href="relativistische-dynamik.html">Energie und Impuls</a></td></tr>
                 <tr><td>Viererimpuls</td><td>$p^\mu = (E/c, \vec{p})$</td><td>$m^2c^2$</td><td><a href="relativistische-dynamik.html">Energie und Impuls</a></td></tr>
                 <tr><td>Wellenvektor</td><td>$k^\mu = (\omega/c, \vec{k})$</td><td>$0$ (Licht)</td><td>dieses Thema</td></tr>
-                <tr><td>Viererstrom</td><td>$j^\mu = (c\rho, \vec{j})$</td><td>$\rho_0^2c^2$</td><td><a href="kovariante-elektrodynamik.html">Kovariante Elektrodynamik</a></td></tr>
+                <tr><td>Viererstrom</td><td>$j^\mu = (c\rho, \vec{j})$</td><td>$\rho_0^2c^2$ (gemeinsam bewegte Ladung)</td><td><a href="kovariante-elektrodynamik.html">Kovariante Elektrodynamik</a></td></tr>
                 <tr><td>Viererpotential</td><td>$A^\mu = (\varphi/c, \vec{A})$</td><td>nicht eichinvariant</td><td><a href="../elektrodynamik/eichung.html">Eichung</a></td></tr>
               </tbody>
             </table>
           </div>
 
-          <p>Ein schönes Beispiel ist die Phase einer ebenen Welle $e^{-\mathrm{i}(\omega t - \vec{k}\cdot\vec{r})}$. Sie zählt die Wellenberge,
+          <p data-symbole='{"e": "Eulersche Zahl (Exponentialfunktion)"}'>Ein schönes Beispiel ist die Phase einer ebenen Welle $e^{-\mathrm{i}(\omega t - \vec{k}\cdot\vec{r})}$. Sie zählt die Wellenberge,
             die an einem Ereignis schon vorbeigezogen sind, und diese Zahl hängt nicht vom Beobachter ab. Mit $k^\mu = (\omega/c, \vec{k})$ ist</p>
           $$ \varphi = \omega t - \vec{k}\cdot\vec{r} = \frac{\omega}{c}\,ct - \vec{k}\cdot\vec{r} = k_\mu x^\mu . $$
           <p>Weil $\varphi$ für jedes $x^\mu$ invariant ist, muss $k^\mu$ ein Vierervektor sein. Für Licht im Vakuum gilt $\omega = c|\vec{k}|$, also
@@ -312,12 +372,10 @@
           </figure>
 
           <h2>Tensoren</h2>
-          <p>Vierervektoren sind ein Spezialfall. Ein <strong>Tensor $k$-ter Stufe</strong> hat $4^k$ Komponenten mit $k$ Indizes, und bei einer
+          <p data-symbole='{"k": "Stufe des Tensors (Anzahl der Indizes)"}'>Vierervektoren sind ein Spezialfall. Ein <strong>Tensor $k$-ter Stufe</strong> hat $4^k$ Komponenten mit $k$ Indizes, und bei einer
             Lorentz-Transformation bekommt jeder obere Index einen Faktor $\Lambda$, jeder untere einen Faktor $\Lambda^{-1}$. Ein Tensor nullter
             Stufe ist ein <strong>Vierer-Skalar</strong> wie $s^2$, die Masse, die Ladung oder die Phase. Für die zweite Stufe gibt es drei Sorten:</p>
-          $$ T^{\mu'\nu'} = \Lambda^{\mu'}{}_\alpha\,\Lambda^{\nu'}{}_\beta\,T^{\alpha\beta} , \qquad
-             T_{\mu'\nu'} = (\Lambda^{-1})^\alpha{}_{\mu'}\,(\Lambda^{-1})^\beta{}_{\nu'}\,T_{\alpha\beta} , \qquad
-             T^{\mu'}{}_{\nu'} = \Lambda^{\mu'}{}_\alpha\,(\Lambda^{-1})^\beta{}_{\nu'}\,T^\alpha{}_\beta . $$
+          $$ \begin{gathered} T^{\mu'\nu'} = \Lambda^{\mu'}{}_\alpha\,\Lambda^{\nu'}{}_\beta\,T^{\alpha\beta} , \\ T_{\mu'\nu'} = (\Lambda^{-1})^\alpha{}_{\mu'}\,(\Lambda^{-1})^\beta{}_{\nu'}\,T_{\alpha\beta} , \\ T^{\mu'}{}_{\nu'} = \Lambda^{\mu'}{}_\alpha\,(\Lambda^{-1})^\beta{}_{\nu'}\,T^\alpha{}_\beta . \end{gathered} $$
           <p>In Matrixschreibweise ist die erste $T' = \Lambda\,T\,\Lambda^{\mathsf T}$ und die dritte $T' = \Lambda\,T\,\Lambda^{-1}$. Nur der gemischte
             Tensor transformiert also wie die Matrix einer linearen Abbildung beim Basiswechsel. Beispiele sind das Tensorprodukt
             $T^{\mu\nu} = a^\mu b^\nu$ zweier Vierervektoren, der <a href="kovariante-elektrodynamik.html">Feldstärketensor</a> $F^{\mu\nu}$ der
@@ -332,8 +390,7 @@
           <p>Die Ableitung nach einer kontravarianten Koordinate transformiert nach der Kettenregel wie eine kovariante Komponente:</p>
           $$ \frac{\partial}{\partial x^{\mu'}} = \frac{\partial x^\nu}{\partial x^{\mu'}}\,\frac{\partial}{\partial x^\nu} = (\Lambda^{-1})^\nu{}_{\mu'}\,\frac{\partial}{\partial x^\nu} . $$
           <p>Deshalb steht ihr Index unten. Der <strong>Vierergradient</strong> und seine kontravariante Form sind</p>
-          $$ \partial_\mu = \frac{\partial}{\partial x^\mu} = \left(\frac{1}{c}\frac{\partial}{\partial t},\ \vec{\nabla}\right) , \qquad
-             \partial^\mu = g^{\mu\nu}\partial_\nu = \left(\frac{1}{c}\frac{\partial}{\partial t},\ -\vec{\nabla}\right) . $$
+          $$ \begin{gathered} \partial_\mu = \frac{\partial}{\partial x^\mu} = \left(\frac{1}{c}\frac{\partial}{\partial t},\ \vec{\nabla}\right) , \\ \partial^\mu = g^{\mu\nu}\partial_\nu = \left(\frac{1}{c}\frac{\partial}{\partial t},\ -\vec{\nabla}\right) . \end{gathered} $$
           <p>Für ein skalares Feld $\varphi$ ist $\partial_\mu\varphi$ ein kovarianter Vierervektor, und $\mathrm{d}\varphi = \partial_\mu\varphi\,\mathrm{d}x^\mu$
             ist als Verjüngung invariant. Die <strong>Viererdivergenz</strong> eines Vektorfelds,</p>
           $$ \partial_\mu a^\mu = \frac{1}{c}\frac{\partial a^0}{\partial t} + \vec{\nabla}\cdot\vec{a} , $$
@@ -341,7 +398,7 @@
             $\partial_\mu j^\mu = \partial\rho/\partial t + \vec{\nabla}\cdot\vec{j} = 0$, und sie gilt damit in jedem Inertialsystem. Verjüngt man den
             Gradienten mit sich selbst, entsteht der d'Alembert-Operator:</p>
           $$ \partial_\mu\partial^\mu = \frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \Delta = -\Box , \qquad \Box = \Delta - \frac{1}{c^2}\frac{\partial^2}{\partial t^2} . $$
-          <p>Diese Website schreibt $\Box$ mit dem Laplace-Operator vorn; manche Bücher definieren ihn mit dem umgekehrten
+          <p data-symbole='{"e": "Eulersche Zahl (Exponentialfunktion)"}'>Diese Website schreibt $\Box$ mit dem Laplace-Operator vorn; manche Bücher definieren ihn mit dem umgekehrten
             Vorzeichen. Als Skalar ist $\Box$ invariant, die Wellengleichung $\Box\psi = 0$ hat also in jedem Inertialsystem dieselbe Form. Eine
             ebene Welle $e^{-\mathrm{i}k_\mu x^\mu}$ löst sie genau dann, wenn $k_\mu k^\mu = 0$ ist. Wie die
             Maxwell-Gleichungen in dieser Sprache aussehen, zeigt das Thema <a href="kovariante-elektrodynamik.html">Kovariante Elektrodynamik</a>.</p>
@@ -369,17 +426,15 @@
               $$ c\,\Delta t = 2{,}998\cdot 10^{8}\,\mathrm{m/s}\cdot 5{,}00\cdot 10^{-6}\,\mathrm{s} = 1499\,\mathrm{m} . $$</p>
 
             <p><strong>2. Abstandsquadrat.</strong>
-              $$ s^2 = (c\,\Delta t)^2 - (\Delta x)^2 = (1499\,\mathrm{m})^2 - (900\,\mathrm{m})^2 = 1{,}437\cdot 10^{6}\,\mathrm{m^2} , \qquad s = 1199\,\mathrm{m} . $$
+              $$ \begin{gathered} \begin{aligned} s^2 &= (c\,\Delta t)^2 - (\Delta x)^2 = (1499\,\mathrm{m})^2 - (900\,\mathrm{m})^2 \\ &= 1{,}437\cdot 10^{6}\,\mathrm{m^2} , \end{aligned} \\ s = 1199\,\mathrm{m} . \end{gathered} $$
               Es ist $s^2 \gt 0$, der Abstand ist zeitartig. Der erste Blitz kann den zweiten verursacht haben.</p>
 
             <p><strong>3. System mit $\Delta x' = 0$.</strong> Aus $\Delta x' = \gamma(\Delta x - \beta c\Delta t) = 0$:
-              $$ \beta = \frac{\Delta x}{c\,\Delta t} = \frac{900\,\mathrm{m}}{1499\,\mathrm{m}} = 0{,}6004 , \qquad v = \beta c = 1{,}80\cdot 10^{8}\,\mathrm{m/s} , \qquad
-                 \gamma = \frac{1}{\sqrt{1 - 0{,}6004^2}} = 1{,}2505 . $$
+              $$ \begin{gathered} \beta = \frac{\Delta x}{c\,\Delta t} = \frac{900\,\mathrm{m}}{1499\,\mathrm{m}} = 0{,}6004 , \\ v = \beta c = 1{,}80\cdot 10^{8}\,\mathrm{m/s} , \\ \gamma = \frac{1}{\sqrt{1 - 0{,}6004^2}} = 1{,}2505 . \end{gathered} $$
               Das ist das Ruhesystem eines Körpers, der mit $v = 900\,\mathrm{m}/5{,}00\,\mu\mathrm{s}$ vom ersten zum zweiten Blitz fliegt.</p>
 
             <p><strong>4. Zeit in diesem System.</strong>
-              $$ \Delta t' = \gamma\left(\Delta t - \frac{\beta\,\Delta x}{c}\right) = 1{,}2505\cdot\left(5{,}00\,\mu\mathrm{s} - \frac{0{,}6004\cdot 900\,\mathrm{m}}{2{,}998\cdot 10^{8}\,\mathrm{m/s}}\right)
-                 = 1{,}2505\cdot 3{,}198\,\mu\mathrm{s} = 4{,}00\,\mu\mathrm{s} . $$
+              $$ \begin{aligned} \Delta t' &= \gamma\left(\Delta t - \frac{\beta\,\Delta x}{c}\right) \\ &= 1{,}2505\cdot\left(5{,}00\,\mu\mathrm{s} - \frac{0{,}6004\cdot 900\,\mathrm{m}}{2{,}998\cdot 10^{8}\,\mathrm{m/s}}\right) \\ &= 1{,}2505\cdot 3{,}198\,\mu\mathrm{s} = 4{,}00\,\mu\mathrm{s} . \end{aligned} $$
               Probe über die Invariante: $s/c = 1199\,\mathrm{m}/(2{,}998\cdot 10^{8}\,\mathrm{m/s}) = 4{,}00\,\mu\mathrm{s}$ ✓</p>
 
             <p>Einheitencheck: $\mathrm{m/s}\cdot\mathrm{s} = \mathrm{m}$; $\mathrm{m}/\mathrm{m}$ einheitenlos; $\mathrm{m}/(\mathrm{m/s}) = \mathrm{s}$ ✓</p>
@@ -397,15 +452,15 @@
               einmal mit dem Skalarprodukt $p_\mu u^\mu$.</p>
 
             <p><strong>1. Masse aus dem Quadrat des Viererimpulses.</strong>
-              $$ mc^2 = \sqrt{E^2 - (p_xc)^2} = \sqrt{5{,}00^2 - 3{,}00^2}\,\mathrm{GeV} = 4{,}00\,\mathrm{GeV} . $$</p>
+              $$ \begin{aligned} mc^2 &= \sqrt{E^2 - (p_xc)^2} = \sqrt{5{,}00^2 - 3{,}00^2}\,\mathrm{GeV} \\ &= 4{,}00\,\mathrm{GeV} . \end{aligned} $$</p>
 
             <p><strong>2. Lorentz-Transformation.</strong> Mit $\gamma = 1/\sqrt{1 - 0{,}64} = 5/3$:
-              $$ E' = \gamma\,(E - \beta\,p_xc) = \tfrac{5}{3}\,(5{,}00 - 0{,}800\cdot 3{,}00)\,\mathrm{GeV} = 4{,}33\,\mathrm{GeV} , $$
-              $$ p_x'c = \gamma\,(p_xc - \beta E) = \tfrac{5}{3}\,(3{,}00 - 0{,}800\cdot 5{,}00)\,\mathrm{GeV} = -1{,}67\,\mathrm{GeV} . $$
+              $$ \begin{aligned} E' &= \gamma\,(E - \beta\,p_xc) \\ &= \tfrac{5}{3}\,(5{,}00 - 0{,}800\cdot 3{,}00)\,\mathrm{GeV} = 4{,}33\,\mathrm{GeV} , \end{aligned} $$
+              $$ \begin{aligned} p_x'c &= \gamma\,(p_xc - \beta E) \\ &= \tfrac{5}{3}\,(3{,}00 - 0{,}800\cdot 5{,}00)\,\mathrm{GeV} \\ &= -1{,}67\,\mathrm{GeV} . \end{aligned} $$
               Probe: $E'^2 - (p_x'c)^2 = (18{,}78 - 2{,}78)\,\mathrm{GeV^2} = 16{,}0\,\mathrm{GeV^2} = (mc^2)^2$ ✓</p>
 
             <p><strong>3. Kovariant.</strong> Die Vierergeschwindigkeit des Beobachters ist $u^\mu = \gamma\,(c, \beta c, 0, 0)$. Damit
-              $$ p_\mu u^\mu = \gamma\left(\frac{E}{c}\,c - p_x\,\beta c\right) = \gamma\,(E - \beta\,p_xc) = 4{,}33\,\mathrm{GeV} , $$
+              $$ \begin{aligned} p_\mu u^\mu &= \gamma\left(\frac{E}{c}\,c - p_x\,\beta c\right) = \gamma\,(E - \beta\,p_xc) \\ &= 4{,}33\,\mathrm{GeV} , \end{aligned} $$
               derselbe Wert wie in Schritt 2. Diese Form braucht keine Achse in Flugrichtung und gilt für jeden Beobachter.</p>
 
             <p>Einheitencheck: $p_\mu u^\mu$ hat die Einheit $(\mathrm{GeV}/c)\cdot(\mathrm{m/s}) = \mathrm{GeV}$, eine Energie ✓</p>
@@ -422,11 +477,10 @@
               <strong>Gesucht:</strong> der Viererwellenvektor in beiden Systemen und die Wellenlänge, die in der Rakete gemessen wird.</p>
 
             <p><strong>1. Wellenvektor im Laborsystem.</strong>
-              $$ k = \frac{2\pi}{\lambda} = \frac{2\pi}{633\cdot 10^{-9}\,\mathrm{m}} = 9{,}926\cdot 10^{6}\,\mathrm{m^{-1}} , \qquad
-                 k^\mu = \left(\frac{\omega}{c}, k, 0, 0\right) = (9{,}926;\ 9{,}926;\ 0;\ 0)\cdot 10^{6}\,\mathrm{m^{-1}} . $$</p>
+              $$ \begin{gathered} k = \frac{2\pi}{\lambda} = \frac{2\pi}{633\cdot 10^{-9}\,\mathrm{m}} = 9{,}926\cdot 10^{6}\,\mathrm{m^{-1}} , \\ \begin{aligned} k^\mu &= \left(\frac{\omega}{c}, k, 0, 0\right) \\ &= (9{,}926;\ 9{,}926;\ 0;\ 0)\cdot 10^{6}\,\mathrm{m^{-1}} . \end{aligned} \end{gathered} $$</p>
 
             <p><strong>2. Transformation.</strong> Mit $\gamma = 1/\sqrt{0{,}75} = 1{,}1547$:
-              $$ k^{0'} = \gamma\,(k^0 - \beta k^1) = 1{,}1547\cdot 0{,}5\cdot 9{,}926\cdot 10^{6}\,\mathrm{m^{-1}} = 5{,}731\cdot 10^{6}\,\mathrm{m^{-1}} , $$
+              $$ \begin{aligned} k^{0'} &= \gamma\,(k^0 - \beta k^1) \\ &= 1{,}1547\cdot 0{,}5\cdot 9{,}926\cdot 10^{6}\,\mathrm{m^{-1}} \\ &= 5{,}731\cdot 10^{6}\,\mathrm{m^{-1}} , \end{aligned} $$
               und ebenso $k^{1'} = \gamma\,(k^1 - \beta k^0) = 5{,}731\cdot 10^{6}\,\mathrm{m^{-1}}$. Es bleibt $k_{\mu'}k^{\mu'} = 0$: auch in der
               Rakete Licht ✓</p>
 
@@ -458,6 +512,12 @@
             </ol>
             <p>Bestimme jeweils $s^2$ und die Art des Abstands. Welche Ereignisse kann $O$ beeinflusst haben? Wie viel Zeit zeigt im Fall (a)
               eine Uhr an, die gleichförmig von $O$ zum Ereignis fliegt?</p>
+            <div class="ergebnis-check">
+              <label>(a) $s^2$ <span class="eingabe"><input data-wert="4.988" data-einheit="· 10⁴ m²"> <span class="einheit">· 10⁴ m²</span></span></label>
+              <label>(a) Eigenzeit <span class="eingabe"><input data-wert="0.74496" data-einheit="μs"> <span class="einheit">μs</span></span></label>
+              <label>(b) $s^2$ <span class="eingabe"><input data-wert="-7.012" data-einheit="· 10⁴ m²"> <span class="einheit">· 10⁴ m²</span></span></label>
+              <label>(c) $s^2$ <span class="eingabe"><input data-wert="0" data-einheit="m²"> <span class="einheit">m²</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Rechne zuerst $c\Delta t$ in Metern aus und vergleiche mit $\Delta x$: Das Vorzeichen von $s^2 = (c\Delta t)^2 - \Delta x^2$ entscheidet über zeitartig, raumartig oder lichtartig. Nur bei zeit- oder lichtartigem Abstand kann ein Signal von $O$ das Ereignis erreichen. Eine Uhr, die bei beiden Ereignissen dabei ist, zeigt die Eigenzeit $s/c$.</p>
@@ -483,6 +543,12 @@
               <li>Berechne das Quadrat von $\underline{a} + \underline{b}$. Sind $\underline{a}$ und $\underline{b}$ die Viererimpulse zweier Photonen
                 in $\mathrm{GeV}/c$, welche invariante Masse hat das Paar?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$a_\mu a^\mu$ <span class="eingabe"><input data-wert="0"> <span class="einheit"></span></span></label>
+              <label>$b_\mu b^\mu$ <span class="eingabe"><input data-wert="0"> <span class="einheit"></span></span></label>
+              <label>$a_\mu b^\mu$ <span class="eingabe"><input data-wert="5"> <span class="einheit"></span></span></label>
+              <label>invariante Masse <span class="eingabe"><input data-wert="3.1623"> <span class="einheit">GeV/$c^2$</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Mit der Metrik $\mathrm{diag}(1,-1,-1,-1)$ wechseln beim Herunterziehen des Index nur die Raumkomponenten ihr Vorzeichen. Das Skalarprodukt ist Zeitkomponente mal Zeitkomponente minus die Summe der räumlichen Produkte. Für das Paar quadrierst du die Summe der Vektoren; die invariante Masse ist die Wurzel daraus.</p>
@@ -541,6 +607,11 @@
               <li>Für welche Beobachter schlägt B vor A ein? Rechne das Beispiel $\beta = 0{,}800$ in Richtung von A nach B.</li>
               <li>Welchen kleinsten Abstand der beiden Einschläge misst irgendein Beobachter?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>(b) $v/c$ <span class="eingabe"><input data-wert="0.49967"> <span class="einheit"></span></span></label>
+              <label>(c) $\Delta t'$ <span class="eingabe"><input data-wert="-0.50089" data-einheit="ms"> <span class="einheit">ms</span></span></label>
+              <label>(d) kleinster Abstand <span class="eingabe"><input data-wert="259.87" data-einheit="km"> <span class="einheit">km</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Vergleiche $c\Delta t$ mit $\Delta x$: Reicht die Zeit, damit Licht von A nach B kommt? Für die Gleichzeitigkeit setzt du $\Delta t' = \gamma(\Delta t - v\Delta x/c^2)$ gleich null. Das Vorzeichen von $\Delta t'$ für andere Geschwindigkeiten liest du an derselben Formel ab.</p>
@@ -558,7 +629,7 @@
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"Q": "Gesamtladung der Wolke", "v": "Geschwindigkeit der Wolke im Labor", "ρ": "Ladungsdichte im Labor", "ρ_0": "Ladungsdichte im Ruhesystem der Wolke"}'>
             <h3>Aufgabe 5
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -570,6 +641,11 @@
               <li>Erkläre mit der Längenkontraktion, warum $\rho$ im Labor größer ist, und warum die Gesamtladung trotzdem gleich bleibt.</li>
               <li>Berechne $j_\mu j^\mu$ und deute das Ergebnis.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$\rho$ <span class="eingabe"><input data-wert="1.6667" data-einheit="μC/m³"> <span class="einheit">μC/m³</span></span></label>
+              <label>$j_x$ <span class="eingabe"><input data-wert="399.73" data-einheit="A/m²"> <span class="einheit">A/m²</span></span></label>
+              <label>$j_\mu j^\mu$ <span class="eingabe"><input data-wert="8.988" data-einheit="· 10⁴ A²/m⁴"> <span class="einheit">· 10⁴ A²/m⁴</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Schreib $\partial_\mu j^\mu$ aus, mit $\partial_0 = \tfrac{1}{c}\partial_t$. Für das Labor berechnest du die Vierergeschwindigkeit $u^\mu = \gamma(c, \vec{v})$ und multiplizierst mit $\rho_0$. Für die Erklärung: Dieselbe Ladung steckt im Labor in einem Volumen, das in Bewegungsrichtung verkürzt ist.</p>
@@ -579,7 +655,7 @@
               <p>(a) $\partial_\mu j^\mu = \frac{1}{c}\frac{\partial(c\rho)}{\partial t} + \vec{\nabla}\cdot\vec{j} = \frac{\partial\rho}{\partial t} + \vec{\nabla}\cdot\vec{j}$.
                 Null gesetzt ist das die Kontinuitätsgleichung, und weil links ein Skalar steht, gilt sie in allen Inertialsystemen.<br>
                 (b) $\gamma = 5/3$, $u^\mu = \gamma\,(c, v, 0, 0)$. Also $\rho = \gamma\rho_0 = 1{,}67\,\mu\mathrm{C/m^3}$ und
-                $j_x = \gamma\rho_0 v = 1{,}667\cdot 10^{-6}\,\mathrm{C/m^3}\cdot 0{,}800\cdot 2{,}998\cdot 10^{8}\,\mathrm{m/s} = 399{,}8\,\mathrm{A/m^2}$.<br>
+                $j_x = \gamma\rho_0 v = \tfrac53\cdot 1{,}00\cdot 10^{-6}\,\mathrm{C/m^3}\cdot 0{,}800\cdot 2{,}998\cdot 10^{8}\,\mathrm{m/s} = 400\,\mathrm{A/m^2}$.<br>
                 (c) Im Labor ist die Wolke in Flugrichtung um $1/\gamma$ verkürzt, quer dazu nicht; ihr Volumen ist also um $1/\gamma$ kleiner. Dieselbe
                 Ladung auf kleinerem Volumen ergibt die um $\gamma$ größere Dichte. Die Ladung selbst ist ein Skalar: Sie zählt Teilchen, und eine Zahl
                 hängt nicht vom Beobachter ab. $\rho$ ist dagegen die nullte Komponente eines Vierervektors und transformiert.<br>
@@ -604,6 +680,10 @@
               <li>Zeige allgemein $\cos\theta' = (\cos\theta - \beta)/(1 - \beta\cos\theta)$ für die Ausbreitungsrichtung des Lichts. Was sieht die
                 Besatzung für $\beta \to 1$?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Frequenz <span class="eingabe"><input data-wert="1.25"> <span class="einheit">· $\omega$</span></span></label>
+              <label>Winkel <span class="eingabe"><input data-wert="53.13" data-einheit="°"> <span class="einheit">°</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Transformiere den Wellenvektor mit dem Boost in $x$-Richtung; die $y$-Komponente bleibt gleich. Die Frequenz im Raumschiff ist $c$ mal die neue Zeitkomponente. Für den Winkel vergleichst du $x$- und $y$-Komponente im Raumschiff; denk daran, dass der Stern entgegen der Richtung des Wellenvektors steht.</p>

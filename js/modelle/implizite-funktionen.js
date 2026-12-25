@@ -137,6 +137,11 @@
 
       var c = STUFEN[z.stufe], W = wege[z.stufe];
       var P = punktAuf(W, z.anteil), A = P.ast;
+      /* nahe p = 0 auf das Ende des Astes einrasten, damit Werte und Status zusammenpassen */
+      if (Math.abs(P.p) < 0.035) {
+        P.x = Math.abs(P.x - A.lo) < Math.abs(P.x - A.hi) ? A.lo : A.hi;
+        P.p = 0;
+      }
 
       /* der Ast als Graph */
       s("polyline", { "class": "kurve blau", points: linienzug(A.pts.map(function (q) { return [X(q[0]), Y(q[1])]; })) }, g);

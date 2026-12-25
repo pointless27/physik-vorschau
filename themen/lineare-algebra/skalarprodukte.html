@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Euklidische und unitäre Vektorräume">
+  <meta property="og:description" content="Skalarprodukte anschaulich und exakt: Länge, Winkel und Senkrechtstehen in beliebigen Vektorräumen, Cauchy-Schwarz, Orthonormalbasen, Projektion, Gram-Schmidt, Funktionen als Vektoren, komplexe Skalarprodukte, orthogonale und unitäre Matrizen, mit Gitarrensaite, Polarisation, Strahlteiler und Drehungen.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Euklidische und unitäre Vektorräume</title>
   <meta name="description" content="Skalarprodukte anschaulich und exakt: Länge, Winkel und Senkrechtstehen in beliebigen Vektorräumen, Cauchy-Schwarz, Orthonormalbasen, Projektion, Gram-Schmidt, Funktionen als Vektoren, komplexe Skalarprodukte, orthogonale und unitäre Matrizen, mit Gitarrensaite, Polarisation, Strahlteiler und Drehungen.">
@@ -23,16 +30,19 @@
     "V": "Vektorraum",
     "W": "Untervektorraum",
     "K": "Körper der Skalare (ℝ oder ℂ)",
-    "x": "Vektor",
-    "y": "Vektor",
-    "z": "Vektor bzw. komplexe Zahl",
+    "x": "Vektor bzw. x-Achse",
+    "y": "Vektor bzw. y-Achse",
+    "z": "Vektor bzw. komplexe Zahl bzw. z-Achse",
     "u": "Vektor",
     "v": "Vektor",
     "w": "Vektor",
     "x_i": "i-te Koordinate von x",
     "y_i": "i-te Koordinate von y",
+    "x_j": "j-te Koordinate von x",
+    "y_j": "j-te Koordinate von y",
     "x_1": "erste Koordinate von x",
     "x_2": "zweite Koordinate von x",
+    "x_3": "dritte Koordinate von x",
     "y_1": "erste Koordinate von y",
     "y_2": "zweite Koordinate von y",
     "x_n": "letzte Koordinate von x",
@@ -81,7 +91,9 @@
     "r": "Korrelationskoeffizient",
     "δ_ij": "Kronecker-Delta (1 für i = j, sonst 0)",
     "μ": "Zahl",
-    "ϑ": "Winkel zur Achse"
+    "ϑ": "Winkel zur Achse",
+    "y′": "zweiter Vektor, der dieselbe Eigenschaft hat wie y",
+    "y′_0": "Ableitung der Auslenkung y₀, also die Steigung der Saite"
   }
   </script>
 </head>
@@ -89,6 +101,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="a k" d="M50 98L204 98M198 101.6L204 98L198 94.4"/><path class="b k" d="M50 98L142 26M139.5 32.5L142 26L135.1 26.9"/><path class="g d" d="M142 26L142 98"/><path class="l k" d="M50 104L142 104"/><path class="g n" d="M130 98L130 86L142 86"/><path class="l" d="M84 98L83.9 95.2L83.5 92.4L83 89.6L82.1 86.9L81.1 84.3L79.9 81.8L78.4 79.4L76.8 77.1"/><text class="fl" x="96" y="122" font-size="14">⟨a, b⟩</text></svg>
         <h1>Euklidische und unitäre Vektorräume</h1>
         <p class="untertitel">Länge, Winkel und Senkrechtstehen in jedem
           Vektorraum: Mit einem Skalarprodukt zerlegt man den Klang einer
@@ -100,11 +113,30 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">In der Ebene kann der Winkel zwischen zwei
+              zufälligen Pfeilen alles Mögliche sein. Wie ist das in einem
+              Raum mit tausend Dimensionen?</p>
+            <div class="wahl">
+              <button>Genauso, jeder Winkel ist gleich wahrscheinlich</button>
+              <button data-richtig>Fast alle Pfeile stehen nahezu senkrecht aufeinander</button>
+              <button>Fast alle Pfeile zeigen in ähnliche Richtungen</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>In
+              tausend Dimensionen weicht der Winkel meist weniger als vier
+              Grad von 90 Grad ab. So viel Platz ist dort. Was „senkrecht“
+              in so einem Raum überhaupt heißen soll, wird gleich
+              geklärt.</p>
+          </div>
+
           <p>Zupfst du eine Gitarrensaite nah am Steg, klingt sie hell und
             hart; in der Mitte gezupft klingt sie weich und hohl. Die Tonhöhe
             ist beide Male dieselbe. Der Unterschied liegt in den Obertönen:
             Jede Saite schwingt in einer Grundform, einem halben Sinusbogen,
-            und in Formen mit zwei, drei, vier Bögen. Die Form, in die du die
+            und in Formen mit zwei, drei, vier Bögen.</p>
+
+          <p>Die Form, in die du die
             Saite vor dem Loslassen ziehst, ist eine Mischung dieser
             Sinusformen. Wie viel von jedem Oberton darin steckt, findest du mit
             demselben Werkzeug, mit dem du bei Pfeilen misst, wie sehr zwei in
@@ -112,7 +144,7 @@
             Dass das mit Funktionen genauso geht wie mit Pfeilen, ist die
             Idee dieser Seite.</p>
 
-          <h2 id="axiome">Was ein Skalarprodukt können muss</h2>
+          <h2 id="axiome">Was muss ein Skalarprodukt können?</h2>
 
           <p>Für Pfeile kennst du das
             <a href="../rechenmethoden/vektoren.html#skalarprodukt">Skalarprodukt</a>
@@ -120,7 +152,9 @@
             Summe der Produkte der Komponenten. Die Mathematik nennt jede Vorschrift
             mit denselben Rechenregeln ein Skalarprodukt. Es sind drei: Man darf die Faktoren vertauschen, es ist in jedem Faktor
             linear, und ein Vektor mit sich selbst multipliziert ergibt eine
-            positive Zahl, außer beim Nullvektor. Die Länge eines Vektors ist die Wurzel aus dem
+            positive Zahl, außer beim Nullvektor.</p>
+
+          <p>Die Länge eines Vektors ist die Wurzel aus dem
             Skalarprodukt mit sich selbst, und senkrecht heißen zwei Vektoren,
             wenn ihr Skalarprodukt null ist. Ein reeller Vektorraum mit
             Skalarprodukt heißt <strong>euklidisch</strong>.</p>
@@ -149,7 +183,7 @@
             </div>
           </div>
 
-          <h2 id="onb">Senkrechte Basen sparen Arbeit</h2>
+          <h2 id="onb">Warum sparen senkrechte Bausteine Arbeit?</h2>
 
           <p>In einem schiefen Koordinatensystem sind Koordinaten mühsam: Um
             einen Vektor aus den Basisvektoren zusammenzusetzen, musst du ein
@@ -171,7 +205,7 @@
             </div>
           </div>
 
-          <h2 id="funktionen">Funktionen als Vektoren</h2>
+          <h2 id="funktionen">Können zwei Kurven senkrecht aufeinander stehen?</h2>
 
           <p>Funktionen kann man addieren und mit Zahlen strecken, sie bilden
             einen <a href="vektorraeume.html">Vektorraum</a>. Ein Skalarprodukt
@@ -204,7 +238,7 @@
 <text class="kupfer halo" x="394.4" y="219.8" text-anchor="start">sin(2πt/L)</text>
 <text class="halo" x="163.4" y="106.2" text-anchor="middle">+</text>
 <text class="halo" x="356.6" y="163.1" text-anchor="middle">−</text>
-<text class="klein halo" x="104.6" y="74.5" text-anchor="end">Produkt</text>
+<text class="klein halo" x="176" y="84" text-anchor="middle">Produkt</text>
 </svg>
 <figcaption>Abb. 1: Grundform $\sin(\pi t/L)$ (blau) und erster
               Oberton $\sin(2\pi t/L)$ (rot) einer Saite der Länge $L$.
@@ -223,18 +257,21 @@
             <span class="titel">Zum Ausprobieren</span>
             <figcaption>Oben die gezupfte Saite (grau) und ihre Näherung aus den
               ersten $N$ Sinusformen (rot), unten die Anteile der ersten zehn
-              Formen. Jede Säule ist ein Skalarprodukt. Verschiebe die
+              Formen. Jede Säule ist bis auf den festen Faktor
+              $2/L$ ein Skalarprodukt. Verschiebe die
               Zupfstelle: Bei einem Fünftel der Länge fehlen die 5. und die
               10. Schwingungsform, in der Mitte alle mit gerader Nummer.</figcaption>
           </figure>
 
-          <h2 id="komplex">Komplexe Vektoren</h2>
+          <h2 id="komplex">Was ändert sich mit komplexen Zahlen?</h2>
 
           <p>In der Quantenmechanik und in der Optik haben Vektoren komplexe
             Einträge. Die einfache Summe der Produkte taugt dort nicht: Der
             Vektor $(1, \mathrm i)$ hätte mit sich selbst das Produkt
             $1 + \mathrm i^2 = 0$, also die Länge null. Abhilfe schafft die
-            komplexe Konjugation. Man konjugiert in jedem Produkt einen Faktor,
+            komplexe Konjugation.</p>
+
+          <p>Man konjugiert in jedem Produkt einen Faktor,
             dann steht beim Vektor mit sich selbst $|z|^2$, und das ist nie
             negativ. Der Preis: Vertauscht man die Faktoren, wird das Ergebnis
             konjugiert. Ein komplexer Vektorraum mit solchem Skalarprodukt
@@ -251,14 +288,16 @@
             </div>
           </div>
 
-          <h2 id="orthogonal">Abbildungen, die nichts verzerren</h2>
+          <h2 id="orthogonal">Welche Abbildungen verzerren nichts?</h2>
 
           <p>Drehungen und Spiegelungen ändern weder Längen noch Winkel; sie
             erhalten das Skalarprodukt. Ihre Matrizen erkennt man sofort: Die
             Spalten bilden eine Orthonormalbasis, denn sie sind die Bilder der
             Einheitsvektoren. Daraus folgt, dass man eine solche
             <strong>orthogonale Matrix</strong> umkehrt, indem man sie
-            transponiert. Im Komplexen heißen die passenden Matrizen
+            transponiert.</p>
+
+          <p>Im Komplexen heißen die passenden Matrizen
             <strong>unitär</strong>. Sie beschreiben in der Quantenmechanik die
             Zeitentwicklung und jeden verlustfreien Strahlteiler: Die
             Gesamtwahrscheinlichkeit bleibt $1$. Eine Grenze zeigt die
@@ -292,7 +331,7 @@
                 anderen zu finden, ist das Betragsquadrat ihres Skalarprodukts
                 (<a href="../quantenphysik/formalismus.html#hilbertraum">Hilbertraum</a>).</li>
               <li><strong>Polarisation:</strong> Welcher Anteil des Lichts einen
-                Filter passiert, ist ein komplexes Skalarprodukt von
+                Filter passiert, ist das Betragsquadrat eines komplexen Skalarprodukts von
                 Jones-Vektoren
                 (<a href="../optik/polarisation.html#jones">Jones-Vektoren</a>,
                 Aufgabe 2).</li>
@@ -322,19 +361,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Kann man sinnvoll sagen, dass zwei Funktionen senkrecht aufeinander stehen, obwohl man sie gar nicht als Pfeile zeichnen kann?</summary>
-              <p>Ja. Senkrecht heißt allgemein: Das Skalarprodukt ist null. Für Funktionen ist das Skalarprodukt die Fläche unter dem Produkt der beiden. Bei der Grundform und dem ersten Oberton einer Saite heben sich die positive und die negative Fläche genau auf, also stehen sie senkrecht.</p>
-            </details>
-            <details class="frage">
-              <summary>Du zupfst eine Saite genau in der Mitte. Kommt im Klang der Oberton mit zwei Bögen vor, dessen Knoten genau in der Mitte liegt?</summary>
-              <p>Nein. Wie viel von einer Schwingungsform im Klang steckt, ist das Skalarprodukt der gezupften Form mit dieser Schwingungsform. Zupfst du an einem Knoten dieser Form, ist es null. Bei der Mitte fallen sogar alle Formen mit gerader Nummer weg, weil sie alle dort einen Knoten haben.</p>
-            </details>
-            <details class="frage">
-              <summary>Bei Vektoren mit komplexen Einträgen addiert jemand für das Längenquadrat einfach die Quadrate der Einträge, wie bei Pfeilen. Was kann dabei schiefgehen?</summary>
-              <p>Ein Vektor, der nicht null ist, kann die Länge null bekommen. Beim Vektor $(1, \mathrm i)$ ergibt die Summe der Quadrate $1 + \mathrm i^2 = 0$. Deshalb konjugiert man in jedem Produkt einen Faktor; dann stehen dort Betragsquadrate, die nie negativ sind, und nur der Nullvektor hat die Länge null.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Kann man sinnvoll sagen, dass zwei Funktionen senkrecht aufeinander stehen, obwohl man sie gar nicht als Pfeile zeichnen kann?</p>
+              <div class="wahl">
+                <button>Nein, das ist nur eine Redensart</button>
+                <button data-richtig>Ja, wenn die Fläche unter dem Produkt null ist</button>
+                <button>Ja, wenn sich ihre Kurven rechtwinklig schneiden</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Senkrecht heißt allgemein: Das Skalarprodukt ist null. Für Funktionen ist das Skalarprodukt die Fläche unter dem Produkt der beiden. Bei der Grundform und dem ersten Oberton einer Saite heben sich die positive und die negative Fläche genau auf, also stehen sie senkrecht.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Du zupfst eine Saite genau in der Mitte. Kommt im Klang der Oberton mit zwei Bögen vor, dessen Knoten genau in der Mitte liegt?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, dort liegt sein Knoten</button>
+                <button>Ja, besonders laut</button>
+                <button>Ja, aber nur leise</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Wie viel von einer Schwingungsform im Klang steckt, ist das Skalarprodukt der gezupften Form mit dieser Schwingungsform. Zupfst du an einem Knoten dieser Form, ist es null. Bei der Mitte fallen sogar alle Formen mit gerader Nummer weg, weil sie alle dort einen Knoten haben.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Bei Vektoren mit komplexen Einträgen addiert jemand für das Längenquadrat einfach die Quadrate der Einträge, wie bei Pfeilen. Was kann dabei schiefgehen?</p>
+              <div class="wahl">
+                <button>Nichts, das ist richtig</button>
+                <button>Die Länge wird zu groß</button>
+                <button data-richtig>Die Länge kann null werden</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Ein Vektor, der nicht null ist, kann die Länge null bekommen. Beim Vektor $(1, \mathrm i)$ ergibt die Summe der Quadrate $1 + \mathrm i^2 = 0$. Deshalb konjugiert man in jedem Produkt einen Faktor; dann stehen dort Betragsquadrate, die nie negativ sind, und nur der Nullvektor hat die Länge null.</p>
+            </div>
           </div>
         </section>
 
@@ -376,7 +430,7 @@
             <li>$K^n$ mit $\langle x, y \rangle = \sum_i x_i \overline{y_i} = x^{\mathsf T}\overline{y}$ (Standard-Skalarprodukt).</li>
             <li>$\mathbb R^n$ mit $\langle x, y \rangle_M = x^{\mathsf T} M y$ für eine
               symmetrische Matrix $M$ mit $x^{\mathsf T} M x \gt 0$ für alle $x \ne 0$.</li>
-            <li>Der Raum $C([a, b])$ der stetigen Funktionen mit
+            <li data-symbole='{"a": "linke Intervallgrenze", "b": "rechte Intervallgrenze"}'>Der Raum $C([a, b])$ der stetigen Funktionen mit
               $\langle f, g \rangle = \int_a^b f(t)\,\overline{g(t)}\,\mathrm dt$.
               Positiv definit ist es, weil eine stetige Funktion mit
               $\int |f|^2 = 0$ überall null ist.</li>
@@ -456,7 +510,7 @@
 
           <div class="merkkasten">
             <span class="titel">Definition</span>
-            <p>$v$ und $w$ heißen <strong>orthogonal</strong>, $v \perp w$, wenn
+            <p data-symbole='{"A": "Teilmenge von V", "a": "Element von A"}'>$v$ und $w$ heißen <strong>orthogonal</strong>, $v \perp w$, wenn
               $\langle v, w \rangle = 0$. Für $A \subseteq V$ ist
               $A^\perp = \{ v \in V \mid \langle v, a \rangle = 0 \text{ für alle } a \in A \}$
               das <strong>orthogonale Komplement</strong>; es ist ein
@@ -480,7 +534,7 @@
             $e_j$ sofort $c_j = 0$. Ist $x = \sum_i c_i e_i$, so gibt dasselbe
             Skalarprodukt $\langle x, e_j \rangle = c_j$. Die beiden anderen
             Formeln folgen durch Einsetzen; Bessel ergibt sich aus dem
-            Projektionssatz unten. Die mittlere Formel sagt: In
+            Projektionssatz unten. Die letzte Formel sagt: In
             Orthonormalkoordinaten ist jedes Skalarprodukt das
             Standard-Skalarprodukt. Im Komplexen kommt es auf die Reihenfolge
             an. Mit der Physik-Konvention lautet die Entwicklung
@@ -488,7 +542,7 @@
 
           <div class="alltag">
             <span class="titel">In der Physik: Fourier-Reihe und Energie</span>
-            <p>Auf $[0, L]$ bilden die Funktionen
+            <p data-symbole='{"e_n": "normierte n-te Sinusform", "n": "Nummer der Schwingungsform"}'>Auf $[0, L]$ bilden die Funktionen
               $e_n(t) = \sqrt{2/L}\,\sin(n\pi t/L)$ ein Orthonormalsystem, und
               es ist vollständig: Jede quadratintegrierbare Saitenform lässt
               sich danach entwickeln. Das ist die Sinus-Fourier-Reihe. Die
@@ -505,7 +559,7 @@
             <p>$W \subseteq V$ sei ein Untervektorraum mit ONB
               $(e_1, \dots, e_m)$. Die Abbildung
               $$ P_W(v) = \sum_{k=1}^m \langle v, e_k \rangle\, e_k $$
-              ist linear, $P_W$ ist auf $W$ die Identität, und
+              ist linear, $P_W(v)$ liegt in $W$, $P_W$ ist auf $W$ die Identität, und
               $v - P_W(v) \perp W$. Diese Eigenschaften legen $P_W$ eindeutig
               fest. $P_W(v)$ ist der Punkt von $W$ mit dem kleinsten Abstand zu
               $v$:
@@ -513,7 +567,7 @@
           </div>
 
           <figure class="abbildung">
-            <svg class="abb" viewBox="0 0 520 300" role="img" aria-label="Schräg von oben gesehene Ebene W als Parallelogramm. Ein schwarzer Pfeil v ragt aus der Ebene, ein blauer Pfeil liegt in der Ebene unter seiner Spitze, ein roter senkrechter Pfeil verbindet beide. Gestrichelt ein Abstand zu einem anderen Punkt w der Ebene.">
+            <svg class="abb" viewBox="0 0 520 300" role="img" aria-label="Schräg von oben gesehene Ebene W als Parallelogramm. Ein Pfeil v ragt aus der Ebene, ein blauer Pfeil liegt in der Ebene unter seiner Spitze, ein roter senkrechter Pfeil verbindet beide. Gestrichelt ein Abstand zu einem anderen Punkt w der Ebene.">
 <defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2-blau" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb2-kupfer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
 <polygon class="flaeche" points="14.7,244.2 386.7,244.2 519.1,173.8 147.1,173.8"/>
 <polyline class="hilfslinie" fill="none" points="14.7,244.2 386.7,244.2 519.1,173.8 147.1,173.8 14.7,244.2"/>
@@ -533,7 +587,7 @@
 <text class="halo" x="507.1" y="193.8" text-anchor="end">W</text>
 </svg>
 <figcaption>Abb. 2: Orthogonale Projektion auf eine Ebene $W$. Der
-              Vektor $v$ (schwarz) zerfällt in seinen Schatten $P_W(v)$ in der
+              Vektor $v$ zerfällt in seinen Schatten $P_W(v)$ in der
               Ebene (blau) und das Lot $v - P_W(v)$ (rot), das auf allen
               Vektoren von $W$ senkrecht steht. Jeder andere Punkt $w$ der
               Ebene ist weiter von $v$ entfernt.</figcaption>
@@ -640,7 +694,7 @@
 
           <div class="merkkasten">
             <span class="titel">Definition und Satz</span>
-            <p>$V$ sei endlichdimensional. $F\colon V \to V$ heißt
+            <p>$V$ sei endlichdimensional. Eine lineare Abbildung $F\colon V \to V$ heißt
               <strong>orthogonal</strong> ($K = \mathbb R$) bzw.
               <strong>unitär</strong> ($K = \mathbb C$), wenn
               $\langle F v, F w \rangle = \langle v, w \rangle$ für alle $v, w$.
@@ -683,7 +737,7 @@
             Eigenraum zu $1$ und bildet mit der $x$-Achse den Winkel
             $\alpha/2$.</p>
 
-          <div class="merkkasten">
+          <div class="merkkasten" data-symbole='{"n": "Einheitsvektor der Drehachse"}'>
             <span class="titel">Satz (Drehungen im Raum)</span>
             <p>Jedes $Q \in \mathrm{SO}(3)$ ist eine Drehung um eine Achse
               $\mathbb R n$ mit $Qn = n$ um einen Winkel $\alpha$ mit
@@ -692,7 +746,7 @@
               Drehung (Drehspiegelung).</p>
           </div>
 
-          <p>Das charakteristische Polynom hat Grad $3$, also eine reelle
+          <p data-symbole='{"n": "Einheitsvektor der Drehachse"}'>Das charakteristische Polynom hat Grad $3$, also eine reelle
             Nullstelle; wegen $|\lambda| = 1$ ist sie $\pm 1$. Die beiden
             anderen sind entweder ein Paar $\mathrm e^{\pm\mathrm i\alpha}$
             mit Produkt $1$; dann ist die reelle Nullstelle gleich
@@ -765,7 +819,7 @@
               <li>Die linke Seite direkt: Die Steigungen sind $h/(pL)$ und $-h/((1-p)L)$,
                 also
                 $$ \begin{aligned} \int_0^L y_0'^2\,\mathrm dt &= \frac{h^2}{L\,p(1 - p)} = \frac{9{,}0\,\mathrm{mm^2}}{0{,}65\,\mathrm m \cdot 0{,}16} \\ &= 86{,}5\,\mathrm{mm^2/m} . \end{aligned} $$</li>
-              <li>Anteil des Grundtons:
+              <li data-symbole='{"E": "Energie der gezupften Saite", "E_1": "Energie im Grundton"}'>Anteil des Grundtons:
                 $$ \frac{E_1}{E} = \frac{\tfrac L2 (\pi/L)^2 b_1^2}{h^2/(L\,p(1 - p))} = \frac{2\sin^2(\pi p)}{\pi^2 p(1 - p)} = 0{,}44 . $$</li>
             </ol>
             <p>Einheitencheck: $b_n$ hat die Einheit von $h$; in Schritt 6 steht
@@ -827,7 +881,7 @@
               im Allgemeinen aber nicht.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"R_x": "Drehung um die x-Achse", "R_z": "Drehung um die z-Achse", "Q": "Gesamtdrehung", "n": "Einheitsvektor der Drehachse", "α": "Drehwinkel", "Q′": "Gesamtdrehung in umgekehrter Reihenfolge"}'>
+          <div class="beispiel" data-symbole='{"R_x": "Drehung um die x-Achse", "R_z": "Drehung um die z-Achse", "Q": "Gesamtdrehung", "n": "Einheitsvektor der Drehachse", "n_1": "erste Komponente von n", "n_2": "zweite Komponente von n", "n_3": "dritte Komponente von n", "α": "Drehwinkel", "Q′": "Gesamtdrehung in umgekehrter Reihenfolge"}'>
             <h3>Beispiel 3: Zwei Drehungen sind eine Drehung</h3>
             <p>Eine Drohne dreht sich zuerst um $90°$ um die senkrechte
               $z$-Achse und dann um $90°$ um die raumfeste $x$-Achse (beides
@@ -838,7 +892,7 @@
               der umgekehrten Reihenfolge.</p>
             <ol>
               <li>Die Einzeldrehungen:
-                $$ R_z = \begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix},; R_x = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & -1 \\ 0 & 1 & 0 \end{pmatrix} . $$</li>
+                $$ R_z = \begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix},\; R_x = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & -1 \\ 0 & 1 & 0 \end{pmatrix} . $$</li>
               <li>Zuerst $R_z$, also steht $R_z$ rechts:
                 $$ Q = R_x R_z = \begin{pmatrix} 0 & -1 & 0 \\ 0 & 0 & -1 \\ 1 & 0 & 0 \end{pmatrix} . $$</li>
               <li>Probe: Die Spalten $(0, 0, 1)$, $(-1, 0, 0)$, $(0, -1, 0)$ sind
@@ -928,9 +982,15 @@
               <li>Warum ergeben je zwei Filter zusammen $1$? Was geht schief,
                 wenn man die Konjugation vergisst?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Filter in $x$-Richtung <span class="eingabe"><input data-wert="0.75"> <span class="einheit"></span></span></label>
+              <label>Filter in $y$-Richtung <span class="eingabe"><input data-wert="0.25"> <span class="einheit"></span></span></label>
+              <label>Filter rechtszirkular <span class="eingabe"><input data-wert="0.933" data-toleranz="0.01"> <span class="einheit"></span></span></label>
+              <label>Filter linkszirkular <span class="eingabe"><input data-wert="0.067"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
-              <p>Weil das Skalarprodukt im ersten Argument linear ist, wird der zweite Faktor konjugiert: $\langle J, e \rangle = J_1\overline{e_1} + J_2\overline{e_2}$. Für (c): Welche zwei Filtervektoren bilden jeweils eine Orthonormalbasis des $\mathbb C^2$? Dann hilft der Satz des Pythagoras.</p>
+              <p data-symbole='{"e_1": "erste Komponente von e", "e_2": "zweite Komponente von e", "J_1": "erste Komponente von J", "J_2": "zweite Komponente von J"}'>Weil das Skalarprodukt im ersten Argument linear ist, wird der zweite Faktor konjugiert: $\langle J, e \rangle = J_1\overline{e_1} + J_2\overline{e_2}$. Für (c): Welche zwei Filtervektoren bilden jeweils eine Orthonormalbasis des $\mathbb C^2$? Dann hilft der Satz des Pythagoras.</p>
             </details>
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
@@ -956,7 +1016,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"f": "Polynom", "g": "Polynom", "t": "Variable, t = cos ϑ", "e_0": "erstes Orthonormalpolynom", "e_1": "zweites Orthonormalpolynom", "e_2": "drittes Orthonormalpolynom", "P_2": "zweites Legendre-Polynom", "ϑ": "Winkel zur Achse", "I": "Intensität"}'>
+          <div class="aufgabe" data-symbole='{"f": "Polynom", "g": "Polynom", "t": "Variable, t = cos ϑ", "e_0": "erstes Orthonormalpolynom", "e_1": "zweites Orthonormalpolynom", "e_2": "drittes Orthonormalpolynom", "w_2": "t² nach Abzug der Projektionen (noch nicht normiert)", "P_2": "zweites Legendre-Polynom", "ϑ": "Winkel zur Achse", "I": "Intensität"}'>
             <h3>Aufgabe 3: Legendre-Polynome aus Gram-Schmidt
               <span class="schwierigkeit" data-stufe="mittel">mittel</span>
             </h3>
@@ -970,6 +1030,10 @@
                 Achse ab wie $I \propto \cos^2\vartheta$. Zerlege das in einen
                 kugelsymmetrischen Anteil und einen Anteil mit $P_2(\cos\vartheta)$.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Anteil von $1$ <span class="eingabe"><input data-wert="0.33333"> <span class="einheit"></span></span></label>
+              <label>Anteil von $P_2$ <span class="eingabe"><input data-wert="0.66667"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Ziehe von jedem neuen Polynom seine Anteile längs der schon gefundenen ab und normiere erst danach. Integrale ungerader Funktionen über $[-1, 1]$ verschwinden, das spart viel Arbeit. Für (b): Löse $P_2$ nach $t^2$ auf. Für (c): Setze $t = \cos\vartheta$ und benutze (b).</p>
@@ -1016,6 +1080,9 @@
               <li>Berechne $R$ und das Residuum $r = U - RI$. Prüfe
                 $\langle r, I \rangle = 0$.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Widerstand <span class="eingabe"><input data-wert="22.7" data-einheit="Ω"> <span class="einheit">Ω</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Die Summe der Abweichungsquadrate ist das Längenquadrat von $U - RI$, und der kürzeste Abstand eines Punkts von einer Geraden ist das Lot. Für (b): Die Bedingung $\langle U - RI, I \rangle = 0$ ist eine Gleichung für $R$.</p>
@@ -1055,6 +1122,10 @@
                 die Matrix $-Q$ eine Drehung ist. Was ist $-Q$ für das $Q$ aus
                 b)?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Determinante <span class="eingabe"><input data-wert="-1"> <span class="einheit"></span></span></label>
+              <label>Drehwinkel <span class="eingabe"><input data-wert="180" data-einheit="°" data-periode="360"> <span class="einheit">°</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Nutze die Bilinearität. Wie kannst du aus dem Längenquadrat der Summe $v + w$ das gemischte Glied freistellen? Für (b): Orthogonal prüfst du mit $Q^{\mathsf T}Q$. $Q$ ist außerdem symmetrisch, also sind die Eigenwerte reell; welche reellen Zahlen kommen für eine orthogonale Matrix nur in Frage? Die Spur verrät, wie oft jede vorkommt. Für (c): Ist $-Q$ wieder orthogonal? Was passiert mit der Determinante, wenn du eine $3\times 3$-Matrix mit $-1$ multiplizierst?</p>
@@ -1130,13 +1201,13 @@
                   $P_2 = \tfrac14|\mathrm e^{\mathrm i\varphi} + 1|^2 = \cos^2\tfrac{\varphi}{2}$.
                   $P_1 + P_2 = 1$, wie es für eine unitäre Matrix sein muss. Für
                   $\varphi = 0$ kommt alles bei Ausgang 2 an, wie in b).</li>
-                <li>Die erste Spalte $(a, b)$ hat Länge $1$. Die zweite steht
+                <li data-symbole='{"a_0": "reelle Zahl", "a_1": "reelle Zahl", "a_2": "reelle Zahl", "a_3": "reelle Zahl"}'>Die erste Spalte $(a, b)$ hat Länge $1$. Die zweite steht
                   darauf senkrecht und hat Länge $1$, also ist sie
                   $c\,(-\overline b, \overline a)$ mit $|c| = 1$, denn in
                   $\mathbb C^2$ ist das orthogonale Komplement von $(a, b)$
                   eindimensional. $\det = c(|a|^2 + |b|^2) = c = 1$.
                   <strong>Zum Nachdenken:</strong> Mit $a = a_0 + \mathrm i a_3$,
-                  $b = a_2 + \mathrm i a_1$ wird $\mathrm{SU}(2)$ zur Einheitskugel
+                  $b = a_2 + \mathrm i a_1$ (alle vier Zahlen $a_0, \dots, a_3$ reell) wird $\mathrm{SU}(2)$ zur Einheitssphäre
                   im $\mathbb R^4$; das ist der Ausgangspunkt der Spin-Drehungen.</li>
               </ol>
             </details>

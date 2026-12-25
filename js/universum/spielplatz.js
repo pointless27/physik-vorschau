@@ -72,6 +72,24 @@
    60000 (Scheibe 276, Halo 360). Echt wären die Unterschiede viel
    größer (Galaxie ~10¹¹-mal so schwer wie ein Stern), das passt nicht
    auf einen Bildschirm; die Reihenfolge stimmt aber.
+   Schritt 379 (Wow, Tiefe, Bedienung):
+   - EREIGNISSE: verschmelze und zerreisse melden jeden Stoß, jedes
+     Verschlucken und jeden Zerriss. Daraus werden Effekte (Blitz, Funken)
+     und die Prüfung der Aufgaben. Die Vorhersage füllt die Liste auch,
+     deshalb wird sie vor jedem echten Rechenschritt geleert.
+   - Roche-Grenze: Ein Körper mit roche: true zerreißt viel leichtere
+     Monde (unter 1 % seiner Masse) näher als ROCHE · Radius. Flüssiger
+     Mond gleicher Dichte: 2,44 Radien; hier 2,4. Trümmer bekommen 4 %
+     Streuung in der Geschwindigkeit, damit sich der Ring schließt.
+   - Supernova (Knopf in der Auswahl-Tafel, nur Sterne): 70 % der Masse
+     fliegen als Hülle aus Testteilchen davon (0,7 bis 1,2 · Flucht-
+     geschwindigkeit an der Oberfläche), der Rest wird ab Masse 800 ein
+     Schwarzes Loch, sonst ein Neutronenstern (artFest "neutron"). Verliert
+     der Zentralkörper schlagartig mehr als die Hälfte seiner Masse, sind
+     Körper auf Kreisbahnen danach ungebunden (v² = M/r > 2 M'/r).
+   - Aufgaben (AUFGABEN): Szenen mit pruefe(A) → true oder Statuszeile;
+     gelöste ids in localStorage „spielplatz-aufgaben“. Adresse
+     #aufgabe-<id> startet eine Aufgabe.
    Vollbild: Rahmen (Bühne + Leiste) per Fullscreen-API, sonst Ersatz
    über CSS (.spiel-vollbild). Bewegung nur auf Knopfdruck („Start“).
    Farben: --uni-* (variablen.css); Aussehen: css/teile/universum.css
@@ -88,6 +106,11 @@
   var C2 = 800;             /* Lichtgeschwindigkeit² (c ≈ 28): r_s = 2 M / C2 */
   var TIDE = 2.5;           /* Gezeitenradius r_t = TIDE · M^(1/3) */
   var REIB = 0.15;          /* Stärke der dynamischen Reibung im Halo */
+  var ROCHE = 2.4;          /* Roche-Grenze in Radien des Körpers (roche: true) */
+  var REST = 0.3;           /* Massenanteil, der nach einer Supernova übrig bleibt */
+  /* Was in den letzten Rechenschritten passiert ist: {art: "stoss" |
+     "verschluckt" | "galaxien" | "zerrissen", x, y, gross, klein, r} */
+  var EREIGNISSE = [];
 
   /* Spiralgalaxie (Kern kb, Halo kR, Scheibe rand); Szene und neuer Körper */
   var GAL = { m: 60000, kb: 24, kR: 360, rand: 276 };
@@ -95,10 +118,10 @@
   function radius(m) { return 1.1 * Math.cbrt(m) + 1.2; }
   function rsVon(m) { return 2 * m / C2; }
   function art(m) { return m >= 100 ? "stern" : (m >= 1 ? "planet" : "mond"); }
-  var ART_NAME = { stern: "Stern", planet: "Planet", mond: "Mond", loch: "Schwarzes Loch", galaxie: "Galaxie" };
+  var ART_NAME = { stern: "Stern", planet: "Planet", mond: "Mond", loch: "Schwarzes Loch", galaxie: "Galaxie", neutron: "Neutronenstern" };
   /* Radius und Art passend zur Masse (Schwarzes Loch: Fangradius, Galaxie: keiner) */
   function setzeGroesse(k) {
-    k.r = k.sl ? 1.9 * rsVon(k.m) : (k.gal ? 0 : radius(k.m));
+    k.r = k.sl ? 1.9 * rsVon(k.m) : (k.gal ? 0 : (k.artFest === "neutron" ? 1.5 : radius(k.m)));
     k.art = k.sl ? "loch" : (k.gal ? "galaxie" : (k.artFest || art(k.m)));
   }
 
@@ -189,11 +212,12 @@
         /* Riese außerhalb des Gürtels (110–128): seine chaotische Zone
            reicht etwa 1,3 · (m/M)^(2/7) · a ≈ 57 nach innen */
         var riese = kreis(1000, 190, 200, 6, 0, 0);
+        riese.ton = 0;
         var mond = kreis(6, 6, 0, 0.02, riese.x, riese.y, riese.vx, riese.vy);
         return [
           { x: 0, y: 0, vx: 0, vy: 0, m: 1000 },
           kreis(1000, 55, 30, 0.3), kreis(1000, 88, 120, 1), riese, mond,
-          { x: -260, y: 0, vx: 0, vy: Math.sqrt(1000 * (2 / 260 - 1 / 150)), m: 0.01, name: "Komet" }
+          { x: -260, y: 0, vx: 0, vy: Math.sqrt(1000 * (2 / 260 - 1 / 150)), m: 0.01, name: "Komet", komet: true }
         ];
       },
       staub: function (K, sz) { return scheibe(K[0], 180, 110, 128, 1, 2, zufallsQuelle(11), sz.epsStaub); } },
@@ -275,6 +299,21 @@
         ];
       },
       staub: function (K) { return gasScheibe(K[0], 750, 2.6, 9, zufallsQuelle(17)); } },
+    { id: "ringe", name: "Ringe", sicht: 62, eps: 0.2, epsStaub: 0.3, verschmelzen: true, ruhe: false, spur: 220, neu: "mond",
+      text: "Ein Mond kommt seinem Riesenplaneten zu nah. Innerhalb der gepunkteten Roche-Grenze ziehen die Gezeitenkräfte stärker an ihm, als er sich selbst zusammenhalten kann: Er zerbricht, und die Trümmer verteilen sich zu einem Ring. So könnten auch die Ringe des Saturn entstanden sein. Tippe innerhalb der Grenze, um weitere Monde zu opfern.",
+      koerper: function () {
+        /* Todgeweihter Mond: Ellipse mit Apozentrum 16,5 und Perizentrum 10,5 (Roche-Grenze
+           bei 11,9); Start knapp außerhalb der Grenze auf dem Weg nach außen, damit man
+           ihn fast einen ganzen Umlauf lang (rund 45 Zeiteinheiten) kommen sieht */
+        var M = 40, a = 13.5, e = 0.22, r0 = 12.6;
+        var h = Math.sqrt(M * a * (1 - e * e)), v2 = M * (2 / r0 - 1 / a), vt = h / r0, vr = Math.sqrt(v2 - vt * vt);
+        var w = 200 * Math.PI / 180, c = Math.cos(w), s = Math.sin(w);
+        return [
+          { x: 0, y: 0, vx: 0, vy: 0, m: M, roche: true, name: "Riesenplanet", ton: 1 },
+          { x: r0 * c, y: r0 * s, vx: vr * c + vt * s, vy: vr * s - vt * c, m: 0.05, name: "Mond auf Abwegen" },
+          kreis(M, 34, 60, 0.05), kreis(M, 50, 300, 0.2)
+        ];
+      } },
     { id: "chaos", name: "Chaos", sicht: 200, eps: 0.6, eta: 0.006, verschmelzen: false, ruhe: true, spur: 1400,
       text: "Drei Sterne mit den Massen 3, 4 und 5 starten in Ruhe. Was folgt, ist chaotisch: Winzige Änderungen am Anfang führen zu völlig anderen Bahnen. Am Ende wird meist einer hinausgeschleudert. Probier Tempo ×3.",
       koerper: function () {
@@ -290,7 +329,87 @@
       text: "Ein leerer Raum. Setz Sterne, Schwarze Löcher oder Galaxien hinein und gib ihnen einen Schubs. Ein angetippter Körper bleibt liegen, bis ein zweiter ihn anzieht.",
       koerper: function () { return []; } }
   ];
-  SZENEN.forEach(function (s) { if (s.epsStaub === undefined) s.epsStaub = 1; });
+  /* ----- Aufgaben: Szenen mit einem Ziel. pruefe(A) bekommt
+     {K, P, zeit, ereignisse, geworfen, runden(k, z), supernova} und gibt true
+     (gelöst) oder eine Statuszeile zurück. ----- */
+  function schwerster(K) { return K.reduce(function (a, b) { return !a || b.m > a.m ? b : a; }, null); }
+  var AUFGABEN = [
+    { id: "bahn", name: "Erste Umlaufbahn", sicht: 270, eps: 0.5, verschmelzen: true, ruhe: true, spur: 400, neu: "planet",
+      text: "Bring einen Planeten auf eine Bahn um den Stern. Er muss zwei volle Runden schaffen. Zieh dazu quer am Stern vorbei, nicht auf ihn zu.",
+      erfolg: "Dein Planet fällt die ganze Zeit auf den Stern zu. Er ist dabei aber so schnell seitwärts unterwegs, dass er ihn immer wieder verfehlt. Mehr ist eine Umlaufbahn nicht.",
+      koerper: function () { return [{ x: 0, y: 0, vx: 0, vy: 0, m: 1000 }]; },
+      pruefe: function (A) {
+        var stern = schwerster(A.K), best = 0;
+        A.geworfen.forEach(function (g) { if (g !== stern) best = Math.max(best, A.runden(g, stern)); });
+        return best >= 2 || "Runden: " + zahl(Math.min(best, 2), 1) + " von 2";
+      } },
+    { id: "mond", name: "Ein Mond für den Planeten", sicht: 250, eps: 0.5, verschmelzen: true, ruhe: true, spur: 300, neu: "mond",
+      text: "Gib dem Planeten einen Mond, der drei Runden um ihn dreht. Tippe dazu dicht neben den Planeten.",
+      erfolg: "Der Mond bleibt, weil er nah genug am Planeten ist. Weiter draußen zieht der Stern stärker und nimmt ihn dem Planeten weg. Den Bereich, in dem ein Planet Monde halten kann, nennt man seine Hill-Sphäre.",
+      koerper: function () {
+        var pl = kreis(1000, 190, 200, 10);
+        pl.name = "Planet"; pl.zielK = true; pl.ton = 2;
+        return [{ x: 0, y: 0, vx: 0, vy: 0, m: 1000 }, pl];
+      },
+      pruefe: function (A) {
+        var pl = A.K.filter(function (k) { return k.zielK; })[0], stern = schwerster(A.K), best = 0;
+        if (!pl || pl === stern) return "Der Planet ist weg. Mit dem Pfeil im Kreis fängst du neu an.";
+        var rH = Math.hypot(pl.x - stern.x, pl.y - stern.y) * Math.cbrt(pl.m / (3 * stern.m));
+        A.geworfen.forEach(function (g) {
+          if (Math.hypot(g.x - pl.x, g.y - pl.y) > rH) { g.wz = null; return; }
+          best = Math.max(best, A.runden(g, pl));
+        });
+        return best >= 3 || "Runden um den Planeten: " + zahl(Math.min(best, 3), 1) + " von 3";
+      } },
+    { id: "treffer", name: "Volltreffer", sicht: 230, eps: 0.5, verschmelzen: true, ruhe: true, spur: 300, neu: "mond",
+      text: "Triff den Riesenplaneten mit einem Mond. Der Planet läuft weiter, während dein Mond fliegt, du musst also vorhalten. Die gestrichelte Linie zeigt die Flugbahn und endet dort, wo der Mond einschlägt.",
+      erfolg: "Treffer. Die Schwerkraft des Planeten hat dir geholfen: Sie lenkt alles, was knapp vorbeifliegen würde, noch ein Stück zu ihm hin. So hat Jupiter 1994 den Kometen Shoemaker-Levy 9 verschluckt.",
+      koerper: function () {
+        var pl = kreis(1000, 150, 20, 60);
+        pl.name = "Riesenplanet"; pl.zielK = true; pl.ton = 0;
+        return [{ x: 0, y: 0, vx: 0, vy: 0, m: 1000 }, pl];
+      },
+      pruefe: function (A) {
+        var ok = A.ereignisse.some(function (e) {
+          return e.art === "stoss" && ((e.klein.geworfen && e.gross.zielK) || (e.gross.geworfen && e.klein.zielK));
+        });
+        return ok || "Treffer: noch keiner";
+      } },
+    { id: "zwei-sonnen", name: "Planet mit zwei Sonnen", sicht: 260, eps: 0.5, verschmelzen: true, ruhe: true, spur: 320, neu: "planet",
+      text: "Setz einen Planeten in dieses Doppelsternsystem, der 600 Zeiteinheiten übersteht. Er darf weder in einen Stern stürzen noch hinausgeworfen werden. Tempo ×10 spart Wartezeit.",
+      erfolg: "Zwischen zwei Sternen hält sich fast nichts. Sicher sind nur Bahnen dicht um einen der beiden oder weit außen um beide herum. Solche Planeten mit zwei Sonnen am Himmel hat man wirklich gefunden, zum Beispiel Kepler-16b.",
+      koerper: function () {
+        var vrel = Math.sqrt(1000 / 80);
+        return [{ x: -32, y: 0, vx: 0, vy: vrel * 0.4, m: 600 }, { x: 48, y: 0, vx: 0, vy: -vrel * 0.6, m: 400 }];
+      },
+      pruefe: function (A) {
+        var best = 0, sp = schwerpunkt(A.K);
+        A.geworfen.forEach(function (g) {
+          if (g.art === "stern" || Math.hypot(g.x - sp.x, g.y - sp.y) > 900) return;
+          best = Math.max(best, A.zeit - g.t0);
+        });
+        return best >= 600 || "Überstanden: " + Math.round(Math.min(best, 600)) + " von 600";
+      } },
+    { id: "futter", name: "Futter für das Schwarze Loch", sicht: 240, eps: 0.5, verschmelzen: true, ruhe: true, spur: 900, neu: "stern",
+      text: "Wirf einen Stern so dicht am Schwarzen Loch vorbei, dass die Gezeitenkräfte ihn zerreißen.",
+      erfolg: "Die dem Loch zugewandte Seite des Sterns wurde viel stärker angezogen als die abgewandte. Dieser Unterschied hat ihn zu einem Strom aus Gas gezogen. Solche Ereignisse sieht man in fernen Galaxien als Aufleuchten, das Wochen bis Monate anhält.",
+      koerper: function () { return [{ x: 0, y: 0, vx: 0, vy: 0, m: 4000, sl: true, name: "Schwarzes Loch" }]; },
+      staub: function (K) { return gasScheibe(K[0], 320, 2.8, 7, zufallsQuelle(23)); },
+      pruefe: function (A) {
+        var ok = A.ereignisse.some(function (e) { return e.art === "zerrissen" && e.klein.geworfen; });
+        return ok || "Zerrissene Sterne: noch keiner";
+      } },
+    { id: "supernova", name: "Supernova", sicht: 270, eps: 0.5, verschmelzen: true, ruhe: true, spur: 500,
+      text: "Tippe den Stern an und drück in seiner Tafel auf „Supernova“. Achte darauf, was danach mit den Planeten passiert.",
+      erfolg: "Der Stern hat 70 % seiner Masse weggeschleudert. Was übrig ist, kann die Planeten nicht mehr halten: Verliert ein Stern schlagartig mehr als die Hälfte seiner Masse, fliegen Planeten auf Kreisbahnen für immer davon.",
+      koerper: function () {
+        var riese = kreis(1000, 190, 200, 6);
+        riese.ton = 0;
+        return [{ x: 0, y: 0, vx: 0, vy: 0, m: 1000 }, kreis(1000, 55, 30, 0.3), kreis(1000, 95, 120, 1), riese];
+      },
+      pruefe: function (A) { return A.supernova || "Der Stern leuchtet noch"; } }
+  ];
+  SZENEN.concat(AUFGABEN).forEach(function (s) { if (s.epsStaub === undefined) s.epsStaub = 1; });
 
   var NEUE = [
     { id: "mond", name: "Mond", m: 0.05 },
@@ -410,6 +529,8 @@
           meldung = gross.sl ? (klein.sl ? "Zwei Schwarze Löcher verschmelzen!" :
             "Verschluckt! Das Schwarze Loch wird schwerer.") : "Zusammenstoß!";
         }
+        EREIGNISSE.push({ art: a.gal ? "galaxien" : (gross.sl ? "verschluckt" : "stoss"), x: klein.x, y: klein.y,
+                          gross: gross, klein: klein, r: klein.r || 1 });
         gross.x = (a.x * a.m + b.x * b.m) / m; gross.y = (a.y * a.m + b.y * b.m) / m;
         gross.vx = (a.vx * a.m + b.vx * b.m) / m; gross.vy = (a.vy * a.m + b.vy * b.m) / m;
         gross.m = m;
@@ -428,20 +549,24 @@
     var meldung = "";
     for (var i = 0; i < K.length; i++) {
       var l = K[i];
-      if (!l.sl) continue;
-      var rt = TIDE * Math.cbrt(l.m);
+      if (!l.sl && !l.roche) continue;
+      var rt = l.sl ? TIDE * Math.cbrt(l.m) : ROCHE * l.r;
       for (var j = 0; j < K.length; j++) {
         var k = K[j];
-        if (k === l || k.sl || k.gal || k.m * 3 > l.m) continue;
+        if (k === l || k.sl || k.gal || k.roche || k.m * (l.sl ? 3 : 100) > l.m) continue;
         var dx = k.x - l.x, dy = k.y - l.y;
         if (dx * dx + dy * dy > rt * rt) continue;
-        var n = Math.min(k.art === "stern" ? 220 : (k.art === "planet" ? 120 : 50), MAX_STAUB - P.length);
+        var n = Math.min(k.art === "stern" ? 220 : (k.art === "planet" ? 120 : (l.sl ? 50 : 240)), MAX_STAUB - P.length);
         var z = zufallsQuelle(1 + Math.floor(Math.abs(k.x * 7919 + k.y * 104729)) % 2147483646);
         for (var s = 0; s < n; s++) {
           var a = 2 * Math.PI * z(), r = k.r * Math.sqrt(z());
-          P.push({ x: k.x + r * Math.cos(a), y: k.y + r * Math.sin(a), vx: k.vx, vy: k.vy,
-                   ax: 0, ay: 0, m: k.m / n, f: k.art === "stern" ? 8 : 0 });   /* 8: glühendes Sternengas */
+          /* Ring-Trümmer (Roche) streuen etwas in der Geschwindigkeit, relativ zum Planeten */
+          var st = l.sl ? 0 : 0.04, sx = 1 + st * (z() - 0.5) * 2, sy = 1 + st * (z() - 0.5) * 2;
+          P.push({ x: k.x + r * Math.cos(a), y: k.y + r * Math.sin(a),
+                   vx: l.vx + (k.vx - l.vx) * sx, vy: l.vy + (k.vy - l.vy) * sy,
+                   ax: 0, ay: 0, m: k.m / n, f: k.art === "stern" ? 8 : (l.sl ? 0 : 9) });   /* 8: glühendes Sternengas, 9: Eis */
         }
+        EREIGNISSE.push({ art: "zerrissen", x: k.x, y: k.y, gross: l, klein: k, r: k.r || 1 });
         k.weg = null;
         K.splice(j, 1);
         if (j < i) i--;
@@ -495,7 +620,7 @@
   function kopie(K) {
     return K.map(function (k) {
       return { x: k.x, y: k.y, vx: k.vx, vy: k.vy, ax: k.ax, ay: k.ay, m: k.m, r: k.r, art: k.art,
-               artFest: k.artFest, sl: k.sl, gal: k.gal, kb: k.kb, kR: k.kR, rand: k.rand };
+               artFest: k.artFest, sl: k.sl, gal: k.gal, kb: k.kb, kR: k.kR, rand: k.rand, roche: k.roche };
     });
   }
   /* Körper, der k am stärksten anzieht */
@@ -553,11 +678,15 @@
     var F = { himmel: farbe("himmel-all"), text: farbe("text"), schwach: farbe("text-schwach"),
               blau: farbe("blau"), kupfer: farbe("kupfer"), violett: farbe("violett"),
               bahn: farbe("linie-bahn"), galKern: farbe("galaxie-kern"), galArm: farbe("galaxie-arm"),
-              galHii: farbe("galaxie-hii"), heiss1: farbe("sonne-1"), heiss2: farbe("sonne-2") };
+              galHii: farbe("galaxie-hii"), heiss1: farbe("sonne-1"), heiss2: farbe("sonne-2"),
+              sternM: farbe("stern-m"), sternK: farbe("stern-k"), sternG: farbe("stern-g"), sternF: farbe("stern-f"),
+              sternA: farbe("stern-a"), mond: farbe("mond"), komet: farbe("eis-komet") };
+    /* Planetenfarben: Gesteinsplaneten und (ab Masse 4) Gasriesen mit Streifen; Körperfeld ton = Index */
+    var FELS = ["erde", "mars", "venus", "merkur"].map(farbe), GAS = ["jupiter", "saturn", "neptun", "uranus"].map(farbe);
     var STAUB_FARBE = [F.blau, F.kupfer, F.schwach, F.violett];
     /* Farben der Staub-Eimer: 0–3 wie STAUB_FARBE, 4 Bulge, 5 Scheibe/Arm,
-       6 Sternentstehung, 7 weißglühend, 8 gelbglühend; je drei Helligkeiten */
-    var PAL = STAUB_FARBE.concat([F.galKern, F.galArm, F.galHii, F.heiss1, F.heiss2]);
+       6 Sternentstehung, 7 weißglühend, 8 gelbglühend, 9 Eis (Ringe); je drei Helligkeiten */
+    var PAL = STAUB_FARBE.concat([F.galKern, F.galArm, F.galHii, F.heiss1, F.heiss2, F.komet]);
     var HELL = [0.3, 0.55, 0.95];
     var eimer = PAL.map(function () { return [[], [], []]; });
 
@@ -580,10 +709,18 @@
     var drehKnopf = el("button", "uni-wahl-knopf", "Mitdrehen");
     var entfKnopf = el("button", "uni-wahl-knopf", "Entfernen");
     var zuKnopf = el("button", "uni-wahl-knopf", "×");
+    /* „Was wäre, wenn“: Masse ändern, Stern explodieren lassen */
+    var leichtKnopf = el("button", "uni-wahl-knopf", "Masse ÷2");
+    var schwerKnopf = el("button", "uni-wahl-knopf", "Masse ×2");
+    var novaKnopf = el("button", "uni-wahl-knopf spiel-nova", "Supernova");
+    leichtKnopf.type = schwerKnopf.type = novaKnopf.type = "button";
+    leichtKnopf.title = "Halbiert die Masse dieses Körpers. Was passiert mit den Bahnen der anderen?";
+    schwerKnopf.title = "Verdoppelt die Masse dieses Körpers. Was passiert mit den Bahnen der anderen?";
+    novaKnopf.title = "Der Stern explodiert und schleudert 70 % seiner Masse fort.";
     folgeKnopf.type = drehKnopf.type = entfKnopf.type = zuKnopf.type = "button";
     drehKnopf.title = "Die Ansicht dreht sich mit diesem Körper um den Schwerpunkt mit (rotierendes Bezugssystem).";
     zuKnopf.setAttribute("aria-label", "Auswahl aufheben");
-    wahlKnoepfe.append(folgeKnopf, drehKnopf, entfKnopf, zuKnopf);
+    wahlKnoepfe.append(folgeKnopf, drehKnopf, leichtKnopf, schwerKnopf, novaKnopf, entfKnopf, zuKnopf);
     wahlTafel.append(wahlName, wahlWerte, wahlKnoepfe);
     /* Hinweis, solange die Ansicht mitdreht (auch ohne Auswahl, z. B. Trojaner) */
     var drehInfo = el("div", "spiel-dreh");
@@ -593,13 +730,38 @@
     drehAus.setAttribute("aria-label", "Mitdrehen beenden");
     drehInfo.append(drehText, drehAus);
     drehInfo.hidden = true;
-    info.append(el("p", "uni-oberzeile", "Szene"), titel, text, werte, drehInfo, wahlTafel);
+    var ober = el("p", "uni-oberzeile", "Szene");
+    /* Nur der erste Satz ist zu sehen, der Rest auf Wunsch („Mehr dazu“) */
+    var mehrKnopf = el("button", "spiel-mehr", "Mehr dazu");
+    mehrKnopf.type = "button";
+    /* Aufgaben: Stand der laufenden Aufgabe, Weiter-Knopf, Liste aller Aufgaben */
+    var aufgStatus = el("p", "spiel-aufgabe-status");
+    aufgStatus.setAttribute("aria-live", "polite");
+    var aufgWeiter = el("button", "uni-wahl-knopf spiel-aufgabe-weiter", "Nächste Aufgabe");
+    aufgWeiter.type = "button";
+    var aufgKnopf = el("button", "uni-wahl-knopf spiel-aufgaben-knopf");
+    aufgKnopf.type = "button";
+    aufgKnopf.setAttribute("aria-expanded", "false");
+    var aufgListe = el("div", "spiel-aufgaben");
+    aufgListe.hidden = true;
+    aufgStatus.hidden = aufgWeiter.hidden = true;
+    info.append(ober, titel, text, aufgStatus, aufgWeiter, werte, drehInfo, wahlTafel, aufgKnopf, aufgListe);
+    /* gut sichtbare Meldung („Zusammenstoß!“, „Geschafft!“) mitten im Bild */
+    var meldungEl = el("p", "spiel-meldung");
+    meldungEl.setAttribute("role", "status");
+    var meldungZeit = 0;
+    function melde(t, ms) {
+      meldungEl.textContent = t;
+      meldungEl.classList.add("sichtbar");
+      clearTimeout(meldungZeit);
+      meldungZeit = setTimeout(function () { meldungEl.classList.remove("sichtbar"); }, ms || 3000);
+    }
     var hinweis = el("p", "spiel-hinweis", "Ziehen wirft einen Körper · Tippen setzt ihn auf eine Kreisbahn");
     var vollEcke = el("button", "spiel-ecke");
     vollEcke.type = "button";
     vollEcke.setAttribute("aria-label", "Vollbild");
     vollEcke.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
-    buehne.append(info, hinweis, vollEcke);
+    buehne.append(info, hinweis, meldungEl, vollEcke);
 
     /* ----- Bedienung: drei schwebende Tafeln über dem Bild (HUD):
        links Neuer Körper, Mitte Ablauf + Tempo, rechts Szene + Anzeigen.
@@ -682,6 +844,9 @@
         o.value = String(i);
         liste.append(o);
       });
+      var platz = el("option", "", "Aufgabe");
+      platz.value = "-1"; platz.hidden = true; platz.disabled = true;
+      liste.append(platz);
       liste.addEventListener("change", function () { lade(SZENEN[+liste.value]); });
       huelle.append(liste);
       return { reihe: huelle, setze: function (s) { liste.value = String(SZENEN.indexOf(s)); } };
@@ -760,17 +925,28 @@
     var auswahl = null, folgeAuswahl = false;
     var dreh = null;              /* {k: Bezugskörper, phi0} */
     var rz = { cx: 0, cy: 0, cos: 1, sin: 0, vcx: 0, vcy: 0, w: 0 };   /* Rahmen dieses Bildes */
-    var startV = 0, meldung = "", meldungBis = 0, tauStaub = Infinity;
+    var startV = 0, tauStaub = Infinity;
+    var tonZaehler = 0;           /* nächste Planetenfarbe */
+    var fx = [];                  /* laufende Effekte (Blitz, Funken), nur Zeichnung */
+    var aufgabe = null, geloest = false, supernovaWar = false;
+    var textGanz = "", textOffen = false;
+    var fertig = {};              /* gelöste Aufgaben (id → true), aus localStorage */
+    try { JSON.parse(localStorage.getItem("spielplatz-aufgaben") || "[]").forEach(function (id) { fertig[id] = true; }); } catch (e) { /* ohne Speicher */ }
     var breite = 0, hoehe = 0, dpr = 1, massstab = 1;
     var hintergrund = [];
 
     function neuerKoerper(k) {
       setzeGroesse(k); k.spur = []; k.ax = 0; k.ay = 0;
+      if (k.ton === undefined) k.ton = tonZaehler++;
       return k;
     }
     function neueEnergie() { E0 = energie(K, sz.eps * sz.eps); }
     function lade(s) {
       sz = s;
+      aufgabe = s.pruefe ? s : null;
+      geloest = false; supernovaWar = false; fx = []; tonZaehler = 0;
+      EREIGNISSE.length = 0;
+      meldungEl.classList.remove("sichtbar");
       K = s.koerper().map(neuerKoerper);
       if (s.ruhe) {
         var sp = schwerpunkt(K);
@@ -792,13 +968,186 @@
       if (s.neu) { neuArt = NEUE.filter(function (x) { return x.id === s.neu; })[0]; neuWahl.setze(neuArt); }
       szenenWahl.setze(s);
       titel.textContent = s.name;
-      text.textContent = s.text;
-      setzeLauf(false);
+      ober.textContent = aufgabe ? "Aufgabe " + (AUFGABEN.indexOf(s) + 1) + " von " + AUFGABEN.length : "Szene";
+      setzeText(s.text, !!aufgabe);
+      rahmen.classList.toggle("spiel-aufgabe-modus", !!aufgabe);
+      aufgStatus.hidden = !aufgabe;
+      aufgStatus.textContent = "";
+      aufgStatus.classList.remove("geloest");
+      aufgWeiter.hidden = true;
+      aufgListe.hidden = true;
+      aufgKnopf.setAttribute("aria-expanded", "false");
+      zeigeAufgaben();
+      /* Läuft sofort los, damit beim Öffnen etwas passiert. Nicht bei „weniger Bewegung“ und nicht,
+         solange es nichts zu sehen gibt (leere Bühne oder nur ein ruhender Stern). */
+      setzeLauf(!wenigBewegung() && K.length > 1);
       aktualisiereAuswahl();
       rahmenZustand();
       mitte = kameraZiel();
+      pruefeAufgabe(0);
       zeichne();
     }
+    /* ----- Text der Szene: erster Satz, Rest auf Wunsch ----- */
+    function setzeText(t, offen) { textGanz = t; textOffen = !!offen; zeigeText(); }
+    function zeigeText() {
+      var i = textGanz.indexOf(". "), kurz = !aufgabe && i > 0;
+      text.textContent = textOffen || !kurz ? textGanz : textGanz.slice(0, i + 1);
+      if (!kurz) return;
+      mehrKnopf.textContent = textOffen ? "Weniger" : "Mehr dazu";
+      mehrKnopf.setAttribute("aria-expanded", String(textOffen));
+      text.append(" ", mehrKnopf);
+    }
+    mehrKnopf.addEventListener("click", function () { textOffen = !textOffen; zeigeText(); });
+
+    /* ----- Aufgaben ----- */
+    function zeigeAufgaben() {
+      var n = AUFGABEN.filter(function (a) { return fertig[a.id]; }).length;
+      aufgKnopf.textContent = "Aufgaben · " + n + " von " + AUFGABEN.length + " gelöst";
+      aufgListe.textContent = "";
+      AUFGABEN.forEach(function (a, i) {
+        var b = el("button", "spiel-aufgabe-wahl" + (fertig[a.id] ? " geloest" : ""));
+        b.type = "button";
+        b.append(el("span", "spiel-aufgabe-nr", fertig[a.id] ? "✓" : String(i + 1)), el("span", "", a.name));
+        if (fertig[a.id]) b.setAttribute("aria-label", a.name + " (gelöst)");
+        if (a === aufgabe) b.setAttribute("aria-current", "true");
+        b.addEventListener("click", function () { buehne.classList.add("uni-benutzt"); lade(a); });
+        aufgListe.append(b);
+      });
+      if (aufgabe) {
+        var frei = el("button", "spiel-aufgabe-wahl");
+        frei.type = "button";
+        frei.append(el("span", "spiel-aufgabe-nr", "×"), el("span", "", "Aufgabe beenden, frei spielen"));
+        frei.addEventListener("click", function () { lade(SZENEN[0]); });
+        aufgListe.append(frei);
+      }
+    }
+    aufgKnopf.addEventListener("click", function () {
+      aufgListe.hidden = !aufgListe.hidden;
+      aufgKnopf.setAttribute("aria-expanded", String(!aufgListe.hidden));
+    });
+    aufgWeiter.addEventListener("click", function () {
+      var i = AUFGABEN.indexOf(aufgabe), n = AUFGABEN.length, naechste = null;
+      for (var j = 1; j < n && !naechste; j++) { if (!fertig[AUFGABEN[(i + j) % n].id]) naechste = AUFGABEN[(i + j) % n]; }
+      lade(naechste || SZENEN.filter(function (x) { return x.id === "stern"; })[0]);
+    });
+    /* Runden von k um z seit dem Wurf (Winkel aufsummiert); muss oft genug
+       aufgerufen werden (weniger als eine halbe Runde je Aufruf) */
+    function runden(k, z) {
+      var w = Math.atan2(k.y - z.y, k.x - z.x);
+      if (k.wz === z) {
+        var d = w - k.w0;
+        d -= 2 * Math.PI * Math.round(d / (2 * Math.PI));
+        k.wsum += d;
+      } else { k.wz = z; k.wsum = 0; }
+      k.w0 = w;
+      return Math.abs(k.wsum) / (2 * Math.PI);
+    }
+    function pruefeAufgabe(jetzt) {
+      if (!aufgabe || geloest) return;
+      var e = aufgabe.pruefe({ K: K, P: P, zeit: jetzt, ereignisse: EREIGNISSE, supernova: supernovaWar, runden: runden,
+                               geworfen: K.filter(function (k) { return k.geworfen; }) });
+      if (e !== true) { if (aufgStatus.textContent !== e) aufgStatus.textContent = e; return; }
+      geloest = true;
+      fertig[aufgabe.id] = true;
+      try { localStorage.setItem("spielplatz-aufgaben", JSON.stringify(Object.keys(fertig))); } catch (f) { /* ohne Speicher */ }
+      ober.textContent += " · gelöst";
+      setzeText(aufgabe.erfolg, true);
+      aufgStatus.textContent = "Geschafft!";
+      aufgStatus.classList.add("geloest");
+      var offen = AUFGABEN.some(function (a) { return !fertig[a.id]; });
+      aufgWeiter.textContent = offen ? "Nächste Aufgabe" : "Alle gelöst. Frei weiterspielen";
+      aufgWeiter.hidden = false;
+      melde("Geschafft!", 3500);
+      zeigeAufgaben();
+    }
+
+    /* ----- Effekte: Blitz und Funken bei Stößen, nur gezeichnet ----- */
+    function effekt(e) {
+      if (wenigBewegung() || fx.length > 300) return;
+      var jetzt = performance.now(), nova = e.art === "supernova";
+      var folge = e.art === "zerrissen" ? null : e.gross;
+      fx.push({ blitz: true, k: folge, x: e.x, y: e.y, t0: jetzt, dauer: nova ? 1800 : (e.art === "galaxien" ? 1500 : 750),
+                r: e.r * (nova ? 5 : (e.art === "galaxien" ? 60 : 2.4)),
+                farbe: e.art === "verschluckt" ? F.violett : (e.art === "zerrissen" && !e.gross.sl ? F.komet : F.heiss1) });
+      var n = e.art === "stoss" ? Math.min(46, Math.round(12 + 5 * e.r)) : (e.art === "zerrissen" ? 16 : 0);
+      for (var i = 0; i < n; i++) {
+        var a = 2 * Math.PI * Math.random(), v = 30 + 150 * Math.random();
+        fx.push({ k: folge, x: e.x, y: e.y, vx: v * Math.cos(a), vy: v * Math.sin(a), t0: jetzt, dauer: 450 + 650 * Math.random() });
+      }
+    }
+    function zeichneEffekte() {
+      if (!fx.length) return;
+      var jetzt = performance.now();
+      fx = fx.filter(function (e) { return jetzt - e.t0 < e.dauer; });
+      ctx.globalCompositeOperation = "lighter";
+      fx.forEach(function (e) {
+        var lebt = e.k && K.indexOf(e.k) >= 0;
+        var a = (jetzt - e.t0) / e.dauer, p = lebt ? zeigeWelt(e.k.x, e.k.y) : zeigeWelt(e.x, e.y);
+        if (lebt) { e.x = e.k.x; e.y = e.k.y; }
+        if (e.blitz) {
+          var rr = Math.max(7, e.r * massstab) * (1 + 5 * a);
+          var g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], rr);
+          g.addColorStop(0, e.farbe);
+          g.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.globalAlpha = 0.9 * (1 - a) * (1 - a);
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(p[0], p[1], rr, 0, 2 * Math.PI); ctx.fill();
+          ctx.globalAlpha = 0.7 * (1 - a);
+          ctx.strokeStyle = e.farbe;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(p[0], p[1], rr * 0.8, 0, 2 * Math.PI); ctx.stroke();
+        } else {
+          var s = (jetzt - e.t0) / 1000 * (1 - 0.35 * a);
+          ctx.globalAlpha = 1 - a;
+          ctx.fillStyle = F.heiss2;
+          ctx.fillRect(p[0] + e.vx * s - 1, p[1] + e.vy * s - 1, 2, 2);
+        }
+      });
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
+    }
+
+    /* ----- Was wäre, wenn: Masse ändern, Supernova ----- */
+    function nachEingriff() {
+      beschleunige(K, sz.eps * sz.eps);
+      if (P.length) tauStaub = beschleunigeStaub(P, K, sz.epsStaub * sz.epsStaub);
+      neueEnergie();
+      aktualisiereAuswahl();
+      zeichne();
+    }
+    function aendereMasse(f) {
+      if (!auswahl || auswahl.gal) return;
+      var m = auswahl.m * f;
+      if (m < 0.005 || m > 20000) { melde(f > 1 ? "Schwerer geht es hier nicht" : "Leichter geht es hier nicht", 2500); return; }
+      auswahl.m = m;
+      setzeGroesse(auswahl);
+      nachEingriff();
+    }
+    leichtKnopf.addEventListener("click", function () { aendereMasse(0.5); });
+    schwerKnopf.addEventListener("click", function () { aendereMasse(2); });
+    function supernova() {
+      var k = auswahl;
+      if (!k || k.art !== "stern") return;
+      var m0 = k.m, r0 = k.r, vf = Math.sqrt(2 * m0 / r0), n = Math.min(340, MAX_STAUB - P.length);
+      /* Hülle: Testteilchen, alle schneller als die Fluchtgeschwindigkeit des Rests */
+      for (var i = 0; i < n; i++) {
+        var a = 2 * Math.PI * (i + Math.random()) / n, v = vf * (0.7 + 0.5 * Math.random());
+        P.push({ x: k.x + 1.05 * r0 * Math.cos(a), y: k.y + 1.05 * r0 * Math.sin(a),
+                 vx: k.vx + v * Math.cos(a), vy: k.vy + v * Math.sin(a), ax: 0, ay: 0,
+                 f: Math.random() < 0.5 ? 7 : 8, spur: sz.staubSpur ? [] : undefined });
+      }
+      k.m = REST * m0;
+      if (m0 >= 800) { k.sl = true; k.artFest = undefined; k.name = "Schwarzes Loch"; }
+      else { k.artFest = "neutron"; k.name = "Neutronenstern"; }
+      setzeGroesse(k);
+      effekt({ art: "supernova", x: k.x, y: k.y, gross: k, r: r0 });
+      supernovaWar = true;
+      nachEingriff();
+      pruefeAufgabe(zeit);
+      melde("Supernova! Übrig bleibt ein " + (k.sl ? "Schwarzes Loch." : "Neutronenstern."), 4000);
+      if (!laeuft && !wenigBewegung()) setzeLauf(true);
+    }
+    novaKnopf.addEventListener("click", supernova);
     function setzeLauf(an) {
       laeuft = an;
       startKnopf.__text.textContent = an ? "Pause" : "Start";
@@ -811,8 +1160,7 @@
     umKnopf.addEventListener("click", function () {
       /* Leapfrog ist zeitumkehrbar: alle Geschwindigkeiten umdrehen */
       K.concat(P).forEach(function (k) { k.vx = -k.vx; k.vy = -k.vy; });
-      meldung = "Zeit läuft rückwärts";
-      meldungBis = performance.now() + 2500;
+      melde("Zeit läuft rückwärts", 2500);
       zeichne();
     });
 
@@ -928,7 +1276,109 @@
     function koerperFarbe(k) {
       if (k.beobachtet || k.sl) return F.violett;
       if (k.gal) return F.galKern;
-      return k.art === "stern" ? F.kupfer : (k.art === "planet" ? F.blau : F.text);
+      if (k.art === "neutron") return F.sternA;
+      if (k.art === "stern") {
+        var m = k.m;
+        return m < 150 ? F.sternM : (m < 450 ? F.sternK : (m < 1500 ? F.sternG : (m < 4000 ? F.sternF : F.sternA)));
+      }
+      if (k.komet) return F.komet;
+      if (k.art === "mond") return F.mond;
+      return (k.m >= 4 ? GAS : FELS)[(k.ton || 0) % 4];
+    }
+    /* Richtung zum Stern, der k am hellsten bescheint (auf dem Bildschirm,
+       Einheitsvektor und Abstand in px); null, wenn kein Stern da ist */
+    function lichtVon(k, p) {
+      var best = null, bw = 0;
+      for (var i = 0; i < K.length; i++) {
+        var s = K[i];
+        if (s === k || s.art !== "stern") continue;
+        var dx = s.x - k.x, dy = s.y - k.y, w = s.m / (dx * dx + dy * dy + 1e-9);
+        if (w > bw) { bw = w; best = s; }
+      }
+      if (!best) return null;
+      var q = zeigeWelt(best.x, best.y), l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+      return [(q[0] - p[0]) / l, (q[1] - p[1]) / l, l];
+    }
+    /* Stern (leuchtende Kugel mit Hof), Planet und Mond (Tag- und Nachtseite,
+       Gasriesen mit Streifen), Komet (Schweif vom Stern weg), Roche-Grenze */
+    function zeichneKugel(k, p, r, fa) {
+      var x = p[0], y = p[1], g;
+      if (k.art === "stern" || k.art === "neutron") {
+        var rg = k.art === "neutron" ? r * 7 : r * 3.8;
+        ctx.globalCompositeOperation = "lighter";
+        g = ctx.createRadialGradient(x, y, r * 0.5, x, y, rg);
+        g.addColorStop(0, fa);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.globalAlpha = 0.5;
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, rg, 0, 2 * Math.PI); ctx.fill();
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+        g = ctx.createRadialGradient(x - r * 0.2, y - r * 0.2, 0, x, y, r);
+        g.addColorStop(0, F.heiss1);
+        g.addColorStop(0.6, fa);
+        g.addColorStop(1, fa);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
+        return;
+      }
+      var L = lichtVon(k, p), stern = !!L;
+      if (!L) L = [-0.6, -0.8, 1];          /* ohne Stern: fernes Licht von links oben */
+      if (k.komet && stern) {
+        /* Schweif: zeigt vom Stern weg und wird in Sternnähe länger */
+        var len = Math.max(14, Math.min(130, 5200 * massstab / L[2])), tx = x - L[0] * len, ty = y - L[1] * len;
+        var nx = -L[1], ny = L[0], wb = len * 0.2;
+        g = ctx.createLinearGradient(x, y, tx, ty);
+        g.addColorStop(0, F.komet);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = 0.6;
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(x + nx * 1.5, y + ny * 1.5); ctx.lineTo(tx + nx * wb, ty + ny * wb);
+        ctx.lineTo(tx - nx * wb, ty - ny * wb); ctx.lineTo(x - nx * 1.5, y - ny * 1.5);
+        ctx.closePath(); ctx.fill();
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+      }
+      if (k.roche) {
+        var ro = ROCHE * k.r * massstab;
+        ctx.strokeStyle = F.text; ctx.fillStyle = F.text;
+        ctx.lineWidth = 1;
+        ctx.globalAlpha = 0.4;
+        ctx.setLineDash([2, 5]);
+        ctx.beginPath(); ctx.arc(x, y, ro, 0, 2 * Math.PI); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 0.65;
+        ctx.font = "600 11px Inter, sans-serif";
+        ctx.fillText("Roche-Grenze", x - 36, y - ro - 6);
+        ctx.globalAlpha = 1;
+      }
+      ctx.fillStyle = fa;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
+      if (r < 3.2) return;
+      ctx.save();
+      ctx.clip();
+      if (k.art === "planet" && k.m >= 4) {
+        /* Wolkenbänder eines Gasriesen */
+        var STREIFEN = [[0.16, 0.09, 0], [0.3, 0.05, 1], [0.42, 0.12, 0], [0.62, 0.05, 1], [0.72, 0.1, 0]];
+        STREIFEN.forEach(function (st) {
+          ctx.globalAlpha = st[2] ? 0.2 : 0.24;
+          ctx.fillStyle = st[2] ? F.heiss1 : F.himmel;
+          ctx.fillRect(x - r, y - r + st[0] * 2 * r, 2 * r, st[1] * 2 * r);
+        });
+        ctx.globalAlpha = 1;
+      }
+      if (L) {
+        g = ctx.createLinearGradient(x + L[0] * r, y + L[1] * r, x - L[0] * r, y - L[1] * r);
+        g.addColorStop(0, "rgba(0,0,0,0)");
+        g.addColorStop(0.4, "rgba(0,0,0,0)");
+        g.addColorStop(0.72, "rgba(0,0,0,0.78)");
+        g.addColorStop(1, "rgba(0,0,0,0.9)");
+        ctx.fillStyle = g;
+        ctx.fillRect(x - r - 1, y - r - 1, 2 * r + 2, 2 * r + 2);
+      }
+      ctx.restore();
     }
     /* Radius auf dem Bildschirm (für Zeichnen und Antippen) */
     function zeichenRadius(k) {
@@ -1250,20 +1700,7 @@
           ctx.lineWidth = Math.max(1, Math.min(2.2, r * 0.08));
           ctx.stroke();
           ctx.globalAlpha = 1;
-        } else {
-          if (k.art === "stern") {
-            var rg2 = r * 3.2;
-            g = ctx.createRadialGradient(p[0], p[1], r * 0.4, p[0], p[1], rg2);
-            g.addColorStop(0, fa);
-            g.addColorStop(1, "rgba(0,0,0,0)");
-            ctx.globalAlpha = 0.35;
-            ctx.fillStyle = g;
-            ctx.beginPath(); ctx.arc(p[0], p[1], rg2, 0, 2 * Math.PI); ctx.fill();
-            ctx.globalAlpha = 1;
-          }
-          ctx.fillStyle = fa;
-          ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 2 * Math.PI); ctx.fill();
-        }
+        } else zeichneKugel(k, p, r, fa);
         if (k.beobachtet) {
           ctx.font = "600 12px Inter, sans-serif";
           ctx.fillStyle = F.violett;
@@ -1277,6 +1714,8 @@
           ctx.setLineDash([]);
         }
       });
+
+      zeichneEffekte();
 
       /* Pfeile: Geschwindigkeit (blau) und Beschleunigung (orange) */
       if (pfeileAn) {
@@ -1316,6 +1755,14 @@
           ctx.stroke();
           ctx.setLineDash([]);
           ctx.globalAlpha = 1;
+          if (ziel.ende) {
+            var se = bildschirm(ziel.bahn[ziel.bahn.length - 1][0], ziel.bahn[ziel.bahn.length - 1][1]);
+            ctx.strokeStyle = F.kupfer; ctx.fillStyle = F.kupfer;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.arc(se[0], se[1], 6, 0, 2 * Math.PI); ctx.stroke();
+            ctx.font = "600 12px Inter, sans-serif";
+            ctx.fillText(ziel.ende, se[0] + 10, se[1] + 18);
+          }
         }
         var zb = zentralBahn(ziel.x0, ziel.y0, ziel.um);
         ctx.font = "600 11px Inter, sans-serif";
@@ -1408,7 +1855,6 @@
       var b = K.filter(function (k) { return k.beobachtet; })[0];
       if (b) teile.push("Sonde: " + zahl(startV, 1) + " → " + zahl(Math.hypot(b.vx, b.vy), 1));
       var t = teile.join(" · ");
-      if (meldung && performance.now() < meldungBis) t += " · " + meldung;
       if (werte.textContent !== t) werte.textContent = t;
       if (auswahl) zeigeAuswahl();
     }
@@ -1459,6 +1905,8 @@
       if (auswahl && auswahl.weg) { while (auswahl.weg) auswahl = auswahl.weg; }
       if (auswahl && K.indexOf(auswahl) < 0) auswahl = null;
       wahlTafel.hidden = !auswahl;
+      leichtKnopf.hidden = schwerKnopf.hidden = !auswahl || !!auswahl.gal;
+      novaKnopf.hidden = !auswahl || auswahl.art !== "stern";
       folgeKnopf.setAttribute("aria-pressed", String(folgeAuswahl && !!auswahl));
       aktualisiereDreh();
       if (auswahl) zeigeAuswahl();
@@ -1483,16 +1931,18 @@
     /* ===================== Rechnen ===================== */
     function rechne(modellzeit) {
       var t = 0, schleifen = 0, eps2 = sz.eps * sz.eps;
+      EREIGNISSE.length = 0;
       while (t < modellzeit && schleifen < 6000) {
         var dt = Math.min(schrittweite(K, sz, tauStaub), modellzeit - t);
         var e = schritt(K, P, dt, sz);
         tauStaub = e.tauStaub;
         if (e.meldung) {
           neueEnergie();
-          meldung = e.meldung;
-          meldungBis = performance.now() + 3000;
+          melde(e.meldung, 3000);
           aktualisiereAuswahl();
         }
+        /* Aufgaben zählen Runden: oft genug nachsehen, auch bei Tempo ×10 */
+        if (aufgabe && schleifen % 10 === 9) pruefeAufgabe(zeit + t);
         if (P.length && schleifen % 4 === 0) {
           var gefangen = fangeStaub(P, K);
           if (gefangen) P = P.filter(function (p) { return !p.raus; });
@@ -1502,6 +1952,8 @@
         schleifen++;
       }
       zeit += t;
+      EREIGNISSE.forEach(effekt);
+      pruefeAufgabe(zeit);
       /* weit Entflogene entfernen */
       var sp = schwerpunkt(K), weg = false, grenze = 40 * sz.sicht;
       K = K.filter(function (k) {
@@ -1540,7 +1992,7 @@
         var bewegt = Math.abs(dx) + Math.abs(dy) > 0.01;
         var f = folgeAuswahl ? 0.35 : 0.12;
         mitte.x += dx * f; mitte.y += dy * f;
-        if (laeuft || bewegt) zeichne();
+        if (laeuft || bewegt || fx.length) zeichne();
       }
       requestAnimationFrame(bild);
     }
@@ -1607,6 +2059,9 @@
       if (!ziel) return;
       nachfuehren();
       var probe = kopie(K);
+      probe.forEach(function (q, i) { q.quelle = K[i]; });
+      EREIGNISSE.length = 0;
+      ziel.ende = "";
       var v = wurfGeschwindigkeit();
       var neu = neuProbe(ziel.x0, ziel.y0);
       neu.vx = v[0]; neu.vy = v[1];
@@ -1626,10 +2081,18 @@
       while (t < horizont && i < 2500) {
         var dt = schrittweite(probe, sz, Infinity);
         schritt(probe, [], dt, sz);
-        if (probe.indexOf(neu) < 0) break;
+        if (probe.indexOf(neu) < 0) {
+          /* Die Vorhersage endet mit einem Einschlag: dazuschreiben, wen es trifft */
+          var ev = EREIGNISSE[EREIGNISSE.length - 1];
+          if (ev) ziel.ende = ev.art === "zerrissen" ? "wird zerrissen" : (ev.gross.quelle ? "trifft „" + name(ev.gross.quelle) + "“" : "Einschlag");
+          bahn.push(aufnehmen.letzter);
+          break;
+        }
+        aufnehmen.letzter = aufnehmen();
         t += dt; i++;
         if (i % 3 === 0) bahn.push(aufnehmen());
       }
+      EREIGNISSE.length = 0;
       ziel.bahn = bahn;
     }
     var wurfZaehler = 1;
@@ -1649,13 +2112,13 @@
         return;
       }
       if (K.length >= MAX_KOERPER) {
-        meldung = "Höchstens " + MAX_KOERPER + " Körper";
-        meldungBis = performance.now() + 2500;
+        melde("Höchstens " + MAX_KOERPER + " Körper", 2500);
         return;
       }
       var k = neuProbe(ziel.x0, ziel.y0);
       k.vx = v[0]; k.vy = v[1];
       k.name = neuArt.sl ? "Schwarzes Loch" : (neuArt.gal ? "Galaxie" : undefined);
+      k.geworfen = true; k.t0 = zeit;       /* für die Aufgaben */
       K.push(neuerKoerper(k));
       if (neuArt.gal) {
         /* Sterne der Galaxie; Drehsinn wie die Bahn um den Hauptkörper
@@ -1671,12 +2134,17 @@
         var d = Math.max(Math.abs(fk[0] - mitte.x), Math.abs(fk[1] - mitte.y)) + 1.15 * k.rand;
         if (d * massstab > halb) { zoom = Math.max(0.12, zoom * halb / (d * massstab)); setzeMassstab(); }
       }
+      EREIGNISSE.length = 0;
       var m = verschmelze(K, sz.verschmelzen, sz.eps * sz.eps);
-      if (m) { meldung = m; meldungBis = performance.now() + 2500; }
+      if (m) melde(m, 2500);
+      EREIGNISSE.forEach(effekt);
       beschleunige(K, sz.eps * sz.eps);
       if (P.length) tauStaub = beschleunigeStaub(P, K, sz.epsStaub * sz.epsStaub);
       neueEnergie();
       aktualisiereAuswahl();
+      pruefeAufgabe(zeit);
+      /* in einer Aufgabe geht es nach dem Wurf gleich los */
+      if (aufgabe && !laeuft && !wenigBewegung()) setzeLauf(true);
     }
 
     /* ----- Zeiger: Werfen, Auswählen, Verschieben, zwei Finger ----- */
@@ -1724,8 +2192,7 @@
       ziel = { x0: w[0], y0: w[1], fx0: f[0], fy0: f[1], fx1: f[0], fy1: f[1] };
       var mz = mondZiel(w[0], w[1]);
       if (mz && mz.zuLeicht) {
-        meldung = "Um „" + name(mz.zuLeicht) + "“ kann hier kein Mond kreisen, „" + name(mz.haupt) + "“ ist zu nah";
-        meldungBis = performance.now() + 3500;
+        melde("Um „" + name(mz.zuLeicht) + "“ kann hier kein Mond kreisen, „" + name(mz.haupt) + "“ ist zu nah", 3500);
       } else if (mz) {
         ziel.um = mz.k; ziel.ux = mz.ux; ziel.uy = mz.uy; ziel.s = mz.s;
       }
@@ -1824,8 +2291,17 @@
     tempoWahl.setze(TEMPI[1]);
     neuWahl.setze(NEUE[1]);
     messe();
+    /* Lesetext unter dem Modell: Abschnitte sind zugeklappt (<details>).
+       Ein Link auf eine Überschrift darin klappt den Abschnitt auf. */
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      var ziel = a && document.getElementById(a.getAttribute("href").slice(1));
+      var d = ziel && ziel.closest("details");
+      if (d) d.open = true;
+    });
     var anfang = (location.hash || "").slice(1);
-    lade(SZENEN.filter(function (s) { return s.id === anfang; })[0] || SZENEN[0]);
+    lade(SZENEN.filter(function (s) { return s.id === anfang; })[0] ||
+         AUFGABEN.filter(function (s) { return "aufgabe-" + s.id === anfang; })[0] || SZENEN[0]);
     window.addEventListener("resize", messe);
     if (window.ResizeObserver) new ResizeObserver(messe).observe(leinwand);
     if (window.IntersectionObserver) {

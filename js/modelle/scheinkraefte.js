@@ -247,6 +247,7 @@
       var aussen = z.sicht === "aussen", T = dauer(), weg = RS * om() * T;
       /* Abstand zum Fänger längs des Rands: Drehwinkel auf 0 bis π falten */
       var d = (om() * T) % (2 * Math.PI), versatz = RS * Math.min(d, 2 * Math.PI - d);
+      var trifft = versatz < 0.05;                     // steht still oder genau eine volle Runde
       kAussen.setAttribute("aria-pressed", aussen ? "true" : "false");
       kMit.setAttribute("aria-pressed", aussen ? "false" : "true");
       rZeit.auffrischen();
@@ -254,12 +255,13 @@
       werte.umlauf.textContent = z.n > 0 ? zahl(60 / z.n, 1) + " s" : "steht";
       werte.roll.textContent = zahl(T, 2) + " s";
       werte.rand.textContent = zahl(om() * RS, 1) + " m/s";
-      werte.versatz.textContent = z.n > 0 ? zahl(versatz, 1) + " m (am Rand)" : "trifft!";
+      werte.versatz.textContent = trifft ? "trifft!" : zahl(versatz, 1) + " m (am Rand)";
       teil.status.textContent = z.n === 0
         ? "Die Scheibe steht: In beiden Sichten rollt der Ball schnurgerade zum Fänger."
         : aussen
           ? "Von außen ist nichts Geheimnisvolles zu sehen: Der Ball rollt geradeaus. Aber die Scheibe dreht " +
-            "den Fänger in den " + zahl(T, 1) + " s Rollzeit um " + zahl(weg, 1) + " m weiter."
+            "den Fänger in den " + zahl(T, 1) + " s Rollzeit um " + zahl(weg, 1) + " m weiter." +
+            (trifft ? " Das ist genau eine volle Runde, deshalb trifft ihn der Ball doch." : "")
           : "In der mitdrehenden Sicht krümmt sich die Bahn nach rechts, als drückte eine Kraft den Ball zur " +
             "Seite: die Corioliskraft. Von außen betrachtet (Sicht wechseln!) rollt er schnurgerade.";
     }

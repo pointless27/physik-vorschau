@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Lineare Gleichungssysteme">
+  <meta property="og:description" content="Lineare Gleichungssysteme: geometrische Deutung, Gauß-Verfahren und Zeilenstufenform, Rang und Lösbarkeit, Lösungsmenge als partikuläre plus homogene Lösung, Inverse, LR-Zerlegung, Pivotsuche und Ausgleichsrechnung, mit Kirchhoff-Netzen, Wärmeleitung und Messdaten.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lineare Gleichungssysteme</title>
   <meta name="description" content="Lineare Gleichungssysteme: geometrische Deutung, Gauß-Verfahren und Zeilenstufenform, Rang und Lösbarkeit, Lösungsmenge als partikuläre plus homogene Lösung, Inverse, LR-Zerlegung, Pivotsuche und Ausgleichsrechnung, mit Kirchhoff-Netzen, Wärmeleitung und Messdaten.">
@@ -46,6 +53,7 @@
     "a_12": "Koeffizient",
     "a_1n": "Koeffizient",
     "a_m1": "Koeffizient",
+    "a_m2": "Koeffizient",
     "a_mn": "Koeffizient",
     "a_ik": "Koeffizient",
     "a_kk": "Pivotelement im k-ten Schritt",
@@ -53,13 +61,17 @@
     "b": "Vektor der rechten Seiten",
     "b_i": "rechte Seite der Gleichung i",
     "b_1": "rechte Seite der ersten Gleichung",
+    "b_2": "rechte Seite der zweiten Gleichung",
+    "b_4": "rechte Seite der vierten Gleichung",
+    "b_r+1": "rechte Seite der Gleichung r + 1",
     "b_m": "rechte Seite der letzten Gleichung",
-    "x": "Vektor der Unbekannten",
+    "x": "Unbekannte (in A x = b: Vektor aller Unbekannten)",
     "x_j": "Unbekannte",
     "x_1": "erste Unbekannte",
     "x_2": "zweite Unbekannte",
     "x_3": "dritte Unbekannte",
     "x_4": "vierte Unbekannte",
+    "x_5": "fünfte Unbekannte",
     "x_n": "letzte Unbekannte",
     "x_0": "partikuläre (spezielle) Lösung",
     "x_h": "Lösung des homogenen Systems",
@@ -92,7 +104,12 @@
     "φ": "elektrisches Potential",
     "ρ": "Ladungsdichte",
     "ε_0": "elektrische Feldkonstante",
-    "h": "Gitterabstand"
+    "h": "Gitterabstand",
+    "a_j": "j-te Spalte von A",
+    "a_1": "erste Spalte von A",
+    "a_n": "letzte Spalte von A",
+    "b_3": "rechte Seite der dritten Gleichung",
+    "φ′′": "zweite Ableitung von φ (elektrisches Potential)"
   }
   </script>
 </head>
@@ -100,6 +117,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="a" d="M24 108L222 108M216 111.6L222 108L216 104.4"/><path class="a" d="M44 122L44 10M47.6 16L44 10L40.4 16"/><path class="a k" d="M34 98L200 22"/><path class="b k" d="M60 20L190 116"/><circle class="fl" cx="115.3" cy="60.8" r="6"/></svg>
         <h1>Lineare Gleichungssysteme</h1>
         <p class="untertitel">Wie man drei Ströme aus drei verketteten
           Gleichungen bekommt, warum es nie genau zwei Lösungen gibt und was
@@ -110,22 +128,43 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Zwei Kaffee und zwei Stück Kuchen kosten
+              14 Euro. Am Nachbartisch zahlt man für drei Kaffee und drei
+              Stück Kuchen 21 Euro. Was kostet ein Kaffee?</p>
+            <div class="wahl">
+              <button>3,50 Euro</button>
+              <button>2,50 Euro</button>
+              <button data-richtig>Das lässt sich nicht sagen</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Beide
+              Rechnungen sagen dasselbe: Kaffee und Kuchen kosten zusammen 7
+              Euro. Die zweite Rechnung bringt nichts Neues, und der Preis
+              eines Kaffees bleibt offen. Es zählt also nicht, wie viele
+              Gleichungen du hast.</p>
+          </div>
+
           <p>Zwei Batterien, drei Widerstände, drei unbekannte Ströme. Die
             Kirchhoffschen Regeln liefern dafür genau drei Gleichungen: An
             einem Knoten fließt so viel hinein wie heraus, und auf jedem
             geschlossenen Weg durch die Schaltung addieren sich die Spannungen
-            zu null. Keine der Gleichungen verrät aber einen Strom für sich,
+            zu null.</p>
+
+          <p>Keine der Gleichungen verrät aber einen Strom für sich,
             jede verknüpft mehrere. Bei drei Unbekannten kommt man mit
             Einsetzen und etwas Geduld noch durch. Ein Netz mit zwanzig Maschen
             braucht ein Verfahren, das immer funktioniert und nebenbei sagt, ob
             es überhaupt eine Lösung gibt und wie viele.</p>
 
-          <h2 id="geometrie">Jede Gleichung ist eine Gerade</h2>
+          <h2 id="geometrie">Wo treffen sich zwei Geraden?</h2>
 
           <p>Eine lineare Gleichung mit zwei Unbekannten, etwa $x + y = 3$,
             beschreibt eine Gerade in der Ebene: alle Punkte $(x, y)$, die sie
             erfüllen. Zwei Gleichungen gemeinsam zu lösen heißt, die Punkte zu
-            suchen, die auf beiden Geraden liegen. Zwei Geraden schneiden sich
+            suchen, die auf beiden Geraden liegen.</p>
+
+          <p>Zwei Geraden schneiden sich
             in einem Punkt, oder sie laufen parallel und treffen sich nie, oder
             sie liegen aufeinander (Abb. 1). Mit drei Unbekannten werden aus
             den Geraden Ebenen im Raum, und es bleibt bei denselben Fällen: ein
@@ -189,7 +228,7 @@
             </div>
           </div>
 
-          <h2 id="elimination">Eliminieren, eine Unbekannte nach der anderen</h2>
+          <h2 id="elimination">Wie wird man eine Unbekannte nach der anderen los?</h2>
 
           <p>Das Standardverfahren trägt den Namen von Carl Friedrich Gauß,
             chinesische Rechenbücher kannten es schon vor rund 2000 Jahren. Man
@@ -220,13 +259,15 @@
           <p>Nach dem Eliminieren hat das System die Form einer Treppe: Jede
             Zeile beginnt mindestens eine Stelle weiter rechts als die darüber.
             Diese <strong>Zeilenstufenform</strong> ist das Ziel des Verfahrens,
-            gleich wie groß das System ist. Ganz ohne Tücken ist es nicht. Steht
+            gleich wie groß das System ist. Ganz ohne Tücken ist es nicht.</p>
+
+          <p>Steht
             dort, durch das man teilen will, eine Null, tauscht man zwei Zeilen.
             Steht dort eine sehr kleine Zahl, verstärkt ein Computer mit seinen
             begrenzten Stellen die Rundungsfehler; deshalb nimmt er als Teiler
             jeweils die betragsgrößte Zahl der Spalte.</p>
 
-          <h2 id="wie-viele">Wie viele Lösungen?</h2>
+          <h2 id="wie-viele">Wie viele Lösungen kann es geben?</h2>
 
           <p>Manchmal verschwindet beim Eliminieren eine ganze Zeile, links
             steht nur noch $0$. Ist die rechte Seite ebenfalls null, war die
@@ -312,19 +353,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Jemand behauptet, sein lineares Gleichungssystem habe genau zwei Lösungen. Kann das stimmen?</summary>
-              <p>Nein. Mit zwei Lösungen ist jeder Punkt auf ihrer Verbindungslinie ebenfalls eine Lösung, das System hat dann unendlich viele. Ein lineares System hat keine, genau eine oder unendlich viele Lösungen. Genau zwei Lösungen gibt es nur bei nichtlinearen Gleichungen, etwa $x^2 = 4$.</p>
-            </details>
-            <details class="frage">
-              <summary>Ein System hat fünf Gleichungen, aber nur drei Unbekannte. Ist es deshalb sicher unlösbar?</summary>
-              <p>Nein. Es kommt auf den Rang an, nicht auf die bloße Zahl der Gleichungen. Folgen einige Gleichungen aus den anderen, sagen sie nichts Neues, und das System kann eine Lösung haben. Unlösbar wird es erst, wenn beim Eliminieren eine Zeile wie $0 = 4$ entsteht.</p>
-            </details>
-            <details class="frage">
-              <summary>Du schreibst für ein Stromnetz an jedem Knoten die Knotenregel auf. Beim Eliminieren besteht eine Zeile plötzlich nur noch aus Nullen, links wie rechts. Hast du dich verrechnet?</summary>
-              <p>Nein, das ist zu erwarten. Die letzte Knotenregel ist die Summe der übrigen, sie sagt also nichts Neues und fällt beim Eliminieren weg. Eine Nullzeile mit Null auf der rechten Seite zeigt nur eine überflüssige Gleichung an. Ein Widerspruch wäre es erst, wenn rechts eine Zahl ungleich null stünde.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Jemand behauptet, sein lineares Gleichungssystem habe genau zwei Lösungen. Kann das stimmen?</p>
+              <div class="wahl">
+                <button>Ja, etwa bei zwei Unbekannten</button>
+                <button data-richtig>Nein, dann gäbe es unendlich viele</button>
+                <button>Nein, es gibt immer nur eine</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Mit zwei Lösungen ist jeder Punkt auf ihrer Verbindungslinie ebenfalls eine Lösung, das System hat dann unendlich viele. Ein lineares System hat keine, genau eine oder unendlich viele Lösungen. Genau zwei Lösungen gibt es nur bei nichtlinearen Gleichungen, etwa $x^2 = 4$.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein System hat fünf Gleichungen, aber nur drei Unbekannte. Ist es deshalb sicher unlösbar?</p>
+              <div class="wahl">
+                <button>Ja, zwei Gleichungen sind zu viel</button>
+                <button>Ja, außer alle rechten Seiten sind null</button>
+                <button data-richtig>Nein, manche können überflüssig sein</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Es kommt auf den Rang an, nicht auf die bloße Zahl der Gleichungen. Folgen einige Gleichungen aus den anderen, sagen sie nichts Neues, und das System kann eine Lösung haben. Unlösbar wird es erst, wenn beim Eliminieren eine Zeile wie $0 = 4$ entsteht.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Du schreibst für ein Stromnetz an jedem Knoten die Knotenregel auf. Beim Eliminieren besteht eine Zeile plötzlich nur noch aus Nullen, links wie rechts. Hast du dich verrechnet?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, das ist zu erwarten</button>
+                <button>Ja, irgendwo steckt ein Vorzeichenfehler</button>
+                <button>Ja, das Netz hat keine Lösung</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die letzte Knotenregel ist die Summe der übrigen, sie sagt also nichts Neues und fällt beim Eliminieren weg. Eine Nullzeile mit Null auf der rechten Seite zeigt nur eine überflüssige Gleichung an. Ein Widerspruch wäre es erst, wenn rechts eine Zahl ungleich null stünde.</p>
+            </div>
           </div>
         </section>
 
@@ -411,7 +467,7 @@
             </table>
           </div>
 
-          <div class="alltag">
+          <div class="alltag" data-symbole='{"k": "Zahl der Knoten"}'>
             <span class="titel">In der Physik: überflüssige Knotengleichungen</span>
             <p>Ein Stromnetz mit $k$ Knoten liefert $k$ Knotengleichungen
               $\sum I = 0$. Ihre Summe ist $0 = 0$, denn jeder Zweigstrom
@@ -478,7 +534,9 @@
               ist man fertig ($r = 0$).</li>
             <li>Tausche eine Zeile mit einem Eintrag $\ne 0$ in dieser Spalte
               nach oben. Dieser Eintrag $a_{kk}$ ist der Pivot (auf dem
-              Rechner: der betragsgrößte, siehe unten).</li>
+              Rechner: der betragsgrößte, siehe unten). Der Einfachheit halber
+              steht er hier in Spalte $k$; überspringt die Treppe Spalten,
+              tritt die Pivotspalte an deren Stelle.</li>
             <li>Ziehe von jeder Zeile $i$ darunter das $l_{ik}$-fache der
               Pivotzeile ab, mit
               $$ l_{ik} = \frac{a_{ik}}{a_{kk}} . $$
@@ -570,7 +628,7 @@
               Zeilenumformungen ändern die linearen Beziehungen zwischen den
               Spalten nicht: Aus $\sum x_j a_j = 0$ wird $\sum x_j (Sa_j) = 0$
               und umgekehrt.</li>
-            <li>Um eine Basis von $\operatorname{span}(v_1, \dots, v_k)$ zu
+            <li data-symbole='{"v_1": "erster gegebener Vektor", "v_k": "letzter gegebener Vektor", "v_i": "gegebener Vektor"}'>Um eine Basis von $\operatorname{span}(v_1, \dots, v_k)$ zu
               finden, schreibt man die $v_i$ als Zeilen in eine Matrix und
               bringt sie auf Stufenform.</li>
           </ul>
@@ -597,7 +655,7 @@
 
           <p><strong>Beispiel.</strong> Für drei Gleichungen in vier
             Unbekannten:</p>
-          $$ \left(\begin{array}{cccc|c} 1 & 2 & 0 & -1 & 1 \\ 2 & 4 & 1 & 1 & 3 \\ 3 & 6 & 1 & 0 & 4 \end{array}\right) \;\longrightarrow\; \left(\begin{array}{cccc|c} 1 & 2 & 0 & -1 & 1 \\ 0 & 0 & 1 & 3 & 1 \\ 0 & 0 & 1 & 3 & 1 \end{array}\right) \;\longrightarrow\; \left(\begin{array}{cccc|c} 1 & 2 & 0 & -1 & 1 \\ 0 & 0 & 1 & 3 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{array}\right) $$
+          $$ \begin{aligned} &\left(\begin{array}{cccc|c} 1 & 2 & 0 & -1 & 1 \\ 2 & 4 & 1 & 1 & 3 \\ 3 & 6 & 1 & 0 & 4 \end{array}\right) \\ &\quad \;\longrightarrow\; \left(\begin{array}{cccc|c} 1 & 2 & 0 & -1 & 1 \\ 0 & 0 & 1 & 3 & 1 \\ 0 & 0 & 1 & 3 & 1 \end{array}\right) \\ &\quad \;\longrightarrow\; \left(\begin{array}{cccc|c} 1 & 2 & 0 & -1 & 1 \\ 0 & 0 & 1 & 3 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{array}\right) \end{aligned} $$
           <p>(erst Zeile 2 minus $2 \cdot$ Zeile 1 und Zeile 3 minus
             $3 \cdot$ Zeile 1, dann Zeile 3 minus Zeile 2). Pivots in den
             Spalten 1 und 3, Rang $2$, die Nullzeile hat rechts eine $0$: lösbar.
@@ -621,7 +679,7 @@
             also $S = A^{-1}$, und rechts steht $S E_n = S$. Bleibt links eine
             Nullzeile, ist $\operatorname{rk} A \lt n$ und $A$ nicht
             invertierbar. Ein kleines Beispiel:</p>
-          $$ \left(\begin{array}{cc|cc} 2 & 1 & 1 & 0 \\ 6 & 5 & 0 & 1 \end{array}\right) \to \left(\begin{array}{cc|cc} 2 & 1 & 1 & 0 \\ 0 & 2 & -3 & 1 \end{array}\right) \to \left(\begin{array}{cc|cc} 1 & 0 & \tfrac54 & -\tfrac14 \\ 0 & 1 & -\tfrac32 & \tfrac12 \end{array}\right) . $$
+          $$ \begin{aligned} \left(\begin{array}{cc|cc} 2 & 1 & 1 & 0 \\ 6 & 5 & 0 & 1 \end{array}\right) &\to \left(\begin{array}{cc|cc} 2 & 1 & 1 & 0 \\ 0 & 2 & -3 & 1 \end{array}\right) \\ &\to \left(\begin{array}{cc|cc} 1 & 0 & \tfrac54 & -\tfrac14 \\ 0 & 1 & -\tfrac32 & \tfrac12 \end{array}\right) . \end{aligned} $$
 
           <h2 id="lr">LR-Zerlegung und Rechenaufwand</h2>
 
@@ -687,10 +745,10 @@
 
           <div class="merkkasten">
             <span class="titel">Satz (Normalgleichungen)</span>
-            <p>Hat $A \in \mathbb R^{m \times n}$ Rang $n$, so minimiert genau
-              eine Lösung der Normalgleichungen
+            <p>Hat $A \in \mathbb R^{m \times n}$ Rang $n$, so haben die
+              Normalgleichungen
               $$ A^{\mathsf T}\!A\,x = A^{\mathsf T}b $$
-              den Fehler $|Ax - b|^2$. Die Matrix $A^{\mathsf T}\!A$ ist
+              genau eine Lösung, und sie minimiert den Fehler $|Ax - b|^2$. Die Matrix $A^{\mathsf T}\!A$ ist
               $n \times n$ und invertierbar.</p>
           </div>
 
@@ -775,7 +833,7 @@
                 $$ \left(\begin{array}{ccc|c} 1 & 1 & -1 & 0 \\ 0 & -2 & 8 & 12 \\ 0 & 0 & 18 & 22{,}5 \end{array}\right) . $$
                 Drei Pivots, Rang $3$: Die Lösung ist eindeutig.</li>
               <li>Rückwärts einsetzen:
-                $$ I_3 = \frac{22{,}5\,\mathrm V}{18\,\Omega} = 1{,}25\,\mathrm A, \qquad I_2 = \frac{8 \cdot 1{,}25 - 12}{2}\,\mathrm A = -1{,}00\,\mathrm A, \qquad I_1 = I_3 - I_2 = 2{,}25\,\mathrm A . $$</li>
+                $$ \begin{gathered} I_3 = \frac{22{,}5\,\mathrm V}{18\,\Omega} = 1{,}25\,\mathrm A, \\ I_2 = \frac{8 \cdot 1{,}25 - 12}{2}\,\mathrm A = -1{,}00\,\mathrm A, \\ I_1 = I_3 - I_2 = 2{,}25\,\mathrm A . \end{gathered} $$</li>
               <li>Probe mit den Maschen:
                 $2{,}0\,\Omega \cdot 2{,}25\,\mathrm A + 6{,}0\,\Omega \cdot 1{,}25\,\mathrm A = 4{,}5\,\mathrm V + 7{,}5\,\mathrm V = 12\,\mathrm V$ und
                 $3{,}0\,\Omega \cdot (-1{,}00\,\mathrm A) + 7{,}5\,\mathrm V = 4{,}5\,\mathrm V$.</li>
@@ -827,7 +885,7 @@
               <li>Rückwärts: $4\ell_0 = 64{,}2 - 5{,}0 \cdot 4{,}96 = 39{,}4$, also
                 $\ell_0 = 9{,}85\,\mathrm{cm}$.</li>
               <li>Federkonstante:
-                $$ D = \frac 1c = \frac{1}{4{,}96\,\mathrm{cm/N}} = 0{,}202\,\mathrm{N/cm} = 20{,}2\,\mathrm{N/m} . $$</li>
+                $$ \begin{aligned} D &= \frac 1c = \frac{1}{4{,}96\,\mathrm{cm/N}} = 0{,}202\,\mathrm{N/cm} \\ &= 20{,}2\,\mathrm{N/m} . \end{aligned} $$</li>
             </ol>
 
             <figure class="abbildung">
@@ -873,7 +931,9 @@
 </svg>
 <figcaption>Abb. 4: Die vier Messpunkte und die Ausgleichsgerade
                 $\ell = 9{,}85\,\mathrm{cm} + 4{,}96\,\mathrm{cm/N} \cdot F$.
-                Die roten Striche zeigen die Abweichungen, zehnfach vergrößert;
+                Die roten Striche zeigen die Abweichungen, zehnfach vergrößert:
+                Die Punkte sind zehnmal so weit von der Geraden entfernt
+                gezeichnet wie gemessen;
                 die Gerade macht die Summe ihrer Quadrate so klein wie möglich.</figcaption>
             </figure>
 
@@ -890,10 +950,10 @@
               $10\,\mathrm{N/m}$.</p>
           </div>
 
-          <div class="beispiel">
+          <div class="beispiel" data-symbole='{"b": "Parameter (rechte Seite der dritten Gleichung)", "a": "Parameter"}'>
             <h3>Beispiel 3: Ein System mit Parametern</h3>
             <p>Für welche reellen $a$ und $b$ hat das System
-              $$ x + y + z = 1, \qquad x + 2y + 3z = 2, \qquad 2x + 3y + az = b $$
+              $$ \begin{gathered} x + y + z = 1, \qquad x + 2y + 3z = 2, \\ 2x + 3y + az = b \end{gathered} $$
               keine, genau eine oder unendlich viele Lösungen? Gib die
               Lösungen jeweils an.</p>
             <p><strong>Gegeben:</strong> das System mit den Parametern $a$,
@@ -907,7 +967,7 @@
                 Alles hängt am letzten Eintrag links.</li>
               <li>Fall $a \ne 4$: drei Pivots, Rang $3$, eindeutig lösbar.
                 Rückwärts:
-                $$ z = \frac{b - 3}{a - 4}, \qquad y = 1 - 2z, \qquad x = 1 - y - z = z . $$</li>
+                $$ \begin{gathered} z = \frac{b - 3}{a - 4}, \qquad y = 1 - 2z, \\ x = 1 - y - z = z . \end{gathered} $$</li>
               <li>Fall $a = 4$, $b \ne 3$: Die letzte Zeile heißt
                 $0 = b - 3 \ne 0$. $\operatorname{rk} A = 2$,
                 $\operatorname{rk}(A\,|\,b) = 3$: keine Lösung.</li>
@@ -925,7 +985,8 @@
               die rechten Seiten dieselbe Beziehung erfüllen, $b = 1 + 2 = 3$,
               und die drei Ebenen schneiden sich in einer Geraden. Für
               $a \to 4$ bei festem $b \ne 3$ wird die Lösung beliebig groß:
-              Der Schnittpunkt fast paralleler Ebenen wandert weit weg.</p>
+              Die dritte Ebene liegt dann fast parallel zur Schnittgeraden der
+              ersten beiden, und der Schnittpunkt wandert weit weg.</p>
           </div>
         </section>
 
@@ -989,8 +1050,12 @@
                 Koeffizienten.</li>
               <li>Warum ist ein freier Parameter physikalisch richtig?</li>
               <li>Wie viel Kohlendioxid entsteht aus $1{,}0\,\mathrm{kg}$ Propan?
-                (Molmassen $44{,}1\,\mathrm{g/mol}$ und $44{,}0\,\mathrm{g/mol}$.)</li>
+                (Molmassen: Propan $44{,}1\,\mathrm{g/mol}$, CO₂ $44{,}0\,\mathrm{g/mol}$.)</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Rang <span class="eingabe"><input data-wert="3"> <span class="einheit"></span></span></label>
+              <label>Masse an CO₂ <span class="eingabe"><input data-wert="3" data-einheit="kg" data-toleranz="0.03"> <span class="einheit">kg</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Zähle für jedes Element die Atome links und rechts und bring alles auf eine Seite. Für (b): Drück die übrigen Koeffizienten durch $a$ aus. Für (c): Was legt eine Atombilanz fest, und was nicht? Für (d): Rechne die Masse in Stoffmenge um, nutze das Verhältnis aus der Reaktionsgleichung und rechne zurück in eine Masse.</p>
@@ -1019,7 +1084,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"T_0": "Temperatur am linken Stabende", "T_1": "Temperatur am ersten inneren Gitterpunkt", "T_2": "Temperatur am zweiten inneren Gitterpunkt", "T_3": "Temperatur am dritten inneren Gitterpunkt", "T_4": "Temperatur am rechten Stabende", "T_i": "Temperatur am Gitterpunkt i", "T_i−1": "Temperatur am linken Nachbarpunkt", "T_i+1": "Temperatur am rechten Nachbarpunkt", "T": "Temperaturprofil", "s": "Heizterm pro Gitterpunkt (in K)", "x": "Ort entlang des Stabs", "ℓ": "Länge des Stabs"}'>
+          <div class="aufgabe" data-symbole='{"T_0": "Temperatur am linken Stabende", "T_1": "Temperatur am ersten inneren Gitterpunkt", "T_2": "Temperatur am zweiten inneren Gitterpunkt", "T_3": "Temperatur am dritten inneren Gitterpunkt", "T_4": "Temperatur am rechten Stabende", "T_i": "Temperatur am Gitterpunkt i", "T_i−1": "Temperatur am linken Nachbarpunkt", "T_i+1": "Temperatur am rechten Nachbarpunkt", "T": "Temperaturprofil", "i": "Nummer des Gitterpunkts", "s": "Heizterm pro Gitterpunkt (in K)", "x": "Ort entlang des Stabs", "ℓ": "Länge des Stabs"}'>
             <h3>Aufgabe 3
               <span class="schwierigkeit" data-stufe="mittel">mittel</span>
             </h3>
@@ -1039,6 +1104,14 @@
                 $T(x) = T_0 + (T_4 - T_0)\,x/\ell + 8s\,(x/\ell)(1 - x/\ell)$.
                 Vergleiche an den drei Punkten.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$T_1$ ohne Heizung <span class="eingabe"><input data-wert="80" data-einheit="°C"> <span class="einheit">°C</span></span></label>
+              <label>$T_2$ ohne Heizung <span class="eingabe"><input data-wert="60" data-einheit="°C"> <span class="einheit">°C</span></span></label>
+              <label>$T_3$ ohne Heizung <span class="eingabe"><input data-wert="40" data-einheit="°C"> <span class="einheit">°C</span></span></label>
+              <label>$T_1$ mit Heizung <span class="eingabe"><input data-wert="95" data-einheit="°C"> <span class="einheit">°C</span></span></label>
+              <label>$T_2$ mit Heizung <span class="eingabe"><input data-wert="80" data-einheit="°C"> <span class="einheit">°C</span></span></label>
+              <label>$T_3$ mit Heizung <span class="eingabe"><input data-wert="55" data-einheit="°C"> <span class="einheit">°C</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Schreib die Gitterregel für $i = 1, 2, 3$ auf und bring die bekannten Randwerte $T_0$ und $T_4$ auf die rechte Seite. Für (b): Eliminiere von oben nach unten je eine Unbekannte und setze dann rückwärts ein. Für (c): Setze $x/\ell = \tfrac14, \tfrac12, \tfrac34$ in die Parabel ein.</p>
@@ -1083,6 +1156,10 @@
               <li>Bei welcher Spannung $U_2$ fließt bei $U_1 = 12\,\mathrm V$
                 kein Strom durch die zweite Quelle?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$U_2$ <span class="eingabe"><input data-wert="9" data-einheit="V"> <span class="einheit">V</span></span></label>
+              <label>$I_1$ <span class="eingabe"><input data-wert="1.5" data-einheit="A"> <span class="einheit">A</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Schreib $(A\,|\,E_3)$ auf und forme um, bis links die Einheitsmatrix steht; rechts steht dann $A^{-1}$. Für (b): Die rechte Seite aus Beispiel 1 hat oben eine Null. Welche Spalten von $A^{-1}$ spielen dann überhaupt eine Rolle? Für (c): Setze deinen Ausdruck für $I_2$ gleich null.</p>
@@ -1100,7 +1177,7 @@
                   $(18 + 12 + 6)/36 = 1$.</li>
                 <li>Mit $b = (0, U_1, U_2)$ zählen nur die letzten beiden
                   Spalten:
-                  $$ I_1 = \frac{9U_1 - 6U_2}{36\,\Omega}, \quad I_2 = \frac{-6U_1 + 8U_2}{36\,\Omega}, \quad I_3 = \frac{3U_1 + 2U_2}{36\,\Omega} . $$
+                  $$ \begin{gathered} I_1 = \frac{9U_1 - 6U_2}{36\,\Omega}, \quad I_2 = \frac{-6U_1 + 8U_2}{36\,\Omega}, \\ I_3 = \frac{3U_1 + 2U_2}{36\,\Omega} . \end{gathered} $$
                   Für $12\,\mathrm V$ und $4{,}5\,\mathrm V$:
                   $I_1 = 81/36 = 2{,}25\,\mathrm A$,
                   $I_2 = -36/36 = -1{,}00\,\mathrm A$,
@@ -1128,6 +1205,10 @@
               <li>Löse mit Spaltenpivotsuche (erst die Zeilen tauschen).</li>
               <li>Erkläre den Unterschied.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$x$ ohne Tausch <span class="eingabe"><input data-wert="0"> <span class="einheit"></span></span></label>
+              <label>$x$ mit Tausch <span class="eingabe"><input data-wert="1"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Zieh die beiden Gleichungen voneinander ab. Für (b) und (c): Runde nach jedem einzelnen Rechenschritt auf drei Ziffern, auch die Zwischenergebnisse beim Eliminieren. Für (d): Achte darauf, wie groß der Faktor ist, mit dem eine Zeile multipliziert wird, und wodurch du beim Rückwärtseinsetzen teilst.</p>
@@ -1137,7 +1218,7 @@
               <ol type="a">
                 <li>Subtraktion der Gleichungen gibt
                   $(1 - 10^{-4})x = 1$, also $x = 1{,}0001\ldots$ und
-                  $y = 2 - x = 0{,}9999\ldots$; gerundet $x = y = 1{,}00$.</li>
+                  $y = 2 - x = 0{,}99989\ldots$; gerundet $x = y = 1{,}00$.</li>
                 <li>Faktor $l_{21} = 1/10^{-4} = 10^4$. Zeile 2 minus
                   $10^4 \cdot$ Zeile 1: $(1 - 10^4)\,y = 2 - 10^4$. Mit drei
                   Ziffern werden $-9999$ und $-9998$ beide zu
@@ -1159,7 +1240,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"F_A": "Auflagerkraft links", "F_B": "Auflagerkraft in der Mitte", "F_C": "Auflagerkraft rechts", "G": "Gewichtskraft des Balkens", "ℓ": "Abstand zweier Stützen", "t": "freier Parameter"}'>
+          <div class="aufgabe" data-symbole='{"F_A": "Auflagerkraft links", "F_B": "Auflagerkraft in der Mitte", "F_C": "Auflagerkraft rechts", "G": "Gewichtskraft des Balkens", "ℓ": "Abstand zweier Stützen", "t": "freier Parameter", "x": "Ort entlang des Balkens"}'>
             <h3>Aufgabe 6
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -1177,6 +1258,10 @@
               <li>Was ändert sich, wenn du auch die Drehmomente um die mittlere
                 Stütze als dritte Gleichung hinzunimmst?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Rang <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+              <label>größte Stützkraft <span class="eingabe"><input data-wert="300" data-einheit="N"> <span class="einheit">N</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Das Gewicht greift im Schwerpunkt des Balkens an, und jedes Drehmoment ist Kraft mal Abstand zur linken Stütze. Für (b): Nimm eine der Kräfte als freien Parameter, drück die anderen durch ihn aus und fordere dann, dass keine Kraft negativ wird. Für (c): Prüfe, ob sich die neue Gleichung aus den beiden alten zusammensetzen lässt.</p>

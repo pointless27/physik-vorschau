@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Greensche Funktionen">
+  <meta property="og:description" content="Greensche Funktionen: die Antwort einer linearen Gleichung auf eine Punktquelle. Konstruktion in einer Dimension mit Sprungbedingung, Symmetrie und Reziprozität, Eigenfunktionsentwicklung und Resonanz, kausale Greensche Funktionen, Spiegelladungen an Ebene und Kugel, Helmholtz- und Wellengleichung in 1, 2 und 3 Dimensionen, Huygenssches Prinzip.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Greensche Funktionen</title>
   <meta name="description" content="Greensche Funktionen: die Antwort einer linearen Gleichung auf eine Punktquelle. Konstruktion in einer Dimension mit Sprungbedingung, Symmetrie und Reziprozität, Eigenfunktionsentwicklung und Resonanz, kausale Greensche Funktionen, Spiegelladungen an Ebene und Kugel, Helmholtz- und Wellengleichung in 1, 2 und 3 Dimensionen, Huygenssches Prinzip.">
@@ -24,6 +31,7 @@
     "G_D": "Greensche Funktion mit Dirichlet-Randbedingung",
     "L": "linearer Differentialoperator bzw. Länge",
     "u": "gesuchte Funktion (Auslenkung, Potential, Temperatur)",
+    "u_0": "Lösung der homogenen Gleichung, die beide Randbedingungen erfüllt",
     "f": "Quelle (Last, Ladungsdichte, Kraft)",
     "x": "Ort, an dem die Wirkung gemessen wird",
     "ξ": "Ort der Punktquelle",
@@ -32,15 +40,14 @@
     "a": "linker Rand bzw. Abstand der Ladung vom Mittelpunkt",
     "b": "rechter Rand",
     "p": "Koeffizientenfunktion (Spannkraft)",
-    "q": "Koeffizientenfunktion bzw. Ladung",
-    "q'": "Bildladung",
+    "q": "Koeffizientenfunktion bzw. Ladung (mit Strich: Bildladung)",
     "u_1": "Lösung, die die linke Randbedingung erfüllt",
     "u_2": "Lösung, die die rechte Randbedingung erfüllt",
     "W": "Wronski-Determinante",
     "y_n": "n-te normierte Eigenfunktion",
     "λ": "Parameter der Gleichung",
     "λ_n": "n-ter Eigenwert",
-    "n": "Nummer der Eigenfunktion",
+    "n": "Nummer der Eigenfunktion bzw. ganze Zahl",
     "F": "Spannkraft des Seils",
     "P": "Gewicht der Punktlast",
     "t": "Zeit",
@@ -50,6 +57,7 @@
     "ω": "Kreisfrequenz",
     "Θ": "Sprungfunktion (Heaviside)",
     "δ": "Diracsche Delta-Funktion",
+    "δ_mn": "Kronecker-Delta (1 für m = n, sonst 0)",
     "r": "Abstand von der Quelle",
     "R": "Radius der Kugel",
     "c": "Wellengeschwindigkeit",
@@ -79,7 +87,14 @@
     "ψ": "Wellenfunktion",
     "ψ_0": "einfallende Welle",
     "G_0": "Greensche Funktion des freien Teilchens",
-    "V": "Gebiet bzw. Potential"
+    "V": "Gebiet bzw. Potential",
+    "c_n": "Entwicklungskoeffizient",
+    "e_j": "j-ter Einheitsvektor",
+    "n_ξ": "Normalenrichtung am Rand (nach außen)",
+    "u′": "Ableitung von u (gesuchte Funktion)", "u′′": "zweite Ableitung von u (gesuchte Funktion)",
+    "G′": "Ableitung von G (Greensche Funktion)", "u′_1": "Ableitung der Lösung u₁",
+    "u′_2": "Ableitung der Lösung u₂", "ρ′": "Abstand, über den integriert wird",
+    "x̂": "Einheitsvektor in Richtung von x⃗"
   }
   </script>
 </head>
@@ -87,6 +102,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="g" d="M16 112L224 112"/><path class="b k" d="M120 112L120 74M123.6 80L120 74L116.4 80"/><path class="a k" d="M30 112C70 100 104 66 120 20C136 66 170 100 210 112"/><ellipse class="l n z" cx="120" cy="112" rx="30" ry="3.9"/><ellipse class="l n z" cx="120" cy="112" rx="60" ry="7.8"/><ellipse class="l n z" cx="120" cy="112" rx="90" ry="11.7"/><text class="fb" x="136" y="92" font-size="15">δ</text><text class="fa" x="76" y="56" font-size="20">G</text></svg>
         <h1>Greensche Funktionen</h1>
         <p class="untertitel">Wie biegt sich ein Seil unter einer beliebigen
           Last, welches Potential erzeugt eine Ladungswolke, wie breitet sich
@@ -99,22 +115,43 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Eine Lampe hängt in der Mitte einer Leine,
+              und du misst den Durchhang nahe am Pfosten. Dann tauschst du:
+              Die Lampe kommt nahe an den Pfosten, gemessen wird in der
+              Mitte. Wo misst du mehr?</p>
+            <div class="wahl">
+              <button>Beim ersten Mal</button>
+              <button data-richtig>Beide Male genau gleich viel</button>
+              <button>Beim zweiten Mal</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Es
+              kommt auf den Millimeter dasselbe heraus. Ursache und
+              Messpunkt darf man vertauschen, und das gilt genauso für
+              Felder, Schall und Antennen.</p>
+          </div>
+
           <p>Eine Wäscheleine ist zwischen zwei Pfosten gespannt. Hängt man eine
             schwere Lampe an eine Stelle, knickt die Leine dort ein und bildet
             zwei gerade Stücke, ein Zelt. Hängt man stattdessen nasse Wäsche über
-            die ganze Länge, entsteht ein sanfter Bogen. Müsste man für jede neue
+            die ganze Länge, entsteht ein sanfter Bogen.</p>
+
+          <p>Müsste man für jede neue
             Lastverteilung die Differentialgleichung der Leine neu lösen? Nein:
             Man kann sich die Wäsche als sehr viele kleine Lampen vorstellen.
             Jede erzeugt ihr eigenes kleines Zelt, und weil die Gleichung linear
             ist, addieren sich die Zelte zum Bogen.</p>
 
-          <h2 id="punktantwort">Die Antwort auf einen Punkt</h2>
+          <h2 id="punktantwort">Was macht eine einzelne Last?</h2>
 
           <p>Die Form, die eine Einheitslast an der Stelle $\xi$ hervorruft, ist
             die <strong>Greensche Funktion</strong> $G(x, \xi)$, benannt nach dem
             englischen Müller und Mathematiker George Green, der sie 1828 für die
             Elektrostatik einführte. Sie hängt von zwei Orten ab: wo die Last
-            sitzt ($\xi$) und wo man misst ($x$). Bei der Wäscheleine ist sie das
+            sitzt ($\xi$) und wo man misst ($x$).</p>
+
+          <p>Bei der Wäscheleine ist sie das
             Zelt mit der Spitze bei $\xi$. Für eine beliebige Last $f$ zerlegt man
             die Last in Punkte, nimmt für jeden Punkt die passende Antwort und
             addiert, also integriert. Im Modell kannst du das ausprobieren:
@@ -149,7 +186,7 @@
             Delta-Funktion steht, und sie muss dieselben Randbedingungen erfüllen
             wie die gesuchte Lösung.</p>
 
-          <h2 id="reziprozitaet">Wirkung und Gegenwirkung tauschen</h2>
+          <h2 id="reziprozitaet">Was passiert, wenn man Last und Messpunkt tauscht?</h2>
 
           <p>Im Modell siehst du noch etwas Überraschendes: Hängt die Lampe bei
             $\xi$ und du misst den Durchhang am Punkt $x$, erhältst du genau
@@ -157,15 +194,17 @@
             misst. Das ist die <strong>Reziprozität</strong>,
             $G(x, \xi) = G(\xi, x)$. Sie kommt von derselben Symmetrie, die
             bei <a href="sturm-liouville.html">Sturm-Liouville-Problemen</a>
-            reelle Eigenwerte erzwingt. In der Mechanik heißt sie Satz von
+            reelle Eigenwerte erzwingt.</p>
+
+          <p>In der Mechanik heißt sie Satz von
             Maxwell-Betti; in der Elektrostatik folgt aus ihr Greens
             Reziprozitätssatz: Wie viel Ladung eine Punktladung auf einer
             geerdeten Elektrode influenziert, kann man ausrechnen, indem man
             umgekehrt die Elektrode unter Spannung setzt und das Potential am Ort
-            der Ladung bestimmt. Bei Reibung oder Strömung fehlt die Symmetrie, dann
-            gilt die Regel nicht.</p>
+            der Ladung bestimmt. In einer Strömung fehlt die Symmetrie, dann gilt die Regel
+            nicht.</p>
 
-          <h2 id="beispiele-g">Drei berühmte Greensche Funktionen</h2>
+          <h2 id="beispiele-g">Welche kennst du schon?</h2>
 
           <p>Viele Formeln der Physik sind Greensche Funktionen, ohne dass man es
             ihnen ansieht (Abb. 1). Das Coulomb-Potential $1/r$ einer
@@ -211,7 +250,7 @@
               wieder Ruhe.</figcaption>
           </figure>
 
-          <h2 id="raender">Ränder und Zeit</h2>
+          <h2 id="raender">Was ändern Ränder und Zeit?</h2>
 
           <p>Die Antwort auf einen Punkt hängt von den Rändern ab. Steht eine
             Ladung vor einer geerdeten Metallplatte, ist das Potential nicht mehr
@@ -231,7 +270,7 @@
 
           <div class="formel-blick">
             <span class="titel">Als Formel</span>
-            <div class="formel-zeile">
+            <div class="formel-zeile" data-symbole='{"r": "Ortsvektor (r: Messort, r′: Ort der Quelle)"}'>
               $$ \begin{gathered} G(\vec r, \vec r') = \frac{1}{4\pi|\vec r - \vec r'|}, \\ -\Delta G = \delta(\vec r - \vec r') \end{gathered} $$
               <p><strong>Greensche Funktion der Poisson-Gleichung.</strong>
                 Mit $1/\varepsilon_0$ multipliziert ist sie das Potential einer
@@ -277,19 +316,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Warum darf man die Antworten auf viele Punktlasten einfach addieren, um die Antwort auf eine verteilte Last zu bekommen?</summary>
-              <p>Weil die Gleichung linear ist: Die Wirkung einer Summe von Ursachen ist die Summe der einzelnen Wirkungen. Eine verteilte Last ist der Grenzfall vieler kleiner Punktlasten, und aus der Summe wird ein Integral über die Greensche Funktion. Bei einer nichtlinearen Gleichung, etwa einem Seil mit großem Durchhang, gilt das nicht mehr.</p>
-            </details>
-            <details class="frage">
-              <summary>Für ein Seil, dessen beide Enden frei auf und ab gleiten können, gibt es keine Greensche Funktion. Was steckt physikalisch dahinter?</summary>
-              <p>Ohne feste Aufhängung kann das Seil keine Gesamtkraft aufnehmen. Eine einzelne Punktlast hat aber eine Gesamtkraft, also gibt es kein Gleichgewicht, und die Gleichung für eine Punktquelle hat keine Lösung. Mathematisch liegt das daran, dass u = konstant die homogene Gleichung mit beiden Randbedingungen löst. Lösbar sind nur Lasten, die sich insgesamt aufheben (Fredholmsche Alternative).</p>
-            </details>
-            <details class="frage">
-              <summary>Ein Knall im Raum ist nach dem Vorbeiziehen der Front vorbei. Warum schwappen Wellen auf einer Wasseroberfläche nach einem Steinwurf noch nach?</summary>
-              <p>Die Greensche Funktion der Wellengleichung hängt von der Dimension ab. In drei Dimensionen sitzt die Antwort auf einen Stoß nur auf der Kugelschale r = ct, innen ist sofort wieder Ruhe (Huygenssches Prinzip). In zwei Dimensionen ist sie auch innerhalb der Front nicht null und klingt nur langsam ab. Bei echten Wasserwellen kommt noch Dispersion hinzu, die das Nachklingen weiter verstärkt.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Warum darf man die Antworten auf viele Punktlasten einfach addieren, um die Antwort auf eine verteilte Last zu bekommen?</p>
+              <div class="wahl">
+                <button>Weil die Lasten klein sind</button>
+                <button>Weil die Leine elastisch ist</button>
+                <button data-richtig>Weil die Gleichung linear ist</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Weil die Gleichung linear ist: Die Wirkung einer Summe von Ursachen ist die Summe der einzelnen Wirkungen. Eine verteilte Last ist der Grenzfall vieler kleiner Punktlasten, und aus der Summe wird ein Integral über die Greensche Funktion. Bei einer nichtlinearen Gleichung, etwa einem Seil mit großem Durchhang, gilt das nicht mehr.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Für ein Seil, dessen beide Enden frei auf und ab gleiten können, gibt es keine Greensche Funktion. Was steckt physikalisch dahinter?</p>
+              <div class="wahl">
+                <button data-richtig>Es gibt kein Gleichgewicht</button>
+                <button>Das Seil ist zu schwer</button>
+                <button>Die Last hat keinen festen Ort</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Ohne feste Aufhängung kann das Seil keine Gesamtkraft aufnehmen. Eine einzelne Punktlast hat aber eine Gesamtkraft, also gibt es kein Gleichgewicht, und die Gleichung für eine Punktquelle hat keine Lösung. Mathematisch liegt das daran, dass u = konstant die homogene Gleichung mit beiden Randbedingungen löst. Lösbar sind nur Lasten, die sich insgesamt aufheben (Fredholmsche Alternative).</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Knall im Raum ist nach dem Vorbeiziehen der Front vorbei. Warum schwappen Wellen auf einer Wasseroberfläche nach einem Steinwurf noch nach?</p>
+              <div class="wahl">
+                <button>Weil Wasser schwerer ist als Luft</button>
+                <button data-richtig>Weil eine Fläche nur zwei Dimensionen hat</button>
+                <button>Weil Wasser langsamer schwingt</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die Greensche Funktion der Wellengleichung hängt von der Dimension ab. In drei Dimensionen sitzt die Antwort auf einen Stoß nur auf der Kugelschale r = ct, innen ist sofort wieder Ruhe (Huygenssches Prinzip). In zwei Dimensionen ist sie auch innerhalb der Front nicht null und klingt nur langsam ab. Bei echten Wasserwellen kommt noch Dispersion hinzu, die das Nachklingen weiter verstärkt.</p>
+            </div>
           </div>
         </section>
 
@@ -443,7 +497,7 @@
 
           <h2 id="spiegel">Spiegelladungen: Ebene und Kugel</h2>
 
-          <p>Die harmonische Ergänzung $H$ lässt sich in einfachen Geometrien
+          <p data-symbole='{"ξ": "Ort der Punktquelle (mit Stern: Ort der Bildladung)"}'>Die harmonische Ergänzung $H$ lässt sich in einfachen Geometrien
             als Potential von Ladungen außerhalb von $V$ raten. Für den Halbraum
             $z \gt 0$ ist es die gespiegelte Ladung bei $\vec\xi^* = (\xi_1, \xi_2, -\xi_3)$
             mit umgekehrtem Vorzeichen; das ist bei den
@@ -456,7 +510,7 @@
             jeden Punkt der Kugeloberfläche gilt dann
             $|\vec x - \vec\xi^*|/|\vec x - \vec\xi| = R/a$.</p>
 
-          <figure class="abbildung">
+          <figure class="abbildung" data-symbole='{"P": "Punkt auf der Kugel", "q": "Ladung (mit Strich: Bildladung)"}'>
             <svg class="abb" viewBox="0 0 560 300" role="img" aria-label="Ein Kreis als Kugel mit Mittelpunkt. Rechts außerhalb im doppelten Radius die Ladung q, innen auf derselben Linie im halben Radius die Bildladung. Von einem Punkt P auf dem Kreis führen Linien zu beiden Ladungen.">
 <circle class="flaeche" cx="170" cy="160" r="100"/>
 <circle class="achse" fill="none" cx="170" cy="160" r="100"/>
@@ -472,11 +526,11 @@
 <text class="kupfer halo" x="224" y="148" text-anchor="start">q′ = −qR/a</text>
 <line class="hilfslinie" x1="170" y1="166" x2="170" y2="286"/>
 <line class="hilfslinie" x1="370" y1="170" x2="370" y2="286"/>
-<line class="hilfslinie" x1="220" y1="166" x2="220" y2="264"/>
+<line class="hilfslinie" x1="220" y1="166" x2="220" y2="240"/>
 <line class="achse" x1="170" y1="282" x2="370" y2="282"/>
 <text class="klein" x="270" y="298" text-anchor="middle">a</text>
-<line class="achse" x1="170" y1="260" x2="220" y2="260"/>
-<text class="klein halo" x="195" y="255" text-anchor="middle">R²/a</text>
+<line class="achse" x1="170" y1="236" x2="220" y2="236"/>
+<text class="klein halo" x="195" y="231" text-anchor="middle">R²/a</text>
 <line class="hilfslinie" x1="170" y1="160" x2="93.4" y2="224.3"/>
 <text class="klein halo" x="122" y="184" text-anchor="middle">R</text>
 <text class="klein" x="440" y="70" text-anchor="middle">|P q′| : |P q| = R : a</text>
@@ -489,7 +543,7 @@
               Kugel auf.</figcaption>
           </figure>
 
-          <div class="merkkasten">
+          <div class="merkkasten" data-symbole='{"ξ": "Ort der Punktquelle (mit Stern: Ort der Bildladung)"}'>
             <span class="titel">Dirichlet-Greensche Funktion der Kugel</span>
             $$ \begin{gathered} G_D(\vec x, \vec\xi) = \frac{1}{4\pi}\left(\frac{1}{|\vec x - \vec\xi|} - \frac{R/|\vec\xi|}{|\vec x - \vec\xi^*|}\right), \\ \vec\xi^* = \frac{R^2}{|\vec\xi|^2}\,\vec\xi \end{gathered} $$
             <p>Sie gilt innen ($|\vec\xi| \lt R$, Bild außen) und außen
@@ -615,14 +669,14 @@
 
         <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
 
-          <div class="beispiel" data-symbole='{"ℓ": "Länge der Leine", "u_q": "Durchhang durch die Wäsche", "u_P": "Durchhang durch die Lampe"}'>
+          <div class="beispiel" data-symbole='{"ℓ": "Länge der Leine", "u_q": "Durchhang durch die Wäsche", "u_P": "Durchhang durch die Lampe", "q": "Last pro Länge (Wäsche)"}'>
             <h3>Beispiel 1: Lampe und Wäsche auf der Leine</h3>
             <p>Eine Wäscheleine der Länge $\ell = 4{,}0\,\mathrm m$ ist mit
               $F = 200\,\mathrm N$ gespannt. Bei $\xi = 1{,}0\,\mathrm m$ hängt
               eine Lampe mit $P = 19{,}6\,\mathrm N$ ($2{,}0\,\mathrm{kg}$), dazu
-              ist gleichmäßig Wäsche mit $0{,}50\,\mathrm{N/m}$ verteilt. Der
+              ist gleichmäßig Wäsche mit $q = 0{,}50\,\mathrm{N/m}$ verteilt. Der
               Durchhang ist klein gegen die Länge.</p>
-            <p><strong>Gegeben:</strong> $\ell$, $F$, $P$, $\xi$, Last pro Länge.
+            <p><strong>Gegeben:</strong> $\ell$, $F$, $P$, $\xi$, $q$ (Last pro Länge).
               <strong>Gesucht:</strong> Durchhang an der Lampe, Durchhang bei
               $2{,}0\,\mathrm m$ durch die Lampe, Prüfung der Reziprozität.</p>
             <ol>
@@ -683,7 +737,7 @@
               die Kugel, kommt genau $q'$ heraus.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"F_0": "Amplitude der antreibenden Kraft", "u_ξ": "Schwingungsamplitude an der Anregungsstelle", "f_1": "Grundfrequenz"}'>
+          <div class="beispiel" data-symbole='{"F_0": "Amplitude der antreibenden Kraft", "u_ξ": "Schwingungsamplitude an der Anregungsstelle", "f_1": "Grundfrequenz", "f": "Antriebsfrequenz"}'>
             <h3>Beispiel 3: Eine Saite mit einem Magneten antreiben</h3>
             <p>Ein Elektromagnet über einer Gitarrensaite (Länge
               $\ell = 65\,\mathrm{cm}$, Spannkraft $F = 70\,\mathrm N$, Grundton
@@ -700,7 +754,7 @@
                 $$ u_\xi = \frac{F_0}{F}\,G(\xi, \xi; k), \qquad k = \frac{2\pi f}{c} . $$</li>
               <li>$f = 100\,\mathrm{Hz}$: $k = 4{,}394\,\mathrm{m^{-1}}$,
                 $k\ell = 2{,}856$, $k\xi = 0{,}714$, $k(\ell - \xi) = 2{,}142$:
-                $$ \begin{aligned} G &= \frac{\sin 0{,}714\cdot\sin 2{,}142}{4{,}394\,\mathrm{m^{-1}}\cdot\sin 2{,}856} \\ &= \frac{0{,}655\cdot 0{,}841}{4{,}394\cdot 0{,}281}\,\mathrm m = 0{,}445\,\mathrm m . \end{aligned} $$
+                $$ \begin{aligned} G &= \frac{\sin 0{,}714\cdot\sin 2{,}142}{4{,}394\,\mathrm{m^{-1}}\cdot\sin 2{,}856} \\ &= \frac{0{,}655\cdot 0{,}841}{4{,}394\cdot 0{,}282}\,\mathrm m = 0{,}445\,\mathrm m . \end{aligned} $$
                 $u_\xi = \frac{0{,}010}{70}\cdot 0{,}445\,\mathrm m = 0{,}064\,\mathrm{mm}$.</li>
               <li>Ebenso: $108\,\mathrm{Hz}$ gibt $G = 1{,}90\,\mathrm m$ und
                 $0{,}27\,\mathrm{mm}$; $109{,}5\,\mathrm{Hz}$ gibt
@@ -735,6 +789,9 @@
               <li>Bestimme die Greensche Funktion.</li>
               <li>Löse damit $-u'' = 1$ und prüfe das Ergebnis durch Einsetzen.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$u(1)$ <span class="eingabe"><input data-wert="0.5"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Suche eine Lösung von $u'' = 0$, die links null ist, und eine, deren Ableitung rechts null ist. Setze sie in die Formel mit der Wronski-Determinante ein und integriere für (b) in zwei Stücken.</p>
@@ -764,6 +821,10 @@
               <li>Setze $x = \xi = 1/2$ und vergleiche mit
                 $G = x_\lt(1 - x_\gt)$. Welche Reihe folgt?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$G$ in der Mitte <span class="eingabe"><input data-wert="0.25"> <span class="einheit"></span></span></label>
+              <label>Summe der Reihe <span class="eingabe"><input data-wert="1.2337"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Setze $\lambda = 0$ in die Spektraldarstellung. Bei $x = \xi = 1/2$ wird $\sin^2(n\pi/2)$ abwechselnd eins und null.</p>
@@ -795,6 +856,10 @@
               <li>Für $d = 1{,}0\,\mathrm{mm}$: Welcher Anteil der Ladung sitzt
                 außerhalb von $1\,\mathrm{cm}$?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Radius <span class="eingabe"><input data-wert="1.7321"> <span class="einheit">· $d$</span></span></label>
+              <label>Anteil außerhalb <span class="eingabe"><input data-wert="9.9504" data-einheit="%"> <span class="einheit">%</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) Feld der Ladung und ihrer Spiegelladung an der Platte ausrechnen; nur $E_z$ bleibt. Für (b) integriere über Kreisringe $2\pi\rho\,\mathrm d\rho$.</p>
@@ -830,6 +895,9 @@
                 $u_s = F_0/(m\omega_0^2)$.</li>
               <li>Warum ist das für Seile und Kranhaken wichtig?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Verhältnis zur statischen <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Die kausale Greensche Funktion ist $\sin(\omega_0(t - s))/(m\omega_0)$ für $t \gt s$. Integriere über $s$ von $0$ bis $t$.</p>
@@ -840,10 +908,9 @@
                 <li>$u(t) = \int_0^t\frac{\sin\omega_0(t - s)}{m\omega_0}\,F_0\,\mathrm ds = \frac{F_0}{m\omega_0^2}\bigl(1 - \cos\omega_0t\bigr)$.</li>
                 <li>Das Maximum bei $\omega_0t = \pi$ ist $2u_s$: doppelt so
                   viel wie bei langsamem Auflegen.</li>
-                <li>Lässt man eine Last ruckartig in ein schlaffes Seil fallen
-                  oder setzt sie plötzlich ab, wird das Seil kurzzeitig mit dem
-                  doppelten Gewicht belastet (ohne Fallhöhe; mit Fallhöhe noch
-                  mehr). Lasten werden darum langsam angehoben.</li>
+                <li>Lässt man eine Last an einem gerade gestrafften Seil plötzlich
+                  los, wird das Seil kurzzeitig mit dem doppelten Gewicht
+                  belastet. Fällt sie vorher noch ein Stück, ist es mehr. Lasten werden darum langsam angehoben.</li>
               </ol>
             </details>
           </div>
@@ -881,7 +948,7 @@
                   kleine Kugel $-1$, während $k^2G$ wie $\varepsilon^2$ verschwindet.</li>
                 <li>Im Nenner reicht $|\vec x - \vec\xi| \approx r$, im
                   Exponenten nicht (die Phase ändert sich schon bei
-                  Wegunterschieden von einer Wellenlänge). Also
+                  Wegunterschieden von einem Bruchteil der Wellenlänge merklich). Also
                   $u = \int G f\,\mathrm d^3\xi \approx \frac{\mathrm e^{\mathrm ikr}}{4\pi r}\int f\,\mathrm e^{-\mathrm ik\hat x\cdot\vec\xi}\,\mathrm d^3\xi$.
                   Die Amplitude in Richtung $\hat x$ ist die Fouriertransformierte
                   der Quelle beim Wellenvektor $k\hat x$: Das Fernfeld (die
@@ -891,14 +958,14 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"ξ": "Tiefe der Wärmequelle unter der Oberfläche"}'>
+          <div class="aufgabe" data-symbole='{"ξ": "Tiefe der Wärmequelle unter der Oberfläche", "y": "Abstand von der Wärmequelle bzw. ihrem Spiegelbild"}'>
             <h3>Aufgabe 6: Wärme unter einer gekühlten Oberfläche
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
             <p>Ein dicker Stahlblock ($D = 1{,}2\cdot 10^{-5}\,\mathrm{m^2/s}$)
               wird an seiner Oberfläche $x = 0$ durch fließendes Wasser auf fester
               Temperatur gehalten. In der Tiefe $\xi = 1{,}0\,\mathrm{cm}$ wird
-              durch einen kurzen Laserpuls in einer dünnen Schicht Wärme
+              durch einen kurzen Strompuls in einer dünnen Heizfolie Wärme
               deponiert. Rechne eindimensional.</p>
             <ol type="a">
               <li>Gib die Greensche Funktion mit Spiegelbild an und prüfe die
@@ -908,6 +975,9 @@
               <li>Nach welcher Zeit ist die Hälfte ins Wasser abgeflossen?
                 ($\operatorname{erf}(0{,}477) = 0{,}500$)</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Zeit <span class="eingabe"><input data-wert="9.1575" data-einheit="s"> <span class="einheit">s</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Spiegele die Quelle an $x = 0$ mit umgekehrtem Vorzeichen. Für (b) integriere beide Kerne über $x \gt 0$; das ergibt Fehlerfunktionen.</p>
@@ -925,8 +995,10 @@
                   Die Differenz ist $\operatorname{erf}(\xi/\sqrt{4Dt})$.</li>
                 <li>$\xi/\sqrt{4Dt} = 0{,}477$, also
                   $$ \begin{aligned} t &= \frac{\xi^2}{4D\cdot 0{,}477^2} \\ &= \frac{(0{,}010\,\mathrm m)^2}{4\cdot 1{,}2\cdot 10^{-5}\,\mathrm{m^2/s}\cdot 0{,}2275} = 9{,}2\,\mathrm s . \end{aligned} $$
-                  Die Spiegelquelle ist ein „Wärmeloch“: Sie beschreibt genau die
-                  Wärme, die über den Rand abfließt.</li>
+                  Die Spiegelquelle ist ein „Wärmeloch“: Sie zieht im Block
+                  genauso viel Wärme ab, wie von der ersten Glocke schon jenseits
+                  des Randes liegt. Beides zusammen ist die Wärme, die ins Wasser
+                  abgeflossen ist.</li>
               </ol>
             </details>
           </div>

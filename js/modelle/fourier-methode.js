@@ -49,7 +49,9 @@
   /* =======================================================================
      MODELL: DREIGLEICHUNGEN  (pdgl/fourier-methode)
      Dieselbe Anfangsform, drei Gleichungen, gelöst exakt im Spektrum
-     auf dem periodischen Gitter x ∈ [−16, 16), N = 512 (dimensionslos):
+     auf dem periodischen Gitter x ∈ [−128, 128), N = 4096 (dimensionslos;
+     so weit, dass die kurzen Wellen des Rechtecks nicht am anderen Rand
+     wieder ins Bild laufen):
        Wärme       u_t = u_xx:          û(k, t) = û₀ e^{−k² t},      t ≤ 4
        Welle       u_tt = u_xx, u_t=0:  û(k, t) = û₀ cos(k t),       t ≤ 8
        Schrödinger iψ_t = −ψ_xx/2:      ψ̂(k, t) = ψ̂₀ e^{−i k² t/2}, t ≤ 3
@@ -59,7 +61,7 @@
      unten |û(k)| für |k| ≤ 8, relativ zum größten Wert am Anfang.
      ======================================================================= */
   function dreigleichungen(fig) {
-    var N = 512, LH = 16, DX = 2 * LH / N, K0 = 1.5;
+    var N = 4096, LH = 128, DX = 2 * LH / N, K0 = 1.5;
     var GLEICHUNGEN = ["Wärmeleitung", "Wellengleichung", "Schrödinger (frei)"];
     var TMAX = [4, 8, 3];
     var z = { gl: 0, form: 0, anteil: 0.35 };
@@ -181,7 +183,9 @@
         satz = "t = " + zahl(t, 2) + ": Alle Wellen laufen gleich schnell. Die Form teilt sich in zwei halbe Kopien, die unverändert nach links und rechts laufen; das Spektrum bekommt Streifen, weil es die Summe zweier verschobener Kopien beschreibt.";
       } else {
         var sig = Math.sqrt(Math.max(0, m2 / m0 - (m1 / m0) * (m1 / m0)));
-        satz = "t = " + zahl(t, 2) + ": Der Betrag des Spektrums bleibt exakt gleich, nur die Phasen laufen auseinander. Das Paket läuft mit der Gruppengeschwindigkeit k₀ = 1,5 und zerfließt: Breite von |ψ|² jetzt " + zahl(sig, 2) + (z.form === 0 ? " (Anfang 0,71)." : ".");
+        satz = "t = " + zahl(t, 2) + ": Der Betrag des Spektrums bleibt exakt gleich, nur die Phasen laufen auseinander. Das Paket läuft mit der Gruppengeschwindigkeit k₀ = 1,5 und zerfließt. " +
+          (z.form === 0 ? "Breite von |ψ|² jetzt " + zahl(sig, 2) + " (Anfang 0,71)." :
+            "Die scharfen Kanten enthalten sehr kurze Wellen, die weit vorauslaufen.");
       }
       teil.status.textContent = satz;
     }

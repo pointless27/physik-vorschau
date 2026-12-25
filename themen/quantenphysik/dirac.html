@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Relativistische Quantenmechanik: die Dirac-Gleichung">
+  <meta property="og:description" content="Die Dirac-Gleichung: Klein-Gordon-Gleichung und ihre Probleme, Gamma-Matrizen, Spinoren, Spin und g = 2 aus der Relativität, Antiteilchen und Dirac-See, Klein-Paradoxon, Feinstruktur des Wasserstoffs und Ausblick auf die Quantenelektrodynamik.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Relativistische Quantenmechanik: die Dirac-Gleichung</title>
   <meta name="description" content="Die Dirac-Gleichung: Klein-Gordon-Gleichung und ihre Probleme, Gamma-Matrizen, Spinoren, Spin und g = 2 aus der Relativität, Antiteilchen und Dirac-See, Klein-Paradoxon, Feinstruktur des Wasserstoffs und Ausblick auf die Quantenelektrodynamik.">
@@ -19,6 +26,7 @@
   {
     "A": "Vektorpotential",
     "A_μ": "Viererpotential (kovariant)",
+    "A_ν": "Viererpotential (kovariant)",
     "D_μ": "kovariante Ableitung",
     "B": "magnetische Flussdichte",
     "E": "Energie bzw. elektrische Feldstärke",
@@ -39,7 +47,8 @@
     "a": "beliebiger Vektor",
     "a_0": "Bohrscher Radius",
     "a_e":  "anomales magnetisches Moment des Elektrons, (g − 2)/2",
-    "b": "Vernichtungsoperator eines Positrons",
+    "b": "beliebiger Vektor",
+    "b_p": "Vernichtungsoperator eines Positrons (mit Kreuz †: Erzeugungsoperator)",
     "c": "Lichtgeschwindigkeit bzw. Vernichtungsoperator eines Elektrons",
     "e": "Elementarladung oder Eulersche Zahl",
     "g": "g-Faktor",
@@ -48,12 +57,15 @@
     "j": "Gesamtdrehimpuls-Quantenzahl bzw. Viererstromdichte",
     "k": "Index der Spinorkomponente",
     "m": "Masse des Elektrons",
+    "m_s": "magnetische Spinquantenzahl, +1/2 oder −1/2",
     "n": "Hauptquantenzahl",
     "p": "Impuls",
+    "p_1/2": "Term mit Bahndrehimpuls 1 und j = 1/2",
+    "p_3/2": "Term mit Bahndrehimpuls 1 und j = 3/2",
     "q": "Ladung des Teilchens",
     "s_1/2": "Term mit Bahndrehimpuls 0 und j = 1/2",
     "t": "Zeit",
-    "u": "Spinor einer Lösung mit positiver Energie",
+    "u": "Spinor der ebenen Welle",
     "v": "Geschwindigkeit bzw. Spinor einer Lösung mit negativer Energie",
     "x": "Ort",
     "y": "Ortskoordinate",
@@ -70,15 +82,18 @@
     "μ": "Raumzeit-Index 0 bis 3",
     "μ_0": "magnetische Feldkonstante",
     "μ_B": "Bohrsches Magneton",
-    "ν": "Frequenz",
-    "π": "kinetischer Impuls p − qA",
+    "ν": "Frequenz bzw. Raumzeit-Index 0 bis 3",
+    "π": "Kreiszahl",
     "ρ": "Wahrscheinlichkeitsdichte",
     "σ": "Pauli-Matrizen",
     "σ_i": "Pauli-Matrix",
     "φ": "obere (große) Komponente des Spinors",
     "χ": "untere (kleine) Komponente des Spinors",
     "ψ": "Wellenfunktion (Spinor mit vier Komponenten)",
-    "ħ": "reduziertes Plancksches Wirkungsquantum"
+    "ħ": "reduziertes Plancksches Wirkungsquantum",
+    "r": "Abstand vom Kern",
+    "◌̂": "als Operator",
+    "ψ̄": "adjungierter Spinor ψ†γ⁰"
   }
   </script>
 </head>
@@ -86,6 +101,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="g d n" d="M40 66L200 66"/><rect class="a sa" x="50" y="8" width="140" height="30" rx="1"/><rect class="b sb" x="50" y="94" width="140" height="30" rx="1"/><path class="a k" d="M50 38L190 38"/><path class="b k" d="M50 94L190 94"/><path class="l k" d="M95 100L95 30M99.6 37.7L95 30L90.4 37.7"/><circle class="fa" cx="95" cy="25" r="5.5"/><circle class="b" cx="95" cy="107" r="5.5"/><text class="fa" x="218" y="43" font-size="13">+mc²</text><text class="fb" x="218" y="99" font-size="13">−mc²</text></svg>
         <h1>Relativistische Quantenmechanik: die Dirac-Gleichung</h1>
         <p class="untertitel">Eine Gleichung, die Quantenmechanik und Relativität vereinen sollte und dabei den Spin des Elektrons und die Antimaterie gleich mitlieferte.</p>
       </header>
@@ -94,10 +110,28 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Angenommen, Einsteins Relativitätstheorie
+              hätte in Atomen keine Wirkung. Wie sähe ein Goldring aus?</p>
+            <div class="wahl">
+              <button>Genauso gelb wie jetzt</button>
+              <button data-richtig>Silbrig weiß</button>
+              <button>Rötlich wie Kupfer</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Er
+              sähe aus wie Silber. In den schweren Goldatomen sind die
+              inneren Elektronen mehr als halb so schnell wie das Licht, und
+              das verschiebt die Energien der Elektronenschalen. Deshalb
+              schluckt Gold blaues Licht und wirkt gelb.</p>
+          </div>
+
           <p>Die Schrödingergleichung beschreibt Atome hervorragend, aber sie hat einen eingebauten Fehler: Sie gilt nur für Teilchen, die viel
             langsamer als das Licht sind. Für die Elektronen in einem Wasserstoffatom ist das kein Problem, sie fliegen mit knapp einem Prozent
             der Lichtgeschwindigkeit. In schweren Atomen wie Gold oder Uran erreichen die inneren Elektronen aber mehr als die Hälfte davon, und
             in Teilchenbeschleunigern fast die volle.</p>
+
+          <h2>Was fehlte in der Schrödingergleichung?</h2>
 
           <p>1928 suchte der britische Physiker Paul Dirac eine Gleichung für das Elektron, die mit Einsteins
             <a href="../relativitaet/relativistische-dynamik.html">Relativitätstheorie</a> verträglich ist. Er fand sie, und sie enthielt zwei
@@ -114,10 +148,7 @@
             </div>
           </div>
 
-          <p>Die zweite Überraschung war unbequemer. Die Gleichung hatte neben den gewohnten Lösungen auch Lösungen mit negativer Energie, und die
-            ließen sich nicht wegdiskutieren. Dirac deutete sie schließlich als Hinweis auf ein neues Teilchen: gleiche Masse wie das Elektron,
-            aber positive Ladung. Dieses <strong>Positron</strong> fand Carl Anderson 1932 in Spuren der kosmischen Strahlung. Es war das erste
-            Antiteilchen, und seitdem weiß man, dass es zu jedem Teilchen ein Antiteilchen gibt.</p>
+          <h2>Woher kommt die Antimaterie?</h2>
 
           <figure class="abbildung">
             <svg class="abb" viewBox="0 0 420 240" role="img" aria-label="Energieschema der Dirac-Gleichung: oberhalb von plus m c Quadrat freie Zustände, unterhalb von minus m c Quadrat der voll besetzte Dirac-See. Ein Photon hebt ein Elektron aus dem See nach oben und hinterlässt ein Loch, das als Positron erscheint.">
@@ -201,6 +232,11 @@
               positiv geladenes Teilchen verhält: ein Positron.</figcaption>
           </figure>
 
+          <p>Die zweite Überraschung war unbequemer. Die Gleichung hatte neben den gewohnten Lösungen auch Lösungen mit negativer Energie, und die
+            ließen sich nicht wegdiskutieren. Dirac deutete sie schließlich als Hinweis auf ein neues Teilchen: gleiche Masse wie das Elektron,
+            aber positive Ladung. Dieses <strong>Positron</strong> fand Carl Anderson 1932 in Spuren der kosmischen Strahlung. Es war das erste
+            Antiteilchen, und seitdem weiß man, dass es zu jedem Teilchen ein Antiteilchen gibt.</p>
+
           <div class="alltag">
             <span class="titel">Aus dem Alltag: Antimaterie im Krankenhaus</span>
             <p>In der Positronen-Emissions-Tomographie (PET) bekommt ein Patient Traubenzucker, in dem ein radioaktives Fluoratom steckt. Es
@@ -209,6 +245,8 @@
               rekonstruiert, wo im Körper viel Zucker verbraucht wird, etwa in einem Tumor. Diracs „unbequeme“ Lösungen retten also täglich
               Leben.</p>
           </div>
+
+          <h2>Warum ist Gold gelb?</h2>
 
           <p>Auch im Alltag merkt man die Relativität der Elektronen: Gold hat seine gelbe Farbe, weil seine inneren Elektronen so schnell sind,
             dass sich die Energien der Elektronenschalen verschieben. Ohne diesen Effekt sähe Gold aus wie Silber.</p>
@@ -223,19 +261,33 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Jemand behauptet: Der Spin des Elektrons ist eine nachträgliche Erfindung, die man an die Theorie angeheftet hat, damit die Messungen passen. Hat er recht?</summary>
-              <p>Nur für die Zeit vor Dirac. In die Schrödingergleichung muss man den Spin tatsächlich als Zusatzannahme hineinstecken. In der Dirac-Gleichung folgt er dagegen zwangsläufig, sobald man Verträglichkeit mit der Relativitätstheorie verlangt, und sogar die richtige Stärke des magnetischen Moments kommt heraus.</p>
-            </details>
-            <details class="frage">
-              <summary>Im Bild des Dirac-Sees hebt ein energiereiches Photon (mehr als $2mc^2$) nahe einem Atomkern ein Elektron aus einem besetzten Zustand negativer Energie heraus. Wie viele geladene Teilchen gibt es danach, und mit welcher Ladung?</summary>
-              <p>Zwei. Das herausgehobene Elektron ist negativ geladen, das zurückbleibende Loch im See verhält sich wie ein positiv geladenes Teilchen, ein Positron. Zusammen haben sie die Ladung null, genau wie vorher das Photon. Deshalb entstehen Elektronen und Positronen aus Licht immer paarweise. Das klappt nur nahe einem Atomkern, der den überschüssigen Impuls aufnimmt; ein Photon allein im leeren Raum kann kein Paar bilden.</p>
-            </details>
-            <details class="frage">
-              <summary>Wenn die Dirac-Gleichung die genauere Gleichung ist: Muss man dann alle Rechnungen mit der Schrödingergleichung wegwerfen?</summary>
-              <p>Nein. Für Teilchen, die viel langsamer als das Licht sind, geht die Dirac-Gleichung in die Schrödingergleichung über, ergänzt um kleine Korrekturen wie die Feinstruktur. Im Wasserstoffatom mit Elektronen bei rund einem Prozent der Lichtgeschwindigkeit reicht die Schrödingergleichung fast immer. Erst bei schweren Atomen wie Gold, deren innere Elektronen sehr schnell sind, werden die Korrekturen groß.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Jemand behauptet: Der Spin des Elektrons ist eine nachträgliche Erfindung, die man an die Theorie angeheftet hat, damit die Messungen passen. Hat er recht?</p>
+              <div class="wahl">
+                <button>Ja, das gilt bis heute</button>
+                <button data-richtig>Nur für die Zeit vor Dirac</button>
+                <button>Nein, den Spin kannte man schon immer</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>In die Schrödingergleichung muss man den Spin tatsächlich als Zusatzannahme hineinstecken. In der Dirac-Gleichung folgt er dagegen von selbst, wenn man eine relativistische Gleichung sucht, die nur erste Ableitungen nach Zeit und Ort enthält, und sogar die richtige Stärke des magnetischen Moments kommt heraus.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Im Bild des Dirac-Sees hebt ein energiereiches Photon (mehr als $2mc^2$) nahe einem Atomkern ein Elektron aus einem besetzten Zustand negativer Energie heraus. Wie viele geladene Teilchen gibt es danach, und mit welcher Ladung?</p>
+              <div class="wahl">
+                <button>Eines, es ist negativ</button>
+                <button>Zwei, beide sind negativ</button>
+                <button data-richtig>Zwei, eines negativ und eines positiv</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Das herausgehobene Elektron ist negativ geladen, das zurückbleibende Loch im See verhält sich wie ein positiv geladenes Teilchen, ein Positron. Zusammen haben sie die Ladung null, genau wie vorher das Photon. Deshalb entstehen Elektronen und Positronen aus Licht immer paarweise. Das klappt nur nahe einem Atomkern, der den überschüssigen Impuls aufnimmt; ein Photon allein im leeren Raum kann kein Paar bilden.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Wenn die Dirac-Gleichung die genauere Gleichung ist: Muss man dann alle Rechnungen mit der Schrödingergleichung wegwerfen?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, für langsame Teilchen genügt sie</button>
+                <button>Ja, sie liefert falsche Werte</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Für Teilchen, die viel langsamer als das Licht sind, geht die Dirac-Gleichung in die Schrödingergleichung über, ergänzt um kleine Korrekturen wie die Feinstruktur. Im Wasserstoffatom mit Elektronen bei rund einem Prozent der Lichtgeschwindigkeit reicht die Schrödingergleichung fast immer. Erst bei schweren Atomen wie Gold, deren innere Elektronen sehr schnell sind, werden die Korrekturen groß.</p>
+            </div>
           </div>
         </section>
 
@@ -250,26 +302,39 @@
             mischt aber Raum und Zeit, eine relativistische Gleichung muss beide gleich behandeln. Der naheliegende Weg ersetzt in der
             Energie-Impuls-Beziehung $E^2 = p^2c^2 + m^2c^4$ die Größen durch Operatoren, $E \to \mathrm{i}\hbar\partial_t$ und
             $\vec p \to -\mathrm{i}\hbar\nabla$:</p>
-          $$ \left(\frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \nabla^2 + \frac{m^2c^2}{\hbar^2}\right)\psi = 0 \qquad\text{(Klein-Gordon-Gleichung)} . $$
+          <div data-symbole='{"ψ": "Wellenfunktion mit einer Komponente (Teilchen ohne Spin)", "ρ": "erhaltene Dichte der Klein-Gordon-Gleichung (keine Wahrscheinlichkeitsdichte)", "m": "Masse des Teilchens"}'>
+          $$ \begin{gathered} \left(\frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \nabla^2 + \frac{m^2c^2}{\hbar^2}\right)\psi = 0 \\ \text{(Klein-Gordon-Gleichung)} . \end{gathered} $$
           <p>Sie ist Lorentz-invariant, hat aber zwei Probleme. Sie ist zweiter Ordnung in der Zeit, man braucht also $\psi$ und
             $\partial_t\psi$ als Anfangswerte. Und die erhaltene Dichte, die zu ihrer Kontinuitätsgleichung gehört, ist</p>
           $$ \rho = \frac{\mathrm{i}\hbar}{2mc^2}\left(\psi^*\frac{\partial\psi}{\partial t} - \psi\frac{\partial\psi^*}{\partial t}\right) , $$
           <p>die für eine ebene Welle $\mathrm{e}^{-\mathrm{i}Et/\hbar}$ den Wert $\rho = (E/mc^2)\,|\psi|^2$ hat und für $E \lt 0$ negativ wird. Als
             Wahrscheinlichkeitsdichte taugt sie nicht. Die Klein-Gordon-Gleichung ist trotzdem richtig, nur beschreibt sie Teilchen ohne Spin
             (etwa Pionen), und $\rho$ ist dort eine Ladungsdichte, die beide Vorzeichen haben darf.</p>
+          </div>
 
           <h2 id="linearisierung">Diracs Idee: die Wurzel ziehen</h2>
-          <p>Dirac suchte eine Gleichung erster Ordnung in Zeit <em>und</em> Raum, also einen Hamiltonoperator, der linear im Impuls ist:</p>
-          $$ \mathrm{i}\hbar\frac{\partial\psi}{\partial t} = \hat H\psi , \qquad \hat H = c\,\vec\alpha\cdot\hat{\vec p} + \beta\,mc^2 . $$
-          <p>Zweimal angewandt muss $\hat H$ die richtige Energie-Impuls-Beziehung liefern, $\hat H^2 = \hat p^2c^2 + m^2c^4$. Beim Quadrieren
-            entstehen gemischte Terme, die alle verschwinden müssen. Das geht nur, wenn die Koeffizienten <em>antikommutierende</em> Matrizen sind:</p>
-          $$ \alpha_i\alpha_j + \alpha_j\alpha_i = 2\delta_{ij} , \qquad \alpha_i\beta + \beta\alpha_i = 0 , \qquad \beta^2 = 1 . $$
-          <p>Zahlen leisten das nicht. Die Matrizen müssen hermitesch sein (damit $\hat H$ es ist), wegen $\alpha_i^2 = 1$ haben sie die
-            Eigenwerte $\pm1$, und wegen $\alpha_i = -\beta\alpha_i\beta$ ist ihre Spur null. Also sind gleich viele Eigenwerte $+1$ und $-1$, die
-            Dimension ist gerade. In zwei Dimensionen gibt es nur drei antikommutierende Matrizen (die Pauli-Matrizen), wir brauchen vier. Die
-            kleinste Lösung sind $4\times4$-Matrizen, in der Dirac-Darstellung</p>
-          $$ \beta = \begin{pmatrix} \mathbb 1 & 0 \\ 0 & -\mathbb 1 \end{pmatrix} , \qquad \alpha_i = \begin{pmatrix} 0 & \sigma_i \\ \sigma_i & 0 \end{pmatrix} , $$
-          <p>mit den Pauli-Matrizen $\sigma_i$ aus der <a href="drehimpuls-qm.html">Drehimpuls-Seite</a>. Die Wellenfunktion hat daher vier
+
+          <ol class="herleitung">
+            <li>
+              <p>Dirac suchte eine Gleichung erster Ordnung in Zeit <em>und</em> Raum, also einen Hamiltonoperator, der linear im Impuls ist:</p>
+              $$ \mathrm{i}\hbar\frac{\partial\psi}{\partial t} = \hat H\psi , \qquad \hat H = c\,\vec\alpha\cdot\hat{\vec p} + \beta\,mc^2 . $$
+            </li>
+            <li>
+              <p>Zweimal angewandt muss $\hat H$ die richtige Energie-Impuls-Beziehung liefern, $\hat H^2 = \hat p^2c^2 + m^2c^4$. Beim Quadrieren
+                entstehen gemischte Terme, die alle verschwinden müssen. Das geht nur, wenn die Koeffizienten <em>antikommutierende</em> Matrizen sind:</p>
+              $$ \begin{gathered} \alpha_i\alpha_j + \alpha_j\alpha_i = 2\delta_{ij} , \qquad \alpha_i\beta + \beta\alpha_i = 0 , \\ \beta^2 = 1 . \end{gathered} $$
+            </li>
+            <li>
+              <p>Zahlen leisten das nicht. Die Matrizen müssen hermitesch sein (damit $\hat H$ es ist), wegen $\alpha_i^2 = 1$ haben sie die
+                Eigenwerte $\pm1$, und wegen $\alpha_i = -\beta\alpha_i\beta$ ist ihre Spur null. Also sind gleich viele Eigenwerte $+1$ und $-1$, die
+                Dimension ist gerade. In zwei Dimensionen gibt es nur drei antikommutierende Matrizen (die Pauli-Matrizen), wir brauchen vier. Die
+                kleinste Lösung sind $4\times4$-Matrizen, in der Dirac-Darstellung</p>
+              $$ \beta = \begin{pmatrix} \mathbb 1 & 0 \\ 0 & -\mathbb 1 \end{pmatrix} , \qquad \alpha_i = \begin{pmatrix} 0 & \sigma_i \\ \sigma_i & 0 \end{pmatrix} , $$
+              <p>mit den Pauli-Matrizen $\sigma_i$ aus der <a href="drehimpuls-qm.html">Drehimpuls-Seite</a>.</p>
+            </li>
+          </ol>
+
+          <p>Die Wellenfunktion hat daher vier
             Komponenten. In einer Raumdimension genügen $2\times2$-Matrizen; ein beliebtes Spielzeugmodell nimmt $\gamma^0 = \sigma_z$
             und $\gamma^1 = \mathrm{i}\sigma_y$ (Aufgabe 1).</p>
 
@@ -279,14 +344,14 @@
 
           <div class="merkkasten">
             <span class="titel">Merke: Dirac-Gleichung</span>
-            $$ \bigl(\mathrm{i}\hbar\,\gamma^\mu\partial_\mu - mc\bigr)\psi = 0 , \qquad \gamma^\mu\gamma^\nu + \gamma^\nu\gamma^\mu = 2\eta^{\mu\nu}\,\mathbb 1_4 . $$
+            $$ \begin{gathered} \bigl(\mathrm{i}\hbar\,\gamma^\mu\partial_\mu - mc\bigr)\psi = 0 , \\ \gamma^\mu\gamma^\nu + \gamma^\nu\gamma^\mu = 2\eta^{\mu\nu}\,\mathbb 1_4 . \end{gathered} $$
             <p>$\psi$ ist ein Spinor mit vier Komponenten. In der Dirac-Darstellung ist $\gamma^0 = \mathrm{diag}(\mathbb 1, -\mathbb 1)$ und
               $\gamma^i = \begin{pmatrix} 0 & \sigma_i \\ -\sigma_i & 0 \end{pmatrix}$.</p>
           </div>
 
           <p>Aus der Gleichung und ihrer Adjungierten folgt die Kontinuitätsgleichung $\partial_\mu j^\mu = 0$ mit</p>
-          $$ j^\mu = c\,\bar\psi\gamma^\mu\psi , \qquad \bar\psi = \psi^\dagger\gamma^0 , \qquad \rho = \frac{j^0}{c} = \psi^\dagger\psi = \sum_{k=1}^4|\psi_k|^2 \geq 0 . $$
-          <p>Die Dichte ist jetzt positiv definit, das erste Problem der Klein-Gordon-Gleichung ist gelöst. Dass die Gleichung in jedem
+          $$ \begin{gathered} j^\mu = c\,\bar\psi\gamma^\mu\psi , \qquad \bar\psi = \psi^\dagger\gamma^0 , \\ \rho = \frac{j^0}{c} = \psi^\dagger\psi = \sum_{k=1}^4|\psi_k|^2 \geq 0 . \end{gathered} $$
+          <p>Die Dichte ist jetzt positiv definit, das zweite Problem der Klein-Gordon-Gleichung ist gelöst. Dass die Gleichung in jedem
             Inertialsystem gleich aussieht, liegt daran, dass sich $\psi$ bei einer Lorentz-Transformation mit einer passenden $4\times4$-Matrix
             mittransformiert. Das macht $\psi$ zu einem <strong>Spinor</strong> und nicht zu einem Vierervektor.</p>
 
@@ -295,10 +360,10 @@
             Spinor in eine obere und eine untere Hälfte, $u = (\varphi, \chi)$ mit je zwei Komponenten. Die Dirac-Gleichung wird zu</p>
           $$ (E - mc^2)\,\varphi = c\,\vec\sigma\cdot\vec p\,\chi , \qquad (E + mc^2)\,\chi = c\,\vec\sigma\cdot\vec p\,\varphi . $$
           <p>Mit $(\vec\sigma\cdot\vec p)^2 = p^2$ folgt $(E^2 - m^2c^4)\varphi = c^2p^2\varphi$, also</p>
-          $$ E = \pm E_p , \qquad E_p = \sqrt{p^2c^2 + m^2c^4} , \qquad \chi = \frac{c\,\vec\sigma\cdot\vec p}{E_p + mc^2}\,\varphi \quad (E = +E_p) . $$
+          $$ \begin{gathered} E = \pm E_p , \qquad E_p = \sqrt{p^2c^2 + m^2c^4} , \\ \chi = \frac{c\,\vec\sigma\cdot\vec p}{E_p + mc^2}\,\varphi \quad (E = +E_p) . \end{gathered} $$
           <p>Zu jedem Impuls gibt es vier Lösungen: zwei mit positiver Energie (Spin auf und ab, frei wählbar in $\varphi$) und zwei mit negativer.
             Die beiden Energieäste haben die Lücke $2mc^2$ zwischen sich (Abb. 2). Für ein ruhendes Teilchen ist $\chi = 0$; die untere Hälfte
-            wächst mit dem Impuls, sie ist im Verhältnis $cp/(E_p + mc^2) \approx v/(2c)$ kleiner. Man nennt $\varphi$ deshalb die große und $\chi$
+            wächst mit dem Impuls, sie ist im Verhältnis $cp/(E_p + mc^2) \approx v/(2c)$ (für $v \ll c$) kleiner. Man nennt $\varphi$ deshalb die große und $\chi$
             die kleine Komponente.</p>
 
           <figure class="abbildung">
@@ -313,8 +378,8 @@
 <path class="achse" d="M280.0 126L280.0 134"/><text x="280.0" y="147" class="klein" text-anchor="middle">1</text>
 <path class="achse" d="M340.0 126L340.0 134"/><text x="340.0" y="147" class="klein" text-anchor="middle">2</text>
 <path class="achse" d="M216.0 202.0L224.0 202.0"/><text x="213.0" y="206.0" class="klein" text-anchor="end">-2</text>
-<path class="achse" d="M216.0 166.0L224.0 166.0"/><text x="213.0" y="170.0" class="klein" text-anchor="end">-1</text>
-<path class="achse" d="M216.0 94.0L224.0 94.0"/><text x="213.0" y="98.0" class="klein" text-anchor="end">1</text>
+<path class="achse" d="M216.0 166.0L224.0 166.0"/><text x="213.0" y="158.0" class="klein" text-anchor="end">-1</text>
+<path class="achse" d="M216.0 94.0L224.0 94.0"/><text x="213.0" y="110.0" class="klein" text-anchor="end">1</text>
 <path class="achse" d="M216.0 58.0L224.0 58.0"/><text x="213.0" y="62.0" class="klein" text-anchor="end">2</text>
 <path class="hilfslinie" d="M40.0 238.0L400.0 22.0"/>
 <path class="hilfslinie" d="M40.0 22.0L400.0 238.0"/>
@@ -323,7 +388,7 @@
 <polyline class="kurve duenn" points="88.0,6.9 94.6,15.4 105.2,28.2 114.5,38.4 122.5,46.5 129.1,52.7 139.7,61.8 153.0,71.6 159.6,75.8 168.9,81.0 178.2,85.3 186.2,88.3 194.1,90.7 202.1,92.4 208.7,93.4 218.0,94.0 231.3,93.4 237.9,92.4 245.9,90.7 253.8,88.3 261.8,85.3 271.1,81.0 280.4,75.8 287.0,71.6 300.3,61.8 310.9,52.7 317.5,46.5 325.5,38.4 334.8,28.2 345.4,15.4 352.0,6.9"/>
 <text x="313.0" y="38.2" class="klein halo" text-anchor="end">mc² + p²/2m</text>
 <text x="340.0" y="70.6" class="klein blau halo">E₊</text>
-<text x="340.0" y="202.0" class="klein kupfer halo">E₋</text>
+<text x="330.0" y="228.0" class="klein kupfer halo">E₋</text>
 <text x="316.0" y="103.0" class="klein">E = ±|p|c</text>
 </svg>
 <figcaption>Abb. 2: Energie eines freien Dirac-Teilchens über dem Impuls. Der Ast $E_+$ (blau) beginnt bei $+mc^2$, der Ast $E_-$
@@ -332,21 +397,30 @@
           </figure>
 
           <h2 id="nichtrelativistisch">Nichtrelativistischer Grenzfall: Spin und g = 2</h2>
-          <p>Jetzt koppeln wir ein elektromagnetisches Feld an, mit dem Potential $\Phi$, dem Vektorpotential $\vec A$ und dem kinetischen Impuls
-            $\vec\pi = \hat{\vec p} - q\vec A$ (minimale Kopplung, wie in der klassischen <a href="../elektrodynamik/eichung.html">Elektrodynamik</a>).
-            Mit $\psi = \mathrm{e}^{-\mathrm{i}mc^2t/\hbar}(\varphi, \chi)$ spaltet man die Ruheenergie ab:</p>
-          $$ \mathrm{i}\hbar\,\partial_t\varphi = c\,\vec\sigma\cdot\vec\pi\,\chi + q\Phi\,\varphi , \qquad \mathrm{i}\hbar\,\partial_t\chi = c\,\vec\sigma\cdot\vec\pi\,\varphi + (q\Phi - 2mc^2)\,\chi . $$
-          <p>Für langsame Teilchen in schwachen Feldern ist auf der rechten Seite der zweiten Gleichung $2mc^2$ bei weitem der größte Term. Also
-            ist $\chi \approx \vec\sigma\cdot\vec\pi\,\varphi/(2mc)$, und eingesetzt in die erste Gleichung bleibt</p>
-          $$ \mathrm{i}\hbar\,\partial_t\varphi = \left[\frac{(\vec\sigma\cdot\vec\pi)^2}{2m} + q\Phi\right]\varphi . $$
-          <p>Für Pauli-Matrizen gilt $(\vec\sigma\cdot\vec a)(\vec\sigma\cdot\vec b) = \vec a\cdot\vec b + \mathrm{i}\vec\sigma\cdot(\vec a\times\vec b)$.
-            Weil die Komponenten von $\vec\pi$ nicht vertauschen, ist $\vec\pi\times\vec\pi = \mathrm{i}q\hbar\vec B$ und damit
-            $(\vec\sigma\cdot\vec\pi)^2 = \pi^2 - q\hbar\,\vec\sigma\cdot\vec B$. Mit dem Spin $\hat{\vec S} = \tfrac\hbar2\vec\sigma$ ergibt sich die
-            <strong>Pauli-Gleichung</strong>:</p>
+          <p data-symbole='{"π": "kinetischer Impuls p − qA"}'>Jetzt koppeln wir ein elektromagnetisches Feld an, mit dem Potential $\Phi$, dem Vektorpotential $\vec A$ und dem kinetischen Impuls
+            $\vec\pi = \hat{\vec p} - q\vec A$ (minimale Kopplung, wie in der klassischen <a href="../elektrodynamik/eichung.html">Elektrodynamik</a>).</p>
+
+          <ol class="herleitung" data-symbole='{"π": "kinetischer Impuls p − qA"}'>
+            <li>
+              <p>Mit $\psi = \mathrm{e}^{-\mathrm{i}mc^2t/\hbar}(\varphi, \chi)$ spaltet man die Ruheenergie ab:</p>
+              $$ \begin{gathered} \mathrm{i}\hbar\,\partial_t\varphi = c\,\vec\sigma\cdot\vec\pi\,\chi + q\Phi\,\varphi , \\ \mathrm{i}\hbar\,\partial_t\chi = c\,\vec\sigma\cdot\vec\pi\,\varphi + (q\Phi - 2mc^2)\,\chi . \end{gathered} $$
+            </li>
+            <li>
+              <p>Für langsame Teilchen in schwachen Feldern sind in der zweiten Gleichung $\mathrm{i}\hbar\,\partial_t\chi$ und $q\Phi\,\chi$ sehr klein gegen
+                $2mc^2\chi$. Lässt man sie weg, müssen sich die beiden übrigen Terme aufheben. Also ist $\chi \approx \vec\sigma\cdot\vec\pi\,\varphi/(2mc)$, und eingesetzt in die erste Gleichung bleibt</p>
+              $$ \mathrm{i}\hbar\,\partial_t\varphi = \left[\frac{(\vec\sigma\cdot\vec\pi)^2}{2m} + q\Phi\right]\varphi . $$
+            </li>
+            <li>
+              <p>Für Pauli-Matrizen gilt $(\vec\sigma\cdot\vec a)(\vec\sigma\cdot\vec b) = \vec a\cdot\vec b + \mathrm{i}\vec\sigma\cdot(\vec a\times\vec b)$.
+                Weil die Komponenten von $\vec\pi$ nicht vertauschen, ist $\vec\pi\times\vec\pi = \mathrm{i}q\hbar\vec B$ und damit
+                $(\vec\sigma\cdot\vec\pi)^2 = \pi^2 - q\hbar\,\vec\sigma\cdot\vec B$. Mit dem Spin $\hat{\vec S} = \tfrac\hbar2\vec\sigma$ ergibt sich die
+                <strong>Pauli-Gleichung</strong>:</p>
+            </li>
+          </ol>
 
           <div class="merkkasten">
             <span class="titel">Merke: Pauli-Gleichung als Grenzfall</span>
-            $$ \mathrm{i}\hbar\,\partial_t\varphi = \left[\frac{(\hat{\vec p} - q\vec A)^2}{2m} + q\Phi - g\,\frac{q}{2m}\,\hat{\vec S}\cdot\vec B\right]\varphi , \qquad g = 2 . $$
+            $$ \begin{gathered} \mathrm{i}\hbar\,\partial_t\varphi = \left[\frac{(\hat{\vec p} - q\vec A)^2}{2m} + q\Phi - g\,\frac{q}{2m}\,\hat{\vec S}\cdot\vec B\right]\varphi , \\ g = 2 . \end{gathered} $$
             <p>Der Spin und sein magnetisches Moment mit dem g-Faktor 2 folgen aus der Dirac-Gleichung, ohne dass man sie hineinsteckt. Für das
               Elektron ($q = -e$) ist das Moment $-g\mu_B\hat{\vec S}/\hbar$ mit $\mu_B = e\hbar/(2m)$.</p>
           </div>
@@ -360,30 +434,30 @@
           $$ [\hat H, \hat{\vec L}] = -\mathrm{i}\hbar c\,\vec\alpha\times\hat{\vec p} \neq 0 . $$
           <p>Mit der Spinmatrix $\Sigma_i = \mathrm{diag}(\sigma_i, \sigma_i)$ gilt dagegen $[\hat H, \tfrac\hbar2\vec\Sigma] = +\mathrm{i}\hbar c\,\vec\alpha\times\hat{\vec p}$
             (Aufgabe 5). Erhalten ist nur die Summe, der Gesamtdrehimpuls $\hat{\vec J} = \hat{\vec L} + \tfrac\hbar2\vec\Sigma$. Die Relativität erzwingt
-            also einen zusätzlichen inneren Drehimpuls mit dem Betrag $\hbar/2$.</p>
+            also einen zusätzlichen inneren Drehimpuls, dessen Komponente längs jeder Achse die Werte $\pm\hbar/2$ hat.</p>
 
           <h3 id="feinstruktur">Wasserstoff: Feinstruktur</h3>
           <p>Treibt man die Entwicklung eine Ordnung weiter, erscheinen drei Korrekturen der Größe $\alpha^2$ relativ zur Bindungsenergie:
             relativistische Massenzunahme, Spin-Bahn-Kopplung und der Darwin-Term (einzeln hergeleitet unter <a href="../atomphysik/feinstruktur.html">Feinstruktur und Hyperfeinstruktur</a>). Für das Coulomb-Potential lässt sich die Dirac-Gleichung aber auch
             exakt lösen. Die Energien hängen nur von $n$ und vom Gesamtdrehimpuls $j$ ab:</p>
-          $$ E_{nj} = mc^2\left[1 + \left(\frac{Z\alpha}{n - (j + \tfrac12) + \sqrt{(j + \tfrac12)^2 - Z^2\alpha^2}}\right)^2\right]^{-1/2} \approx mc^2 - \frac{mc^2(Z\alpha)^2}{2n^2} - \frac{mc^2(Z\alpha)^4}{2n^4}\left(\frac{n}{j + \frac12} - \frac34\right) . $$
+          $$ \begin{aligned} &E_{nj} \\ &\quad = mc^2\biggl[1 \\ &\qquad + \left(\frac{Z\alpha}{n - (j + \tfrac12) + \sqrt{(j + \tfrac12)^2 - Z^2\alpha^2}}\right)^2\biggr]^{-1/2} \\ &\quad \approx mc^2 - \frac{mc^2(Z\alpha)^2}{2n^2} - \frac{mc^2(Z\alpha)^4}{2n^4}\left(\frac{n}{j + \frac12} - \frac34\right) . \end{aligned} $$
           <p>Der zweite Term ist die Bohrsche Energie, der dritte die Feinstruktur. Nach Dirac haben $2s_{1/2}$ und $2p_{1/2}$ exakt dieselbe Energie.
-            1947 maßen Lamb und Retherford, dass $2s_{1/2}$ um etwa $1{,}06\,\mathrm{GHz}$ höher liegt (Abb. 3). Diese
+            1947 maßen Lamb und Retherford, dass $2s_{1/2}$ um rund $1\,\mathrm{GHz}$ höher liegt (heutiger Wert $1{,}06\,\mathrm{GHz}$, Abb. 3). Diese
             <strong>Lamb-Verschiebung</strong> entsteht durch die Wechselwirkung des Elektrons mit dem quantisierten Strahlungsfeld und war, mit
             $g - 2$, der Startpunkt der modernen Quantenelektrodynamik.</p>
 
           <figure class="abbildung">
-            <svg class="abb" viewBox="0 0 470 240" role="img" aria-label="Niveauschema des Wasserstoffs für n gleich 2: Die Schrödingergleichung gibt eine Energie, die Dirac-Gleichung spaltet in 2p drei Halbe oben und das entartete Paar 2s ein Halb und 2p ein Halb unten, Abstand 10,9 Gigahertz. Die Quantenelektrodynamik hebt 2s ein Halb um 1,06 Gigahertz über 2p ein Halb.">
+            <svg class="abb" viewBox="0 0 470 240" role="img" aria-label="Niveauschema des Wasserstoffs für n gleich 2: Die Schrödingergleichung gibt eine Energie, die Dirac-Gleichung spaltet sie auf in 2p drei Halbe knapp darunter und das entartete Paar 2s ein Halb und 2p ein Halb deutlich darunter, Abstand 10,9 Gigahertz. Die Quantenelektrodynamik hebt 2s ein Halb um 1,06 Gigahertz über 2p ein Halb.">
 <marker id="pfeil-abb3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5L0 10z"/></marker>
 <text x="80" y="24" class="klein" text-anchor="middle">Schrödinger</text>
 <text x="220" y="24" class="klein" text-anchor="middle">Dirac</text>
 <text x="360" y="24" class="klein" text-anchor="middle">mit QED</text>
-<path class="kurve" d="M30 150L130 150"/><text x="80" y="168" class="klein" text-anchor="middle">n = 2</text>
+<path class="kurve" d="M30 40L130 40"/><text x="80" y="58" class="klein" text-anchor="middle">n = 2</text>
 <path class="kurve blau" d="M170 60L270 60"/><text x="220" y="54" class="klein blau" text-anchor="middle">2p₃/₂</text>
 <path class="kurve blau" d="M170 170L270 170"/><text x="220" y="188" class="klein blau" text-anchor="middle">2s₁/₂ und 2p₁/₂</text>
-<path class="hilfslinie" d="M130 150L170 60"/><path class="hilfslinie" d="M130 150L170 170"/>
-<path class="hilfslinie" d="M160 63L160 167" marker-start="url(#pfeil-abb3)" marker-end="url(#pfeil-abb3)"/>
-<text x="156" y="117.0" class="klein" text-anchor="end">10,9 GHz</text>
+<path class="hilfslinie" d="M130 40L170 60"/><path class="hilfslinie" d="M130 40L170 170"/>
+<path class="hilfslinie" d="M190 63L190 167" marker-start="url(#pfeil-abb3)" marker-end="url(#pfeil-abb3)"/>
+<text x="196" y="119" class="klein">10,9 GHz</text>
 <path class="kurve kupfer" d="M310 60L410 60"/><text x="360" y="54" class="klein kupfer" text-anchor="middle">2p₃/₂</text>
 <path class="kurve kupfer" d="M310 158L410 158"/><text x="360" y="152" class="klein kupfer" text-anchor="middle">2s₁/₂</text>
 <path class="kurve kupfer" d="M310 178L410 178"/><text x="360" y="196" class="klein kupfer" text-anchor="middle">2p₁/₂</text>
@@ -418,7 +492,7 @@
             Energie, und dort gibt es laufende Wellen. Ein Teil der Welle dringt daher ungedämpft ein. Wählt man die Lösung so, dass ihre
             Gruppengeschwindigkeit von der Stufe weg zeigt, bleiben Reflexion und Transmission zwischen 0 und 1 mit $R + T = 1$. Das
             „Paradoxe“ ist die Transmission in einen klassisch verbotenen Bereich. Sie bedeutet, dass die Stufe selbst Elektron-Positron-Paare
-            erzeugt. Dafür muss sich das Potential über eine Compton-Wellenlänge $\hbar/(mc)$ um mehr als $2mc^2$ ändern, also braucht man
+            erzeugt. Dafür muss sich das Potential über eine reduzierte Compton-Wellenlänge $\hbar/(mc)$ um mehr als $2mc^2$ ändern, also braucht man
             Feldstärken in der Größenordnung $E_c = m^2c^3/(e\hbar) \approx 1{,}3\cdot10^{18}\,\mathrm{V/m}$ (Aufgabe 6). Spätestens hier versagt
             jede Theorie mit fester Teilchenzahl.</p>
 
@@ -427,17 +501,17 @@
             Lagrange-Dichte $\mathcal L_0 = \bar\psi\,(\mathrm{i}\hbar c\,\gamma^\mu\partial_\mu - mc^2)\,\psi$. Sie ändert sich nicht, wenn man
             $\psi$ überall mit derselben Phase $\mathrm{e}^{\mathrm{i}q\theta/\hbar}$ multipliziert. Verlangt man das auch für eine Funktion $\theta(x)$, die von Ort und Zeit abhängt (lokale U(1)-Eichinvarianz), stört der Term $\partial_\mu\theta$. Man repariert das mit der
             <strong>kovarianten Ableitung</strong></p>
-          $$ D_\mu = \partial_\mu + \frac{\mathrm{i}q}{\hbar}A_\mu , \qquad \psi \to \mathrm{e}^{\mathrm{i}q\theta/\hbar}\psi , \qquad A_\mu \to A_\mu - \partial_\mu\theta . $$
+          $$ \begin{gathered} D_\mu = \partial_\mu + \frac{\mathrm{i}q}{\hbar}A_\mu , \qquad \psi \to \mathrm{e}^{\mathrm{i}q\theta/\hbar}\psi , \\ A_\mu \to A_\mu - \partial_\mu\theta . \end{gathered} $$
           <p>Das neue Feld $A_\mu = (\Phi/c, -\vec A)$ ist genau das elektromagnetische Viererpotential, und die zweite Regel ist die bekannte
             <a href="../elektrodynamik/eichung.html">Eichtransformation</a>. Die Forderung nach lokaler Phasenfreiheit erzeugt also den
             Elektromagnetismus. Mit dem Maxwell-Term ergibt sich die Lagrange-Dichte der Quantenelektrodynamik:</p>
-          $$ \mathcal L_\text{QED} = \bar\psi\,(\mathrm{i}\hbar c\,\gamma^\mu D_\mu - mc^2)\,\psi - \frac{1}{4\mu_0}F_{\mu\nu}F^{\mu\nu} = \mathcal L_0 - j^\mu A_\mu - \frac{1}{4\mu_0}F_{\mu\nu}F^{\mu\nu} , \qquad j^\mu = qc\,\bar\psi\gamma^\mu\psi . $$
+          $$ \begin{gathered} \begin{aligned} \mathcal L_\text{QED} &= \bar\psi\,(\mathrm{i}\hbar c\,\gamma^\mu D_\mu - mc^2)\,\psi - \frac{1}{4\mu_0}F_{\mu\nu}F^{\mu\nu} \\ &= \mathcal L_0 - j^\mu A_\mu - \frac{1}{4\mu_0}F_{\mu\nu}F^{\mu\nu} , \end{aligned} \\ j^\mu = qc\,\bar\psi\gamma^\mu\psi . \end{gathered} $$
           <p>Variation nach $A_\nu$ liefert $\partial_\mu F^{\mu\nu} = \mu_0 j^\nu$, die
             <a href="../relativitaet/kovariante-elektrodynamik.html">kovarianten Maxwell-Gleichungen</a> mit dem Dirac-Strom als Quelle. Nach
             Quantisierung wird $\psi$ zum Feldoperator, der Elektronen vernichtet und Positronen erzeugt (Operatoren $\hat c_p$ und
             $\hat b_p^\dagger$, mit Antikommutatoren wie bei den <a href="vielteilchen.html#fock">Fermionen im Fock-Raum</a>), und $A_\mu$ zum
             Photonfeld. Der Kopplungsterm $\bar\psi\gamma^\mu\psi A_\mu$ enthält immer zwei Fermion- und einen Photon-Operator. Jeder solche
-            <strong>Vertex</strong> ist ein Baustein: Elektron streut ein Photon, Paar entsteht oder zerstrahlt. Mit freien Teilchen allein
+            <strong>Vertex</strong> ist ein Baustein: Ein Elektron sendet ein Photon aus oder nimmt eines auf, ein Paar entsteht aus einem Photon oder zerstrahlt in eines. Mit freien Teilchen allein
             verbietet die Energie-Impuls-Erhaltung jeden Einzelvertex; reale Prozesse wie die Compton-Streuung setzen sich aus mindestens zwei
             zusammen. Die Amplitude berechnet man mit der Streumatrix
             $\hat S = \mathcal T\exp\bigl(-\tfrac{\mathrm i}{\hbar}\int\hat H_\text{int}\,\mathrm{d}t\bigr)$, also der Dyson-Reihe aus der
@@ -455,7 +529,7 @@
             <ol class="schritte">
               <li>
                 <p><strong>Energie:</strong></p>
-                $$ E_p = \sqrt{(1{,}000\,\mathrm{MeV})^2 + (0{,}5110\,\mathrm{MeV})^2} = 1{,}123\,\mathrm{MeV} , \qquad E_\text{kin} = E_p - mc^2 = 0{,}612\,\mathrm{MeV} . $$
+                $$ \begin{gathered} \begin{aligned} E_p &= \sqrt{(1{,}000\,\mathrm{MeV})^2 + (0{,}5110\,\mathrm{MeV})^2} \\ &= 1{,}123\,\mathrm{MeV} , \end{aligned} \\ E_\text{kin} = E_p - mc^2 = 0{,}612\,\mathrm{MeV} . \end{gathered} $$
               </li>
               <li>
                 <p><strong>Geschwindigkeit</strong> (Gruppengeschwindigkeit $\mathrm dE/\mathrm dp = pc^2/E_p$):</p>
@@ -463,7 +537,7 @@
               </li>
               <li>
                 <p><strong>Spinor:</strong> Für $\vec p$ in $z$-Richtung und Spin nach oben ist $\vec\sigma\cdot\vec p\,\varphi = p\,\varphi$, also</p>
-                $$ \frac{|\chi|}{|\varphi|} = \frac{pc}{E_p + mc^2} = \frac{1{,}000\,\mathrm{MeV}}{1{,}634\,\mathrm{MeV}} = 0{,}612 , \qquad \frac{|\chi|^2}{|\varphi|^2 + |\chi|^2} = \frac{0{,}375}{1{,}375} = 0{,}27 . $$
+                $$ \begin{gathered} \frac{|\chi|}{|\varphi|} = \frac{pc}{E_p + mc^2} = \frac{1{,}000\,\mathrm{MeV}}{1{,}634\,\mathrm{MeV}} = 0{,}612 , \\ \frac{|\chi|^2}{|\varphi|^2 + |\chi|^2} = \frac{0{,}375}{1{,}375} = 0{,}27 . \end{gathered} $$
               </li>
               <li>
                 <p><strong>Nichtrelativistisch</strong> wäre $E_\text{kin} = p^2/(2m) = (1{,}000\,\mathrm{MeV})^2/(2\cdot0{,}5110\,\mathrm{MeV}) = 0{,}978\,\mathrm{MeV}$
@@ -492,7 +566,7 @@
               </li>
               <li>
                 <p><strong>Dirac:</strong></p>
-                $$ \nu = \frac{g\mu_BB}{h} = \frac{2\cdot9{,}274\cdot10^{-24}\,\mathrm{J/T}\cdot0{,}350\,\mathrm T}{6{,}626\cdot10^{-34}\,\mathrm{J\,s}} = 9{,}797\,\mathrm{GHz} . $$
+                $$ \begin{aligned} \nu &= \frac{g\mu_BB}{h} = \frac{2\cdot9{,}274\cdot10^{-24}\,\mathrm{J/T}\cdot0{,}350\,\mathrm T}{6{,}626\cdot10^{-34}\,\mathrm{J\,s}} \\ &= 9{,}797\,\mathrm{GHz} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Gemessenes $g$:</strong> $\nu = 9{,}797\,\mathrm{GHz}\cdot1{,}00116 = 9{,}809\,\mathrm{GHz}$, der Unterschied ist
@@ -519,11 +593,11 @@
               </li>
               <li>
                 <p><strong>Zahlen:</strong> $\alpha^4 = 2{,}836\cdot10^{-9}$,</p>
-                $$ \Delta E = \frac{5{,}110\cdot10^{5}\,\mathrm{eV}\cdot2{,}836\cdot10^{-9}}{32} = 4{,}53\cdot10^{-5}\,\mathrm{eV} . $$
+                $$ \begin{aligned} \Delta E &= \frac{5{,}110\cdot10^{5}\,\mathrm{eV}\cdot2{,}836\cdot10^{-9}}{32} \\ &= 4{,}53\cdot10^{-5}\,\mathrm{eV} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Frequenz und Wellenlänge:</strong></p>
-                $$ \nu = \frac{\Delta E}{h} = \frac{4{,}53\cdot10^{-5}\,\mathrm{eV}}{4{,}136\cdot10^{-15}\,\mathrm{eV\,s}} = 10{,}95\,\mathrm{GHz} , \qquad \lambda = \frac c\nu = 2{,}74\,\mathrm{cm} . $$
+                $$ \begin{gathered} \nu = \frac{\Delta E}{h} = \frac{4{,}53\cdot10^{-5}\,\mathrm{eV}}{4{,}136\cdot10^{-15}\,\mathrm{eV\,s}} = 10{,}95\,\mathrm{GHz} , \\ \lambda = \frac c\nu = 2{,}74\,\mathrm{cm} . \end{gathered} $$
               </li>
               <li>
                 <p><strong>Vergleich:</strong> Die Bohrsche Energie bei $n = 2$ ist $mc^2\alpha^2/8 = 3{,}40\,\mathrm{eV}$, das Verhältnis
@@ -533,8 +607,8 @@
                 <p><strong>Einheitencheck:</strong> $\alpha$ ist dimensionslos, $\Delta E$ hat die Einheit von $mc^2$.</p>
               </li>
             </ol>
-            <p><strong>Ergebnis und Plausibilität:</strong> Die Feinstruktur ist um den Faktor $\alpha^2 \approx 5\cdot10^{-5}$ kleiner als die
-              Bindungsenergie, daher der Name. Mit dem exakten Ausdruck kommt dasselbe heraus, bis auf Korrekturen der Ordnung $\alpha^6$. Der
+            <p><strong>Ergebnis und Plausibilität:</strong> Die Feinstruktur ist rund $75\,000$-mal kleiner als die Bindungsenergie
+              (Größenordnung $\alpha^2 \approx 5\cdot10^{-5}$), daher der Name. Mit dem exakten Ausdruck kommt dasselbe heraus, bis auf Korrekturen der Ordnung $\alpha^6$. Der
               Übergang liegt im Mikrowellenbereich und lässt sich mit Radiotechnik direkt messen, wie es Lamb und Retherford getan haben.</p>
           </div>
         </section>
@@ -542,7 +616,8 @@
         <section class="tab" id="aufgaben" data-titel="Aufgaben">
 
           <p>Konstanten: $mc^2 = 0{,}5110\,\mathrm{MeV}$ (Elektron), $\alpha = 1/137{,}036$, $\hbar = 1{,}0546\cdot10^{-34}\,\mathrm{J\,s}$,
-            $e = 1{,}602\cdot10^{-19}\,\mathrm C$, $m = 9{,}109\cdot10^{-31}\,\mathrm{kg}$, $c = 2{,}998\cdot10^8\,\mathrm{m/s}$.</p>
+            $e = 1{,}602\cdot10^{-19}\,\mathrm C$, $m = 9{,}109\cdot10^{-31}\,\mathrm{kg}$, $c = 2{,}998\cdot10^8\,\mathrm{m/s}$,
+            $\varepsilon_0 = 8{,}854\cdot10^{-12}\,\mathrm{A\,s/(V\,m)}$.</p>
 
           <div class="aufgabe">
             <h3>Aufgabe 1: Dirac in einer Raumdimension
@@ -559,14 +634,14 @@
               <summary>Tipp anzeigen</summary>
               <p>Für (a) multipliziere die Matrizen einfach aus. Für (b) multipliziere das Produkt aus, ohne die Reihenfolge von $\gamma^0$ und $\gamma^1$ zu vertauschen, und benutze dann die drei Ergebnisse aus (a). Für (c): Wie viele paarweise antivertauschende Matrizen brauchst du in drei Raumdimensionen, und wie viele solche gibt es höchstens bei $2\times2$?</p>
             </details>
-            <details class="loesung">
+            <details class="loesung" data-symbole='{"A": "Abkürzung für die Matrix γ⁰E + γ¹cp"}'>
               <summary>Lösung anzeigen</summary>
               <p><strong>Teil a:</strong> $\sigma_z^2 = \mathbb 1$ ist klar. $(\mathrm i\sigma_y)^2 = -\sigma_y^2 = -\mathbb 1$. Ausmultipliziert:</p>
               $$ \gamma^0\gamma^1 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} , \qquad \gamma^1\gamma^0 = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix} , $$
               <p>die Summe ist null.</p>
               <p><strong>Teil b:</strong> Mit $A = \gamma^0E + \gamma^1cp$ ist das Produkt $(A - mc^2)(A + mc^2) = A^2 - m^2c^4$, weil die Einheitsmatrix
                 mit allem vertauscht. Weiter</p>
-              $$ A^2 = (\gamma^0)^2E^2 + (\gamma^1)^2c^2p^2 + Ecp\,(\gamma^0\gamma^1 + \gamma^1\gamma^0) = E^2 - c^2p^2 . $$
+              $$ \begin{aligned} A^2 &= (\gamma^0)^2E^2 + (\gamma^1)^2c^2p^2 + Ecp\,(\gamma^0\gamma^1 + \gamma^1\gamma^0) \\ &= E^2 - c^2p^2 . \end{aligned} $$
               <p>Das Minuszeichen vor $c^2p^2$ kommt aus $(\gamma^1)^2 = -1$, also aus der Minkowski-Metrik. Setzt man einen Faktor null, erhält man eine
                 Gleichung erster Ordnung, deren Lösungen automatisch $E^2 = p^2c^2 + m^2c^4$ erfüllen.</p>
               <p><strong>Teil c:</strong> Man braucht vier paarweise antikommutierende Matrizen ($\gamma^0$ bis $\gamma^3$). Im Raum der
@@ -584,6 +659,10 @@
               <li>Ein ruhendes Positron zerstrahlt mit einem ruhenden Elektron. Warum entstehen zwei Photonen, und welche Energie und Richtung haben
                 sie? Wozu nutzt das die PET?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>(a) kleinste Photonenenergie <span class="eingabe"><input data-wert="1.022" data-einheit="MeV"> <span class="einheit">MeV</span></span></label>
+              <label>(c) Energie je Photon <span class="eingabe"><input data-wert="511" data-einheit="keV"> <span class="einheit">keV</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) überlege, was der Kern bei der Erzeugung aufnimmt und was nicht. Für (b) hilft eine Größe, die in jedem Bezugssystem gleich ist: Vergleiche sie vor und nach der Erzeugung. Für (c): Im Ruhesystem ist der Gesamtimpuls null.</p>
@@ -602,7 +681,7 @@
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"ψ": "Wellenfunktion mit einer Komponente (Teilchen ohne Spin)", "ρ": "erhaltene Dichte der Klein-Gordon-Gleichung (keine Wahrscheinlichkeitsdichte)", "m": "Masse des Teilchens"}'>
             <h3>Aufgabe 3: Die Dichte der Klein-Gordon-Gleichung
               <span class="schwierigkeit" data-stufe="mittel">mittel</span>
             </h3>
@@ -619,11 +698,11 @@
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <p><strong>Teil a:</strong> $\partial_t^2\psi = -(E/\hbar)^2\psi$, $\partial_x^2\psi = -(p/\hbar)^2\psi$:</p>
-              $$ -\frac{E^2}{\hbar^2c^2} + \frac{p^2}{\hbar^2} + \frac{m^2c^2}{\hbar^2} = 0 \quad\Rightarrow\quad E = \pm\sqrt{p^2c^2 + m^2c^4} . $$
+              $$ \begin{gathered} -\frac{E^2}{\hbar^2c^2} + \frac{p^2}{\hbar^2} + \frac{m^2c^2}{\hbar^2} = 0 \\ \Rightarrow\quad E = \pm\sqrt{p^2c^2 + m^2c^4} . \end{gathered} $$
               <p><strong>Teil b:</strong> $\partial_t\psi = -\mathrm{i}(E/\hbar)\psi$, $\partial_t\psi^* = +\mathrm{i}(E/\hbar)\psi^*$:</p>
               $$ \rho = \frac{\mathrm i\hbar}{2mc^2}\left(-\frac{2\mathrm iE}{\hbar}\right)|N|^2 = \frac{E}{mc^2}\,|N|^2 . $$
               <p>Für $E = +E_p$ ist $\rho \gt 0$, für $E = -E_p$ negativ. Im Ruhesystem ($p = 0$) ist $\rho = \pm|N|^2$.</p>
-              <p><strong>Teil c:</strong> Die Dirac-Dichte $\psi^\dagger\psi$ ist eine Summe von Betragsquadraten und nie negativ. Die
+              <p data-symbole='{"ψ": "Wellenfunktion (Spinor mit vier Komponenten)", "π": "Pion (geladenes Teilchen ohne Spin)"}'><strong>Teil c:</strong> Die Dirac-Dichte $\psi^\dagger\psi$ ist eine Summe von Betragsquadraten und nie negativ. Die
                 Klein-Gordon-Gleichung beschreibt spinlose Teilchen wie Pionen richtig, wenn man $q\rho$ als <em>Ladungsdichte</em> liest: Lösungen
                 positiver Energie gehören zu $\pi^+$, die negativer Energie zu $\pi^-$. Eine Wahrscheinlichkeit für ein einzelnes Teilchen braucht
                 man in der Feldtheorie gar nicht.</p>
@@ -641,6 +720,12 @@
               <li>Werte beides für Wasserstoff und für $\mathrm U^{91+}$ ($Z = 92$) aus.</li>
               <li>Warum spürt man relativistische Effekte in der Chemie schwerer Elemente, obwohl die äußeren Elektronen langsam sind?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Wasserstoff $v/c$ <span class="eingabe"><input data-wert="7.2974" data-einheit="· 10⁻³"> <span class="einheit">· 10⁻³</span></span></label>
+              <label>Wasserstoff $|\chi|/|\varphi|$ <span class="eingabe"><input data-wert="3.6487" data-einheit="· 10⁻³"> <span class="einheit">· 10⁻³</span></span></label>
+              <label>Uran $v/c$ <span class="eingabe"><input data-wert="0.67136"> <span class="einheit"></span></span></label>
+              <label>Uran $|\chi|/|\varphi|$ <span class="eingabe"><input data-wert="0.33568"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Setze $p = Z\hbar/a_0$ und $a_0 = \hbar/(mc\alpha)$ in $v \approx p/m$ ein. Für $|\chi|/|\varphi|$ nutze die Kopplung $\chi = \frac{c\,\vec\sigma\cdot\vec p}{E_p + mc^2}\,\varphi$ aus der Vertiefung mit $E_p \approx mc^2$. Für (c): Wo halten sich äußere s-Elektronen auf, und wie schnell sind sie dort?</p>
@@ -678,13 +763,13 @@
               <summary>Lösung anzeigen</summary>
               <p><strong>Teil a:</strong> Nur der Term $c\,\vec\alpha\cdot\hat{\vec p}$ trägt bei, und die Matrizen $\alpha_i$ vertauschen mit den
                 Ortsoperatoren. Mit $[\hat p_x, \hat x] = -\mathrm i\hbar$:</p>
-              $$ [\hat p_x, \hat L_z] = -\hat y\,[\hat p_x, \hat p_x] + [\hat p_x, \hat x]\,\hat p_y = -\mathrm i\hbar\,\hat p_y , \qquad [\hat p_y, \hat L_z] = -[\hat p_y, \hat y]\,\hat p_x = \mathrm i\hbar\,\hat p_x , $$
-              $$ [\hat H, \hat L_z] = c\,\bigl(\alpha_x[\hat p_x, \hat L_z] + \alpha_y[\hat p_y, \hat L_z]\bigr) = -\mathrm i\hbar c\,(\alpha_x\hat p_y - \alpha_y\hat p_x) . $$
+              $$ \begin{gathered} [\hat p_x, \hat L_z] = -\hat y\,[\hat p_x, \hat p_x] + [\hat p_x, \hat x]\,\hat p_y = -\mathrm i\hbar\,\hat p_y , \\ [\hat p_y, \hat L_z] = -[\hat p_y, \hat y]\,\hat p_x = \mathrm i\hbar\,\hat p_x , \end{gathered} $$
+              $$ \begin{aligned} [\hat H, \hat L_z] &= c\,\bigl(\alpha_x[\hat p_x, \hat L_z] + \alpha_y[\hat p_y, \hat L_z]\bigr) \\ &= -\mathrm i\hbar c\,(\alpha_x\hat p_y - \alpha_y\hat p_x) . \end{aligned} $$
               <p><strong>Teil b:</strong> Blockweise ist $\alpha_x\Sigma_z$ die Matrix mit $\sigma_x\sigma_z$ außerhalb der Diagonale, $\Sigma_z\alpha_x$ die
                 mit $\sigma_z\sigma_x$. Die Differenz $[\sigma_x, \sigma_z] = -2\mathrm i\sigma_y$ ergibt $[\alpha_x, \Sigma_z] = -2\mathrm i\alpha_y$,
                 ebenso $[\sigma_y, \sigma_z] = 2\mathrm i\sigma_x$ ergibt $[\alpha_y, \Sigma_z] = 2\mathrm i\alpha_x$. $\beta$ und $\alpha_z$ vertauschen
                 mit $\Sigma_z$. Also</p>
-              $$ [\hat H, \Sigma_z] = c\,\bigl(\hat p_x(-2\mathrm i\alpha_y) + \hat p_y(2\mathrm i\alpha_x)\bigr) = 2\mathrm ic\,(\alpha_x\hat p_y - \alpha_y\hat p_x) . $$
+              $$ \begin{aligned} [\hat H, \Sigma_z] &= c\,\bigl(\hat p_x(-2\mathrm i\alpha_y) + \hat p_y(2\mathrm i\alpha_x)\bigr) \\ &= 2\mathrm ic\,(\alpha_x\hat p_y - \alpha_y\hat p_x) . \end{aligned} $$
               <p><strong>Teil c:</strong> $[\hat H, \tfrac\hbar2\Sigma_z] = \mathrm i\hbar c\,(\alpha_x\hat p_y - \alpha_y\hat p_x)$ hebt Teil a genau auf,
                 $[\hat H, \hat J_z] = 0$. Weder Bahndrehimpuls noch $\tfrac\hbar2\Sigma_z$ sind einzeln erhalten, nur ihre Summe. Ein freies
                 relativistisches Elektron muss also einen inneren Drehimpuls mit den Eigenwerten $\pm\hbar/2$ tragen: den Spin.</p>
@@ -703,6 +788,13 @@
                 Bohr-Formel $Z^2\cdot13{,}606\,\mathrm{eV}$.</li>
               <li>Was passiert mit der Formel für $Z \gt 137$? Was erwartet man für einen ausgedehnten Kern?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>(a) Feldstärke <span class="eingabe"><input data-wert="2.6468" data-einheit="· 10¹⁸ V/m"> <span class="einheit">· 10¹⁸ V/m</span></span></label>
+              <label>(a) Feld des Protons <span class="eingabe"><input data-wert="5.1452" data-einheit="· 10¹¹ V/m"> <span class="einheit">· 10¹¹ V/m</span></span></label>
+              <label>(a) Laserfeld <span class="eingabe"><input data-wert="8.6802" data-einheit="· 10¹⁴ V/m" data-toleranz="0.05"> <span class="einheit">· 10¹⁴ V/m</span></span></label>
+              <label>(b) Bindungsenergie <span class="eingabe"><input data-wert="132.28" data-einheit="keV"> <span class="einheit">keV</span></span></label>
+              <label>(b) nach Bohr <span class="eingabe"><input data-wert="115.16" data-einheit="keV"> <span class="einheit">keV</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Die Arbeit des Feldes an einer Elementarladung über die Strecke $\hbar/(mc)$ ist Feldstärke mal $e$ mal Strecke; setze sie gleich $2mc^2$. Die Laserintensität rechnest du über den Zusammenhang zwischen Intensität und Feldamplitude einer Lichtwelle in eine Feldstärke um. Für (b) ist die Bindungsenergie $mc^2 - E_{1s}$. Für (c): Wann wird der Ausdruck unter der Wurzel negativ, und was ändert sich, wenn das Potential im Inneren des Kerns nicht mehr wie $1/r$ unbegrenzt wächst?</p>
@@ -710,12 +802,12 @@
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <p><strong>Teil a:</strong> $eE\,\hbar/(mc) = 2mc^2$ ergibt</p>
-              $$ E = \frac{2m^2c^3}{e\hbar} = 2\cdot\frac{(9{,}109\cdot10^{-31})^2\cdot(2{,}998\cdot10^8)^3}{1{,}602\cdot10^{-19}\cdot1{,}0546\cdot10^{-34}}\,\frac{\mathrm V}{\mathrm m} = 2{,}6\cdot10^{18}\,\mathrm{V/m} . $$
+              $$ \begin{aligned} E &= \frac{2m^2c^3}{e\hbar} \\ &= 2\cdot\frac{(9{,}109\cdot10^{-31})^2\cdot(2{,}998\cdot10^8)^3}{1{,}602\cdot10^{-19}\cdot1{,}0546\cdot10^{-34}}\,\frac{\mathrm V}{\mathrm m} \\ &= 2{,}6\cdot10^{18}\,\mathrm{V/m} . \end{aligned} $$
               <p>Ohne den Faktor 2 ist das die Schwinger-Feldstärke $E_c = 1{,}3\cdot10^{18}\,\mathrm{V/m}$. Das Protonfeld bei $a_0$ ist
                 $e/(4\pi\varepsilon_0a_0^2) = 5{,}1\cdot10^{11}\,\mathrm{V/m}$, fünf Millionen Mal kleiner. Ein Laser mit $10^{27}\,\mathrm{W/m^2}$ hat
                 $E = \sqrt{2I/(c\varepsilon_0)} \approx 9\cdot10^{14}\,\mathrm{V/m}$, immer noch mehr als tausendmal zu wenig.</p>
-              <p><strong>Teil b:</strong> $Z\alpha = 92/137{,}036 = 0{,}6714$, $\sqrt{1 - 0{,}4508} = 0{,}7411$:</p>
-              $$ E_\text{B} = mc^2\bigl(1 - 0{,}7411\bigr) = 511{,}0\,\mathrm{keV}\cdot0{,}2589 = 132{,}3\,\mathrm{keV} , \qquad Z^2\cdot13{,}606\,\mathrm{eV} = 115{,}2\,\mathrm{keV} . $$
+              <p><strong>Teil b:</strong> $Z\alpha = 92/137{,}036 = 0{,}6714$, $\sqrt{1 - 0{,}4507} = 0{,}7411$:</p>
+              $$ \begin{gathered} \begin{aligned} E_\text{B} &= mc^2\bigl(1 - 0{,}7411\bigr) = 511{,}0\,\mathrm{keV}\cdot0{,}2589 \\ &= 132{,}3\,\mathrm{keV} , \end{aligned} \\ Z^2\cdot13{,}606\,\mathrm{eV} = 115{,}2\,\mathrm{keV} . \end{gathered} $$
               <p>Die Dirac-Rechnung bindet $15\,\%$ stärker. Gemessen sind rund $131{,}8\,\mathrm{keV}$; die restliche Differenz kommt von der
                 Kerngröße und der Quantenelektrodynamik.</p>
               <p><strong>Teil c:</strong> Für $Z\alpha \gt 1$ wird die Wurzel imaginär, die Gleichung hat für einen punktförmigen Kern keinen

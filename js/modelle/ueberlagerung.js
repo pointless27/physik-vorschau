@@ -38,8 +38,10 @@
     var KM = (1 + K2) / 2, WM = (1 + W2) / 2;          // Mittelwerte (in 2π-Einheiten)
     var DK = K2 - 1, DW = W2 - 1;
     var VPH = WM / KM, VGR = DW / DK;
-    var FAELLE = ["in Phase", "gegenphasig", "gegenläufig", "verschiedene Wellenlängen"];
-    var XMIN = [0, 0, 0, -1.5], XMAX = [3, 3, 3, 6.5], TENDE = [4, 4, 4, 8], TEMPO = [0.8, 0.8, 0.8, 1.6];
+    var einfach = fig.hasAttribute("data-einfach");   // Fassung für „Verstehen“: Alltagsnamen, weniger Knöpfe
+    var FAELLE = einfach ? ["Berg auf Berg", "Berg auf Tal", "gegeneinander"]
+      : ["in Phase", "gegenphasig", "gegenläufig", "verschiedene Wellenlängen"];
+    var XMIN = [0, 0, 0, -1.5], XMAX = [3, 3, 3, 6.5], TENDE = [4, 4, 4, 7], TEMPO = [0.8, 0.8, 0.8, 1.6];
     var z = { fall: 2, t: 0 };
     var teil = geruest(fig);
     var w = null;
@@ -76,7 +78,7 @@
         zeichne();
       });
     var rz = regler(teil.regler, {
-      name: "Zeit t / T", min: 0, max: TENDE[z.fall], schritt: 0.01, wert: 0,
+      name: einfach ? "Zeit" : "Zeit t / T", min: 0, max: TENDE[z.fall], schritt: 0.01, wert: 0,
       anzeige: function (v) { return zahl(v, 2); }
     }, function (v) { ab.stopp(); z.t = v; zeichne(); });
     var los = knopf(teil.knoepfe, "▶ Abspielen", "haupt", function () {});
@@ -161,6 +163,14 @@
         satz = "Welle 2 ist um eine halbe Wellenlänge verschoben, auf jeden Berg trifft ein Tal. Die Summe ist zu jeder Zeit überall null: destruktive Interferenz.";
       } else {
         satz = "Die Wellen laufen gegeneinander. Die Summe läuft nicht mehr: An den Knoten ruht das Seil immer, dazwischen schwingt es auf und ab, in den Bäuchen mit doppelter Amplitude (gestrichelt). Zwei Knoten liegen λ/2 auseinander.";
+      }
+      if (einfach) {
+        teil.status.textContent = [
+          "Beide Wellen laufen gemeinsam nach rechts, Berg auf Berg. Die Summe ist doppelt so hoch.",
+          "Auf jeden Berg trifft ein Tal. Die Summe ist überall null, die Wellen löschen sich aus.",
+          "Die Wellen laufen gegeneinander. Die Summe wandert nicht mehr: An den roten Knoten ruht sie immer, dazwischen schwingt sie auf und ab."
+        ][fall];
+        return;
       }
       teil.status.textContent = "t = " + zahl(t, 2) + " T. " + satz;
     }

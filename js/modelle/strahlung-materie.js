@@ -32,7 +32,7 @@
      ======================================================================= */
   function bragg(fig) {
     var ME = 0.51099895, MP = 938.272, KK = 0.307075, ZA = 0.5551, IEX = 75e-6;
-    var ZMAX = 30, T0 = 12, T1 = 17;
+    var ZMAX = 35, T0 = 12, T1 = 17;
     var ARTEN = ["Protonen", "Kohlenstoff-Ionen", "Röntgen (6 MV)"];
     var BEREICH = [[60, 230], [100, 430]];
     var z = { art: 0, v: 0.5, sobp: false };
@@ -108,7 +108,7 @@
     }
     function roentgen(zz) { return (1 - Math.exp(-zz / 0.45)) * Math.exp(-0.047 * zz); }
 
-    var NZ = 300, ZS = [];
+    var NZ = 350, ZS = [];
     for (var q = 0; q <= NZ; q++) ZS.push(q / NZ * ZMAX);
 
     function energie() { var b = BEREICH[z.art]; return b[0] + z.v * (b[1] - b[0]); }
@@ -164,7 +164,7 @@
       }
     }, function (v) { z.v = v; z.sobp = false; zeichne(); });
     var knSobp = knopf(teil.knoepfe, "Tumor ausfüllen", null, function () { z.sobp = !z.sobp; zeichne(); });
-    var werte = werteLeiste(teil.bedienung, [["r", "Reichweite"], ["ein", "Dosis am Eintritt"], ["hinter", "Dosis 2 cm hinter dem Tumor"]]);
+    var werte = werteLeiste(teil.bedienung, [["r", "Reichweite"], ["ein", "Dosis am Eintritt (0,5 cm tief)"], ["hinter", "Dosis 2 cm hinter dem Tumor"]]);
 
     function zeichne() {
       var f = flaeche, B = f.b, H = f.h;
@@ -175,7 +175,7 @@
       var g = s("g", null, f.svg);
       var li = 44, re = B - 12, ob = 30, un = H - 38;
 
-      var E = energie(), d, vergleich = null, R = null;
+      var E = z.art === 2 ? 0 : energie(), d, vergleich = null, R = null;
       if (z.sobp) {
         d = z.art === 2 ? ZS.map(roentgen) : kurveSobp(z.art);
         if (z.art !== 2) vergleich = ZS.map(roentgen);
@@ -236,7 +236,7 @@
           "vielen Richtungen, die sich im Tumor kreuzen.";
       } else if (z.sobp) {
         satz = "Ausgebreiteter Bragg-Peak aus 21 Energien: Am Eintritt erhält das gesunde Gewebe " + zahl(100 * ein, 0) +
-          " % der Tumordosis, hinter dem Tumor fällt die Dosis innerhalb weniger Millimeter ab. Röntgenstrahlung (grau) gäbe am Eintritt " +
+          " % der Tumordosis, hinter dem Tumor fällt die Dosis innerhalb weniger Millimeter ab. Röntgenstrahlung (grau) gäbe kurz unter der Haut bis zu " +
           zahl(100 * vergleich[Math.round(1.7 / ZMAX * NZ)], 0) + " % und auch hinter dem Tumor noch " +
           zahl(100 * vergleich[Math.round((T1 + 2) / ZMAX * NZ)], 0) + " %.";
       } else {

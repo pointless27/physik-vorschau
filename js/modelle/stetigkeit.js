@@ -37,7 +37,10 @@
     [1, -1].forEach(function (r) {
       for (var k = 1; k * h <= weit; k++) {
         var x = x0 + r * k * h;
-        if (x < fu.dmin) break;                        // außerhalb von D: zählt nicht
+        if (x < fu.dmin) {
+          if (Math.abs(fu.f(fu.dmin) - y0) >= eps) best = Math.min(best, x0 - fu.dmin);
+          break;
+        }
         if (Math.abs(fu.f(x) - y0) >= eps) { best = Math.min(best, (k - 0.5) * h); break; }
       }
     });
@@ -128,12 +131,12 @@
       if (dl === 0) {
         st = "Kein δ hilft: Dicht links neben der Sprungstelle ist f(x) = 0,5, also um 1 vom Funktionswert 1,5 entfernt und damit außerhalb des blauen Bandes. Die Funktion ist bei 1 unstetig.";
       } else if (dl === null) {
-        st = "Im ganzen Bild bleibt der Graph im blauen Band. Jedes δ passt; verkleinere ε.";
+        st = "Im ganzen Bild bleibt der Graph im blauen Band. Jedes δ bis zum Bildrand passt; verkleinere ε.";
       } else {
         st = "Wer x auf " + zahl(dl, 3) + " genau an " + zahl(z.x0, 2) +
              " heranbringt, trifft f(x₀) auf " + zahl(z.eps, 2) + " genau.";
         if (z.wahl === 0) st += " Je weiter rechts, desto steiler die Parabel und desto kleiner δ.";
-        if (z.wahl === 1 && z.x0 === 0) st += " An der Null ist δ = ε²: sehr klein, aber positiv. Die Wurzel ist auch hier stetig.";
+        if (z.wahl === 1 && z.x0 === 0) st += " An der Null ist δ = ε²: für kleine ε sehr klein, aber immer positiv. Die Wurzel ist auch hier stetig.";
         if (z.wahl === 2) st += " Abseits der Sprungstelle passt δ bis zum Abstand von der 1.";
       }
       teil.status.textContent = st;

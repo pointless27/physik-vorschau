@@ -103,6 +103,9 @@
         ps.push([X(x), Y(w)]);
         if (w > smax) smax = w;
       }
+      // Rechteck: erstes Maximum genau bei x = π/(2m), m = Zahl der ungeraden Glieder
+      // (das Raster verfehlt die schmale Spitze sonst)
+      if (z.fall === 2) smax = summe(Math.PI / (2 * Math.ceil(z.N / 2)));
       s("polyline", { "class": "figur vorher", points: linienzug(pf) }, gr);
       s("polyline", { "class": "kurve blau", fill: "none", points: linienzug(ps) }, gr);
 

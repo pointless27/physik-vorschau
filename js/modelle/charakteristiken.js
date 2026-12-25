@@ -173,8 +173,8 @@
       if (z.fall === 0) {
         satz = "Transport mit c = 1: Alle Charakteristiken sind parallel, das Profil rückt starr um " + zahl(z.t, 2) + " nach rechts.";
       } else if (z.fall === 1) {
-        satz = "Transport mit Abbau (λ = 0,4): Dieselben Charakteristiken, aber längs jeder fällt u wie e^(−λt). Das Profil ist jetzt auf " +
-          zahl(100 * Math.exp(-LAMBDA * z.t), 0) + " % geschrumpft.";
+        satz = "Transport mit Abbau (λ = 0,4): Dieselben Charakteristiken, aber längs jeder fällt u wie e^(−λt). Das Profil hat jetzt noch " +
+          zahl(100 * Math.exp(-LAMBDA * z.t), 0) + " % seiner Anfangshöhe.";
       } else if (z.t < TSTERN) {
         satz = "Burgers: Hohe Werte laufen schneller. Die Vorderseite des Buckels wird steiler; bei t* = " + zahl(TSTERN, 2) +
           " kreuzen sich die ersten Charakteristiken (blau).";

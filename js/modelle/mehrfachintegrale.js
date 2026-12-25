@@ -121,7 +121,7 @@
 
       var st;
       if (z.art === 0) {
-        st = "Quadrate passen nicht an den runden Rand: Am Rand zählen ganze Kacheln mit oder fehlen. Mit wachsendem n wird der Fehler kleiner, aber nur langsam und unregelmäßig.";
+        st = "Quadrate passen nicht an den runden Rand: Am Rand zählen ganze Kacheln mit oder fehlen. Der Fehler schwankt deshalb unregelmäßig mit n. Er bleibt hier trotzdem unter 1 %, weil die Funktion am Rand fast null ist.";
       } else if (z.art === 1) {
         st = "Die Ringstücke füllen die Scheibe genau aus. Die rot umrandete äußere Kachel ist " +
           zahl((n - 0.5) / 0.5, 0) + "-mal so groß wie die innere, denn ihre Fläche ist r · Δr · Δφ. Mit diesem Faktor r kommt die Summe dem exakten Wert rasch nahe.";

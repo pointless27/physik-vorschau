@@ -180,13 +180,13 @@
       var satz;
       if (z.h === 0 && z.phi > 0 && z.phi < 90 && z.phi !== 45) {
         satz = "Vom Boden aus fliegt der Wurf unter " + (90 - z.phi) + "° genauso weit wie unter " +
-          z.phi + "° – probier es aus! Am weitesten geht es unter 45°.";
+          z.phi + "°. Probier es aus! Am weitesten geht es unter 45°.";
       } else if (z.h === 0) {
         satz = z.phi === 45 ? "45° ist vom Boden aus der Winkel mit der größten Wurfweite."
                             : "Ganz flach oder ganz steil kommt der Ball nicht weit.";
       } else {
-        satz = "Von " + zahl(z.h, 1) + " m Höhe aus fliegt ein etwas flacherer Wurf am weitesten: " +
-          "bei " + zahl(z.v0, 1) + " m/s unter etwa " + zahl(best, 0) + "°.";
+        satz = "Von " + zahl(z.h, 1) + " m Höhe aus liegt der beste Winkel unter 45°: " +
+          "Bei " + zahl(z.v0, 1) + " m/s sind es etwa " + zahl(best, 1) + "°.";
       }
       teil.status.textContent = satz;
     }

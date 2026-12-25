@@ -233,6 +233,7 @@
           if (m.rak) p = ausRakete(p);
           var q = boost(d, p);
           if (!drin(q)) continue;
+          if (m.art === "zeit" && q[1] > CTMAX - 0.35) continue;   // dort steht der Achsenname
           var sp = [X(q[0]), Y(q[1])];
           s("circle", { "class": "punkt " + m.farbe, cx: sp[0], cy: sp[1], r: 2.3 }, wurzel);
           if (j < 0) continue;

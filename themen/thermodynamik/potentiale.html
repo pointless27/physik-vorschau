@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Thermodynamische Potentiale und Maxwell-Relationen">
+  <meta property="og:description" content="Warum es mehrere Energiegrößen gibt (innere Energie, Enthalpie, freie Energie, freie Enthalpie), wie sie durch Legendre-Transformation zusammenhängen und was die Maxwell-Relationen leisten.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thermodynamische Potentiale und Maxwell-Relationen</title>
   <meta name="description" content="Warum es mehrere Energiegrößen gibt (innere Energie, Enthalpie, freie Energie, freie Enthalpie), wie sie durch Legendre-Transformation zusammenhängen und was die Maxwell-Relationen leisten.">
@@ -30,9 +37,13 @@
     "R": "universelle Gaskonstante, 8,314 J/(mol K)",
     "a": "Binnendruck-Konstante des van-der-Waals-Gases",
     "b": "Eigenvolumen-Konstante des van-der-Waals-Gases",
+    "a_S": "Strahlungskonstante 4σ/c",
+    "V_m": "Molvolumen V/n",
+    "V_m1": "Molvolumen am Anfang",
+    "V_m2": "Molvolumen am Ende",
     "x": "unabhängige Variable",
     "u": "Steigung f'(x), neue Variable",
-    "f": "Funktion von x",
+    "f": "Funktion von x; mit Stern: f* ist ihre Legendre-Transformierte, eine Funktion von u",
     "W": "Arbeit",
     "Q": "Wärme",
     "α": "Ausdehnungskoeffizient",
@@ -50,7 +61,8 @@
     "δ": "kleine Menge einer Prozessgröße",
     "w": "Steigung der zweiten Transformation",
     "y": "Funktionswert",
-    "ϵ": "Energiedichte U/V"
+    "ϵ": "Energiedichte U/V",
+    "f′": "Ableitung von f (Funktion von x)"
   }
   </script>
 </head>
@@ -58,6 +70,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><rect class="t sg" x="76" y="30" width="88" height="72" rx="3"/><text class="fa" x="120" y="119" font-size="15">G</text><text class="fb" x="56" y="34" font-size="15">S</text><text class="fa" x="120" y="23" font-size="15">U</text><text class="fb" x="184" y="34" font-size="15">V</text><text class="fa" x="60" y="72" font-size="15">H</text><text class="fa" x="180" y="72" font-size="15">F</text><text class="fb" x="56" y="108" font-size="15">p</text><text class="fb" x="184" y="108" font-size="15">T</text></svg>
         <h1>Thermodynamische <span class="betont">Potentiale</span> und Maxwell-Relationen</h1>
         <p class="untertitel">Welche Energie man betrachtet, hängt davon ab, was man im Experiment festhält.</p>
       </header>
@@ -66,24 +79,73 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
-          <p>Eine Kugel rollt in einer Schüssel nach unten, bis sie am tiefsten
-            Punkt liegen bleibt. In der Mechanik ist das die Energie: Das
-            System sucht ihr Minimum. In der Thermodynamik ist es etwas
-            komplizierter, denn die Energie allein genügt nicht, auch die
-            Unordnung (Entropie) zählt. Eis schmilzt über $0\,{}^\circ\mathrm{C}$, obwohl das
-            Schmelzen Energie kostet. Dafür gewinnt das Wasser Unordnung, und ab
-            einer gewissen Temperatur überwiegt dieser Gewinn.</p>
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Eis schmilzt im warmen Zimmer von selbst,
+              obwohl das Energie kostet. Was gewinnt das Wasser dabei?</p>
+            <div class="wahl">
+              <button>Es sinkt auf eine niedrigere Energie</button>
+              <button data-richtig>Es gewinnt Unordnung</button>
+              <button>Es gewinnt Volumen</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Im
+              Eis sitzt jedes Molekül auf seinem festen Platz, im Wasser
+              können sie durcheinanderwimmeln. Ist es warm genug, zählt
+              dieser Gewinn mehr als die Energie, die das Schmelzen kostet.
+              (Das Volumen schrumpft beim Schmelzen sogar.)</p>
+          </div>
 
-          <p>Die Größe, die dabei die Rolle der Schüssel übernimmt, hängt
-            von den Bedingungen ab. Ein Eisklotz im Wärmebad des Zimmers steht unter dem
-            festen Luftdruck und hat die Temperatur der Umgebung. Dann sucht das
-            System das Minimum der <em>freien Enthalpie</em>, die man so aufschreibt:
-            $G = U + pV - TS$. Sie berücksichtigt drei Dinge: die Energie,
-            die Arbeit gegen den Luftdruck und den Wert der Unordnung bei der
-            gegebenen Temperatur. In einem Behälter mit festem Volumen
-            und fester Temperatur ist es wieder eine andere Größe, die
-            <em>freie Energie</em>. Alle diese Größen heißen
-            <em>thermodynamische Potentiale</em>.</p>
+          <p>Eine Kugel rollt in einer Schüssel nach unten, bis sie am
+            tiefsten Punkt liegen bleibt. Auch ein Stoff sucht so einen
+            tiefsten Punkt. Ob Eis schmilzt oder Eis bleibt, liest man an
+            einer Größe ab, die dafür die Rolle der Höhe übernimmt (Abb.
+            1).</p>
+
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 360 225" role="img" aria-label="Freie Enthalpie-Differenz zwischen Wasser und Eis über der Temperatur: Gerade, die bei 273 Kelvin null kreuzt; darunter schmilzt Eis nicht, darüber schmilzt es">
+<defs><marker id="pfeil-abb1-text" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb1-blau" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb1-kupfer" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="achse" d="M50 105H345" marker-end="url(#pfeil-abb1-text)"/>
+<path class="achse" d="M50 205V12" marker-end="url(#pfeil-abb1-text)"/>
+<text x="338" y="99">T</text>
+<text x="60" y="13">ΔG in J/mol</text>
+<path class="kurve kupfer" d="M75.9 18.3L335 205.3"/>
+<path class="hilfslinie" d="M196 205V30"/>
+<circle class="punkt kupfer" cx="196" cy="105" r="4"/>
+<text class="klein" x="191" y="121" text-anchor="end">273 K</text>
+<path class="achse" d="M75.9 105v4"/><text class="klein" x="75.9" y="121" text-anchor="middle">250</text>
+<path class="achse" d="M335 105v4"/><text class="klein" x="335" y="121" text-anchor="middle">300</text>
+<text class="blau halo" x="58" y="84">Eis bleibt Eis</text>
+<text class="blau halo" x="58" y="99">(ΔG &gt; 0)</text>
+<text class="kupfer halo" x="202" y="185">Eis schmilzt</text>
+<text class="kupfer halo" x="202" y="200">(ΔG &lt; 0)</text>
+</svg>
+            <figcaption>Abb. 1: Der Unterschied
+              $\Delta G = G_\text{Wasser} - G_\text{Eis}$ dieser Größe
+              zwischen Wasser und Eis bei verschiedenen Temperaturen $T$.
+              Bei $273\,\mathrm{K}$ ($0\,{}^\circ\mathrm{C}$) ist er null,
+              darüber liegt Wasser tiefer, darunter Eis.</figcaption>
+          </figure>
+
+          <h2>Warum schmilzt Eis, obwohl es Energie kostet?</h2>
+
+          <p>In der Mechanik ist die Größe die Energie: Das System sucht ihr
+            Minimum. In der Thermodynamik genügt die Energie allein nicht,
+            auch die Unordnung (Entropie) zählt. Das Schmelzen kostet
+            Energie, dafür gewinnt das Wasser Unordnung, und über
+            $0\,{}^\circ\mathrm{C}$ überwiegt dieser Gewinn.</p>
+
+          <h2>Welche Größe ersetzt die Höhe in der Schüssel?</h2>
+
+          <p>Das hängt von den Bedingungen ab. Ein Eisklotz im Zimmer steht
+            unter dem festen Luftdruck und hat die Temperatur der Umgebung.
+            Dann sucht das System das Minimum der <em>freien Enthalpie</em>,
+            die man so aufschreibt: $G = U + pV - TS$. Sie berücksichtigt
+            drei Dinge: die Energie, die Arbeit gegen den Luftdruck und den
+            Wert der Unordnung bei der gegebenen Temperatur.</p>
+
+          <p>In einem Behälter mit festem Volumen und fester Temperatur ist
+            es wieder eine andere Größe, die <em>freie Energie</em>. Alle
+            diese Größen heißen <em>thermodynamische Potentiale</em>.</p>
 
           <div class="formel-blick">
             <span class="titel">Als Formel</span>
@@ -99,48 +161,6 @@
             </div>
           </div>
 
-          <figure class="abbildung">
-            <svg class="abb" viewBox="0 0 360 225" role="img" aria-label="Freie Enthalpie-Differenz zwischen Wasser und Eis über der Temperatur: Gerade, die bei 273 Kelvin null kreuzt; darunter schmilzt Eis nicht, darüber schmilzt es">
-<defs><marker id="pfeil-abb1-text" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path class="punkt" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb1-blau" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path class="punkt blau" d="M0 0L10 5L0 10z"/></marker><marker id="pfeil-abb1-kupfer" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path class="punkt kupfer" d="M0 0L10 5L0 10z"/></marker></defs>
-<path class="achse" d="M50 105H345" marker-end="url(#pfeil-abb1-text)"/>
-<path class="achse" d="M50 205V12" marker-end="url(#pfeil-abb1-text)"/>
-<text x="338" y="99">T</text>
-<text x="56" y="9">ΔG in J/mol</text>
-<path class="kurve kupfer" d="M75.9 18.3L335 205.3"/>
-<path class="hilfslinie" d="M196 205V30"/>
-<circle class="punkt kupfer" cx="196" cy="105" r="4"/>
-<text class="klein" x="196" y="121" text-anchor="middle">273 K</text>
-<path class="achse" d="M75.9 105v4"/><text class="klein" x="75.9" y="121" text-anchor="middle">250</text>
-<path class="achse" d="M335 105v4"/><text class="klein" x="335" y="121" text-anchor="middle">300</text>
-<text class="blau halo" x="58" y="84">Eis bleibt Eis</text>
-<text class="blau halo" x="58" y="99">(ΔG &gt; 0)</text>
-<text class="kupfer halo" x="215.8" y="185">Eis schmilzt (ΔG &lt; 0)</text>
-</svg>
-            <figcaption>Abb. 1: Der Unterschied $\Delta G = G_\text{Wasser} - G_\text{Eis}$ der freien Enthalpie
-              fällt linear mit der Temperatur. Bei $273\,\mathrm{K}$
-              ist er null, darüber ist Wasser stabiler, darunter Eis.</figcaption>
-          </figure>
-
-          <p>Der Wechsel von der Energie zu den anderen Potentialen ist keine
-            Willkür. Man wählt das Potential, bei dem genau die Größen
-            als Variable vorkommen, die man im Experiment kontrolliert. Der
-            mathematische Trick dahinter heißt <em>Legendre-Transformation</em>.
-            Und weil die Potentiale aus derselben Quelle stammen,
-            hängen ihre Ableitungen zusammen. Daraus entstehen die
-            <em>Maxwell-Relationen</em>: Sie verbinden Größen, die schwer
-            zu messen sind (etwa wie sich die Entropie mit dem Volumen ändert), mit solchen,
-            die leicht zu messen sind (wie sich der Druck mit der
-            Temperatur ändert).</p>
-
-          <div class="formel-blick">
-            <span class="titel">Als Formel</span>
-            <div class="formel-zeile">
-              $$ \left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial p}{\partial T}\right)_V $$
-              <p><strong>Eine Maxwell-Relation.</strong> Wie stark die Entropie mit dem Volumen wächst (bei fester
-                Temperatur), ist genauso groß wie die Zunahme des Drucks mit der Temperatur (bei festem Volumen).</p>
-            </div>
-          </div>
-
           <div class="alltag">
             <span class="titel">Aus dem Alltag</span>
             <p>Dass Eis in einem Getränk schmilzt und dabei das Getränk kühlt,
@@ -150,6 +170,29 @@
               Wärme aus dem Getränk. Eine chemische Reaktion läuft bei gleichbleibender
               Temperatur und gleichem Druck genauso nur in die Richtung ab,
               in der die freie Enthalpie sinkt.</p>
+          </div>
+
+          <h2>Wie misst man Unordnung ohne Messgerät?</h2>
+
+          <p>Man wählt das Potential, bei dem genau die Größen als Variable
+            vorkommen, die man im Experiment kontrolliert. Der mathematische
+            Trick, mit dem man vom einen zum anderen wechselt, heißt
+            <em>Legendre-Transformation</em>.</p>
+
+          <p>Weil die Potentiale aus derselben Quelle stammen, hängen ihre
+            Ableitungen zusammen. Daraus entstehen die
+            <em>Maxwell-Relationen</em>: Sie verbinden Größen, die schwer zu
+            messen sind (etwa wie sich die Entropie mit dem Volumen ändert),
+            mit solchen, die leicht zu messen sind (wie sich der Druck mit
+            der Temperatur ändert).</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ \left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial p}{\partial T}\right)_V $$
+              <p><strong>Eine Maxwell-Relation.</strong> Wie stark die Entropie mit dem Volumen wächst (bei fester
+                Temperatur), ist genauso groß wie die Zunahme des Drucks mit der Temperatur (bei festem Volumen).</p>
+            </div>
           </div>
 
           <div class="merkkasten">
@@ -163,19 +206,32 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Wasser hat mehr Unordnung als Eis. Warum schmilzt ein Eiswürfel im Gefrierfach bei $-18\,{}^\circ\mathrm{C}$ trotzdem nicht?</summary>
-              <p>Weil die Unordnung nur mit dem Gewicht der Temperatur zählt. Unter $0\,{}^\circ\mathrm{C}$ ist der Gewinn an Unordnung weniger wert als die Energie, die das Schmelzen kostet, die freie Enthalpie des Wassers liegt dann über der des Eises. Erst über $0\,{}^\circ\mathrm{C}$ dreht sich das um (Abb. 1).</p>
-            </details>
-            <details class="frage">
-              <summary>Beim Gefrieren gibt Wasser Wärme ab. Läuft ein Vorgang, bei dem Wärme frei wird, immer von selbst ab?</summary>
-              <p>Nein. Bei festem Druck und fester Temperatur entscheidet die freie Enthalpie, also Energie und Unordnung zusammen. Gefrieren setzt zwar Wärme frei, senkt aber die Unordnung, und über $0\,{}^\circ\mathrm{C}$ wiegt dieser Verlust schwerer. Deshalb gefriert Wasser im warmen Zimmer nicht, und umgekehrt schmilzt Eis dort von selbst, obwohl es dabei Wärme aufnimmt.</p>
-            </details>
-            <details class="frage">
-              <summary>Du möchtest wissen, wie stark die Entropie eines Gases zunimmt, wenn es sich bei gleichbleibender Temperatur ausdehnt. Ein Messgerät für Entropie gibt es nicht. Kommst du mit einem Druckmesser und einem Thermometer weiter?</summary>
-              <p>Ja. Nach der Maxwell-Relation ist die Entropiezunahme je Volumenzuwachs genauso groß wie der Druckanstieg je Kelvin bei festem Volumen. Du schließt das Gas also in einen starren Behälter, erwärmst es ein wenig und misst, wie stark der Druck steigt. Damit hast du die schwer messbare Größe aus zwei leicht messbaren bestimmt.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Wasser hat mehr Unordnung als Eis. Warum schmilzt ein Eiswürfel im Gefrierfach bei $-18\,{}^\circ\mathrm{C}$ trotzdem nicht?</p>
+              <div class="wahl">
+                <button>Wasser hat bei Kälte weniger Unordnung als Eis</button>
+                <button>Es bräuchte nur viel mehr Zeit</button>
+                <button data-richtig>Die Unordnung zählt bei Kälte zu wenig</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die Unordnung zählt nur mit dem Gewicht der Temperatur. Unter $0\,{}^\circ\mathrm{C}$ ist der Gewinn an Unordnung weniger wert als die Energie, die das Schmelzen kostet, die freie Enthalpie des Wassers liegt dann über der des Eises. Erst über $0\,{}^\circ\mathrm{C}$ dreht sich das um (Abb. 1).</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Beim Gefrieren gibt Wasser Wärme ab. Läuft ein Vorgang, bei dem Wärme frei wird, immer von selbst ab?</p>
+              <div class="wahl">
+                <button>Ja</button>
+                <button data-richtig>Nein</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Bei festem Druck und fester Temperatur entscheidet die freie Enthalpie, also Energie und Unordnung zusammen. Gefrieren setzt zwar Wärme frei, senkt aber die Unordnung, und über $0\,{}^\circ\mathrm{C}$ wiegt dieser Verlust schwerer. Deshalb gefriert Wasser im warmen Zimmer nicht, und umgekehrt schmilzt Eis dort von selbst, obwohl es dabei Wärme aufnimmt.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Du möchtest wissen, wie stark die Entropie eines Gases zunimmt, wenn es sich bei gleichbleibender Temperatur ausdehnt. Ein Messgerät für Entropie gibt es nicht. Kommst du mit einem Druckmesser und einem Thermometer weiter?</p>
+              <div class="wahl">
+                <button data-richtig>Ja</button>
+                <button>Nein</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Nach der Maxwell-Relation ist die Entropiezunahme je Volumenzuwachs genauso groß wie der Druckanstieg je Kelvin bei festem Volumen. Du schließt das Gas also in einen starren Behälter, erwärmst es ein wenig und misst, wie stark der Druck steigt. Damit hast du die schwer messbare Größe aus zwei leicht messbaren bestimmt.</p>
+            </div>
           </div>
         </section>
 
@@ -237,7 +293,7 @@
 
           <h2>Die vier Potentiale</h2>
 
-          <p>Wendet man diese Transformation auf $U(S,V)$ an, erhält man je
+          <p data-symbole='{"U": "innere Energie; mit Stern: U* = TS − U ist ihre Legendre-Transformierte"}'>Wendet man diese Transformation auf $U(S,V)$ an, erhält man je
             nach Wahl der neuen Variablen vier Potentiale. In der Thermodynamik
             nimmt man dabei das Negative der Transformierten: Ersetzt man $S$
             durch $T$, ist $U^* = TS - U$, und man definiert $F = U - TS = -U^*$.</p>
@@ -259,8 +315,8 @@
           <p>Die Potentiale haben anschauliche Bedeutungen:</p>
           <ul>
             <li><strong>Enthalpie:</strong> Bei konstantem Druck ist
-              $\mathrm{d}H = \delta Q$. Die Enthalpie ist die Wärme bei konstantem
-              Druck.</li>
+              $\mathrm{d}H = \delta Q$. Die Änderung der Enthalpie ist
+              also die bei konstantem Druck zugeführte Wärme.</li>
             <li><strong>Freie Energie:</strong> Bei konstanter Temperatur ist
               $\mathrm{d}F = \delta W$ (reversibel). Die vom System maximal
               abgebbare Arbeit ist deshalb $-\Delta F$.</li>
@@ -286,8 +342,7 @@
             Ableitungen vertauschbar
             (<a href="../analysis/mehrdim-ableitung.html#hoehere">Satz von
             Schwarz</a>):</p>
-          $$ \frac{\partial}{\partial V}\left(\frac{\partial U}{\partial S}\right) = \frac{\partial}{\partial S}\left(\frac{\partial U}{\partial V}\right)
-             \quad\Rightarrow\quad \left(\frac{\partial T}{\partial V}\right)_S = -\left(\frac{\partial p}{\partial S}\right)_V . $$
+          $$ \begin{gathered} \frac{\partial}{\partial V}\left(\frac{\partial U}{\partial S}\right) = \frac{\partial}{\partial S}\left(\frac{\partial U}{\partial V}\right) \\ \Rightarrow\quad \left(\frac{\partial T}{\partial V}\right)_S = -\left(\frac{\partial p}{\partial S}\right)_V . \end{gathered} $$
           <p>Dasselbe macht man mit $H$, $F$ und $G$. Es ergeben sich vier
             <em>Maxwell-Relationen</em>:</p>
           $$ \left(\frac{\partial T}{\partial V}\right)_S = -\left(\frac{\partial p}{\partial S}\right)_V, \qquad
@@ -324,9 +379,10 @@
             <a href="../analysis/implizite-funktionen.html#implizit">Satz über
             implizite Funktionen</a>.</p>
 
-          <p><strong>Strahlung.</strong> Für Strahlung ist die Energiedichte
-            $\epsilon = U/V$ mit dem Druck verknüpft: $p = \epsilon/3$. Setzt man
-            das in die Energiegleichung ein, ergibt sich
+          <p><strong>Strahlung.</strong> Für Strahlung hängt die Energiedichte
+            $\epsilon = U/V$ nur von der Temperatur ab, und der Druck ist
+            $p = \epsilon/3$. Dann ist $(\partial U/\partial V)_T = \epsilon$, und
+            die Energiegleichung wird zu
             $\epsilon = T(\partial p/\partial T)_V - p$, also
             $3p = T(\partial p/\partial T)_V - p$ und damit
             $T(\partial p/\partial T)_V = 4p$. Trennung der Variablen liefert
@@ -358,10 +414,10 @@
               $$ T_\mathrm{m} = \frac{\Delta H}{\Delta S} = \frac{6010\,\mathrm{J/mol}}{22{,}0\,\mathrm{J/(mol\,K)}} = 273\,\mathrm{K} $$</p>
 
             <p><strong>2. Bei $-10\,{}^\circ\mathrm{C}$.</strong>
-              $$ \Delta G = \Delta H - T\Delta S = 6010 - 263{,}15 \cdot 22{,}0\,\mathrm{J/mol} = +221\,\mathrm{J/mol} $$</p>
+              $$ \begin{aligned} \Delta G &= \Delta H - T\Delta S \\ &= 6010 - 263{,}15 \cdot 22{,}0\,\mathrm{J/mol} \\ &= +221\,\mathrm{J/mol} \end{aligned} $$</p>
 
             <p><strong>3. Bei $+10\,{}^\circ\mathrm{C}$.</strong>
-              $$ \Delta G = 6010 - 283{,}15 \cdot 22{,}0\,\mathrm{J/mol} = -219\,\mathrm{J/mol} $$
+              $$ \begin{aligned} \Delta G &= 6010 - 283{,}15 \cdot 22{,}0\,\mathrm{J/mol} \\ &= -219\,\mathrm{J/mol} \end{aligned} $$
               Einheitencheck: $\mathrm{J/mol} - \mathrm{K \cdot J/(mol\,K)} = \mathrm{J/mol}$ ✓</p>
 
             <p><strong>Ergebnis und Plausibilität:</strong> Bei $-10\,{}^\circ\mathrm{C}$ ist
@@ -385,8 +441,7 @@
               $(\partial S/\partial V)_T = (\partial p/\partial T)_V = R/(V_\mathrm{m} - b)$.</p>
 
             <p><strong>2. Integrieren.</strong>
-              $$ \Delta S = R\int_{V_1}^{V_2}\frac{\mathrm{d}V}{V - b} = R\ln\frac{V_2 - b}{V_1 - b}
-                 = 8{,}3145\,\mathrm{\tfrac{J}{mol\,K}} \cdot \ln\frac{2{,}0 \cdot 10^{-3} - 4{,}285 \cdot 10^{-5}}{1{,}0 \cdot 10^{-3} - 4{,}285 \cdot 10^{-5}} = 5{,}95\,\mathrm{\tfrac{J}{mol\,K}} $$
+              $$ \begin{aligned} \Delta S &= R\int_{V_1}^{V_2}\frac{\mathrm{d}V}{V - b} = R\ln\frac{V_2 - b}{V_1 - b} \\ &= 8{,}3145\,\mathrm{\tfrac{J}{mol\,K}} \cdot \ln\frac{2{,}0 \cdot 10^{-3} - 4{,}285 \cdot 10^{-5}}{1{,}0 \cdot 10^{-3} - 4{,}285 \cdot 10^{-5}} \\ &= 5{,}95\,\mathrm{\tfrac{J}{mol\,K}} \end{aligned} $$
               Einheitencheck: $\mathrm{J/(mol\,K)}$ ✓</p>
 
             <p><strong>3. Ideales Gas.</strong>
@@ -408,7 +463,7 @@
 
             <p><strong>1. Energieänderung.</strong> Aus
               $(\partial U/\partial V)_T = a/V_\mathrm{m}^2$:
-              $$ \Delta U = n\,a\left(\frac{1}{V_{\mathrm{m}1}} - \frac{1}{V_{\mathrm{m}2}}\right) = 1\,\mathrm{mol} \cdot 0{,}3657\,\mathrm{\tfrac{Pa\,m^6}{mol^2}} \cdot \left(1000 - 500\right)\mathrm{\tfrac{mol}{m^3}} = 183\,\mathrm{J} $$
+              $$ \begin{aligned} \Delta U &= n\,a\left(\frac{1}{V_{\mathrm{m}1}} - \frac{1}{V_{\mathrm{m}2}}\right) \\ &= 1\,\mathrm{mol} \cdot 0{,}3657\,\mathrm{\tfrac{Pa\,m^6}{mol^2}} \cdot \left(1000 - 500\right)\mathrm{\tfrac{mol}{m^3}} \\ &= 183\,\mathrm{J} \end{aligned} $$
               Einheitencheck: $\mathrm{Pa\,m^6/mol^2 \cdot mol/m^3 \cdot mol} = \mathrm{Pa\,m^3} = \mathrm{J}$ ✓</p>
 
             <p><strong>2. Wärme.</strong> Reversibel isotherm gilt $Q = T\,\Delta S$:
@@ -484,6 +539,9 @@
               $(\partial S/\partial p)_T = -(\partial V/\partial T)_p$ her. Berechne damit die Entropieänderung
               von $1{,}0\,\mathrm{mol}$ idealem Gas bei isothermer Kompression von
               $1{,}0\,\mathrm{bar}$ auf $5{,}0\,\mathrm{bar}$.</p>
+            <div class="ergebnis-check">
+              <label>Entropieänderung <span class="eingabe"><input data-wert="-13.382" data-einheit="J/K"> <span class="einheit">J/K</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Lies aus dem Differential ab, welche ersten Ableitungen von $G$ die Größen $S$ und $V$ sind, und nutze, dass die gemischten zweiten Ableitungen nicht von der Reihenfolge abhängen. Für die Zahl brauchst du $(\partial V/\partial T)_p$ aus der Gasgleichung und integrierst dann bei fester Temperatur über $p$.</p>
@@ -498,7 +556,7 @@
                 Für das ideale Gas ist $V = nRT/p$ und damit
                 $(\partial V/\partial T)_p = nR/p$, also
                 $(\partial S/\partial p)_T = -nR/p$. Integriert:
-                $$ \Delta S = -nR\ln\frac{p_2}{p_1} = -1{,}0 \cdot 8{,}3145 \cdot \ln 5\,\mathrm{J/K} = -13{,}4\,\mathrm{J/K} . $$
+                $$ \begin{aligned} \Delta S &= -nR\ln\frac{p_2}{p_1} = -1{,}0 \cdot 8{,}3145 \cdot \ln 5\,\mathrm{J/K} \\ &= -13{,}4\,\mathrm{J/K} . \end{aligned} $$
                 Die Entropie sinkt bei der Kompression, wie es dem kleineren Volumen
                 entspricht: Das ist gleich $nR\ln(V_2/V_1) = -nR\ln 5$, denn $V_1/V_2 = 5$.</p>
             </details>
@@ -513,6 +571,11 @@
               $\Delta S = 109\,\mathrm{J/(mol\,K)}$. Bestimme die Siedetemperatur
               und das Vorzeichen von $\Delta G$ bei $90\,{}^\circ\mathrm{C}$ und bei
               $110\,{}^\circ\mathrm{C}$.</p>
+            <div class="ergebnis-check">
+              <label>Siedetemperatur <span class="eingabe"><input data-wert="373.03" data-einheit="K"> <span class="einheit">K</span></span></label>
+              <label>$\Delta G$ bei 90 °C <span class="eingabe"><input data-wert="1076.7" data-einheit="J/mol" data-toleranz="0.03"> <span class="einheit">J/mol</span></span></label>
+              <label>$\Delta G$ bei 110 °C <span class="eingabe"><input data-wert="-1103.3" data-einheit="J/mol" data-toleranz="0.03"> <span class="einheit">J/mol</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Bei der Siedetemperatur sind Wasser und Dampf gleich stabil, dort ist $\Delta G = 0$. Nimm an, dass sich $\Delta H$ und $\Delta S$ im betrachteten Bereich kaum ändern, rechne die Temperaturen in Kelvin um und achte darauf, $\Delta H$ in $\mathrm{J/mol}$ einzusetzen.</p>
@@ -573,6 +636,10 @@
               $\epsilon = a_\mathrm{S}\,T^4$, $a_\mathrm{S} = 4\sigma/c = 7{,}57 \cdot 10^{-16}\,\mathrm{J/(m^3\,K^4)}$,
               den Strahlungsdruck bei $300\,\mathrm{K}$ und im Sonnenkern bei
               $1{,}5 \cdot 10^7\,\mathrm{K}$.</p>
+            <div class="ergebnis-check">
+              <label>Druck bei 300 K <span class="eingabe"><input data-wert="2.0439" data-einheit="· 10⁻⁶ Pa" data-toleranz="0.03"> <span class="einheit">· 10⁻⁶ Pa</span></span></label>
+              <label>Druck im Sonnenkern <span class="eingabe"><input data-wert="1.2774" data-einheit="· 10¹³ Pa" data-toleranz="0.03"> <span class="einheit">· 10¹³ Pa</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Nimm das Ergebnis aus Aufgabe 5a. Überlege, was $(\partial U/\partial V)_T$ ist, wenn $U = \epsilon V$ gilt und $\epsilon$ nur von $T$ abhängt; mit $p = \epsilon/3$ entsteht dann eine Differentialgleichung für $p(T)$, die du durch Trennen der Variablen löst.</p>
@@ -585,8 +652,8 @@
                 $3p = T(\partial p/\partial T)_V - p$ bzw.
                 $\mathrm{d}p/p = 4\,\mathrm{d}T/T$ und $p = \text{const} \cdot T^4$.</p>
               <p>Strahlungsdruck $p = \epsilon/3 = a_\mathrm{S}T^4/3$:
-                $$ T = 300\,\mathrm{K}: \quad p = \frac{7{,}57 \cdot 10^{-16} \cdot (300)^4}{3}\,\mathrm{Pa} = 2{,}0 \cdot 10^{-6}\,\mathrm{Pa} $$
-                $$ T = 1{,}5 \cdot 10^7\,\mathrm{K}: \quad p = \frac{7{,}57 \cdot 10^{-16} \cdot (1{,}5 \cdot 10^7)^4}{3}\,\mathrm{Pa} = 1{,}3 \cdot 10^{13}\,\mathrm{Pa} . $$
+                $$ \begin{gathered} T = 300\,\mathrm{K}: \\ p = \frac{7{,}57 \cdot 10^{-16} \cdot (300)^4}{3}\,\mathrm{Pa} = 2{,}0 \cdot 10^{-6}\,\mathrm{Pa} \end{gathered} $$
+                $$ \begin{gathered} T = 1{,}5 \cdot 10^7\,\mathrm{K}: \\ \begin{aligned} p &= \frac{7{,}57 \cdot 10^{-16} \cdot (1{,}5 \cdot 10^7)^4}{3}\,\mathrm{Pa} \\ &= 1{,}3 \cdot 10^{13}\,\mathrm{Pa} . \end{aligned} \end{gathered} $$
                 Bei Zimmertemperatur ist der Strahlungsdruck winzig. Im Sonnenkern
                 beträgt er $1{,}3 \cdot 10^{13}\,\mathrm{Pa}$, rund $10^8$ bar, und
                 ist dort doch klein gegen den Gasdruck (größenordnungsmäßig

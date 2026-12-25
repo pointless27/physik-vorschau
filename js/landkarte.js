@@ -3,21 +3,32 @@
    =========================================================================
    Drei Zoomstufen im Stil eines Liniennetzplans:
 
-   1. Liniennetz: die Fachgebiete als Stationen EINER Linie. Die Linie ist
-      der längste Weg im Gebiets-Graphen (Gebiet A → B, wenn ein Thema aus
-      B ein Thema aus A braucht), sie schlängelt sich über mehrere Zeilen.
-      Gebiete abseits der Linie stehen als „Abzweige“ darunter.
-      Ring um jede Station = Anteil der abgehakten Themen.
+   1. Liniennetz: die Fachgebiete als Stationen. Zwei Linien (LINIEN
+      unten): Physik (Zweige methoden + physik) und Mathematik. Eine
+      Linie ist der längste Weg im Gebiets-Graphen ihrer Zweige (Gebiet
+      A → B, wenn ein Thema aus B ein Thema aus A braucht) und schlängelt
+      sich über mehrere Zeilen. Gebiete der Zweige abseits der Linie
+      hängen an einem dünnen Gleis („zweigt ab bei“). Darunter „Zum
+      Staunen“: Gebiete mit Seiten ohne Reiter (Astrophysik, Alltag), die
+      man ohne Vorwissen lesen kann. Ring um jede Station = Anteil der
+      abgehakten Themen.
    2. Linienverlauf: das gewählte Gebiet als senkrechte Linie mit allen
       Themen (topologisch sortiert, sonst in daten.js-Reihenfolge),
-      Kapitel als Zonen. Bögen links = Voraussetzungen innerhalb des
-      Gebiets, Chips „Umstieg“ = Voraussetzungen aus anderen Gebieten.
+      Kapitel als Zonen. Jede Zeile nur Name, Link „Seite lesen“ und
+      Häkchen. Erst am gewählten Thema erscheinen die Bögen links
+      (Voraussetzungen innerhalb des Gebiets) und die gestrichelten
+      Kästchen (Voraussetzungen aus anderen Gebieten); so seit 2026-12-23,
+      vorher war beides immer zu sehen und die Karte dadurch unruhig.
    3. Route (rechts, klebt): Weg zum gewählten Thema, nach Gebieten
-      gruppiert. Ohne Auswahl: Fortschritt und „Als Nächstes möglich“.
+      gruppiert, mit nächstem Schritt. Ohne Auswahl: Fortschritt und
+      „Als Nächstes möglich“. Seiten ohne Vorwissen (th.frei) bekommen
+      keinen Pflichtweg, sondern „Die Physik dahinter“ (nur die direkt
+      genannten Themen, siehe vorVon).
 
    Daten: Feld "braucht" der Online-Themen in js/daten.js, neue Themen
    erscheinen von selbst. Häkchen „kann ich“ in localStorage "karte-kann"
-   (Objekt id → 1). Adresse #<themen-id> wählt ein Thema, #<gebiet-id>
+   (Objekt id → 1); sind alle Aufgaben eines Themas gelöst ("geloest",
+   js/aufgaben-daten.js), gilt es ebenfalls als abgehakt. Adresse #<themen-id> wählt ein Thema, #<gebiet-id>
    öffnet ein Gebiet. Aussehen: css/teile/werkzeuge.css (Landkarte).
    ========================================================================= */
 (function () {
@@ -25,6 +36,18 @@
 
   var SCHLUESSEL = "karte-kann";
   var SVG_NS = "http://www.w3.org/2000/svg";
+
+  /* Die Linien des Netzes: Zweige aus js/daten.js, die zusammen eine Linie
+     bilden. Gebiete aller anderen Zweige (Seiten ohne Reiter, also ohne
+     Vorwissen lesbar) stehen darunter als eigene Gruppe. */
+  var LINIEN = [
+    { id: "physik", titel: "Physik-Linie", zweige: ["methoden", "physik"],
+      hinweis: "Jede Station baut auf den Stationen davor auf." },
+    { id: "mathematik", titel: "Mathematik-Linie", zweige: ["mathematik"],
+      hinweis: "Die Mathematik für sich, mit Beweisen." }
+  ];
+  var STAUNEN = { titel: "Zum Staunen",
+    hinweis: "Ohne Vorwissen lesbar." };
 
   function kurz(titel) { return titel.split(":")[0]; }
   /* kurzer Gebietsname für enge Stellen: „Thermodynamik & Statistische
@@ -57,17 +80,19 @@
   function sammle() {
     var zweigNr = {};
     SITE.zweige.forEach(function (z, i) { zweigNr[z.id] = i; });
+    var zweigFrei = {};
+    SITE.zweige.forEach(function (z) { zweigFrei[z.id] = !(z.reiter && z.reiter.length); });
     var gebiete = SITE.fachgebiete.map(function (g, i) { return { g: g, i: i }; })
       .sort(function (a, b) { return (zweigNr[a.g.zweig] - zweigNr[b.g.zweig]) || (a.i - b.i); })
       .map(function (x) { return x.g; });
 
     var themen = [], nachId = {}, gliste = [], gNachId = {};
     gebiete.forEach(function (g) {
-      var G = { g: g, id: g.id, themen: [], vor: {}, nach: {} };
+      var G = { g: g, id: g.id, themen: [], vor: {}, nach: {}, frei: !!zweigFrei[g.zweig] };
       g.kapitel.forEach(function (k) {
         k.themen.forEach(function (t) {
           if (t.status !== "online") return;
-          var th = { t: t, id: t.id, G: G, kapitel: k.name, nr: themen.length, braucht: [], danach: [] };
+          var th = { t: t, id: t.id, G: G, kapitel: k.name, nr: themen.length, braucht: [], danach: [], frei: G.frei };
           themen.push(th);
           nachId[t.id] = th;
           G.themen.push(th);
@@ -119,53 +144,76 @@
       G.themen = ord;
     });
 
-    /* Stufe der Gebiete und Hauptlinie (längster Weg) */
-    function stufe(G, weg) {
-      if (G.stufe !== undefined) return G.stufe;
-      if (weg[G.id]) return 0;
-      weg[G.id] = true;
-      var s = 0;
-      Object.keys(G.vor).forEach(function (id) { s = Math.max(s, stufe(gNachId[id], weg) + 1); });
-      weg[G.id] = false;
-      G.stufe = s;
-      return s;
-    }
-    gliste.forEach(function (G) { stufe(G, {}); });
-
-    var ende = null;
-    gliste.forEach(function (G) {
-      var verbunden = Object.keys(G.vor).length || Object.keys(G.nach).length;
-      if (!verbunden) return;
-      if (!ende || G.stufe > ende.stufe) ende = G;
-    });
-    var haupt = [];
-    var x = ende;
-    while (x) {
-      haupt.unshift(x);
-      var best = null;
-      Object.keys(x.vor).forEach(function (id) {
-        var V = gNachId[id];
-        if (V.stufe !== x.stufe - 1) return;
-        if (!best || x.vor[id] > x.vor[best.id]) best = V;
+    /* Linien: je Gruppe von Zweigen der längste Weg im Gebiets-Graphen
+       dieser Gruppe. Gebiete der Gruppe abseits der Linie sind „neben“
+       (zweigen bei G.eltern ab). Alles Übrige steht unter „Zum Staunen“. */
+    var linien = [], inLinie = {};
+    LINIEN.forEach(function (vorgabe, li) {
+      var L = { id: vorgabe.id, titel: vorgabe.titel, hinweis: vorgabe.hinweis, nr: li, haupt: [], neben: [] };
+      var mitglieder = gliste.filter(function (G) { return vorgabe.zweige.indexOf(G.g.zweig) >= 0; });
+      if (!mitglieder.length) return;
+      var dabei = {};
+      mitglieder.forEach(function (G) { dabei[G.id] = true; inLinie[G.id] = true; G.linie = L; });
+      function vorIn(G) { return Object.keys(G.vor).filter(function (id) { return dabei[id]; }); }
+      function stufe(G, weg) {
+        if (G.stufe !== undefined) return G.stufe;
+        if (weg[G.id]) return 0;
+        weg[G.id] = true;
+        var s = 0;
+        vorIn(G).forEach(function (id) { s = Math.max(s, stufe(gNachId[id], weg) + 1); });
+        weg[G.id] = false;
+        G.stufe = s;
+        return s;
+      }
+      var ende = mitglieder[0];
+      mitglieder.forEach(function (G) { if (stufe(G, {}) > ende.stufe) ende = G; });
+      var x = ende;
+      while (x) {
+        L.haupt.unshift(x);
+        var best = null;
+        vorIn(x).forEach(function (id) {
+          var V = gNachId[id];
+          if (V.stufe !== x.stufe - 1) return;
+          if (!best || x.vor[id] > x.vor[best.id]) best = V;
+        });
+        x = best;
+      }
+      var aufLinie = {};
+      L.haupt.forEach(function (G, i) { aufLinie[G.id] = true; G.linienNr = i; });
+      mitglieder.forEach(function (G) {
+        if (aufLinie[G.id]) return;
+        var eltern = null;
+        vorIn(G).forEach(function (id) {
+          var V = gNachId[id];
+          if (!aufLinie[id]) return;
+          if (!eltern || G.vor[id] > G.vor[eltern.id] ||
+              (G.vor[id] === G.vor[eltern.id] && V.linienNr > eltern.linienNr)) eltern = V;
+        });
+        G.eltern = eltern;
+        L.neben.push(G);
       });
-      x = best;
-    }
-    if (!haupt.length) haupt = gliste.slice(0, 1);
-    var inHaupt = {};
-    haupt.forEach(function (G, i) { inHaupt[G.id] = true; G.linienNr = i; });
-    var abzweige = gliste.filter(function (G) { return !inHaupt[G.id]; });
-    abzweige.forEach(function (G) {
-      var eltern = null;
-      Object.keys(G.vor).forEach(function (id) {
-        var V = gNachId[id];
-        if (!inHaupt[V.id]) return;
-        if (!eltern || G.vor[id] > G.vor[eltern.id] ||
-            (G.vor[id] === G.vor[eltern.id] && V.linienNr > eltern.linienNr)) eltern = V;
-      });
-      G.eltern = eltern;
+      linien.push(L);
     });
+    var staunen = gliste.filter(function (G) { return !inLinie[G.id]; });
 
-    return { themen: themen, nachId: nachId, gebiete: gliste, gNachId: gNachId, haupt: haupt, abzweige: abzweige };
+    return { themen: themen, nachId: nachId, gebiete: gliste, gNachId: gNachId, linien: linien, staunen: staunen };
+  }
+
+  /* Voraussetzungen eines Themas. Reiter-Seiten: alle Vorgänger. Seiten
+     ohne Vorwissen (frei): nur die anderen freien Seiten davor und die
+     Physik, auf die sie direkt verweisen (nicht deren ganze Vorgeschichte). */
+  function vorVon(th) {
+    if (!th.frei) return huelle(th, "braucht");
+    var menge = {}, liste = [];
+    (function geh(x) {
+      x.braucht.forEach(function (y) {
+        if (menge[y.id]) return;
+        menge[y.id] = true;
+        liste.push(y);
+        if (y.frei) geh(y);
+      });
+    })(th);
+    return { menge: menge, liste: liste };
   }
 
   /* alle Vorgänger bzw. Nachfolger (transitiv) */
@@ -189,17 +237,32 @@
     var S = window.Seite, el = S.el;
     var d = sammle();
     var kann = ladeKann();
+    /* wie in js/uebersichten.js: sind alle Aufgaben eines Themas gelöst
+       (localStorage "geloest"), gilt es auch ohne Häkchen als geschafft */
+    var geloest = {};
+    d.themen.forEach(function (th) {
+      var gesamt = (window.AUFGABEN || {})[th.id] || 0;
+      var fertig = 0;
+      try { fertig = ((JSON.parse(localStorage.getItem("geloest")) || {})[th.id] || []).length; } catch (e) {}
+      if (gesamt > 0 && fertig >= gesamt) geloest[th.id] = true;
+    });
+    function istKann(th) { return !!(kann[th.id] || geloest[th.id]); }
     var gebiet = null;       /* Gebiet im Linienverlauf */
     var ziel = null;         /* gewähltes Thema (Route) */
     var vor = null, nach = null;
     var gestartet = false;   /* erst danach die Adresse anpassen */
+    var einstieg = null;     /* Gebiet, das beim ersten Besuch offen ist */
+    SITE.zweige.forEach(function (z) {
+      if (!einstieg && z.einstieg && d.gNachId[z.einstieg.ziel]) einstieg = d.gNachId[z.einstieg.ziel];
+    });
 
     function gebietsOrdnung(G) {
-      return G.linienNr !== undefined ? G.linienNr : 100 + G.nr;
+      if (!G.linie) return 1000 + G.nr;
+      return G.linie.nr * 100 + (G.linienNr !== undefined ? G.linienNr : 50 + G.nr);
     }
     function zaehleKann(liste) {
       var n = 0;
-      liste.forEach(function (th) { if (kann[th.id]) n++; });
+      liste.forEach(function (th) { if (istKann(th)) n++; });
       return n;
     }
 
@@ -258,99 +321,172 @@
     /* ===== 1. Liniennetz ===== */
     var tafel = el("section", "netz-tafel");
     tafel.setAttribute("aria-label", "Liniennetz der Fachgebiete");
-    var tafelKopf = el("div", "netz-kopf");
-    tafelKopf.append(el("p", "netz-titel", "Liniennetz"),
-      el("p", "netz-hinweis", "Jede Station ist ein Fachgebiet. Die Linie führt von den Grundlagen bis in die moderne Physik."));
     var netz = el("div", "netz");
     var netzSvg = svgEl("svg", { "class": "netz-svg", "aria-hidden": "true" });
     netz.append(netzSvg);
-    tafel.append(tafelKopf, netz);
+    tafel.append(netz);
 
-    d.gebiete.forEach(function (G) {
-      var b = el("button", "station");
-      b.type = "button";
-      b.setAttribute("data-zweig", G.g.zweig);
-      var punkt = el("span", "station-punkt");
-      punkt.append(S.iconElement(G.id));
-      var zahl = el("span", "station-zahl");
-      zahl.setAttribute("aria-hidden", "true");
-      punkt.append(zahl);
-      var text = el("span", "station-text");
-      text.append(el("span", "station-name", G.g.name),
-        el("span", "station-info", G.themen.length + (G.themen.length === 1 ? " Thema" : " Themen")));
-      if (G.eltern) text.append(el("span", "station-ab", "zweigt ab bei " + kurzName(G.eltern)));
-      b.append(punkt, text);
-      b.addEventListener("click", function () { zeigeGebiet(G, true); });
-      G.station = b;
-      G.stationZahl = zahl;
-      G.ring = svgEl("circle", { "class": "station-ring", r: 27 });
-      G.ringGrund = svgEl("circle", { "class": "station-ring-grund", r: 27 });
-      netz.append(b);
+    /* Blöcke: je Linie einer, zum Schluss „Zum Staunen“ */
+    var bloecke = d.linien.map(function (L) {
+      return { titel: L.titel, hinweis: L.hinweis, haupt: L.haupt, neben: L.neben };
     });
-    var linie = svgEl("path", { "class": "netz-linie" });
-    var linieGrund = svgEl("path", { "class": "netz-linie-grund" });
-    var abTrenn = svgEl("path", { "class": "netz-trenn" });
-    netzSvg.append(linieGrund, linie, abTrenn);
-    d.gebiete.forEach(function (G) { netzSvg.append(G.ringGrund, G.ring); });
-    var abTitel = el("p", "netz-ab-titel", "Abzweige");
-    netz.append(abTitel);
+    if (d.staunen.length) bloecke.push({ titel: STAUNEN.titel, hinweis: STAUNEN.hinweis, haupt: [], neben: d.staunen });
+    var trenn = svgEl("path", { "class": "netz-trenn" });
+    netzSvg.append(trenn);
+    bloecke.forEach(function (B) {
+      B.kopf = el("div", "netz-kopf");
+      B.kopf.append(el("p", "netz-titel", B.titel), el("p", "netz-hinweis", B.hinweis));
+      netz.append(B.kopf);
+      B.linieGrund = svgEl("path", { "class": "netz-linie-grund" });
+      B.linie = svgEl("path", { "class": "netz-linie" });
+      B.gleise = svgEl("path", { "class": "netz-gleis" });
+      netzSvg.append(B.gleise, B.linieGrund, B.linie);
+      B.haupt.concat(B.neben).forEach(function (G) {
+        var b = el("button", "station");
+        b.type = "button";
+        b.setAttribute("data-zweig", G.g.zweig);
+        var punkt = el("span", "station-punkt");
+        punkt.append(S.iconElement(G.id));
+        var zahl = el("span", "station-zahl");
+        zahl.setAttribute("aria-hidden", "true");
+        punkt.append(zahl);
+        var text = el("span", "station-text");
+        text.append(el("span", "station-name", G.g.name),
+          el("span", "station-info", G.themen.length + (G.themen.length === 1 ? " Thema" : " Themen")));
+        if (G.eltern) text.append(el("span", "station-ab", "zweigt ab bei " + kurzName(G.eltern)));
+        b.append(punkt, text);
+        b.addEventListener("click", function () { zeigeGebiet(G, true); });
+        G.station = b;
+        G.stationZahl = zahl;
+        netz.append(b);
+      });
+    });
+    d.gebiete.forEach(function (G) {
+      G.ringGrund = svgEl("circle", { "class": "station-ring-grund", r: 27 });
+      G.ring = svgEl("circle", { "class": "station-ring", r: 27 });
+      netzSvg.append(G.ringGrund, G.ring);
+    });
+
+    /* Unterkante einer Station, gemessen ab der Mitte ihres Punkts */
+    function unterkante(G) { return G.station.offsetHeight - 22; }
 
     function legeNetz() {
       var W = netz.clientWidth;
-      var N = d.haupt.length;
       var senkrecht = W < 620;
       netz.classList.toggle("senkrecht", senkrecht);
-      var pos = [], dpfad = "", hoehe;
-      if (senkrecht) {
-        var dy = 74, x0 = 30, y0 = 34;
-        d.haupt.forEach(function (G, i) { pos.push({ x: x0, y: y0 + i * dy }); });
-        dpfad = "M" + x0 + " " + y0 + "V" + (y0 + (N - 1) * dy);
-        var yAb = y0 + (N - 1) * dy + 70;
-        abTitel.style.left = "0px";
-        abTitel.style.top = yAb + "px";
-        d.abzweige.forEach(function (G, i) { G.xy = { x: x0, y: yAb + 50 + i * dy }; });
-        hoehe = d.abzweige.length ? yAb + 50 + (d.abzweige.length - 1) * dy + 40 : y0 + (N - 1) * dy + 44;
-        abTrenn.setAttribute("d", d.abzweige.length ? "M0 " + (yAb - 14) + "H" + W : "");
-      } else {
-        var r = 80, pad = r + 14, innen = W - 2 * pad;
-        var proZeile = Math.max(2, Math.floor(innen / 124) + 1);
-        var zeilen = Math.ceil(N / proZeile);
-        proZeile = Math.ceil(N / zeilen);
-        var dx = proZeile > 1 ? innen / (proZeile - 1) : 0;
-        var top = 36, zh = 2 * r;
-        d.haupt.forEach(function (G, i) {
-          var z = Math.floor(i / proZeile), s = i % proZeile;
-          if (z % 2) s = proZeile - 1 - s;
-          pos.push({ x: pad + s * dx, y: top + z * zh, z: z });
-        });
-        pos.forEach(function (p, i) {
-          if (i === 0) { dpfad = "M" + p.x + " " + p.y; return; }
-          var q = pos[i - 1];
-          if (p.z !== q.z) {
-            /* Kehre: Halbkreis außen an der Seite */
-            dpfad += "A" + r + " " + r + " 0 0 " + (q.z % 2 ? 0 : 1) + " " + q.x + " " + (q.y + zh);
-            if (p.x !== q.x) dpfad += "L" + p.x + " " + p.y;
-          } else {
-            dpfad += "L" + p.x + " " + p.y;
+      var y = 0, dtrenn = "";
+      /* waagerecht: alle Blöcke im selben Raster, damit die Stationen
+         untereinander stehen */
+      var r = 80, pad = r + 14, innen = W - 2 * pad;
+      var raster = Math.max(2, Math.floor(innen / 124) + 1);
+      var laengste = 2;
+      bloecke.forEach(function (B) { laengste = Math.max(laengste, B.haupt.length); });
+      raster = Math.ceil(laengste / Math.ceil(laengste / raster));
+      var dx = innen / (raster - 1);
+      netz.style.setProperty("--station-breite", senkrecht ? "" : Math.min(176, dx - 12) + "px");
+
+      bloecke.forEach(function (B, bi) {
+        if (bi) {
+          y += 8;
+          dtrenn += "M0 " + y + "H" + W;
+          y += 16;
+        }
+        B.kopf.style.top = y + "px";
+        y += B.kopf.offsetHeight;
+        var dpfad = "", dgleis = "";
+
+        if (senkrecht) {
+          var x0 = 30;
+          B.haupt.forEach(function (G) { G.station.style.removeProperty("--station-breite"); });
+          y += 38;
+          B.haupt.forEach(function (G, i) {
+            G.xy = { x: x0, y: y };
+            dpfad += (i ? "L" : "M") + x0 + " " + y;
+            y += Math.max(74, unterkante(G) + 36);
+          });
+          if (B.haupt.length && B.neben.length) y += 8;
+          B.neben.forEach(function (G) {
+            G.xy = { x: x0, y: y };
+            y += Math.max(74, unterkante(G) + 36);
+          });
+          y -= 30;
+        } else {
+          /* Linie: schlängelt sich zeilenweise, Kehre als halbe Ellipse */
+          var mitGleis = B.neben.some(function (G) { return G.eltern; });
+          y += B.haupt.length ? (mitGleis ? 62 : 40) : 36;
+          var zeile = [], zy = y, pos = [];
+          /* Unter der letzten Station einer Zeile läuft die Kehre am Text
+             vorbei: dort schmaler, sonst geht die Linie durch den Namen */
+          B.haupt.forEach(function (G, i) {
+            var kehre = i % raster === raster - 1 && i < B.haupt.length - 1;
+            G.station.style.setProperty("--station-breite", kehre ? Math.min(108, dx - 12) + "px" : "");
+          });
+          B.haupt.forEach(function (G, i) {
+            var z = Math.floor(i / raster), sp = i % raster;
+            if (sp === 0 && i) {
+              var tief = 0;
+              zeile.forEach(function (H) { tief = Math.max(tief, unterkante(H)); });
+              zy += Math.max(150, tief + 48);
+              zeile = [];
+            }
+            if (z % 2) sp = raster - 1 - sp;
+            G.xy = { x: pad + sp * dx, y: zy, z: z, sp: sp };
+            pos.push(G.xy);
+            zeile.push(G);
+          });
+          pos.forEach(function (p, i) {
+            if (i === 0) { dpfad = "M" + p.x + " " + p.y; return; }
+            var q = pos[i - 1];
+            if (p.z !== q.z) {
+              dpfad += "A" + r + " " + ((p.y - q.y) / 2) + " 0 0 " + (q.z % 2 ? 0 : 1) + " " + q.x + " " + p.y;
+            } else {
+              dpfad += "L" + p.x + " " + p.y;
+            }
+          });
+          /* Nebenstationen: hinter dem Linienende, wenn dort Platz ist,
+             sonst in einer eigenen Zeile darunter */
+          var letzte = pos[pos.length - 1];
+          var frei = letzte ? (letzte.z % 2 ? 0 : raster - 1 - letzte.sp) : raster;
+          var hinten = letzte && B.neben.length <= frei;
+          if (!hinten && letzte) {
+            var tief2 = 0;
+            zeile.forEach(function (H) { tief2 = Math.max(tief2, unterkante(H)); });
+            zy += tief2 + 62;
+            zeile = [];
           }
-        });
-        var yLetzt = top + (zeilen - 1) * zh;
-        var yAb2 = yLetzt + 128;
-        abTitel.style.left = "0px";
-        abTitel.style.top = (yAb2 - 6) + "px";
-        var dxAb = Math.min(190, innen / Math.max(1, d.abzweige.length));
-        d.abzweige.forEach(function (G, i) { G.xy = { x: pad + i * dxAb, y: yAb2 + 52 }; });
-        hoehe = d.abzweige.length ? yAb2 + 52 + 124 : yLetzt + 110;
-        abTrenn.setAttribute("d", d.abzweige.length ? "M0 " + (yAb2 - 16) + "H" + W : "");
-      }
-      abTitel.hidden = !d.abzweige.length;
-      d.haupt.forEach(function (G, i) { G.xy = pos[i]; });
+          B.neben.forEach(function (G, i) {
+            var sp = hinten ? letzte.sp + 1 + i : i % raster;
+            if (!hinten && i && sp === 0) {
+              var tief3 = 0;
+              zeile.forEach(function (H) { tief3 = Math.max(tief3, unterkante(H)); });
+              zy += tief3 + 62;
+              zeile = [];
+            }
+            G.xy = { x: pad + sp * dx, y: zy };
+            zeile.push(G);
+            /* dünnes Gleis über die Linie hinweg bis zur Station, bei der
+               das Gebiet abzweigt */
+            if (hinten && G.eltern && G.eltern.xy.y === zy) {
+              var xa = G.eltern.xy.x, xb = G.xy.x, yo = zy - 48 - 7 * i;
+              dgleis += "M" + xa + " " + (zy - 27) + "Q" + xa + " " + yo + " " + (xa + 24) + " " + yo +
+                "H" + (xb - 24) + "Q" + xb + " " + yo + " " + xb + " " + (zy - 27);
+            }
+          });
+          var tief4 = 0;
+          zeile.forEach(function (H) { tief4 = Math.max(tief4, unterkante(H)); });
+          y = zy + tief4 + 14;
+        }
+        B.linie.setAttribute("d", dpfad);
+        B.linieGrund.setAttribute("d", dpfad);
+        B.gleise.setAttribute("d", dgleis);
+      });
+
+      trenn.setAttribute("d", dtrenn);
+      var hoehe = y + 6;
       netz.style.height = hoehe + "px";
       netzSvg.setAttribute("width", W);
       netzSvg.setAttribute("height", hoehe);
       netzSvg.setAttribute("viewBox", "0 0 " + W + " " + hoehe);
-      linie.setAttribute("d", dpfad);
-      linieGrund.setAttribute("d", dpfad);
       d.gebiete.forEach(function (G) {
         G.station.style.left = G.xy.x + "px";
         G.station.style.top = G.xy.y + "px";
@@ -405,12 +541,15 @@
     function kannKnopf(th, klasse) {
       var k = el("button", klasse || "kann-knopf");
       k.type = "button";
-      k.setAttribute("aria-pressed", String(!!kann[th.id]));
+      var nurAufgaben = geloest[th.id] && !kann[th.id];
+      k.setAttribute("aria-pressed", String(istKann(th)));
       k.setAttribute("aria-label", "„" + kurz(th.t.titel) + "“ kann ich");
-      k.title = kann[th.id] ? "Abgehakt. Nochmal klicken zum Entfernen" : "Als „kann ich“ abhaken";
+      k.title = nurAufgaben ? "Abgehakt, weil du alle Aufgaben gelöst hast" :
+        kann[th.id] ? "Abgehakt. Nochmal klicken zum Entfernen" : "Als „kann ich“ abhaken";
       k.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       k.addEventListener("click", function (ev) {
         ev.stopPropagation();
+        if (geloest[th.id] && !kann[th.id]) return;
         if (kann[th.id]) delete kann[th.id]; else kann[th.id] = 1;
         speichereKann(kann);
         nachHaken();
@@ -425,8 +564,11 @@
       kopf.setAttribute("data-zweig", G.g.zweig);
       kopf.append(S.iconElement(G.id));
       var kt = el("div", "verlauf-kopftext");
-      kt.append(el("p", "verlauf-ober", G.linienNr !== undefined ?
-        "Station " + (G.linienNr + 1) + " von " + d.haupt.length : "Abzweig"));
+      var haupt = G.linie ? G.linie.haupt : [];
+      kt.append(el("p", "verlauf-ober", !G.linie ? STAUNEN.titel :
+        G.linie.titel + " · " + (G.linienNr !== undefined ?
+          "Station " + (G.linienNr + 1) + " von " + haupt.length :
+          (G.eltern ? "zweigt ab bei " + kurzName(G.eltern) : "Abzweig"))));
       kt.append(el("h2", "verlauf-titel", G.g.name));
       var meta = el("p", "verlauf-meta");
       meta.append(G.themen.length + " Themen · ");
@@ -441,7 +583,7 @@
 
       /* Nachbar-Gebiete auf der Linie */
       var nav = el("div", "verlauf-nachbarn");
-      var i = d.haupt.indexOf(G);
+      var i = haupt.indexOf(G);
       function nachbar(H, text, klasse) {
         var b = el("button", "verlauf-nachbar " + klasse, text);
         b.type = "button";
@@ -449,11 +591,17 @@
         b.addEventListener("click", function () { zeigeGebiet(H, false); });
         return b;
       }
-      if (i > 0) nav.append(nachbar(d.haupt[i - 1], "‹ " + kurzName(d.haupt[i - 1]), "zurueck"));
-      if (i >= 0 && i < d.haupt.length - 1) nav.append(nachbar(d.haupt[i + 1], kurzName(d.haupt[i + 1]) + " ›", "weiter"));
+      if (i > 0) nav.append(nachbar(haupt[i - 1], "‹ " + kurzName(haupt[i - 1]), "zurueck"));
+      if (i >= 0 && i < haupt.length - 1) nav.append(nachbar(haupt[i + 1], kurzName(haupt[i + 1]) + " ›", "weiter"));
       if (i < 0 && G.eltern) nav.append(nachbar(G.eltern, "‹ " + kurzName(G.eltern), "zurueck"));
       kopf.append(nav);
       verlauf.append(kopf);
+
+      /* Lesehilfe: ein Satz, mehr Einzelheiten erst nach dem Klick */
+      var hilfe = el("p", "verlauf-hilfe", G.frei ?
+        "Jede dieser Seiten kannst du ohne Vorwissen lesen. Klick auf ein Thema zeigt, welche Physik dahintersteckt." :
+        "Von oben nach unten baut jedes Thema auf den Themen darüber auf. Klick auf ein Thema zeigt, was du dafür brauchst.");
+      verlauf.append(hilfe);
 
       var strecke = el("div", "strecke");
       boegenSvg = svgEl("svg", { "class": "strecke-boegen", "aria-hidden": "true" });
@@ -476,35 +624,22 @@
         inhalt.append(name);
 
         var fremd = th.braucht.filter(function (p) { return p.G !== G; });
-        var weiterIn = {};
-        th.danach.forEach(function (x) { if (x.G !== G) weiterIn[x.G.id] = x.G; });
-        var wk = Object.keys(weiterIn);
-        if (fremd.length || wk.length) {
+        /* Themen aus anderen Gebieten: nur am gewählten Thema zu sehen
+           (CSS .halt.ziel), sonst bleibt die Zeile ruhig */
+        if (fremd.length) {
           var um = el("div", "halt-umstieg");
+          um.append(el("span", "halt-weiter", G.frei ? "Die Physik dahinter:" : "Aus anderen Gebieten:"));
           fremd.forEach(function (p) {
             var c = el("button", "umstieg-chip");
             c.type = "button";
-            c.title = "Umstieg: „" + p.t.titel + "“ (" + p.G.g.name + ")";
+            c.title = "„" + p.t.titel + "“ (" + p.G.g.name + ") auf der Karte zeigen";
             c.append(S.iconElement(p.G.id), el("span", null, kurz(p.t.titel)));
             c.addEventListener("click", function () { springeZu(p); });
             um.append(c);
           });
-          if (wk.length) {
-            var w = el("span", "halt-weiter", "weiter in ");
-            wk.forEach(function (id, j) {
-              var H = weiterIn[id];
-              var b = el("button", "halt-weiter-link", kurzName(H));
-              b.type = "button";
-              b.title = H.g.name;
-              b.addEventListener("click", function () { zeigeGebiet(H, false); });
-              if (j) w.append(", ");
-              w.append(b);
-            });
-            um.append(w);
-          }
           inhalt.append(um);
         }
-        var oeffnen = themaLink(th, "lesen");
+        var oeffnen = themaLink(th, "Seite lesen");
         oeffnen.className = "halt-oeffnen";
         oeffnen.setAttribute("aria-label", "„" + th.t.titel + "“ lesen");
         var hk = kannKnopf(th);
@@ -582,7 +717,7 @@
     /* ----- Auswahl eines Ziels ----- */
     function waehle(th, scrollen) {
       ziel = th;
-      vor = th ? huelle(th, "braucht") : null;
+      vor = th ? vorVon(th) : null;
       nach = th ? huelle(th, "danach") : null;
       if (th) {
         zeigeGebiet(th.G, false);
@@ -607,12 +742,14 @@
         x.halt.classList.toggle("ziel", x === ziel);
         x.halt.classList.toggle("vorher", !!(vor && vor.menge[x.id]));
         x.halt.classList.toggle("danach", !!(nach && nach.menge[x.id]));
-        x.halt.classList.toggle("kann", !!kann[x.id]);
-        x.haltKann.setAttribute("aria-pressed", String(!!kann[x.id]));
+        x.halt.classList.toggle("kann", istKann(x));
+        x.haltKann.setAttribute("aria-pressed", String(istKann(x)));
       });
       boegen.forEach(function (b) {
-        var v = !!(vor && (b.nach === ziel || vor.menge[b.nach.id]) && vor.menge[b.von.id]);
-        var n = !!(nach && (b.von === ziel || nach.menge[b.von.id]) && nach.menge[b.nach.id]);
+        /* nur die Bögen, die direkt am Ziel hängen; den Rest zeigen die
+           Farben der Punkte */
+        var v = !!(ziel && b.nach === ziel);
+        var n = !!(ziel && b.von === ziel);
         b.pfad.classList.toggle("vorher", v);
         b.pfad.classList.toggle("danach", n);
         if (v || n) boegenSvg.append(b.pfad);
@@ -657,7 +794,7 @@
 
     function routeZeile(th) {
       var li = el("li", "route-halt");
-      li.classList.toggle("kann", !!kann[th.id]);
+      li.classList.toggle("kann", istKann(th));
       li.append(kannKnopf(th, "kann-knopf klein"));
       var a = themaLink(th);
       li.append(a);
@@ -681,6 +818,29 @@
       return f;
     }
 
+    function routeListe(liste, klasse) {
+      var ul = el("ul", "route-liste" + (klasse ? " " + klasse : ""));
+      liste.forEach(function (x) { ul.append(routeZeile(x)); });
+      return ul;
+    }
+
+    /* Weg nach Gebieten gruppiert, jede Gruppe mit Zähler */
+    function routeWeg(liste) {
+      var weg = el("ol", "route-weg");
+      gruppiere(liste).forEach(function (gr) {
+        var li = el("li", "route-gruppe");
+        var gk = el("button", "route-gruppe-kopf");
+        gk.type = "button";
+        gk.title = "Gebiet auf der Karte zeigen";
+        gk.append(S.iconElement(gr.G.id), el("span", null, gr.G.g.name),
+          el("span", "route-gruppe-zahl", zaehleKann(gr.themen) + "/" + gr.themen.length));
+        gk.addEventListener("click", function () { zeigeGebiet(gr.G, true); });
+        li.append(gk, routeListe(gr.themen));
+        weg.append(li);
+      });
+      return weg;
+    }
+
     function baueRoute() {
       route.textContent = "";
       if (!ziel) {
@@ -689,20 +849,35 @@
         route.append(el("h3", "route-titel", k ? k + " von " + gesamt + " Themen abgehakt" : "Noch nichts abgehakt"));
         route.append(fortschritt(k, gesamt, k ? "" : "Hake ab, was du schon kannst. Das bleibt in diesem Browser gespeichert."));
 
+        /* möglich = noch offen und alle direkten Voraussetzungen abgehakt;
+           Seiten ohne Vorwissen stehen nicht hier, sondern im Satz darunter */
         var moeglich = d.themen.filter(function (th) {
-          return !kann[th.id] && th.braucht.every(function (p) { return kann[p.id]; });
+          return !th.frei && !istKann(th) && th.braucht.every(istKann);
         });
         var mitVor = moeglich.filter(function (th) { return th.braucht.length; });
         var liste = (k && mitVor.length ? mitVor : moeglich)
-          .sort(function (a, b) { return (a.tiefe - b.tiefe) || (gebietsOrdnung(a.G) - gebietsOrdnung(b.G)) || (a.nr - b.nr); })
+          .sort(function (a, b) {
+            return (k ? 0 : (a.G === einstieg ? -1 : 0) - (b.G === einstieg ? -1 : 0)) ||
+              (a.tiefe - b.tiefe) || (gebietsOrdnung(a.G) - gebietsOrdnung(b.G)) || (a.nr - b.nr);
+          })
           .slice(0, 7);
-        route.append(el("p", "route-abschnitt", k ? "Als Nächstes möglich" : "Hier kannst du ohne Vorwissen einsteigen"));
-        var ul = el("ul", "route-liste");
-        liste.forEach(function (th) { ul.append(routeZeile(th)); });
-        route.append(ul);
-        route.append(el("p", "route-tipp",
-          "Tipp: Klick in der Linie auf ein Thema oder such oben dein Ziel. Dann zeigt dir die Karte den ganzen Weg dorthin."));
-        if (k) {
+        if (liste.length) {
+          route.append(el("p", "route-abschnitt", k ? "Als Nächstes möglich" : "Hier fängt alles an"));
+          route.append(routeListe(liste));
+        }
+        if (d.staunen.length) {
+          var st = el("p", "route-staunen", "Ohne Vorwissen lesbar: ");
+          d.staunen.forEach(function (G, i) {
+            var b = el("button", "halt-weiter-link", G.g.name);
+            b.type = "button";
+            b.addEventListener("click", function () { zeigeGebiet(G, true); });
+            if (i) st.append(i === d.staunen.length - 1 ? " und " : ", ");
+            st.append(b);
+          });
+          st.append(".");
+          route.append(st);
+        }
+        if (Object.keys(kann).length) {
           var weg = el("button", "route-leeren", "alle Häkchen entfernen");
           weg.type = "button";
           weg.addEventListener("click", function () {
@@ -735,7 +910,21 @@
       route.append(knoepfe);
 
       var liste = vor.liste;
-      if (!liste.length) {
+      if (th.frei) {
+        /* Seite ohne Vorwissen: kein Pflichtweg, nur Hinweise */
+        route.append(el("p", "route-frei", "Diese Seite kannst du ohne Vorwissen lesen."));
+        var leichter = liste.filter(function (x) { return x.frei; });
+        var dahinter = liste.filter(function (x) { return !x.frei; });
+        if (leichter.length) {
+          route.append(el("p", "route-abschnitt", "Liest sich leichter nach"));
+          route.append(routeListe(leichter.sort(function (a, b) { return (a.tiefe - b.tiefe) || (a.nr - b.nr); })));
+        }
+        if (dahinter.length) {
+          route.append(el("p", "route-abschnitt", "Die Physik dahinter"));
+          route.append(el("p", "route-leer", "Für alle, die es genau wissen wollen. Ein Klick auf das Zielkreuz zeigt das Thema auf der Karte."));
+          route.append(routeWeg(dahinter));
+        }
+      } else if (!liste.length) {
         route.append(el("p", "route-abschnitt", "Vorher"));
         route.append(el("p", "route-leer", "Nichts. Hier kannst du direkt einsteigen."));
       } else {
@@ -743,31 +932,26 @@
         route.append(fortschritt(k2, liste.length,
           liste.length + (liste.length === 1 ? " Thema" : " Themen") + " vorher, " +
           (k2 === liste.length ? "alle abgehakt. Du bist bereit!" : k2 + " davon kannst du schon")));
-        var weg2 = el("ol", "route-weg");
-        gruppiere(liste).forEach(function (gr) {
-          var li = el("li", "route-gruppe");
-          var gk = el("button", "route-gruppe-kopf");
-          gk.type = "button";
-          gk.append(S.iconElement(gr.G.id), el("span", null, gr.G.g.name),
-            el("span", "route-gruppe-zahl", zaehleKann(gr.themen) + "/" + gr.themen.length));
-          gk.addEventListener("click", function () { zeigeGebiet(gr.G, true); });
-          var ul = el("ul", "route-liste");
-          gr.themen.forEach(function (x) { ul.append(routeZeile(x)); });
-          li.append(gk, ul);
-          weg2.append(li);
-        });
+        /* nächster Schritt: das früheste offene Thema, dessen eigene
+           Voraussetzungen schon abgehakt sind */
+        var offen = liste.filter(function (x) { return !istKann(x) && x.braucht.every(istKann); })
+          .sort(function (a, b) { return (gebietsOrdnung(a.G) - gebietsOrdnung(b.G)) || (a.tiefe - b.tiefe) || (a.nr - b.nr); });
+        if (offen.length) {
+          var ns = el("p", "route-naechster");
+          ns.append(el("span", "route-naechster-wort", k2 ? "Weiter mit" : "Fang an mit"), themaLink(offen[0]));
+          route.append(ns);
+        }
         route.append(el("p", "route-abschnitt", "Dein Weg dorthin"));
-        route.append(weg2);
+        route.append(routeWeg(liste));
       }
 
       route.append(el("p", "route-abschnitt danach", "Danach geht es weiter mit"));
       if (!th.danach.length) {
         route.append(el("p", "route-leer", "Bisher noch nichts. Die Karte wächst mit jedem neuen Thema."));
       } else {
-        var ul2 = el("ul", "route-liste danach");
-        th.danach.slice().sort(function (a, b) { return (gebietsOrdnung(a.G) - gebietsOrdnung(b.G)) || (a.nr - b.nr); })
-          .forEach(function (x) { ul2.append(routeZeile(x)); });
-        route.append(ul2);
+        route.append(routeListe(th.danach.slice().sort(function (a, b) {
+          return (gebietsOrdnung(a.G) - gebietsOrdnung(b.G)) || (a.nr - b.nr);
+        }), "danach"));
       }
     }
 
@@ -786,11 +970,7 @@
 
     legeNetz();
     var start = decodeURIComponent((location.hash || "").slice(1));
-    var startEinstieg = null;
-    SITE.zweige.forEach(function (z) {
-      if (!startEinstieg && z.einstieg && d.gNachId[z.einstieg.ziel]) startEinstieg = d.gNachId[z.einstieg.ziel];
-    });
-    zeigeGebiet(d.gNachId[start] || startEinstieg || d.haupt[0], false);
+    zeigeGebiet(d.gNachId[start] || einstieg || d.gebiete[0], false);
     if (d.nachId[start]) waehle(d.nachId[start], true);
     else { faerbe(); baueRoute(); }
 

@@ -35,6 +35,8 @@
       return 0.5 * beschl() * ts * ts + beschl() * z.dauer * Math.max(0, t - z.dauer);
     }
     function kraft(t) { return t < z.dauer ? z.F : 0; }
+    /* unter 0,1 m/s zwei Stellen, sonst stünde dort „0,0“, obwohl die Kiste gleitet */
+    function vText() { var v = geschw(z.t); return zahl(v, v > 0 && v < 0.1 ? 2 : 1) + " m/s"; }
 
     var buehne = zeichenflaeche(teil.buehne, "ia-strasse",
       "Eine Kiste auf glattem Eis, die eine Person anschiebt",
@@ -110,7 +112,7 @@
       zeitDiagramm(dV, geschw, "Geschwindigkeit v in m/s", TMAX, z.t, {});
       var a = z.t < z.dauer ? beschl() : 0;
       werte.a.textContent = zahl(a, 2) + " m/s²";
-      werte.v.textContent = zahl(geschw(z.t), 1) + " m/s";
+      werte.v.textContent = vText();
       werte.s.textContent = zahl(ort(z.t), 1) + " m";
       if (z.F === 0 || z.dauer === 0) {
         teil.status.textContent = "Ohne Kraft bleibt die Kiste einfach liegen. Ihr Bewegungszustand ändert sich nicht.";
@@ -119,7 +121,7 @@
           zahl(beschl(), 2) + " m/s²: Jede Sekunde wird sie um " + zahl(beschl(), 2) + " m/s schneller.";
       } else {
         teil.status.textContent = "Niemand schiebt mehr, und die Kiste gleitet trotzdem mit konstant " +
-          zahl(geschw(z.t), 1) + " m/s weiter. Ohne Kraft ändert sich die Geschwindigkeit nicht.";
+          vText() + " weiter. Ohne Kraft ändert sich die Geschwindigkeit nicht.";
       }
     }
     zeichne();

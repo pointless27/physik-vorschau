@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Radioaktiver Zerfall">
+  <meta property="og:description" content="Zerfallsgesetz, Halbwertszeit und Zählstatistik, Zerfallsbreite, Q-Wert, Zerfallsketten und Datierung; Alphazerfall als Tunneleffekt mit Geiger-Nuttall-Regel, Betazerfall mit Neutrino und Spektrum, Gammazerfall mit Multipolen und Isomeren.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Radioaktiver Zerfall</title>
   <meta name="description" content="Zerfallsgesetz, Halbwertszeit und Zählstatistik, Zerfallsbreite, Q-Wert, Zerfallsketten und Datierung; Alphazerfall als Tunneleffekt mit Geiger-Nuttall-Regel, Betazerfall mit Neutrino und Spektrum, Gammazerfall mit Multipolen und Isomeren.">
@@ -19,7 +26,8 @@
   <script src="../../js/modelle/radioaktiver-zerfall.js"></script>
   <script type="application/json" id="symbole">
   {
-    "A": "Aktivität (Zerfälle pro Sekunde); oben am Elementsymbol: Massenzahl",
+    "A": "Aktivität (Zerfälle pro Sekunde); bei Kernen: Massenzahl",
+    "A_Y": "Massenzahl des Tochterkerns",
     "A_0": "Aktivität zur Zeit null",
     "A_A": "Aktivität der Mutter A",
     "A_B": "Aktivität der Tochter B",
@@ -27,7 +35,7 @@
     "B_e": "Bindungsenergie des Hüllenelektrons",
     "D": "Zahl der Tochterkerne",
     "E": "Energie",
-    "E_0": "Endpunktenergie des Betaspektrums",
+    "E_0": "Endpunktenergie des Betaspektrums; bei Breit-Wigner: Mittenenergie des Zustands",
     "E_R": "Rückstoßenergie",
     "E_e": "Energie des Elektrons",
     "E_α": "kinetische Energie des Alphateilchens",
@@ -55,10 +63,11 @@
     "a_0": "spezifische Aktivität eines lebenden Organismus",
     "i": "imaginäre Einheit; als Index: Kanal bzw. Anfangszustand",
     "ε_0": "elektrische Feldkonstante",
-    "b": "äußerer Umkehrpunkt (Ende des Coulomb-Walls); b_i: Verzweigungsverhältnis",
+    "b": "äußerer Umkehrpunkt (Ende des Coulomb-Walls); b_i und in Aufgabe 6 b: Verzweigungsverhältnis",
+    "b_Z": "Achsenabschnitt der Geiger-Nuttall-Geraden (hängt von Z ab)",
     "b_i": "Verzweigungsverhältnis des Kanals i",
     "c": "Lichtgeschwindigkeit",
-    "e": "Elementarladung; in Exponenten Eulersche Zahl",
+    "e": "Elementarladung; in Reaktionen Elektron (e⁻) bzw. Positron (e⁺); als Basis von Potenzen wie e^(−λt) Eulersche Zahl",
     "f": "Anlauffrequenz (Stöße pro Sekunde gegen die Barriere); beim Betazerfall: Fermi-Integral",
     "g": "Spektralfunktion der Energie",
     "k": "Wellenzahl",
@@ -77,26 +86,31 @@
     "r_0": "Radiuskonstante (1,2 fm)",
     "t": "Zeit",
     "t_1/2": "Halbwertszeit",
+    "t_1/2,A": "Halbwertszeit der Mutter A",
+    "t_1/2,B": "Halbwertszeit der Tochter B",
     "u": "atomare Masseneinheit",
     "v": "Geschwindigkeit",
     "x": "Verhältnis R/b",
     "α": "Alphateilchen; sonst Feinstrukturkonstante",
     "α_IC": "Konversionskoeffizient",
-    "β": "Geschwindigkeit in Einheiten von c",
+    "β": "Betazerfall (β⁻: mit Elektron, β⁺: mit Positron)",
     "γ": "Gammaquant (Photon aus dem Kern)",
     "η": "Sommerfeld-Parameter",
     "λ": "Zerfallskonstante",
     "λ_A": "Zerfallskonstante der Mutter A",
     "λ_B": "Zerfallskonstante der Tochter B",
     "λ_i": "Zerfallskonstante des Kanals i",
-    "μ": "Erwartungswert der Zählrate (mittlere Zahl der Ereignisse)",
+    "μ": "Mittelwert (erwartete Zahl der Ereignisse)",
     "ν_e": "Elektron-Neutrino (mit Strich: Antineutrino)",
     "π": "Parität; sonst Kreiszahl",
     "ρ": "Zustandsdichte des Endzustands",
     "σ": "Standardabweichung",
     "τ": "mittlere Lebensdauer",
     "ψ": "Wellenfunktion",
-    "ħ": "reduziertes Plancksches Wirkungsquantum"
+    "ħ": "reduziertes Plancksches Wirkungsquantum",
+    "T_i": "kinetische Energie des Zerfallsprodukts i",
+    "T_e": "kinetische Energie des Elektrons",
+    "Z′": "Ordnungszahl des Tochterkerns"
   }
   </script>
 </head>
@@ -104,8 +118,9 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="g" d="M28 115L223 115M217.9 118.1L223 115L217.9 111.9"/><path class="g" d="M28 115L28 13M31.1 18.1L28 13L24.9 18.1"/><path class="a k" d="M28 25L31.9 29.9L35.8 34.5L39.6 38.9L43.5 43L47.4 47L51.2 50.7L55.1 54.2L59 57.5L62.9 60.6L66.8 63.6L70.6 66.4L74.5 69L78.4 71.5L82.2 73.9L86.1 76.1L90 78.2L93.9 80.2L97.8 82.1L101.6 83.9L105.5 85.6L109.4 87.2L113.2 88.7L117.1 90.2L121 91.5L124.9 92.8L128.8 94L132.6 95.1L136.5 96.2L140.4 97.2L144.2 98.2L148.1 99.1L152 100L155.9 100.8L159.8 101.6L163.6 102.3L167.5 103L171.4 103.6L175.2 104.3L179.1 104.8L183 105.4L186.9 105.9L190.8 106.4L194.6 106.9L198.5 107.3L202.4 107.7L206.2 108.1L210.1 108.5L214 108.9"/><path class="b d n" d="M28 70L76 70L76 115"/><circle class="fb" cx="76" cy="70" r="4"/><path class="b d n" d="M28 92.5L124 92.5L124 115"/><circle class="fb" cx="124" cy="92.5" r="4"/><path class="b d n" d="M28 103.8L172 103.8L172 115"/><circle class="fb" cx="172" cy="103.8" r="4"/><text class="ft" x="220" y="109" font-size="15">t</text><text class="fb" x="150" y="40" font-size="26">½</text></svg>
         <h1>Radioaktiver <span class="betont">Zerfall</span></h1>
-        <p class="untertitel">Kein Atomkern weiß, wann er zerfällt, und doch ist auf die Sekunde genau bekannt, wann die Hälfte einer Probe
+        <p class="untertitel">Kein Atomkern weiß, wann er zerfällt, und doch ist sehr genau bekannt, wann die Hälfte einer Probe
           verschwunden ist. Hier geht es darum, wie Zufall und Gesetz zusammenpassen und was beim Zerfall aus dem Kern herauskommt.</p>
       </header>
 
@@ -113,16 +128,38 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Wie viele Atomkerne zerfallen in deinem
+              Körper in jeder Sekunde?</p>
+            <div class="wahl">
+              <button>Kein einziger, du bist ja gesund</button>
+              <button>Etwa ein Dutzend</button>
+              <button data-richtig>Mehrere tausend</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Es
+              sind rund 8000 in jeder Sekunde, ein Leben lang, und das ist
+              völlig normal. Wann ein bestimmter Kern an der Reihe ist, kann
+              niemand vorhersagen. Trotzdem folgt das Ganze einem sehr
+              genauen Gesetz.</p>
+          </div>
+
           <p>Halte einen Geigerzähler neben ein Stück Uranerz aus einer Mineraliensammlung. Er knackt, aber nicht im Takt: mal zweimal kurz
-            hintereinander, dann wieder eine Weile nichts. Jedes Knacken ist ein einzelner Atomkern, der in diesem Moment zerfallen ist. Wann das
+            hintereinander, dann wieder eine Weile nichts. Jedes Knacken ist ein einzelner Atomkern, der in diesem Moment zerfallen ist.</p>
+
+          <p>Wann das
             geschieht, lässt sich für keinen Kern vorhersagen, auch nicht im Prinzip. Ein Kern altert nämlich nicht. Ein Uranatom, das schon bei der
             Entstehung der Erde dabei war, zerfällt in der nächsten Sekunde mit genau derselben Wahrscheinlichkeit wie eines, das gerade erst
             entstanden ist.</p>
 
+          <h2>Wie wird aus Zufall ein Gesetz?</h2>
+
           <p>Bei sehr vielen Kernen wird aus dem Zufall ein Gesetz. Hat jeder Kern pro Sekunde dieselbe kleine Chance, dann zerfällt in jeder
             Sekunde derselbe Bruchteil der Kerne, die noch da sind. Nach einer festen Zeit ist die Hälfte übrig, nach der doppelten Zeit ein Viertel,
-            dann ein Achtel. Diese Zeit heißt <strong>Halbwertszeit</strong>. Bei Uran-238 sind es 4,5&nbsp;Milliarden Jahre, fast genau das Alter
-            der Erde; die Hälfte des Urans, mit dem sie entstand, ist also heute noch da. Polonium-212 dagegen ist nach einer drittel Mikrosekunde
+            dann ein Achtel. Diese Zeit heißt <strong>Halbwertszeit</strong>.</p>
+
+          <p>Bei Uran-238 sind es 4,5&nbsp;Milliarden Jahre, fast genau das Alter
+            der Erde; die Hälfte des Urans, mit dem sie entstand, ist also heute noch da. Polonium-212 dagegen ist nach knapp 0,3 Mikrosekunden
             zur Hälfte verschwunden.</p>
 
           <div class="formel-blick">
@@ -148,10 +185,14 @@
               anderen Zufallszahlen. Bei 20 Kernen weicht jeder Durchgang deutlich ab, bei 2500 kaum noch.</figcaption>
           </figure>
 
+          <h2>Was fliegt aus dem Kern heraus?</h2>
+
           <p>Was beim Zerfall herauskommt, hängt davon ab, was den Kern stört. Schweren Kernen wird die elektrische Abstoßung ihrer vielen
             Protonen zu groß. Sie werfen ein <strong>Alphateilchen</strong> ab, einen Heliumkern aus zwei Protonen und zwei Neutronen. Ein Kern mit
             zu vielen Neutronen verwandelt dagegen ein Neutron in ein Proton. Dabei entstehen ein Elektron und ein Antineutrino, ein fast
-            unsichtbares Teilchen, das die Erde durchquert, ohne anzuhalten: Das ist der <strong>Betazerfall</strong>. Bei Protonenüberschuss läuft
+            unsichtbares Teilchen, das die Erde durchquert, ohne anzuhalten: Das ist der <strong>Betazerfall</strong>.</p>
+
+          <p>Bei Protonenüberschuss läuft
             er umgekehrt. Oft bleibt der neue Kern danach angeregt zurück und gibt den Rest als <strong>Gammaquant</strong> ab, als sehr
             energiereiches Licht. Die Energie stammt jedes Mal aus der Masse: Die Bruchstücke wiegen zusammen weniger als der Kern vorher (siehe
             <a href="bindungsenergie.html">Bindungsenergie</a>).</p>
@@ -162,7 +203,7 @@
               $$ {}^{A}_{Z}\mathrm{X} \;\to\; {}^{A-4}_{Z-2}\mathrm{Y} + {}^{4}_{2}\mathrm{He} $$
               <p><strong>Alphazerfall.</strong> Der Kern verliert zwei Protonen und zwei Neutronen; aus Uran wird Thorium.</p>
             </div>
-            <div class="formel-zeile">
+            <div class="formel-zeile" data-symbole='{"n": "Neutron", "p": "Proton", "e": "Elektron"}'>
               $$ n \;\to\; p + \mathrm{e}^- + \bar\nu_e $$
               <p><strong>Betazerfall.</strong> Im Kern wird ein Neutron zum Proton. Elektron und Antineutrino fliegen davon.</p>
             </div>
@@ -234,7 +275,7 @@
 <text x="151" y="114.5" class="klein" text-anchor="middle">²³⁴Th</text>
 <text x="151" y="126.5" class="klein" text-anchor="middle">24,1 d</text>
 <rect class="flaeche" x="123" y="62.5" width="56" height="27" rx="3"/>
-<text x="151" y="74.5" class="klein" text-anchor="middle">²³⁴Pa</text>
+<text x="151" y="74.5" class="klein" text-anchor="middle">²³⁴ᵐPa</text>
 <text x="151" y="86.5" class="klein" text-anchor="middle">1,2 min</text>
 <rect class="flaeche" x="123" y="22.5" width="56" height="27" rx="3"/>
 <text x="151" y="34.5" class="klein" text-anchor="middle">²³⁴U</text>
@@ -272,7 +313,7 @@
 <rect class="punkt" x="557" y="422.5" width="56" height="27" rx="3"/>
 <text x="585" y="434.5" class="klein auf-ball" text-anchor="middle">²⁰⁶Pb</text>
 <text x="585" y="446.5" class="klein auf-ball" text-anchor="middle">stabil</text>
-<text x="345" y="302.5" class="klein kupfer" text-anchor="middle">Edelgas</text>
+<text x="325" y="302.5" class="klein kupfer" text-anchor="middle">Edelgas</text>
 <path class="kurve kupfer duenn" d="M378 24L404 24" marker-end="url(#pfeil-abb1a)"/>
 <text x="410" y="28" class="klein" text-anchor="start">Alphazerfall</text>
 <path class="kurve blau duenn" d="M378 44L404 44" marker-end="url(#pfeil-abb1b)"/>
@@ -280,19 +321,24 @@
 </svg>
 <figcaption>Abb. 1: Die Zerfallsreihe von Uran-238, waagerecht die Massenzahl, senkrecht das Element. Rote Pfeile: Alphazerfall
               (vier Nukleonen weniger, zwei Plätze tiefer). Blaue Pfeile: Betazerfall (gleiche Massenzahl, ein Platz höher). Unter jedem Kern seine
-              Halbwertszeit. Die langsamste Stufe ganz am Anfang bestimmt, wie viel von allem in einem Gestein steckt.</figcaption>
+              Halbwertszeit (²³⁴ᵐPa ist ein angeregter, langlebiger Zustand von ²³⁴Pa). Die langsamste Stufe ganz am Anfang bestimmt, wie viel von allem in einem Gestein steckt.</figcaption>
           </figure>
+
+          <h2>Wie entkommt ein Teilchen, das nicht entkommen kann?</h2>
 
           <p>Ein Rätsel blieb lange ungelöst. Ein Alphateilchen sitzt im Kern hinter einem Wall aus elektrischer Abstoßung, der rund 26 bis 28&nbsp;MeV
             hoch ist, hat selbst aber nur 4 bis 9&nbsp;MeV. Nach der klassischen Physik käme es nie heraus. George Gamow erkannte 1928, dass es
-            durch den Wall <a href="../quantenphysik/potentialtopf.html#tunnel">hindurchtunnelt</a>. Die Chance pro Versuch ist winzig, aber
-            das Teilchen läuft gut $10^{21}$-mal pro Sekunde gegen die Wand. Die Chance hängt so empfindlich von der Energie ab, dass ein
+            durch den Wall <a href="../quantenphysik/potentialtopf.html#tunnel">hindurchtunnelt</a>.</p>
+
+          <p>Die Chance pro Versuch ist winzig, aber
+            das Teilchen läuft rund $2 \cdot 10^{21}$-mal pro Sekunde gegen die Wand. Die Chance hängt so empfindlich von der Energie ab, dass ein
             Unterschied von 4 zu 9&nbsp;MeV Halbwertszeiten von Milliarden Jahren und von Mikrosekunden ergibt.</p>
 
           <div class="alltag">
             <span class="titel">Aus dem Alltag</span>
             <p>Du bist selbst radioaktiv. Dein Körper enthält etwa 140&nbsp;g Kalium, und ein gutes Zehntausendstel davon ist Kalium-40. Dazu
-              kommt Kohlenstoff-14 aus der Nahrung. In dir zerfallen so jede Sekunde rund 7000 Kerne. Eine Banane bringt es auf etwa 15. Den
+              kommt Kohlenstoff-14 aus der Nahrung. In dir zerfallen so jede Sekunde rund
+              <a href="../alltag/strahlung-alltag.html">8000 Kerne</a>. Eine Banane bringt es auf etwa 15. Den
               Kohlenstoff-14 nutzt die Archäologie als Uhr: Solange ein Baum lebt, nimmt er ihn aus der Luft auf, danach zerfällt er mit 5700
               Jahren Halbwertszeit. Aus dem Rest liest man ab, wann das Holz gefällt wurde.</p>
           </div>
@@ -307,26 +353,40 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Ein Urankern existiert schon seit der Entstehung der Erde. Ist er nach Milliarden Jahren gewissermaßen „überfällig“ und zerfällt deshalb eher als ein frisch entstandener Urankern?</summary>
-              <p>Nein. Ein Kern altert nicht: Seine Chance, in der nächsten Sekunde zu zerfallen, ist immer dieselbe, egal wie lange er schon existiert. Die Halbwertszeit sagt nur, wie lange es dauert, bis von sehr vielen Kernen die Hälfte zerfallen ist. Für einen einzelnen Kern ist der Zeitpunkt reiner Zufall.</p>
-            </details>
-            <details class="frage">
-              <summary>Ein Stoff hat eine Halbwertszeit von einem Tag. Nach einem Tag ist die Hälfte zerfallen. Ist nach zwei Tagen also alles weg?</summary>
-              <p>Nein, ein Viertel ist noch da. In jeder Halbwertszeit zerfällt die Hälfte dessen, was <em>noch übrig</em> ist, nicht die Hälfte der Anfangsmenge. Nach drei Tagen bleibt ein Achtel, nach zehn Tagen knapp ein Tausendstel. Ganz null wird die Menge erst, wenn der letzte einzelne Kern zerfallen ist.</p>
-            </details>
-            <details class="frage">
-              <summary>Radon-222 hat eine Halbwertszeit von nur knapp vier Tagen, die Erde ist aber Milliarden Jahre alt. Warum dringt heute trotzdem noch Radon aus dem Boden in Keller?</summary>
-              <p>Weil es ständig neu entsteht. Radon ist ein Glied der Zerfallsreihe von Uran-238, und das Uran mit seiner Halbwertszeit von 4,5 Milliarden Jahren ist zur Hälfte noch im Gestein. Jeder Uranzerfall führt über mehrere Zwischenschritte irgendwann zu einem neuen Radonatom. Die langsamste Stufe am Anfang der Reihe bestimmt deshalb, wie viel Radon nachkommt.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Urankern existiert schon seit der Entstehung der Erde. Ist er nach Milliarden Jahren gewissermaßen „überfällig“ und zerfällt deshalb eher als ein frisch entstandener Urankern?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, ein Kern altert nicht</button>
+                <button>Ja, er ist längst überfällig</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Ein Kern altert nicht: Seine Chance, in der nächsten Sekunde zu zerfallen, ist immer dieselbe, egal wie lange er schon existiert. Die Halbwertszeit sagt nur, wie lange es dauert, bis von sehr vielen Kernen die Hälfte zerfallen ist. Für einen einzelnen Kern ist der Zeitpunkt reiner Zufall.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Stoff hat eine Halbwertszeit von einem Tag. Nach einem Tag ist die Hälfte zerfallen. Ist nach zwei Tagen also alles weg?</p>
+              <div class="wahl">
+                <button>Ja, der Rest zerfällt am zweiten Tag</button>
+                <button>Fast alles, nur einzelne Kerne bleiben</button>
+                <button data-richtig>Nein, ein Viertel ist noch da</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>In jeder Halbwertszeit zerfällt die Hälfte dessen, was <em>noch übrig</em> ist, nicht die Hälfte der Anfangsmenge. Nach drei Tagen bleibt ein Achtel, nach zehn Tagen knapp ein Tausendstel. Ganz null wird die Menge erst, wenn der letzte einzelne Kern zerfallen ist.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Radon-222 hat eine Halbwertszeit von nur knapp vier Tagen, die Erde ist aber Milliarden Jahre alt. Warum dringt heute trotzdem noch Radon aus dem Boden in Keller?</p>
+              <div class="wahl">
+                <button>Es stammt aus Kernkraftwerken</button>
+                <button data-richtig>Es entsteht ständig neu</button>
+                <button>In der Tiefe zerfällt es langsamer</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Weil es ständig neu entsteht. Radon ist ein Glied der Zerfallsreihe von Uran-238, und das Uran mit seiner Halbwertszeit von 4,5 Milliarden Jahren ist zur Hälfte noch im Gestein. Jeder Uranzerfall führt über mehrere Zwischenschritte irgendwann zu einem neuen Radonatom. Die langsamste Stufe am Anfang der Reihe bestimmt deshalb, wie viel Radon nachkommt.</p>
+            </div>
           </div>
         </section>
 
         <section class="tab" id="vertiefung" data-titel="Vertiefung">
 
           <h2 id="zerfallsgesetz">Zerfallsgesetz und Aktivität</h2>
-          <p><strong>Radioaktivität</strong> ist die spontane Emission von Teilchen oder elektromagnetischer Strahlung aus dem Atomkern. Strahlung
+          <p><strong>Radioaktivität</strong> ist die spontane Emission von Teilchen oder elektromagnetischer Strahlung aus dem Atomkern. Elektromagnetische Strahlung
             aus dem Kern heißt Gammastrahlung, Strahlung aus der Hülle Röntgenstrahlung, auch wenn sich die Energien überlappen. Radioaktive
             Nuklide liegen in der <a href="kernaufbau.html#bausteine">Nuklidkarte</a> links und rechts vom Streifen der stabilen Kerne; nur
             wenige kommen in der Natur vor.</p>
@@ -339,8 +399,7 @@
             Wahrscheinlichkeit, und kann größer als $1\,\mathrm{s^{-1}}$ sein.</p>
           <p>Die Lebensdauern sind exponentialverteilt mit der Dichte $\lambda\,\mathrm{e}^{-\lambda t}$. Ihr Mittelwert ist die
             <strong>mittlere Lebensdauer</strong></p>
-          $$ \tau = \langle t \rangle = \int_0^\infty t\,\lambda\,\mathrm{e}^{-\lambda t}\,\mathrm{d}t = \frac{1}{\lambda}, \qquad
-             t_{1/2} = \tau \ln 2 \approx 0{,}693\,\tau . $$
+          $$ \begin{gathered} \tau = \langle t \rangle = \int_0^\infty t\,\lambda\,\mathrm{e}^{-\lambda t}\,\mathrm{d}t = \frac{1}{\lambda}, \\ t_{1/2} = \tau \ln 2 \approx 0{,}693\,\tau . \end{gathered} $$
           <p>Gemessen wird meist die <strong>Aktivität</strong>, die Zahl der Zerfälle pro Zeit:</p>
           $$ A = -\frac{\mathrm{d}N}{\mathrm{d}t} = \lambda N = A_0\,\mathrm{e}^{-\lambda t} . $$
           <p>Ihre Einheit ist das Becquerel, $1\,\mathrm{Bq} = 1$ Zerfall pro Sekunde. Die alte Einheit Curie war die Aktivität von einem
@@ -350,7 +409,7 @@
 
           <div class="merkkasten">
             <span class="titel">Merke: Zerfallsgesetz</span>
-            $$ N(t) = N_0\,\mathrm{e}^{-\lambda t}, \qquad A = \lambda N, \qquad \tau = \frac{1}{\lambda}, \qquad t_{1/2} = \frac{\ln 2}{\lambda} $$
+            $$ \begin{gathered} N(t) = N_0\,\mathrm{e}^{-\lambda t}, \qquad A = \lambda N, \qquad \tau = \frac{1}{\lambda}, \\ t_{1/2} = \frac{\ln 2}{\lambda} \end{gathered} $$
           </div>
 
           <h2 id="statistik">Zufall und Zählstatistik</h2>
@@ -375,7 +434,7 @@
           <p>Ein solcher Zustand ist eine Überlagerung von Energieeigenzuständen. Die Fourier-Transformation liefert ihre Verteilung, die
             <strong>Breit-Wigner-</strong> oder Lorentz-Kurve:</p>
           $$ |g(E)|^2 \propto \frac{1}{(E - E_0)^2 + (\Gamma/2)^2}, \qquad \Gamma = \hbar\lambda = \frac{\hbar}{\tau} . $$
-          <p>Ein instabiler Zustand hat also keine scharfe Energie, sondern die <strong>Breite</strong> $\Gamma$ (volle Breite auf halber Höhe).
+          <p data-symbole='{"γ": "Dämpfungskonstante des Oszillators"}'>Ein instabiler Zustand hat also keine scharfe Energie, sondern die <strong>Breite</strong> $\Gamma$ (volle Breite auf halber Höhe).
             Mathematisch ist das derselbe Zusammenhang wie beim <a href="../schwingungen-wellen/erzwungene-schwingung.html">gedämpften Oszillator</a>:
             Dort zerfällt die Energie mit $2\gamma$, und die Resonanzkurve hat die Breite $2\gamma$. Mit $\hbar = 6{,}58 \cdot 10^{-16}\,\mathrm{eV\,s}$
             hat ein Kernzustand mit $\tau = 1\,\mathrm{ps}$ die Breite $0{,}66\,\mathrm{meV}$, das Z-Boson mit $\Gamma = 2{,}5\,\mathrm{GeV}$ lebt
@@ -395,7 +454,7 @@
             trägt man die Energien senkrecht auf, die Kerne nebeneinander nach ihrer Ordnungszahl.</p>
           <p>Die Impulserhaltung legt fest, wie sich $Q$ verteilt:</p>
           <ul>
-            <li><strong>Zwei Teilchen</strong> fliegen im Ruhesystem entgegengesetzt mit gleich großem Impuls auseinander. Die Energien sind
+            <li data-symbole='{"T_1": "kinetische Energie des leichten Teilchens", "m_1": "Masse des leichten Teilchens", "m_2": "Masse des schweren Teilchens"}'><strong>Zwei Teilchen</strong> fliegen im Ruhesystem entgegengesetzt mit gleich großem Impuls auseinander. Die Energien sind
               dadurch festgelegt; nichtrelativistisch erhält das leichte Teilchen den Anteil $T_1 = Q\,m_2/(m_1 + m_2)$. Alpha- und
               Gammaspektren bestehen deshalb aus scharfen Linien.</li>
             <li><strong>Drei und mehr Teilchen</strong> können sich die Energie beliebig teilen. Das Spektrum ist kontinuierlich und endet bei
@@ -424,15 +483,15 @@
 <path class="kurve duenn" d="M40 235L170 235"/>
 <text x="105" y="251" class="klein" text-anchor="middle">⁴⁰Ar   0⁺   stabil</text>
 <path class="kurve duenn" d="M40 45.1L150 45.1"/>
-<text x="44" y="39.1" class="klein" text-anchor="start">2⁺   1461 keV</text>
+<text x="44" y="59" class="klein" text-anchor="start">2⁺   1461 keV</text>
 <path class="kurve duenn" d="M320 209.8L450 209.8"/>
 <text x="385" y="225.8" class="klein" text-anchor="middle">⁴⁰Ca   0⁺   stabil</text>
 <path class="kurve blau" d="M290 41.4L380 206.8" marker-end="url(#pfeil-abb2b)"/>
 <text x="345" y="116.6" class="klein blau" text-anchor="start">β⁻  89,3 %</text>
 <path class="kurve kupfer" d="M178 40.4L152 46.1" marker-end="url(#pfeil-abb2a)"/>
 <text x="178" y="59.4" class="klein kupfer" text-anchor="start">EC  10,7 %</text>
-<path class="kurve duenn" d="M95 47.1L95 232" marker-end="url(#pfeil-abb2g)"/>
-<text x="101" y="140" class="klein" text-anchor="start">γ  1461 keV</text>
+<path class="kurve duenn" d="M125 47.1L125 232" marker-end="url(#pfeil-abb2g)"/>
+<text x="131" y="140" class="klein" text-anchor="start">γ  1461 keV</text>
 <path class="hilfslinie" d="M462 39.4L462 209.8"/>
 <path class="hilfslinie" d="M300 39.4L462 39.4"/>
 <text x="456" y="148.6" class="klein" text-anchor="end">Q = 1,311 MeV</text>
@@ -452,7 +511,7 @@
           <h2 id="zerfallsketten">Zerfallsketten und Gleichgewicht</h2>
           <p>Zerfällt eine Mutter A in eine radioaktive Tochter B und diese in eine stabile Enkelin C, gilt ein System gekoppelter
             Differentialgleichungen:</p>
-          $$ \dot N_A = -\lambda_A N_A, \qquad \dot N_B = \lambda_A N_A - \lambda_B N_B, \qquad \dot N_C = \lambda_B N_B . $$
+          $$ \begin{gathered} \dot N_A = -\lambda_A N_A, \qquad \dot N_B = \lambda_A N_A - \lambda_B N_B, \\ \dot N_C = \lambda_B N_B . \end{gathered} $$
           <p>Die Tochter wird nachgeliefert und zerfällt zugleich. Ihre Aktivität ist weiterhin $A_B = \lambda_B N_B$, nicht $-\dot N_B$. Mit
             $N_B(0) = 0$ ergibt sich mit der
               <a href="../dgl/dgl-elementar.html#linear">Variation der Konstanten</a> (Bateman-Lösung)</p>
@@ -470,7 +529,7 @@
           </ul>
 
           <figure class="abbildung">
-            <svg class="abb" viewBox="0 0 560 250" role="img" aria-label="Zwei Diagramme der Aktivität über der Zeit. Links säkulares Gleichgewicht: Die Aktivität der Mutter bleibt konstant, die Tochter wächst von null auf denselben Wert. Rechts laufendes Gleichgewicht: Die Mutter fällt langsam ab, die Tochter steigt, überholt sie und fällt danach parallel zu ihr ab, 25 Prozent über ihr.">
+            <svg class="abb" viewBox="0 0 560 250" role="img" aria-label="Zwei Diagramme der Aktivität über der Zeit. Links säkulares Gleichgewicht: Die Aktivität der Mutter bleibt konstant, die Tochter wächst von null auf denselben Wert. Rechts laufendes Gleichgewicht: Die Mutter fällt langsam ab, die Tochter steigt, überholt sie und fällt danach im gleichen Verhältnis ab, 25 Prozent über ihr.">
 <path class="achse" d="M50 195L286 195"/>
 <path class="achse" d="M50 195L50 24"/>
 <path class="achse" d="M50 195L50 199"/>
@@ -530,18 +589,18 @@
 <figcaption>Abb. 3: Aktivität von Mutter (rot) und Tochter (blau) über der Zeit, gemessen in Halbwertszeiten der Tochter; anfangs
               ist nur die Mutter vorhanden. Links säkulares Gleichgewicht (Mutter 1000-mal langlebiger): Die Tochter wächst auf die
               Aktivität der Mutter an. Rechts laufendes Gleichgewicht (Mutter fünfmal langlebiger): Die Tochter überholt die Mutter und fällt dann
-              parallel zu ihr ab.</figcaption>
+              im festen Verhältnis 1,25 zu ihr ab.</figcaption>
           </figure>
 
           <h2 id="radionuklide">Natürliche Radionuklide und Datierung</h2>
           <p>Nach ihrem Ursprung unterscheidet man:</p>
           <ul>
-            <li><strong>Primordiale</strong> Nuklide stammen aus der Sternexplosion, aus der das Sonnensystem entstand, und leben lange genug, um
+            <li><strong>Primordiale</strong> Nuklide entstanden in Sternen und Sternexplosionen, lange bevor sich das Sonnensystem bildete, und leben lange genug, um
               noch da zu sein: ${}^{40}\mathrm{K}$, ${}^{232}\mathrm{Th}$, ${}^{235}\mathrm{U}$, ${}^{238}\mathrm{U}$ und einige sehr langlebige
               wie ${}^{87}\mathrm{Rb}$.</li>
             <li><strong>Radiogene</strong> Nuklide entstehen ständig neu als Töchter der primordialen, meist im säkularen Gleichgewicht mit ihnen
               (Radium, Radon, Polonium).</li>
-            <li><strong>Kosmogene</strong> Nuklide erzeugt die kosmische Strahlung in der oberen Atmosphäre, vor allem
+            <li data-symbole='{"n": "Neutron (wird eingefangen)", "p": "Proton (wird frei)"}'><strong>Kosmogene</strong> Nuklide erzeugt die kosmische Strahlung in der oberen Atmosphäre, vor allem
               ${}^{14}\mathrm{C}$ aus ${}^{14}\mathrm{N}(n, p)$.</li>
             <li><strong>Künstliche</strong> Nuklide stammen aus Reaktoren, Beschleunigern und Kernwaffentests, etwa ${}^{137}\mathrm{Cs}$ oder
               die Nuklide der Medizin.</li>
@@ -554,7 +613,7 @@
             der Anfangswert der Gehalt der Luft, $^{14}\mathrm{C}/^{12}\mathrm{C} \approx 1{,}2 \cdot 10^{-12}$; mit der heutigen spezifischen
             Aktivität $a$ und der eines lebenden Organismus $a_0$ gilt $t = \tau \ln(a_0/a)$. Weil der Gehalt der Luft über die Jahrtausende
             etwas schwankte, kalibriert man mit Baumringen. Bei Gesteinen zählt man die Tochterkerne $D$ und die verbliebenen Mutterkerne
-            $P$ mit:</p>
+            $P$ mit. War anfangs keine Tochter vorhanden und ist nichts entwichen, gilt:</p>
           $$ t = \frac{1}{\lambda}\,\ln\!\left(1 + \frac{D}{P}\right) . $$
           <p>Mit den beiden Uranreihen (${}^{238}\mathrm{U} \to {}^{206}\mathrm{Pb}$ und ${}^{235}\mathrm{U} \to {}^{207}\mathrm{Pb}$) erhält man zwei
             unabhängige Uhren im selben Mineral. So ergab sich das Alter des Sonnensystems zu $4{,}57$ Milliarden Jahren.</p>
@@ -562,33 +621,48 @@
           <h2 id="alphazerfall">Alphazerfall und Tunneleffekt</h2>
           <p>Beim Alphazerfall ${}^{A}_{Z}\mathrm{X} \to {}^{A-4}_{Z-2}\mathrm{Y} + \alpha$ bleiben Protonen- und Neutronenzahl einzeln erhalten.
             Den Q-Wert liefern die Bindungsenergien:</p>
-          $$ Q_\alpha = B(\mathrm{Y}) + B({}^{4}\mathrm{He}) - B(\mathrm{X}) = B(\mathrm{Y}) - B(\mathrm{X}) + 28{,}3\,\mathrm{MeV} . $$
+          $$ \begin{aligned} Q_\alpha &= B(\mathrm{Y}) + B({}^{4}\mathrm{He}) - B(\mathrm{X}) \\ &= B(\mathrm{Y}) - B(\mathrm{X}) + 28{,}3\,\mathrm{MeV} . \end{aligned} $$
           <p>Das Alphateilchen ist so fest gebunden, dass $Q_\alpha$ ab etwa $A = 150$ positiv wird; aus der
             <a href="bindungsenergie.html#troepfchenmodell">Massenformel</a> sieht man, dass der Coulomb-Term den Ausschlag gibt. Die meisten
             Alphastrahler haben $A \gt 200$ und $Q_\alpha$ zwischen 4 und 9&nbsp;MeV; einige Seltene Erden wie ${}^{147}\mathrm{Sm}$ zerfallen
             mit nur 2 bis 3&nbsp;MeV extrem langsam. Als Zweikörperzerfall liefert der
             Alphazerfall eine scharfe Linie, $E_\alpha = Q_\alpha\,m_\text{Y}/(m_\text{Y} + m_\alpha) \approx Q_\alpha(1 - 4/A)$; der Rest geht als
             Rückstoß an den Tochterkern.</p>
-          <p><strong>Das Gamow-Modell.</strong> Man stellt sich das Alphateilchen als fertigen Baustein in einem Potentialtopf vor. Außerhalb des
-            Berührabstands $R = r_0\left(A_\text{Y}^{1/3} + 4^{1/3}\right)$ spürt es nur noch die Coulomb-Abstoßung des Tochterkerns,</p>
-          $$ V_C(r) = \frac{2(Z - 2)\,e^2}{4\pi\varepsilon_0\,r}, \qquad \frac{e^2}{4\pi\varepsilon_0} = 1{,}44\,\mathrm{MeV\,fm} . $$
-          <p>Bei $R \approx 9{,}3\,\mathrm{fm}$ ist der Wall für Uran-238 etwa $28\,\mathrm{MeV}$ hoch. Mit $Q_\alpha = 4{,}3\,\mathrm{MeV}$ liegt der
-            klassische Umkehrpunkt $b = 2(Z-2)\,e^2/(4\pi\varepsilon_0\,Q_\alpha)$ erst bei $60\,\mathrm{fm}$. Der Sommerfeld-Parameter liegt bei 20
-            bis 30, die Wellenlänge ist also klein gegen die Breite des Walls, und die WKB-Näherung ist gut. Die Tunnelwahrscheinlichkeit ist
-            $T = \mathrm{e}^{-G}$ mit dem <strong>Gamow-Faktor</strong></p>
-          $$ G = \frac{2}{\hbar}\int_R^b \sqrt{2m\,\big(V_C(r) - Q_\alpha\big)}\;\mathrm{d}r
-               = \frac{2\sqrt{2mQ_\alpha}}{\hbar}\;b\left[\arccos\sqrt{x} - \sqrt{x(1-x)}\right], \qquad x = \frac{R}{b} , $$
-          <p>wobei $m$ die reduzierte Masse von Alphateilchen und Tochterkern ist. Für $x \ll 1$ wird daraus</p>
-          $$ G \approx 2\pi\eta - \frac{4}{\hbar}\sqrt{2m \cdot \frac{2(Z-2)\,e^2}{4\pi\varepsilon_0}\,R}, \qquad
-             \eta = \frac{2(Z-2)\,e^2}{4\pi\varepsilon_0\,\hbar v} . $$
-          <p>Die Zerfallskonstante ist das Produkt aus der Wahrscheinlichkeit $P_\alpha$, dass sich im Kern überhaupt ein Alphateilchen bildet,
-            der Zahl $f$ der Anläufe gegen den Wall pro Sekunde und der Tunnelwahrscheinlichkeit:</p>
-          $$ \lambda_\alpha = P_\alpha\,f\,\mathrm{e}^{-G}, \qquad f \approx \frac{v_\text{innen}}{2R} \approx 2 \cdot 10^{21}\,\mathrm{s^{-1}} . $$
-          <p>$P_\alpha$ und $f$ ändern sich von Kern zu Kern wenig, $\mathrm{e}^{-G}$ dagegen liegt zwischen etwa $10^{-14}$ und $10^{-39}$. Weil der
-            Hauptterm $2\pi\eta$ proportional zu $1/v \propto 1/\sqrt{Q_\alpha}$ ist, folgt die <strong>Geiger-Nuttall-Regel</strong></p>
-          $$ \log_{10} t_{1/2} = a\,\frac{Z}{\sqrt{Q_\alpha}} + b_Z , $$
-          <p>die Geiger und Nuttall schon 1911 empirisch fanden, lange vor der Quantenmechanik: Für die Isotope eines Elements liegen die
-            Halbwertszeiten auf einer Geraden über $1/\sqrt{Q_\alpha}$ (Abb. 4). Mit $r_0 = 1{,}2\,\mathrm{fm}$ und $P_\alpha \approx 0{,}2$ trifft das
+
+          <ol class="herleitung">
+            <li>
+              <p><strong>Das Gamow-Modell.</strong> Man stellt sich das Alphateilchen als fertigen Baustein in einem Potentialtopf vor. Außerhalb des
+                Berührabstands $R = r_0\left(A_\text{Y}^{1/3} + 4^{1/3}\right)$ spürt es nur noch die Coulomb-Abstoßung des Tochterkerns,</p>
+              $$ \begin{gathered} V_C(r) = \frac{2(Z - 2)\,e^2}{4\pi\varepsilon_0\,r}, \\ \frac{e^2}{4\pi\varepsilon_0} = 1{,}44\,\mathrm{MeV\,fm} . \end{gathered} $$
+            </li>
+            <li>
+              <p>Bei $R \approx 9{,}3\,\mathrm{fm}$ ist der Wall für Uran-238 etwa $28\,\mathrm{MeV}$ hoch. Mit $Q_\alpha = 4{,}3\,\mathrm{MeV}$ liegt der
+                klassische Umkehrpunkt $b = 2(Z-2)\,e^2/(4\pi\varepsilon_0\,Q_\alpha)$ erst bei $60\,\mathrm{fm}$. Der Sommerfeld-Parameter $\eta$ (Schritt 3) liegt bei 17
+                bis 27, die Wellenlänge ist also klein gegen die Breite des Walls, und die WKB-Näherung ist gut. Die Tunnelwahrscheinlichkeit ist
+                $T = \mathrm{e}^{-G}$ mit dem <strong>Gamow-Faktor</strong></p>
+              $$ \begin{gathered} \begin{aligned} G &= \frac{2}{\hbar}\int_R^b \sqrt{2m\,\big(V_C(r) - Q_\alpha\big)}\;\mathrm{d}r \\ &= \frac{2\sqrt{2mQ_\alpha}}{\hbar}\;b\left[\arccos\sqrt{x} - \sqrt{x(1-x)}\right], \end{aligned} \\ x = \frac{R}{b} , \end{gathered} $$
+              <p>wobei $m$ die reduzierte Masse von Alphateilchen und Tochterkern ist.</p>
+            </li>
+            <li>
+              <p>Für $x \ll 1$ wird daraus</p>
+              $$ \begin{gathered} G \approx 2\pi\eta - \frac{4}{\hbar}\sqrt{2m \cdot \frac{2(Z-2)\,e^2}{4\pi\varepsilon_0}\,R}, \\ \eta = \frac{2(Z-2)\,e^2}{4\pi\varepsilon_0\,\hbar v} . \end{gathered} $$
+            </li>
+            <li>
+              <p>Die Zerfallskonstante ist das Produkt aus der Wahrscheinlichkeit $P_\alpha$, dass sich im Kern überhaupt ein Alphateilchen bildet,
+                der Zahl $f$ der Anläufe gegen den Wall pro Sekunde und der Tunnelwahrscheinlichkeit:</p>
+              $$ \lambda_\alpha = P_\alpha\,f\,\mathrm{e}^{-G}, \qquad f \approx \frac{v_\text{innen}}{2R} \approx 2 \cdot 10^{21}\,\mathrm{s^{-1}} . $$
+              <p>$P_\alpha$ und $f$ ändern sich von Kern zu Kern wenig, $\mathrm{e}^{-G}$ dagegen liegt zwischen etwa $10^{-14}$ und $10^{-39}$.</p>
+            </li>
+            <li>
+              <p>Weil der
+                Hauptterm $2\pi\eta$ proportional zu $1/v \propto 1/\sqrt{Q_\alpha}$ ist, folgt die <strong>Geiger-Nuttall-Regel</strong></p>
+              $$ \log_{10} t_{1/2} = a\,\frac{Z}{\sqrt{Q_\alpha}} + b_Z , $$
+              <p>die Geiger und Nuttall schon 1911 empirisch fanden, lange vor der Quantenmechanik: Für die Isotope eines Elements liegen die
+                Halbwertszeiten auf einer Geraden über $1/\sqrt{Q_\alpha}$ (Abb. 4).</p>
+            </li>
+          </ol>
+
+          <p data-symbole='{"N": "Neutronenzahl"}'>Mit $r_0 = 1{,}2\,\mathrm{fm}$ und $P_\alpha \approx 0{,}2$ trifft das
             einfache Modell die gemessenen Halbwertszeiten über 24 Zehnerpotenzen meist auf einen Faktor 2. Deutlich daneben liegen
             ${}^{210}\mathrm{Po}$ und ${}^{208}\mathrm{Po}$: Ihre Töchter haben 124 und 122 Neutronen, sie selbst 126 und 124. Am Schalenabschluss
             $N = 126$ ist ein Alphateilchen schwerer zu bilden, $P_\alpha$ ist kleiner.</p>
@@ -632,7 +706,7 @@
 <path class="achse" d="M48 43.6L52 43.6"/>
 <text x="45" y="47.6" class="klein" text-anchor="end">16</text>
 <text x="226" y="314" class="klein" text-anchor="middle">1/√Q in MeV⁻¹ᐟ²</text>
-<text x="12" y="16" class="klein" text-anchor="start">log₁₀(t½/s)</text>
+<text x="12" y="10" class="klein" text-anchor="start">log₁₀(t½/s)</text>
 <path class="gitter" d="M52 260.3L400 260.3"/>
 <text x="406" y="264.3" class="klein" text-anchor="start">1 µs</text>
 <path class="gitter" d="M52 201.2L400 201.2"/>
@@ -671,7 +745,7 @@
 <text x="77" y="47" class="klein" text-anchor="start">Th (Z = 90)</text>
 <circle class="punkt blau" cx="68" cy="60" r="3.2"/>
 <text x="77" y="64" class="klein blau" text-anchor="start">Po (Z = 84)</text>
-<text x="86.4" y="279.5" class="klein blau halo" text-anchor="start">²¹²Po</text>
+<text x="88" y="275" class="klein blau halo" text-anchor="start">²¹²Po</text>
 <text x="362.9" y="26.2" class="klein kupfer halo" text-anchor="end">²³⁸U</text>
 <path class="hilfslinie blau" d="M311.2 184.3L281.9 126.8"/>
 <path class="hilfslinie blau" d="M311.2 184.3L266.7 135.5"/>
@@ -684,7 +758,7 @@
           </figure>
 
           <p>Ein Bahndrehimpuls $\ell$ des Alphateilchens erhöht die Barriere um den Zentrifugalterm $\hbar^2\ell(\ell+1)/(2mr^2)$ und verlangsamt den
-            Zerfall. Deshalb führen Alphazerfälle von gg-Kernen bevorzugt in den $0^+$-Grundzustand der Tochter.</p>
+            Zerfall. Deshalb, und weil dort $Q_\alpha$ am größten ist, führen Alphazerfälle von gg-Kernen bevorzugt in den $0^+$-Grundzustand der Tochter.</p>
 
           <h2 id="betazerfall">Betazerfall</h2>
           <p>Im Betazerfall wandelt die schwache Wechselwirkung ein Neutron in ein Proton um oder umgekehrt. Auf Quarkebene wird ein d-Quark
@@ -700,8 +774,7 @@
             fehlende Masse liefert.</p>
           <p><strong>Q-Werte mit Atommassen.</strong> Tabelliert sind Massen neutraler Atome $m_A$. Zählt man die Elektronen sorgfältig mit (ihre
             Bindungsenergien vernachlässigt), so ergibt sich</p>
-          $$ Q_{\beta^-} = \big[m_A(Z) - m_A(Z+1)\big]c^2, \qquad Q_\text{EC} = \big[m_A(Z) - m_A(Z-1)\big]c^2, \qquad
-             Q_{\beta^+} = Q_\text{EC} - 2m_ec^2 . $$
+          $$ \begin{gathered} Q_{\beta^-} = \big[m_A(Z) - m_A(Z+1)\big]c^2, \\ Q_\text{EC} = \big[m_A(Z) - m_A(Z-1)\big]c^2, \\ Q_{\beta^+} = Q_\text{EC} - 2m_ec^2 . \end{gathered} $$
           <p>Nur beim Betaplus-Zerfall muss man $2m_ec^2 = 1{,}022\,\mathrm{MeV}$ abziehen: Das Positron wird neu erzeugt, und der Tochterkern hat
             ein Hüllenelektron zu viel. Liegt $Q_\text{EC}$ unter $1{,}022\,\mathrm{MeV}$, ist nur Elektroneneinfang möglich. Welche Isobare
             stabil sind, zeigen die <a href="bindungsenergie.html#stabilitaet">Massenparabeln</a>.</p>
@@ -720,7 +793,7 @@
             (<strong>Kurie-Plot</strong>), ergibt sich eine Gerade, die die Achse bei $E_0$ schneidet.</p>
 
           <figure class="abbildung">
-            <svg class="abb" viewBox="0 0 500 280" role="img" aria-label="Energiespektren aus dem Zerfall von Kupfer-64: Das Elektronenspektrum (blau) hat sein Maximum bei etwa 0,1 MeV und endet bei 0,58 MeV, das Positronenspektrum (rot) ist kleiner, sein Maximum liegt bei etwa 0,2 MeV, es endet bei 0,65 MeV. Gestrichelt die Formen ohne Coulomb-Kraft, sie liegen zwischen beiden.">
+            <svg class="abb" viewBox="0 0 500 280" role="img" aria-label="Energiespektren aus dem Zerfall von Kupfer-64: Das Elektronenspektrum (blau) hat sein Maximum bei etwa 0,1 MeV und endet bei 0,58 MeV, das Positronenspektrum (rot) ist kleiner, sein Maximum liegt bei etwa 0,25 MeV, es endet bei 0,65 MeV. Gestrichelt die Formen ohne Coulomb-Kraft, sie liegen zwischen beiden.">
 <path class="achse" d="M50 236L480 236"/>
 <path class="achse" d="M50 236L50 16"/>
 <path class="achse" d="M50 236L50 240"/>
@@ -747,7 +820,7 @@
 <path class="kurve kupfer" d="M50 236L54.7 235.8L58.7 234.3L61.4 232.6L69.4 225.7L91.4 203.9L104.8 192L112.8 185.7L119.5 180.9L128.2 175.3L135.6 171.1L142.9 167.4L150.3 164.2L159 161L166.3 158.8L174.3 156.9L182.4 155.5L191.7 154.5L201.1 154.1L215.8 154.7L227.8 156.2L243.9 159.5L260.6 164.3L276 169.8L293.4 177L312.1 185.6L363.5 210.8L376.9 216.9L395.6 224.5L413 230.2L425.1 233.2L439.1 235.4L451.1 236" fill="none"/>
 <path class="hilfslinie kupfer" d="M50 236L50.7 228.3L52 222.6L55.3 214.3L60 206.4L66 198.8L72.7 192.2L78.7 187.2L87.4 181.2L96.1 176.2L106.8 171.2L115.5 167.9L123.5 165.4L136.2 162.4L148.3 160.5L159.6 159.5L169 159.2L183 159.6L197.7 161L214.5 163.7L235.2 168.5L254.6 174.2L276 181.6L294 188.5L359.5 215L385.6 224.2L401.7 228.9L411 231.2L420.4 233.1L437.1 235.4L451.1 236" fill="none"/>
 <text x="123.9" y="39.1" class="klein blau halo" text-anchor="start">Elektronen (β⁻, 38,5 %)</text>
-<text x="216.4" y="146.1" class="klein kupfer halo" text-anchor="start">Positronen (β⁺, 17,5 %)</text>
+<text x="140" y="208" class="klein kupfer halo" text-anchor="start">Positronen (β⁺, 17,5 %)</text>
 <path class="hilfslinie blau" d="M405.9 236L405.9 214"/>
 <text x="402.9" y="210" class="klein blau" text-anchor="end">0,58</text>
 <path class="hilfslinie kupfer" d="M451.1 236L451.1 214"/>
@@ -758,7 +831,7 @@
               Feld des Kerns bremst die Elektronen und beschleunigt die Positronen; die Endpunkte (0,58 und 0,65&nbsp;MeV) bleiben gleich.</figcaption>
           </figure>
 
-          <p><strong>Vergleichbare Halbwertszeit.</strong> Integriert man das Spektrum, ist $\lambda = |M_\text{fi}|^2 f(Z', E_0)$ mit dem
+          <p><strong>Vergleichbare Halbwertszeit.</strong> Integriert man das Spektrum, ist $\lambda \propto |M_\text{fi}|^2 f(Z', E_0)$ mit dem
             Fermi-Integral $f$, das stark mit $E_0$ wächst (grob wie $E_0^5$). Das Produkt</p>
           $$ f\,t_{1/2} = \frac{2\pi^3\hbar^7\ln 2}{m_e^5c^4\,|M_\text{fi}|^2} $$
           <p>enthält nur noch das Matrixelement. Weil es viele Größenordnungen überstreicht, gibt man $\log_{10}(ft)$ mit $t$ in Sekunden an. Klein
@@ -769,7 +842,7 @@
             die Spins von Elektron und Neutrino antiparallel (Fermi-Übergang), gilt $\Delta J = 0$; stehen sie parallel (Gamow-Teller-Übergang),
             gilt $\Delta J = 0, \pm 1$ ohne $0 \to 0$. Die Parität ändert sich nicht. Muss das Leptonenpaar einen Bahndrehimpuls $\ell$ mitnehmen,
             ist der Übergang $\ell$-fach <strong>verboten</strong>: Seine reduzierte Wellenlänge $\hbar/p \approx 100\,\mathrm{fm}$ ist groß gegen den
-            Kern, der Überlapp ist pro Einheit $\ell$ um $(kR)^2 \approx 10^{-2}$ bis $10^{-4}$ unterdrückt, und die Parität ändert sich um
+            Kern, die Rate ist pro Einheit $\ell$ um $(kR)^2 \approx 10^{-2}$ bis $10^{-4}$ unterdrückt, und die Parität ändert sich um
             $(-1)^\ell$.</p>
           <div class="tabelle-huelle">
             <table>
@@ -804,17 +877,13 @@
             beim <a href="../atomphysik/auswahlregeln.html">Atom</a> entwickelt man nach Multipolen; jede höhere Ordnung bringt einen Faktor
             $(kR)^2$. Elektrische Multipole $\mathrm{E}L$ ändern die Parität um $(-1)^L$, magnetische $\mathrm{M}L$ um $(-1)^{L+1}$. Die Auswahlregeln
             lauten</p>
-          $$ |J_i - J_f| \le L \le J_i + J_f, \qquad L \ge 1, \qquad \pi_i\pi_f = \begin{cases} (-1)^L & \mathrm{E}L \\ (-1)^{L+1} & \mathrm{M}L \end{cases} $$
+          $$ \begin{gathered} |J_i - J_f| \le L \le J_i + J_f, \qquad L \ge 1, \\ \pi_i\pi_f = \begin{cases} (-1)^L & \mathrm{E}L \\ (-1)^{L+1} & \mathrm{M}L \end{cases} \end{gathered} $$
           <p>Beispiele: $2^+ \to 0^+$ ist reines E2, $1^- \to 0^+$ reines E1, $\tfrac32^+ \to \tfrac12^+$ eine Mischung aus M1 und E2. Weil jede
             Ordnung den Übergang um viele Zehnerpotenzen bremst, dominiert der niedrigste erlaubte Multipol. Nur M$L$ und E$(L{+}1)$ liegen oft
             nah genug beieinander, um sich zu mischen.</p>
           <p><strong>Weisskopf-Abschätzung.</strong> Nimmt man an, dass ein einziges Proton seinen Zustand wechselt, ergeben sich mit $E_\gamma$ in
             MeV und $\lambda$ in $\mathrm{s^{-1}}$ die Weisskopf-Raten</p>
-          $$ \begin{aligned}
-             \lambda(\mathrm{E1}) &\approx 1{,}0 \cdot 10^{14}\,A^{2/3}E_\gamma^3, & \lambda(\mathrm{M1}) &\approx 5{,}6 \cdot 10^{13}\,E_\gamma^3, \\
-             \lambda(\mathrm{E2}) &\approx 7{,}3 \cdot 10^{7}\,A^{4/3}E_\gamma^5, & \lambda(\mathrm{M2}) &\approx 3{,}5 \cdot 10^{7}\,A^{2/3}E_\gamma^5, \\
-             \lambda(\mathrm{E3}) &\approx 34\,A^{2}E_\gamma^7, & \lambda(\mathrm{M4}) &\approx 4{,}5 \cdot 10^{-6}\,A^{2}E_\gamma^9 .
-             \end{aligned} $$
+          $$ \begin{aligned} \lambda(\mathrm{E1}) &\approx 1{,}0 \cdot 10^{14}\,A^{2/3}E_\gamma^3, \\ \lambda(\mathrm{M1}) &\approx 5{,}6 \cdot 10^{13}\,E_\gamma^3, \\ \lambda(\mathrm{E2}) &\approx 7{,}3 \cdot 10^{7}\,A^{4/3}E_\gamma^5, \\ \lambda(\mathrm{M2}) &\approx 3{,}5 \cdot 10^{7}\,A^{2/3}E_\gamma^5, \\ \lambda(\mathrm{E3}) &\approx 34\,A^{2}E_\gamma^7, \\ \lambda(\mathrm{M4}) &\approx 4{,}5 \cdot 10^{-6}\,A^{2}E_\gamma^9 . \end{aligned} $$
           <p>Allgemein wächst die Rate wie $E_\gamma^{2L+1}$. Die meisten E1-, M1- und E2-Übergänge dauern einige Femtosekunden bis
             Nanosekunden (Abb. 6). Gemessene E2-Raten sind oft das Zehn- bis Hundertfache der Weisskopf-Schätzung: Dann bewegen sich viele Nukleonen
             gemeinsam, etwa bei der Rotation deformierter Kerne. Das Verhältnis zur Weisskopf-Einheit ist so ein Maß für Kollektivität.</p>
@@ -912,10 +981,9 @@
 
           <div class="merkkasten">
             <span class="titel">Merke: die drei Zerfallsarten</span>
-            $$ Q_\alpha = B(\mathrm{Y}) - B(\mathrm{X}) + 28{,}3\,\mathrm{MeV}, \qquad \lambda_\alpha = P_\alpha\,f\,\mathrm{e}^{-G}, \qquad
-               \log_{10} t_{1/2} = a\,\frac{Z}{\sqrt{Q_\alpha}} + b_Z $$
-            $$ Q_{\beta^-} = \big[m_A(Z) - m_A(Z+1)\big]c^2, \qquad Q_{\beta^+} = \big[m_A(Z) - m_A(Z-1)\big]c^2 - 2m_ec^2 $$
-            $$ \Gamma = \frac{\hbar}{\tau}, \qquad |J_i - J_f| \le L \le J_i + J_f, \qquad \lambda_\gamma \propto E_\gamma^{2L+1} $$
+            $$ \begin{gathered} Q_\alpha = B(\mathrm{Y}) - B(\mathrm{X}) + 28{,}3\,\mathrm{MeV}, \\ \lambda_\alpha = P_\alpha\,f\,\mathrm{e}^{-G}, \qquad \log_{10} t_{1/2} = a\,\frac{Z}{\sqrt{Q_\alpha}} + b_Z \end{gathered} $$
+            $$ \begin{gathered} Q_{\beta^-} = \big[m_A(Z) - m_A(Z+1)\big]c^2, \\ Q_{\beta^+} = \big[m_A(Z) - m_A(Z-1)\big]c^2 - 2m_ec^2 \end{gathered} $$
+            $$ \begin{gathered} \Gamma = \frac{\hbar}{\tau}, \qquad |J_i - J_f| \le L \le J_i + J_f, \\ \lambda_\gamma \propto E_\gamma^{2L+1} \end{gathered} $$
           </div>
         </section>
 
@@ -931,8 +999,7 @@
             <ol class="schritte">
               <li>
                 <p><strong>Zahl der C-14-Kerne</strong> in einem Gramm Kohlenstoff:</p>
-                $$ N = \frac{1\,\mathrm{g}}{12{,}01\,\mathrm{g/mol}} \cdot 6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}} \cdot 1{,}2 \cdot 10^{-12}
-                     = 6{,}02 \cdot 10^{10} . $$
+                $$ \begin{aligned} N &= \frac{1\,\mathrm{g}}{12{,}01\,\mathrm{g/mol}} \cdot 6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}} \\ &\quad \cdot 1{,}2 \cdot 10^{-12} = 6{,}02 \cdot 10^{10} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Zerfallskonstante:</strong></p>
@@ -940,11 +1007,11 @@
               </li>
               <li>
                 <p><strong>Aktivität von lebendem Holz:</strong></p>
-                $$ a_0 = \lambda N = 3{,}85 \cdot 10^{-12}\,\mathrm{s^{-1}} \cdot 6{,}02 \cdot 10^{10} = 0{,}232\,\mathrm{Bq} \text{ pro Gramm} . $$
+                $$ \begin{aligned} a_0 &= \lambda N = 3{,}85 \cdot 10^{-12}\,\mathrm{s^{-1}} \cdot 6{,}02 \cdot 10^{10} \\ &= 0{,}232\,\mathrm{Bq} \text{ pro Gramm} . \end{aligned} $$
               </li>
               <li>
-                <p><strong>Alter</strong> aus $a = a_0\,\mathrm{e}^{-\lambda t}$, mit $\tau = t_{1/2}/\ln 2 = 8224\,\mathrm{a}$:</p>
-                $$ t = \tau\,\ln\frac{a_0}{a} = 8224\,\mathrm{a} \cdot \ln\frac{0{,}232}{0{,}100} = 8224\,\mathrm{a} \cdot 0{,}842 = 6920\,\mathrm{a} . $$
+                <p><strong>Alter</strong> aus $a = a_0\,\mathrm{e}^{-\lambda t}$, mit $\tau = t_{1/2}/\ln 2 = 8223\,\mathrm{a}$:</p>
+                $$ \begin{aligned} t &= \tau\,\ln\frac{a_0}{a} = 8223\,\mathrm{a} \cdot \ln\frac{0{,}232}{0{,}100} \\ &= 8223\,\mathrm{a} \cdot 0{,}842 = 6920\,\mathrm{a} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Einheitencheck:</strong> $\lambda N$ hat die Einheit $\mathrm{s^{-1}}$, also Zerfälle pro Sekunde; im Logarithmus
@@ -969,12 +1036,11 @@
               <li>
                 <p><strong>Q-Wert.</strong> Die Massenzahlen sind auf beiden Seiten gleich, daher kürzen sich die $A \cdot u$-Anteile, und es
                   bleiben die Massenexzesse:</p>
-                $$ Q_\alpha = \Delta(\mathrm{Ra}) - \Delta(\mathrm{Rn}) - \Delta(\mathrm{He}) = (23{,}669 - 16{,}374 - 2{,}425)\,\mathrm{MeV} = 4{,}870\,\mathrm{MeV} . $$
+                $$ \begin{aligned} Q_\alpha &= \Delta(\mathrm{Ra}) - \Delta(\mathrm{Rn}) - \Delta(\mathrm{He}) \\ &= (23{,}669 - 16{,}374 - 2{,}425)\,\mathrm{MeV} \\ &= 4{,}870\,\mathrm{MeV} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Aufteilung.</strong> Gleich große Impulse, also $E_\alpha m_\alpha = E_\text{Rn} m_\text{Rn}$:</p>
-                $$ E_\alpha = Q_\alpha\,\frac{m_\text{Rn}}{m_\text{Rn} + m_\alpha} = 4{,}870\,\mathrm{MeV} \cdot \frac{222{,}018}{226{,}021} = 4{,}784\,\mathrm{MeV},
-                   \qquad E_\text{Rn} = 0{,}086\,\mathrm{MeV} . $$
+                $$ \begin{gathered} \begin{aligned} E_\alpha &= Q_\alpha\,\frac{m_\text{Rn}}{m_\text{Rn} + m_\alpha} \\ &= 4{,}870\,\mathrm{MeV} \cdot \frac{222{,}018}{226{,}021} = 4{,}784\,\mathrm{MeV}, \end{aligned} \\ E_\text{Rn} = 0{,}086\,\mathrm{MeV} . \end{gathered} $$
               </li>
               <li>
                 <p><strong>Geschwindigkeit</strong> des Alphateilchens ($m_\alpha c^2 = 3727\,\mathrm{MeV}$):</p>
@@ -982,8 +1048,7 @@
               </li>
               <li>
                 <p><strong>Aktivität</strong> von einem Gramm:</p>
-                $$ \begin{aligned} N &= \frac{6{,}022 \cdot 10^{23}}{226{,}03} = 2{,}664 \cdot 10^{21}, \\
-                   A &= \frac{\ln 2}{1600 \cdot 3{,}156 \cdot 10^{7}\,\mathrm{s}} \cdot 2{,}664 \cdot 10^{21} = 3{,}66 \cdot 10^{10}\,\mathrm{Bq} . \end{aligned} $$
+                $$ \begin{aligned} N &= \frac{6{,}022 \cdot 10^{23}}{226{,}03} = 2{,}664 \cdot 10^{21}, \\ A &= \frac{\ln 2}{1600 \cdot 3{,}156 \cdot 10^{7}\,\mathrm{s}} \cdot 2{,}664 \cdot 10^{21} \\ &= 3{,}66 \cdot 10^{10}\,\mathrm{Bq} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Einheitencheck:</strong> Massenexzesse in MeV ergeben $Q$ in MeV; das Massenverhältnis ist dimensionslos.</p>
@@ -1006,17 +1071,15 @@
             <ol class="schritte">
               <li>
                 <p><strong>Zahl der K-40-Kerne:</strong></p>
-                $$ N = \frac{140\,\mathrm{g}}{39{,}10\,\mathrm{g/mol}} \cdot 6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}} \cdot 1{,}17 \cdot 10^{-4} = 2{,}52 \cdot 10^{20} . $$
+                $$ \begin{aligned} N &= \frac{140\,\mathrm{g}}{39{,}10\,\mathrm{g/mol}} \cdot 6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}} \\ &\quad \cdot 1{,}17 \cdot 10^{-4} = 2{,}52 \cdot 10^{20} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Aktivität:</strong></p>
-                $$ \begin{aligned} A &= \frac{\ln 2}{1{,}248 \cdot 10^{9} \cdot 3{,}156 \cdot 10^{7}\,\mathrm{s}} \cdot 2{,}52 \cdot 10^{20} \\
-                   &= 1{,}76 \cdot 10^{-17}\,\mathrm{s^{-1}} \cdot 2{,}52 \cdot 10^{20} = 4{,}4 \cdot 10^{3}\,\mathrm{Bq} . \end{aligned} $$
+                $$ \begin{aligned} A &= \frac{\ln 2}{1{,}248 \cdot 10^{9} \cdot 3{,}156 \cdot 10^{7}\,\mathrm{s}} \cdot 2{,}52 \cdot 10^{20} \\  &= 1{,}76 \cdot 10^{-17}\,\mathrm{s^{-1}} \cdot 2{,}52 \cdot 10^{20} \\ &= 4{,}4 \cdot 10^{3}\,\mathrm{Bq} . \end{aligned} $$
               </li>
               <li>
                 <p><strong>Q-Werte</strong> mit Atommassen (Massenexzessen):</p>
-                $$ Q_{\beta^-} = \Delta(\mathrm{K}) - \Delta(\mathrm{Ca}) = 1{,}311\,\mathrm{MeV}, \qquad
-                   Q_\text{EC} = \Delta(\mathrm{K}) - \Delta(\mathrm{Ar}) = 1{,}505\,\mathrm{MeV}, $$
+                $$ \begin{gathered} Q_{\beta^-} = \Delta(\mathrm{K}) - \Delta(\mathrm{Ca}) = 1{,}311\,\mathrm{MeV}, \\ Q_\text{EC} = \Delta(\mathrm{K}) - \Delta(\mathrm{Ar}) = 1{,}505\,\mathrm{MeV}, \end{gathered} $$
                 $$ Q_{\beta^+} = Q_\text{EC} - 1{,}022\,\mathrm{MeV} = 0{,}483\,\mathrm{MeV} . $$
               </li>
               <li>
@@ -1024,7 +1087,7 @@
               </li>
             </ol>
             <p><strong>Ergebnis und Plausibilität:</strong> In dir zerfallen pro Sekunde etwa 4400 Kaliumkerne. Alle drei Zerfallsarten sind
-              möglich, denn alle Q-Werte sind positiv. Dass Kalium-40 trotzdem 1,25 Milliarden Jahre lebt, liegt an den großen Spinunterschieden
+              möglich, denn alle Q-Werte sind positiv. Dass Kalium-40 trotzdem eine Halbwertszeit von 1,25 Milliarden Jahren hat, liegt an den großen Spinunterschieden
               ($4^-$ gegen $0^+$): Der Betazerfall ist dreifach verboten. Rund 90&nbsp;% laufen als Betaminus-Zerfall, gut 10&nbsp;% als
               Elektroneneinfang, und Positronen entstehen nur in etwa einem von $10^5$ Fällen (Abb. 2).</p>
           </div>
@@ -1032,7 +1095,7 @@
 
         <section class="tab" id="aufgaben" data-titel="Aufgaben">
 
-          <p>Konstanten: $m_ec^2 = 0{,}511\,\mathrm{MeV}$, $1\,\mathrm{u} = 931{,}494\,\mathrm{MeV}/c^2$,
+          <p>Konstanten: $m_ec^2 = 0{,}511\,\mathrm{MeV}$, $1\,\mathrm{u} = 931{,}494\,\mathrm{MeV}/c^2 = 1{,}6605 \cdot 10^{-27}\,\mathrm{kg}$,
             $e^2/(4\pi\varepsilon_0) = 1{,}44\,\mathrm{MeV\,fm}$, $\hbar c = 197{,}3\,\mathrm{MeV\,fm}$, $1\,\mathrm{a} = 3{,}156 \cdot 10^7\,\mathrm{s}$.
             Massenexzesse aus AME2020, gerundet.</p>
 
@@ -1046,6 +1109,12 @@
               <li>Welcher Bruchteil ist nach 30 Tagen noch vorhanden?</li>
               <li>Nach wie vielen Tagen ist weniger als 1&nbsp;% übrig?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Zerfallskonstante <span class="eingabe"><input data-wert="1.0003" data-einheit="· 10⁻⁶ s⁻¹"> <span class="einheit">· 10⁻⁶ s⁻¹</span></span></label>
+              <label>Lebensdauer <span class="eingabe"><input data-wert="11.57" data-einheit="d"> <span class="einheit">d</span></span></label>
+              <label>Rest nach 30 Tagen <span class="eingabe"><input data-wert="7.4809" data-einheit="%"> <span class="einheit">%</span></span></label>
+              <label>unter 1 % nach <span class="eingabe"><input data-wert="53.284" data-einheit="d"> <span class="einheit">d</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Rechne die Halbwertszeit in Sekunden um und benutze $t_{1/2} = \ln 2/\lambda$; die mittlere Lebensdauer ist $1/\lambda$. Für (b) und (c) ist $N/N_0 = 2^{-t/t_{1/2}}$ bequemer als die e-Funktion. Für (c) logarithmierst du diese Gleichung.</p>
@@ -1060,7 +1129,7 @@
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"n": "Neutron", "p": "Proton", "e": "Elektron"}'>
             <h3>Aufgabe 2: Das freie Neutron
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
@@ -1071,6 +1140,10 @@
               <li>Welche größte kinetische Energie kann das Elektron haben? Warum ist das nur eine obere Grenze?</li>
               <li>Berechne die Halbwertszeit des Neutrons.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Q-Wert <span class="eingabe"><input data-wert="0.782" data-einheit="MeV"> <span class="einheit">MeV</span></span></label>
+              <label>Halbwertszeit <span class="eingabe"><input data-wert="10.143" data-einheit="min"> <span class="einheit">min</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Der Q-Wert ist die Masse vorher minus die Masse aller Teilchen nachher, mal $c^2$; das Elektron zählt mit, das Antineutrino ist praktisch masselos. Für das Proton schreibst du dieselbe Bilanz für die umgekehrte Umwandlung auf. Für (b): Auf wie viele Teilchen verteilt sich die frei werdende Energie? Für (c) unterscheide sorgfältig zwischen $\tau_n$ und $t_{1/2}$.</p>
@@ -1078,7 +1151,7 @@
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <p><strong>Teil a:</strong> $Q = (939{,}565 - 938{,}272 - 0{,}511)\,\mathrm{MeV} = 0{,}782\,\mathrm{MeV}$. Für das Proton wäre
-                $Q = m_p - m_n - m_e \lt 0$; ohne Energiezufuhr verboten. Im Kern kann die Bindungsenergie die Differenz liefern.</p>
+                $Q = (m_p - m_n - m_e)c^2 \lt 0$; ohne Energiezufuhr verboten. Im Kern kann die Bindungsenergie die Differenz liefern.</p>
               <p><strong>Teil b:</strong> Höchstens $0{,}782\,\mathrm{MeV}$, wenn das Antineutrino fast keine Energie bekommt (der Rückstoß des Protons
                 ist mit unter $1\,\mathrm{keV}$ vernachlässigbar). Meist teilen sich Elektron und Antineutrino die Energie; das Spektrum ist kontinuierlich.</p>
               <p><strong>Teil c:</strong> $t_{1/2} = 878\,\mathrm{s} \cdot \ln 2 = 609\,\mathrm{s} = 10{,}1\,\mathrm{min}$. Vorsicht beim Nachschlagen:
@@ -1086,7 +1159,7 @@
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"μ": "Mikro (Vorsatz, 10⁻⁶)"}'>
             <h3>Aufgabe 3: Radon im Keller
               <span class="schwierigkeit" data-stufe="mittel">mittel</span>
             </h3>
@@ -1096,9 +1169,15 @@
               <li>Wie viele Radonatome befinden sich im Raum? Welche Masse ist das?</li>
               <li>Das Radon stammt aus Radium-226 ($t_{1/2} = 1600\,\mathrm{a}$) im Boden. Warum ist die Radon-Aktivität im Boden gleich der
                 Radium-Aktivität? Wie viel Radium braucht man, um die Aktivität im Raum zu erzeugen?</li>
-              <li>Ein frisch verfugter Raum enthält zunächst kein Radon. Nach welcher Zeit hat die Radon-Aktivität einer eingeschlossenen
-                Radiumprobe 95&nbsp;% ihres Endwerts erreicht?</li>
+              <li>Eine Radiumprobe ohne Radon wird dicht verschlossen. Nach welcher Zeit hat die Radon-Aktivität
+                darin 95&nbsp;% ihres Endwerts erreicht?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Zahl der Atome <span class="eingabe"><input data-wert="7.1424" data-einheit="· 10⁹"> <span class="einheit">· 10⁹</span></span></label>
+              <label>Masse <span class="eingabe"><input data-wert="2.6329" data-einheit="pg" data-toleranz="0.03"> <span class="einheit">pg</span></span></label>
+              <label>Masse des Radiums <span class="eingabe"><input data-wert="0.41008" data-einheit="μg"> <span class="einheit">μg</span></span></label>
+              <label>Zeit bis 95 % <span class="eingabe"><input data-wert="16.51" data-einheit="d"> <span class="einheit">d</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Welche Gesamtaktivität steckt im Raum, und wie hängt die Aktivität mit der Zahl der Atome zusammen? Für (b): Was heißt Gleichgewicht für Nachlieferung und Zerfall von Radon? Für (c): Wie wächst die Radon-Aktivität auf ihren Endwert zu, und wann fehlen nur noch 5&nbsp;%?</p>
@@ -1111,14 +1190,14 @@
                 Billionstel Gramm.</p>
               <p><strong>Teil b:</strong> Radium lebt 150&nbsp;000-mal länger als Radon: säkulares Gleichgewicht, $\lambda_\text{Ra}N_\text{Ra} = \lambda_\text{Rn}N_\text{Rn}$.
                 Für $1{,}5 \cdot 10^4\,\mathrm{Bq}$ Radium braucht man $N = A/\lambda_\text{Ra} = 1{,}5 \cdot 10^4 \cdot 1600 \cdot 3{,}156 \cdot 10^7/\ln 2 = 1{,}09 \cdot 10^{15}$
-                Kerne, das sind $0{,}41\,\mu\mathrm{g}$. Gewöhnlicher Boden mit rund $30\,\mathrm{Bq}$ Radium pro Kilogramm enthält davon genug in
-                wenigen hundert Kilogramm, wenn auch nur ein Teil des Radons aus den Körnern entweicht.</p>
+                Kerne, das sind $0{,}41\,\mu\mathrm{g}$. Gewöhnlicher Boden mit rund $30\,\mathrm{Bq}$ Radium pro Kilogramm enthält so viel in
+                rund $500\,\mathrm{kg}$. Weil nur ein Teil des Radons aus den Körnern entweicht und der Raum lüftet, braucht es in Wirklichkeit einige Tonnen.</p>
               <p><strong>Teil c:</strong> $A_\text{Rn} = A_\text{Ra}(1 - \mathrm{e}^{-\lambda_\text{Rn}t}) = 0{,}95\,A_\text{Ra}$ ergibt
                 $t = \ln 20/\lambda_\text{Rn} = 3{,}00/(2{,}10 \cdot 10^{-6}\,\mathrm{s^{-1}}) = 1{,}43 \cdot 10^{6}\,\mathrm{s} = 16{,}5\,\mathrm{d}$, gut vier Halbwertszeiten.</p>
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"β": "Betazerfall (β⁺: mit Positron)"}'>
             <h3>Aufgabe 4: Natrium-22 und die Positronen-Emissions-Tomographie
               <span class="schwierigkeit" data-stufe="mittel">mittel</span>
             </h3>
@@ -1131,6 +1210,11 @@
               <li>Das Positron zerstrahlt mit einem Elektron. Warum fliegen zwei Photonen von je $511\,\mathrm{keV}$ fast genau entgegengesetzt, und
                 wie nutzt die PET das?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$Q_\text{EC}$ <span class="eingabe"><input data-wert="2.843" data-einheit="MeV" data-toleranz="0.005"> <span class="einheit">MeV</span></span></label>
+              <label>$Q_{\beta^+}$ <span class="eingabe"><input data-wert="1.821" data-einheit="MeV" data-toleranz="0.005"> <span class="einheit">MeV</span></span></label>
+              <label>Endpunktenergie <span class="eingabe"><input data-wert="546" data-einheit="keV" data-toleranz="0.005"> <span class="einheit">keV</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Wie bekommst du $Q$ aus Massenexzessen, und braucht der $\beta^+$-Zerfall mehr Energie als der Elektroneneinfang? Für (b): Steht die Anregungsenergie des Neon dem Positron zur Verfügung? Für (c): Welche Drehimpulse kann ein Photon zwischen Spin 2 und Spin 0 tragen, und welche Parität hat E-Strahlung? Für (d): Was verlangt die Impulserhaltung, wenn Positron und Elektron fast in Ruhe zerstrahlen?</p>
@@ -1151,7 +1235,7 @@
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"μ": "Mikro (Vorsatz, 10⁻⁶)"}'>
             <h3>Aufgabe 5: Zwei Polonium-Isotope
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -1163,9 +1247,17 @@
               <li>Schätze mit $G \approx 2\pi\eta - \text{const}$ das Verhältnis der Halbwertszeiten ab. Warum fällt die Konstante heraus?</li>
               <li>Vergleiche mit dem gemessenen Verhältnis. Was könnte den Rest erklären?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$v/c$ für Po-210 <span class="eingabe"><input data-wert="0.054401"> <span class="einheit"></span></span></label>
+              <label>$v/c$ für Po-212 <span class="eingabe"><input data-wert="0.069972"> <span class="einheit"></span></span></label>
+              <label>$\eta$ für Po-210 <span class="eingabe"><input data-wert="22.005"> <span class="einheit"></span></span></label>
+              <label>$\eta$ für Po-212 <span class="eingabe"><input data-wert="17.108"> <span class="einheit"></span></span></label>
+              <label>Verhältnis geschätzt <span class="eingabe"><input data-wert="2.4" data-einheit="· 10¹³" data-toleranz="0.1"> <span class="einheit">· 10¹³</span></span></label>
+              <label>Verhältnis gemessen <span class="eingabe"><input data-wert="4.1114" data-einheit="· 10¹³"> <span class="einheit">· 10¹³</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
-              <p>Für (a): Wie hängen $Q_\alpha$ und Geschwindigkeit zusammen, und welche Masse gehört in die Formel? Für (b): Wie hängt die Halbwertszeit vom Gamow-Faktor $G$ ab, und welche Terme von $G$ unterscheiden sich bei den beiden Kernen? Für (c): Welche Annahme über die Kerne steckt in (b), und ist an der Neutronenzahl von Po-210 etwas besonders?</p>
+              <p>Für (a): Wie hängen $Q_\alpha$ und Geschwindigkeit zusammen, und welche Masse gehört in die Formel? Für (b): Wie hängt die Halbwertszeit vom Gamow-Faktor $G$ ab, und welche Terme von $G$ unterscheiden sich bei den beiden Kernen? Für (c): Welche Annahme über die Kerne steckt in (b), und ist an der Neutronenzahl von Po-210 etwas Besonderes?</p>
             </details>
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
@@ -1195,6 +1287,11 @@
               <li>Nach welcher Zeit ist die Technetium-Aktivität am größten, und wie groß ist sie dann?</li>
               <li>Welches Verhältnis $A_\text{Tc}/A_\text{Mo}$ stellt sich nach langer Zeit ein? Was für ein Gleichgewicht ist das?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Zeit <span class="eingabe"><input data-wert="22.847" data-einheit="h"> <span class="einheit">h</span></span></label>
+              <label>größte Aktivität <span class="eingabe"><input data-wert="6.8887" data-einheit="GBq"> <span class="einheit">GBq</span></span></label>
+              <label>Verhältnis <span class="eingabe"><input data-wert="0.96391"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Nimm die Bateman-Lösung für $N_B(t)$ aus der Vertiefung, ersetze $\lambda_A N_A(0)$ durch die Anfangsaktivität des Molybdäns und multipliziere mit dem Verzweigungsverhältnis $b$; die Aktivität ist $A_\text{Tc} = \lambda_B N_B$. Für (b) setzt du die Ableitung nach $t$ null. Für (c): Welche der beiden Exponentialfunktionen ist nach langer Zeit vernachlässigbar?</p>
@@ -1203,7 +1300,7 @@
               <summary>Lösung anzeigen</summary>
               <p><strong>Teil a:</strong> Mit $\lambda_A = \ln 2/65{,}9\,\mathrm{h} = 0{,}01052\,\mathrm{h^{-1}}$ und
                 $\lambda_B = \ln 2/6{,}01\,\mathrm{h} = 0{,}1153\,\mathrm{h^{-1}}$ und $b = 0{,}876$ wird aus der Bateman-Lösung</p>
-              $$ A_\text{Tc}(t) = \lambda_B N_B = b\,A_\text{Mo}(0)\,\frac{\lambda_B}{\lambda_B - \lambda_A}\left(\mathrm{e}^{-\lambda_A t} - \mathrm{e}^{-\lambda_B t}\right) . $$
+              $$ \begin{aligned} A_\text{Tc}(t) &= \lambda_B N_B \\ &= b\,A_\text{Mo}(0)\,\frac{\lambda_B}{\lambda_B - \lambda_A}\left(\mathrm{e}^{-\lambda_A t} - \mathrm{e}^{-\lambda_B t}\right) . \end{aligned} $$
               <p><strong>Teil b:</strong> Ableitung null: $\lambda_A\mathrm{e}^{-\lambda_A t} = \lambda_B\mathrm{e}^{-\lambda_B t}$, also</p>
               $$ t_\text{max} = \frac{\ln(\lambda_B/\lambda_A)}{\lambda_B - \lambda_A} = \frac{\ln 10{,}96}{0{,}1048\,\mathrm{h^{-1}}} = 22{,}8\,\mathrm{h} . $$
               <p>Dann ist $A_\text{Tc} = 0{,}876 \cdot 10\,\mathrm{GBq} \cdot 1{,}100 \cdot (0{,}7864 - 0{,}0717) = 6{,}9\,\mathrm{GBq}$. Praktisch: Den

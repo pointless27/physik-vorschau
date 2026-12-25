@@ -137,8 +137,9 @@
         satz += "Der Einfallswinkel liegt über dem Grenzwinkel von " + zahl(grenz, 1) +
           "°. Es tritt kein Licht in den dünneren Stoff über, alles wird reflektiert.";
       } else {
-        satz += "Der Strahl knickt " + (n2 > n1 ? "zum Lot hin" : "vom Lot weg") + " auf β = " +
-          zahl(b * 180 / Math.PI, 1) + "°. " + prozent(R) + " des unpolarisierten Lichts werden reflektiert.";
+        satz += (z.alpha === 0 ? "Der Strahl geht senkrecht durch und knickt nicht. " :
+          "Der Strahl knickt " + (n2 > n1 ? "zum Lot hin" : "vom Lot weg") + " auf β = " +
+          zahl(b * 180 / Math.PI, 1) + "°. ") + prozent(R) + " des unpolarisierten Lichts werden reflektiert.";
         if (Math.abs(z.alpha - brewster) < 1.5) {
           satz += " Nahe dem Brewster-Winkel (" + zahl(brewster, 1) + "°) wird p-polarisiertes Licht fast gar nicht reflektiert.";
         } else if (grenz !== null) {

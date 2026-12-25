@@ -9,7 +9,8 @@ var SITE = {
      sonst untertitel (beschreibung ist Kopf der Bereichsseite), weiter = Linktext
      unten rechts, breit = breite Karte im Abschnitt „Physik von Grund
      auf“, sonst schmale Karte im Abschnitt „Zum Staunen und
-     Ausprobieren“ (neben dem Interaktiven Universum). */
+     Ausprobieren“ (neben dem Interaktiven Universum), bild = Titelbild
+     der Karte (Verhältnis 2:1, gerechnet von werkzeuge/startseite_bilder.py). */
   zweige: [
     {
       id: "physik",
@@ -21,6 +22,7 @@ var SITE = {
       reiter: ["verstehen", "vertiefung", "beispiele", "aufgaben"],
       seitenart: "Vier Reiter: anschaulich für Neugierige, dazu Herleitungen, Beispielrechnungen und Aufgaben für Fortgeschrittene.",
       weiter: "Zu den Physik-Themen →",
+      bild: "bilder/startseite/physik.jpg",
       breit: true,
       /* Einstiegs-Empfehlung auf der Startseiten-Karte (2026-11-29):
          lila Hinweis, Link auf <datei>#<ziel> (Fachgebiet aufgeklappt) */
@@ -39,6 +41,7 @@ var SITE = {
       reiter: ["verstehen", "beispiele", "aufgaben"],
       seitenart: "Drei Reiter: „Verstehen“ erklärt die Mathematik selbst, dazu Beispielrechnungen und Aufgaben.",
       weiter: "Zum Werkzeugkasten →",
+      bild: "bilder/startseite/grundlagen.jpg",
       breit: true
     },
     {
@@ -51,6 +54,7 @@ var SITE = {
       reiter: ["verstehen", "vertiefung", "beispiele", "aufgaben"],
       seitenart: "Vier Reiter: anschaulich für Neugierige, dazu Definitionen, Herleitungen, Beispielrechnungen und Aufgaben für Fortgeschrittene.",
       weiter: "Zur Mathematik →",
+      bild: "bilder/startseite/mathematik.jpg",
       breit: true
     },
     {
@@ -63,19 +67,21 @@ var SITE = {
       beschreibung: "Wie Sterne leuchten, leben und sterben, was Galaxien zusammenhält und wie das Universum entstanden ist.",
       reiter: [],
       seitenart: "Erklärseiten: ein durchgehender Text zum Lesen. Wer nachrechnen möchte, klappt die Rechenkästen auf.",
-      weiter: "Ab zu den Sternen →"
+      weiter: "Ab zu den Sternen →",
+      bild: "bilder/startseite/astrophysik.jpg"
     },
     {
       id: "alltagsphysik",
       name: "Physik im Alltag",
       kurzname: "Alltag",
       datei: "themen/physik-im-alltag.html",
-      untertitel: "Himmel, Strom, Technik, Wetter",
-      kartentext: "Warum ist der Himmel blau, und wie kommt der Strom in die Steckdose? Antworten auf Fragen aus Technik, Wetter und dem täglichen Leben.",
-      beschreibung: "Warum ist der Himmel blau? Wie funktioniert Strom? Die Physik hinter den Dingen, die uns jeden Tag begegnen.",
+      untertitel: "Erstaunliches, das jeden Tag passiert",
+      kartentext: "Dein Kopf altert schneller als deine Füße, und eine Wolke wiegt 500 Tonnen. Wenige Themen aus dem täglichen Leben, aber nur solche, die überraschen.",
+      beschreibung: "Wenige Themen, aber nur solche, die überraschen: Physik aus dem Alltag, bei der die naheliegende Antwort falsch ist.",
       reiter: [],
       seitenart: "Erklärseiten: ein durchgehender Text zum Lesen. Wer nachrechnen möchte, klappt die Rechenkästen auf.",
-      weiter: "Was steckt im Alltag? →"
+      weiter: "Was steckt im Alltag? →",
+      bild: "bilder/startseite/alltag.jpg"
     }
   ],
 
@@ -85,10 +91,96 @@ var SITE = {
      (markiert den Menüeintrag), Icon in ICONS (js/seite.js). */
   extras: [
     { id: "landkarte", name: "Themen-Landkarte", zeile: "Was baut worauf auf?", datei: "themen/landkarte.html", stichworte: ["Lernpfad", "Voraussetzungen", "Wissensgraph"] },
-    { id: "formelsammlung", name: "Formelsammlung", zeile: "Alle Merkkästen, zum Ausdrucken", datei: "themen/formelsammlung.html", stichworte: ["Formeln", "Spickzettel", "PDF", "drucken"] },
+    { id: "formelsammlung", name: "Formelsammlung", zeile: "Alle Formeln auf einen Blick", datei: "themen/formelsammlung.html", stichworte: ["Formeln", "Spickzettel", "PDF", "drucken"] },
     { id: "glossar", name: "Glossar", zeile: "Fachbegriffe und Formelzeichen", datei: "themen/glossar.html", stichworte: ["Begriffe", "Lexikon", "Formelzeichen", "Symbole", "Einheiten"] },
     { id: "energie-leiter", name: "Energie-Leiter", zeile: "Von 10⁻²⁴ bis 10⁴⁸ Joule", datei: "themen/energie-leiter.html", stichworte: ["Energie", "Joule", "Größenordnung", "Umrechner", "kWh", "Kalorien"] }
   ],
+
+  /* Die 3D-Modelle des Interaktiven Universums. Die Karten mit Bild und Text
+     stehen fest in themen/interaktives-universum.html; diese Liste braucht
+     die Themensuche, und die Startseite zählt daraus die Modelle. Neues
+     Modell: hier UND dort eintragen. bild = Vorschaubild in themen/universum/
+     (für die Themenübersicht). suchziel = steht ganz oben, wenn
+     genau das gesucht wird. */
+  /* Sammelseite der kleinen Modelle (Liste in js/zum-spielen.js); hier nur
+     für die Themensuche */
+  spielseite: { id: "zum-spielen", name: "Zum Spielen", zeile: "20 kleine Modelle zum Ausprobieren", datei: "themen/zum-spielen.html", stichworte: ["Spiel", "Spiele", "spielen", "ausprobieren", "Simulation", "Experimente", "Modelle"] },
+
+  
+  spiele: [
+    { modell: "einschlag", kurz: "Einschlag aus dem All", skript: "einschlaege", thema: "einschlaege", frage: "Wie groß muss ein Brocken sein, damit ein Krater bleibt?", tu: "Wähle Größe, Tempo und Winkel und lass den Brocken einschlagen." },
+    { modell: "kanone", kurz: "Newtons Kanone", skript: "gravitation", thema: "gravitation", frage: "Wie schnell musst du schießen, damit die Kugel nie landet?", tu: "Stell die Geschwindigkeit ein und feuere die Kanone auf dem Berg ab." },
+    { modell: "kettenreaktion", kurz: "Kettenreaktion", skript: "spaltung-fusion", thema: "spaltung-fusion", frage: "Wann läuft eine Kettenreaktion aus dem Ruder?", tu: "Schieb die Steuerstäbe hinein oder heraus und schieß ein Neutron in den Brennstoff." },
+    { modell: "handyWurf", kurz: "Handy-Wurf", skript: "handy-wurf", thema: "handy-wurf", frage: "Warum trudelt ein Handy, wenn du es hochwirfst?", tu: "Wirf das Handy um jede seiner drei Achsen und sieh, welche Drehung nicht hält." },
+    { modell: "fahrradSchubs", kurz: "Fahrrad ohne Fahrer", skript: "fahrrad", thema: "fahrrad", frage: "Warum fällt ein rollendes Fahrrad nicht um?", tu: "Gib dem Fahrrad ohne Fahrer einen Schubs und bau es danach um." },
+    { modell: "rollrennen", kurz: "Rollrennen", skript: "rollbewegung", thema: "rollbewegung", frage: "Kugel, Ring oder Walze: Wer rollt am schnellsten bergab?", tu: "Tippe vorher, wer gewinnt, und starte dann das Rennen." },
+    { modell: "fallschirm", kurz: "Fallschirmsprung", skript: "kraefte", thema: "kraefte", frage: "Wie spät darfst du den Fallschirm öffnen?", tu: "Stell ein, nach wie vielen Sekunden der Schirm aufgeht, und spring." },
+    { modell: "machkegel", kurz: "Überschallknall", skript: "schall", thema: "schall", einfach: true, frage: "Wie entsteht ein Überschallknall?", tu: "Mach das Flugzeug schneller als seinen eigenen Schall." },
+    { modell: "mondflucht", kurz: "Der Mond wandert aus", skript: "gezeiten", thema: "gezeiten", frage: "Wie groß stand der Mond am Himmel der Dinosaurier?", tu: "Reise durch 4,5 Milliarden Jahre Erde und Mond." },
+    { modell: "mondgeburt", kurz: "Geburt des Mondes", skript: "planetenentstehung", thema: "planetenentstehung", frage: "Wie ist der Mond entstanden?", tu: "Lass einen Planeten von der Größe des Mars auf die junge Erde prallen." },
+    { modell: "sternenleben", kurz: "Ein Sternenleben", skript: "sternentwicklung", thema: "sternentwicklung", frage: "Wie endet ein Stern?", tu: "Wähle einen Stern und spiel sein ganzes Leben ab." },
+    { modell: "sonnenpresse", kurz: "Sonnen-Presse", skript: "sternleichen", thema: "sternleichen", frage: "Was passiert, wenn man die Sonne zusammenpresst?", tu: "Drück die Sonne zusammen, bis nicht einmal Licht mehr entkommt." },
+    { modell: "lochbahnen", kurz: "Bahnen am Schwarzen Loch", skript: "schwarze-loecher", thema: "schwarze-loecher", frage: "Wie nah kommst du an ein Schwarzes Loch und wieder weg?", tu: "Schick Licht und eine Raumsonde immer knapper am Loch vorbei." },
+    { modell: "wellenohr", kurz: "Gravitationswellen hören", skript: "gravitationswellen", thema: "gravitationswellen", frage: "Wie klingen zwei Schwarze Löcher, die verschmelzen?", tu: "Spiel das Signal ab und hör dir den Zusammenstoß an." },
+    { modell: "andromedaKurs", kurz: "Andromeda auf Kurs", skript: "galaxien-kollision", thema: "galaxien-kollision", frage: "Stößt die Andromeda-Galaxie mit uns zusammen?", tu: "Spiel die nächsten zehn Milliarden Jahre ab." },
+    { modell: "universumMischer", kurz: "Universum-Mischer", skript: "dunkle-energie", thema: "dunkle-energie", frage: "Was passiert mit einem Universum ohne Dunkle Energie?", tu: "Misch dir ein eigenes Universum und lass es ab dem Urknall laufen." },
+    { modell: "himmelsFarben", kurz: "Himmelsfarben", skript: "himmelsfarbe", thema: "himmelsfarbe", frage: "Welche Farbe hat der Himmel auf dem Mars?", tu: "Lass die Sonne sinken und wechsle den Himmelskörper." },
+    { modell: "einsteinSchalter", kurz: "Gold ohne Einstein", skript: "gold", thema: "gold", frage: "Warum ist Gold gelb und Silber nicht?", tu: "Schalte Einsteins Relativität für die Elektronen im Gold aus." },
+    { modell: "billard", kurz: "Billard", skript: "stoesse", thema: "stoesse", frage: "Wohin rollen zwei Kugeln nach dem Stoß?", tu: "Ziele, stoß zu und achte auf den Winkel zwischen den beiden Bahnen." },
+    { modell: "rakete", kurz: "Rakete", skript: "impuls-schwerpunkt", thema: "impuls-schwerpunkt", frage: "Wie wird eine Rakete schneller als ihr eigener Abgasstrahl?", tu: "Betanke die Rakete und zünde." }
+  ],
+
+  modelle: [
+    { id: "groessenverhaeltnisse", bild: "groessen-vorschau.jpg", name: "Größenverhältnisse des Universums", zeile: "Vom Proton bis zum beobachtbaren Universum", stichworte: ["Maßstab", "Zehnerpotenzen", "Größenvergleich", "Zoom"], suchziel: ["Größenverhältnisse", "Größenvergleich"] },
+    { id: "schwarzes-loch", bild: "schwarzes-loch-vorschau.jpg", name: "Schwarzes Loch & Gravitationslinse", zeile: "Flug um ein Schwarzes Loch", stichworte: ["Einstein-Ring", "Akkretionsscheibe", "Interstellar", "Spaghettisierung", "hineinfallen"] },
+    { id: "gravitation-spielplatz", bild: "spielplatz-vorschau.jpg", name: "Gravitations-Spielplatz", zeile: "Planeten werfen, Galaxien verschmelzen", stichworte: ["Schwerkraft", "Dreikörperproblem", "Umlaufbahn", "Planeten", "Simulation", "Spiel"], suchziel: ["Spiel", "Spiele", "spielen"] },
+    { id: "quanten-labor", bild: "quanten-labor-vorschau.jpg", name: "Quanten-Labor", zeile: "Wellenpakete, Doppelspalt, Orbitale", stichworte: ["Wellenfunktion", "Tunneleffekt", "Doppelspalt", "Orbitale", "Stern-Gerlach", "Quantenphysik"] },
+    { id: "optik-labor", bild: "optik-labor-vorschau.jpg", name: "Optik-Labor", zeile: "Laser, Spiegel und Regenbogen auf dem optischen Tisch", stichworte: ["Laser", "Spiegel", "Regenbogen", "Glasfaser", "Interferometer", "Licht", "Prisma"] },
+    { id: "satelliten-tracker", bild: "satelliten-vorschau.jpg", name: "Satelliten-Tracker", zeile: "Die ISS und tausende Satelliten live", stichworte: ["ISS", "Raumstation", "Starlink", "GPS", "Umlaufbahn", "Weltraumschrott"], suchziel: ["ISS", "Raumstation", "Satellit", "Satelliten", "Starlink"] },
+    { id: "lichtflug", bild: "lichtflug-vorschau.jpg", name: "Flug mit fast Lichtgeschwindigkeit", zeile: "Der Sternenhimmel aus einem sehr schnellen Raumschiff", stichworte: ["Raumschiff", "Relativitätstheorie", "Zeitreise", "Aberration", "Doppler-Effekt", "Warp"], suchziel: ["Raumschiff"] },
+    { id: "sonnenfinsternis", bild: "sonnenfinsternis-vorschau.jpg", name: "Sonnenfinsternis: im Schatten des Mondes", zeile: "Neun totale Finsternisse von 1999 bis 2081", stichworte: ["Finsternis", "Korona", "Diamantring", "Mondschatten", "SoFi"] },
+    { id: "karte", bild: "karte-vorschau.jpg", name: "Die echte Karte des Universums", zeile: "Planeten, Sterne und Galaxien an ihrem echten Ort", stichworte: ["Sternkarte", "Galaxien", "Quasare", "Weltall", "Kosmisches Netz"] },
+    { id: "klang-labor", bild: "klang-labor-vorschau.jpg", name: "Klang-Labor", zeile: "Sandmuster auf der Platte, Weinglas zersingen", stichworte: ["Resonanz", "Chladni", "Klangfiguren", "Weinglas", "Eigenfrequenz", "Schall", "Ton"] },
+    { id: "teilchenkasten", bild: "teilchenkasten-vorschau.jpg", name: "Teilchenkasten", zeile: "Fest, flüssig, gasförmig aus einzelnen Teilchen", stichworte: ["Aggregatzustand", "Schmelzen", "Verdampfen", "Gas", "Kristall", "Druck", "Temperatur", "Moleküle"] }
+  ],
+
+  /* Entdecker-Touren (2026-12-24): fünf Erklärseiten, die zusammen eine
+     Geschichte erzählen. Die Startseite zeigt sie unter „Zum Staunen und
+     Ausprobieren“, auf den Seiten einer begonnenen Tour steht am Ende
+     „Station 2 von 5, weiter mit …“ (js/mitmachen.js). themen = ids in
+     der Reihenfolge der Tour, nur Seiten ohne Reiter. */
+  touren: [
+    { id: "urknall", name: "Vom Urknall bis zu dir", zeile: "Woher die Atome in deinem Körper kommen",
+      themen: ["fruehes-universum", "hintergrundstrahlung", "sternentwicklung", "sternenstaub", "planetenentstehung"] },
+    { id: "einstein", name: "Einstein hatte recht", zeile: "Von deinen Füßen bis zum Schwarzen Loch",
+      themen: ["kopf-fuesse", "gps", "gold", "schwarze-loecher", "gravitationswellen"] },
+    { id: "dunkel", name: "Das dunkle Universum", zeile: "Was man am Himmel nicht sieht",
+      themen: ["nachthimmel", "dunkle-materie", "dunkle-energie", "beobachtbares-universum", "ende-universum"] },
+    { id: "koerper", name: "Du bist ein Physiklabor", zeile: "Was dein Körper kann, ohne dass du es merkst",
+      themen: ["ohr", "koerper-sonne", "strahlung-alltag", "myonen", "spiegel"] },
+    { id: "quanten", name: "Reise durch die Quantenwelt", zeile: "Von der Katze im Kasten bis zum Rechner der Zukunft",
+      themen: ["schroedingers-katze", "quantencomputer", "mrt", "kaelte-rekord", "masse-energie"] }
+  ],
+
+  /* Zusätzliche Wörter, unter denen Laien ein Thema suchen und die auf der
+     Seite selbst nicht (oder kaum) vorkommen: themen-id → Wörter. Nur für
+     die Themensuche. Ergänzt das Feld stichworte der Themen. */
+  suchwoerter: {
+    "lorentz": ["Relativitätstheorie", "Einstein"],
+    "zeitdilatation": ["Zeitreise", "Zeitreisen", "Einstein"],
+    "wurmloecher": ["Zeitreisen", "Zeittunnel", "Sternentor", "Interstellar", "Zurück in die Zukunft"],
+    "exoplaneten": ["Aliens", "Außerirdische", "Leben im All"],
+    "spaltung-fusion": ["Atombombe", "Atomkraftwerk", "Kernkraftwerk", "Atomkraft"],
+    "em-wellen": ["Licht", "Radio", "Handystrahlung", "WLAN"],
+    "photoeffekt": ["Licht", "Solarzelle"],
+    "materiewellen": ["Licht"],
+    "schroedingergleichung": ["Quantenphysik"],
+    "schroedingers-katze": ["Quantenphysik", "Einstein", "Teleportation", "Quantenverschränkung", "Schrödinger Katze"],
+    "quantencomputer": ["Quantenrechner", "Qubits", "Quantenphysik", "Verschlüsselung knacken"],
+    "fliegen": ["Warum fliegt ein Flugzeug", "Flieger", "Tragflügel", "Luftfahrt", "Hubschrauber", "Segel"],
+    "stroemende-fluide": ["Navier-Stokes", "Navier-Stokes-Gleichung"],
+    "mrt": ["MRI", "Kernspin", "Kernspintomograph", "Radiologie", "Röntgen", "Herzschrittmacher", "Warum ist das MRT so laut"]
+  },
 
   fachgebiete: [
 
@@ -160,7 +252,7 @@ var SITE = {
         {
           name: "Impuls & Stöße",
           themen: [
-            { id: "impuls-schwerpunkt", titel: "Schwerpunkt und Impulserhaltung", datei: "themen/mechanik/impuls-schwerpunkt.html", status: "online", braucht: ["newton-axiome"] },
+            { id: "impuls-schwerpunkt", titel: "Schwerpunkt und Impulserhaltung", datei: "themen/mechanik/impuls-schwerpunkt.html", status: "online", suchziel: ["Impuls"], braucht: ["newton-axiome"] },
             { id: "stoesse", titel: "Elastische und inelastische Stöße", datei: "themen/mechanik/stoesse.html", status: "online", braucht: ["impuls-schwerpunkt", "energieerhaltung"] }
           ]
         },
@@ -226,7 +318,7 @@ var SITE = {
           name: "Thermodynamische Potentiale",
           art: "theorie",
           themen: [
-            { id: "potentiale", titel: "Thermodynamische Potentiale und Maxwell-Relationen", datei: "themen/thermodynamik/potentiale.html", status: "online", braucht: ["hauptsaetze"] },
+            { id: "potentiale", titel: "Thermodynamische Potentiale und Maxwell-Relationen", datei: "themen/thermodynamik/potentiale.html", status: "online", suchziel: ["Gibbs"], braucht: ["hauptsaetze"] },
             { id: "phasenuebergaenge", titel: "Phasenübergänge", datei: "themen/thermodynamik/phasenuebergaenge.html", status: "online", braucht: ["potentiale", "reale-gase"] }
           ]
         },
@@ -251,7 +343,7 @@ var SITE = {
         {
           name: "Schwingungen",
           themen: [
-            { id: "harmonische-schwingung", titel: "Der harmonische Oszillator", datei: "themen/schwingungen-wellen/harmonische-schwingung.html", status: "online", braucht: ["kraefte", "dgl-physik"] },
+            { id: "harmonische-schwingung", titel: "Der harmonische Oszillator", datei: "themen/schwingungen-wellen/harmonische-schwingung.html", status: "online", braucht: ["kraefte", "dgl-physik"], suchziel: ["Pendel"], stichworte: ["Federpendel", "Fadenpendel", "Schwingung"] },
             { id: "erzwungene-schwingung", titel: "Gedämpfte und erzwungene Schwingungen, Resonanz", datei: "themen/schwingungen-wellen/erzwungene-schwingung.html", status: "online", braucht: ["harmonische-schwingung"] },
             { id: "gekoppelte-schwingungen", titel: "Gekoppelte Schwingungen", datei: "themen/schwingungen-wellen/gekoppelte-schwingungen.html", status: "online", braucht: ["harmonische-schwingung", "matrizen"] }
           ]
@@ -296,13 +388,13 @@ var SITE = {
           themen: [
             { id: "induktion", titel: "Elektromagnetische Induktion", datei: "themen/elektrodynamik/induktion.html", status: "online", braucht: ["magnetostatik"] },
             { id: "wechselstrom", titel: "Wechselstrom und Schwingkreis", datei: "themen/elektrodynamik/wechselstrom.html", status: "online", braucht: ["induktion", "kondensator", "erzwungene-schwingung"] },
-            { id: "maxwell", titel: "Die Maxwell-Gleichungen", datei: "themen/elektrodynamik/maxwell.html", status: "online", braucht: ["induktion", "kondensator"] }
+            { id: "maxwell", titel: "Die Maxwell-Gleichungen", datei: "themen/elektrodynamik/maxwell.html", status: "online", suchziel: ["Maxwell"], braucht: ["induktion", "kondensator"] }
           ]
         },
         {
           name: "Elektromagnetische Wellen",
           themen: [
-            { id: "em-wellen", titel: "Elektromagnetische Wellen", datei: "themen/elektrodynamik/em-wellen.html", status: "online", braucht: ["maxwell", "wellen"] },
+            { id: "em-wellen", titel: "Elektromagnetische Wellen", datei: "themen/elektrodynamik/em-wellen.html", status: "online", suchziel: ["Licht"], braucht: ["maxwell", "wellen"] },
             { id: "dipolstrahlung", titel: "Wie Antennen strahlen: der Hertzsche Dipol", datei: "themen/elektrodynamik/dipolstrahlung.html", status: "online", braucht: ["em-wellen"] }
           ]
         },
@@ -361,7 +453,7 @@ var SITE = {
         {
           name: "Spezielle Relativitätstheorie",
           themen: [
-            { id: "lorentz", titel: "Relativitätsprinzip und Lorentz-Transformation", datei: "themen/relativitaet/lorentz.html", status: "online", braucht: ["scheinkraefte", "em-wellen", "interferenz"], stichworte: ["Michelson-Morley", "Äther", "Einstein", "Postulate", "Galilei-Transformation", "Inertialsystem", "Lichtgeschwindigkeit", "Uhrensynchronisation", "Rapidität", "Lorentzfaktor", "Gleichzeitigkeit", "Geschwindigkeitsaddition", "Minkowski-Diagramm", "Aberration", "Kennedy-Thorndike"] },
+            { id: "lorentz", titel: "Relativitätsprinzip und Lorentz-Transformation", datei: "themen/relativitaet/lorentz.html", status: "online", suchziel: ["Relativitätstheorie"], braucht: ["scheinkraefte", "em-wellen", "interferenz"], stichworte: ["Michelson-Morley", "Äther", "Einstein", "Postulate", "Galilei-Transformation", "Inertialsystem", "Lichtgeschwindigkeit", "Uhrensynchronisation", "Rapidität", "Lorentzfaktor", "Gleichzeitigkeit", "Geschwindigkeitsaddition", "Minkowski-Diagramm", "Aberration", "Kennedy-Thorndike"] },
             { id: "zeitdilatation", titel: "Zeitdilatation und Längenkontraktion", datei: "themen/relativitaet/zeitdilatation.html", status: "online", braucht: ["lorentz"], stichworte: ["Zeitdehnung", "Lorentzkontraktion", "Eigenzeit", "Eigenlänge", "Lichtuhr", "Myonen", "Zwillingsparadoxon", "Uhrenhypothese", "Weltlinie", "Hafele-Keating", "GPS", "Leiterparadoxon", "Garagenparadoxon"] },
             { id: "relativistische-dynamik", titel: "Relativistische Energie und Impuls", datei: "themen/relativitaet/relativistische-dynamik.html", status: "online", braucht: ["zeitdilatation", "impuls-schwerpunkt", "energieerhaltung"], stichworte: ["E = mc²", "Ruheenergie", "Viererimpuls", "Vierergeschwindigkeit", "Minkowski-Kraft", "Viererkraft", "relativistischer Impuls", "kinetische Energie", "Energie-Impuls-Beziehung", "Massendefekt", "Bindungsenergie", "invariante Masse", "relativistische Masse", "Hyperbelbewegung", "Schwellenenergie", "Compton-Effekt", "Antiproton"] }
           ]
@@ -394,7 +486,7 @@ var SITE = {
         {
           name: "Schrödingergleichung",
           themen: [
-            { id: "schroedingergleichung", titel: "Die Schrödingergleichung", datei: "themen/quantenphysik/schroedingergleichung.html", status: "online", braucht: ["materiewellen", "dgl-physik", "hamilton"], stichworte: ["Schrödingergleichung", "zeitabhängig", "zeitunabhängig", "Hamilton-Operator", "Wellenfunktion", "Wahrscheinlichkeitsstrom", "Kontinuitätsgleichung", "Normierung", "stationärer Zustand", "Eigenwert", "Eigenfunktion", "Erwartungswert", "Observable", "Operator", "Dirac-Notation", "Bra-Ket", "Anschlussbedingungen", "Schießverfahren", "Knoten", "Ehrenfest-Theorem", "Superposition"] },
+            { id: "schroedingergleichung", titel: "Die Schrödingergleichung", datei: "themen/quantenphysik/schroedingergleichung.html", status: "online", braucht: ["materiewellen", "dgl-physik", "hamilton"], suchziel: ["Quantenmechanik"], stichworte: ["Schrödingergleichung", "zeitabhängig", "zeitunabhängig", "Hamilton-Operator", "Wellenfunktion", "Wahrscheinlichkeitsstrom", "Kontinuitätsgleichung", "Normierung", "stationärer Zustand", "Eigenwert", "Eigenfunktion", "Erwartungswert", "Observable", "Operator", "Dirac-Notation", "Bra-Ket", "Anschlussbedingungen", "Schießverfahren", "Knoten", "Ehrenfest-Theorem", "Superposition"] },
             { id: "potentialtopf", titel: "Potentialtopf und Tunneleffekt", datei: "themen/quantenphysik/potentialtopf.html", status: "online", braucht: ["schroedingergleichung"], stichworte: ["Teilchen im Kasten", "Kastenpotential", "unendlich tiefer Potentialtopf", "endlicher Potentialtopf", "Nullpunktsenergie", "Entartung", "Quantenpunkt", "Deltapotential", "Potentialstufe", "Reflexion", "Transmission", "Potentialbarriere", "Tunneleffekt", "Tunnelwahrscheinlichkeit", "Eindringtiefe", "Rastertunnelmikroskop", "Alpha-Zerfall", "Gamow", "Geiger-Nuttall", "Feldemission", "Resonanz", "Ramsauer-Effekt"] },
             { id: "quanten-oszillator", titel: "Der quantenmechanische Oszillator", datei: "themen/quantenphysik/quanten-oszillator.html", status: "online", braucht: ["schroedingergleichung"], stichworte: ["harmonischer Oszillator", "Leiteroperatoren", "Hermite-Polynome", "kohärente Zustände", "Nullpunktsenergie", "Molekülschwingung", "Phonon"] }
           ]
@@ -578,7 +670,7 @@ var SITE = {
             { id: "vektorraeume", titel: "Vektorräume, Basis und Dimension", datei: "themen/lineare-algebra/vektorraeume.html", status: "online", braucht: ["algebraische-strukturen", "vektoren"], stichworte: ["Vektorraum", "Untervektorraum", "Unterraum", "Linearkombination", "Aufspann", "Span", "lineare Unabhängigkeit", "linear abhängig", "Basis", "Koordinaten", "Erzeugendensystem", "Austauschsatz", "Dimension", "Dimensionsformel", "direkte Summe", "Komplement", "Superposition"] },
             { id: "lineare-abbildungen", titel: "Lineare Abbildungen und Matrizen", datei: "themen/lineare-algebra/lineare-abbildungen.html", status: "online", braucht: ["vektorraeume", "matrizen"], stichworte: ["lineare Abbildung", "Homomorphismus", "Isomorphismus", "Endomorphismus", "Kern", "Bild", "Faser", "Rang", "Rangsatz", "Dimensionsformel", "darstellende Matrix", "Matrixprodukt", "Komposition", "Transponierte", "invertierbare Matrix", "GL(n)", "Basiswechsel", "Basiswechselmatrix", "ähnliche Matrizen", "Dualraum", "duale Basis", "Linearform", "Projektion"] },
             { id: "gleichungssysteme", titel: "Lineare Gleichungssysteme", datei: "themen/lineare-algebra/gleichungssysteme.html", status: "online", braucht: ["lineare-abbildungen"], stichworte: ["lineares Gleichungssystem", "LGS", "homogen", "inhomogen", "Gauß-Verfahren", "Gaußsches Eliminationsverfahren", "Zeilenumformung", "Elementarmatrix", "Zeilenstufenform", "reduzierte Zeilenstufenform", "Pivot", "Pivotsuche", "Rang", "erweiterte Koeffizientenmatrix", "Lösbarkeit", "partikuläre Lösung", "Lösungsmenge", "freie Variable", "Inverse", "LR-Zerlegung", "Ausgleichsrechnung", "Normalgleichungen", "kleinste Quadrate", "Kirchhoff", "statisch unbestimmt"] },
-            { id: "determinanten", titel: "Determinanten", datei: "themen/lineare-algebra/determinanten.html", status: "online", braucht: ["gleichungssysteme"], stichworte: ["Determinante", "Volumen", "Spat", "Spatprodukt", "Orientierung", "Händigkeit", "Permutation", "Transposition", "Signum", "Fehlstand", "symmetrische Gruppe", "alternierende Gruppe", "Determinantenfunktion", "multilinear", "alternierend", "Leibniz-Formel", "Regel von Sarrus", "Produktsatz", "Dreiecksmatrix", "Blockmatrix", "Laplace-Entwicklung", "Cofaktor", "Streichmatrix", "Adjunkte", "Cramersche Regel", "Vandermonde", "Jacobi-Determinante", "Parität", "SO(n)", "Liouville", "symplektisch"] }
+            { id: "determinanten", titel: "Determinanten", datei: "themen/lineare-algebra/determinanten.html", status: "online", braucht: ["gleichungssysteme"], suchziel: ["Determinante", "Determinanten"], stichworte: ["Determinante", "Volumen", "Spat", "Spatprodukt", "Orientierung", "Händigkeit", "Permutation", "Transposition", "Signum", "Fehlstand", "symmetrische Gruppe", "alternierende Gruppe", "Determinantenfunktion", "multilinear", "alternierend", "Leibniz-Formel", "Regel von Sarrus", "Produktsatz", "Dreiecksmatrix", "Blockmatrix", "Laplace-Entwicklung", "Cofaktor", "Streichmatrix", "Adjunkte", "Cramersche Regel", "Vandermonde", "Jacobi-Determinante", "Parität", "SO(n)", "Liouville", "symplektisch"] }
           ]
         },
         {
@@ -638,7 +730,7 @@ var SITE = {
         {
           name: "Die drei klassischen Gleichungen",
           themen: [
-            { id: "pdgl-wellen", titel: "Die Wellengleichung", datei: "themen/pdgl/pdgl-wellen.html", status: "online", braucht: ["pdgl-grundlagen", "wellen"], stichworte: ["Wellengleichung", "d'Alembert", "Formel von d'Alembert", "Saite", "gezupfte Saite", "Helmholtz-Bewegung", "Abhängigkeitsgebiet", "Einflussbereich", "endliche Ausbreitungsgeschwindigkeit", "Lichtkegel", "Energieerhaltung", "Eindeutigkeit", "Spiegelungsmethode", "festes Ende", "freies Ende", "Reflexion", "Duhamel-Prinzip", "Greensche Funktion", "Resonanz", "Kugelwelle", "Kugelmittel", "Kirchhoff-Formel", "Huygenssches Prinzip", "Abstiegsmethode", "N-Welle", "retardierte Potentiale", "Courant-Bedingung", "CFL-Bedingung", "von-Neumann-Stabilität", "Wäscheleine", "Ballon", "Knall"] },
+            { id: "pdgl-wellen", titel: "Die Wellengleichung", datei: "themen/pdgl/pdgl-wellen.html", status: "online", braucht: ["pdgl-grundlagen", "wellen"], suchziel: ["Wellengleichung", "Die Wellengleichung"], stichworte: ["Wellengleichung", "d'Alembert", "Formel von d'Alembert", "Saite", "gezupfte Saite", "Helmholtz-Bewegung", "Abhängigkeitsgebiet", "Einflussbereich", "endliche Ausbreitungsgeschwindigkeit", "Lichtkegel", "Energieerhaltung", "Eindeutigkeit", "Spiegelungsmethode", "festes Ende", "freies Ende", "Reflexion", "Duhamel-Prinzip", "Greensche Funktion", "Resonanz", "Kugelwelle", "Kugelmittel", "Kirchhoff-Formel", "Huygenssches Prinzip", "Abstiegsmethode", "N-Welle", "retardierte Potentiale", "Courant-Bedingung", "CFL-Bedingung", "von-Neumann-Stabilität", "Wäscheleine", "Ballon", "Knall"] },
             { id: "pdgl-waerme", titel: "Die Wärmeleitungsgleichung", datei: "themen/pdgl/pdgl-waerme.html", status: "online", braucht: ["pdgl-grundlagen", "transportphaenomene"], stichworte: ["Wärmeleitungsgleichung", "Diffusionsgleichung", "Temperaturleitfähigkeit", "Fourier-Gesetz", "Wärmeleitungskern", "Fundamentallösung", "Gauß-Kern", "Ähnlichkeitslösung", "Skalierung", "Faltung", "Fehlerfunktion", "erfc", "Glättung", "unendliche Ausbreitungsgeschwindigkeit", "Maximumprinzip", "parabolischer Rand", "Energiemethode", "Eindeutigkeit", "Rückwärtsproblem", "schlecht gestellt", "Abklingzeit", "Moden", "Duhamel", "Temperaturwelle", "Eindringtiefe", "Bodentemperatur", "Weinkeller", "Skineffekt", "Brownsche Bewegung", "FTCS", "BTCS", "Crank-Nicolson", "von-Neumann-Stabilität", "Kochlöffel", "Kontakttemperatur", "Wärmeeindringkoeffizient"] },
             { id: "pdgl-laplace", titel: "Laplace- und Poisson-Gleichung", datei: "themen/pdgl/pdgl-laplace.html", status: "online", braucht: ["pdgl-grundlagen", "integralsaetze"], stichworte: ["Laplace-Gleichung", "Poisson-Gleichung", "Laplace-Operator", "harmonische Funktion", "elliptisch", "Mittelwerteigenschaft", "Maximumprinzip", "Satz von Earnshaw", "Ionenfalle", "Paul-Falle", "Fundamentallösung", "Coulomb-Potential", "Greensche Formeln", "Greenscher Satz", "Dirichlet-Problem", "Neumann-Problem", "Verträglichkeitsbedingung", "Eindeutigkeit", "Poissonsche Integralformel", "Poisson-Kern", "Satz von Liouville", "Dirichlet-Prinzip", "Dirichlet-Energie", "Seifenhaut", "Cauchy-Riemann", "Fünf-Punkte-Stern", "Relaxation", "Jacobi-Verfahren", "Gauß-Seidel", "Überrelaxation", "SOR", "Koaxialkabel", "Kugelkondensator", "Linienladung"] }
           ]
@@ -649,7 +741,7 @@ var SITE = {
             { id: "separation", titel: "Separation der Variablen und Fourierreihen", datei: "themen/pdgl/separation.html", status: "online", braucht: ["pdgl-waerme", "pdgl-laplace", "pdgl-wellen"], stichworte: ["Separation der Variablen", "Separationsansatz", "Produktansatz", "Separationskonstante", "Eigenwertproblem", "Eigenfunktion", "Eigenschwingung", "Orthogonalität", "Fourierreihe", "Fourierkoeffizient", "Sinusreihe", "Kosinusreihe", "ungerade Fortsetzung", "gerade Fortsetzung", "Dirichlet-Kern", "punktweise Konvergenz", "gleichmäßige Konvergenz", "Konvergenz im quadratischen Mittel", "Besselsche Ungleichung", "Parsevalsche Gleichung", "Riemann-Lebesgue", "Gibbs-Phänomen", "Überschwingen", "Obertöne", "Klangfarbe", "Zupfstelle", "Klavierhammer", "Laplace im Rechteck", "Sinus hyperbolicus", "Quader", "Keil", "Kante", "Spitzenwirkung", "Sprühentladung", "Eulersche Differentialgleichung", "Eigenfunktionsentwicklung", "separierbare Koordinaten", "Leibniz-Reihe", "Garzeit"] },
             { id: "sturm-liouville", titel: "Sturm-Liouville-Probleme und spezielle Funktionen", datei: "themen/pdgl/sturm-liouville.html", status: "online", braucht: ["separation", "spektralsatz"], stichworte: ["Sturm-Liouville-Problem", "Sturm-Liouville-Operator", "Eigenwertproblem", "selbstadjungiert", "symmetrischer Operator", "Lagrange-Identität", "Greensche Formel", "Gewichtsfunktion", "Orthogonalität", "Vollständigkeit", "Eigenfunktionsentwicklung", "Oszillationssatz", "Knotensatz", "Wronski-Determinante", "Rayleigh-Quotient", "Minimumprinzip", "Ritz-Verfahren", "Weylsches Gesetz", "singuläres Problem", "spezielle Funktionen", "Legendre-Polynome", "Rodrigues-Formel", "zugeordnete Legendre-Funktionen", "Kugelflächenfunktionen", "Bessel-Funktion", "Besselsche Differentialgleichung", "Neumann-Funktion", "Bessel-Nullstellen", "Fourier-Bessel-Reihe", "Hermite-Polynome", "Laguerre-Polynome", "Kreismembran", "Trommel", "Pauke", "hängende Kette", "Halbkugeln", "dielektrische Kugel"] },
             { id: "fourier-methode", titel: "Lösen mit der Fouriertransformation", datei: "themen/pdgl/fourier-methode.html", status: "online", braucht: ["separation", "pdgl-waerme", "pdgl-wellen"], stichworte: ["Fouriertransformation", "Fourier-Transformation", "Fourierintegral", "Rücktransformation", "Umkehrsatz", "Spektrum", "Wellenzahl", "ebene Welle", "Plancherel", "Parseval", "Faltung", "Faltungssatz", "Ableitungsregel", "Verschiebungssatz", "Gaußfunktion", "Rechteckpuls", "Lorentzkurve", "Wärmeleitungskern", "d'Alembert", "Dispersion", "Dispersionsrelation", "Phasengeschwindigkeit", "Gruppengeschwindigkeit", "Wellenpaket", "Zerfließen", "freies Teilchen", "Klein-Gordon", "Biegewelle", "Tiefwasserwellen", "Dünung", "Halbebene", "Poisson-Kern", "Coulomb-Potential", "Yukawa-Potential", "Debye-Abschirmung", "Kausalität", "retardiert", "avanciert", "Residuensatz", "Pole", "Greensche Funktion des Oszillators", "Sinustransformation", "Laplace-Transformation", "FFT", "Split-Step"] },
-            { id: "greensche-funktion", titel: "Greensche Funktionen", datei: "themen/pdgl/greensche-funktion.html", status: "online", braucht: ["sturm-liouville", "fourier-methode", "pdgl-laplace"], stichworte: ["Greensche Funktion", "Green-Funktion", "Punktquelle", "Punktlast", "Delta-Funktion", "Superposition", "inverser Operator", "Sprungbedingung", "Wronski-Determinante", "Reziprozität", "Satz von Maxwell-Betti", "Greens Reziprozitätssatz", "Fredholmsche Alternative", "Spektraldarstellung", "Resonanz", "Eigenfunktionsentwicklung", "kausal", "retardiert", "avanciert", "Duhamel-Prinzip", "Fundamentallösung", "Dirichlet-Greensche Funktion", "Darstellungsformel", "Spiegelladung", "Bildladung", "Spiegelungsmethode", "Apollonius", "Kugel", "Poissonsche Integralformel", "Kante", "Helmholtz-Gleichung", "Sommerfeldsche Ausstrahlungsbedingung", "Kugelwelle", "retardierte Potentiale", "Huygenssches Prinzip", "Nachklingen", "Wärmeleitung Halbgerade", "Lippmann-Schwinger", "Propagator", "Randelementmethode", "Wäscheleine", "Influenz"] }
+            { id: "greensche-funktion", titel: "Greensche Funktionen", datei: "themen/pdgl/greensche-funktion.html", status: "online", braucht: ["sturm-liouville", "fourier-methode", "pdgl-laplace"], suchziel: ["Greensche Funktion", "Greensche Funktionen"], stichworte: ["Greensche Funktion", "Green-Funktion", "Punktquelle", "Punktlast", "Delta-Funktion", "Superposition", "inverser Operator", "Sprungbedingung", "Wronski-Determinante", "Reziprozität", "Satz von Maxwell-Betti", "Greens Reziprozitätssatz", "Fredholmsche Alternative", "Spektraldarstellung", "Resonanz", "Eigenfunktionsentwicklung", "kausal", "retardiert", "avanciert", "Duhamel-Prinzip", "Fundamentallösung", "Dirichlet-Greensche Funktion", "Darstellungsformel", "Spiegelladung", "Bildladung", "Spiegelungsmethode", "Apollonius", "Kugel", "Poissonsche Integralformel", "Kante", "Helmholtz-Gleichung", "Sommerfeldsche Ausstrahlungsbedingung", "Kugelwelle", "retardierte Potentiale", "Huygenssches Prinzip", "Nachklingen", "Wärmeleitung Halbgerade", "Lippmann-Schwinger", "Propagator", "Randelementmethode", "Wäscheleine", "Influenz"] }
           ]
         }
       ]
@@ -686,30 +778,65 @@ var SITE = {
       id: "astrophysik",
       zweig: "kosmos",
       name: "Astrophysik & Kosmologie",
-      beschreibung: "Wie Sterne leuchten, leben und sterben und wie das Universum entstanden ist.",
+      beschreibung: "Vom Mond, der sich davonschleicht, bis zum Rand des Universums: wie Sterne leuchten und sterben, was Galaxien zusammenhält und wie alles begann.",
       kapitel: [
+        {
+          name: "Unser Sonnensystem",
+          themen: [
+            { id: "planetenentstehung", titel: "Wie das Sonnensystem entstand und der Mond aus einem Zusammenstoß", datei: "themen/astrophysik/planetenentstehung.html", status: "online", braucht: ["kepler", "drehbewegung"] },
+            { id: "gezeiten", titel: "Ebbe, Flut und der Mond, der sich jedes Jahr davonschleicht", datei: "themen/astrophysik/gezeiten.html", status: "online", braucht: ["gravitation", "kepler", "drehbewegung"] },
+            { id: "einschlaege", titel: "Einschläge: vom Dino-Killer bis zur DART-Mission", datei: "themen/astrophysik/einschlaege.html", status: "online", braucht: ["energieerhaltung", "impuls-schwerpunkt", "kepler"] },
+            { id: "weltraumwetter", titel: "Sonnenstürme und Polarlichter", datei: "themen/astrophysik/weltraumwetter.html", status: "online", braucht: ["sonne", "magnetfeld", "induktion"] },
+            { id: "jahreszeiten", titel: "Im Winter ist die Erde der Sonne am nächsten", datei: "themen/astrophysik/jahreszeiten.html", status: "online", braucht: ["kepler", "gravitation"], stichworte: ["Jahreszeiten", "Perihel", "Aphel", "Erdachse", "Sommer", "Winter", "Sonnenstand", "Sonnenwende", "Milanković-Zyklen", "Eiszeiten", "Tageslänge"] },
+            { id: "mond-sonne", titel: "Warum passt der Mond genau vor die Sonne?", datei: "themen/astrophysik/mond-sonne.html", status: "online", braucht: ["gezeiten", "kepler"], stichworte: ["Sonnenfinsternis", "totale Finsternis", "ringförmige Finsternis", "Korona", "Kernschatten", "scheinbare Größe", "Winkeldurchmesser", "2. August 2027", "Mond entfernt sich", "Zufall"] }
+          ]
+        },
+        {
+          name: "Raumfahrt",
+          themen: [
+            { id: "raketen", titel: "Warum Raketen fast nur aus Treibstoff bestehen", datei: "themen/astrophysik/raketen.html", status: "online", braucht: ["impuls-schwerpunkt", "gravitation"], stichworte: ["Rakete", "Raketengleichung", "Ziolkowski", "Treibstoff", "Rückstoß", "Stufen", "Saturn V", "Falcon 9", "Ionentriebwerk", "Umlaufbahn", "Raumfahrt"] },
+            { id: "schwerelos", titel: "Auf der Raumstation ist die Schwerkraft fast so stark wie hier", datei: "themen/astrophysik/schwerelos.html", status: "online", braucht: ["gravitation", "kepler", "hammer-feder"], stichworte: ["ISS", "Raumstation", "Schwerelosigkeit", "schwerelos", "Astronauten", "freier Fall", "Umlaufbahn", "Mikrogravitation", "Newtons Kanone", "Parabelflug", "Fallturm"] },
+            { id: "voyager", titel: "Voyager 1 ist einen Lichttag entfernt", datei: "themen/astrophysik/voyager.html", status: "online", braucht: ["kepler", "entfernungen"], stichworte: ["Voyager", "Raumsonde", "Lichttag", "Lichtjahr", "interstellar", "Heliopause", "Oortsche Wolke", "Goldene Schallplatte", "Pale Blue Dot", "nächster Stern"] }
+          ]
+        },
+        {
+          name: "Was uns das Sternlicht verrät",
+          themen: [
+            { id: "sternlicht", titel: "Wie man aus einem Lichtpunkt Temperatur, Größe und Alter eines Sterns liest", datei: "themen/astrophysik/sternlicht.html", status: "online", braucht: ["hohlraumstrahlung", "bohr", "sonne"] },
+            { id: "entfernungen", titel: "Wie weit ist ein Stern? Die kosmische Entfernungsleiter", datei: "themen/astrophysik/entfernungen.html", status: "online", braucht: ["sternlicht", "kepler"] },
+            { id: "exoplaneten", titel: "Fremde Welten: Exoplaneten finden und nach Leben suchen", datei: "themen/astrophysik/exoplaneten.html", status: "online", braucht: ["sternlicht", "kepler", "impuls-schwerpunkt"] }
+          ]
+        },
         {
           name: "Leben und Tod der Sterne",
           themen: [
+            { id: "sonne", titel: "Die Sonne: ein Fusionsreaktor seit 4,6 Milliarden Jahren", datei: "themen/astrophysik/sonne.html", status: "online", braucht: ["spaltung-fusion", "gravitation"] },
             { id: "sternentwicklung", titel: "Sternentwicklung: Vom Gasnebel zum Weißen Zwerg", datei: "themen/astrophysik/sternentwicklung.html", status: "online", braucht: ["gravitation", "ideales-gas"] },
-            { id: "sternleichen", titel: "Weiße Zwerge, Neutronensterne und Schwarze Löcher", datei: "themen/astrophysik/sternleichen.html", status: "online", braucht: ["sternentwicklung", "quantenstatistik"] }
+            { id: "sternenstaub", titel: "Wir sind Sternenstaub: woher Kohlenstoff und Gold kommen", datei: "themen/astrophysik/sternenstaub.html", status: "online", braucht: ["sternentwicklung", "bindungsenergie"] },
+            { id: "sternleichen", titel: "Weiße Zwerge, Neutronensterne und Schwarze Löcher", datei: "themen/astrophysik/sternleichen.html", status: "online", braucht: ["sternentwicklung", "quantenstatistik"] },
+            { id: "schwarze-loecher", titel: "Schwarze Löcher: was hinter dem Ereignishorizont passiert", datei: "themen/astrophysik/schwarze-loecher.html", status: "online", braucht: ["sternleichen", "zeitdilatation"], stichworte: ["Schwarzes Loch"] },
+            { id: "wurmloecher", titel: "Wurmlöcher und Zeitreisen: was die Physik wirklich erlaubt", datei: "themen/astrophysik/wurmloecher.html", status: "online", braucht: ["schwarze-loecher", "zeitdilatation"], stichworte: ["Wurmloch", "Zeitreise", "Zeitmaschine", "Großvater-Paradoxon", "Einstein-Rosen-Brücke", "exotische Materie", "negative Energie", "Casimir-Effekt", "Hawking", "Zeitdilatation"] },
+            { id: "gravitationswellen", titel: "Gravitationswellen: wie man das Universum hört", datei: "themen/astrophysik/gravitationswellen.html", status: "online", braucht: ["schwarze-loecher", "sternleichen", "interferenz"] }
           ]
         },
         {
-          name: "Sternphysik",
+          name: "Galaxien",
           themen: [
-            { id: "sternlicht", titel: "Was uns das Sternlicht verrät: Helligkeit und Spektren", datei: "themen/astrophysik/sternlicht.html", status: "geplant" },
-            { id: "sternaufbau", titel: "Der innere Aufbau der Sterne", datei: "themen/astrophysik/sternaufbau.html", status: "geplant" },
-            { id: "sternatmosphaeren", titel: "Sternatmosphären", datei: "themen/astrophysik/sternatmosphaeren.html", status: "geplant" }
+            { id: "milchstrasse", titel: "Die Milchstraße von innen", datei: "themen/astrophysik/milchstrasse.html", status: "online", braucht: ["kepler", "sternlicht", "entfernungen"] },
+            { id: "dunkle-materie", titel: "Dunkle Materie: das unsichtbare Gerüst", datei: "themen/astrophysik/dunkle-materie.html", status: "online", braucht: ["gravitation", "kepler", "sternlicht"] },
+            { id: "galaxien-kollision", titel: "Wenn Galaxien kollidieren: Andromeda auf Kollisionskurs", datei: "themen/astrophysik/galaxien-kollision.html", status: "online", braucht: ["gravitation", "gezeiten", "sternlicht"] }
           ]
         },
         {
-          name: "Galaxien & Kosmos",
+          name: "Das Universum als Ganzes",
           themen: [
-            { id: "milchstrasse", titel: "Die Milchstraße", datei: "themen/astrophysik/milchstrasse.html", status: "geplant" },
-            { id: "kosmologie", titel: "Das expandierende Universum", datei: "themen/astrophysik/kosmologie.html", status: "geplant" },
-            { id: "fruehes-universum", titel: "Die thermische Geschichte des Universums", datei: "themen/astrophysik/fruehes-universum.html", status: "geplant" },
-            { id: "hintergrundstrahlung", titel: "Die kosmische Hintergrundstrahlung", datei: "themen/astrophysik/hintergrundstrahlung.html", status: "geplant" }
+            { id: "kosmologie", titel: "Das expandierende Universum", datei: "themen/astrophysik/kosmologie.html", status: "online", braucht: ["entfernungen", "sternlicht", "gravitation"] },
+            { id: "fruehes-universum", titel: "Die ersten drei Minuten", datei: "themen/astrophysik/fruehes-universum.html", status: "online", braucht: ["sternenstaub", "bindungsenergie", "radioaktiver-zerfall"] },
+            { id: "hintergrundstrahlung", titel: "Das Nachglühen des Urknalls: die Hintergrundstrahlung", datei: "themen/astrophysik/hintergrundstrahlung.html", status: "online", braucht: ["hohlraumstrahlung", "entfernungen"], stichworte: ["CMB", "kosmische Hintergrundstrahlung", "Mikrowellenhintergrund", "Urknall", "Rekombination", "letzte Streufläche", "Penzias", "Wilson", "COBE", "WMAP", "Planck-Satellit", "Leistungsspektrum", "Dunkles Zeitalter"] },
+            { id: "nachthimmel", titel: "Warum ist es nachts dunkel?", datei: "themen/astrophysik/nachthimmel.html", status: "online", braucht: ["sternlicht", "kosmologie", "hintergrundstrahlung"], stichworte: ["Olbers", "Olberssches Paradoxon", "Olbersches Paradoxon", "Olbers-Paradoxon", "Nachthimmel", "Dunkelheit", "Nacht", "schwarzer Himmel", "Kepler", "Poe", "Kelvin", "Alter des Universums", "Sternenlicht"] },
+            { id: "dunkle-energie", titel: "Dunkle Energie: warum die Expansion schneller wird", datei: "themen/astrophysik/dunkle-energie.html", status: "online", braucht: ["entfernungen", "sternleichen", "gravitation", "kosmologie"] },
+            { id: "beobachtbares-universum", titel: "Wie groß ist das Universum, und wo ist sein Rand?", datei: "themen/astrophysik/beobachtbares-universum.html", status: "online", braucht: ["entfernungen", "hohlraumstrahlung"], stichworte: ["beobachtbares Universum", "Horizont", "Teilchenhorizont", "Ereignishorizont", "46 Milliarden Lichtjahre", "Ausdehnung", "Überlichtgeschwindigkeit", "Krümmung", "flach", "unendlich", "MoM-z14", "Hubble-Radius"] },
+            { id: "ende-universum", titel: "Wie das Universum endet", datei: "themen/astrophysik/ende-universum.html", status: "online", braucht: ["sternentwicklung", "schwarze-loecher", "hauptsaetze", "dunkle-energie"] }
           ]
         }
       ]
@@ -717,78 +844,68 @@ var SITE = {
 
     /* =====================================================================
        ZWEIG 5: PHYSIK IM ALLTAG
-       (Kapitel "Bewegung und Schwerkraft": die früheren
-       Wissenswertes-Artikel, seit 2026-11-13 normale Themen)
+       (seit 2026-12-22 nur noch Themen, die überraschen: 20 statt 47.
+       Reserve und Gestrichenes mit Begründung: _doku/alltag-themen.md)
        ===================================================================== */
     {
       id: "alltag",
       zweig: "alltagsphysik",
       name: "Physik im Alltag",
-      beschreibung: "Himmelsfarben, Strom aus der Steckdose, Mikrowelle und GPS: Die Physik aus den Lehrbüchern steckt in vielen Dingen, die wir täglich erleben.",
+      beschreibung: "Dein Kopf altert schneller als deine Füße, eine Wolke wiegt 500 Tonnen, und du selbst bist radioaktiv. Hier stehen nur Themen, die der Erwartung widersprechen.",
       kapitel: [
         {
-          name: "Bewegung und Schwerkraft",
+          name: "Bewegung, die dich täuscht",
           themen: [
             { id: "hammer-feder", titel: "Hammer und Feder auf dem Mond", datei: "themen/alltag/hammer-feder.html", status: "online", braucht: ["bewegung-1d"], stichworte: ["Apollo 15", "freier Fall"] },
-            { id: "usain-bolt", titel: "Usain Bolts Weltrekord, nachgerechnet", datei: "themen/alltag/usain-bolt.html", status: "online", braucht: ["bewegung-1d"], stichworte: ["Sprint", "100 Meter"] },
-            { id: "erde-rast", titel: "Warum spüren wir nicht, dass die Erde rast?", datei: "themen/alltag/erde-rast.html", status: "online", braucht: ["bewegung-1d", "scheinkraefte"], stichworte: ["Erdrotation", "Relativitätsprinzip"] }
+            { id: "erde-rast", titel: "Warum spüren wir nicht, dass die Erde rast?", datei: "themen/alltag/erde-rast.html", status: "online", braucht: ["bewegung-1d", "scheinkraefte"], stichworte: ["Erdrotation", "Relativitätsprinzip"] },
+            { id: "handy-wurf", titel: "Warum sich dein Handy beim Hochwerfen immer verdreht", datei: "themen/alltag/handy-wurf.html", status: "online", braucht: ["kreisel"], stichworte: ["Dschanibekow-Effekt", "Kreisel", "Tennisschläger-Effekt", "mittlere Achse"] },
+            { id: "fahrrad", titel: "Warum ein rollendes Fahrrad auch ohne Fahrer nicht umfällt", datei: "themen/alltag/fahrrad.html", status: "online", braucht: ["kreisel", "scheinkraefte"], stichworte: ["Kreiselkräfte", "Nachlauf", "Gleichgewicht", "Whipple"] },
+            { id: "toast", titel: "Warum der Toast wirklich auf die Butterseite fällt", datei: "themen/alltag/toast.html", status: "online", braucht: ["drehbewegung"], stichworte: ["Murphys Gesetz", "Butterseite", "Ig-Nobelpreis"] },
+            { id: "katze", titel: "Wie dreht sich eine fallende Katze, ohne sich abzustoßen?", datei: "themen/alltag/katze.html", status: "online", braucht: ["drehbewegung"], stichworte: ["Katze", "Drehimpuls", "Drehimpulserhaltung", "Trägheitsmoment", "Stellreflex", "auf den Pfoten landen", "Marey", "Astronauten", "Turmspringen"] },
+            { id: "spiralfeder", titel: "Die Spiralfeder, die nicht weiß, dass sie fällt", datei: "themen/alltag/spiralfeder.html", status: "online", braucht: ["impuls-schwerpunkt", "wellen"], stichworte: ["Slinky", "Treppenläufer", "Feder", "freier Fall", "Schwerpunkt", "Welle", "starrer Körper", "Schallgeschwindigkeit", "Zeitlupe"] },
+            { id: "spaghetti", titel: "Spaghetti brechen nie in zwei Teile", datei: "themen/alltag/spaghetti.html", status: "online", braucht: ["wellen"], stichworte: ["Nudeln", "Pasta", "Bruch", "Biegewelle", "Feynman", "Ig-Nobelpreis", "Küche", "Kohlefaser", "Stabhochsprung"] }
           ]
         },
         {
-          name: "Licht, Farben und Klang",
+          name: "Einstein im Alltag",
           themen: [
-            { id: "himmelsfarbe", titel: "Warum der Himmel blau und der Sonnenuntergang rot ist", datei: "themen/alltag/himmelsfarbe.html", status: "geplant" },
-            { id: "regenbogen", titel: "Wie ein Regenbogen entsteht", datei: "themen/alltag/regenbogen.html", status: "geplant" },
-            { id: "brille", titel: "Wie Brille und Kontaktlinse scharf machen", datei: "themen/alltag/brille.html", status: "geplant" },
-            { id: "stimme-aufnahme", titel: "Warum die eigene Stimme auf Aufnahmen fremd klingt", datei: "themen/alltag/stimme-aufnahme.html", status: "geplant" },
-            { id: "quantenpunkte", titel: "Quantenpunkte: Farbe aus der Größe", datei: "themen/alltag/quantenpunkte.html", status: "geplant" }
+            { id: "kopf-fuesse", titel: "Dein Kopf altert schneller als deine Füße", datei: "themen/alltag/kopf-fuesse.html", status: "online", braucht: ["zeitdilatation"], stichworte: ["Atomuhr", "Zeitdilatation", "Gravitationsrotverschiebung"] },
+            { id: "gold", titel: "Warum Gold golden ist und was Einstein damit zu tun hat", datei: "themen/alltag/gold.html", status: "online", braucht: ["bohr", "relativistische-dynamik"], stichworte: ["Farbe von Metallen", "Quecksilber", "relativistische Effekte"] },
+            { id: "gps", titel: "Warum die Uhren im GPS absichtlich falsch gehen", datei: "themen/alltag/gps.html", status: "online", braucht: ["zeitdilatation", "kopf-fuesse"], stichworte: ["Navi", "Relativitätstheorie", "Satelliten", "Galileo"] },
+            { id: "myonen", titel: "Jede Sekunde schießt kosmische Strahlung durch deine Hand", datei: "themen/alltag/myonen.html", status: "online", braucht: ["zeitdilatation"], stichworte: ["Myonen", "Höhenstrahlung", "Zeitdilatation"] },
+            { id: "masse-energie", titel: "99 Prozent deines Gewichts sind Energie", datei: "themen/alltag/masse-energie.html", status: "online", braucht: ["relativistische-dynamik", "standardmodell"], stichworte: ["E = mc²", "Masse", "Energie", "Proton", "Quarks", "Gluonen", "starke Kraft", "Higgs", "Akku", "Bindungsenergie", "Gewicht"] }
           ]
         },
         {
-          name: "Strom und Elektrizität",
+          name: "Zu Hause und an dir selbst",
           themen: [
-            { id: "strom", titel: "Wie funktioniert Strom?", datei: "themen/alltag/strom.html", status: "geplant" },
-            { id: "steckdose", titel: "Woher der Strom aus der Steckdose kommt", datei: "themen/alltag/steckdose.html", status: "geplant" },
-            { id: "tuerklinke", titel: "Warum es an der Türklinke funkt", datei: "themen/alltag/tuerklinke.html", status: "geplant" },
-            { id: "akku", titel: "Wie ein Akku Energie speichert", datei: "themen/alltag/akku.html", status: "geplant" },
-            { id: "solarzelle", titel: "Wie eine Solarzelle aus Licht Strom macht", datei: "themen/alltag/solarzelle.html", status: "geplant" },
-            { id: "touchscreen", titel: "Woher der Touchscreen weiß, wo dein Finger ist", datei: "themen/alltag/touchscreen.html", status: "geplant" }
+            { id: "metall-kalt", titel: "Warum Eis auf kaltem Metall schneller schmilzt als auf Holz", datei: "themen/alltag/metall-kalt.html", status: "online", braucht: ["transportphaenomene"], stichworte: ["Wärmeleitung", "Kontakttemperatur", "Wärmeeindringzahl"] },
+            { id: "strom-schnecke", titel: "Elektronen kriechen im Kabel langsamer als eine Schnecke", datei: "themen/alltag/strom-schnecke.html", status: "online", braucht: ["strom-widerstand"], stichworte: ["Strom", "Driftgeschwindigkeit", "Wechselstrom"] },
+            { id: "ohr", titel: "Dein Ohr hört Bewegungen, die kleiner sind als ein Atom", datei: "themen/alltag/ohr.html", status: "online", braucht: ["schall"], stichworte: ["Hörschwelle"] },
+            { id: "strahlung-alltag", titel: "Du bist radioaktiv, und die Banane auch", datei: "themen/alltag/strahlung-alltag.html", status: "online", braucht: ["radioaktiver-zerfall"], stichworte: ["Strahlung", "Kalium-40"] },
+            { id: "koerper-sonne", titel: "Kilo für Kilo leuchtest du stärker als die Sonne", datei: "themen/alltag/koerper-sonne.html", status: "online", braucht: ["hohlraumstrahlung", "sonne"], stichworte: ["Wärmestrahlung", "Infrarot", "Körperwärme", "Leistungsdichte", "Biophotonen", "Kernfusion"] },
+            { id: "caesar-atemzug", titel: "In jedem Atemzug steckt ein Hauch von Caesar", datei: "themen/alltag/caesar-atemzug.html", status: "online", braucht: ["ideales-gas"], stichworte: ["Caesar", "Atemzug", "Moleküle", "Avogadro", "Mol", "Atmosphäre", "Luft", "Stickstoff", "große Zahlen", "Abschätzung"] },
+            { id: "spiegel", titel: "Warum der Spiegel links und rechts vertauscht, aber nicht oben und unten", datei: "themen/alltag/spiegel.html", status: "online", braucht: ["reflexion-brechung"], stichworte: ["Spiegelbild", "links und rechts", "Parität"] }
           ]
         },
         {
-          name: "Wetter und Natur",
+          name: "Quanten: seltsam, aber echt",
           themen: [
-            { id: "gewitter", titel: "Blitz und Donner", datei: "themen/alltag/gewitter.html", status: "geplant" },
-            { id: "wolken", titel: "Wie Wolken entstehen und warum sie nicht herunterfallen", datei: "themen/alltag/wolken.html", status: "geplant" },
-            { id: "eis-glatt", titel: "Warum Eis so rutschig ist", datei: "themen/alltag/eis-glatt.html", status: "geplant" },
-            { id: "schiffe", titel: "Warum ein Schiff aus Stahl schwimmt", datei: "themen/alltag/schiffe.html", status: "geplant" },
-            { id: "treibhauseffekt", titel: "Wie CO₂ die Erde wärmt: der Treibhauseffekt", datei: "themen/alltag/treibhauseffekt.html", status: "geplant" }
+            { id: "schroedingers-katze", titel: "Schrödingers Katze und die spukhafte Fernwirkung", datei: "themen/alltag/schroedingers-katze.html", status: "online", braucht: ["schroedingergleichung", "formalismus"], stichworte: ["Schrödingers Katze", "Verschränkung", "Superposition", "Bellsche Ungleichung", "spukhafte Fernwirkung", "Quantenteleportation", "Dekohärenz", "Überlagerung", "Nobelpreis 2022"] },
+            { id: "quantencomputer", titel: "Quantencomputer: was sie wirklich können und was nicht", datei: "themen/alltag/quantencomputer.html", status: "online", braucht: ["schroedingers-katze"], stichworte: ["Qubit", "Quantencomputer", "Verschlüsselung", "Shor-Algorithmus", "Quantenüberlegenheit", "Interferenz", "Fehlerkorrektur", "logisches Qubit", "RSA", "Primfaktoren", "Dekohärenz"] },
+            { id: "mrt", titel: "Im MRT sendet dein Körper Radiowellen", datei: "themen/alltag/mrt.html", status: "online", braucht: ["zeeman", "induktion"], stichworte: ["MRT", "Kernspin", "Kernspintomographie", "Magnetresonanztomographie", "Magnetresonanz", "Röhre", "Tesla", "Larmor-Frequenz", "Relaxation", "Gradientenspule", "Supraleiter", "flüssiges Helium", "Quench", "Radiowellen"] }
           ]
         },
         {
-          name: "Zu Hause",
+          name: "Himmel, Meer und Kälte",
           themen: [
-            { id: "mikrowelle", titel: "Wie die Mikrowelle Essen erwärmt", datei: "themen/alltag/mikrowelle.html", status: "geplant" },
-            { id: "kuehlschrank", titel: "Kühlschrank und Wärmepumpe", datei: "themen/alltag/kuehlschrank.html", status: "geplant" },
-            { id: "induktionsherd", titel: "Der Induktionsherd", datei: "themen/alltag/induktionsherd.html", status: "geplant" },
-            { id: "kochen-berge", titel: "Warum Nudeln in den Bergen länger brauchen", datei: "themen/alltag/kochen-berge.html", status: "geplant" }
-          ]
-        },
-        {
-          name: "Unterwegs",
-          themen: [
-            { id: "fahrrad", titel: "Warum ein fahrendes Fahrrad nicht umfällt", datei: "themen/alltag/fahrrad.html", status: "geplant" },
-            { id: "fliegen", titel: "Warum ein Flugzeug fliegt", datei: "themen/alltag/fliegen.html", status: "geplant" },
-            { id: "sicherheitsgurt", titel: "Warum Gurt und Airbag Leben retten", datei: "themen/alltag/sicherheitsgurt.html", status: "geplant" },
-            { id: "gps", titel: "GPS: Relativitätstheorie in der Hosentasche", datei: "themen/alltag/gps.html", status: "geplant" }
-          ]
-        },
-        {
-          name: "Aus der Forschung",
-          themen: [
-            { id: "kilogramm", titel: "Ein Kilogramm aus einer Siliziumkugel", datei: "themen/alltag/kilogramm.html", status: "geplant" },
-            { id: "protonenradius", titel: "Das Rätsel um den Protonenradius", datei: "themen/alltag/protonenradius.html", status: "geplant" },
-            { id: "antimaterie", titel: "Antimaterie in der Falle", datei: "themen/alltag/antimaterie.html", status: "geplant" }
+            { id: "wolken", titel: "Eine Wolke wiegt 500 Tonnen. Warum fällt sie nicht herunter?", datei: "themen/alltag/wolken.html", status: "online", braucht: ["stroemende-fluide", "phasenuebergaenge"], stichworte: ["Tröpfchen", "Kondensation", "Aufwind", "Regen"] },
+            { id: "gewitter", titel: "Ein Blitz ist fünfmal so heiß wie die Oberfläche der Sonne", datei: "themen/alltag/gewitter.html", status: "online", braucht: ["elektrisches-feld"], stichworte: ["Donner", "Blitz", "Plasma"] },
+            { id: "tsunami", titel: "Warum du einen Tsunami auf hoher See nicht bemerkst", datei: "themen/alltag/tsunami.html", status: "online", braucht: ["wellen"], stichworte: ["Flachwasserwelle", "Flutwelle", "Seebeben"] },
+            { id: "eis-glatt", titel: "Warum Eis glatt ist und die bekannteste Erklärung nicht stimmt", datei: "themen/alltag/eis-glatt.html", status: "online", braucht: ["phasenuebergaenge"], stichworte: ["Schlittschuh", "Glatteis", "Schmelzpunkt", "Reibung"] },
+            { id: "himmelsfarbe", titel: "Warum der Himmel blau ist und auf dem Mars der Sonnenuntergang", datei: "themen/alltag/himmelsfarbe.html", status: "online", braucht: ["dipolstrahlung"], stichworte: ["Rayleigh-Streuung", "Abendrot", "Mars"] },
+            { id: "kaelte-rekord", titel: "Der kälteste bekannte Ort im Universum fliegt über unseren Köpfen", datei: "themen/alltag/kaelte-rekord.html", status: "online", braucht: ["ideales-gas", "quantenstatistik"], stichworte: ["Bose-Einstein-Kondensat", "absoluter Nullpunkt", "Pikokelvin", "Tiangong"] },
+            { id: "fliegen", titel: "Warum ein Flugzeug fliegt und die bekannteste Erklärung falsch ist", datei: "themen/alltag/fliegen.html", status: "online", braucht: ["stroemende-fluide", "newton-axiome"], stichworte: ["Flugzeug", "Auftrieb", "Tragfläche", "Flügel", "Bernoulli", "fliegen", "Anstellwinkel", "Strömungsabriss", "Rückenflug", "Papierflieger", "Abwind"] }
           ]
         }
       ]

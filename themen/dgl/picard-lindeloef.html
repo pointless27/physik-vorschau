@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Existenz und Eindeutigkeit: der Satz von Picard-Lindelöf">
+  <meta property="og:description" content="Wann legt eine Differentialgleichung die Zukunft fest? Satz von Peano, Lipschitz-Bedingung, Gronwall-Lemma, Satz von Picard-Lindelöf mit Banachschem Fixpunktsatz, Picard-Iteration, maximale Lösungen und Blow-up, stetige Abhängigkeit, mit Nortons Kuppel und dem Pendel.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Existenz und Eindeutigkeit: der Satz von Picard-Lindelöf</title>
   <meta name="description" content="Wann legt eine Differentialgleichung die Zukunft fest? Satz von Peano, Lipschitz-Bedingung, Gronwall-Lemma, Satz von Picard-Lindelöf mit Banachschem Fixpunktsatz, Picard-Iteration, maximale Lösungen und Blow-up, stetige Abhängigkeit, mit Nortons Kuppel und dem Pendel.">
@@ -25,7 +32,7 @@
     "f": "rechte Seite der Differentialgleichung y′ = f(t, y)",
     "t_0": "Anfangszeit",
     "y_0": "Anfangswert y(t₀)",
-    "y_1": "zweiter Zustand bzw. zweiter Anfangswert",
+    "y_1": "erster Zustand im Vergleich bzw. zweiter Anfangswert",
     "y_2": "zweiter Zustand im Vergleich",
     "L": "Lipschitz-Konstante",
     "n": "Nummer des Iterationsschritts bzw. Ordnung der Gleichung",
@@ -71,7 +78,10 @@
     "τ": "Zeitpunkt, an dem zwei Lösungen übereinstimmen",
     "y_a": "Lösung, die bei t = a abzweigt",
     "π": "Kreiszahl",
-    "A": "Matrix der linearen Gleichung"
+    "A": "Matrix der linearen Gleichung",
+    "y′": "Ableitung von y nach t", "φ′": "Ableitung von φ (Hilfsfunktion)", "u′": "Ableitung von u nach t",
+    "v′": "Ableitung von v nach t", "h′′": "zweite Ableitung der Höhe h nach r",
+    "f′": "Ableitung der rechten Seite f nach y", "V′": "Ableitung des Potentials V nach x"
   }
   </script>
 </head>
@@ -79,6 +89,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><rect class="g d n" x="40" y="12" width="160" height="106" rx="0"/><circle class="fb" cx="120" cy="65" r="5"/><path class="g" d="M44 65L196 65"/><path class="l" d="M74 96L166 34"/><path class="l" d="M66 89L68.3 88.5L70.6 87.9L72.9 87.3L75.2 86.7L77.5 86L79.8 85.2L82 84.5L84.3 83.6L86.6 82.8L88.9 81.8L91.2 80.9L93.5 79.9L95.8 78.8L98.1 77.7L100.4 76.6L102.7 75.4L105 74.2L107.2 72.9L109.5 71.6L111.8 70.2L114.1 68.8L116.4 67.4L118.7 65.9L121 64.3L123.3 62.7L125.6 61.1L127.9 59.4L130.2 57.7L132.5 55.9L134.8 54.1L137 52.3L139.3 50.4L141.6 48.4L143.9 46.4L146.2 44.4L148.5 42.3L150.8 40.2L153.1 38L155.4 35.8L157.7 33.6L160 31.3L162.2 28.9L164.5 26.5L166.8 24.1L169.1 21.6L171.4 19.1L173.7 16.5L176 13.9"/><path class="a k" d="M48 86.4L50.5 86L53 85.7L55.6 85.3L58.1 85L60.6 84.6L63.1 84.2L65.6 83.7L68.2 83.3L70.7 82.8L73.2 82.2L75.7 81.7L78.2 81.1L80.8 80.5L83.3 79.8L85.8 79.2L88.3 78.4L90.9 77.7L93.4 76.9L95.9 76L98.4 75.1L100.9 74.2L103.5 73.2L106 72.1L108.5 71L111 69.8L113.5 68.5L116.1 67.2L118.6 65.8L121.1 64.3L123.6 62.8L126.1 61.1L128.7 59.4L131.2 57.6L133.7 55.6L136.2 53.6L138.8 51.4L141.3 49.1L143.8 46.7L146.3 44.2L148.8 41.5L151.4 38.6L153.9 35.6L156.4 32.4L158.9 29.1L161.4 25.5L164 21.8L166.5 17.8L169 13.7"/></svg>
         <h1>Existenz und Eindeutigkeit: der Satz von Picard-Lindelöf</h1>
         <p class="untertitel">Legt der Zustand von heute die Zukunft fest?
           Für Differentialgleichungen mit nicht zu steiler rechter Seite ja,
@@ -89,6 +100,24 @@
       <div class="tabs">
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Eine Kugel liegt reibungsfrei genau auf
+              der Spitze einer besonders geformten Kuppel. Nichts berührt
+              sie, kein Luftzug, kein Zittern. Kann sie nach Newtons Gesetz
+              von selbst losrollen?</p>
+            <div class="wahl">
+              <button>Nein, ohne Anstoß bleibt sie liegen</button>
+              <button>Nur wenn die Spitze scharf ist wie eine Nadel</button>
+              <button data-richtig>Ja, irgendwann, ganz ohne Anlass</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Bei
+              der richtigen Kuppelform erlaubt Newtons Gesetz beides: ewig
+              liegen bleiben oder zu irgendeinem Zeitpunkt grundlos
+              losrollen. Die Mechanik legt die Zukunft dann nicht fest.
+              Woran das liegt, kann man genau sagen.</p>
+          </div>
 
           <p data-symbole='{"r": "Abstand von der Kuppelspitze", "T": "Zeitpunkt des Losrollens"}'>Die klassische Mechanik gilt als Musterbeispiel einer
             deterministischen Theorie: Kennst du Ort und Geschwindigkeit aller
@@ -104,7 +133,7 @@
             erlauben beides. Woran das liegt und wann es nicht passieren kann,
             sagt der Satz von Picard-Lindelöf.</p>
 
-          <h2 id="existenz">Existenz ist leicht, Eindeutigkeit nicht</h2>
+          <h2 id="existenz">Gibt es eine Lösung, und gibt es nur eine?</h2>
 
           <p>Für eine Gleichung $y' = f(t, y)$ mit stetiger rechter Seite gibt
             es immer eine Lösung durch jeden Startpunkt, zumindest für eine
@@ -163,14 +192,16 @@
               unendlich viele Lösungen.</figcaption>
           </figure>
 
-          <h2 id="lipschitz">Die rechte Seite darf nicht zu steil sein</h2>
+          <h2 id="lipschitz">Was darf nicht zu steil sein?</h2>
 
           <p>Die Bedingung, die das verhindert, heißt
             <strong>Lipschitz-Bedingung</strong>. Sie verlangt, dass sich die
             rechte Seite zwischen zwei Zuständen höchstens proportional zu
             deren Abstand unterscheidet. Anschaulich: Zwei benachbarte
             Lösungen dürfen sich nur mit einer begrenzten Rate voneinander
-            entfernen. Wer bei demselben Zustand startet, hat Abstand null und
+            entfernen.</p>
+
+          <p>Wer bei demselben Zustand startet, hat Abstand null und
             behält ihn. Jede Funktion mit stetiger Ableitung nach $y$ erfüllt
             die Bedingung zumindest in der Nähe jedes Punktes. Die Wurzel bei
             null tut es nicht, und Nortons Kuppel auch nicht: Ihre Krümmung ist
@@ -186,13 +217,14 @@
             </div>
           </div>
 
-          <h2 id="iteration">Die Lösung herbeirechnen</h2>
+          <h2 id="iteration">Wie rechnet man die Lösung herbei?</h2>
 
           <p>Der Beweis des Satzes ist zugleich ein Rechenverfahren. Man
             schreibt die Gleichung als
             $y(t) = y_0 + \int_{t_0}^{t} f(s, y(s))\,\mathrm ds$. Rechts steht
-            die gesuchte Funktion noch einmal, aber unter einem Integral.
-            Setzt man rechts eine grobe Schätzung ein, etwa die Konstante
+            die gesuchte Funktion noch einmal, aber unter einem Integral.</p>
+
+          <p>Setzt man rechts eine grobe Schätzung ein, etwa die Konstante
             $y_0$, so kommt links eine bessere Schätzung heraus. Diese setzt
             man wieder ein, und so weiter. Das ist die
             <strong>Picard-Iteration</strong>. Für $y' = y$ mit $y(0) = 1$
@@ -223,26 +255,31 @@
               Näherungen. Erhöhe $n$: Bei $y' = y$ wird die Näherung überall
               gut. Bei $y' = 1 + y^2$ gelingt das nur für $|t| \lt \pi/2$,
               dahinter gibt es keine Lösung. Bei $y' = t - y^2$ findet die
-              Iteration eine Lösung, für die keine Formel existiert.</figcaption>
+              Iteration eine Lösung, für die es keine Formel aus elementaren
+              Funktionen gibt.</figcaption>
           </figure>
 
-          <h2 id="reichweite">Wie lange die Lösung lebt</h2>
+          <h2 id="reichweite">Wie lange lebt eine Lösung?</h2>
 
           <p>Der Satz garantiert die Lösung zunächst nur für eine kurze Zeit.
             Länger geht es, solange nichts schiefgeht, und es kann nur eines
             schiefgehen: Die Lösung läuft ins Unendliche oder an den Rand des
-            Bereichs, in dem die Gleichung erklärt ist. Bleibt sie
+            Bereichs, in dem die Gleichung erklärt ist.</p>
+
+          <p>Bleibt sie
             beschränkt und fern vom Rand, lebt sie für immer. Für die Physik heißt das: Kann man
             mit einem Erhaltungssatz zeigen, dass Ort und Geschwindigkeit
             beschränkt bleiben, so existiert die Bewegung für alle Zeiten.</p>
 
-          <h2 id="abhaengigkeit">Kleine Ursachen, begrenzte Wirkung</h2>
+          <h2 id="abhaengigkeit">Wie stark wirkt ein kleiner Fehler?</h2>
 
           <p>Der Satz sagt noch mehr: Zwei Lösungen mit fast gleichem Start
             bleiben eine Zeit lang nahe beieinander. Ihr Abstand wächst
             höchstens wie $\mathrm e^{Lt}$. Das ist eine gute und eine schlechte
             Nachricht. Gut, weil Messfehler im Anfangswert die Vorhersage nur
-            stetig verderben; sonst wäre jede Rechnung sinnlos. Schlecht, weil
+            stetig verderben; sonst wäre jede Rechnung sinnlos.</p>
+
+          <p>Schlecht, weil
             exponentielles Wachstum schnell riesig wird. Beim Wetter verdoppelt
             sich ein kleiner Fehler in wenigen Tagen. Die Zukunft ist dann
             immer noch eindeutig bestimmt, aber praktisch nicht mehr
@@ -274,8 +311,9 @@
                 schnell sich Rundungs- und Verfahrensfehler aufschaukeln
                 können (<a href="../rechenmethoden/dgl-physik.html#numerisch">numerisch
                 lösen</a>, Beispiel 3).</li>
-              <li><strong>Chaos:</strong> Exponentiell auseinanderlaufende Bahnen
-                in der Nähe instabiler Gleichgewichte
+              <li><strong>Instabilität und Chaos:</strong> Exponentiell
+                auseinanderlaufende Bahnen gibt es in der Nähe instabiler
+                Gleichgewichte und bei chaotischer Bewegung
                 (<a href="../mechanik/hamilton.html#fixpunkte">Fixpunkte und
                 Stabilität</a>).</li>
             </ul>
@@ -297,19 +335,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Du lässt eine kleine Kugel zweimal in derselben glatten, reibungsfreien Schale gleiten, beide Male vom selben Punkt mit derselben Geschwindigkeit. Kann sie beim zweiten Mal einen anderen Weg nehmen?</summary>
-              <p>Nein. In einer glatten Schale hängt die Kraft stetig differenzierbar vom Ort ab, damit ist die Lipschitz-Bedingung erfüllt. Ort und Geschwindigkeit legen dann die Bewegung eindeutig fest. Anders kann es nur an Stellen sein, an denen die Fläche nicht glatt genug ist, wie an der Spitze von Nortons Kuppel.</p>
-            </details>
-            <details class="frage">
-              <summary>Das Wetter lässt sich nach zwei Wochen nicht mehr vorhersagen. Heißt das, die Gleichungen für die Atmosphäre haben keine eindeutige Lösung?</summary>
-              <p>Nein. Die Lösung kann durchaus eindeutig sein. Zwei Lösungen mit fast gleichem Start dürfen sich aber exponentiell voneinander entfernen, und ein winziger Messfehler im Anfangszustand wird so nach einiger Zeit riesig. Die Zukunft ist festgelegt, aber praktisch nicht mehr vorhersagbar. Das ist Chaos, und es widerspricht dem Satz nicht.</p>
-            </details>
-            <details class="frage">
-              <summary>Die rechte Seite einer Gleichung ist überall stetig differenzierbar. Ist damit garantiert, dass ihre Lösung für alle Zeiten existiert?</summary>
-              <p>Nein. Garantiert sind Existenz und Eindeutigkeit für eine kurze Zeit. Die Lösung kann trotzdem in endlicher Zeit ins Unendliche laufen, wie bei $y' = 1 + y^2$, deren Lösung bei $t = \pi/2$ endet. Für alle Zeiten existiert sie, wenn man zeigen kann, dass sie beschränkt bleibt, in der Physik oft mit einem Erhaltungssatz.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Du lässt eine kleine Kugel zweimal in derselben glatten, reibungsfreien Schale gleiten, beide Male vom selben Punkt mit derselben Geschwindigkeit. Kann sie beim zweiten Mal einen anderen Weg nehmen?</p>
+              <div class="wahl">
+                <button>Ja, kleine Zufälle gibt es immer</button>
+                <button data-richtig>Nein, der Weg ist festgelegt</button>
+                <button>Ja, wenn sie über den tiefsten Punkt rollt</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>In einer glatten Schale hängt die Kraft stetig differenzierbar vom Ort ab, damit ist die Lipschitz-Bedingung erfüllt. Ort und Geschwindigkeit legen dann die Bewegung eindeutig fest. Anders kann es nur an Stellen sein, an denen die Fläche nicht glatt genug ist, wie an der Spitze von Nortons Kuppel.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Das Wetter lässt sich nach zwei Wochen nicht mehr vorhersagen. Heißt das, die Gleichungen für die Atmosphäre haben keine eindeutige Lösung?</p>
+              <div class="wahl">
+                <button>Ja, sonst könnte man sie ja lösen</button>
+                <button>Ja, ab dem vierzehnten Tag</button>
+                <button data-richtig>Nein, winzige Messfehler wachsen nur schnell</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die Lösung kann durchaus eindeutig sein. Zwei Lösungen mit fast gleichem Start dürfen sich aber exponentiell voneinander entfernen, und ein winziger Messfehler im Anfangszustand wird so nach einiger Zeit riesig. Die Zukunft ist festgelegt, aber praktisch nicht mehr vorhersagbar. Das ist Chaos, und es widerspricht dem Satz nicht.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Die rechte Seite einer Gleichung ist überall stetig differenzierbar. Ist damit garantiert, dass ihre Lösung für alle Zeiten existiert?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, nur für eine kurze Zeit</button>
+                <button>Ja, glatt genügt für immer</button>
+                <button>Ja, wenn sie bei null startet</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Garantiert sind Existenz und Eindeutigkeit für eine kurze Zeit. Die Lösung kann trotzdem in endlicher Zeit ins Unendliche laufen, wie bei $y' = 1 + y^2$, deren Lösung bei $t = \pi/2$ endet. Für alle Zeiten existiert sie, wenn man zeigen kann, dass sie beschränkt bleibt, in der Physik oft mit einem Erhaltungssatz.</p>
+            </div>
           </div>
         </section>
 
@@ -368,7 +421,7 @@
             ist. Der Beweis ist nicht konstruktiv, und verschiedene Teilfolgen
             könnten gegen verschiedene Lösungen streben.</p>
 
-          <p>Dass das tatsächlich passiert, zeigt $y' = \sqrt{|y|}$,
+          <p>Dass es wirklich mehrere Lösungen geben kann, zeigt $y' = \sqrt{|y|}$,
             $y(0) = 0$. Für jedes $a \ge 0$ ist
             $$ y_a(t) = \begin{cases} 0, & t \lt a, \\ (t - a)^2/4, & t \ge a, \end{cases} $$
             eine Lösung auf $\mathbb R$, stetig differenzierbar auch bei
@@ -494,7 +547,8 @@
 
           <p>Die gewichtete Norm bestraft Abweichungen weit weg von $t_0$
             weniger. So wird $P$ auf dem ganzen Intervall eine Kontraktion,
-            während das mit der Maximumsnorm nur für $|J| \lt 1/L$ gelänge.</p>
+            während die gleiche Abschätzung mit der Maximumsnorm
+            $|t - t_0| \lt 1/L$ für alle $t \in J$ verlangt.</p>
 
           <h2 id="picard-iteration">Die Picard-Iteration</h2>
 
@@ -529,7 +583,8 @@
 
           <div class="merkkasten">
             <span class="titel">Satz (Fortsetzungssatz)</span>
-            <p>Sei $f$ stetig und lokal Lipschitz auf $D$. Dann hat das
+            <p>Sei $D$ offen (bei $D = I \times \mathbb R^d$ also auch $I$ offen)
+              und $f$ stetig und lokal Lipschitz auf $D$. Dann hat das
               Anfangswertproblem genau eine maximale Lösung
               $u: (t_-, t_+) \to \mathbb R^d$, und ihr Graph verlässt für
               $t \to t_+$ jede kompakte Menge $K \subseteq D$: Es gibt ein
@@ -549,7 +604,7 @@
             Existenzzeit aus dem Satz von Peano lässt sich für alle Startpunkte
             nahe $K$ gleich groß wählen.</p>
 
-          <p>Daraus folgen Kriterien für globale Existenz. Wächst die rechte
+          <p data-symbole='{"a": "stetige Schranke (ohne |y|)", "b": "stetige Schranke vor |y|, beim linearen System der Antrieb"}'>Daraus folgen Kriterien für globale Existenz. Wächst die rechte
             Seite höchstens linear,
             $|f(t, y)| \le a(t) + b(t)\,|y|$ mit stetigen $a, b \ge 0$, so gibt
             Gronwall eine Schranke für $|u|$ auf jedem kompakten Teilintervall,
@@ -596,14 +651,15 @@
 
           <p>Die Schranke ist ein schlimmster Fall. Wie schnell benachbarte
             Bahnen tatsächlich auseinanderlaufen, misst der
-            <strong>Ljapunow-Exponent</strong>; bei regulärer Bewegung ist er
+            <strong>Ljapunow-Exponent</strong>; bei regulärer Bewegung ohne
+            Reibung ist er
             null (der Abstand wächst dann typisch nur wie eine Potenz von $t$),
             bei chaotischer positiv. Beispiel 3 vergleicht beides am
             Pendel.</p>
 
           <h2 id="hoehere-ordnung">Gleichungen höherer Ordnung</h2>
 
-          <p>Eine explizite Gleichung
+          <p data-symbole='{"v": "Zustandsvektor aus y und seinen Ableitungen"}'>Eine explizite Gleichung
             $y^{(n)} = F(t, y, y', \dots, y^{(n-1)})$ wird mit
             $v = (y, y', \dots, y^{(n-1)})$ zum System
             $$ v' = \bigl(v_2, \dots, v_n, F(t, v)\bigr), $$
@@ -695,8 +751,8 @@
               $A = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$,
               $y(0) = (1, 0)$.
               <strong>Gesucht:</strong> die ersten Picard-Näherungen, ihr
-              Grenzwert und die Zahl der Schritte für einen Fehler unter
-              $10^{-3}$ bis zur Viertelperiode $t = \pi/2$.</p>
+              Grenzwert und eine Schrittzahl, mit der der Fehler bis zur
+                Viertelperiode $t = \pi/2$ sicher unter $10^{-3}$ bleibt.</p>
             <ol>
               <li>Lipschitz: $|Ay_1 - Ay_2| = |y_1 - y_2|$ in der euklidischen
                 Norm, denn $A$ ist eine Drehung um $90^\circ$. Also $L = 1$ und
@@ -711,8 +767,11 @@
                 $-\sin t$, also $x(t) = \cos t$, $p(t) = -\sin t$.</li>
               <li>Fehler: Wegen $|A^k y_0| = 1$ ist
                 $$ |u(t) - u_n(t)| \le \sum_{k = n + 1}^{\infty} \frac{t^k}{k!} . $$
-                Bei $t = \pi/2$ ergibt das $1{,}1 \cdot 10^{-3}$ für $n = 7$ und
-                $1{,}9 \cdot 10^{-4}$ für $n = 8$. Man braucht $8$ Schritte.</li>
+                Bei $t = \pi/2$ ergibt diese Schranke $1{,}1 \cdot 10^{-3}$ für $n = 7$ und
+                $1{,}9 \cdot 10^{-4}$ für $n = 8$. Mit $8$ Schritten
+                  ist der Fehler also sicher klein genug. Tatsächlich reichen
+                  schon $7$ (Fehler $9{,}1 \cdot 10^{-4}$): Die Schranke nutzt
+                  die wechselnden Vorzeichen der Glieder nicht aus.</li>
             </ol>
             <p>Einheitencheck: entfällt, in diesen Einheiten sind $t$, $x$ und
               $p$ dimensionslos ($t$ steht für $\omega t$).</p>
@@ -730,15 +789,15 @@
               weit liegen die Bahnen nach $10\,\mathrm s$ auseinander, nach der
               Gronwall-Schranke und in Wirklichkeit?</p>
             <p><strong>Gegeben:</strong> $\ddot\varphi = -\omega_0^2 \sin\varphi$,
-              $\omega_0 = \sqrt{g/l}$, $\varphi(0) = 30^\circ$ bzw. $31^\circ$,
+              $\omega_0 = \sqrt{g/l}$, $g = 9{,}81\,\mathrm{m/s^2}$, $\varphi(0) = 30^\circ$ bzw. $31^\circ$,
               $\dot\varphi(0) = 0$.
               <strong>Gesucht:</strong> Lipschitz-Konstante, Schranke für den
               Abstand nach $10\,\mathrm s$, tatsächlicher Abstand.</p>
             <ol>
-              <li>Zustand $y = (\varphi, \dot\varphi/\omega_0)$, beide Komponenten
+              <li data-symbole='{"y_1": "erste Komponente (Winkel φ)", "y_2": "zweite Komponente (φ̇/ω₀)"}'>Zustand $y = (\varphi, \dot\varphi/\omega_0)$, beide Komponenten
                 im Bogenmaß. Dann ist
                 $$ y' = \omega_0\,\bigl(y_2, -\sin y_1\bigr) . $$</li>
-              <li>Lipschitz: Wegen $|\sin a - \sin b| \le |a - b|$ ist
+              <li data-symbole='{"a": "beliebiger Winkel", "b": "beliebiger Winkel"}'>Lipschitz: Wegen $|\sin a - \sin b| \le |a - b|$ ist
                 $|f(y) - f(z)| \le \omega_0\,|y - z|$ (euklidisch), also
                 $L = \omega_0 = \sqrt{9{,}81}\,\mathrm{s^{-1}} = 3{,}13\,\mathrm{s^{-1}}$.</li>
               <li>Gronwall: Mit $|y_0 - y_1| = 1^\circ$ ist
@@ -784,7 +843,7 @@
             </ol>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
-              <p>Ist $f$ stetig differenzierbar, so ist die größte Steigung $\sup|f'|$ die kleinste Lipschitz-Konstante: Ist $f'$ beschränkt, gilt die Bedingung global, wächst $f'$ ohne Grenze, nur lokal. Für (c) und (d) gibt es Stellen ohne Ableitung; untersuche dort den Quotienten $|f(y) - f(y_0)|/|y - y_0|$ direkt. Für (e) spielt der Faktor $t$ die Rolle der Steigung.</p>
+              <p data-symbole='{"y_0": "feste Stelle, an der geprüft wird"}'>Ist $f$ stetig differenzierbar, so ist die größte Steigung $\sup|f'|$ die kleinste Lipschitz-Konstante: Ist $f'$ beschränkt, gilt die Bedingung global, wächst $f'$ ohne Grenze, nur lokal. Für (c) und (d) gibt es Stellen ohne Ableitung; untersuche dort den Quotienten $|f(y) - f(y_0)|/|y - y_0|$ direkt. Für (e) spielt der Faktor $t$ die Rolle der Steigung.</p>
             </details>
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
@@ -818,6 +877,10 @@
                 Variation der Konstanten.</li>
               <li>Wie groß ist der Fehler von $u_4$ bei $t = 1$?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$u_4(1)$ <span class="eingabe"><input data-wert="0.625"> <span class="einheit"></span></span></label>
+              <label>Fehler bei $t = 1$ <span class="eingabe"><input data-wert="7.1206" data-einheit="· 10⁻³"> <span class="einheit">· 10⁻³</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Jeder Schritt ist $u_{n+1}(t) = \int_0^t \bigl(1 - u_n(s)\bigr)\,\mathrm ds$, du integrierst also nur Polynome. Achte auf das Muster aus Vorzeichen und Fakultäten. Für (c): Vergleiche $u_4(1)$ mit dem Wert der Grenzfunktion bei $t = 1$.</p>
@@ -829,7 +892,7 @@
                   $u_2 = \int_0^t (1 - s)\,\mathrm ds = t - \tfrac{t^2}{2}$;
                   $u_3 = t - \tfrac{t^2}{2} + \tfrac{t^3}{6}$;
                   $u_4 = t - \tfrac{t^2}{2} + \tfrac{t^3}{6} - \tfrac{t^4}{24}$.</li>
-                <li>$u_n = \sum_{k=1}^{n} (-1)^{k+1} t^k/k! \to 1 - \mathrm e^{-t}$.
+                <li data-symbole='{"a": "Koeffizient vor y", "b": "konstanter Antrieb"}'>$u_n = \sum_{k=1}^{n} (-1)^{k+1} t^k/k! \to 1 - \mathrm e^{-t}$.
                   Duhamel mit $a = -1$, $b = 1$:
                   $y = \int_0^t \mathrm e^{-(t - s)}\,\mathrm ds = 1 - \mathrm e^{-t}$.</li>
                 <li>$u_4(1) = 1 - 0{,}5 + 0{,}1667 - 0{,}0417 = 0{,}6250$, exakt
@@ -896,12 +959,12 @@
             </ol>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
-              <p>Mit $w = \dot\varphi$ wird daraus ein System für $y = (\varphi, w)$. Für die Lipschitz-Konstante hilft $|\sin a - \sin b| \le |a - b|$. Für (b): Berechne $\dot E$ längs einer Lösung und folgere, dass $w$ beschränkt bleibt; $\varphi$ kann dann höchstens linear wachsen. Für (c): Nutze, dass das System autonom ist und die Lösung durch jeden Punkt eindeutig.</p>
+              <p data-symbole='{"a": "beliebiger Winkel", "b": "beliebiger Winkel"}'>Mit $w = \dot\varphi$ wird daraus ein System für $y = (\varphi, w)$. Für die Lipschitz-Konstante hilft $|\sin a - \sin b| \le |a - b|$. Für (b): Berechne $\dot E$ längs einer Lösung und folgere, dass $w$ beschränkt bleibt; $\varphi$ kann dann höchstens linear wachsen. Für (c): Nutze, dass das System autonom ist und die Lösung durch jeden Punkt eindeutig.</p>
             </details>
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <ol type="a">
-                <li>$y = (\varphi, w)$ mit $w = \dot\varphi$:
+                <li data-symbole='{"a": "beliebiger Winkel", "b": "beliebiger Winkel"}'>$y = (\varphi, w)$ mit $w = \dot\varphi$:
                   $y' = f(y) = (w, -\omega_0^2\sin\varphi - \gamma w)$. Mit
                   $|\sin a - \sin b| \le |a - b|$ ist in der Summennorm
                   $|f(y) - f(z)| \le (1 + \omega_0^2 + \gamma)\,|y - z|$. Nach dem
@@ -935,6 +998,11 @@
               <li>Berechne die Picard-Näherungen $u_1, u_2, u_3$ ($u_0 \equiv 0$)
                 und vergleiche mit der Taylorreihe von $\tan t$.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>bestes $b$ <span class="eingabe"><input data-wert="1"> <span class="einheit"></span></span></label>
+              <label>garantierte Zeit <span class="eingabe"><input data-wert="0.5"> <span class="einheit"></span></span></label>
+              <label>tatsächliches Ende <span class="eingabe"><input data-wert="1.5708"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Im Zylinder ist $M$ der größte Wert von $|f|$, und der Satz garantiert die Zeit $\min\{T_0, b/M\}$. Schreibe $b/M$ als Funktion von $b$ und suche ihr Maximum. Für (c): Integriere $1 + u_n^2$ Glied für Glied und vergleiche die Koeffizienten mit der Taylorreihe des Tangens.</p>
@@ -978,6 +1046,11 @@
             </ol>
             <p><em>Zum Nachdenken:</em> Was unterscheidet „startet bei
               $\varepsilon$“ physikalisch von „startet bei $0$“?</p>
+            <div class="ergebnis-check">
+              <label>kleinstes $\alpha$ mit eindeutiger Lösung <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+              <label>$p$ für $\alpha = 3/2$ <span class="eingabe"><input data-wert="4"> <span class="einheit"></span></span></label>
+              <label>Zeit <span class="eingabe"><input data-wert="14.509" data-einheit="s"> <span class="einheit">s</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Schreibe die Bewegungsgleichung auf und prüfe, ob die Kraft $-V'(x)$ bei $x = 0$ Lipschitz-stetig ist. Achte dabei auf den Exponenten von $|x|$ in der Kraft. Für (b): Setze $x = A\,t^p$ ein und vergleiche auf beiden Seiten die Potenzen von $t$ und dann die Vorfaktoren. Für (c): Die Bewegungsgleichung wird linear mit konstanten Koeffizienten; löse sie mit Exponentialansatz und dem Start in Ruhe.</p>

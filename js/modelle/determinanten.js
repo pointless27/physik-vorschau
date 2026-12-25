@@ -124,7 +124,7 @@
           : (det < 0 ? "Ein negativer Faktor dreht b um: Die Fläche hat denselben Betrag wie bei positivem Faktor, aber die Reihenfolge a, b läuft jetzt im Uhrzeigersinn. Die Determinante ist negativ."
           : "Die Determinante wächst proportional zum Faktor: Sie ist linear in jeder Spalte. Faktor 2 gibt die doppelte Fläche.");
       } else {
-        st = Math.abs(det) < 0.05 ? "b liegt (fast) auf der Geraden durch a: Die Spalten sind linear abhängig, das Parallelogramm ist flach und die Determinante null."
+        st = Math.abs(det) < 0.05 ? "b liegt (fast) auf der Geraden durch a: Die Spalten sind (fast) linear abhängig, das Parallelogramm ist (fast) flach und die Determinante ungefähr null."
           : (det < 0 ? "b liegt rechts von a, im Uhrzeigersinn: Die Determinante ist negativ. Vertauschst du a und b, wird sie wieder positiv."
           : "b liegt links von a, gegen den Uhrzeigersinn wie e₂ links von e₁: Die Determinante ist positiv und am größten, wenn b senkrecht auf a steht.");
       }

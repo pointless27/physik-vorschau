@@ -248,7 +248,8 @@
 
   /* ---------------------------------------------------------------------
      Die Experimente. Texte: Du-Anrede, ohne Gedankenstriche.
-     1–5 eindimensional (hier), 6–7 Stationen aus quanten-labor-atom.js
+     1–6 eindimensional (hier), danach Stationen aus quanten-labor-atom.js
+     und quanten-labor-spalt.js
      --------------------------------------------------------------------- */
   var POTENTIALE = {
     kasten: { name: "Kasten", sicht: [-3.4, 3.4], rate: 2, vSkala: 6, start: 1, zahl: 6,
@@ -276,8 +277,12 @@
     { id: "messung", name: "Messung", titel: "Messung und Zufall", art: "1d", motor: "basis", sicht: [-6, 6], rate: 4,
       text: "Vor der Messung ist der Ort offen. Die Messung würfelt einen Wert aus und verändert ψ.",
       tipp: "Miss den Ort und warte eine halbe Minute." },
+    { id: "bauen", name: "Selbst bauen", titel: "Dein eigenes Potential", art: "1d", motor: "cn", sicht: [-18, 18], rate: 1.5,
+      text: "Zeichne im Diagramm unter dem Bild Hügel und Wände. Das Paket läuft dagegen, die Kugel zeigt, was klassisch passiert.",
+      tipp: "Zwei dünne Wände lassen mehr durch als eine. Vergleiche die beiden Vorlagen." },
     { id: "wasserstoff", name: "Wasserstoff", titel: "Das Wasserstoffatom", art: "station", station: "wasserstoff" },
-    { id: "stern-gerlach", name: "Stern-Gerlach", titel: "Stern-Gerlach-Versuch", art: "station", station: "sternGerlach" }
+    { id: "stern-gerlach", name: "Stern-Gerlach", titel: "Stern-Gerlach-Versuch", art: "station", station: "sternGerlach" },
+    { id: "doppelspalt", name: "Doppelspalt", titel: "Doppelspalt mit einzelnen Elektronen", art: "station", station: "doppelspalt" }
   ];
 
   /* Einstellungen, die beim Wechsel erhalten bleiben */
@@ -286,8 +291,37 @@
     toepfe: { pot: "kasten", n: [true, false, false, false, false, false], paket: false },
     tunneln: { V0: 2.5, w: 1, k: 2 },
     interferenz: { k: 2, phi: 0, vergleich: false },
-    messung: { genau: 0.3 }
+    messung: { genau: 0.3 },
+    bauen: { vorlage: "zwei", k: 2, eigen: false }
   };
+  /* Selbst bauen (Schritt 378): Paket bei BAU_X0 mit Breite BAU_S, gezeichnet
+     wird nur zwischen BAU_A und BAU_B bis zur Höhe BAU_VMAX. Die Vorlagen sind
+     mit der Transfermatrix-Rechnung abgestimmt (Paket k = 2, σ = 3):
+     eine Wand (V₀ = 4, w = 0,4) lässt 56 % durch, zwei davon im Abstand 0,8
+     wegen der Resonanz 81 %; der Kristall (7 Hügel, V₀ = 1,8 < E = 2,
+     Periode 2,05) wirft 95 % zurück (Bragg-Reflexion), bei k = 2,8 gehen
+     95 % durch. Die Stufe (V = 1,5) wirft 19 % des Pakets zurück, obwohl E
+     darüber liegt (ebene Welle mit k = 2: 1/9). Im Labor nachgemessen:
+     56 %, 81 %, 3 % und 95 % Durchlass. */
+  var BAU_X0 = -12, BAU_S = 3, BAU_A = -5, BAU_B = 14, BAU_VMAX = 5;
+  /* halboffen, damit eine Wand der Breite w genau w/Δx Gitterpunkte hat */
+  function wand(x, mitte, w) { return x - mitte > -w / 2 + 1e-9 && x - mitte <= w / 2 + 1e-9; }
+  var VORLAGEN = [
+    { id: "eine", name: "Eine Wand", f: function (x) { return wand(x, 0, 0.4) ? 4 : 0; } },
+    { id: "zwei", name: "Zwei Wände", f: function (x) { return wand(x, -0.6, 0.4) || wand(x, 0.6, 0.4) ? 4 : 0; } },
+    { id: "kristall", name: "Kristall", f: function (x) { var u = (x + 4) / 2.05; return u >= 0 && u < 7 && u - Math.floor(u) < 0.5 ? 1.8 : 0; } },
+    { id: "stufe", name: "Stufe", grenzen: [0, 0], f: function (x) { return x > 0 ? 1.5 : 0; } },
+    { id: "rampe", name: "Rampe", grenzen: [-4, 25], f: function (x) { return x > -4 ? Math.min(6, 0.25 * (x + 4)) : 0; } },
+    { id: "leer", name: "Leer", f: function () { return 0; } }
+  ];
+  var BAU_V = new Float64Array(NX);
+  function ladeVorlage(id) {
+    var v = VORLAGEN.filter(function (o) { return o.id === id; })[0] || VORLAGEN[0];
+    for (var j = 0; j < NX; j++) BAU_V[j] = v.f(XG[j]);
+    P.bauen.vorlage = v.id; P.bauen.eigen = false;
+  }
+  ladeVorlage("zwei");
+
   var MESS_A = 5;              // Kasten der Messung: |x| < 5
   var TUN_S = 1.5, TUN_X0 = -10, INT_S = 1.2, INT_X0 = 8;
 
@@ -675,6 +709,17 @@
     var mittelStrich = dickeLinie(2, 0.9, FARBE.text, 0.5);
     szene.add(mittelStrich);
 
+    /* Klassische Kugel zum Vergleich: rollt vorn über die Potential-Landschaft */
+    var KUGEL_R = 0.17;
+    var kugelMesh = new THREE.Mesh(new THREE.SphereGeometry(KUGEL_R, 24, 16),
+      new THREE.MeshBasicMaterial({ color: FARBE.text }));
+    kugelMesh.visible = false;
+    szene.add(kugelMesh);
+    var kugelRing = new THREE.Mesh(new THREE.SphereGeometry(KUGEL_R * 1.9, 24, 16),
+      U.glanzMaterial ? U.glanzMaterial({ farbe: FARBE.kupfer, staerke: 0.8 }) : new THREE.MeshBasicMaterial({ color: FARBE.kupfer, transparent: true, opacity: 0.15, depthWrite: false }));
+    kugelRing.visible = false;
+    szene.add(kugelRing);
+
     /* Messung: Blitz, Ring und Strich am Messort, Treffer auf dem Boden */
     var blitz = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), U.blickMaterial({ farbe: FARBE.text, farbe2: FARBE.akzent, potenz: 2.2 }));
     blitz.visible = false;
@@ -701,13 +746,14 @@
     var schilder = new U.Beschriftungen(schildEbene);
     var sRe = schilder.neu("Re ψ"), sIm = schilder.neu("Im ψ"), sX = schilder.neu("x");
     var sMittel = schilder.neu("⟨x⟩"), sE = schilder.neu("Energie"), sMess = schilder.neu("");
+    var sKugel = schilder.neu("klassische Kugel");
     sRe.el.classList.add("qlab-re-schild"); sIm.el.classList.add("qlab-im-schild");
     sRe.welt.set(-BREITE / 2 - 0.3, AMP * 1.05, 0);
     sIm.welt.set(-BREITE / 2 - 0.3, 0, AMP * 1.05);
     sX.welt.set(BREITE / 2 + 0.3, 0, 0);
     var tickSchilder = [];
     for (var ts = 0; ts < 12; ts++) { var tsk = schilder.neu("", "qlab-tick"); tickSchilder.push(tsk); }
-    var schilder1d = [sRe, sIm, sX, sMittel, sE, sMess].concat(tickSchilder);
+    var schilder1d = [sRe, sIm, sX, sMittel, sE, sMess, sKugel].concat(tickSchilder);
 
     /* ---------------------------------------------------------------------
        Zustand
@@ -721,7 +767,8 @@
       cn: null, basis: null, c: null, t0: 0,
       sicht: [-20, 20], rate: 1, vSkala: 1, potAn: false,
       skala: 1, skalaZiel: 1, dx0: 1,
-      anzeige: { fahne: true, huelle: false, potential: true, spur: false, mittel: false, auto: false },
+      anzeige: { fahne: true, huelle: false, potential: true, spur: false, mittel: false, auto: false, kugel: true },
+      kugel: { x: 0, dir: 1, E: 0, m: 1, an: false, durch: true }, zeichnet: false, bauL: 0, bauR: 0, geschafftZeit: -1e9,
       histo: null, blitzZeit: -1e9, trefferZeit: -1e9, mess: "", messZeit: -1e9,
       kam: { az: 0.5, el: 0.3, zoom: 1, flug: null, ansicht: 0, ziel: new THREE.Vector3(), zielSoll: new THREE.Vector3() },
       letzteEingabe: performance.now()
@@ -776,7 +823,7 @@
       Z.endeZeit = 0;
       Z.t = 0; Z.rest = 0; Z.t0 = 0; Z.weg.links = 0; Z.weg.rechts = 0;
       Z.histo = null; Z.mess = ""; Z.blitzZeit = -1e9; Z.trefferZeit = -1e9; Z.messZeit = -1e9;
-      Z.cn = null; Z.basis = null; Z.c = null; Z.m = 1;
+      Z.cn = null; Z.basis = null; Z.c = null; Z.m = 1; Z.bauTraf = false;
       spurAnzahl = 0; spurKopf = 0;
       Z.sicht = E.sicht ? E.sicht.slice() : pot().sicht.slice();
       Z.rate = E.rate || pot().rate;
@@ -800,6 +847,12 @@
         gaussPaket(Z.bR, Z.bI, INT_X0, INT_S, -P.interferenz.k);
         Z.cn = new Schrittmacher(Z.V, 1);
         mischeInterferenz();
+      } else if (E.id === "bauen") {
+        Z.V.set(BAU_V);
+        Z.potAn = true; Z.vSkala = 6;
+        gaussPaket(Z.pR, Z.pI, BAU_X0, BAU_S, P.bauen.k);
+        Z.cn = new Schrittmacher(Z.V, 1);
+        bauGrenzen();
       } else if (E.id === "toepfe") {
         var po = pot(), key = P.toepfe.pot;
         if (key === "kasten") setzePotential(function (x) { return Math.abs(x) < 2.5 ? 0 : V_WAND; });
@@ -826,12 +879,44 @@
         Z.c = normiereC(cm);
         werteAus(Z.basis, Z.c, 0, Z.pR, Z.pI);
       }
+      kugelStart();
+      Z.zaehler = { ort: 0, energie: 0 };
       sichtNeu();
       skalaNeu(true);
       potentialNeu();
       rechneWerte();
-      Z.dx0 = W.dx;
+      Z.dx0 = W.dx; Z.x0 = W.x;
       zeigeExperiment();
+    }
+    /* Selbst bauen: Wo fängt das Hindernis an, wo hört es auf? Links davon
+       zählt als zurückgeworfen, rechts davon als durchgelassen. */
+    function bauGrenzen() {
+      var v = VORLAGEN.filter(function (o) { return o.id === P.bauen.vorlage; })[0];
+      if (!P.bauen.eigen && v && v.grenzen) { Z.bauL = v.grenzen[0]; Z.bauR = v.grenzen[1]; return; }
+      var a = -1, b = -1;
+      for (var j = 0; j < NX; j++) if (Z.V[j] > 1e-6) { if (a < 0) a = j; b = j; }
+      Z.bauL = a < 0 ? 0 : XG[a]; Z.bauR = a < 0 ? 0 : Math.min(BAU_B, XG[b]);
+    }
+    /* Klassische Kugel zum Vergleich (nur offene Experimente mit einem Paket):
+       gleiche Masse, gleicher Startort, gleicher Impuls. Sie rollt mit
+       v = √(2 (E − V)/m) und kehrt um, wo V über ihre Energie steigt. */
+    function kugelStart() {
+      var E = exp(), K = Z.kugel;
+      K.an = E.motor === "cn";
+      if (!K.an) return;
+      var k = E.id === "frei" ? P.frei.k : E.id === "tunneln" ? P.tunneln.k : P.bauen.k;
+      K.m = Z.m; K.E = k * k / (2 * Z.m); K.dir = k >= 0 ? 1 : -1;
+      K.x = E.id === "frei" ? (k >= 0 ? -8 : 8) : E.id === "tunneln" ? TUN_X0 : BAU_X0;
+      K.durch = true;
+      for (var j = index(K.x); j < index(20); j++) if (Z.V[j] >= K.E) { K.durch = false; break; }
+    }
+    function kugelSchritt() {
+      var K = Z.kugel;
+      if (!K.an || Math.abs(K.x) > 26) return;
+      var j = index(K.x), jn = Math.max(0, Math.min(NX - 1, j + K.dir));
+      if (Z.V[jn] >= K.E) K.dir = -K.dir;
+      var v = Math.sqrt(Math.max(0.0025, 2 * (K.E - Z.V[j]) / K.m));
+      K.x += K.dir * v * DT;
     }
     function mischeInterferenz() {
       var f = Math.SQRT1_2, co = Math.cos(P.interferenz.phi), si = Math.sin(P.interferenz.phi);
@@ -913,7 +998,7 @@
       if (Z.rest > 10 * DT) Z.rest = 0;          // zu langsames Gerät: Zeit auslassen
       for (var i = 0; i < n; i++) {
         if (E.motor === "zwei") { Z.cn.schritt(Z.aR, Z.aI, null); Z.cn.schritt(Z.bR, Z.bI, null); }
-        else Z.cn.schritt(Z.pR, Z.pI, Z.weg);
+        else { Z.cn.schritt(Z.pR, Z.pI, Z.weg); kugelSchritt(); }
         Z.t += DT;
       }
       if (E.motor === "zwei") mischeInterferenz();
@@ -955,6 +1040,17 @@
           if (XG[j] < -w) l += dd; else if (XG[j] > w) rr += dd;
         }
         W.R = l + Z.weg.links; W.T = rr + Z.weg.rechts;
+      }
+      if (exp().id === "bauen") {
+        var bl = 0, br = 0;
+        for (j = 0; j < NX; j++) {
+          var db = (pR[j] * pR[j] + pI[j] * pI[j]) * DX;
+          if (XG[j] < Z.bauL) bl += db; else if (XG[j] > Z.bauR) br += db;
+        }
+        /* vor dem Auftreffen liegt das ganze Paket links: das zählt noch nicht */
+        W.T = br + Z.weg.rechts; W.R = bl + Z.weg.links;
+        if (!Z.bauTraf && (W.T > 0.02 || W.R < 0.9)) Z.bauTraf = true;
+        if (!Z.bauTraf) W.R = 0;
       }
     }
 
@@ -1027,6 +1123,16 @@
         mittelPunkt.position.set(xm, 0, 0);
         mittelStrich.userData.setze(2, new Float32Array([xm, BODEN, 0, xm, 0, 0]));
         sMittel.welt.set(xm, BODEN + 0.5, 0);
+      }
+      /* klassische Kugel */
+      var Kg = Z.kugel, ku = Kg.an && Z.anzeige.kugel && Kg.x > Z.sicht[0] && Kg.x < Z.sicht[1];
+      kugelMesh.visible = kugelRing.visible = ku;
+      sKugel.alpha = ku && groesse.b >= 520 ? 0.9 : 0;     // auf schmalen Bühnen ist für das Schild kein Platz
+      if (ku) {
+        var yk = (Z.potAn && Z.anzeige.potential ? vHoehe(Z.V[index(Kg.x)]) : BODEN) + KUGEL_R;
+        kugelMesh.position.set(X(Kg.x), yk, TIEFE * 0.55);
+        kugelRing.position.copy(kugelMesh.position);
+        sKugel.welt.set(X(Kg.x), yk + 0.42, TIEFE * 0.55);
       }
       /* Zeitspur */
       spur.visible = Z.anzeige.spur && spurAnzahl > 1;
@@ -1175,16 +1281,137 @@
     mitte.append(plots);
 
     /* Seitenleiste: Experiment, Einstellungen, Messwerte, Darstellung */
-    function tafel(klasse, titel) {
-      var t = el("div", "spiel-tafel " + klasse);
-      if (titel) t.append(el("p", "spiel-tafel-titel", titel));
+    /* Tafeln mit Titel sind einklappbar (Wunsch des Betreibers 2026-12-23:
+       nicht alles auf einmal zeigen). Der Titel ist ein Knopf; ist die Tafel
+       zu, blendet die Klasse uni-tafel-zu alles außer dem Titel aus (CSS). */
+    function tafel(klasse, titel, offen) {
+      if (!titel) { var ohne = el("div", "spiel-tafel " + klasse); seite.append(ohne); return ohne; }
+      var t = el("div", "spiel-tafel " + klasse), kopf = el("button", "spiel-tafel-titel uni-klapp");
+      kopf.type = "button";
+      kopf.append(el("span", null, titel), el("i"));
+      function setze(an) { kopf.setAttribute("aria-expanded", an ? "true" : "false"); t.classList.toggle("uni-tafel-zu", !an); }
+      kopf.addEventListener("click", function () { setze(t.classList.contains("uni-tafel-zu")); });
+      setze(!!offen);
+      t.append(kopf);
       seite.append(t);
       return t;
     }
     var tExp = tafel("qlab-experiment");
     var expKopf = el("p", "spiel-tafel-titel"), expTitel = el("h2", "qlab-exp-titel"), expText = el("p", "qlab-exp-text");
     tExp.append(expKopf, expTitel, expText);
-    var tEin = tafel("qlab-einstellungen", "Einstellungen");
+    /* ----- Aufgaben mit Erfolgsmeldung (Schritt 378) -----
+       Je Experiment ein bis zwei Aufgaben. ok() prüft den laufenden Versuch,
+       danach = Satz, der erklärt, was man gerade gesehen hat. Gelöstes merkt
+       sich der Browser (localStorage „qlab-aufgaben“). */
+    function fertigGelaufen() { return W.R + W.T > 0.97; }
+    var AUFGABEN = {
+      frei: [
+        { id: "frei-links", text: "Lass das Paket nach links fliegen.",
+          ok: function () { return Z.t > 1.5 && W.p < -0.4; },
+          danach: "Die Spirale ist jetzt andersherum gewickelt. Ihr Drehsinn legt die Flugrichtung fest." },
+        { id: "frei-doppelt", text: "Stell das Paket so ein, dass es doppelt so breit wird, solange es noch im Bild ist.",
+          ok: function () { return W.dx > 2 * Z.dx0 && Math.abs(W.x) < 11 && W.norm > 0.98; },
+          danach: "Ein schmales Paket mischt viele Impulse. Die schnellen Anteile laufen den langsamen davon." }
+      ],
+      toepfe: [
+        { id: "toepfe-schwappen", text: "Bring die Dichte |ψ|² in Bewegung. Ein einzelner Zustand reicht dafür nicht.",
+          ok: function () { return Z.t > 1 && (P.toepfe.paket || P.toepfe.n.filter(Boolean).length > 1); },
+          danach: "Zwei Zustände drehen sich verschieden schnell. Erst ihre Überlagerung schwappt hin und her." },
+        { id: "toepfe-tunnel", text: "Wähle die Doppelmulde und bring das Teilchen von einer Mulde in die andere.",
+          ok: function () { return P.toepfe.pot === "doppel" && Math.abs(Z.x0) > 0.5 && W.x * Z.x0 < 0 && Math.abs(W.x) > 0.5; },
+          danach: "Zwischen den Mulden liegt ein Hügel, der höher ist als die Energie. Das Teilchen ist hindurchgetunnelt." }
+      ],
+      tunneln: [
+        { id: "tunneln-haelfte", text: "Stell die Barriere so ein, dass etwa die Hälfte durchkommt (40 bis 60 %). Sie soll höher bleiben als die Energie.",
+          ok: function () { return fertigGelaufen() && W.T > 0.4 && W.T < 0.6 && P.tunneln.V0 > P.tunneln.k * P.tunneln.k / 2; },
+          danach: "Die Kugel prallt jedes Mal ab. Die Welle kommt zur Hälfte durch eine Wand, über die sie nicht hinwegkäme." },
+        { id: "tunneln-dicht", text: "Mach die Wand dicht: Weniger als 1 % soll durchkommen.",
+          ok: function () { return fertigGelaufen() && W.T < 0.01 && P.tunneln.V0 > 0; },
+          danach: "Jedes Stück mehr Breite kostet denselben Faktor. Der Durchlass fällt deshalb sehr schnell." }
+      ],
+      interferenz: [
+        { id: "interferenz-dunkel", text: "Sorg dafür, dass genau in der Mitte bei x = 0 nichts ankommt, während sich die Pakete treffen.",
+          ok: function () {
+            var j0 = index(0), d0 = Z.pR[j0] * Z.pR[j0] + Z.pI[j0] * Z.pI[j0];
+            return Math.abs(Z.t - INT_X0 / P.interferenz.k) < 0.4 && d0 < 0.004;
+          },
+          danach: "Jedes Paket allein wäre dort gewesen. Zusammen löschen sie sich aus, weil ihre Wellen entgegengesetzt zeigen." }
+      ],
+      messung: [
+        { id: "messung-viele", text: "Ein einzelner Ort ist Zufall. Finde heraus, wo das Teilchen am häufigsten gefunden wird.",
+          ok: function () { return Z.mess === "viele"; },
+          danach: "Die 1000 Treffer häufen sich dort, wo |ψ|² groß ist. Mehr als diese Wahrscheinlichkeit lässt sich nicht vorhersagen." },
+        { id: "messung-energie", text: "Miss die Energie zweimal hintereinander.",
+          ok: function () { return Z.zaehler.energie >= 2; },
+          danach: "Die zweite Messung bringt sicher dasselbe Ergebnis. Die erste hat den Zustand festgelegt." }
+      ],
+      bauen: [
+        { id: "bauen-kristall", text: "Wähle den Kristall. Seine Hügel sind niedriger als die Energie, trotzdem kommt fast nichts durch. Finde einen Impuls, bei dem über 90 % durchkommen.",
+          ok: function () { return !P.bauen.eigen && P.bauen.vorlage === "kristall" && fertigGelaufen() && W.T > 0.9; },
+          danach: "Passt die Wellenlänge zum Abstand der Hügel, addieren sich alle kleinen Echos. So entstehen in Kristallen verbotene Energien." },
+        { id: "bauen-halb", text: "Zeichne selbst ein Hindernis, das das Paket ungefähr halbiert (40 bis 60 % durch).",
+          ok: function () { return P.bauen.eigen && fertigGelaufen() && W.T > 0.4 && W.T < 0.6; },
+          danach: "Du hast einen Strahlteiler für Materiewellen gebaut. Die Kugel kann sich nicht teilen, sie geht ganz durch oder ganz zurück." }
+      ]
+    };
+    var geloest = {};
+    try { geloest = JSON.parse(localStorage.getItem("qlab-aufgaben") || "{}") || {}; } catch (e) { geloest = {}; }
+    var aufgabeBox = el("div", "qlab-aufgabe"), aufgabeMarke = el("p", "qlab-aufgabe-marke"), aufgabeText = el("p", "qlab-aufgabe-text");
+    var aufgabeWeiter = el("button", "uni-knopf qlab-aufgabe-weiter", "Nächste Aufgabe");
+    aufgabeWeiter.type = "button";
+    aufgabeBox.append(aufgabeMarke, aufgabeText, aufgabeWeiter);
+    aufgabeBox.setAttribute("aria-live", "polite");
+    tExp.append(aufgabeBox);
+    var aufgabe = null, aufgabeFertig = false;     // laufende Aufgabe; gerade gelöst und noch angezeigt
+    function aufgabenListe() { return (!station && AUFGABEN[exp().id]) || []; }
+    function zeigeAufgabe() {
+      var liste = aufgabenListe(), offen = liste.filter(function (a) { return !geloest[a.id]; });
+      reiterKnoepfe.forEach(function (b, i) {
+        var l = AUFGABEN[EXPERIMENTE[i].id];
+        b.classList.toggle("qlab-reiter-geloest", !!l && l.every(function (a) { return geloest[a.id]; }));
+      });
+      aufgabeFertig = false;
+      aufgabe = offen[0] || null;
+      aufgabeBox.hidden = !liste.length;
+      aufgabeBox.classList.remove("qlab-aufgabe-geschafft");
+      aufgabeWeiter.hidden = true;
+      if (!liste.length) return;
+      if (!aufgabe) {
+        aufgabeBox.classList.add("qlab-aufgabe-geschafft");
+        aufgabeMarke.textContent = liste.length > 1 ? "Alle " + liste.length + " Aufgaben gelöst" : "Aufgabe gelöst";
+        aufgabeText.textContent = "";
+        return;
+      }
+      aufgabeMarke.textContent = "Aufgabe " + (liste.indexOf(aufgabe) + 1) + " von " + liste.length;
+      aufgabeText.textContent = aufgabe.text;
+    }
+    function pruefeAufgabe() {
+      if (!aufgabe || aufgabeFertig || station || Z.zeichnet) return;
+      var ok = false;
+      try { ok = aufgabe.ok(); } catch (e) { ok = false; }
+      if (!ok) return;
+      geloest[aufgabe.id] = true;
+      try { localStorage.setItem("qlab-aufgaben", JSON.stringify(geloest)); } catch (e) {}
+      aufgabeFertig = true;
+      Z.geschafftZeit = performance.now();
+      Z.geschafftText = aufgabe.danach;
+      var liste = aufgabenListe(), rest = liste.filter(function (a) { return !geloest[a.id]; }).length;
+      aufgabeBox.classList.add("qlab-aufgabe-geschafft");
+      aufgabeMarke.textContent = "Geschafft";
+      aufgabeText.textContent = aufgabe.danach;
+      aufgabeWeiter.hidden = !rest;
+      reiterKnoepfe[Z.exp].classList.toggle("qlab-reiter-geloest", !rest);
+      hudStand = "";
+      zeigeHud();
+    }
+    aufgabeWeiter.addEventListener("click", function () { eingabe(); zeigeAufgabe(); zeigeTipp(); });
+    function zeigeTipp() {
+      /* Solange eine Aufgabe offen ist, steht kein zweiter Hinweis daneben */
+      var E = exp(), t = station ? (station.tipp || "") : (E.id === "toepfe" ? pot().tipp : E.tipp);
+      einTipp.textContent = aufgabe ? "" : (t || "");
+    }
+
+    var tEin = tafel("qlab-einstellungen", "Einstellungen", true);
     var einInhalt = el("div", "qlab-ein-inhalt");
     var einTipp = el("p", "qlab-tipp");
     tEin.append(einInhalt, einTipp);
@@ -1200,6 +1427,7 @@
       ["potential", "Potential im Bild"],
       ["spur", "Zeitspur auf dem Boden"],
       ["mittel", "Mittelwert ⟨x⟩"],
+      ["kugel", "Klassische Kugel zum Vergleich"],
       ["auto", "Höhe automatisch"]
     ];
     var schalterKnoepfe = {};
@@ -1270,7 +1498,7 @@
       var E = exp();
       if (station) {
         station.einstellungen();
-        einTipp.textContent = station.tipp || "";
+        zeigeTipp();
         return;
       }
       if (E.id === "frei") {
@@ -1313,6 +1541,22 @@
         regel("Phasenunterschied φ", 0, 360, 5, Math.round(r.phi * 180 / Math.PI), function (v) { return Math.round(v) + "°"; },
           function (v) { r.phi = v * Math.PI / 180; mischeInterferenz(); }, true);
         schalterKnopf("Ohne Interferenz zum Vergleich", r.vergleich, function (an) { r.vergleich = an; });
+      } else if (E.id === "bauen") {
+        var bb = P.bauen;
+        auswahl("Vorlage", VORLAGEN.map(function (v) { return { text: v.name }; }),
+          function (i) { return !bb.eigen && VORLAGEN[i].id === bb.vorlage; },
+          function (i) { ladeVorlage(VORLAGEN[i].id); starte(); }, "qlab-zwei");
+        regel("Impuls p₀", 0.5, 3.2, 0.1, bb.k,
+          function (v) { return zahl(v, 1) + " · E = " + zahl(v * v / 2, 2); }, function (v) { bb.k = v; starte(); });
+        if (grob) {
+          schalterKnopf("Mit dem Finger zeichnen", Z.fingerZeichnen, function (an) {
+            Z.fingerZeichnen = an;
+            plotEnergie.karte.classList.toggle("qlab-zeichnen", an);
+          });
+        }
+        einInhalt.append(el("p", "qlab-ergebnis", grob
+          ? "Schalte „Mit dem Finger zeichnen“ ein und fahr dann im Diagramm „Potential“ mit dem Finger entlang."
+          : "Zieh mit der Maus durch das Diagramm „Potential“: So hoch, wie du ziehst, wird die Wand."));
       } else if (E.id === "messung") {
         var mm = P.messung;
         var reihe = el("div", "qlab-knoepfe qlab-mess");
@@ -1326,7 +1570,7 @@
         einInhalt.append(ergebnis);
         regel("Genauigkeit des Detektors σ", 0.1, 1, 0.05, mm.genau, function (v) { return zahl(v, 2); }, function (v) { mm.genau = v; });
       }
-      einTipp.textContent = E.id === "toepfe" ? pot().tipp : E.tipp;
+      zeigeTipp();
     }
 
     /* ----- Messen ----- */
@@ -1367,6 +1611,7 @@
       Z.histo = null;
       Z.mess = "energie";
       Z.messN = n;
+      Z.zaehler.energie++;
       Z.blitzZeit = -1e9;
       Z.messZeit = performance.now();
       skalaNeu(false);
@@ -1399,6 +1644,7 @@
       var E = exp(), liste;
       if (station) liste = station.werte;
       else if (E.id === "tunneln") liste = [["t", "Zeit"], ["E", "Energie ⟨E⟩"], ["R", "Reflektiert R"], ["T", "Durchgelassen T"], ["Tth", "T laut Formel"], ["V0", "Barriere V₀"]];
+      else if (E.id === "bauen") liste = [["t", "Zeit"], ["E", "Energie ⟨E⟩"], ["R", "Zurückgeworfen R"], ["T", "Durchgelassen T"], ["drin", "Noch im Hindernis"], ["kugel", "Kugel"]];
       else if (E.id === "toepfe") liste = [["t", "Zeit"], ["E", "Energie ⟨E⟩"], ["x", "Ort ⟨x⟩"], ["dx", "Unschärfe Δx"], ["p", "Impuls ⟨p⟩"], ["dp", "Unschärfe Δp"]];
       else if (E.id === "messung") liste = [["t", "Zeit"], ["E", "Energie ⟨E⟩"], ["x", "Ort ⟨x⟩"], ["dx", "Unschärfe Δx"], ["wieder", "Wiederkehr bei"], ["dxdp", "Δx · Δp"]];
       else liste = [["t", "Zeit"], ["x", "Ort ⟨x⟩"], ["dx", "Unschärfe Δx"], ["p", "Impuls ⟨p⟩"], ["dp", "Unschärfe Δp"], ["dxdp", "Δx · Δp"]];
@@ -1421,6 +1667,8 @@
         case "R": return [prozent(W.R), ""];
         case "T": return [prozent(W.T), ""];
         case "Tth": return [prozent(Z.tTheorie), "gemittelt übers Paket"];
+        case "drin": return [prozent(Math.max(0, 1 - W.R - W.T - (Z.bauTraf ? 0 : 1))), ""];
+        case "kugel": return [Z.kugel.durch ? "kommt durch" : "kehrt um", "klassisch"];
         case "V0": return [zahl(P.tunneln.V0, 1), W.E < P.tunneln.V0 ? "höher als E" : "niedriger als E"];
         case "wieder":
           var T = 4 * 4 * MESS_A * MESS_A / Math.PI;     // 4 m L² / (π ħ), L = 2a
@@ -1439,6 +1687,7 @@
     /* ----- Was gerade passiert (Anzeige im Bild) ----- */
     function hud1d() {
       var E = exp(), jetzt = performance.now();
+      if (jetzt - Z.geschafftZeit < 4500) return { titel: "Aufgabe gelöst", zeile: Z.geschafftText };
       if (Z.endeZeit) return { titel: "Neustart", zeile: "ψ hat das Bild verlassen." };
       if (E.id === "frei") {
         return { titel: W.dx > Z.dx0 * 1.15 ? "Das Paket zerfließt" : "Ein Paket fliegt",
@@ -1458,6 +1707,13 @@
         if (Z.t < tTreff) return { titel: "Das Paket läuft auf die Barriere zu", zeile: vergleich };
         if (Z.t < tFertig) return { titel: "Das Paket trifft die Barriere", zeile: "Die Welle teilt sich." };
         return { titel: prozent(W.T) + " getunnelt, " + prozent(W.R) + " zurück", zeile: "Formel: " + prozent(Z.tTheorie) + "." };
+      }
+      if (E.id === "bauen") {
+        var kl = Z.kugel.durch ? "Eine Kugel mit dieser Energie käme ganz durch." : "Eine Kugel mit dieser Energie würde umkehren.";
+        if (Z.zeichnet) return { titel: "Du zeichnest das Potential", zeile: "Loslassen startet das Paket." };
+        if (!Z.bauTraf) return { titel: "Das Paket läuft auf dein Hindernis zu", zeile: kl };
+        if (W.R + W.T < 0.97) return { titel: "Die Welle teilt sich", zeile: prozent(Math.max(0, 1 - W.R - W.T)) + " stecken noch im Hindernis." };
+        return { titel: prozent(W.T) + " durch, " + prozent(W.R) + " zurück", zeile: Z.kugel.durch ? "Die Kugel: immer durch." : "Die Kugel: immer zurück." };
       }
       if (E.id === "interferenz") {
         var tTreffen = (INT_X0 - 2.5 * INT_S) / P.interferenz.k, tVorbei = (INT_X0 + 2.5 * INT_S) / P.interferenz.k;
@@ -1479,7 +1735,7 @@
     }
     function ablesung1d() {
       var E = exp();
-      if (E.id === "tunneln") return "t " + zahl(Z.t, 2) + "   R " + prozent(W.R) + "   T " + prozent(W.T);
+      if (E.id === "tunneln" || E.id === "bauen") return "t " + zahl(Z.t, 2) + "   R " + prozent(W.R) + "   T " + prozent(W.T);
       if (E.motor === "basis") return "t " + zahl(Z.t, 2) + "   ⟨E⟩ " + zahl(W.E, 3) + "   ⟨x⟩ " + zahl(W.x, 2);
       return "t " + zahl(Z.t, 2) + "   ⟨x⟩ " + zahl(W.x, 2) + "   Δx·Δp " + zahl(W.dx * W.dp, 3);
     }
@@ -1490,8 +1746,10 @@
       if (neu === hudStand) return;
       hudStand = neu;
       if (hudTitel.textContent !== h.titel) {
+        /* neu einblenden nur bei neuem Text, nicht bei jeder neuen Zahl */
+        var gleich = hudTitel.textContent.replace(/[\d,]+/g, "") === h.titel.replace(/[\d,]+/g, "");
         hudTitel.textContent = h.titel;
-        hud.classList.remove("qlab-neu"); void hud.offsetWidth; hud.classList.add("qlab-neu");
+        if (!gleich) hud.classList.remove("qlab-neu"); void hud.offsetWidth; hud.classList.add("qlab-neu");
       }
       hudZeile.textContent = h.zeile;
     }
@@ -1505,11 +1763,15 @@
       expText.textContent = station ? station.text : E.text;
       reiterKnoepfe.forEach(function (b, i) { b.setAttribute("aria-pressed", i === Z.exp ? "true" : "false"); });
       Z.tTheorie = E.id === "tunneln" ? durchlassPaket(P.tunneln.k, TUN_S, P.tunneln.V0, P.tunneln.w, 1) : NaN;
+      if (Z.aufgabeNeu) { Z.aufgabeNeu = false; zeigeAufgabe(); }
       baueEinstellungen();
       baueWerte();
       var koepfe = station ? station.plots.map(function (p) { return [p.titel, p.legende]; }) : PLOTKOPF_1D;
       PLOTS.forEach(function (p, i) { p.titel.textContent = koepfe[i][0]; p.legende.innerHTML = koepfe[i][1]; });
       plotEnergie.karte.classList.toggle("qlab-klickbar", E.id === "toepfe");
+      rahmen.classList.toggle("qlab-bauen", E.id === "bauen");
+      plotEnergie.karte.classList.toggle("qlab-zeichnen", E.id === "bauen" && (!grob || !!Z.fingerZeichnen));
+      if (E.id === "bauen") { PLOTS[2].titel.textContent = "Potential zum Zeichnen"; }
       legende.innerHTML = station ? station.legende : LEGENDE_1D;
       tDarst.hidden = !!station;
       rahmen.classList.toggle("qlab-station", !!station);
@@ -1525,6 +1787,7 @@
       var vorher = letzteArt;
       Z.exp = i;
       Z.laeuft = !U.wenigBewegung;
+      aufgabe = null; aufgabeFertig = false; Z.aufgabeNeu = true;
       starte();
       letzteArt = exp().art + (station ? exp().station : "");
       if (letzteArt !== vorher) { baueAnsichten(); blick(0, true); }
@@ -1541,6 +1804,7 @@
         var an = Z.anzeige[k] && (k !== "potential" || Z.potAn);
         schalterKnoepfe[k].setAttribute("aria-pressed", an ? "true" : "false");
         if (k === "potential") schalterKnoepfe[k].disabled = !Z.potAn;
+        if (k === "kugel") { schalterKnoepfe[k].disabled = !Z.kugel.an; if (!Z.kugel.an) schalterKnoepfe[k].setAttribute("aria-pressed", "false"); }
       });
     }
     bStart.addEventListener("click", function () { eingabe(); umschalten(); });
@@ -1690,6 +1954,7 @@
       var E = exp();
       if (E.id === "frei" || E.id === "interferenz") return [0, Math.max(1, (isFinite(W.E) ? W.E : 1) * 1.6)];
       if (E.id === "tunneln") return [0, Math.max(P.tunneln.V0, P.tunneln.k * P.tunneln.k / 2) * 1.35 + 0.2];
+      if (E.id === "bauen") return [0, BAU_VMAX + 1];
       var B = Z.basis, oben;
       if (E.id === "messung") oben = Math.max(B.E[2] * 1.5, (isFinite(W.E) ? W.E : 0) * 1.3);
       else {
@@ -1742,6 +2007,30 @@
           p.niveaus.push({ n: n, y: y });
         }
       }
+      /* Selbst bauen: Zeichenfläche hinterlegen */
+      if (E.id === "bauen") {
+        c.fillStyle = CSSF.kupfer; c.globalAlpha = Z.zeichnet ? 0.09 : 0.045;
+        c.fillRect(p.fx(BAU_A), p.fy(BAU_VMAX), p.fx(BAU_B) - p.fx(BAU_A), p.fy(0) - p.fy(BAU_VMAX));
+        c.globalAlpha = 1;
+        if (!P.bauen.eigen) {
+          c.fillStyle = CSSF.schwach; c.textAlign = "center"; c.textBaseline = "top";
+          c.fillText(grob ? "hier zeichnen" : "hier mit der Maus zeichnen", p.fx(0.5 * (BAU_A + BAU_B)), p.fy(BAU_VMAX) + 4);
+        }
+      }
+      /* Aufenthaltswahrscheinlichkeit auf der Höhe der Energie (wie im Lehrbuch) */
+      if ((E.id === "bauen" || E.id === "tunneln") && isFinite(W.E)) {
+        var dMax = 0, jd;
+        for (jd = S.jA; jd <= S.jB; jd += 2) dMax = Math.max(dMax, Z.pR[jd] * Z.pR[jd] + Z.pI[jd] * Z.pI[jd]);
+        var dRef = Math.max(dMax, 0.02), hub = 0.22 * (Z.eBereich[1] - Z.eBereich[0]);
+        c.save(); c.beginPath(); c.rect(p.L, p.O, p.R - p.L, p.U - p.O); c.clip();
+        kurve(p, function (j) { return W.E + hub * (Z.pR[j] * Z.pR[j] + Z.pI[j] * Z.pI[j]) / dRef; }, CSSF.dichte, 1.1, W.E);
+        c.restore();
+      }
+      /* klassische Kugel als Punkt auf dem Potential */
+      if (Z.kugel.an && Z.anzeige.kugel && Z.kugel.x > Z.sicht[0] && Z.kugel.x < Z.sicht[1]) {
+        var kx = p.fx(Z.kugel.x), ky = p.fy(Math.min(Z.V[index(Z.kugel.x)], Z.eBereich[1])) - 5;
+        c.beginPath(); c.arc(kx, ky, 4, 0, 2 * Math.PI); c.fillStyle = CSSF.text; c.fill();
+      }
       /* Potential */
       if (Z.potAn) kurve(p, function (j) { return Math.min(Z.V[j], Z.eBereich[1] * 2); }, CSSF.kupfer, 1.6);
       else {
@@ -1758,6 +2047,65 @@
         c.fillText("⟨E⟩ " + zahl(W.E, 2), p.L + 4, ye - 2);
       }
     }
+    /* Selbst bauen: Potential mit Maus oder Finger ins Diagramm zeichnen.
+       Zwischen zwei Zeigerpositionen wird geradlinig aufgefüllt. */
+    var stift = null;
+    function stiftPunkt(ev) {
+      var p = plotEnergie, r = p.canvas.getBoundingClientRect();
+      var fx = (ev.clientX - r.left - p.L) / (p.R - p.L), fy = 1 - (ev.clientY - r.top - p.O) / (p.U - p.O);
+      var be = Z.eBereich || energieBereich();     // gleich nach einem Neustart ist der Bereich noch leer
+      var v = be[0] + fy * (be[1] - be[0]);
+      v = Math.max(0, Math.min(BAU_VMAX, v));
+      if (v < 0.12) v = 0;
+      return { x: Z.sicht[0] + fx * (Z.sicht[1] - Z.sicht[0]), v: v };
+    }
+    function stiftZieh(a, b) {
+      var PINSEL = 0.1;
+      var x0 = Math.min(a.x, b.x) - PINSEL, x1 = Math.max(a.x, b.x) + PINSEL;
+      var j0 = index(Math.max(BAU_A, x0)), j1 = index(Math.min(BAU_B, x1));
+      if (x1 < BAU_A || x0 > BAU_B) return;
+      for (var j = j0; j <= j1; j++) {
+        var f = Math.abs(b.x - a.x) < 1e-9 ? 1 : Math.max(0, Math.min(1, (XG[j] - a.x) / (b.x - a.x)));
+        BAU_V[j] = Z.V[j] = a.v + (b.v - a.v) * f;
+      }
+    }
+    function darfZeichnen(ev) {
+      return exp().id === "bauen" && (ev.pointerType === "mouse" || ev.pointerType === "pen" || Z.fingerZeichnen);
+    }
+    plotEnergie.canvas.addEventListener("pointerdown", function (ev) {
+      if (!darfZeichnen(ev) || (ev.button && ev.button !== 0)) return;
+      ev.preventDefault();
+      eingabe();
+      try { plotEnergie.canvas.setPointerCapture(ev.pointerId); } catch (er) {}
+      if (!P.bauen.eigen) {
+        /* erste eigene Linie: was die Vorlage außerhalb der Zeichenfläche hat, fällt weg */
+        for (var j = 0; j < NX; j++) if (XG[j] < BAU_A || XG[j] > BAU_B) BAU_V[j] = 0;
+        P.bauen.eigen = true;
+      }
+      Z.zeichnet = true;
+      starte();                      // Paket zurück an den Start, Knöpfe der Vorlagen aus
+      stift = stiftPunkt(ev);
+      stiftZieh(stift, stift);
+      potentialNeu();
+    });
+    plotEnergie.canvas.addEventListener("pointermove", function (ev) {
+      if (!stift) return;
+      ev.preventDefault();
+      var neu = stiftPunkt(ev);
+      stiftZieh(stift, neu);
+      stift = neu;
+      potentialNeu();
+    });
+    function stiftEnde() {
+      if (!stift) return;
+      stift = null;
+      Z.zeichnet = false;
+      Z.laeuft = !U.wenigBewegung || Z.laeuft;
+      starte();
+    }
+    plotEnergie.canvas.addEventListener("pointerup", stiftEnde);
+    plotEnergie.canvas.addEventListener("pointercancel", stiftEnde);
+
     /* Klick auf ein Niveau (Töpfe): Zustand an/aus */
     plotEnergie.canvas.addEventListener("click", function (ev) {
       if (exp().id !== "toepfe" || !plotEnergie.niveaus) return;
@@ -1941,7 +2289,7 @@
       tAlt = t;
       if (!sichtbar && !imVollbild()) return;
       anpassen();
-      if (Z.laeuft) {
+      if (Z.laeuft && !Z.zeichnet) {
         if (station) station.schritt(dt * Z.tempo);
         else {
           simuliere(dt * Z.tempo * Z.rate);
@@ -2012,6 +2360,7 @@
       zeichnePlots();
       if (bildNr % 6 === 0) { zeigeWerte(); ablesung.textContent = station ? station.ablesung() : ablesung1d(); }
       if (bildNr % 12 === 0) zeigeHud();
+      if (bildNr % 6 === 3) pruefeAufgabe();
     }
 
     /* Startexperiment aus der Adresse (#frei, #toepfe, #tunneln …) */
@@ -2023,7 +2372,7 @@
     if (window.ResizeObserver) new ResizeObserver(function () { anpassen(); }).observe(buehne);
 
     /* für Tests (Konsole) */
-    buehne._qlab = { Z: Z, P: P, W: W, szene: szene, renderer: renderer, waehle: waehle, starte: starte, simuliere: simuliere, blick: blick,
+    buehne._qlab = { aufgaben: AUFGABEN, geloest: geloest, zeigeAufgabe: zeigeAufgabe, VORLAGEN: VORLAGEN, ladeVorlage: ladeVorlage, Z: Z, P: P, W: W, szene: szene, renderer: renderer, waehle: waehle, starte: starte, simuliere: simuliere, blick: blick,
       messeOrt: messeOrt, messeEnergie: messeEnergie, messeViele: messeViele,
       station: function () { return station; }, hdr: hdr };
   }

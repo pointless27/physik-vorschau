@@ -34,17 +34,17 @@
     var DPHI = (PHI2 - PHI1) * Math.PI / 180;
     var FELDER = [
       { name: "Quelle ρ", art: "fluss", V: function (r) { return r; }, formel: function () { return 2; }, ftext: "1/ρ · d(ρ · ρ)/dρ = 2",
-        satz: "Außen ist das Feld stärker und der Bogen länger, also fließt mehr heraus als hinein. Pro Fläche kommt überall 2 heraus, egal wo das Stück liegt – eine gleichmäßig verteilte Quelle, kartesisch das Feld (x | y)." },
+        satz: "Außen ist das Feld stärker und der Bogen länger, also fließt mehr heraus als hinein. Pro Fläche kommt überall 2 heraus, egal wo das Stück liegt: eine gleichmäßig verteilte Quelle, kartesisch das Feld (x | y)." },
       { name: "ê ρ gleich lang", art: "fluss", V: function () { return 1; }, formel: function (m) { return 1 / m; }, ftext: "1/ρ · d(ρ · 1)/dρ = 1/ρ",
         satz: "Alle Pfeile sind gleich lang, und doch fließt außen mehr heraus, weil der äußere Bogen länger ist. Die Divergenz ist 1/ρ: nahe der Achse groß, weit außen klein. Wer nur die Ableitung von F ρ nach ρ bildet, bekommt fälschlich null." },
       { name: "Linienquelle 1/ρ", art: "fluss", V: function (r) { return 1 / r; }, formel: function () { return 0; }, ftext: "1/ρ · d(ρ · 1/ρ)/dρ = 0",
-        satz: "Feld mal Bogen ist innen und außen genau gleich, denn ρ · 1/ρ = 1. Was hineinfließt, fließt wieder heraus: quellenfrei an jeder Stelle. So sieht das elektrische Feld eines langen geladenen Drahts aus." },
+        satz: "Feld mal Bogen ist innen und außen genau gleich, denn ρ · 1/ρ = 1. Was hineinfließt, fließt wieder heraus: quellenfrei überall außerhalb der Achse. So sieht das elektrische Feld eines langen geladenen Drahts aus." },
       { name: "starre Drehung", art: "umlauf", V: function (r) { return r; }, formel: function () { return 2; }, ftext: "1/ρ · d(ρ · ρ)/dρ = 2",
-        satz: "Außen strömt es schneller, und der Weg ist länger: Der Umlauf um das Stück ist nicht null. Pro Fläche kommt überall 2 heraus, also 2ω mit ω = 1 – ein kleines Schaufelrad dreht sich überall gleich schnell." },
+        satz: "Außen strömt es schneller, und der Weg ist länger: Der Umlauf um das Stück ist nicht null. Pro Fläche kommt überall 2 heraus, also 2ω mit ω = 1: Ein kleines Schaufelrad dreht sich überall gleich schnell." },
       { name: "ê φ gleich lang", art: "umlauf", V: function () { return 1; }, formel: function (m) { return 1 / m; }, ftext: "1/ρ · d(ρ · 1)/dρ = 1/ρ",
         satz: "Die Strömung ist überall gleich schnell, aber außen ist der Weg länger. Es bleibt ein Umlauf übrig, die Rotation ist 1/ρ." },
       { name: "Wirbel 1/ρ", art: "umlauf", V: function (r) { return 1 / r; }, formel: function () { return 0; }, ftext: "1/ρ · d(ρ · 1/ρ)/dρ = 0",
-        satz: "Außen strömt es langsamer, aber der Weg ist genau so viel länger: Feld mal Bogen ist innen und außen gleich, der Umlauf ist null. Wirbelfrei, obwohl alles im Kreis strömt – wie über dem Abfluss einer Badewanne." }
+        satz: "Außen strömt es langsamer, aber der Weg ist genau so viel länger: Feld mal Bogen ist innen und außen gleich, der Umlauf ist null. Wirbelfrei außerhalb der Achse, obwohl alles im Kreis strömt, wie über dem Abfluss einer Badewanne." }
     ];
     var START = { feld: 1, r1: 1.5 };
     var z = { feld: START.feld, r1: START.r1 };
@@ -66,9 +66,9 @@
     }
 
     /* Feldpfeile werden je Feld auf eine größte Länge normiert;
-       Bezug ist das größte |V| im Bereich 0,75 … 4. */
+       Bezug ist das größte |V| im Bereich 0,5 … 4. */
     function laenge(feld, r) {
-      var vref = Math.max(Math.abs(feld.V(0.75)), Math.abs(feld.V(RMAX)));
+      var vref = Math.max(Math.abs(feld.V(0.5)), Math.abs(feld.V(RMAX)));
       return 0.36 * w.S * Math.min(1, Math.abs(feld.V(r)) / vref);
     }
     function richtung(feld, g) {           // Einheitsvektor im SVG (y nach unten)

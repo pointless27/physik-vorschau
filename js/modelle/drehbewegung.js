@@ -97,14 +97,14 @@
     ]);
 
     function zeichne() {
-      var T = dauer(), anteil = mEff() / (z.m + mEff());
+      var T = dauer(), anteil = mEff() / (z.m + mEff()), stellen = anteil > 0.99 ? 1 : 0;
       zeichneBuehne();
       werte.i.textContent = zahl(traegheit(), 3).replace(/0+$/, "").replace(/,$/, "") + " kg·m²";
       werte.a.textContent = zahl(beschl(), 3) + " m/s²";
       werte.t.textContent = zahl(T, 2) + " s";
       werte.n.textContent = zahl(beschl() * T / R_NABE / (2 * Math.PI), 2) + " U/s";
-      teil.status.textContent = "Am Ende stecken " + zahl(anteil * 100, 0) +
-        " % der Lageenergie in der Drehung des Rades und nur " + zahl((1 - anteil) * 100, 0) +
+      teil.status.textContent = "Am Ende stecken " + zahl(anteil * 100, stellen) +
+        " % der Lageenergie in der Drehung des Rades und nur " + zahl((1 - anteil) * 100, stellen) +
         " % in der Bewegung des Gewichts. " + (z.d >= 0.2
           ? "Die Zusatzmassen sitzen weit außen: Weil ihr Beitrag mit dem Quadrat des Abstands wächst, ist das Rad sehr träge."
           : "Schieb die Zusatzmassen nach außen: Doppelter Abstand bedeutet vierfachen Beitrag zum Trägheitsmoment.");
@@ -213,7 +213,7 @@
       werte.n.textContent = zahl(w / (2 * Math.PI), 2) + " U/s";
       werte.l.textContent = zahl(drehimpuls(), 2) + " kg·m²/s";
       werte.e.textContent = zahl(0.5 * I * w * w, 1) + " J";
-      teil.status.textContent = q < 1.02
+      teil.status.textContent = q < 1.05
         ? "Arme ausgestreckt: großes Trägheitsmoment, langsame Drehung. Zieh die Hanteln zur Achse heran."
         : "Das Trägheitsmoment ist auf " + zahl(100 / q, 0) + " % gesunken, also dreht sich die Person " +
           zahl(q, 1) + "-mal so schnell, der Drehimpuls bleibt gleich. Die Rotationsenergie ist ebenfalls " +

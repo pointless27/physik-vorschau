@@ -129,7 +129,11 @@
       } else if (h2 >= 0) {
         satz = "In der Engstelle muss dieselbe Wassermenge durch einen kleineren Querschnitt. Sie fließt " +
           zahl(v2 / v1, 1) + "-mal so schnell. Dafür ist der Druck dort kleiner: Die mittlere Säule steht " +
-          zahl((H1 - h2) * 100, 0) + " cm tiefer (Bernoulli).";
+          (H1 - h2 < 0.005 ? "weniger als 1" : zahl((H1 - h2) * 100, 0)) + " cm tiefer (Bernoulli).";
+      } else if (500 * (v2 * v2 - v1 * v1) > 103900) {
+        /* mehr als Luftdruck + 0,5 m Wassersäule − Dampfdruck (1013 + 49 − 23 hPa) */
+        satz = "Hier stößt die Rechnung an ihre Grenze: Um so viel kann der Druck in der Engstelle gar nicht sinken. " +
+          "Vorher beginnt das Wasser dort zu sieden (Kavitation), und die einfache Bernoulli-Rechnung gilt nicht mehr.";
       } else {
         satz = "Die Engstelle ist so eng, dass der Druck dort unter den Luftdruck fällt: Das mittlere Röhrchen saugt Luft an. " +
           "Genau so funktioniert eine Wasserstrahlpumpe.";
@@ -224,7 +228,7 @@
       werte.vmax.textContent = tempoText(vm);
       werte.q.textContent = stromText(q);
       werte.anteil.textContent = zahl(Math.pow(z.R / RMAX, 4) * 100, Math.pow(z.R / RMAX, 4) < 0.1 ? 2 : 0) + " %";
-      werte.re.textContent = (re >= 10 ? tausender(re) : zahl(re, re >= 0.01 ? 2 : 5)) + (re > 2300 ? " (turbulent!)" : " (laminar)");
+      werte.re.textContent = (re >= 10 ? tausender(re) : re >= 0.001 ? zahl(re, re >= 0.01 ? 2 : 3) : "unter 0,001") + (re > 2300 ? " (turbulent!)" : " (laminar)");
       teil.status.textContent = re > 2300
         ? "Die Reynolds-Zahl liegt über etwa 2300: Die Strömung wird turbulent, das Parabelprofil zerfällt in Wirbel. " +
           "Hagen-Poiseuille gilt dann nicht mehr. In Wirklichkeit fließt weniger, als die Formel verspricht."

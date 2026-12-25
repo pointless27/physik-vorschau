@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Metrische und normierte Räume">
+  <meta property="og:description" content="Abstände mit wenigen Regeln: Normen, Skalarprodukte und Metriken, offene und abgeschlossene Mengen, Konvergenz und Vollständigkeit, Banachscher Fixpunktsatz, Kompaktheit, Stetigkeit und Zusammenhang, mit Anwendungen von der Fourier-Reihe bis zum Hilbertraum der Quantenmechanik.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Metrische und normierte Räume</title>
   <meta name="description" content="Abstände mit wenigen Regeln: Normen, Skalarprodukte und Metriken, offene und abgeschlossene Mengen, Konvergenz und Vollständigkeit, Banachscher Fixpunktsatz, Kompaktheit, Stetigkeit und Zusammenhang, mit Anwendungen von der Fourier-Reihe bis zum Hilbertraum der Quantenmechanik.">
@@ -33,7 +40,8 @@
     "y_j": "j-te Koordinate von y",
     "x_n": "Folgenglied",
     "x_0": "Startwert bzw. betrachteter Punkt",
-    "x_1": "erstes Iterationsglied",
+    "x_1": "erste Koordinate von x bzw. erstes Iterationsglied",
+    "x_2": "zweite Koordinate von x",
     "x_m": "Folgenglied",
     "n": "Folgenindex bzw. Exponent",
     "m": "Folgenindex",
@@ -48,7 +56,7 @@
     "a": "linker Intervallrand",
     "b": "rechter Intervallrand",
     "c": "untere Konstante der Normäquivalenz",
-    "C": "obere Konstante bzw. Raum der stetigen Funktionen",
+    "C": "obere Konstante bzw. Raum der stetigen Funktionen (C¹: stetig differenzierbar)",
     "q": "Kontraktionskonstante",
     "r": "Radius einer Kugel",
     "ε": "beliebig kleine positive Zahl",
@@ -73,7 +81,11 @@
     "E": "exzentrische Anomalie (Winkel auf der Keplerellipse)",
     "ξ": "Zwischenstelle aus dem Mittelwertsatz",
     "ω": "Kreisfrequenz",
-    "μ": "Vorsilbe Mikro, ein Millionstel"
+    "μ": "Vorsilbe Mikro, ein Millionstel",
+    "f′": "Ableitung von f (Funktion bzw. Abbildung)",
+    "E′": "zweiter Wert der exzentrischen Anomalie, zum Vergleich mit E",
+    "g′": "Ableitung von g (Iterationsabbildung)",
+    "m′": "zweiter Wert der reduzierten Magnetisierung, zum Vergleich mit m"
   }
   </script>
 </head>
@@ -81,6 +93,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><circle class="a sa" cx="66" cy="66" r="44"/><path class="b sb" d="M178 22L222 66L178 110L134 66Z"/><rect class="l d" x="134" y="22" width="88" height="88" rx="0"/><circle class="fa" cx="66" cy="66" r="3.5"/><circle class="fb" cx="178" cy="66" r="3.5"/><path class="a" d="M66 66L97 35M95.3 41.8L97 35L90.2 36.7"/><text class="fa" x="74" y="46" font-size="15">r</text></svg>
         <h1>Metrische und normierte Räume</h1>
         <p class="untertitel">Was „nah beieinander“ eigentlich heißt, warum es
           dafür mehr als eine Antwort gibt, und weshalb ein Taschenrechner
@@ -92,18 +105,36 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Du lässt einen Stadtplan auf die Straße
+              der Stadt fallen, die er zeigt. Liegt irgendein Punkt der
+              Karte genau über dem Ort, den er darstellt?</p>
+            <div class="wahl">
+              <button>Nur mit sehr viel Glück</button>
+              <button data-richtig>Ja, immer genau einer</button>
+              <button>Ja, immer unendlich viele</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Es
+              gibt immer genau einen solchen Punkt, egal wie schief die
+              Karte liegt. Man kann das beweisen, ohne den Punkt zu suchen,
+              und genau dieser Beweis hilft auch beim Ausrechnen von
+              Planetenbahnen.</p>
+          </div>
+
           <p>Ein Funktionsgenerator soll eine Rechteckspannung erzeugen, kann
             aber nur Sinusschwingungen addieren. Mit jeder weiteren
             Oberschwingung sieht die Summe dem Rechteck ähnlicher
             (<a href="../schwingungen-wellen/ueberlagerung.html#fourier">Fourier-Zerlegung</a>).
             Konvergiert die Summe also gegen das Rechteck? Die ehrliche Antwort
-            lautet: Das hängt davon ab, wie du den Abstand zweier Kurven misst.
-            Im Mittel wird die Abweichung beliebig klein. Direkt an den
+            lautet: Das hängt davon ab, wie du den Abstand zweier Kurven misst.</p>
+
+          <p>Im Mittel wird die Abweichung beliebig klein. Direkt an den
             Sprüngen bleibt sie aber groß, und eine Zacke schießt immer über.
             Um solche Aussagen sauber zu machen, braucht man einen allgemeinen
             Begriff von <strong>Abstand</strong>.</p>
 
-          <h2 id="abstand">Was ein Abstand können muss</h2>
+          <h2 id="abstand">Was muss ein Abstand können?</h2>
 
           <p>Erstaunlich wenige Regeln genügen. Ein Abstand ist nie negativ und
             nur dann null, wenn die beiden Punkte gleich sind. Er ist
@@ -117,7 +148,9 @@
             vertraute. Ein Taxi in Manhattan muss den Straßen folgen, für es
             zählt die Summe aus West-Ost- und Nord-Süd-Strecke. Ein König auf
             dem Schachbrett braucht so viele Züge, wie die größere der beiden
-            Koordinatendifferenzen angibt. Zeichnet man alle Punkte im Abstand
+            Koordinatendifferenzen angibt.</p>
+
+          <p>Zeichnet man alle Punkte im Abstand
             höchstens 1 vom Ursprung, entsteht je nach Regel ein Kreis, eine
             Raute oder ein Quadrat (Abb. 1). In Vektorräumen gehören solche
             Abstände zu einer <strong>Norm</strong>, einer Länge von Vektoren:
@@ -172,7 +205,7 @@
             Minkowski-Metrik ist deshalb im Sinne der Mathematik gar keine
             (<a href="../relativitaet/vierervektoren.html">Vierervektoren</a>).</p>
 
-          <h2 id="funktionen">Abstand zwischen Funktionen</h2>
+          <h2 id="funktionen">Wie weit sind zwei Kurven voneinander entfernt?</h2>
 
           <p>Bei Funktionen liegen zwei Abstände nahe. Man kann die
             <strong>größte Abweichung</strong> nehmen, wie ein Prüfer, der den
@@ -191,7 +224,7 @@
               von 0,3 zu den Sprüngen, wird auch sie klein.</figcaption>
           </figure>
 
-          <h2 id="vollstaendig">Räume ohne Löcher</h2>
+          <h2 id="vollstaendig">Was ist ein Raum ohne Löcher?</h2>
 
           <p>Eine Folge, deren Glieder einander immer näher rücken, sollte
             gegen etwas konvergieren. In den rationalen Zahlen tut sie das
@@ -208,7 +241,9 @@
             Kosinus-Taste. Nach einigen Dutzend Mal steht dort 0,739085, egal
             womit du angefangen hast. Der Grund: Die Kosinusfunktion zieht
             Zahlen zwischen 0 und 1 zusammen, sie verkürzt jeden Abstand
-            mindestens um einen festen Faktor. Eine solche
+            mindestens um einen festen Faktor.</p>
+
+          <p>Eine solche
             <strong>Kontraktion</strong> hat genau einen Punkt, der auf sich
             selbst abgebildet wird, und das Wiederholen führt von überall dorthin
             (Abb. 2). Ein Stadtplan, der auf dem Boden der Stadt liegt, die er
@@ -262,7 +297,9 @@
             bekannt vorkommen. Eine Menge im gewöhnlichen Raum, die beschränkt
             ist und ihren Rand enthält, heißt <strong>kompakt</strong>. Auf ihr
             nimmt jede stetige Funktion einen größten und einen kleinsten Wert
-            an. In unendlich vielen Dimensionen geht das verloren, und eine
+            an.</p>
+
+          <p>In unendlich vielen Dimensionen geht das verloren, und eine
             Energie muss dort nicht ihr Minimum erreichen. Eine Menge, die nicht
             in zwei getrennte Stücke zerfällt, heißt
             <strong>zusammenhängend</strong>. Auf ihr gilt der
@@ -305,19 +342,33 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Eine Summe aus immer mehr Sinusgliedern weicht im Mittel immer weniger von einer Rechteckspannung ab. Wird damit auch die größte Abweichung beliebig klein?</summary>
-              <p>Nein. Direkt an den Sprüngen schießt die Summe immer über, und die größte Abweichung bleibt groß, egal wie viele Glieder du nimmst. Ob die Summe gegen das Rechteck konvergiert, hängt deshalb davon ab, wie du den Abstand zweier Kurven misst. Im Sinn der mittleren quadratischen Abweichung ja, im Sinn der größten Abweichung nein.</p>
-            </details>
-            <details class="frage">
-              <summary>Ein Taxi fährt in Manhattan zwischen zwei Kreuzungen, eine Taube fliegt dieselbe Strecke auf direktem Weg. Kann die Fahrstrecke des Taxis kürzer sein als die Flugstrecke der Taube?</summary>
-              <p>Nein. Die Taube fliegt die Luftlinie, also die schräge Seite eines rechtwinkligen Dreiecks, das Taxi fährt die beiden anderen Seiten entlang. Ein Umweg ist nach der Dreiecksungleichung nie kürzer. Gleich lang sind beide nur, wenn die Kreuzungen an derselben Straße liegen.</p>
-            </details>
-            <details class="frage">
-              <summary>Drückst du auf dem Taschenrechner immer wieder die Kosinus-Taste, landest du von jedem Start bei derselben Zahl. Klappt das genauso, wenn du immer wieder die Quadrat-Taste drückst?</summary>
-              <p>Nein. Das Quadrieren verkürzt Abstände nicht überall, für Zahlen größer als eins vergrößert es sie sogar. Startest du über eins, wachsen die Zahlen ohne Grenze, startest du zwischen null und eins, läufst du gegen null, und bei genau eins bleibst du stehen. Das Ergebnis hängt vom Start ab, weil das Quadrieren keine Kontraktion ist.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Eine Summe aus immer mehr Sinusgliedern weicht im Mittel immer weniger von einer Rechteckspannung ab. Wird damit auch die größte Abweichung beliebig klein?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, an den Sprüngen bleibt sie groß</button>
+                <button>Ja, beides hängt fest zusammen</button>
+                <button>Ja, ab etwa hundert Gliedern</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Direkt an den Sprüngen schießt die Summe immer über, und die größte Abweichung bleibt groß, egal wie viele Glieder du nimmst. Ob die Summe gegen das Rechteck konvergiert, hängt deshalb davon ab, wie du den Abstand zweier Kurven misst. Im Sinn der mittleren quadratischen Abweichung ja, im Sinn der größten Abweichung nein.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Taxi fährt in Manhattan zwischen zwei Kreuzungen, eine Taube fliegt dieselbe Strecke auf direktem Weg. Kann die Fahrstrecke des Taxis kürzer sein als die Flugstrecke der Taube?</p>
+              <div class="wahl">
+                <button>Ja, bei günstigen Ampeln</button>
+                <button data-richtig>Nein, höchstens gleich lang</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die Taube fliegt die Luftlinie, also die schräge Seite eines rechtwinkligen Dreiecks, das Taxi fährt die beiden anderen Seiten entlang. Ein Umweg ist nach der Dreiecksungleichung nie kürzer. Gleich lang sind beide nur, wenn die Kreuzungen an derselben Straße liegen.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Drückst du auf dem Taschenrechner immer wieder die Kosinus-Taste, landest du von jedem Start bei derselben Zahl. Klappt das genauso, wenn du immer wieder die Quadrat-Taste drückst?</p>
+              <div class="wahl">
+                <button>Ja, man landet immer bei der Eins</button>
+                <button>Ja, bei einer anderen Zahl</button>
+                <button data-richtig>Nein, es kommt auf den Start an</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Das Quadrieren verkürzt Abstände nicht überall, für Zahlen größer als eins vergrößert es sie sogar. Startest du über eins, wachsen die Zahlen ohne Grenze, startest du zwischen null und eins, läufst du gegen null, und bei genau eins bleibst du stehen. Das Ergebnis hängt vom Start ab, weil das Quadrieren keine Kontraktion ist.</p>
+            </div>
           </div>
         </section>
 
@@ -357,10 +408,10 @@
           <div class="merkkasten">
             <span class="titel">Satz (Vergleich der p-Normen)</span>
             <p>Für $x \in \mathbb K^d$ und $1 \le p \lt \infty$ gilt
-              $$ \|x\|_\infty \le \|x\|_p \le d^{1/p}\,\|x\|_\infty , \qquad \lim_{p\to\infty}\|x\|_p = \|x\|_\infty . $$</p>
+              $$ \begin{gathered} \|x\|_\infty \le \|x\|_p \le d^{1/p}\,\|x\|_\infty , \\ \lim_{p\to\infty}\|x\|_p = \|x\|_\infty . \end{gathered} $$</p>
           </div>
 
-          <p><em>Beweis.</em> Mit $m = \max_j |x_j|$ ist
+          <p data-symbole='{"m": "größter Betrag einer Koordinate von x"}'><em>Beweis.</em> Mit $m = \max_j |x_j|$ ist
             $m^p \le \sum_j |x_j|^p \le d\,m^p$; die $p$-te Wurzel gibt die
             Ungleichungen. Wegen $d^{1/p} \to 1$ folgt der Grenzwert aus dem
             Einschnürungssatz.</p>
@@ -403,7 +454,7 @@
 <polyline class="kurve blau" points="34,218 334.9,217.9 344.8,217.5 350.6,216.9 356.9,215.5 360.9,213.9 365,211.2 368.6,207.6 370.4,205.1 373.1,200.2 376.2,192.3 378,186.3 381.6,169.9 385.2,145.4 387.9,119.5 390.6,84.5 393.3,37.6"/>
 <text class="klein" x="231.6" y="109.8" text-anchor="end">n = 1</text>
 <text class="klein" x="292.7" y="142.2" text-anchor="start">3</text>
-<text class="klein" x="343" y="181.9" text-anchor="start">10</text>
+<text class="klein" x="349" y="186" text-anchor="start">10</text>
 <text class="blau klein" x="368.1" y="207.2" text-anchor="end">40</text>
 </svg>
             <figcaption>Abb. 3: Die Funktionen $t^n$ für $n = 1, 3, 10, 40$.
@@ -477,7 +528,7 @@
             Eisenbahnmetrik</strong> auf einem normierten Raum misst
             $\|x - y\|$, wenn $x$ und $y$ auf einer gemeinsamen Geraden durch
             den Ursprung liegen, und sonst $\|x\| + \|y\|$: Jede Reise führt
-            über „Paris“. Sie kommt von keiner Norm, denn Normmetriken sind
+            über „Paris“. Ab Dimension 2 kommt sie von keiner Norm, denn Normmetriken sind
             verschiebungsinvariant, $d(x + z, y + z) = d(x, y)$, und die
             Eisenbahnmetrik ist es nicht.</p>
 
@@ -560,7 +611,7 @@
 
           <p>Das wichtigste unendlichdimensionale Beispiel ist der
             <strong>Folgenraum</strong>
-            $$ \ell^2 = \Bigl\{ x = (x_n)_{n\ge 1} : \sum_n |x_n|^2 \lt \infty \Bigr\}, \qquad \langle x, y\rangle = \sum_n x_n\overline{y_n} , $$
+            $$ \begin{gathered} \ell^2 = \Bigl\{ x = (x_n)_{n\ge 1} : \sum_n |x_n|^2 \lt \infty \Bigr\}, \\ \langle x, y\rangle = \sum_n x_n\overline{y_n} , \end{gathered} $$
             ein Hilbertraum. Über die Fourier-Koeffizienten entspricht er dem
             Raum der quadratintegrablen periodischen Funktionen, die
             Parseval-Gleichung ist genau die Gleichheit der Normen.</p>
@@ -573,7 +624,7 @@
               $d\bigl(f(x), f(y)\bigr) \le q\,d(x, y)$ mit einem $q \lt 1$.
               Dann hat $f$ genau einen Fixpunkt $x^*$, und für jeden Startwert
               $x_0$ konvergiert $x_{n+1} = f(x_n)$ gegen $x^*$ mit
-              $$ d(x_n, x^*) \le \frac{q^n}{1 - q}\,d(x_1, x_0) \quad\text{(a priori)}, \qquad d(x_n, x^*) \le \frac{1}{1 - q}\,d(x_n, x_{n+1}) \quad\text{(a posteriori)}. $$</p>
+              $$ \begin{gathered} d(x_n, x^*) \le \frac{q^n}{1 - q}\,d(x_1, x_0) \quad \text{(a priori)}, \\ d(x_n, x^*) \le \frac{1}{1 - q}\,d(x_n, x_{n+1}) \quad \text{(a posteriori)}. \end{gathered} $$</p>
           </div>
 
           <ol class="herleitung">
@@ -584,14 +635,14 @@
             <li>
               <p>Für $m \gt n$ gibt die Dreiecksungleichung mit der
                 geometrischen Reihe</p>
-              $$ d(x_m, x_n) \le \sum_{k=n}^{m-1} q^k\,d(x_1, x_0) \le \frac{q^n}{1 - q}\,d(x_1, x_0) . $$
+              $$ \begin{aligned} d(x_m, x_n) &\le \sum_{k=n}^{m-1} q^k\,d(x_1, x_0) \\ &\le \frac{q^n}{1 - q}\,d(x_1, x_0) . \end{aligned} $$
               <p>Also ist $(x_n)$ eine Cauchy-Folge und konvergiert gegen ein
                 $x^* \in M$, weil $M$ vollständig ist. Mit $m \to \infty$ folgt
                 die A-priori-Schranke.</p>
             </li>
             <li>
               <p>$x^*$ ist Fixpunkt:</p>
-              $$ d\bigl(x^*, f(x^*)\bigr) \le d(x^*, x_{n+1}) + d\bigl(f(x_n), f(x^*)\bigr) \le d(x^*, x_{n+1}) + q\,d(x_n, x^*) \to 0 . $$
+              $$ \begin{aligned} &d\bigl(x^*, f(x^*)\bigr) \\ &\quad \le d(x^*, x_{n+1}) + d\bigl(f(x_n), f(x^*)\bigr) \\ &\quad \le d(x^*, x_{n+1}) + q\,d(x_n, x^*) \to 0 . \end{aligned} $$
             </li>
             <li>
               <p>Eindeutigkeit: Sind $x^*, y^*$ Fixpunkte, so ist
@@ -607,8 +658,8 @@
             $\cos([0,1]) = [\cos 1, 1] \subseteq [0, 1]$ und
             $q = \sin 1 = 0{,}84$. Derselbe Satz liefert später die Existenz
             von Lösungen gewöhnlicher Differentialgleichungen (Picard-Iteration)
-            und den <a href="implizite-funktionen.html#umkehrsatz">Satz über
-            implizite Funktionen</a>. Eine verwandte Aussage ist
+            sowie den <a href="implizite-funktionen.html#umkehrsatz">Umkehrsatz und den
+            Satz über implizite Funktionen</a>. Eine verwandte Aussage ist
             der Cantorsche Durchschnittssatz: In einem vollständigen Raum
             schneiden sich geschachtelte, nichtleere, abgeschlossene Mengen
             $A_1 \supseteq A_2 \supseteq \dots$ mit Durchmesser gegen null in
@@ -652,8 +703,8 @@
             offenen Überdeckung ein $\delta$ gibt, so dass jede $\delta$-Kugel
             in einem $O_i$ liegt (Lebesgue-Zahl).</p>
 
-          <p>Kompakte Mengen sind vollständig, abgeschlossen und beschränkt. Die
-            Umkehrung gilt nur in endlicher Dimension. Im Hilbertraum $\ell^2$
+          <p data-symbole='{"e": "Einheitsvektor in ℓ² (eine 1, sonst Nullen)"}'>Kompakte Mengen sind vollständig, abgeschlossen und beschränkt. Die
+            Umkehrung gilt in normierten Räumen nur in endlicher Dimension. Im Hilbertraum $\ell^2$
             liegen die Einheitsvektoren $e^{(k)} = (0, \dots, 0, 1, 0, \dots)$
             alle in der abgeschlossenen Einheitskugel, aber
             $\|e^{(k)} - e^{(m)}\|_2 = \sqrt 2$ für $k \ne m$: Keine Teilfolge ist
@@ -666,7 +717,7 @@
               abgeschlossen und beschränkt ist.</p>
           </div>
 
-          <p><em>Beweis der Normäquivalenz.</em> Sei $e_1, \dots, e_d$ eine
+          <p data-symbole='{"e_1": "erster Basisvektor", "e_d": "letzter Basisvektor"}'><em>Beweis der Normäquivalenz.</em> Sei $e_1, \dots, e_d$ eine
             Basis und $\|x\|_1 = \sum_j |x_j|$ für $x = \sum_j x_j e_j$. Für
             diese Norm folgt Heine-Borel aus Bolzano-Weierstraß, angewandt
             nacheinander auf jede Koordinate. Für eine beliebige Norm gibt die
@@ -700,7 +751,7 @@
               abgeschlossen).</p>
           </div>
 
-          <p>Die Urbild-Form kommt ohne $\varepsilon$ und $\delta$ aus und
+          <p data-symbole='{"m": "Steigung der Geraden", "x_1": "erste Koordinate von x", "x_2": "zweite Koordinate von x", "x": "Punkt bzw. erste Koordinate in der Ebene", "y": "zweite Koordinate in der Ebene"}'>Die Urbild-Form kommt ohne $\varepsilon$ und $\delta$ aus und
             liefert schnell Aussagen wie „$\{x \in \mathbb R^3 : x_1 x_2 \gt 0\}$
             ist offen“. Funktionen nach $\mathbb K^d$ sind genau dann stetig,
             wenn alle Koordinatenfunktionen stetig sind. In mehreren Variablen
@@ -750,7 +801,7 @@
 <text class="kupfer klein halo" x="45.3" y="116.5" text-anchor="middle">−0,35</text>
 <text class="kupfer klein halo" x="274.7" y="211.5" text-anchor="middle">−0,35</text>
 </svg>
-            <figcaption>Abb. 4: Die Funktion $xy/(x^2 + y^2)$ ist auf jedem
+            <figcaption data-symbole='{"x": "erste Koordinate in der Ebene", "y": "zweite Koordinate in der Ebene"}'>Abb. 4: Die Funktion $xy/(x^2 + y^2)$ ist auf jedem
               Strahl aus dem Ursprung konstant, ihre Höhenlinien sind die
               Strahlen selbst (Werte angeschrieben). Wie klein die getönte Kugel um
               den Ursprung auch ist, sie enthält alle Werte von $-0{,}5$ bis
@@ -761,12 +812,12 @@
 
           <div class="merkkasten">
             <span class="titel">Satz</span>
-            <p>Für eine lineare Abbildung $T\colon V \to W$ zwischen normierten
+            <p data-symbole='{"T": "lineare Abbildung", "S": "zweite lineare Abbildung, die vor T ausgeführt wird"}'>Für eine lineare Abbildung $T\colon V \to W$ zwischen normierten
               Räumen sind äquivalent: $T$ ist stetig; $T$ ist in einem Punkt
               stetig; es gibt $C \ge 0$ mit $\|Tx\|_W \le C\,\|x\|_V$ für alle
               $x$ („$T$ ist beschränkt“). Die kleinste solche Konstante ist die
               <strong>Operatornorm</strong>
-              $$ \|T\| = \sup_{\|x\|_V = 1} \|Tx\|_W , \qquad \|Tx\|_W \le \|T\|\,\|x\|_V, \qquad \|TS\| \le \|T\|\,\|S\| . $$</p>
+              $$ \begin{gathered} \|T\| = \sup_{\|x\|_V = 1} \|Tx\|_W , \qquad \|Tx\|_W \le \|T\|\,\|x\|_V, \\ \|TS\| \le \|T\|\,\|S\| . \end{gathered} $$</p>
           </div>
 
           <p><em>Beweisidee.</em> Aus der Stetigkeit in $0$ mit
@@ -817,7 +868,7 @@
 
           <div class="merkkasten">
             <span class="titel">Satz (Zwischenwertsatz, allgemein)</span>
-            <p>Das stetige Bild eines zusammenhängenden Raums ist
+            <p data-symbole='{"a": "Punkt in M", "b": "Punkt in M"}'>Das stetige Bild eines zusammenhängenden Raums ist
               zusammenhängend. Ist $M$ zusammenhängend und $f\colon M \to \mathbb R$
               stetig, so nimmt $f$ jeden Wert zwischen $f(a)$ und $f(b)$ an,
               $a, b \in M$.</p>
@@ -866,17 +917,18 @@
             <p>Einheitencheck: $E$, $M$ sind Winkel im Bogenmaß, $e$ ist
               dimensionslos.</p>
             <p><strong>Ergebnis und Plausibilität:</strong>
-              $E = 1{,}241768\,\mathrm{rad} = 71{,}15^\circ$. Es ist $E \gt M$:
+              $E = 1{,}241769\,\mathrm{rad} = 71{,}15^\circ$. Es ist $E \gt M$:
               Nahe der Sonne läuft Merkur schneller (zweites Keplersches
               Gesetz), und der Winkel von der Sonne aus gesehen ist mit
               $83^\circ$ nach einem Sechstel der Umlaufzeit sogar deutlich größer
               als $60^\circ$. Die A-priori-Schranke ist
-              vorsichtig; die A-posteriori-Schranke zeigt, dass jeder Schritt den
-              Fehler etwa um den Faktor $e \approx 0{,}2$ verkleinert. Für die
+              vorsichtig: Sie rechnet mit dem Faktor $e \approx 0{,}2$ pro
+              Schritt. In der Nähe der Lösung schrumpft der Fehler aber um den
+              Faktor $e\cos E \approx 0{,}07$, auf rund ein Fünfzehntel. Für die
               Erde ($e = 0{,}017$) ginge es noch viel schneller.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"U_0": "Amplitude der Rechteckspannung", "u": "Rechteckspannung", "s": "Näherung durch die Grundschwingung"}'>
+          <div class="beispiel" data-symbole='{"U_0": "Amplitude der Rechteckspannung", "u": "Rechteckspannung", "s": "Näherung durch die Grundschwingung", "T": "Periodendauer"}'>
             <h3>Beispiel 2: Wie nah ist der Grundton am Rechteck?</h3>
             <p>Eine Rechteckspannung $u(t)$ springt zwischen $+U_0$ und $-U_0$.
               Ihre Fourier-Reihe beginnt mit der Grundschwingung
@@ -918,7 +970,7 @@
               des Rechtecks.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"A": "Scherungsmatrix", "x": "Vektor in der Ebene"}'>
+          <div class="beispiel" data-symbole='{"λ": "größter Eigenwert", "A": "Scherungsmatrix", "x": "Vektor in der Ebene"}'>
             <h3>Beispiel 3: Wie stark streckt eine Scherung?</h3>
             <p>Eine Scherung eines Bauteils
               (<a href="../mechanik/elastizitaet.html">Elastizität</a>, hier
@@ -973,6 +1025,12 @@
                 $1\,\mathrm{mm}$“. Welche Form hat der erlaubte Bereich, und wie
                 weit (Luftlinie) darf der Arm dann höchstens danebenliegen?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$\|x\|_1$ <span class="eingabe"><input data-wert="11" data-einheit="mm"> <span class="einheit">mm</span></span></label>
+              <label>$\|x\|_2$ <span class="eingabe"><input data-wert="7" data-einheit="mm"> <span class="einheit">mm</span></span></label>
+              <label>$\|x\|_\infty$ <span class="eingabe"><input data-wert="6" data-einheit="mm"> <span class="einheit">mm</span></span></label>
+              <label>größte Abweichung <span class="eingabe"><input data-wert="1.7321" data-einheit="mm"> <span class="einheit">mm</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Die drei Normen sind die Summe der Beträge, die Wurzel aus der Quadratsumme und der größte Betrag der Komponenten. Für (c): Denk an Abb. 1. Welche Einheitskugel gehört zu einer Toleranz „in jeder Achse“, und welcher Punkt dieser Form liegt am weitesten vom Ursprung entfernt?</p>
@@ -992,7 +1050,7 @@
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"φ": "injektive Funktion"}'>
             <h3>Aufgabe 2
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
@@ -1004,6 +1062,9 @@
               <li>$d_3(x, y) = |\arctan x - \arctan y|$. Was ist der Durchmesser
                 $\sup d_3$ von $\mathbb R$?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Durchmesser <span class="eingabe"><input data-wert="3.1416"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Prüfe die drei Regeln einer Metrik einzeln. Für (a) und (c): Beide Vorschriften sind der Betrag der Differenz der Werte einer Funktion. Die Dreiecksungleichung erbt sich dann vom Betrag, offen ist nur, ob verschiedene Punkte auch verschiedene Werte bekommen. Für (b): Teste die Dreiecksungleichung an drei konkreten Zahlen.</p>
@@ -1028,7 +1089,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"q": "Ort des Oszillators", "p": "Impuls des Oszillators", "H": "Hamilton-Funktion (Energie)", "E": "Energie", "m": "Masse", "ω": "Kreisfrequenz"}'>
+          <div class="aufgabe" data-symbole='{"x": "erste Koordinate", "y": "zweite Koordinate", "q": "Ort des Oszillators", "p": "Impuls des Oszillators", "H": "Hamilton-Funktion (Energie)", "E": "Energie", "m": "Masse", "ω": "Kreisfrequenz", "C": "Streifen in der Ebene", "D": "Energiefläche im Phasenraum"}'>
             <h3>Aufgabe 3
               <span class="schwierigkeit" data-stufe="mittel">mittel</span>
             </h3>
@@ -1038,7 +1099,7 @@
               Mengen unter stetigen Funktionen offen (abgeschlossen) sind.</p>
             <ol type="a">
               <li>$A = \{(x, y) : x^2 + y^2 \lt 1\}$,</li>
-              <li>$B = \{(x, y) : x y = 1\}$,</li>
+              <li>$B = \{(x, y) : y = \mathrm e^x\}$,</li>
               <li>$C = \{(x, y) : 0 \lt x \le 1\}$,</li>
               <li>die Energiefläche eines harmonischen Oszillators im
                 Phasenraum,
@@ -1048,16 +1109,16 @@
             </ol>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
-              <p>Schreibe jede Menge als Urbild eines Intervalls oder eines Punkts unter einer stetigen Funktion wie $x^2 + y^2$ oder $xy$. Kompakt heißt im $\mathbb R^2$ beschränkt und abgeschlossen. Prüfe für jede Menge, ob sie beliebig weit hinausreicht und ob ihr Randpunkte fehlen.</p>
+              <p>Schreibe jede Menge als Urbild eines Intervalls oder eines Punkts unter einer stetigen Funktion wie $x^2 + y^2$ oder $y - \mathrm e^x$. Kompakt heißt im $\mathbb R^2$ beschränkt und abgeschlossen. Prüfe für jede Menge, ob sie beliebig weit hinausreicht und ob ihr Randpunkte fehlen.</p>
             </details>
             <details class="loesung">
               <summary>Lösung anzeigen</summary>
               <ol type="a">
                 <li>Urbild von $(-\infty, 1)$ unter der stetigen Funktion
                   $x^2 + y^2$: offen. Beschränkt. Nicht abgeschlossen ($(1 - \frac1n, 0) \to (1, 0) \notin A$), also nicht kompakt.</li>
-                <li>Urbild von $\{1\}$ unter $xy$: abgeschlossen. Nicht
-                  beschränkt ($(n, 1/n) \in B$), also nicht kompakt. Nicht offen,
-                  denn jede Kugel um $(1, 1)$ enthält Punkte mit $xy \gt 1$.</li>
+                <li>Urbild von $\{0\}$ unter $y - \mathrm e^x$: abgeschlossen. Nicht
+                  beschränkt ($(n, \mathrm e^n) \in B$), also nicht kompakt. Nicht offen,
+                  denn jede Kugel um $(0, 1)$ enthält Punkte mit $y \gt \mathrm e^x$.</li>
                 <li>Weder offen (jede Kugel um $(1, 0)$ enthält Punkte mit
                   $x \gt 1$) noch abgeschlossen ($(\frac1n, 0) \to (0, 0) \notin C$).
                   Nicht beschränkt, nicht kompakt.</li>
@@ -1088,6 +1149,9 @@
                 die A-priori-Schranke für einen Fehler unter $10^{-3}$?</li>
               <li>Warum versagt das Argument für $T \lt T_c$?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Iterationen <span class="eingabe"><input data-wert="11"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Nach dem Mittelwertsatz ist die Kontraktionskonstante eine Schranke für $|g'|$, und die Ableitung des $\tanh$ ist höchstens $1$. Für (b): Setze den Abstand von $m_1$ und $m_0$ in die A-priori-Schranke ein und löse nach der Zahl der Schritte auf. Für (c): Schau dir die Steigung von $g$ bei $m = 0$ an.</p>
@@ -1128,6 +1192,10 @@
               <li>Ist $(f_n)$ in der 1-Norm eine Cauchy-Folge? In der
                 Maximumsnorm?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$\|f_n\|_1$ für $n = 10$ <span class="eingabe"><input data-wert="0.090909"> <span class="einheit"></span></span></label>
+              <label>$\|f_n\|_2$ für $n = 10$ <span class="eingabe"><input data-wert="0.21822"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Die 1-Norm und die 2-Norm sind Integrale über $|f_n|$ bzw. $|f_n|^2$, die du direkt ausrechnen kannst. Für (b): Vergleiche, wie sich die Normen für großes $n$ verhalten. Für (c): Schätze $\|f_n - f_m\|_1$ mit der Dreiecksungleichung ab. Für die Maximumsnorm: Welche Grenzfunktion käme punktweise heraus, und wäre sie stetig?</p>
@@ -1168,6 +1236,10 @@
                 stetig ist.</li>
               <li>Welche Norm auf $C^1$ macht $D$ stetig?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Fehler von $x$ <span class="eingabe"><input data-wert="1" data-einheit="μm"> <span class="einheit">μm</span></span></label>
+              <label>Fehler von $v$ <span class="eingabe"><input data-wert="6.2832" data-einheit="mm/s"> <span class="einheit">mm/s</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Leite das Rauschen ab und vergleiche die Amplituden vorher und nachher. Für (b): Suche Funktionen mit kleiner Maximumsnorm, deren Ableitungen trotzdem groß werden; das Rauschen aus (a) ist ein guter Kandidat. Für (c): Die Norm auf $C^1$ muss die Ableitung mitmessen.</p>

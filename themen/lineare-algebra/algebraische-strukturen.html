@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Gruppen, Ringe und Körper">
+  <meta property="og:description" content="Die Rechenregeln hinter der linearen Algebra: Gruppen als Sprache der Symmetrie, Restklassen und Homomorphismen, Ringe, Körper und Polynome, mit Anwendungen von Molekülsymmetrien bis zum Pauli-Prinzip.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gruppen, Ringe und Körper</title>
   <meta name="description" content="Die Rechenregeln hinter der linearen Algebra: Gruppen als Sprache der Symmetrie, Restklassen und Homomorphismen, Ringe, Körper und Polynome, mit Anwendungen von Molekülsymmetrien bis zum Pauli-Prinzip.">
@@ -47,8 +54,8 @@
     "x": "Element einer Menge bzw. Ort",
     "y": "Element einer Menge",
     "z": "Element einer Menge bzw. komplexe Zahl",
-    "m": "Modul (es wird modulo m gerechnet) bzw. Masse",
-    "k": "ganze Zahl bzw. Index",
+    "m": "Modul (es wird modulo m gerechnet) bzw. Masse bzw. Grad von g",
+    "k": "ganze Zahl bzw. Index bzw. Ordnung eines Elements",
     "l": "ganze Zahl",
     "n": "Anzahl bzw. Grad des Polynoms",
     "i": "Index",
@@ -86,7 +93,12 @@
     "ħ": "reduziertes Plancksches Wirkungsquantum",
     "γ": "Abklingkonstante der Dämpfung",
     "ω_0": "Eigenkreisfrequenz ohne Dämpfung",
-    "π": "Kreiszahl 3,14…"
+    "π": "Kreiszahl 3,14…",
+    "e′": "zweites Element, das ebenfalls neutral sein soll",
+    "b′": "zweites Inverses zu a bzw. anderer Vertreter derselben Restklasse",
+    "a′": "anderer Vertreter derselben Restklasse", "τ′": "zweite Vertauschung",
+    "q′": "Quotient einer zweiten Zerlegung", "r′": "Rest einer zweiten Zerlegung",
+    "◌̄": "komplex konjugiert"
   }
   </script>
 </head>
@@ -94,6 +106,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="a sa" d="M70 20L109.8 43L109.8 89L70 112L30.2 89L30.2 43Z"/><path class="b k" d="M66.2 44.3L69.2 44L72.3 44.1L75.3 44.7L78.2 45.6L81 46.9L83.5 48.7L85.8 50.7L87.8 53.1L89.4 55.7L90.7 58.5"/><path class="b k" d="M83.5 54.9L90.7 58.5L90.5 50.5"/><circle class="fa" cx="70" cy="20" r="5"/><circle class="fa" cx="109.8" cy="43" r="5"/><circle class="fa" cx="109.8" cy="89" r="5"/><circle class="fa" cx="70" cy="112" r="5"/><circle class="fa" cx="30.2" cy="89" r="5"/><circle class="fa" cx="30.2" cy="43" r="5"/><path class="l d" d="M70 8L70 124"/><text class="fa" x="172" y="58" font-size="20">(ab)c</text><text class="fb" x="172" y="92" font-size="20">= a(bc)</text></svg>
         <h1>Gruppen, Ringe und Körper</h1>
         <p class="untertitel">Was Drehungen eines Moleküls, die Stunden auf
           dem Zifferblatt und das Rechnen mit Brüchen gemeinsam haben, und
@@ -104,6 +117,23 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Du nimmst einen gelösten Zauberwürfel und
+              wiederholst stur immer dieselbe kurze Zugfolge. Was
+              passiert?</p>
+            <div class="wahl">
+              <button>Er wird immer durcheinander bleiben</button>
+              <button data-richtig>Irgendwann ist er von selbst wieder gelöst</button>
+              <button>Das klappt nur bei ganz bestimmten Zugfolgen</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Jede
+              Zugfolge führt irgendwann zurück, egal welche. Beim
+              gewöhnlichen Würfel bist du nach spätestens 1260
+              Wiederholungen wieder am Anfang. Warum das so sein muss,
+              verrät die Struktur, um die es hier geht.</p>
+          </div>
+
           <p>Ein Ammoniak-Molekül sieht von oben aus wie ein gleichseitiges
             Dreieck: drei Wasserstoffatome an den Ecken, das Stickstoffatom
             darüber in der Mitte. Dreht man es um 120°, sieht es aus wie vorher.
@@ -112,7 +142,7 @@
             Symmetrien. Die Sprache, mit der man solche Listen rechnet, heißt
             <strong>Gruppe</strong>.</p>
 
-          <h2 id="symmetrien">Symmetrien hintereinander ausführen</h2>
+          <h2 id="symmetrien">Was passiert, wenn du zwei Symmetrien nacheinander ausführst?</h2>
 
           <p>Das Dreieck hat sechs Symmetrien: nichts tun, die Drehungen um
             120° und 240° und drei Spiegelungen, jede an einer Achse durch
@@ -127,7 +157,7 @@
             Schuhe aus, dann die Socken.</p>
 
           <figure class="abbildung">
-            <svg class="abb" viewBox="0 0 600 270" role="img" aria-label="Zwei Reihen mit je drei Dreiecken. Oben: Startstellung, nach der Drehung d, danach nach der Spiegelung s1. Unten: Startstellung, nach der Spiegelung s1, danach nach der Drehung d. Das rote Atom 1 steht am Ende oben links unten, unten rechts unten.">
+            <svg class="abb" viewBox="0 0 600 270" role="img" aria-label="Zwei Reihen mit je drei Dreiecken. Oben: Startstellung, nach der Drehung d, danach nach der Spiegelung s1. Unten: Startstellung, nach der Spiegelung s1, danach nach der Drehung d. Das rote Atom 1 steht am Ende oben rechts unten, unten links unten.">
 <defs><marker id="pfeil-abb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 <polygon class="flaeche" points="70,38 35.4,98 104.6,98"/>
 <polygon class="kurve blau" fill="none" points="70,38 35.4,98 104.6,98"/>
@@ -243,12 +273,14 @@
             wieder bei null zu sein. Erst mit den negativen Zahlen entsteht
             eine Gruppe.</p>
 
-          <h2 id="uhr">Rechnen auf dem Zifferblatt</h2>
+          <h2 id="uhr">Wie rechnet man auf einem Zifferblatt?</h2>
 
           <p>Es ist 9 Uhr, in 5 Stunden ist es 2 Uhr. Auf dem Zifferblatt
             gilt also $9 + 5 = 2$, denn nach 12 fängt die Zählung von vorn an.
             Zahlen, die sich um ein Vielfaches von 12 unterscheiden, gelten
-            dort als gleich. Die zwölf Stunden bilden so eine abelsche Gruppe,
+            dort als gleich.</p>
+
+          <p>Die zwölf Stunden bilden so eine abelsche Gruppe,
             $\mathbb Z/12\mathbb Z$. Solche Gruppen treten auf, wo etwas im
             Kreis läuft: Drehungen um 60° vertauschen die sechs
             Kohlenstoffatome eines Benzolrings reihum wie die Stunden einer
@@ -443,7 +475,7 @@
 
           <div class="formel-blick">
             <span class="titel">Als Formel</span>
-            <div class="formel-zeile">
+            <div class="formel-zeile" data-symbole='{"e": "Eulersche Zahl 2,718…"}'>
               $$ \mathrm e^{x + y} = \mathrm e^{x}\,\mathrm e^{y} $$
               <p><strong>Ein Homomorphismus.</strong> Die
                 Exponentialfunktion macht aus der Addition reeller Zahlen die
@@ -452,7 +484,7 @@
             </div>
           </div>
 
-          <h2 id="ringe-koerper">Zwei Rechenarten: Ringe und Körper</h2>
+          <h2 id="ringe-koerper">Wann kann man auch teilen?</h2>
 
           <p>Mit ganzen Zahlen kann man addieren, subtrahieren und
             multiplizieren, aber nicht uneingeschränkt teilen: $1/2$ ist keine
@@ -467,7 +499,9 @@
             12-Stunden-Zifferblatt ist $3 \cdot 4 = 12 = 0$. Zwei Zahlen, die
             nicht null sind, haben das Produkt null. Durch 3 kann man dort
             also nicht teilen, sonst folgte aus $3 \cdot 4 = 3 \cdot 0$, dass
-            $4 = 0$ ist. Zählt die Uhr dagegen nur bis zu einer Primzahl, etwa
+            $4 = 0$ ist.</p>
+
+          <p>Zählt die Uhr dagegen nur bis zu einer Primzahl, etwa
             bis 7, geht jede Division auf: Die sieben Restklassen bilden einen
             Körper mit nur sieben Elementen. Endliche Körper stecken in jedem
             QR-Code, dessen Fehlerkorrektur in einem Körper mit 256 Elementen
@@ -477,13 +511,15 @@
             Gleichungssystem löst, teilt Gleichungen durch ihre
             Koeffizienten.</p>
 
-          <h2 id="polynome">Polynome und ihre Nullstellen</h2>
+          <h2 id="polynome">Wie viele Nullstellen hat ein Polynom?</h2>
 
           <p>Ausdrücke wie $t^3 - 6t^2 + 10t - 4$ heißen Polynome, und man kann
             sie addieren und multiplizieren wie Zahlen. Sie bilden wieder einen
             Ring. Die Physik interessiert sich vor allem für ihre Nullstellen:
             Eigenfrequenzen gekoppelter Pendel und Abklingraten gedämpfter
-            Schwingungen sind welche. Über den reellen Zahlen hat nicht jedes
+            Schwingungen sind welche.</p>
+
+          <p>Über den reellen Zahlen hat nicht jedes
             Polynom eine, $t^2 + 1$ etwa bleibt immer positiv. Über den
             komplexen Zahlen dagegen zerfällt jedes Polynom vollständig in
             Faktoren der Form $(t - \lambda)$. Das ist der
@@ -530,25 +566,40 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Du drehst ein Dreieck um 120° und spiegelst es danach an einer Achse durch eine Ecke. Kommt dasselbe heraus, wenn du zuerst spiegelst und dann drehst?</summary>
-              <p>Nein. Beide Wege liefern zwar wieder eine Symmetrie des Dreiecks, aber verschiedene Spiegelungen: Die Ecken landen an anderen Plätzen. In der Symmetriegruppe des Dreiecks zählt die Reihenfolge, sie ist nicht abelsch.</p>
-            </details>
-            <details class="frage">
-              <summary>Auf dem 12-Stunden-Zifferblatt kann man addieren und multiplizieren. Kann man dort auch durch jede Zahl teilen, die nicht null ist?</summary>
-              <p>Nein. Auf der Uhr ist $3 \cdot 4 = 0$, obwohl keiner der Faktoren null ist. Könnte man durch 3 teilen, folgte daraus $4 = 0$. Die zwölf Stunden bilden deshalb nur einen Ring, keinen Körper; zählt die Uhr dagegen bis zu einer Primzahl wie 7, geht jede Division auf.</p>
-            </details>
-            <details class="frage">
-              <summary>Der Graph eines Polynoms schneidet die waagerechte Achse nirgends. Hat das Polynom also gar keine Nullstellen?</summary>
-              <p>Keine reellen, aber komplexe hat es (sofern es nicht konstant ist). Über den komplexen Zahlen zerfällt jedes Polynom vollständig in Faktoren der Form $(t - \lambda)$, das sagt der Fundamentalsatz der Algebra. So hat $t^2 + 1$ die Nullstellen $\mathrm i$ und $-\mathrm i$. Deshalb rechnet man in der Physik etwa bei Schwingungen gern komplex.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Du drehst ein Dreieck um 120° und spiegelst es danach an einer Achse durch eine Ecke. Kommt dasselbe heraus, wenn du zuerst spiegelst und dann drehst?</p>
+              <div class="wahl">
+                <button>Ja, beides wurde ja gemacht</button>
+                <button data-richtig>Nein, die Ecken landen woanders</button>
+                <button>Nur bei einem ungleichseitigen Dreieck</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Beide Wege liefern zwar wieder eine Symmetrie des Dreiecks, aber verschiedene Spiegelungen: Die Ecken landen an anderen Plätzen. In der Symmetriegruppe des Dreiecks zählt die Reihenfolge, sie ist nicht abelsch.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Auf dem 12-Stunden-Zifferblatt kann man addieren und multiplizieren. Kann man dort auch durch jede Zahl teilen, die nicht null ist?</p>
+              <div class="wahl">
+                <button>Ja, wie bei gewöhnlichen Zahlen</button>
+                <button>Ja, aber nur durch gerade Zahlen</button>
+                <button data-richtig>Nein, durch 3 zum Beispiel nicht</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Auf der Uhr ist $3 \cdot 4 = 0$, obwohl keiner der Faktoren null ist. Könnte man durch 3 teilen, folgte daraus $4 = 0$. Die zwölf Stunden bilden deshalb nur einen Ring, keinen Körper; zählt die Uhr dagegen bis zu einer Primzahl wie 7, geht jede Division auf.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Der Graph eines Polynoms schneidet die waagerechte Achse nirgends. Hat das Polynom also gar keine Nullstellen?</p>
+              <div class="wahl">
+                <button data-richtig>Nur keine reellen</button>
+                <button>Ja, gar keine</button>
+                <button>Es hat genau eine</button>
+              </div>
+              <p data-symbole='{"i": "imaginäre Einheit, i² = −1"}' class="aufloesung" hidden><strong class="ergebnis"></strong>Keine reellen, aber komplexe hat es (sofern es nicht konstant ist). Über den komplexen Zahlen zerfällt jedes Polynom vollständig in Faktoren der Form $(t - \lambda)$, das sagt der Fundamentalsatz der Algebra. So hat $t^2 + 1$ die Nullstellen $\mathrm i$ und $-\mathrm i$. Deshalb rechnet man in der Physik etwa bei Schwingungen gern komplex.</p>
+            </div>
           </div>
         </section>
 
         <section class="tab" id="vertiefung" data-titel="Vertiefung">
 
-          <p>Diese Seite legt die algebraischen Grundbegriffe, auf denen die
+          <p>Diese Seite behandelt die algebraischen Grundbegriffe, auf denen die
             lineare Algebra aufbaut. Mengen, Abbildungen und die Begriffe
             injektiv, surjektiv und bijektiv stehen auf der Seite
             <a href="../analysis/zahlen.html#grundbegriffe">Reelle und komplexe
@@ -658,7 +709,7 @@
               von 3.</figcaption>
           </figure>
 
-          <div class="alltag">
+          <div class="alltag" data-symbole='{"e": "Eulersche Zahl", "i": "imaginäre Einheit"}'>
             <span class="titel">In der Physik: gleich bis auf eine Eichung</span>
             <p>Die Potentiale $(\phi, \vec A)$ und
               $(\phi - \partial_t \chi, \vec A + \nabla\chi)$ erzeugen dieselben
@@ -805,19 +856,20 @@
             Untergruppen, und jedes Element $a \ne e$ erzeugt sie ganz: Sie ist
             <strong>zyklisch</strong>, im Wesentlichen $\mathbb Z/p\mathbb Z$.</p>
 
-          <div class="alltag">
-            <span class="titel">In der Physik: nur fünf Drehachsen im Kristall</span>
+          <div class="alltag" data-symbole='{"n": "Zähligkeit der Drehachse"}'>
+            <span class="titel">In der Physik: nur fünf Arten von Drehachsen im Kristall</span>
             <p>Die Drehungen, die ein Kristallgitter in sich überführen, bilden
               eine Gruppe. Eine Drehung um den Winkel $\varphi$ bildet
               Gittervektoren auf Gittervektoren ab, in einer Gitterbasis ist
               ihre Matrix also ganzzahlig, und ihre Spur
               $1 + 2\cos\varphi$ muss eine ganze Zahl sein. Das lässt nur
-              $\varphi = 360°/n$ mit $n \in \{1, 2, 3, 4, 6\}$ zu. Fünfzählige
+              Vielfache von
+              $360°/n$ mit $n \in \{1, 2, 3, 4, 6\}$ zu. Fünfzählige
               Achsen gibt es in periodischen Kristallen nicht
               (<a href="../festkoerper/kristallgitter.html#symmetrie">Kristallgitter</a>).
               Die endlichen Symmetriegruppen eines Gitterpunkts heißen
-              Punktgruppen; mit dem Satz von Lagrange ordnen sie sich in
-              Ketten von Untergruppen.</p>
+              Punktgruppen. Nach Lagrange teilt die Ordnung jeder Untergruppe
+              die der Punktgruppe.</p>
           </div>
 
           <h2 id="homomorphismen">Homomorphismen</h2>
@@ -847,13 +899,13 @@
             <li>$\exp\colon (\mathbb R, +) \to (\mathbb R_{\gt 0}, \cdot)$ ist ein
               Isomorphismus, die Umkehrung ist der Logarithmus (Rechenschieber,
               Abb. 2).</li>
-            <li>$\varphi \mapsto \mathrm e^{\mathrm i\varphi}$ ist ein
+            <li data-symbole='{"e": "Eulersche Zahl", "i": "imaginäre Einheit"}'>$\varphi \mapsto \mathrm e^{\mathrm i\varphi}$ ist ein
               surjektiver Homomorphismus $(\mathbb R, +) \to \mathrm U(1)$ mit Kern
               $2\pi\mathbb Z$: Winkel, die sich um volle Umdrehungen
               unterscheiden, geben dieselbe Drehung.</li>
             <li>$a \mapsto [a]$ ist ein surjektiver Homomorphismus
               $\mathbb Z \to \mathbb Z/m\mathbb Z$ mit Kern $m\mathbb Z$.</li>
-            <li>Die Determinante $\det\colon \mathrm{GL}(n, \mathbb R) \to (\mathbb R \setminus \{0\}, \cdot)$
+            <li data-symbole='{"A": "invertierbare Matrix", "B": "invertierbare Matrix"}'>Die Determinante $\det\colon \mathrm{GL}(n, \mathbb R) \to (\mathbb R \setminus \{0\}, \cdot)$
               ist wegen $\det(AB) = \det A \det B$ ein Homomorphismus; ihr Kern
               sind die Matrizen mit Determinante 1
               (<a href="../rechenmethoden/matrizen.html#determinante">Determinante</a>).</li>
@@ -931,7 +983,7 @@
             $b = (ca)b = c(ab) = 0$. Die Einheiten von $\mathbb Z/4\mathbb Z$
             sind $[1]$ und $[3]$.</p>
 
-          <div class="alltag">
+          <div class="alltag" data-symbole='{"i": "imaginäre Einheit"}'>
             <span class="titel">In der Physik: Operatoren, die nicht vertauschen</span>
             <p>Die Operatoren auf dem Zustandsraum der Quantenmechanik, unter
               ihnen die Observablen, bilden wie die Matrizen einen nicht
@@ -956,7 +1008,7 @@
               $K^\times = K \setminus \{0\}$.</p>
           </div>
 
-          <p>Ein Körper hat keine Nullteiler: Aus $ab = 0$ und $a \ne 0$ folgt
+          <p data-symbole='{"i": "imaginäre Einheit"}'>Ein Körper hat keine Nullteiler: Aus $ab = 0$ und $a \ne 0$ folgt
             $b = a^{-1}ab = 0$. $\mathbb Q$, $\mathbb R$ und $\mathbb C$ sind
             Körper, $\mathbb Z$ nicht. Die komplexen Zahlen konstruiert man als
             Paare reeller Zahlen mit
@@ -971,7 +1023,7 @@
               Primzahl ist. Man schreibt dann $\mathbb F_p = \mathbb Z/p\mathbb Z$.</p>
           </div>
 
-          <p><em>Beweis.</em> Ist $m = kl$ mit $1 \lt k, l \lt m$, so ist
+          <p><em>Beweis.</em> Für $m = 1$ ist $[1] = [0]$, also kein Körper. Ist $m = kl$ mit $1 \lt k, l \lt m$, so ist
             $[k][l] = [0]$ und $[k]$ ein Nullteiler, also $\mathbb Z/m\mathbb Z$
             kein Körper. Sei $m = p$ prim und $[a] \ne [0]$. Die Abbildung
             $[x] \mapsto [a][x]$ ist injektiv: Aus $[ax] = [ay]$ folgt
@@ -1001,7 +1053,7 @@
             <strong>Grad</strong> $\deg f$ ist der größte Index mit
             $a_i \ne 0$ (und $\deg 0 = -\infty$). Weil $K$ nullteilerfrei ist,
             gilt</p>
-          $$ \deg(f + g) \le \max(\deg f, \deg g), \qquad \deg(fg) = \deg f + \deg g . $$
+          $$ \begin{gathered} \deg(f + g) \le \max(\deg f, \deg g), \\ \deg(fg) = \deg f + \deg g . \end{gathered} $$
 
           <div class="merkkasten">
             <span class="titel">Satz (Division mit Rest)</span>
@@ -1071,7 +1123,7 @@
 <line class="achse" x1="190" y1="146" x2="190" y2="154"/>
 <text class="klein halo" x="190" y="168" text-anchor="middle">−2</text>
 <line class="achse" x1="245" y1="146" x2="245" y2="154"/>
-<text class="klein halo" x="245" y="168" text-anchor="middle">−1</text>
+<text class="klein halo" x="239" y="168" text-anchor="end">−1</text>
 <line class="achse" x1="355" y1="146" x2="355" y2="154"/>
 <text class="klein halo" x="355" y="168" text-anchor="middle">1</text>
 <line class="achse" x1="296" y1="260" x2="304" y2="260"/>
@@ -1105,7 +1157,7 @@
               abklingenden Vorgang.</figcaption>
           </figure>
 
-          <div class="alltag">
+          <div class="alltag" data-symbole='{"e": "Eulersche Zahl", "i": "imaginäre Einheit"}'>
             <span class="titel">In der Physik: charakteristische Polynome</span>
             <p>Der Ansatz $x(t) = \mathrm e^{\lambda t}$ macht aus der
               Bewegungsgleichung $\ddot x + 2\gamma\dot x + \omega_0^2 x = 0$ des
@@ -1113,11 +1165,13 @@
               $\lambda^2 + 2\gamma\lambda + \omega_0^2 = 0$. Im Schwingfall $\gamma \lt \omega_0$ sind ihre Nullstellen
               $\lambda = -\gamma \pm \mathrm i\sqrt{\omega_0^2 - \gamma^2}$
               konjugiert, weil die Koeffizienten reell sind. Der Realteil gibt
-              das Abklingen, der Imaginärteil die Frequenz
+              das Abklingen, der Imaginärteil die Kreisfrequenz
               (<a href="../rechenmethoden/dgl-physik.html#daempfung">Dämpfung</a>).
-              Bei gekoppelten Schwingungen hat das Polynom höheren Grad, und
-              der Fundamentalsatz garantiert so viele Eigenschwingungen, wie es
-              Freiheitsgrade gibt
+              Bei gekoppelten Schwingungen mit $n$ Freiheitsgraden hat das
+              Polynom in $\omega^2$ den Grad $n$, und der Fundamentalsatz
+              garantiert $n$ Nullstellen (mit Vielfachheit gezählt). Dass dazu
+              $n$ unabhängige Eigenschwingungen gehören, liefert die Symmetrie
+              der Massen- und der Federmatrix
               (<a href="../schwingungen-wellen/gekoppelte-schwingungen.html">gekoppelte Schwingungen</a>).</p>
           </div>
 
@@ -1125,7 +1179,7 @@
             <span class="titel">Merke</span>
             <p>Gruppe: assoziativ, neutrales Element, Inverse. Ring: abelsche
               Gruppe bezüglich $+$ und eine assoziative, distributive
-              Multiplikation mit Eins. Körper: kommutativer Ring, in dem jedes
+              Multiplikation mit Eins. Körper: kommutativer Ring mit $1 \ne 0$, in dem jedes
               Element außer $0$ invertierbar ist. $\mathbb Z/m\mathbb Z$ ist für
               jedes $m$ ein Ring und genau für Primzahlen ein Körper.
               Homomorphismen erhalten die Struktur, ihr Kern misst den
@@ -1234,7 +1288,7 @@
               darüber.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"r": "Drehung des Rings um 60°", "χ": "Homomorphismus ℤ/6ℤ → U(1) (Charakter)", "ω_m": "sechste Einheitswurzel e^(2πim/6)", "ω_6−m": "sechste Einheitswurzel mit Nummer 6 − m", "m": "Nummer der Einheitswurzel bzw. des Zustands", "n": "Nummer des Kohlenstoffatoms", "c_n": "Koeffizient des Orbitals am Atom n", "E_m": "Energie des Zustands m", "α": "Energie eines Elektrons an einem einzelnen Atom (Hückel-Parameter)", "β": "Kopplung zwischen Nachbaratomen (Hückel-Parameter)", "λ": "Wellenlänge", "h": "Plancksches Wirkungsquantum", "c": "Lichtgeschwindigkeit"}'>
+          <div class="beispiel" data-symbole='{"r": "Drehung des Rings um 60°", "χ": "Homomorphismus ℤ/6ℤ → U(1) (Charakter)", "ω_m": "sechste Einheitswurzel e^(2πim/6)", "ω_6−m": "sechste Einheitswurzel mit Nummer 6 − m", "m": "Nummer der Einheitswurzel bzw. des Zustands", "n": "Nummer des Kohlenstoffatoms bzw. Zahl der Drehschritte (Restklasse [n])", "N": "Anzahl der Atome im Ring", "e": "neutrales Element (keine Drehung) bzw. Eulersche Zahl 2,718…", "c_n": "Koeffizient des Orbitals am Atom n", "E_m": "Energie des Zustands m", "α": "Energie eines Elektrons an einem einzelnen Atom (Hückel-Parameter)", "β": "Kopplung zwischen Nachbaratomen (Hückel-Parameter)", "λ": "Wellenlänge", "h": "Plancksches Wirkungsquantum", "c": "Lichtgeschwindigkeit"}'>
             <h3>Beispiel 3: Der Benzolring und die Gruppe ℤ/6ℤ</h3>
             <p>Die sechs Kohlenstoffatome des Benzols sitzen auf einem
               regelmäßigen Sechseck. Die Drehung $r$ um 60° bringt Atom $n$ auf
@@ -1277,8 +1331,8 @@
               $\mathrm{eV}$; $\omega_m$ ist dimensionslos.</p>
             <p><strong>Ergebnis und Plausibilität:</strong> Die sechs
               Homomorphismen nach $\mathrm U(1)$ liefern die sechs Orbitale, ohne dass
-              man eine $6 \times 6$-Matrix diagonalisieren muss. Je zwei
-              Zustände ($m$ und $6 - m$) haben dieselbe Energie, weil
+              man eine $6 \times 6$-Matrix diagonalisieren muss. Für
+              $m = 1$ und $m = 2$ haben die Zustände $m$ und $6 - m$ dieselbe Energie, weil
               $\omega_{6-m} = \bar\omega_m$ ist: Sie laufen in entgegengesetzter
               Richtung um den Ring. Eine Lücke von knapp $5\,\mathrm{eV}$ liegt
               im Ultravioletten; Benzol ist deshalb farblos. Dieselbe Rechnung
@@ -1293,7 +1347,7 @@
             hervor, modulo welcher Zahl. Verknüpfungen von Abbildungen werden
             von rechts nach links gelesen.</p>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"e": "Eulersche Zahl 2,718…", "i": "imaginäre Einheit, i² = −1"}'>
             <h3>Aufgabe 1
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
@@ -1340,7 +1394,7 @@
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"x": "gesuchte Restklasse"}'>
             <h3>Aufgabe 2
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
@@ -1355,6 +1409,12 @@
                 Lösung, $[4]\,x = [8]$ dagegen mehrere. Was sagt das über das
                 Teilen durch $[4]$?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Uhrzeit am Ende <span class="eingabe"><input data-wert="3" data-einheit="Uhr"> <span class="einheit">Uhr</span></span></label>
+              <label>Wochentage weiter <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+              <label>Inverses von 3 <span class="eingabe"><input data-wert="5"> <span class="einheit"></span></span></label>
+              <label>$x$ <span class="eingabe"><input data-wert="4"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Ersetze jede Zahl durch ihren Rest beim Teilen (durch 12 auf der Uhr, durch 7 bei Wochentagen und in $\mathbb F_7$). Für (c): Suche zuerst die Restklasse, die mit $[3]$ multipliziert $[1]$ ergibt, und bring $[4]$ auf die andere Seite. Für (d): Schreib alle Vielfachen $[4]\,x$ für $x = 0, \dots, 11$ auf.</p>
@@ -1435,7 +1495,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"x": "Messgröße", "t": "Zeit in Sekunden", "λ": "Nullstelle des charakteristischen Polynoms", "p": "charakteristisches Polynom", "q": "Quotient der Polynomdivision", "C_1": "Konstante", "C_2": "Konstante", "C_3": "Konstante"}'>
+          <div class="aufgabe" data-symbole='{"e": "Eulersche Zahl 2,718…", "i": "imaginäre Einheit, i² = −1", "x": "Messgröße", "t": "Zeit in Sekunden", "λ": "Nullstelle des charakteristischen Polynoms", "p": "charakteristisches Polynom", "q": "Quotient der Polynomdivision", "C_1": "Konstante", "C_2": "Konstante", "C_3": "Konstante"}'>
             <h3>Aufgabe 4
               <span class="schwierigkeit" data-stufe="mittel">mittel</span>
             </h3>
@@ -1453,6 +1513,12 @@
               <li>Gib die allgemeine reelle Lösung an. Klingt die Größe ab? Mit
                 welcher Periode schwingt sie?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>reelle Nullstelle <span class="eingabe"><input data-wert="-1"> <span class="einheit"></span></span></label>
+              <label>Realteil der beiden anderen <span class="eingabe"><input data-wert="-1"> <span class="einheit"></span></span></label>
+              <label>Betrag ihres Imaginärteils <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+              <label>Periode <span class="eingabe"><input data-wert="3.1416" data-einheit="s"> <span class="einheit">s</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Eine ganzzahlige Nullstelle muss das konstante Glied 5 teilen; überleg dir auch, welches Vorzeichen bei lauter positiven Koeffizienten in Frage kommt. Für (c): Aus einem konjugierten Paar komplexer Nullstellen gewinnst du reelle Lösungen als Real- und Imaginärteil von $\mathrm e^{\lambda t}$. Der Realteil von $\lambda$ entscheidet über das Abklingen, der Imaginärteil über die Periode.</p>
@@ -1486,7 +1552,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"U": "Phasenfaktor der Zeitentwicklung", "E": "Energie des Zustands", "E_1": "Energie des ersten Zustands", "E_2": "Energie des zweiten Zustands", "t": "Zeit", "T": "Periode", "ψ": "Zustand", "ψ_1": "erster stationärer Zustand", "ψ_2": "zweiter stationärer Zustand", "c_1": "Koeffizient", "c_2": "Koeffizient", "h": "Plancksches Wirkungsquantum", "ħ": "reduziertes Plancksches Wirkungsquantum h/2π"}'>
+          <div class="aufgabe" data-symbole='{"e": "Eulersche Zahl 2,718…", "U": "Phasenfaktor der Zeitentwicklung", "E": "Energie des Zustands", "E_1": "Energie des ersten Zustands", "E_2": "Energie des zweiten Zustands", "t": "Zeit", "T": "Periode", "ψ": "Zustand", "ψ_1": "erster stationärer Zustand", "ψ_2": "zweiter stationärer Zustand", "c_1": "Koeffizient", "c_2": "Koeffizient", "h": "Plancksches Wirkungsquantum", "ħ": "reduziertes Plancksches Wirkungsquantum h/2π"}'>
             <h3>Aufgabe 5
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -1505,6 +1571,10 @@
                 denselben Zustand beschreiben. Zahlenwert für
                 $E_2 - E_1 = 10{,}2\,\mathrm{eV}$.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>kleinste Zeit im Kern <span class="eingabe"><input data-wert="2.0678" data-einheit="· 10⁻¹⁵ s"> <span class="einheit">· 10⁻¹⁵ s</span></span></label>
+              <label>$T$ <span class="eingabe"><input data-wert="4.0547" data-einheit="· 10⁻¹⁶ s"> <span class="einheit">· 10⁻¹⁶ s</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Zeige $|U(t)| = 1$ und nutze das Potenzgesetz der Exponentialfunktion. Für (b): $\mathrm e^{\mathrm i\varphi} = 1$ gilt genau, wenn $\varphi$ ein ganzzahliges Vielfaches von $2\pi$ ist; zum Rechnen hilft $2\pi\hbar = h$ in $\mathrm{eV\,s}$. Für (c): Klammere $\mathrm e^{-\mathrm iE_1t/\hbar}$ aus und überlege, welcher Faktor danach gleich 1 werden muss.</p>
@@ -1535,7 +1605,7 @@
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"d": "größter gemeinsamer Teiler von a und m"}'>
             <h3>Aufgabe 6
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -1551,6 +1621,10 @@
                 $a$, das nicht durch $p$ teilbar ist, gilt
                 $a^{p-1} \equiv 1 \pmod p$. Prüfe das für $a = 2$, $p = 11$.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Zahl der Einheiten <span class="eingabe"><input data-wert="4"> <span class="einheit"></span></span></label>
+              <label>$2^{10}$ modulo 11 <span class="eingabe"><input data-wert="1"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Die eine Richtung liefert Bézout direkt; für die andere suche mit $d = \mathrm{ggT}(a, m)$ eine Restklasse ungleich $[0]$, die mit $[a]$ multipliziert $[0]$ ergibt. Für (b): Berechne zuerst die Quadrate der Einheiten modulo 12. Für (c): Die Ordnung eines Elements teilt die Gruppenordnung. Wie viele Elemente hat $\mathbb F_p^\times$?</p>

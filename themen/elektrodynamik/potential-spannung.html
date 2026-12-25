@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Potential und Spannung">
+  <meta property="og:description" content="Wie aus der Kraft auf eine Ladung das elektrische Potential wird, was Spannung bedeutet und warum man aus dem Potential das Feld zurückgewinnt.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Potential und Spannung</title>
   <meta name="description" content="Wie aus der Kraft auf eine Ladung das elektrische Potential wird, was Spannung bedeutet und warum man aus dem Potential das Feld zurückgewinnt.">
@@ -35,7 +42,8 @@
     "Q_i": "Ladung Nummer i",
     "e": "Elementarladung, 1,602·10⁻¹⁹ C",
     "ε_0": "elektrische Feldkonstante, 8,854·10⁻¹² A s/(V m)",
-    "r": "Abstand",
+    "r": "Abstand bzw. (als Vektor) Ort des Ladungselements",
+    "r_i": "Ort der Ladung Nummer i",
     "R": "Radius bzw. (als Vektor) Ort des Aufpunkts",
     "m": "Masse",
     "v": "Geschwindigkeit",
@@ -51,7 +59,9 @@
     "P_2": "Endpunkt",
     "π": "Kreiszahl",
     "Δ": "Laplace-Operator",
-    "∇": "Nabla-Operator"
+    "∇": "Nabla-Operator",
+    "r′": "Abstand, über den integriert wird (von unendlich bis r)",
+    "r̂": "Einheitsvektor in Richtung von r⃗ (radial nach außen)"
   }
   </script>
 </head>
@@ -59,6 +69,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><ellipse class="b" cx="120" cy="22" rx="12" ry="3"/><ellipse class="b" cx="120" cy="35" rx="14.4" ry="3.6"/><ellipse class="b n" cx="120" cy="48" rx="21.8" ry="5.2"/><ellipse class="l n" cx="120" cy="61" rx="34" ry="8"/><ellipse class="l n" cx="120" cy="74" rx="51.1" ry="11.9"/><ellipse class="a n" cx="120" cy="87" rx="73.1" ry="16.9"/><ellipse class="a" cx="120" cy="100" rx="100" ry="23"/><path class="t" d="M108 22L108 23.3L107.9 24.6L107.8 25.9L107.6 27.2L107.4 28.5L107.1 29.8L106.8 31.1L106.4 32.4L106 33.7L105.6 35L105 36.3L104.5 37.6L103.9 38.9L103.2 40.2L102.5 41.5L101.7 42.8L100.9 44.1L100.1 45.4L99.2 46.7L98.2 48L97.2 49.3L96.2 50.6L95.1 51.9L93.9 53.2L92.7 54.5L91.5 55.8L90.2 57.1L88.8 58.4L87.4 59.7L86 61L84.5 62.3L83 63.6L81.4 64.9L79.7 66.2L78.1 67.5L76.3 68.8L74.5 70.1L72.7 71.4L70.8 72.7L68.9 74L66.9 75.3L64.9 76.6L62.8 77.9L60.7 79.2L58.5 80.5L56.3 81.8L54 83.1L51.7 84.4L49.3 85.7L46.9 87L44.4 88.3L41.9 89.6L39.3 90.9L36.7 92.2L34.1 93.5L31.3 94.8L28.6 96.1L25.8 97.4L22.9 98.7L20 100"/><path class="t" d="M132 22L132 23.3L132.1 24.6L132.2 25.9L132.4 27.2L132.6 28.5L132.9 29.8L133.2 31.1L133.6 32.4L134 33.7L134.4 35L135 36.3L135.5 37.6L136.1 38.9L136.8 40.2L137.5 41.5L138.3 42.8L139.1 44.1L139.9 45.4L140.8 46.7L141.8 48L142.8 49.3L143.8 50.6L144.9 51.9L146.1 53.2L147.3 54.5L148.5 55.8L149.8 57.1L151.2 58.4L152.6 59.7L154 61L155.5 62.3L157 63.6L158.6 64.9L160.3 66.2L161.9 67.5L163.7 68.8L165.5 70.1L167.3 71.4L169.2 72.7L171.1 74L173.1 75.3L175.1 76.6L177.2 77.9L179.3 79.2L181.5 80.5L183.7 81.8L186 83.1L188.3 84.4L190.7 85.7L193.1 87L195.6 88.3L198.1 89.6L200.7 90.9L203.3 92.2L205.9 93.5L208.7 94.8L211.4 96.1L214.2 97.4L217.1 98.7L220 100"/></svg>
         <h1>Potential und <span class="betont">Spannung</span></h1>
         <p class="untertitel">Warum eine Batterie „1,5 Volt“ hat, was das mit einem Berg zu tun hat und wie man aus der Höhenkarte die Steigung liest.</p>
       </header>
@@ -67,37 +78,28 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Du schlurfst über einen Teppich, greifst
+              nach der Türklinke und bekommst einen kleinen Schlag. Wie hoch
+              war die Spannung?</p>
+            <div class="wahl">
+              <button>Etwa 12 Volt</button>
+              <button>Etwa 230 Volt</button>
+              <button data-richtig>Mehr als 2000 Volt</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Unterhalb
+              von etwa 2000 bis 3000 Volt spürst du so einen Schlag gar
+              nicht. Gefährlich ist er trotzdem nicht, weil nur eine winzige
+              Ladung fließt. Eine hohe Spannung allein sagt also noch nicht,
+              ob etwas gefährlich ist.</p>
+          </div>
+
           <p>Auf einer Wanderkarte stehen Höhenlinien. Wo sie dicht liegen, ist
             es steil, wo sie weit auseinander liegen, ist es flach. Eine Kugel,
             die du loslässt, rollt senkrecht zu den Höhenlinien bergab, und
             zwar umso schneller, je steiler es ist. Mit der elektrischen Kraft
             geht es fast genauso.</p>
-
-          <p>Die „Höhe“ heißt hier <em>Potential</em>. Du kannst jedem Ort im
-            elektrischen Feld einen Wert zuordnen: wie viel Energie eine
-            Ladung dort, bezogen auf ihre Ladung, hätte. Eine positive Ladung
-            rollt „bergab“ zu niedrigerem Potential, eine negative „bergauf“.
-            Den Höhenunterschied zwischen zwei Orten nennt man <em>Spannung</em>.
-            Auf einer Batterie steht die Spannung zwischen ihren zwei Polen.
-            Der Wert, bei dem man null setzt, ist Geschmackssache. Wie bei der
-            Höhe zählt nur der Unterschied. In der Elektrotechnik wählt man
-            meist die Erde als Nullpunkt, so wie man Höhen auf Meereshöhe
-            bezieht. Eine Steckdose liefert dann an einem Pol rund $230\,\mathrm{V}$
-            gegen Erde und am anderen fast null.</p>
-
-          <div class="formel-blick">
-            <span class="titel">Als Formel</span>
-            <div class="formel-zeile">
-              $$ U(P_1, P_2) = \varphi(P_1) - \varphi(P_2) $$
-              <p><strong>Spannung.</strong> Die Spannung $U$ zwischen zwei Punkten $P_1$ und $P_2$ ist der Unterschied
-                ihrer Potentiale $\varphi$. Wo der Nullpunkt liegt, spielt dafür keine Rolle.</p>
-            </div>
-            <div class="formel-zeile">
-              $$ \vec{E} = -\vec{\nabla}\varphi $$
-              <p><strong>Feld aus dem Potential.</strong> Das Feld $\vec{E}$ ist das Gefälle des Potentials: Es zeigt in
-                die Richtung, in der $\varphi$ am steilsten abfällt, und ist dort stark, wo sich das Potential schnell ändert.</p>
-            </div>
-          </div>
 
           <figure class="abbildung">
             <svg class="abb" viewBox="0 0 360 175" role="img" aria-label="Plattenkondensator mit Linien gleichen Potentials und Feldlinien, die zum niedrigeren Potential zeigen">
@@ -126,6 +128,37 @@
               niedrigeren Potential.</figcaption>
           </figure>
 
+          <h2>Was ist eine Spannung?</h2>
+
+          <p>Die „Höhe“ heißt hier <em>Potential</em>. Du kannst jedem Ort im
+            elektrischen Feld einen Wert zuordnen: wie viel Energie eine
+            Ladung dort, bezogen auf ihre Ladung, hätte. Eine positive Ladung
+            rollt „bergab“ zu niedrigerem Potential, eine negative „bergauf“.
+            Den Höhenunterschied zwischen zwei Orten nennt man <em>Spannung</em>.
+            Auf einer Batterie steht die Spannung zwischen ihren zwei Polen.</p>
+
+          <p>Der Wert, bei dem man null setzt, ist Geschmackssache. Wie bei der
+            Höhe zählt nur der Unterschied. In der Elektrotechnik wählt man
+            meist die Erde als Nullpunkt, so wie man Höhen auf Meereshöhe
+            bezieht. Eine Steckdose liefert dann an einem Pol rund $230\,\mathrm{V}$
+            gegen Erde und am anderen fast null.</p>
+
+          <div class="formel-blick">
+            <span class="titel">Als Formel</span>
+            <div class="formel-zeile">
+              $$ U(P_1, P_2) = \varphi(P_1) - \varphi(P_2) $$
+              <p><strong>Spannung.</strong> Die Spannung $U$ zwischen zwei Punkten $P_1$ und $P_2$ ist der Unterschied
+                ihrer Potentiale $\varphi$. Wo der Nullpunkt liegt, spielt dafür keine Rolle.</p>
+            </div>
+            <div class="formel-zeile">
+              $$ \vec{E} = -\vec{\nabla}\varphi $$
+              <p><strong>Feld aus dem Potential.</strong> Das Feld $\vec{E}$ ist das Gefälle des Potentials: Es zeigt in
+                die Richtung, in der $\varphi$ am steilsten abfällt, und ist dort stark, wo sich das Potential schnell ändert.</p>
+            </div>
+          </div>
+
+          <h2>Wie viel Energie steckt hinter einem Volt?</h2>
+
           <p>Eine Spannung von $1\,\mathrm{V}$ bedeutet: Eine Ladung von
             $1\,\mathrm{C}$, die diesen Unterschied durchläuft, gewinnt oder
             verliert $1\,\mathrm{J}$ Energie. Für die winzigen Ladungen von
@@ -143,6 +176,8 @@
                 so viel Bewegungsenergie $E_\text{kin}$. Für ein Elektron und $1\,\mathrm{V}$ ist das genau $1\,\mathrm{eV}$.</p>
             </div>
           </div>
+
+          <h2>Wann wird es gefährlich?</h2>
 
           <div class="alltag">
             <span class="titel">Aus dem Alltag</span>
@@ -163,19 +198,33 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Ein Vogel sitzt auf einer Hochspannungsleitung mit über 100 000 Volt. Warum passiert ihm nichts?</summary>
-              <p>Gefährlich ist nicht ein hohes Potential, sondern eine Spannung, also ein Unterschied im Potential. Beide Füße des Vogels stehen auf demselben Draht und damit praktisch auf demselben Potential. Zwischen ihnen liegt fast keine Spannung, durch den Vogel fließt kaum Strom. Berührt er gleichzeitig einen zweiten Draht oder den Mast, sieht es anders aus.</p>
-            </details>
-            <details class="frage">
-              <summary>Kann das Potential an einem Ort null sein, obwohl dort ein elektrisches Feld herrscht?</summary>
-              <p>Ja. Das Feld hängt nur davon ab, wie sich das Potential von Ort zu Ort ändert, nicht von seinem Wert. Genau in der Mitte zwischen einer positiven und einer gleich großen negativen Ladung ist das Potential null, das Feld dort aber kräftig. Außerdem kannst du den Nullpunkt des Potentials ohnehin frei wählen.</p>
-            </details>
-            <details class="frage">
-              <summary>Warum stehen Feldlinien immer senkrecht auf den Linien gleichen Potentials?</summary>
-              <p>Wenn du eine Ladung längs einer Linie gleichen Potentials verschiebst, ändert sich ihre Energie nicht, das Feld leistet also keine Arbeit. Das geht nur, wenn die Kraft keinen Anteil in diese Richtung hat. Also steht das Feld senkrecht auf der Linie und zeigt dorthin, wo das Potential am schnellsten fällt.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Vogel sitzt auf einer Hochspannungsleitung mit über 100 000 Volt. Warum passiert ihm nichts?</p>
+              <div class="wahl">
+                <button>Seine Füße isolieren gut</button>
+                <button data-richtig>Beide Füße liegen auf demselben Potential</button>
+                <button>Er ist zu leicht für einen Stromschlag</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Gefährlich ist nicht ein hohes Potential, sondern eine Spannung, also ein Unterschied im Potential. Beide Füße des Vogels stehen auf demselben Draht und damit praktisch auf demselben Potential. Zwischen ihnen liegt fast keine Spannung, durch den Vogel fließt kaum Strom. Berührt er gleichzeitig einen zweiten Draht oder den Mast, sieht es anders aus.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Kann das Potential an einem Ort null sein, obwohl dort ein elektrisches Feld herrscht?</p>
+              <div class="wahl">
+                <button data-richtig>Ja</button>
+                <button>Nein</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Das Feld hängt nur davon ab, wie sich das Potential von Ort zu Ort ändert, nicht von seinem Wert. Genau in der Mitte zwischen einer positiven und einer gleich großen negativen Ladung ist das Potential null, das Feld dort aber kräftig. Außerdem kannst du den Nullpunkt des Potentials ohnehin frei wählen.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Warum stehen Feldlinien immer senkrecht auf den Linien gleichen Potentials?</p>
+              <div class="wahl">
+                <button>Weil Linien sich nie schneiden dürfen</button>
+                <button>Weil man sie so zeichnet</button>
+                <button data-richtig>Weil das Feld längs dieser Linien keine Arbeit leistet</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Wenn du eine Ladung längs einer Linie gleichen Potentials verschiebst, ändert sich ihre Energie nicht, das Feld leistet also keine Arbeit. Das geht nur, wenn die Kraft keinen Anteil in diese Richtung hat. Also steht das Feld senkrecht auf der Linie und zeigt dorthin, wo das Potential am schnellsten fällt.</p>
+            </div>
           </div>
         </section>
 
@@ -252,8 +301,7 @@
           <p>Das ist ein Zentralpotential, analog zum Gravitationspotential.
             Für mehrere Ladungen addieren sich die Potentiale (skalar, keine
             Vektoren!), und für eine Ladungsverteilung gilt</p>
-          $$ \varphi(\vec{R}) = \frac{1}{4\pi\varepsilon_0}\sum_i \frac{Q_i}{|\vec{R}-\vec{r}_i|}, \qquad
-             \varphi(\vec{R}) = \frac{1}{4\pi\varepsilon_0}\int \frac{\rho(\vec{r})}{|\vec{R}-\vec{r}|}\,\mathrm{d}^3 r $$
+          $$ \begin{gathered} \varphi(\vec{R}) = \frac{1}{4\pi\varepsilon_0}\sum_i \frac{Q_i}{|\vec{R}-\vec{r}_i|}, \\ \varphi(\vec{R}) = \frac{1}{4\pi\varepsilon_0}\int \frac{\rho(\vec{r})}{|\vec{R}-\vec{r}|}\,\mathrm{d}^3 r \end{gathered} $$
           <p>Das ist oft einfacher als die Feldrechnung, weil du Zahlen statt
             Vektoren addierst.</p>
 
@@ -279,15 +327,13 @@
           <h2>Beispiel Kugeln</h2>
           <p>Aus den Feldern der Hohlkugel und der Vollkugel (siehe
             <em>Das elektrische Feld und der Satz von Gauß</em>) folgt durch Integration von außen nach innen
-            mit $\varphi(\infty) = 0$, und mit Stetigkeit bei $r = R$ (das Potential
-            springt nie, auch wenn das Feld springt):</p>
-          $$ \text{Hohlkugel: } \varphi = \frac{Q}{4\pi\varepsilon_0}\begin{cases} 1/R & r \le R \\ 1/r & r \ge R \end{cases}
-             \qquad
-             \text{Vollkugel: } \varphi = \frac{Q}{4\pi\varepsilon_0}\begin{cases} \dfrac{3R^2 - r^2}{2R^3} & r \le R \\[2pt] 1/r & r \ge R \end{cases} $$
+            mit $\varphi(\infty) = 0$, und mit Stetigkeit bei $r = R$ (an einer
+            Flächenladung springt nur das Feld, nicht das Potential):</p>
+          $$ \begin{gathered} \text{Hohlkugel: } \varphi = \frac{Q}{4\pi\varepsilon_0}\begin{cases} 1/R & r \le R \\ 1/r & r \ge R \end{cases} \\ \text{Vollkugel: } \varphi = \frac{Q}{4\pi\varepsilon_0}\begin{cases} \dfrac{3R^2 - r^2}{2R^3} & r \le R \\[2pt] 1/r & r \ge R \end{cases} \end{gathered} $$
           <p>In der Hohlkugel ist $\varphi$ konstant, das Feld also null. Bei der Vollkugel
             ist das Zentrumspotential das $\tfrac32$-Fache des Randwertes. Für
-            $Q \gt 0$ zeigt das Feld überall nach außen; wegen
-            $\mathrm{d}\varphi/\mathrm{d}r = -E_r$ fällt $\varphi$ nach außen.</p>
+            $Q \gt 0$ zeigt das Feld, wo es nicht null ist, nach außen; wegen
+            $\mathrm{d}\varphi/\mathrm{d}r = -E_r$ fällt $\varphi$ dort nach außen.</p>
 
           <figure class="abbildung">
             <svg class="abb" viewBox="0 0 360 160" role="img" aria-label="Potential über dem Abstand: Hohlkugel konstant bis R, Vollkugel parabelförmig fallend bis R, außen beide wie eins durch r">
@@ -301,8 +347,8 @@
 <text x="197" y="76" class="klein kupfer">Hohlkugel</text>
 </svg>
             <figcaption>Abb. 3: Potential über dem Abstand vom Mittelpunkt in Einheiten
-              von $Q/(4\pi\varepsilon_0 R)$. Anders als das Feld hat das Potential keine
-              Sprünge. Die Vollkugel (blau) hat im Zentrum den Wert $3/2$.</figcaption>
+              von $Q/(4\pi\varepsilon_0 R)$. Anders als das Feld der Hohlkugel hat das Potential
+              keine Sprünge. Die Vollkugel (blau) hat im Zentrum den Wert $3/2$.</figcaption>
           </figure>
 
           <div class="merkkasten">
@@ -310,8 +356,8 @@
             <p>$\varphi(P_2) - \varphi(P_1) = -\int \vec{E}\cdot\mathrm{d}\vec{s}$, $\vec{E} = -\vec{\nabla}\varphi$.
               Punktladung: $\varphi = Q/(4\pi\varepsilon_0 r)$. Potentiale addieren sich
               skalar. Eine Ladung gewinnt beim Durchlaufen der Spannung $U$ die
-              Energie $qU$. Das Potential ist stetig, das Feld kann an Flächenladungen
-              springen. Wegunabhängigkeit gilt wegen $\vec{\nabla}\times\vec{E} = 0$.</p>
+              Energie $qU$. An Flächenladungen springt das Feld, das Potential
+              bleibt dort stetig. Wegunabhängigkeit gilt wegen $\vec{\nabla}\times\vec{E} = 0$.</p>
           </div>
         </section>
 
@@ -325,10 +371,10 @@
               Geschwindigkeit.</p>
 
             <p><strong>1. Energie.</strong>
-              $$ E_\text{kin} = eU = 1{,}602 \cdot 10^{-19}\,\mathrm{C} \cdot 500\,\mathrm{V} = 8{,}01 \cdot 10^{-17}\,\mathrm{J} = 500\,\mathrm{eV} $$</p>
+              $$ \begin{aligned} E_\text{kin} &= eU = 1{,}602 \cdot 10^{-19}\,\mathrm{C} \cdot 500\,\mathrm{V} \\ &= 8{,}01 \cdot 10^{-17}\,\mathrm{J} = 500\,\mathrm{eV} \end{aligned} $$</p>
 
             <p><strong>2. Geschwindigkeit.</strong>
-              $$ v = \sqrt{\frac{2eU}{m_e}} = \sqrt{\frac{2 \cdot 8{,}01 \cdot 10^{-17}\,\mathrm{J}}{9{,}109 \cdot 10^{-31}\,\mathrm{kg}}} = 1{,}33 \cdot 10^{7}\,\mathrm{m/s} $$
+              $$ \begin{aligned} v &= \sqrt{\frac{2eU}{m_e}} = \sqrt{\frac{2 \cdot 8{,}01 \cdot 10^{-17}\,\mathrm{J}}{9{,}109 \cdot 10^{-31}\,\mathrm{kg}}} \\ &= 1{,}33 \cdot 10^{7}\,\mathrm{m/s} \end{aligned} $$
               Einheitencheck: $\mathrm{J/kg = m^2/s^2}$ ✓</p>
 
             <p><strong>Ergebnis und Plausibilität:</strong> Das sind $4{,}4\,\%$ der
@@ -340,11 +386,11 @@
           <div class="beispiel">
             <h3>Beispiel 2: Potential zweier Ladungen auf einer Geraden</h3>
             <p><strong>Gegeben:</strong> $Q_1 = +2{,}0\,\mathrm{nC}$ bei $x = 0$ und
-              $Q_2 = -6{,}0\,\mathrm{nC}$ bei $x = 0{,}30\,\mathrm{m}$.<br>
+              $Q_2 = -6{,}0\,\mathrm{nC}$ bei $x = d = 0{,}30\,\mathrm{m}$.<br>
               <strong>Gesucht:</strong> $\varphi$ in der Mitte und alle Punkte auf der $x$-Achse mit $\varphi = 0$.</p>
 
             <p><strong>1. Mitte ($x = 0{,}15\,\mathrm{m}$).</strong> Skalare Summe:
-              $$ \varphi = 8{,}988 \cdot 10^{9}\,\mathrm{\tfrac{N\,m^2}{C^2}} \cdot \left(\frac{2{,}0 \cdot 10^{-9}\,\mathrm{C}}{0{,}15\,\mathrm{m}} + \frac{-6{,}0 \cdot 10^{-9}\,\mathrm{C}}{0{,}15\,\mathrm{m}}\right) = -240\,\mathrm{V} $$</p>
+              $$ \begin{aligned} \varphi &= 8{,}988 \cdot 10^{9}\,\mathrm{\tfrac{N\,m^2}{C^2}} \\ &\quad \cdot \left(\frac{2{,}0 \cdot 10^{-9}\,\mathrm{C}}{0{,}15\,\mathrm{m}} + \frac{-6{,}0 \cdot 10^{-9}\,\mathrm{C}}{0{,}15\,\mathrm{m}}\right) \\ &= -240\,\mathrm{V} \end{aligned} $$</p>
 
             <p><strong>2. Nullstellen.</strong> Zwischen den Ladungen muss
               $\frac{Q_1}{x} = \frac{|Q_2|}{d - x}$ gelten, also
@@ -372,7 +418,7 @@
               Rand und $6{,}0\,\mathrm{cm}$.</p>
 
             <p><strong>1. Rand.</strong>
-              $$ \varphi(R) = \frac{Q}{4\pi\varepsilon_0 R} = 8{,}988 \cdot 10^{9} \cdot \frac{8{,}0 \cdot 10^{-9}}{0{,}020}\,\mathrm{V} = 3595\,\mathrm{V} $$</p>
+              $$ \begin{aligned} \varphi(R) &= \frac{Q}{4\pi\varepsilon_0 R} = 8{,}988 \cdot 10^{9} \cdot \frac{8{,}0 \cdot 10^{-9}}{0{,}020}\,\mathrm{V} \\ &= 3595\,\mathrm{V} \end{aligned} $$</p>
 
             <p><strong>2. Zentrum.</strong> $\varphi(0) = \tfrac32\,\varphi(R) = 5393\,\mathrm{V}$.</p>
 
@@ -402,6 +448,10 @@
             </h3>
             <p>Ein Proton wird aus der Ruhe durch $1{,}0\,\mathrm{kV}$ beschleunigt.
               Welche Energie in $\mathrm{eV}$ gewinnt es, und wie schnell ist es?</p>
+            <div class="ergebnis-check">
+              <label>Energie <span class="eingabe"><input data-wert="1000" data-einheit="eV"> <span class="einheit">eV</span></span></label>
+              <label>Geschwindigkeit <span class="eingabe"><input data-wert="4.3762" data-einheit="· 10⁵ m/s"> <span class="einheit">· 10⁵ m/s</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Die Energie in Elektronvolt kannst du direkt ablesen: Ladung mal Spannung, mit der Elementarladung als Ladung. Für die Geschwindigkeit rechnest du in Joule um und setzt die Energie gleich der Bewegungsenergie; bei dieser Energie reicht die klassische Formel.</p>
@@ -422,6 +472,10 @@
             <p>Eine Punktladung $5{,}0\,\mathrm{nC}$ sitzt im Ursprung. (a) Wie groß ist das
               Potential bei $10\,\mathrm{cm}$? (b) Welche Arbeit musst du aufbringen, um eine
               Ladung von $2{,}0\,\mathrm{nC}$ aus dem Unendlichen dorthin zu bringen?</p>
+            <div class="ergebnis-check">
+              <label>(a) Potential <span class="eingabe"><input data-wert="449.4" data-einheit="V"> <span class="einheit">V</span></span></label>
+              <label>(b) Arbeit <span class="eingabe"><input data-wert="8.988" data-einheit="· 10⁻⁷ J"> <span class="einheit">· 10⁻⁷ J</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) nimmst du das Potential einer Punktladung mit dem Nullpunkt im Unendlichen. Für (b) ist die Arbeit die herangebrachte Ladung mal der Potentialdifferenz zwischen Unendlich und dem Zielpunkt. Überleg auch, welches Vorzeichen die Arbeit haben muss.</p>
@@ -443,6 +497,10 @@
               (a) Bestimme $\vec{E}$ allgemein. (b) Berechne $\varphi$ und $\vec{E}$ im Punkt
               $(0{,}10\,\mathrm{m};\,0{,}20\,\mathrm{m})$ nach Betrag. (c) Stimmt die
               Einheit?</p>
+            <div class="ergebnis-check">
+              <label>(b) Potential <span class="eingabe"><input data-wert="0.8" data-einheit="V"> <span class="einheit">V</span></span></label>
+              <label>(b) Feldstärke <span class="eingabe"><input data-wert="16.492" data-einheit="V/m"> <span class="einheit">V/m</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Das Feld ist der negative Gradient des Potentials: Leite nach $x$ und nach $y$ getrennt ab. Danach setzt du den Punkt ein und bildest den Betrag aus beiden Komponenten. Für (c) prüfst du die Einheit von $A$ mal den Längen, die nach dem Ableiten übrig bleiben.</p>
@@ -466,6 +524,11 @@
               (a) Wie groß ist das Potential auf der Oberfläche und im Inneren? (b) Wie
               groß ist es bei $8{,}0\,\mathrm{cm}$? (c) Welche Energie gewinnt ein Proton, das von der Oberfläche
               bis $8{,}0\,\mathrm{cm}$ fliegt?</p>
+            <div class="ergebnis-check">
+              <label>(a) Potential außen und innen <span class="eingabe"><input data-wert="-2157.1" data-einheit="V"> <span class="einheit">V</span></span></label>
+              <label>(b) Potential bei 8 cm <span class="eingabe"><input data-wert="-1348.2" data-einheit="V"> <span class="einheit">V</span></span></label>
+              <label>(c) Energie <span class="eingabe"><input data-wert="-808.92" data-einheit="eV"> <span class="einheit">eV</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Außerhalb wirkt die geladene Kugel wie eine Punktladung im Mittelpunkt. Im Inneren ist das Feld null; was bedeutet das dafür, wie sich das Potential dort ändert? Für (c) ist der Energiegewinn die Ladung des Protons mal der Potentialdifferenz zwischen Start und Ziel, achte dabei auf das Vorzeichen.</p>
@@ -493,6 +556,12 @@
               $Q = 10\,\mathrm{nC}$ gleichmäßig verteilt. (a) Berechne das Potential auf der
               Achse im Abstand $z$ vom Mittelpunkt. (b) Leite daraus $E_z$ ab. (c) Zahlenwerte für
               $z = 5{,}0\,\mathrm{cm}$ und im Mittelpunkt.</p>
+            <div class="ergebnis-check">
+              <label>(c) $\varphi$ bei 5 cm <span class="eingabe"><input data-wert="1271.1" data-einheit="V"> <span class="einheit">V</span></span></label>
+              <label>(c) $E_z$ bei 5 cm <span class="eingabe"><input data-wert="1.2711" data-einheit="· 10⁴ V/m"> <span class="einheit">· 10⁴ V/m</span></span></label>
+              <label>(c) $\varphi$ in der Mitte <span class="eingabe"><input data-wert="1797.6" data-einheit="V"> <span class="einheit">V</span></span></label>
+              <label>(c) $E_z$ in der Mitte <span class="eingabe"><input data-wert="0" data-einheit="V/m"> <span class="einheit">V/m</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Alle Ladungselemente des Rings haben denselben Abstand zum Punkt auf der Achse, und das Potential ist eine Summe von Zahlen ohne Richtung. Damit wird das Integral sehr einfach. Für (b) leitest du nach $z$ ab, mit Minuszeichen.</p>
@@ -513,7 +582,7 @@
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"q": "jede der drei gleichen Ladungen"}'>
             <h3>Aufgabe 6
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -521,6 +590,9 @@
               nacheinander in die Ecken eines gleichseitigen Dreiecks mit Seitenlänge $s = 0{,}30\,\mathrm{m}$
               gebracht. Welche Arbeit ist insgesamt nötig? Wie kommt sie zustande, wenn du sie
               Ladung für Ladung berechnest?</p>
+            <div class="ergebnis-check">
+              <label>Arbeit <span class="eingabe"><input data-wert="0.35952" data-einheit="J"> <span class="einheit">J</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Bringe die Ladungen einzeln heran: Die erste kostet nichts, jede weitere bewegt sich im Potential der schon vorhandenen. Addiere die Arbeiten. Zur Kontrolle kannst du zählen, wie viele Ladungspaare es gibt.</p>
@@ -532,7 +604,7 @@
                 $W_2 = q\,\frac{q}{4\pi\varepsilon_0 s}$. Die dritte sieht das Potential
                 beider anderen: $W_3 = q \cdot 2 \cdot \frac{q}{4\pi\varepsilon_0 s}$.
                 Insgesamt
-                $$ W = 3\,\frac{q^2}{4\pi\varepsilon_0 s} = 3 \cdot 8{,}988 \cdot 10^{9} \cdot \frac{(2{,}0 \cdot 10^{-6})^2}{0{,}30}\,\mathrm{J} = 0{,}36\,\mathrm{J} $$
+                $$ \begin{aligned} W &= 3\,\frac{q^2}{4\pi\varepsilon_0 s} = 3 \cdot 8{,}988 \cdot 10^{9} \cdot \frac{(2{,}0 \cdot 10^{-6})^2}{0{,}30}\,\mathrm{J} \\ &= 0{,}36\,\mathrm{J} \end{aligned} $$
                 Das ist die Summe über alle Paare, jedes Paar einmal. Die Arbeit hängt
                 nicht von der Reihenfolge ab, weil das Feld konservativ ist. Sie ist
                 zugleich die gespeicherte elektrische Energie der Anordnung.</p>

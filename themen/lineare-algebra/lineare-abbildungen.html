@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Lineare Abbildungen und Matrizen">
+  <meta property="og:description" content="Lineare Abbildungen und ihre Matrizen: Linearität, Festlegung durch Basisbilder, Kern, Bild und Dimensionsformel, Matrixprodukt als Hintereinanderausführung, Rang, Invertierbarkeit, Basiswechsel und Dualraum, mit Trägheitstensor, Polarisationsfiltern, Pauli-Matrizen und reziprokem Gitter.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lineare Abbildungen und Matrizen</title>
   <meta name="description" content="Lineare Abbildungen und ihre Matrizen: Linearität, Festlegung durch Basisbilder, Kern, Bild und Dimensionsformel, Matrixprodukt als Hintereinanderausführung, Rang, Invertierbarkeit, Basiswechsel und Dualraum, mit Trägheitstensor, Polarisationsfiltern, Pauli-Matrizen und reziprokem Gitter.">
@@ -45,7 +52,7 @@
     "A_D,X,X": "Matrix der Ableitung bezüglich (cos ωt, sin ωt)",
     "X": "Basis von V",
     "Y": "Basis von W",
-    "Z": "Basis von U bzw. des dritten Raums",
+    "Z": "Basis des Zielraums W (Kompositionssatz)",
     "E_2": "2×2-Einheitsmatrix",
     "E_n": "n×n-Einheitsmatrix",
     "E_r": "r×r-Einheitsmatrix",
@@ -132,7 +139,13 @@
     "ψ_2": "Wellenfunktion",
     "ω": "Winkelgeschwindigkeit bzw. Kreisfrequenz",
     "ω_0": "Eigenkreisfrequenz",
-    "ω_k": "Komponente der Winkelgeschwindigkeit entlang einer Hauptachse"
+    "ω_k": "Komponente der Winkelgeschwindigkeit entlang einer Hauptachse",
+    "f′": "Ableitung von f (Funktion)", "X′": "zweite Basis von V",
+    "v′_1": "erster Vektor der zweiten Basis X′", "v′_2": "zweiter Vektor der zweiten Basis X′",
+    "v′_n": "n-ter Vektor der zweiten Basis X′", "Y′": "zweite Basis von W",
+    "p′": "Ableitung von p (Funktion aus V)",
+    "◌̂": "als Operator",
+    "◌̄": "komplex konjugiert"
   }
   </script>
 </head>
@@ -140,6 +153,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><ellipse class="a sa" cx="54" cy="66" rx="38" ry="50"/><ellipse class="b sb" cx="186" cy="66" rx="38" ry="50"/><ellipse class="b d" cx="186" cy="72" rx="22" ry="30"/><circle class="l sl" cx="54" cy="90" r="13"/><circle class="fb" cx="186" cy="72" r="4"/><path class="l" d="M62 86L178 74M172.4 78.2L178 74L171.7 71"/><path class="t" d="M66 42L176 54M169.6 56.9L176 54L170.4 49.8"/><circle class="fa" cx="60" cy="41" r="3.5"/><text class="ft" x="120" y="34" font-size="20">f</text></svg>
         <h1>Lineare Abbildungen und Matrizen</h1>
         <p class="untertitel">Warum der Drehimpuls eines schiefen Rads nicht
           in Richtung der Drehachse zeigt, und wie eine Tabelle aus wenigen
@@ -150,9 +164,27 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Ein Foto mit zehn Millionen Bildpunkten
+              soll gedreht, gestreckt und schräg gezogen werden. Wie viele
+              Zahlen muss man dem Computer dafür insgesamt nennen?</p>
+            <div class="wahl">
+              <button data-richtig>Vier</button>
+              <button>Etwa tausend</button>
+              <button>Zwei für jeden Bildpunkt</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Vier
+              Zahlen genügen, egal wie groß das Foto ist. Sie sagen nur,
+              wohin ein Schritt nach rechts und ein Schritt nach oben
+              wandern. Der Rest des Bildes hat dann keine Wahl mehr.</p>
+          </div>
+
           <p>Montiere ein Rad leicht schief auf seine Achse und lass es
             rotieren. Die Lager rütteln, denn der Drehimpuls zeigt nicht mehr
-            in Richtung der Achse, sondern ein Stück daneben. Die Regel, die aus
+            in Richtung der Achse, sondern ein Stück daneben.</p>
+
+          <p>Die Regel, die aus
             der Winkelgeschwindigkeit $\vec\omega$ den Drehimpuls $\vec L$
             macht, ist also keine bloße Multiplikation mit einer Zahl. Sie hat
             aber zwei einfache Eigenschaften: Doppelt so schnell gibt doppelten
@@ -161,7 +193,7 @@
             Abbildung</strong>, und sie lässt sich vollständig durch eine
             Tabelle aus neun Zahlen beschreiben, eine <strong>Matrix</strong>.</p>
 
-          <h2 id="linear">Was linear heißt</h2>
+          <h2 id="linear">Was heißt linear?</h2>
 
           <p>Eine Abbildung zwischen zwei Vektorräumen
             (<a href="vektorraeume.html">Vektorräume</a>) ist linear, wenn sie
@@ -186,7 +218,7 @@
             schickt die Null auf die Null. Auch das Quadrieren ist nicht
             linear: Doppelte Feldstärke gibt vierfache Intensität.</p>
 
-          <h2 id="matrix">Drei Bilder genügen</h2>
+          <h2 id="matrix">Warum genügen so wenige Zahlen?</h2>
 
           <p>Weil jeder Vektor eine Mischung von Basisvektoren ist, muss eine
             lineare Abbildung nur wissen, wohin die Basisvektoren gehen. Alles
@@ -222,12 +254,14 @@
             Rad ohne Rütteln. Eine gute Basis zu finden, in der die Matrix
             einfach wird, ist eine der häufigsten Aufgaben der Physik.</p>
 
-          <h2 id="kern-bild">Was verloren geht und was übrig bleibt</h2>
+          <h2 id="kern-bild">Was geht verloren, und was bleibt übrig?</h2>
 
           <p>Der Schatten eines Stabs ist eine lineare Abbildung vom Raum auf
             den Boden. Alles, was genau in Richtung der Sonnenstrahlen liegt,
             hat als Schatten nur einen Punkt. Diese Vektoren, die auf die Null
-            fallen, bilden den <strong>Kern</strong> der Abbildung. Was
+            fallen, bilden den <strong>Kern</strong> der Abbildung.</p>
+
+          <p>Was
             herauskommt, also der Boden, heißt <strong>Bild</strong>. Zwei Punkte
             werfen genau dann denselben Schatten, wenn sie sich um einen Vektor
             aus dem Kern unterscheiden (Abb. 1). Wer den Schatten kennt, weiß
@@ -283,14 +317,16 @@
             </div>
           </div>
 
-          <h2 id="hintereinander">Hintereinander ausführen</h2>
+          <h2 id="hintereinander">Was passiert bei zwei Abbildungen nacheinander?</h2>
 
           <p>Schickst du Licht durch zwei Polarisationsfilter, wirkt erst der
             eine und dann der andere. Jede der beiden Wirkungen ist linear, und
             die Hintereinanderausführung ist es auch. Ihre Matrix ist das
             Produkt der beiden Matrizen, und zwar in der Reihenfolge, in der man
             Abbildungen hintereinander schreibt: Die zuerst wirkende steht
-            rechts. Anders als bei Zahlen kommt es dabei auf die Reihenfolge an.
+            rechts.</p>
+
+          <p>Anders als bei Zahlen kommt es dabei auf die Reihenfolge an.
             Kippst du ein Buch erst um die Längsachse und dann um die Hochachse,
             liegt es am Ende anders, als wenn du es umgekehrt machst.</p>
 
@@ -341,19 +377,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Du verschiebst jeden Punkt der Ebene um denselben festen Pfeil, zum Beispiel 2 cm nach rechts. Ist das eine lineare Abbildung?</summary>
-              <p>Nein. Jede lineare Abbildung schickt die Null auf die Null, die Verschiebung schiebt aber auch den Nullpunkt weg. Außerdem werden Summen nicht in Summen übersetzt: Verschiebst du zwei Pfeile und addierst sie, ist die Summe um den doppelten Pfeil verschoben.</p>
-            </details>
-            <details class="frage">
-              <summary>Ein Gerät bildet jeden Punkt des Raums linear auf einen Punkt einer Ebene ab. Kann man aus dem Bildpunkt immer zurückrechnen, woher er kam?</summary>
-              <p>Nein. Das Bild hat höchstens zwei Dimensionen, der Raum hat drei. Nach der Dimensionsformel steckt also mindestens eine Richtung im Kern, sie wird auf die Null verschluckt. Zwei Punkte, die sich um einen Vektor aus dem Kern unterscheiden, haben dasselbe Bild, wie beim Schatten eines Stabs.</p>
-            </details>
-            <details class="frage">
-              <summary>Ein Lichtstrahl geht erst durch einen Polarisationsfilter und dann durch einen zweiten, anders gedrehten. Darfst du die beiden zugehörigen Matrizen in beliebiger Reihenfolge multiplizieren?</summary>
-              <p>Nein. Die Matrix der Kette ist das Produkt der beiden Matrizen, und die zuerst wirkende steht rechts. Matrizen vertauschen im Allgemeinen nicht, vertauschst du die Faktoren, beschreibst du meist eine andere Anordnung. Das ist wie beim Kippen eines Buchs: Erst um die Längsachse, dann um die Hochachse gibt eine andere Lage als umgekehrt.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Du verschiebst jeden Punkt der Ebene um denselben festen Pfeil, zum Beispiel 2 cm nach rechts. Ist das eine lineare Abbildung?</p>
+              <div class="wahl">
+                <button>Ja, gerade Linien bleiben gerade</button>
+                <button>Ja, alle Punkte tun ja dasselbe</button>
+                <button data-richtig>Nein, der Nullpunkt wandert mit</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Jede lineare Abbildung schickt die Null auf die Null, die Verschiebung schiebt aber auch den Nullpunkt weg. Außerdem werden Summen nicht in Summen übersetzt: Verschiebst du zwei Pfeile und addierst sie, ist die Summe um den doppelten Pfeil verschoben.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Gerät bildet jeden Punkt des Raums linear auf einen Punkt einer Ebene ab. Kann man aus dem Bildpunkt immer zurückrechnen, woher er kam?</p>
+              <div class="wahl">
+                <button data-richtig>Nein, mindestens eine Richtung geht verloren</button>
+                <button>Ja, mit der inversen Matrix</button>
+                <button>Ja, wenn der Punkt nicht im Ursprung liegt</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Das Bild hat höchstens zwei Dimensionen, der Raum hat drei. Nach der Dimensionsformel steckt also mindestens eine Richtung im Kern, sie wird auf die Null verschluckt. Zwei Punkte, die sich um einen Vektor aus dem Kern unterscheiden, haben dasselbe Bild, wie beim Schatten eines Stabs.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein Lichtstrahl geht erst durch einen Polarisationsfilter und dann durch einen zweiten, anders gedrehten. Darfst du die beiden zugehörigen Matrizen in beliebiger Reihenfolge multiplizieren?</p>
+              <div class="wahl">
+                <button>Ja, das Licht geht ja durch beide</button>
+                <button data-richtig>Nein, die Reihenfolge zählt</button>
+                <button>Ja, solange beide Filter gleich groß sind</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die Matrix der Kette ist das Produkt der beiden Matrizen, und die zuerst wirkende steht rechts. Matrizen vertauschen im Allgemeinen nicht, vertauschst du die Faktoren, beschreibst du meist eine andere Anordnung. Das ist wie beim Kippen eines Buchs: Erst um die Längsachse, dann um die Hochachse gibt eine andere Lage als umgekehrt.</p>
+            </div>
           </div>
         </section>
 
@@ -384,14 +435,14 @@
 
           <p>Beispiele: Die Drehung der Ebene um den Winkel $\alpha$,</p>
           $$ \begin{pmatrix} x \\ y \end{pmatrix} \mapsto \begin{pmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} , $$
-          <p>allgemeiner jede Matrix $A \in K^{m \times n}$ als Abbildung
+          <p data-symbole='{"f": "Funktion (wird abgeleitet bzw. bei 0 ausgewertet)"}'>allgemeiner jede Matrix $A \in K^{m \times n}$ als Abbildung
             $K^n \to K^m$, $x \mapsto Ax$. Ebenso das Ableiten
             $D: f \mapsto f'$ auf dem Raum der beliebig oft differenzierbaren
             Funktionen und das Auswerten $f \mapsto f(0)$. Keine linearen
             Abbildungen sind $x \mapsto x + a$ mit $a \ne 0$ und
             $(x, y) \mapsto xy$.</p>
 
-          <p>Aus der Definition folgt direkt: $f(0) = f(0 \cdot 0) = 0 \cdot f(0) = 0$,
+          <p data-symbole='{"v_i": "Vektor", "v_1": "Vektor", "v_2": "Vektor"}'>Aus der Definition folgt direkt: $f(0) = f(0 \cdot 0) = 0 \cdot f(0) = 0$,
             und $f$ nimmt Linearkombinationen mit,
             $f\bigl(\sum_i \lambda_i v_i\bigr) = \sum_i \lambda_i f(v_i)$. Daher
             ist das Bild einer linear abhängigen Familie wieder abhängig: Aus
@@ -410,7 +461,7 @@
             Hintereinanderausführung als Multiplikation und $\mathrm{id}_V$ als
             Eins.</p>
 
-          <div class="alltag">
+          <div class="alltag" data-symbole='{"α": "Koeffizient"}'>
             <span class="titel">In der Physik: lineare Operatoren</span>
             <p>Die Schrödingergleichung
               $\mathrm i\hbar\,\partial_t\psi = \hat H\psi$ ist linear, weil der
@@ -425,14 +476,14 @@
 
           <h2 id="basisbilder">Festlegung durch die Bilder einer Basis</h2>
 
-          <div class="merkkasten">
+          <div class="merkkasten" data-symbole='{"w_i": "vorgegebener Bildvektor (beliebig)"}'>
             <span class="titel">Satz (Basisbilder)</span>
             <p>Sei $(v_1, \dots, v_n)$ eine Basis von $V$ und
               $w_1, \dots, w_n \in W$ beliebig. Dann gibt es genau eine lineare
               Abbildung $f: V \to W$ mit $f(v_i) = w_i$ für alle $i$.</p>
           </div>
 
-          <p><strong>Beweis.</strong> Eindeutigkeit: Jedes $v \in V$ ist
+          <p data-symbole='{"w_i": "vorgegebener Bildvektor (beliebig)"}'><strong>Beweis.</strong> Eindeutigkeit: Jedes $v \in V$ ist
             $v = \sum a_i v_i$, und jede lineare Abbildung mit $f(v_i) = w_i$
             muss $f(v) = \sum a_i w_i$ liefern. Existenz: Weil die Koordinaten
             $a_i$ eindeutig sind, ist $f(v) := \sum a_i w_i$ wohldefiniert, und
@@ -496,7 +547,7 @@
               Es bleibt zu zeigen, dass $f(v_1), \dots, f(v_r)$ eine Basis von
               $\operatorname{Im} f$ ist.</li>
             <li>Sie erzeugen das Bild: Für $v = \sum a_i u_i + \sum b_j v_j$ ist
-              $$ f(v) = \sum a_i \underbrace{f(u_i)}_{=\,0} + \sum b_j f(v_j) = \sum b_j f(v_j) . $$</li>
+              $$ \begin{aligned} f(v) &= \sum a_i \underbrace{f(u_i)}_{=\,0} + \sum b_j f(v_j) \\ &= \sum b_j f(v_j) . \end{aligned} $$</li>
             <li>Sie sind unabhängig: Aus $\sum b_j f(v_j) = 0$ folgt
               $f\bigl(\sum b_j v_j\bigr) = 0$, also liegt $\sum b_j v_j$ im Kern
               und ist eine Kombination der $u_i$:
@@ -520,12 +571,12 @@
             Isomorphismus $V \to K^n$, $v = \sum a_i v_i \mapsto v_X = (a_1, \dots, a_n)^\mathsf T$,
             den <strong>Koordinatenvektor</strong> von $v$ bezüglich $X$.</p>
 
-          <div class="merkkasten">
+          <div class="merkkasten" data-symbole='{"w_1": "Basisvektor von W"}'>
             <span class="titel">Definition (darstellende Matrix)</span>
             <p>Seien $X = (v_1, \dots, v_n)$ eine Basis von $V$ und
               $Y = (w_1, \dots, w_m)$ eine Basis von $W$. Die Matrix von
               $f: V \to W$ bezüglich $X$ und $Y$ ist die $m \times n$-Matrix</p>
-            $$ A_{f,X,Y} = \bigl( f(v_1)_Y \;\; f(v_2)_Y \;\; \cdots \;\; f(v_n)_Y \bigr), \qquad \text{d. h.}\quad f(v_j) = \sum_{i=1}^m a_{ij}\,w_i . $$
+            $$ \begin{gathered} A_{f,X,Y} = \bigl( f(v_1)_Y \;\; f(v_2)_Y \;\; \cdots \;\; f(v_n)_Y \bigr), \\ \text{d. h.} \quad f(v_j) = \sum_{i=1}^m a_{ij}\,w_i . \end{gathered} $$
             <p>Die $j$-te Spalte enthält die Koordinaten des Bildes des
               $j$-ten Basisvektors. Dann gilt für alle $v \in V$:</p>
             $$ f(v)_Y = A_{f,X,Y}\; v_X . $$
@@ -589,7 +640,7 @@
             $c_{ik} = \sum_{j=1}^{l} a_{ij}\,b_{jk}$. Die Spaltenzahl von $A$
             muss gleich der Zeilenzahl von $B$ sein.</p>
 
-          <div class="merkkasten">
+          <div class="merkkasten" data-symbole='{"X": "Basis von U", "Y": "Basis von V", "Z": "Basis von W", "U": "Vektorraum (Ausgangsraum von f)", "V": "Vektorraum (Zielraum von f, Ausgangsraum von g)"}'>
             <span class="titel">Satz (Komposition)</span>
             <p>Seien $f: U \to V$ und $g: V \to W$ linear, mit Basen $X$, $Y$, $Z$
               von $U$, $V$, $W$. Dann gilt</p>
@@ -711,13 +762,13 @@
             <strong>ähnlich</strong>; sie beschreiben dieselbe Abbildung in
             verschiedenen Basen.</p>
 
-          <p>Ein Beispiel ist die Spiegelung an der Geraden $g$ durch den
+          <p data-symbole='{"g": "Gerade, an der gespiegelt wird"}'>Ein Beispiel ist die Spiegelung an der Geraden $g$ durch den
             Ursprung mit Richtung $(3, 1)$ (Abb. 3). In der angepassten Basis
             $v'_1 = (3, 1)$ (auf $g$) und $v'_2 = (-1, 3)$ (senkrecht dazu) ist
             die Matrix einfach $\mathrm{diag}(1, -1)$. Mit</p>
           $$ T = \begin{pmatrix} 3 & -1 \\ 1 & 3 \end{pmatrix}, \qquad T^{-1} = \frac{1}{10}\begin{pmatrix} 3 & 1 \\ -1 & 3 \end{pmatrix} $$
           <p>wird die Matrix in der Standardbasis</p>
-          $$ A = T \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} T^{-1} = \frac{1}{10}\begin{pmatrix} 8 & 6 \\ 6 & -8 \end{pmatrix} = \begin{pmatrix} 0{,}8 & 0{,}6 \\ 0{,}6 & -0{,}8 \end{pmatrix} . $$
+          $$ \begin{aligned} A &= T \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} T^{-1} = \frac{1}{10}\begin{pmatrix} 8 & 6 \\ 6 & -8 \end{pmatrix} \\ &= \begin{pmatrix} 0{,}8 & 0{,}6 \\ 0{,}6 & -0{,}8 \end{pmatrix} . \end{aligned} $$
           <p>Probe: $A\,(3, 1)^\mathsf T = (3, 1)^\mathsf T$ und
             $A\,(1, 2)^\mathsf T = (2, -1)^\mathsf T$, das Spiegelbild in Abb. 3.</p>
 
@@ -758,7 +809,7 @@
 <circle class="punkt" cx="272.0" cy="156.0" r="2.5"/>
 <circle class="punkt" cx="200" cy="180" r="3"/>
 </svg>
-<figcaption>Abb. 3: Spiegelung an der Geraden $g$. In der Basis aus
+<figcaption data-symbole='{"g": "Gerade, an der gespiegelt wird"}'>Abb. 3: Spiegelung an der Geraden $g$. In der Basis aus
               $v'_1$ (blau, auf $g$) und $v'_2$ (rot, senkrecht) bleibt der erste
               Basisvektor fest und der zweite kehrt sich um. Der Vektor
               $v = (1, 2)$ geht auf $f(v) = (2, -1)$; die gestrichelte
@@ -775,23 +826,23 @@
               $L_k = I_k\,\omega_k$
               (<a href="../mechanik/kreisel.html#vertiefung">Kreisel</a>). Dass
               eine solche Basis für symmetrische Matrizen immer existiert, ist
-              der Spektralsatz der Linearen Algebra 2. Beispiel 1 rechnet einen
+              der <a href="spektralsatz.html#spektralsatz">Spektralsatz</a>. Beispiel 1 rechnet einen
               Fall durch.</p>
           </div>
 
-          <p>Für $f: V \to W$ mit beliebigen Basen gibt es sogar immer eine
-            Wahl, bei der die Matrix nur Einsen und Nullen enthält: Ist
+          <p>Sind $V$ und $W$ endlichdimensional, kann man die Basen für
+            $f: V \to W$ immer so wählen, dass die Matrix nur Einsen und Nullen enthält: Ist
             $\operatorname{rk} f = r$, so gibt es Basen $X$, $Y$ mit</p>
           $$ A_{f,X,Y} = \begin{pmatrix} E_r & 0 \\ 0 & 0 \end{pmatrix} . $$
           <p>Man wählt eine Basis des Bildes, ergänzt sie zu einer von $W$,
             nimmt Urbilder der Bildbasis und ergänzt durch eine Basis des Kerns.
-            Bei Abbildungen in sich selbst ($Y = X$ erzwungen) ist das nicht
+            Bei Abbildungen in sich selbst ($Y = X$ erzwungen) ist das im Allgemeinen nicht
             möglich, dort beginnt die Theorie der
             <a href="eigenwerte.html">Eigenwerte</a>.</p>
 
           <h2 id="dualraum">Dualraum</h2>
 
-          <div class="merkkasten">
+          <div class="merkkasten" data-symbole='{"V": "Vektorraum; mit Stern: sein Dualraum", "v_1": "Basisvektor von V; mit Stern: Linearform aus der dualen Basis", "v_n": "Basisvektor von V; mit Stern: Linearform aus der dualen Basis", "v_i": "Basisvektor von V; mit Stern: Linearform aus der dualen Basis"}'>
             <span class="titel">Definition (Dualraum, duale Basis)</span>
             <p>Der <strong>Dualraum</strong> von $V$ ist
               $V^* = \mathrm{Hom}_K(V, K)$, seine Elemente heißen
@@ -804,15 +855,16 @@
               $v_i^*\bigl(\sum_j a_j v_j\bigr) = a_i$.</p>
           </div>
 
-          <p>Zu linearem $f: U \to V$ gehört die <strong>duale
+          <p data-symbole='{"V": "Vektorraum (Zielraum von f); mit Stern: sein Dualraum", "U": "Vektorraum (Ausgangsraum von f); mit Stern: sein Dualraum"}'>Zu linearem $f: U \to V$ gehört die <strong>duale
             Abbildung</strong> $f^*: V^* \to U^*$, $\varphi \mapsto \varphi\circ f$.
             Sie läuft in die Gegenrichtung, und es gilt
             $(g\circ f)^* = f^* \circ g^*$. Bezüglich der dualen Basen ist ihre
             Matrix die Transponierte von $A_{f,X,Y}$. Daraus folgt der Satz
             Zeilenrang gleich Spaltenrang, denn $f$ und $f^*$ haben gleichen
-            Rang.</p>
+            Rang: Jede Linearform auf $\operatorname{Im} f$ lässt sich auf $V$ fortsetzen, und $f^*\varphi$ hängt nur davon
+            ab, was $\varphi$ auf $\operatorname{Im} f$ tut. Also ist $\operatorname{Im} f^*$ so groß wie der Dualraum von $\operatorname{Im} f$.</p>
 
-          <div class="alltag">
+          <div class="alltag" data-symbole='{"a_i": "Gittervektor", "b_j": "reziproker Gittervektor"}'>
             <span class="titel">In der Physik: Bras und reziprokes Gitter</span>
             <p>In der Dirac-Schreibweise ist ein Bra $\langle\varphi|$ die
               Linearform $|\psi\rangle \mapsto \langle\varphi|\psi\rangle$, also
@@ -828,7 +880,7 @@
 
         <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
 
-          <div class="beispiel" data-symbole='{"m": "Masse einer Kugel", "r": "Abstand jeder Kugel von der Drehachse durch den Schwerpunkt", "I": "Trägheitstensor", "n": "Einheitsvektor entlang der Stange", "ω": "Winkelgeschwindigkeit", "L": "Drehimpuls", "T": "Basiswechselmatrix", "E_3": "Einheitsmatrix", "E_rot": "Rotationsenergie", "v": "Vektor"}'>
+          <div class="beispiel" data-symbole='{"m": "Masse einer Kugel", "r": "Abstand jeder Kugel vom Mittelpunkt; mit Pfeil: Ortsvektor", "n_⊥": "Einheitsvektor senkrecht zur Stange in der xy-Ebene", "x": "Koordinate", "I": "Trägheitstensor", "n": "Einheitsvektor entlang der Stange", "ω": "Winkelgeschwindigkeit", "L": "Drehimpuls", "T": "Basiswechselmatrix", "E_3": "Einheitsmatrix", "E_rot": "Rotationsenergie", "v": "Vektor", "β": "Winkel zwischen Drehimpuls und x-Achse"}'>
             <h3>Beispiel 1: Die schief gelagerte Hantel</h3>
             <p>Zwei kleine Kugeln der Masse $m = 0{,}20\,\mathrm{kg}$ sitzen an
               den Enden einer masselosen Stange, je $r = 0{,}20\,\mathrm{m}$ vom
@@ -844,13 +896,13 @@
               <li>Trägheitstensor eines Massenpunkts am Ort $\vec r$:
                 $m\,(|\vec r|^2 E_3 - \vec r\,\vec r^{\mathsf T})$. Beide Kugeln
                 sitzen bei $\pm r\vec n$ und tragen gleich bei:
-                $$ I = 2mr^2\,(E_3 - \vec n\,\vec n^{\mathsf T}), \qquad 2mr^2 = 2 \cdot 0{,}20\,\mathrm{kg} \cdot (0{,}20\,\mathrm m)^2 = 0{,}016\,\mathrm{kg\,m^2} . $$</li>
+                $$ \begin{gathered} I = 2mr^2\,(E_3 - \vec n\,\vec n^{\mathsf T}), \\ \begin{aligned} 2mr^2 &= 2 \cdot 0{,}20\,\mathrm{kg} \cdot (0{,}20\,\mathrm m)^2 \\ &= 0{,}016\,\mathrm{kg\,m^2} . \end{aligned} \end{gathered} $$</li>
               <li>Mit $\cos^2 30° = 0{,}75$, $\sin^2 30° = 0{,}25$ und
                 $\cos 30°\sin 30° = 0{,}433$:
-                $$ I = 0{,}016\,\mathrm{kg\,m^2}\begin{pmatrix} 0{,}25 & -0{,}433 & 0 \\ -0{,}433 & 0{,}75 & 0 \\ 0 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 4{,}0 & -6{,}93 & 0 \\ -6{,}93 & 12{,}0 & 0 \\ 0 & 0 & 16{,}0 \end{pmatrix} 10^{-3}\,\mathrm{kg\,m^2} . $$</li>
+                $$ \begin{aligned} I &= 0{,}016\,\mathrm{kg\,m^2}\begin{pmatrix} 0{,}25 & -0{,}433 & 0 \\ -0{,}433 & 0{,}75 & 0 \\ 0 & 0 & 1 \end{pmatrix} \\ &= \begin{pmatrix} 4{,}0 & -6{,}93 & 0 \\ -6{,}93 & 12{,}0 & 0 \\ 0 & 0 & 16{,}0 \end{pmatrix} 10^{-3}\,\mathrm{kg\,m^2} . \end{aligned} $$</li>
               <li>Drehimpuls als Matrix mal Spalte, das ist die erste Spalte mal
                 $10\,\mathrm{s^{-1}}$:
-                $$ \vec L = I\vec\omega = (0{,}040;\; -0{,}0693;\; 0)\,\mathrm{kg\,m^2/s}, \qquad |\vec L| = 0{,}080\,\mathrm{kg\,m^2/s} . $$</li>
+                $$ \begin{gathered} \vec L = I\vec\omega = (0{,}040;\; -0{,}0693;\; 0)\,\mathrm{kg\,m^2/s}, \\ |\vec L| = 0{,}080\,\mathrm{kg\,m^2/s} . \end{gathered} $$</li>
               <li>Winkel zur $x$-Achse: $\tan\beta = 0{,}0693/0{,}040 = 1{,}73$,
                 also $\beta = 60°$ unter der $x$-Achse. Wegen
                 $\vec L \cdot \vec n = 0{,}040 \cdot 0{,}866 - 0{,}0693 \cdot 0{,}5 = 0$
@@ -899,7 +951,7 @@
               dazu Kern und Rang der Filtermatrizen.</p>
             <ol>
               <li>Erst $P_D$, dann $P_H$: Die zuerst wirkende Matrix steht rechts,
-                $$ P_H P_D = \frac12\begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}, \qquad E = P_H P_D\,V = \frac12\begin{pmatrix} 1 \\ 0 \end{pmatrix} . $$</li>
+                $$ \begin{gathered} P_H P_D = \frac12\begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}, \\ E = P_H P_D\,V = \frac12\begin{pmatrix} 1 \\ 0 \end{pmatrix} . \end{gathered} $$</li>
               <li>Intensität ist proportional zum Betragsquadrat der Amplitude:
                 $I = |E|^2\,I_0 = \frac14 \cdot 8{,}0\,\mathrm{W/m^2} = 2{,}0\,\mathrm{W/m^2}$.</li>
               <li>Erst $P_H$, dann $P_D$:
@@ -922,7 +974,7 @@
               wieder einen Vektor mit waagerechtem Anteil.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"t": "Variable", "D": "Ableitungsoperator", "X": "Basis (eᵗ, t eᵗ, t² eᵗ)", "A": "Matrix der Ableitung bezüglich X", "a": "Koordinate zu eᵗ", "b": "Koordinate zu t eᵗ", "c": "Koordinate zu t² eᵗ", "V": "Raum der Funktionen (a + bt + ct²) eᵗ", "p": "Funktion aus V", "e": "Eulersche Zahl"}'>
+          <div class="beispiel" data-symbole='{"t": "Variable", "D": "Ableitungsoperator", "X": "Basis (eᵗ, t eᵗ, t² eᵗ)", "A": "Matrix der Ableitung bezüglich X", "a": "Koordinate zu eᵗ", "b": "Koordinate zu t eᵗ", "c": "Koordinate zu t² eᵗ", "V": "Raum der Funktionen (a + bt + ct²) eᵗ", "p": "Funktion aus V", "k": "Exponent (natürliche Zahl)", "e": "Eulersche Zahl", "A_D,X,X": "Matrix der Ableitung bezüglich X"}'>
             <h3>Beispiel 3: Integrieren mit einer Matrix</h3>
             <p>Auf $V = \mathrm{span}(\mathrm e^t, t\,\mathrm e^t, t^2\mathrm e^t)$
               ist das Ableiten $D$ ein Endomorphismus, denn die Ableitung von
@@ -956,9 +1008,10 @@
             <p><strong>Ergebnis und Plausibilität:</strong> Statt partiell zu
               integrieren, löst man ein Dreieckssystem. Die übliche
               Integrationskonstante fehlt, weil die Konstanten nicht in $V$
-              liegen: Auf $V$ ist $D$ injektiv, auf dem Raum aller Funktionen
+              liegen: Auf $V$ ist $D$ injektiv, auf dem Raum aller
+              differenzierbaren Funktionen
               nicht, dort ist der Kern die Konstanten. Dasselbe Verfahren liefert
-              Stammfunktionen von $t^k\mathrm e^t$ für jedes $k$.</p>
+              Stammfunktionen von $t^k\mathrm e^t$ für jede natürliche Zahl $k$.</p>
           </div>
         </section>
 
@@ -969,7 +1022,7 @@
             es, $f(\lambda u + \mu v) = \lambda f(u) + \mu f(v)$ zu prüfen; für
             ein Nein reicht ein Gegenbeispiel.</p>
 
-          <div class="aufgabe" data-symbole='{"x": "Ort", "t": "Zeit", "u": "Geschwindigkeit des bewegten Systems", "x′": "Ort im bewegten System", "t′": "Zeit im bewegten System", "E": "elektrisches Feld", "f": "Funktion", "z": "komplexe Zahl", "a": "fester Vektor"}'>
+          <div class="aufgabe" data-symbole='{"x": "Ort bzw. Vektor im ℝ³", "t": "Zeit", "u": "Geschwindigkeit des bewegten Systems", "x′": "Ort im bewegten System", "t′": "Zeit im bewegten System", "E": "elektrisches Feld", "f": "Funktion", "z": "komplexe Zahl", "w": "komplexe Zahl", "a": "fester Vektor"}'>
             <h3>Aufgabe 1
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
@@ -993,8 +1046,9 @@
               <ol type="a">
                 <li>Linear, mit der Matrix
                   $\begin{pmatrix} 1 & -u \\ 0 & 1 \end{pmatrix}$; jede Abbildung
-                  der Form $x \mapsto Ax$ ist linear. Physikalisch: Überlagerte
-                  Bewegungen werden in jedem Inertialsystem überlagert.</li>
+                  der Form $x \mapsto Ax$ ist linear. Physikalisch: Eine
+                  geradlinig gleichförmige Bewegung ist eine Gerade in der
+                  $(x, t)$-Ebene und bleibt nach der Abbildung eine Gerade.</li>
                 <li>Nicht linear, denn $0 \mapsto a \ne 0$. Solche Abbildungen
                   heißen affin.</li>
                 <li>Nicht linear: $2\vec E \mapsto 4|\vec E|^2 \ne 2|\vec E|^2$
@@ -1011,11 +1065,11 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"P": "Matrix der Schattenabbildung", "s": "Richtung der Sonnenstrahlen", "r": "Ortsvektor eines Punkts", "λ": "Parameter entlang des Strahls"}'>
+          <div class="aufgabe" data-symbole='{"P": "Matrix der Schattenabbildung", "x": "Koordinate", "y": "Koordinate", "z": "Koordinate (Höhe)", "s": "Richtung der Sonnenstrahlen", "r": "Ortsvektor eines Punkts", "λ": "Parameter entlang des Strahls"}'>
             <h3>Aufgabe 2
               <span class="schwierigkeit" data-stufe="leicht">leicht</span>
             </h3>
-            <p>Die Sonne scheint aus der Richtung $\vec s = (1, 0, -2)$ (von oben
+            <p>Die Sonne scheint in Richtung $\vec s = (1, 0, -2)$ (von oben
               schräg) auf den Boden $z = 0$. Jeder Punkt $\vec r$ wirft seinen
               Schatten dort, wo der Strahl $\vec r + \lambda\vec s$ den Boden
               trifft.</p>
@@ -1029,6 +1083,10 @@
                 $1{,}8\,\mathrm m$ Höhe. Wie lang ist sein Schatten?</li>
               <li>Zeige $P^2 = P$ und erkläre das anschaulich.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Rang <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+              <label>Länge des Schattens <span class="eingabe"><input data-wert="0.9" data-einheit="m"> <span class="einheit">m</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Wähle $\lambda$ so, dass die $z$-Komponente von $\vec r + \lambda\vec s$ verschwindet; die Spalten von $P$ sind dann die Schatten der drei Basisvektoren. Für (b): Welche Punkte werfen ihren Schatten genau in den Ursprung? Für (c): Bilde Spitze und Fuß ab. Für (d): Was passiert mit einem Punkt, der schon am Boden liegt?</p>
@@ -1058,14 +1116,14 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"R_x": "Drehmatrix um die x-Achse", "R_z": "Drehmatrix um die z-Achse", "φ": "Drehwinkel"}'>
+          <div class="aufgabe" data-symbole='{"x": "Koordinate", "y": "Koordinate", "z": "Koordinate", "R_x": "Drehmatrix um die x-Achse", "R_z": "Drehmatrix um die z-Achse", "φ": "Drehwinkel"}'>
             <h3>Aufgabe 3
               <span class="schwierigkeit" data-stufe="mittel">mittel</span>
             </h3>
             <p>Die Drehungen um die $x$- und die $z$-Achse um den Winkel
               $\varphi$ (gegen den Uhrzeigersinn, wenn die Achse auf dich zeigt)
               haben die Matrizen</p>
-            $$ R_x = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\varphi & -\sin\varphi \\ 0 & \sin\varphi & \cos\varphi \end{pmatrix}, \qquad R_z = \begin{pmatrix} \cos\varphi & -\sin\varphi & 0 \\ \sin\varphi & \cos\varphi & 0 \\ 0 & 0 & 1 \end{pmatrix} . $$
+            $$ \begin{gathered} R_x = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\varphi & -\sin\varphi \\ 0 & \sin\varphi & \cos\varphi \end{pmatrix}, \\ R_z = \begin{pmatrix} \cos\varphi & -\sin\varphi & 0 \\ \sin\varphi & \cos\varphi & 0 \\ 0 & 0 & 1 \end{pmatrix} . \end{gathered} $$
             <ol type="a">
               <li>Berechne für $\varphi = 90°$ die Produkte $R_xR_z$ und $R_zR_x$.</li>
               <li>Ein Buch liegt so, dass sein Rücken in $x$-Richtung zeigt.
@@ -1082,7 +1140,7 @@
               <summary>Lösung anzeigen</summary>
               <ol type="a">
                 <li>Mit $\cos 90° = 0$, $\sin 90° = 1$:
-                  $$ R_xR_z = \begin{pmatrix} 0 & -1 & 0 \\ 0 & 0 & -1 \\ 1 & 0 & 0 \end{pmatrix}, \qquad R_zR_x = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix} . $$
+                  $$ \begin{gathered} R_xR_z = \begin{pmatrix} 0 & -1 & 0 \\ 0 & 0 & -1 \\ 1 & 0 & 0 \end{pmatrix}, \\ R_zR_x = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix} . \end{gathered} $$
                   Die beiden sind verschieden.</li>
                 <li>„Erst um $z$, dann um $x$“ ist $R_xR_z$ (die zuerst wirkende
                   rechts). Ihre erste Spalte ist das Bild von $e_x$: $(0, 0, 1)$,
@@ -1121,7 +1179,7 @@
               <summary>Lösung anzeigen</summary>
               <ol type="a">
                 <li>Zeile mal Spalte:
-                  $$ \sigma_x\sigma_y = \begin{pmatrix} \mathrm i & 0 \\ 0 & -\mathrm i \end{pmatrix} = \mathrm i\sigma_z, \qquad \sigma_y\sigma_x = \begin{pmatrix} -\mathrm i & 0 \\ 0 & \mathrm i \end{pmatrix} = -\mathrm i\sigma_z, \qquad \sigma_x^2 = E_2 . $$</li>
+                  $$ \begin{gathered} \sigma_x\sigma_y = \begin{pmatrix} \mathrm i & 0 \\ 0 & -\mathrm i \end{pmatrix} = \mathrm i\sigma_z, \\ \sigma_y\sigma_x = \begin{pmatrix} -\mathrm i & 0 \\ 0 & \mathrm i \end{pmatrix} = -\mathrm i\sigma_z, \qquad \sigma_x^2 = E_2 . \end{gathered} $$</li>
                 <li>$[\sigma_x, \sigma_y] = 2\mathrm i\sigma_z$, also
                   $[\hat S_x, \hat S_y] = \frac{\hbar^2}{4}\,2\mathrm i\sigma_z = \mathrm i\hbar\,\frac\hbar2\sigma_z = \mathrm i\hbar\,\hat S_z$.
                   Einheiten: links $(\mathrm{J\,s})^2$, rechts
@@ -1152,6 +1210,10 @@
               <li>Schreibe die Bewegungsgleichung für die neuen Koordinaten
                 $\xi$ mit $x = T\xi$ und gib beide Kreisfrequenzen an.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>kleinere Kreisfrequenz <span class="eingabe"><input data-wert="5" data-einheit="s⁻¹"> <span class="einheit">s⁻¹</span></span></label>
+              <label>größere Kreisfrequenz <span class="eingabe"><input data-wert="8.6603" data-einheit="s⁻¹"> <span class="einheit">s⁻¹</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Die äußeren Federn hängen nur von einer Auslenkung ab, die mittlere ändert ihre Länge um die Differenz der beiden Auslenkungen. Für (b): Die Spalten von $T$ sind die neuen Basisvektoren; rechne zuerst $KT$ aus. Für (c): Setze $x = T\xi$ ein und multipliziere von links mit $T^{-1}$. Jede Zeile ist dann ein einzelner Oszillator.</p>
@@ -1190,7 +1252,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"a": "Gitterkonstante", "a_1": "erster Gittervektor", "a_2": "zweiter Gittervektor", "b_1": "erster reziproker Gittervektor", "b_2": "zweiter reziproker Gittervektor", "A": "Matrix mit den Gittervektoren als Spalten", "B": "Matrix mit den reziproken Gittervektoren als Spalten", "E_2": "2×2-Einheitsmatrix"}'>
+          <div class="aufgabe" data-symbole='{"a": "Gitterkonstante", "r": "Ortsvektor", "k": "Wellenvektor", "a_i": "Gittervektor", "b": "reziproker Gittervektor", "b_j": "reziproker Gittervektor", "n_1": "erste Gitterkoordinate", "n_2": "zweite Gitterkoordinate", "n_j": "Gitterkoordinate", "a_1": "erster Gittervektor", "a_2": "zweiter Gittervektor", "b_1": "erster reziproker Gittervektor", "b_2": "zweiter reziproker Gittervektor", "A": "Matrix mit den Gittervektoren als Spalten", "B": "Matrix mit den reziproken Gittervektoren als Spalten", "E_2": "2×2-Einheitsmatrix"}'>
             <h3>Aufgabe 6
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -1209,6 +1271,10 @@
               <li>Berechne $\vec b_1$, $\vec b_2$, ihre Längen und den Winkel
                 zwischen ihnen.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Länge der reziproken Vektoren <span class="eingabe"><input data-wert="29.493" data-einheit="nm⁻¹"> <span class="einheit">nm⁻¹</span></span></label>
+              <label>größerer möglicher Winkel <span class="eingabe"><input data-wert="120" data-einheit="°"> <span class="einheit">°</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Setze $\vec a_i$ in die $j$-te Linearform ein und vergleiche mit der Bedingung, die eine duale Basis erfüllen muss. Für (b): Der Eintrag $(j, i)$ von $B^{\mathsf T}A$ ist ein Skalarprodukt. Für (c): Invertiere die $2\times 2$-Matrix $A$ und lies $\vec b_1, \vec b_2$ mit (b) ab; den Winkel liefert das Skalarprodukt.</p>

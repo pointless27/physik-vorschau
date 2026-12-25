@@ -434,10 +434,13 @@
 
     function groesse() {
       var r = hero.getBoundingClientRect();
-      breite = r.width + 2 * rand; hoehe = r.height + 2 * rand;
+      /* seitlich nie über den Fensterrand hinaus, sonst lässt sich die Seite
+         am Handy waagerecht verschieben */
+      var seite = Math.max(0, Math.min(rand, Math.floor(r.left)));
+      breite = r.width + 2 * seite; hoehe = r.height + 2 * rand;
       canvas.width = breite * dpr; canvas.height = hoehe * dpr;
       canvas.style.width = breite + "px"; canvas.style.height = hoehe + "px";
-      if (rand) { canvas.style.left = -rand + "px"; canvas.style.top = -rand + "px"; }
+      if (rand) { canvas.style.left = -seite + "px"; canvas.style.top = -rand + "px"; }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var anzahl = Math.round(breite * hoehe / (opt.dichte || 16000));  // Hero: ~70 Punkte
       punkte = [];
@@ -615,22 +618,47 @@
     var karten = Array.prototype.slice.call(leiter.querySelectorAll(".aufbau-ebene"));
     var hinweis = document.querySelector(".ebenen-hinweis");
     var knoepfe = Array.prototype.slice.call(schalter.querySelectorAll("button"));
+    var nummern = Array.prototype.slice.call(leiter.querySelectorAll(".aufbau-schiene b"));   // Nummern 1 bis 4
     var aktiv = -1, sichtbar = false, gehalten = false, takt = null;
+    var TAKT = 4200;                  // ms je Karte, auch für den Zeitbalken im CSS
+    leiter.style.setProperty("--takt", TAKT + "ms");
     var TEXTE = {
-      laie: "Gemerkt: Themen öffnen bei dir ab jetzt mit „Verstehen“.",
-      studium: "Gemerkt: Themen öffnen bei dir ab jetzt mit „Vertiefung“."
+      laie: "Gemerkt: Physik und Mathematik öffnen bei dir ab jetzt mit „Verstehen“.",
+      studium: "Gemerkt: Physik und Mathematik öffnen bei dir ab jetzt mit „Vertiefung“."
     };
 
-    function ballWurf(karte) {        // Ball folgt der Wurfparabel
+    /* Wurf in der ersten Karte: u läuft von 0 (Abwurf) bis 1 (Aufprall).
+       x wächst gleichmäßig, y folgt der Parabel, der Pfeil zeigt die
+       Geschwindigkeit. Die blassen Bälle sitzen in gleichen Zeitabständen
+       und erscheinen, sobald der Ball vorbei ist. */
+    var RUHE = 0.25;                  // Standbild, solange die Karte nicht läuft
+    function maleWurf(karte, u, spurBis) {
       var ball = karte.querySelector(".v-ball");
       if (!ball) return;
-      var start = null;
+      var x = 20 + 200 * u, y = 92 - 288 * u * (1 - u);
+      ball.setAttribute("cx", x.toFixed(1));
+      ball.setAttribute("cy", y.toFixed(1));
+      var vx = 26, vy = 0.13 * (576 * u - 288);
+      var w = Math.atan2(vy, vx), ex = x + vx, ey = y + vy;
+      function ecke(d) { return (ex + 6 * Math.cos(w + d)).toFixed(1) + " " + (ey + 6 * Math.sin(w + d)).toFixed(1); }
+      var spitze = ex.toFixed(1) + " " + ey.toFixed(1);
+      karte.querySelector(".v-pfeil").setAttribute("d", u > 0.9 ? "" :   // kurz vor dem Boden kein Pfeil mehr
+        "M" + x.toFixed(1) + " " + y.toFixed(1) + "L" + spitze + "M" + ecke(2.6) + "L" + spitze + "L" + ecke(-2.6));
+      Array.prototype.forEach.call(karte.querySelectorAll(".v-spur circle"), function (c, k, alle) {
+        c.style.opacity = k / (alle.length - 1) <= spurBis ? "" : "0";
+      });
+    }
+    var wurfNr = 0;                   // nur der neueste Wurf malt weiter
+    function ballWurf(karte) {
+      if (!karte.querySelector(".v-ball")) return;
+      var start = null, nr = ++wurfNr;
       function schritt(t) {
+        if (nr !== wurfNr) return;
+        if (!karte.classList.contains("aktiv")) { maleWurf(karte, RUHE, 1); return; }
         if (start === null) start = t;
-        var u = Math.min(1, (t - start) / 1600), v = 1 - u;
-        ball.setAttribute("cx", (v * v * 14 + 2 * v * u * 80 + u * u * 146).toFixed(1));
-        ball.setAttribute("cy", (v * v * 50 + 2 * v * u * -22 + u * u * 50).toFixed(1));
-        if (u < 1 && karte.classList.contains("aktiv")) requestAnimationFrame(schritt);
+        var u = Math.min(1, (t - start) / 2000);
+        maleWurf(karte, u, u);
+        requestAnimationFrame(schritt);
       }
       requestAnimationFrame(schritt);
     }
@@ -638,6 +666,10 @@
       if (i === aktiv) return;
       aktiv = i;
       karten.forEach(function (k, j) { k.classList.toggle("aktiv", j === i); });
+      nummern.forEach(function (h, j) {
+        h.classList.toggle("aktiv", j === i);
+        h.classList.toggle("vorbei", j < i);
+      });
       leiter.style.setProperty("--aktiv", i);
       leiter.style.setProperty("--ebene-aktiv", "var(--ebene-" + karten[i].dataset.ebene + ")");
       leiter.classList.remove("angekommen");
@@ -649,15 +681,59 @@
       return karten.map(function (k, j) { return j; })
         .filter(function (j) { return !g || karten[j].dataset.gruppe === g; });
     }
+    /* Handy: Die Karten liegen in einer Reihe zum Wischen (startseite.css,
+       bis 40rem). Dort läuft nichts von allein, aktiv ist die Karte, die
+       nach dem Wischen vorne liegt. */
+    var reihe = leiter.querySelector(".aufbau-karten");
+    var handy = window.matchMedia("(max-width: 40rem)");
+    function vorne() {
+      var ende = reihe.scrollWidth - reihe.clientWidth;
+      if (reihe.scrollLeft >= ende - 4) return karten.length - 1;
+      var beste = 0, abstand = Infinity;
+      karten.forEach(function (k, j) {
+        var d = Math.abs(k.offsetLeft - karten[0].offsetLeft - reihe.scrollLeft);
+        if (d < abstand) { abstand = d; beste = j; }
+      });
+      return beste;
+    }
+    function wischeZu(j) {
+      reihe.scrollTo({ left: karten[j].offsetLeft - karten[0].offsetLeft, behavior: wenigBewegung ? "auto" : "smooth" });
+    }
+    var wischPause = null;
+    reihe.addEventListener("scroll", function () {
+      if (!handy.matches) return;
+      clearTimeout(wischPause);
+      wischPause = setTimeout(function () { setze(vorne()); }, 90);   // erst, wenn die Reihe steht
+    }, { passive: true });
+    handy.addEventListener("change", function () { reihe.scrollLeft = 0; starteTakt(); });
+
     function weiter() {
       if (gehalten || !sichtbar) return;
       var liste = erlaubte();
       var pos = liste.indexOf(aktiv);
+      if (liste.length === 1 && pos === 0) { nochmal(); return; }
       setze(liste[(pos + 1) % liste.length]);
     }
+    /* Nur eine Karte in der Gruppe („für Neugierige“): Vorschau neu abspielen.
+       Klasse weg, offsetWidth lesen (der Browser rechnet neu), Klasse wieder dran. */
+    function nochmal() {
+      var k = karten[aktiv];
+      leiter.classList.add("ohne-uebergang");
+      k.classList.remove("aktiv");
+      void k.offsetWidth;
+      k.classList.add("aktiv");
+      void k.offsetWidth;
+      leiter.classList.remove("ohne-uebergang");
+      ballWurf(k);
+    }
+    /* .laeuft: der Zeitbalken der aktiven Karte füllt sich bis zum Wechsel */
     function starteTakt() {
       clearInterval(takt);
-      if (!wenigBewegung) takt = setInterval(weiter, 3200);
+      leiter.classList.remove("laeuft");
+      if (wenigBewegung || handy.matches) return;
+      void leiter.offsetWidth;
+      leiter.classList.add("laeuft");
+      takt = setInterval(weiter, TAKT);
     }
     function waehle(modus, merken) {
       leiter.dataset.gruppe = modus || "";
@@ -667,6 +743,7 @@
         try { localStorage.setItem("modus", modus); } catch (e) {}
         if (hinweis) hinweis.textContent = TEXTE[modus];
         setze(modus === "laie" ? 0 : 1);
+        if (handy.matches) wischeZu(modus === "laie" ? 0 : 1);
         starteTakt();
       }
     }
@@ -676,6 +753,7 @@
     if (gemerkt !== "laie" && gemerkt !== "studium") gemerkt = null;
     waehle(gemerkt, false);
     setze(gemerkt === "studium" ? 1 : 0);
+    if (gemerkt === "studium" && handy.matches) reihe.scrollLeft = karten[1].offsetLeft - karten[0].offsetLeft;
     /* Ohne gemerkte Wahl gilt auf den Themenseiten „Verstehen“: das im
        Schalter auch zeigen (2026-12-03). Die Leiter läuft weiter über alle
        vier Karten, gespeichert wird erst beim Klick. */
@@ -693,15 +771,21 @@
       });
     });
     karten.forEach(function (k, j) {
-      function halte() { gehalten = true; setze(j); }
+      function halte() {
+        if (handy.matches) return;     // Antippen soll am Handy nichts umschalten
+        gehalten = true; leiter.classList.remove("laeuft"); setze(j);
+      }
       k.addEventListener("mouseenter", halte);
       k.addEventListener("focus", halte);
       k.addEventListener("mouseleave", function () { gehalten = false; starteTakt(); });
-      k.addEventListener("blur", function () { gehalten = false; });
+      k.addEventListener("blur", function () { gehalten = false; starteTakt(); });
+      maleWurf(k, RUHE, 1);
     });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (e) {
+        var neu = e[0].isIntersecting && !sichtbar;
         sichtbar = e[0].isIntersecting;
+        if (neu && !gehalten) { starteTakt(); if (!wenigBewegung) nochmal(); }   // von vorn, sobald man hinschaut
       }, { threshold: 0.4 }).observe(leiter);
     } else { sichtbar = true; }
     starteTakt();

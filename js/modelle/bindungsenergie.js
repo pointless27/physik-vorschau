@@ -140,8 +140,10 @@
       var oben = un + 30, hb = 15, luft = 5;
       var mx = 18;                                    // MeV pro Nukleon über die Breite
       var bl = li + 92, br = re - 54;
-      function XB(v) { return bl + v / mx * (br - bl); }
+      var mn = 0;                                     // kleinste Zwischensumme (negativ bei ungebundenen Kernen)
+      function XB(v) { return bl + (v - mn) / (mx - mn) * (br - bl); }
       var reihen = [["Volumen", t.V], ["Oberfläche", t.S], ["Coulomb", t.C], ["Asymmetrie", t.A], ["Paarung", t.P]];
+      reihen.reduce(function (summe, r) { summe += r[1] / A; mn = Math.min(mn, summe); return summe; }, 0);
       var lauf = 0;
       s("line", { "class": "achse", x1: XB(0), y1: oben - 4, x2: XB(0), y2: oben + 6 * (hb + luft) - luft + 2 }, g);
       reihen.forEach(function (r, i) {
@@ -154,7 +156,7 @@
       });
       var yS = oben + 5 * (hb + luft);
       txt(g, bl - 6, yS + hb - 4, "B/A", "klein", "end");
-      if (lauf > 0) s("rect", { "class": "balken grau", x: XB(0), y: yS, width: XB(lauf) - XB(0), height: hb }, g);
+      s("rect", { "class": "balken grau", x: XB(Math.min(lauf, 0)), y: yS, width: Math.abs(XB(lauf) - XB(0)), height: hb }, g);
       txt(g, XB(Math.max(lauf, 0)) + 5, yS + hb - 4, zahl(lauf, 2) + " MeV", "klein", "start");
 
       /* Kennzahlen und Status */
@@ -165,14 +167,16 @@
       werte.sp.textContent = zahl(sp, 1) + " MeV";
       var a = art(z.Z, z.N), satz;
       var name = "Z = " + z.Z + ", N = " + z.N + " (A = " + A + "): ";
-      if (a === 0) satz = name + "nach der Formel nicht gebunden, ein Nukleon fällt von selbst heraus.";
+      if (A === 1) satz = name + "ein einzelnes Proton, hier gibt es nichts zu binden. Die Formel ist für größere Kerne gemacht, ihre Werte sagen hier nichts aus.";
+      else if (a === 0 && z.Z === 1 && z.N === 1) satz = name + "nach der Formel nicht gebunden. Für so leichte Kerne taugt sie nicht: Das echte Deuteron hält mit 2,2 MeV zusammen.";
+      else if (a === 0) satz = name + "nach der Formel nicht gebunden, ein Nukleon fällt von selbst heraus.";
       else if (a === 2) satz = name + "stabil gegen Betazerfall.";
       else {
         var m = masse(z.Z, z.N);
         satz = name + "gebunden, aber " + (z.N > 0 && m > masse(z.Z + 1, z.N - 1) ? "zerfällt durch Betazerfall (Neutron wird Proton)."
           : "zerfällt durch Beta-plus-Zerfall oder Elektroneneinfang (Proton wird Neutron).");
       }
-      var zusatz = ["", " Ohne Coulomb-Abstoßung bleibt der stabile Streifen bei N ≈ Z, und die Karte reicht zu viel schwereren Kernen.",
+      var zusatz = ["", " Ohne Coulomb-Abstoßung bleibt der stabile Streifen bei N ≈ Z, und das gebundene Gebiet wird viel breiter: Auch sehr protonenreiche Kerne halten zusammen.",
         " Ohne Asymmetrieterm gewinnt, wer die Coulomb-Abstoßung vermeidet: Stabil wären Kerne fast ohne Protonen.",
         " Ohne Paarung verschwinden die Zacken an den Rändern; bei geradem A gibt es dann nur noch ein stabiles Isobar."][z.v];
       teil.status.textContent = satz + zusatz + " Die Formel kennt keine magischen Zahlen (Linien); dort sind echte Kerne fester gebunden.";

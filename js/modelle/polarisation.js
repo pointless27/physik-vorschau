@@ -128,7 +128,7 @@
       else if (z.e === 6) satz = z.p === 1 ? "Die λ/4-Platte macht aus zirkularem Licht linear polarisiertes unter 45° zu den Achsen."
         : "Die λ/2-Platte kehrt den Drehsinn um: aus rechts- wird linkszirkular.";
       else if (w === 0 || w === 90) satz = "Das Licht schwingt genau längs einer Plattenachse. Es gibt nur eine Komponente, die Platte ändert nichts.";
-      else if (z.p === 2) satz = "Die λ/2-Platte spiegelt die Schwingungsrichtung an der schnellen Achse: aus " + w + "° wird " + (-w) + "°, eine Drehung um " + Math.abs(2 * w) + "°.";
+      else if (z.p === 2) satz = "Die λ/2-Platte spiegelt die Schwingungsrichtung an der schnellen Achse: aus " + (w < 0 ? "−" : "") + Math.abs(w) + "° wird " + (w > 0 ? "−" : "") + Math.abs(w) + "°, eine Drehung um " + Math.abs(2 * w) + "°.";
       else if (Math.abs(w) === 45) satz = "Beide Komponenten sind gleich groß und um eine Viertelperiode verschoben: zirkular polarisiertes Licht.";
       else satz = "Die Komponenten sind verschieden groß und um eine Viertelperiode verschoben: eine Ellipse, deren Achsen auf den Plattenachsen liegen.";
       teil.status.textContent = satz;

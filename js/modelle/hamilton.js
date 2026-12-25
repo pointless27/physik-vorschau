@@ -131,7 +131,7 @@
               Überschlag T = 2 κ K(κ)/ω0 mit κ² = 2 m g l / E.
      ======================================================================= */
   function phasenraum(fig) {
-    var PMAX = 9, DAUER = 8, DT = 0.002, JEDE = 5;
+    var PMAX = 10.5, DAUER = 8, DT = 0.002, JEDE = 5;
     var z = { q0: 60, p0: 0, f: 0 };
     var bahn = [];
     var teil = geruest(fig);
@@ -202,7 +202,7 @@
       var E = energie(), E2 = 2 * G, T;          // E2 = Energie der Separatrix (2 m g l)
       zeichneBuehne();
       werte.E.textContent = zahl(E, 2) + " J";
-      if (Math.abs(E - E2) < 0.02) {
+      if (Math.abs(E - E2) < 1e-6) {
         werte.art.textContent = "Grenzfall";
         werte.T.textContent = "unendlich";
       } else if (E < E2) {
@@ -217,12 +217,9 @@
       }
       teil.status.textContent = E < 1e-6
         ? "Das Pendel hängt ruhig. Im Phasenraum ist das ein einziger Punkt in der Mitte."
-        : Math.abs(E - E2) < 0.02
-          ? "Grenzfall: Die Energie reicht genau, um das Pendel bis ganz nach oben zu bringen. " +
-            (Math.abs(z.p0) < 0.05
-              ? "Steht es dort still, bleibt es (instabil) kopfüber stehen"
-              : "Es schleicht immer langsamer hinauf") +
-            ". Die rote Separatrix trennt Schwingen von Überschlagen."
+        : Math.abs(E - E2) < 1e-6
+          ? "Grenzfall: Das Pendel steht genau kopfüber still und bleibt (instabil) so stehen. " +
+            "Seine Energie reicht gerade, um es bis ganz nach oben zu bringen. Die rote Separatrix trennt Schwingen von Überschlagen."
           : E < E2
             ? "Das Pendel schwingt: Im Phasenraum läuft der Punkt auf einer geschlossenen Kurve im Uhrzeigersinn. " +
               "Jede Kurve gehört zu einer festen Energie, der Punkt kann seine Kurve nie verlassen."
@@ -331,6 +328,9 @@
       teil.status.textContent = z.harm
         ? "Beim harmonischen Oszillator brauchen alle Zustände gleich lang für eine Runde: Die Wolke dreht sich als " +
           "Ganzes und behält ihre Form. Ihre Fläche bleibt gleich."
+        : z.q0 <= 20
+        ? "Bei so kleinen Ausschlägen brauchen alle Pendel fast gleich lang für eine Runde: Die Wolke verformt sich " +
+          "in dieser Zeit kaum. Ihre Fläche bleibt gleich. Schieb die Startlage weiter nach außen, dann wird sie verzerrt."
         : "Beim Pendel brauchen weite Schwingungen länger als enge: Die Wolke wird zu einem immer längeren Band " +
           "verschert. Der Rand wird länger, die Fläche bleibt trotzdem gleich. Das ist der Satz von Liouville.";
     }

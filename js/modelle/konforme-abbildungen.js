@@ -40,7 +40,7 @@
     var flaeche = zeichenflaeche(teil.buehne, null,
       "Links die Strömung um einen Kreis, rechts dieselbe Strömung nach der Joukowski-Abbildung um ein Flügelprofil. Die Anströmung kommt von links.",
       function (b) {
-        if (b >= 560) return Math.min((b - 60) / 2, 330) + 36;
+        if (b >= 560) return Math.min((b - 84) / 2, 330) + 36;
         return 2 * Math.min(b - 16, 330) + 60;
       }, zeichnen);
     var knoepfe = auswahl(teil.bedienung, "Zirkulation", "Zirkulation wählen",
@@ -60,7 +60,7 @@
       if (!Bb) return;
       Fl.leeren();
       var breit = Bb >= 560, P, xl, yl, xr, yr;
-      if (breit) { P = Math.min((Bb - 60) / 2, 330); xl = (Bb - 2 * P - 44) / 2; yl = 26; xr = xl + P + 44; yr = 26; }
+      if (breit) { P = Math.min((Bb - 84) / 2, 330); xl = (Bb - 2 * P - 68) / 2; yl = 26; xr = xl + P + 68; yr = 26; }
       else { P = Math.min(Bb - 16, 330); xl = (Bb - P) / 2; yl = 22; xr = xl; yr = P + 52; }
 
       var al = z.alpha * Math.PI / 180, U = 1;
@@ -106,7 +106,7 @@
         var t = (lev - v1) / (v2 - v1);
         return [p1[0] + (p2[0] - p1[0]) * t, p1[1] + (p2[1] - p1[1]) * t];
       }
-      for (var k = -9; k <= 9; k++) {
+      for (var k = -12; k <= 14; k++) {
         var lev = k * abst + 1e-9;
         for (i = 0; i < NR; i++) {
           for (j = 0; j < NT; j++) {
@@ -162,9 +162,14 @@
 
       var st;
       if (z.kutta === 1) {
-        st = "Ohne Zirkulation umströmt die Luft die scharfe Hinterkante von unten nach oben, und dort wäre die Geschwindigkeit unendlich groß. Es entsteht kein Auftrieb, obwohl der Flügel angestellt ist. Schalte auf „nach Kutta“.";
+        /* Geschwindigkeit an der Hinterkante im ζ-Bild: −2U sin(α + β) */
+        var kante = Math.sin(al + beta);
+        st = Math.abs(kante) < 0.005 ?
+          "Bei dieser Stellung (α + β ist null oder beinahe null) verlässt die Luft die Hinterkante schon ohne Zirkulation (fast) glatt. Auch mit der Kutta-Bedingung gibt es praktisch keinen Auftrieb." :
+          "Ohne Zirkulation umströmt die Luft die scharfe Hinterkante von " + (kante > 0 ? "unten nach oben" : "oben nach unten") +
+          ", und dort wäre die Geschwindigkeit unendlich groß. Auftrieb entsteht keiner, egal wie der Flügel angestellt ist. Schalte auf „nach Kutta“.";
       } else if (Math.abs(cA) < 0.02) {
-        st = "Bei diesem Anstellwinkel verschwindet der Auftrieb: α + β ist null. Ein gewölbtes Profil braucht dafür einen negativen Anstellwinkel.";
+        st = "Bei diesem Anstellwinkel verschwindet der Auftrieb (fast) ganz: α + β ist null oder beinahe null. Ein gewölbtes Profil braucht dafür einen negativen Anstellwinkel.";
       } else {
         st = "Die Zirkulation ist so gewählt, dass die Luft die Hinterkante glatt verlässt (Kutta-Bedingung). Daraus folgt der Auftriebsbeiwert " + zahl(cA, 2) +
           ". Mehr Anstellwinkel oder mehr Wölbung erhöhen ihn deutlich, mehr Dicke nur wenig." + (z.alpha > 12 ? " Ein echter Flügel würde hier schon abreißen; das kann die ideale Strömung nicht zeigen." : "");

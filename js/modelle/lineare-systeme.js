@@ -29,13 +29,13 @@
      ======================================================================= */
   var SYSTEME = [
     { name: "Pendel", A: [[0, 1], [-1, 0]],
-      text: "Ungedämpfte Schwingung x″ = −x: e^{tA} ist eine Drehung. Jeder Punkt läuft auf einem Kreis, die Fläche bleibt (Spur 0). Nach t = 2π ist alles wieder am Start." },
+      text: "Ungedämpfte Schwingung x″ = −x: Das Matrixexponential ist eine Drehung. Jeder Punkt läuft auf einem Kreis, die Fläche bleibt (Spur 0). Nach t = 2π ist alles wieder am Start." },
     { name: "mit Reibung", A: [[0, 1], [-1, -0.3]],
       text: "Gedämpfte Schwingung x″ = −x − 0,3 x′: Die Punkte laufen auf Spiralen zur Ruhelage, die Fläche schrumpft wie e^(−0,3 t), genau mit der Spur von A." },
     { name: "umgedrehtes Pendel", A: [[0, 1], [1, 0]],
       text: "Pendel oben, x″ = x: Eigenwerte ±1. Längs der Eigenrichtung (1, 1) wächst alles wie eᵗ, längs (1, −1) schrumpft es wie e^(−t). Der Kreis wird zur langen, dünnen Ellipse, ihre Fläche bleibt gleich." },
     { name: "freies Teilchen", A: [[0, 1], [0, 0]],
-      text: "Ohne Kraft, x″ = 0: e^{tA} = E + tA (Jordan-Block, nur eine Eigenrichtung, die x-Achse). Punkte mit v > 0 laufen nach rechts, mit v < 0 nach links: Der Kreis wird geschert, die Fläche bleibt." }
+      text: "Ohne Kraft, x″ = 0: Das Matrixexponential ist E + tA (Jordan-Block, nur eine Eigenrichtung, die x-Achse). Punkte mit v > 0 laufen nach rechts, mit v < 0 nach links: Der Kreis wird geschert, die Fläche bleibt." }
   ];
 
   function expTA(A, t) {

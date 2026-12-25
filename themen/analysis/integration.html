@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Integration: Fläche und Stammfunktion">
+  <meta property="og:description" content="Wie man die Fläche unter einem Graphen berechnet, warum Integrieren das Gegenteil von Ableiten ist und wo Integrale in der Physik vorkommen.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Integration: Fläche und Stammfunktion</title>
   <meta name="description" content="Wie man die Fläche unter einem Graphen berechnet, warum Integrieren das Gegenteil von Ableiten ist und wo Integrale in der Physik vorkommen.">
@@ -18,24 +25,25 @@
   <script src="../../js/effekte.js"></script>
   <script type="application/json" id="symbole">
   {
-    "f": "die Funktion, deren Fläche gesucht ist",
-    "F": "eine Stammfunktion von f",
+    "f": "die Funktion, deren Fläche gesucht ist; bei der partiellen Integration der Faktor, dessen Ableitung f′ im Integranden steht",
+    "F": "eine Stammfunktion von f; bei Feder und Arbeit die Kraft",
     "a": "untere Grenze des Intervalls",
     "b": "obere Grenze des Intervalls",
-    "x": "Variable, zum Beispiel eine Strecke oder eine Zeit",
+    "x": "Variable, zum Beispiel eine Strecke oder eine Zeit; mit Index ein Zerlegungspunkt",
     "s": "Dehnung der Feder bzw. Weg; im Hauptsatz die Integrationsvariable; bei x^(−s) ein Exponent",
-    "c": "fester Startpunkt des Intervalls",
+    "c": "fester Startpunkt der Flächenfunktion bzw. Zwischenstelle; im Substitutionssatz die linke Grenze",
+      "c_j": "Wert der Treppenfunktion auf der j-ten Stufe",
     "n": "Anzahl der Stufen einer Treppe bzw. eine natürliche Zahl",
-    "v": "Geschwindigkeit",
+    "v": "Geschwindigkeit; im Cauchy-Kriterium eine Integrationsgrenze",
     "k": "Federkonstante",
     "ξ": "eine Stelle im Intervall, deren Funktionswert den Mittelwert ergibt",
-    "t": "Zeit bzw. Integrationsvariable in der Substitution",
+    "t": "Zeit bzw. Integrationsvariable; bei uneigentlichen Integralen die Grenze, die gegen β oder ∞ läuft",
     "I": "Intervall, über das integriert wird (bzw. Strom im Beispiel)",
     "I_0": "Anfangsstromstärke",
     "j": "Laufindex (Treppenstufen, Summanden der Taylorformel)",
     "d": "rechte Grenze im Substitutionssatz",
     "g": "zweite Funktion (Linearität, partielle Integration) bzw. innere Funktion der Substitution",
-    "u": "Hilfsvariable der Substitution bzw. Integrationsvariable",
+    "u": "Hilfsvariable der Substitution bzw. Integrationsvariable; im Cauchy-Kriterium eine Integrationsgrenze",
     "m": "Masse bzw. Minimum von f im Mittelwertsatz",
     "M": "Masse eines Zentralkörpers bzw. Maximum von f im Mittelwertsatz",
     "r": "Abstand vom Zentrum",
@@ -43,7 +51,7 @@
     "W": "Arbeit",
     "Q": "elektrische Ladung",
     "τ": "Zeitkonstante des Abklingens",
-    "φ": "Treppenfunktion, die f approximiert",
+    "φ": "Treppenfunktion; im Hauptsatz (b) eine Stammfunktion von f",
     "φ_n": "Treppenfunktion der n-ten Approximation",
     "α": "Faktor in der Linearität",
     "ω": "Kreisfrequenz",
@@ -55,11 +63,15 @@
     "t_1": "Anfangszeitpunkt der Bewegung",
     "t_2": "Endzeitpunkt der Bewegung",
     "f_n": "n-te Funktion einer Funktionenfolge",
-    "x_0": "Entwicklungspunkt bzw. feste Stelle",
+    "x_0": "Entwicklungspunkt bzw. feste Stelle; bei der Zerlegung der linke Randpunkt",
     "E_pot": "potentielle Energie",
     "h": "kleine Verschiebung der oberen Grenze im Hauptsatz",
     "ε": "beliebig kleiner Abstand zwischen Treppe und Kurve",
-    "β": "zweiter Faktor in der Linearität bzw. obere (Problem-)Grenze eines uneigentlichen Integrals"
+    "β": "zweiter Faktor in der Linearität bzw. obere (Problem-)Grenze eines uneigentlichen Integrals",
+    "F′_c": "Ableitung der Stammfunktion F_c", "φ′": "Ableitung der Stammfunktion φ",
+    "F′": "Ableitung der Stammfunktion F", "f′_n": "Ableitung der n-ten Funktion der Folge",
+    "f′": "Ableitung von f", "g′": "Ableitung von g",
+    "f̄": "Mittelwert der Funktion f"
   }
   </script>
 </head>
@@ -67,6 +79,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="g" d="M28 115L223 115M217.9 118.1L223 115L217.9 111.9"/><path class="g" d="M28 115L28 13M31.1 18.1L28 13L24.9 18.1"/><rect class="a n sa" x="36" y="50.9" width="14" height="64.1" rx="0"/><rect class="a n sa" x="50" y="40.3" width="14" height="74.7" rx="0"/><rect class="a n sa" x="64" y="32.3" width="14" height="82.7" rx="0"/><rect class="a n sa" x="78" y="27.8" width="14" height="87.2" rx="0"/><rect class="a n sa" x="92" y="27.4" width="14" height="87.6" rx="0"/><rect class="a n sa" x="106" y="30.8" width="14" height="84.2" rx="0"/><rect class="a n sa" x="120" y="37.6" width="14" height="77.4" rx="0"/><rect class="a n sa" x="134" y="46.6" width="14" height="68.4" rx="0"/><rect class="a n sa" x="148" y="56.4" width="14" height="58.6" rx="0"/><rect class="a n sa" x="162" y="65.7" width="14" height="49.3" rx="0"/><rect class="a n sa" x="176" y="73" width="14" height="42" rx="0"/><rect class="a n sa" x="190" y="77.1" width="14" height="37.9" rx="0"/><path class="b k" d="M32 60.3L35.7 57.1L39.4 53.9L43.1 50.8L46.8 47.8L50.5 44.9L54.2 42.2L58 39.6L61.7 37.3L65.4 35.1L69.1 33.2L72.8 31.5L76.5 30.1L80.2 28.9L83.9 28L87.6 27.4L91.3 27.1L95 27.1L98.8 27.3L102.5 27.9L106.2 28.7L109.9 29.7L113.6 31.1L117.3 32.6L121 34.3L124.7 36.3L128.4 38.4L132.1 40.7L135.8 43.1L139.5 45.6L143.2 48.1L147 50.7L150.7 53.4L154.4 56L158.1 58.6L161.8 61.1L165.5 63.5L169.2 65.8L172.9 68L176.6 70L180.3 71.8L184 73.4L187.8 74.8L191.5 75.9L195.2 76.8L198.9 77.4L202.6 77.8L206.3 77.8L210 77.6"/></svg>
         <h1>Integration: Fläche und Stammfunktion</h1>
         <p class="untertitel">Wie man Wege, Arbeiten und Ladungen aus einer
           veränderlichen Größe berechnet, und warum Integrieren das Gegenteil
@@ -76,6 +89,22 @@
       <div class="tabs">
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
+
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Stell dir eine Trompete vor, die unendlich
+              lang ist und nach hinten immer dünner wird. Wie viel Farbe
+              passt hinein?</p>
+            <div class="wahl">
+              <button>Auf jeden Fall unendlich viel</button>
+              <button data-richtig>Ein paar Liter können genügen</button>
+              <button>Gar keine</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Wird
+              sie schnell genug dünner, ist ihr Volumen endlich, obwohl sie
+              nie aufhört. Das Verrückte: Bei der berühmtesten Form dieser
+              Art ist die Wand trotzdem unendlich groß.</p>
+          </div>
 
           <p>Eine Feder ist gespannt. Je weiter man sie dehnt, desto stärker
             zieht sie zurück. Die Federkraft wächst mit der Dehnung $s$, und
@@ -90,13 +119,17 @@
             Geraden: ein rechtwinkliges Dreieck mit Grundseite $s$ und Höhe
             $ks$. Für $k = 20\,\mathrm{N/m}$ und eine Dehnung von $0{,}10\,\mathrm{m}$
             ergibt das $\tfrac12 \cdot 0{,}10\,\mathrm{m} \cdot 2\,\mathrm{N} = 0{,}10\,\mathrm{J}$.
-            Die Fläche unter einem Graphen ist also eine Arbeit, und das ist
-            die Grundidee der Integration.</p>
+            Die Arbeit ist also die Fläche unter dem Graphen der Kraft. Solche Flächen
+            zu berechnen ist die Grundidee der Integration.</p>
+
+          <h2>Und wenn die Kurve krumm ist?</h2>
 
           <p>Was, wenn die Kurve nicht aus geraden Stücken besteht? Dann
             zerlegt man die Fläche in schmale Streifen. Abbildung 1 zeigt
             eine Parabel. Darunter stehen Rechtecke, deren Höhe am linken
-            Rand des Streifens abgelesen wird. Die Treppe liegt unter der Kurve
+            Rand des Streifens abgelesen wird.</p>
+
+          <p>Die Treppe liegt unter der Kurve
             und ist zu niedrig, weil die Kurve nach rechts steigt. Mit fünf
             Stufen kommt man auf $0{,}24$ Flächeneinheiten, mit zwanzig auf
             $0{,}309$ und mit hundert auf etwa $0{,}328$. Der richtige Wert
@@ -175,6 +208,8 @@
             </div>
           </div>
 
+          <h2>Wie schnell wächst die Fläche?</h2>
+
           <p>Der zweite Schritt ist die Verbindung zum Ableiten, und sie
             überrascht. Man kann die Fläche bis zu einer Stelle $x$ wachsen
             lassen und fragt, wie schnell sie wächst. Die Antwort ist die
@@ -211,8 +246,8 @@
                 Bei einer Feder ist das genau die Dreiecksfläche von oben.</li>
               <li>Aus der Geschwindigkeit wird der Weg, indem man $s = \int v\,\mathrm{d}t$
                 bildet (<a href="../mechanik/bewegung-1d.html">Bewegung in einer Dimension</a>).</li>
-              <li>Der Effektivwert einer Wechselspannung ist der Mittelwert
-                eines Quadrats, also ein Integral geteilt durch die Periode
+              <li>Der Effektivwert einer Wechselspannung ist die Wurzel aus dem Mittelwert
+                ihres Quadrats, und dieser Mittelwert ist ein Integral geteilt durch die Periode
                 (<a href="../elektrodynamik/wechselstrom.html">Wechselstrom</a>).</li>
             </ul>
           </div>
@@ -227,19 +262,33 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Eine Funktion ist auf einem Intervall fast überall von null verschieden. Kann ihr bestimmtes Integral über dieses Intervall trotzdem null sein?</summary>
-              <p>Ja. Flächen oberhalb der Achse zählen positiv, Flächen unterhalb negativ, und beide können sich genau aufheben. Der Sinus über eine volle Periode ist so ein Fall: Der Buckel nach oben und die Mulde nach unten sind gleich groß. Ein Integral von null heißt also nicht, dass die Funktion null ist.</p>
-            </details>
-            <details class="frage">
-              <summary>Bei der Parabel in Abb. 1 liegt die Treppe aus Rechtecken mit der Höhe am linken Rand unter der Kurve. Wie wäre das bei einer Kurve, die von links nach rechts fällt?</summary>
-              <p>Dann liegt die Treppe über der Kurve und die Summe ist zu groß. Der linke Rand eines Streifens ist bei einer fallenden Kurve seine höchste Stelle, also ragt jedes Rechteck über die Kurve hinaus. Mit schmaleren Streifen wird der Überstand kleiner, und die Summe nähert sich dem Integral diesmal von oben.</p>
-            </details>
-            <details class="frage">
-              <summary>Du lässt die Fläche unter einer Kurve von links bis zu einer immer weiter rechts liegenden Stelle wachsen. Wo wächst diese Fläche am schnellsten, und kann sie beim Weiterschieben auch kleiner werden?</summary>
-              <p>Am schnellsten wächst sie dort, wo die Kurve am höchsten liegt, denn nach dem Hauptsatz ist ihre Wachstumsrate gerade die Höhe $f(x)$. Kleiner wird sie, sobald die Kurve unter die Achse taucht: Dann kommen negativ gezählte Streifen dazu. Wo die Kurve die Achse schneidet, wächst die Fläche einen Moment lang gar nicht.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Eine Funktion ist auf einem Intervall fast überall von null verschieden. Kann ihr bestimmtes Integral über dieses Intervall trotzdem null sein?</p>
+              <div class="wahl">
+                <button>Nein, dann muss es positiv sein</button>
+                <button data-richtig>Ja, oben und unten können sich aufheben</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Flächen oberhalb der Achse zählen positiv, Flächen unterhalb negativ, und beide können sich genau aufheben. Der Sinus über eine volle Periode ist so ein Fall: Der Buckel nach oben und die Mulde nach unten sind gleich groß. Ein Integral von null heißt also nicht, dass die Funktion null ist.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Bei der Parabel in Abb. 1 liegt die Treppe aus Rechtecken mit der Höhe am linken Rand unter der Kurve. Wie wäre das bei einer Kurve, die von links nach rechts fällt?</p>
+              <div class="wahl">
+                <button data-richtig>Die Treppe läge über der Kurve</button>
+                <button>Sie läge wieder darunter</button>
+                <button>Sie träfe die Fläche genau</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die Treppe liegt über der Kurve und die Summe ist zu groß. Der linke Rand eines Streifens ist bei einer fallenden Kurve seine höchste Stelle, also ragt jedes Rechteck über die Kurve hinaus. Mit schmaleren Streifen wird der Überstand kleiner, und die Summe nähert sich dem Integral diesmal von oben.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Du lässt die Fläche unter einer Kurve von links bis zu einer immer weiter rechts liegenden Stelle wachsen. Wo wächst diese Fläche am schnellsten, und kann sie beim Weiterschieben auch kleiner werden?</p>
+              <div class="wahl">
+                <button>Wo die Kurve am steilsten ist; nein</button>
+                <button>Überall gleich schnell; nein</button>
+                <button data-richtig>Wo die Kurve am höchsten ist; ja</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Am schnellsten wächst sie dort, wo die Kurve am höchsten liegt, denn nach dem Hauptsatz ist ihre Wachstumsrate gerade die Höhe $f(x)$. Kleiner wird sie, sobald die Kurve unter die Achse taucht: Dann kommen negativ gezählte Streifen dazu. Wo die Kurve die Achse schneidet, wächst die Fläche einen Moment lang gar nicht.</p>
+            </div>
           </div>
         </section>
 
@@ -285,15 +334,16 @@
 
           <div class="merkkasten">
             <span class="titel">Regelintegral</span>
-            $$ \int_a^b f(x)\,\mathrm{d}x := \lim_{n\to\infty} \int_a^b \varphi_n(x)\,\mathrm{d}x
-               \quad\text{für Treppenfunktionen } \varphi_n \to f \text{ gleichmäßig.} $$
+            $$ \begin{gathered} \int_a^b f(x)\,\mathrm{d}x := \lim_{n\to\infty} \int_a^b \varphi_n(x)\,\mathrm{d}x \\ \text{für Treppenfunktionen } \varphi_n \to f \text{ gleichmäßig.} \end{gathered} $$
             <p>Stetige, monotone und stückweise stetige Funktionen auf $[a,b]$
               sind integrierbar.</p>
           </div>
 
-          <p>Jede Treppenfunktion hat nur endlich viele Sprünge, und der
-            gleichmäßige Grenzwert stetiger Funktionen ist stetig. Deshalb hat
-            eine sprungstetige Funktion höchstens abzählbar viele
+          <p>Jede Treppenfunktion hat nur endlich viele Sprünge, und ein
+            gleichmäßiger Grenzwert von Funktionen, die in einem Punkt alle
+            stetig sind, ist dort stetig. Außerhalb der abzählbar vielen
+            Sprungstellen aller $\varphi_n$ ist $f$ also stetig: Eine
+            sprungstetige Funktion hat höchstens abzählbar viele
             Unstetigkeitsstellen. Die Dirichlet-Funktion (1 auf den rationalen,
             0 auf den irrationalen Zahlen) ist nirgends stetig und daher nicht
             regelintegrierbar. Das Riemann- und das Lebesgue-Integral umfassen
@@ -313,7 +363,7 @@
           </ul>
 
           <p>Der <strong>Mittelwertsatz der Integralrechnung</strong> sagt: Ist $f$
-            stetig auf $[a,b]$, so gibt es eine Stelle $\xi \in [a,b]$ mit</p>
+            reellwertig und stetig auf $[a,b]$, so gibt es eine Stelle $\xi \in [a,b]$ mit</p>
           $$ \int_a^b f(x)\,\mathrm{d}x = f(\xi)\,(b-a). $$
           <p>Beweis: $f$ nimmt auf $[a,b]$ ein Minimum $m$ und ein Maximum $M$
             an. Aus der Monotonie folgt $m\,(b-a) \le \int_a^b f \le M\,(b-a)$,
@@ -355,7 +405,7 @@
               über den Tag schwankt, hat so einen eindeutigen Tagesmittelwert, und
               der Mittelwertsatz garantiert einen Zeitpunkt $\xi$, an dem die
               Temperatur genau diesen Wert hatte. Bei Wechselstrom mittelt man
-              auf dieselbe Weise das Quadrat der Stromstärke und erhält den
+              auf dieselbe Weise das Quadrat der Stromstärke, zieht die Wurzel und erhält den
               Effektivwert (<a href="../elektrodynamik/wechselstrom.html">Wechselstrom</a>).</p>
           </div>
 
@@ -372,16 +422,25 @@
               $\varphi(x) = \varphi(c) + \int_c^x f(s)\,\mathrm{d}s$.</p>
           </div>
 
-          <p>Beweis von (a): Nach der Intervalladditivität ist
-            $F_c(x+h) - F_c(x) = \int_x^{x+h} f(s)\,\mathrm{d}s$, das ist der
-            schmale Streifen in Abb. 3. Zieht man
-            $h\,f(x) = \int_x^{x+h} f(x)\,\mathrm{d}s$ ab, liefert die
-            Standardabschätzung</p>
-          $$ \left|\frac{F_c(x+h) - F_c(x)}{h} - f(x)\right|
-             = \frac{1}{|h|}\left|\int_x^{x+h} \bigl(f(s) - f(x)\bigr)\,\mathrm{d}s\right|
-             \le \sup_{|s-x|\le|h|} |f(s) - f(x)|. $$
-          <p>Weil $f$ in $x$ stetig ist, geht die rechte Seite für $h \to 0$
-            gegen null. Für (b) hat die Differenz $\varphi - F_c$ die Ableitung
+          <ol class="herleitung">
+            <li>
+              <p>Beweis von (a): Nach der Intervalladditivität ist
+                $F_c(x+h) - F_c(x) = \int_x^{x+h} f(s)\,\mathrm{d}s$, das ist der
+                schmale Streifen in Abb. 3.</p>
+            </li>
+            <li>
+              <p>Zieht man
+                $h\,f(x) = \int_x^{x+h} f(x)\,\mathrm{d}s$ ab, liefert die
+                Standardabschätzung</p>
+              $$ \begin{aligned} &\left|\frac{F_c(x+h) - F_c(x)}{h} - f(x)\right| \\ &\quad = \frac{1}{|h|}\left|\int_x^{x+h} \bigl(f(s) - f(x)\bigr)\,\mathrm{d}s\right| \\ &\quad \le \sup_{|s-x|\le|h|} |f(s) - f(x)|. \end{aligned} $$
+            </li>
+            <li>
+              <p>Weil $f$ in $x$ stetig ist, geht die rechte Seite für $h \to 0$
+                gegen null.</p>
+            </li>
+          </ol>
+
+          <p>Für (b) hat die Differenz $\varphi - F_c$ die Ableitung
             null. Nach dem Mittelwertsatz der Differentialrechnung ist sie
             konstant, und bei $x = c$ hat sie den Wert $\varphi(c)$.</p>
 
@@ -437,7 +496,7 @@
               die Geschwindigkeit $v = \dot s$, so ist
               $s(t) = s(t_0) + \int_{t_0}^{t} v(u)\,\mathrm{d}u$. Der Anfangsort
               $s(t_0)$ spielt die Rolle der Integrationskonstanten. Ohne ihn liegt
-              nur fest, wie weit sich der Körper bewegt hat, nicht wo er ist
+              nur fest, um wie viel sich der Ort geändert hat, nicht wo der Körper ist
               (<a href="../mechanik/bewegung-1d.html">Bewegung in einer Dimension</a>).</p>
           </div>
 
@@ -488,8 +547,7 @@
             <p>Der Arbeitssatz ist eine Substitution. Bewegt sich ein Körper der
               Masse $m$ auf der Bahn $s(t)$ unter der Kraft $F = m\dot v$, so ist
               mit $g = s$ und $\mathrm{d}s = v\,\mathrm{d}t$</p>
-            $$ W = \int_{s(t_1)}^{s(t_2)} F\,\mathrm{d}s = \int_{t_1}^{t_2} m\,\dot v(t)\,v(t)\,\mathrm{d}t
-                 = \tfrac12 m\,v(t_2)^2 - \tfrac12 m\,v(t_1)^2, $$
+            $$ \begin{aligned} W &= \int_{s(t_1)}^{s(t_2)} F\,\mathrm{d}s = \int_{t_1}^{t_2} m\,\dot v(t)\,v(t)\,\mathrm{d}t \\ &= \tfrac12 m\,v(t_2)^2 - \tfrac12 m\,v(t_1)^2, \end{aligned} $$
             <p>denn $m\,\dot v\,v$ ist die Ableitung von $\tfrac12 m v^2$. Die
               Arbeit ist also die Änderung der kinetischen Energie
               (<a href="../mechanik/arbeit-leistung.html">Arbeit und Leistung</a>).</p>
@@ -499,8 +557,7 @@
             $f(x) = f(x_0) + \int_{x_0}^x f'(t)\,\mathrm{d}t$ an, entsteht die
             <strong>Taylorformel mit Integralrestglied</strong> für
             $(n+1)$-mal stetig differenzierbares $f$:</p>
-          $$ f(x) = \sum_{j=0}^{n} \frac{f^{(j)}(x_0)}{j!}\,(x - x_0)^j
-             + \int_{x_0}^{x} \frac{(x-t)^n}{n!}\,f^{(n+1)}(t)\,\mathrm{d}t. $$
+          $$ \begin{aligned} f(x) &= \sum_{j=0}^{n} \frac{f^{(j)}(x_0)}{j!}\,(x - x_0)^j \\ &\quad + \int_{x_0}^{x} \frac{(x-t)^n}{n!}\,f^{(n+1)}(t)\,\mathrm{d}t. \end{aligned} $$
           <p>Der Fall $n = 0$ ist genau der Hauptsatz. Das Restglied lässt sich
             mit der Standardabschätzung begrenzen, und so erfährt man, wie gut
             ein Taylorpolynom eine Funktion annähert
@@ -520,8 +577,7 @@
 
           <div class="merkkasten">
             <span class="titel">Merke</span>
-            $$ \int_1^\infty \frac{\mathrm{d}x}{x^s} = \frac{1}{s-1} \ \ (s \gt 1), \qquad
-               \int_0^1 \frac{\mathrm{d}x}{x^s} = \frac{1}{1-s} \ \ (s \lt 1). $$
+            $$ \begin{gathered} \int_1^\infty \frac{\mathrm{d}x}{x^s} = \frac{1}{s-1} \quad (s \gt 1), \\ \int_0^1 \frac{\mathrm{d}x}{x^s} = \frac{1}{1-s} \quad (s \lt 1). \end{gathered} $$
             <p>Für alle anderen $s$ divergieren die beiden Integrale. Die Grenze
               liegt jeweils bei $s = 1$.</p>
           </div>
@@ -616,7 +672,7 @@
 
           <div class="merkkasten">
             <span class="titel">Gamma-Funktion</span>
-            $$ \Gamma(x+1) = x\,\Gamma(x), \qquad \Gamma(n+1) = n! \quad (n \in \mathbb{N}_0). $$
+            $$ \begin{gathered} \Gamma(x+1) = x\,\Gamma(x), \qquad \Gamma(n+1) = n! \\ (n \in \mathbb{N}_0). \end{gathered} $$
             <p>Die Gamma-Funktion setzt die Fakultät auf alle positiven reellen
               Zahlen fort.</p>
           </div>
@@ -723,6 +779,10 @@
               <li>$\displaystyle\int_0^2 (3x^2 - x)\,\mathrm{d}x$,</li>
               <li>$\displaystyle\int_0^{\pi} \sin x\,\mathrm{d}x$.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Integral a <span class="eingabe"><input data-wert="6"> <span class="einheit"></span></span></label>
+              <label>Integral b <span class="eingabe"><input data-wert="2"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Suche zu jedem Summanden eine Funktion, die abgeleitet genau diesen Summanden ergibt, und setze dann obere und untere Grenze ein. Für (b): Welche Funktion ergibt abgeleitet $\sin x$? Achte dabei auf das Vorzeichen.</p>
@@ -744,6 +804,9 @@
               $s = 0{,}20\,\mathrm{m}$ gedehnt. Die Kraft ist $F(s) = k\,s$.
               Berechne die Arbeit $W = \int_0^{0{,}20\,\mathrm{m}} F(s)\,\mathrm{d}s$
               und vergleiche mit der Dreiecksfläche aus dem Verstehen-Tab.</p>
+            <div class="ergebnis-check">
+              <label>Arbeit <span class="eingabe"><input data-wert="1" data-einheit="J"> <span class="einheit">J</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Suche eine Funktion von $s$, deren Ableitung $k\,s$ ist, und setze die Grenzen ein. Für den Vergleich: Die Höhe des Dreiecks ist die Kraft am Ende der Dehnung.</p>
@@ -771,6 +834,12 @@
               <li>$\displaystyle\int_0^{\pi/2} \cos x\,\sin^2 x\,\mathrm{d}x$ mit einer geeigneten Substitution,</li>
               <li>$\displaystyle\int_1^2 x\,\ln x\,\mathrm{d}x$ mit partieller Integration.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Mittelwert <span class="eingabe"><input data-wert="0.5"> <span class="einheit"></span></span></label>
+              <label>Effektivwert <span class="eingabe"><input data-wert="0.70711"> <span class="einheit">· $I_0$</span></span></label>
+              <label>Integral b <span class="eingabe"><input data-wert="0.33333"> <span class="einheit"></span></span></label>
+              <label>Integral c <span class="eingabe"><input data-wert="0.63629"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a): Schreibe $\sin^2 x$ mit einer Doppelwinkelformel so um, dass nur noch ein Kosinus in der ersten Potenz vorkommt. Für (b): Ein Faktor im Integranden ist die Ableitung des anderen Bausteins, und die Grenzen musst du mit umrechnen. Für (c): Den Logarithmus leitest du ab, den anderen Faktor integrierst du.</p>
@@ -800,6 +869,10 @@
             <p>Ein Körper startet bei $t = 0$ mit der Geschwindigkeit $v(t) = 3\,\mathrm{m/s} \cdot \mathrm{e}^{-t/(2\,\mathrm{s})}$.
               Berechne den Weg, den er bis zur Zeit $T = 2\,\mathrm{s}$ zurückgelegt hat, und
               den Grenzwert des Weges für $T \to \infty$.</p>
+            <div class="ergebnis-check">
+              <label>Weg bis 2 s <span class="eingabe"><input data-wert="3.7927" data-einheit="m"> <span class="einheit">m</span></span></label>
+              <label>Grenzwert <span class="eingabe"><input data-wert="6" data-einheit="m"> <span class="einheit">m</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Der Weg ist das Integral der Geschwindigkeit von $0$ bis $T$. Kürze $\tau = 2\,\mathrm{s}$ ab und denk beim Integrieren der Exponentialfunktion an den Faktor aus der inneren Ableitung. Für $T \to \infty$: Was passiert mit $\mathrm{e}^{-T/\tau}$?</p>
@@ -817,11 +890,14 @@
             <h3>Aufgabe 5
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
-            <p>Bestimme für welche $s \in \mathbb{R}$ das uneigentliche Integral
+            <p>Bestimme, für welche $s \in \mathbb{R}$ das uneigentliche Integral
               $\displaystyle\int_1^\infty \frac{\mathrm{d}x}{x\,(x+1)^{s}}$ konvergiert, und berechne
               den Wert für $s = 1$.</p>
             <p><em>Zum Nachdenken:</em> Für große $x$ verhält sich der Integrand
               wie $x^{-(1+s)}$.</p>
+            <div class="ergebnis-check">
+              <label>Wert für $s = 1$ <span class="eingabe"><input data-wert="0.69315"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Schätze den Integranden nach oben oder unten durch eine Potenz von $x$ ab, deren uneigentliches Integral du kennst, und benutze das Majoranten- bzw. Minorantenkriterium. Für den Wert bei $s = 1$: Zerlege den Bruch in eine Differenz zweier einfacher Brüche und schreibe das Integral erst bis zu einer endlichen Grenze $T$.</p>
@@ -845,7 +921,7 @@
             <h3>Aufgabe 6
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
-            <p>Zeige für $n \in \mathbb{N}$ mit der Standardabschätzung, dass
+            <p>Zeige für $n \in \mathbb{N}$ mit der Monotonie des Integrals, dass
               $\displaystyle\int_0^1 \frac{x^n}{1+x}\,\mathrm{d}x$ gegen $0$ strebt
               für $n \to \infty$.</p>
             <p><em>Zum Nachdenken:</em> Nutze, dass der Nenner mindestens $1$ ist.</p>

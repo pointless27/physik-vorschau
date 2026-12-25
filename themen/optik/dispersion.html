@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Dispersion">
+  <meta property="og:description" content="Dispersion von Licht: Brechzahl, Phasen- und Gruppengeschwindigkeit, Gruppenindex, Lorentz-Oszillator, komplexe Brechzahl und Absorption, normale und anomale Dispersion, Sellmeier-Gleichung, Abbe-Zahl, Drude-Modell und Plasmafrequenz von Metallen, Pulsverbreiterung in Glasfasern und Kramers-Kronig-Relationen.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dispersion</title>
   <meta name="description" content="Dispersion von Licht: Brechzahl, Phasen- und Gruppengeschwindigkeit, Gruppenindex, Lorentz-Oszillator, komplexe Brechzahl und Absorption, normale und anomale Dispersion, Sellmeier-Gleichung, Abbe-Zahl, Drude-Modell und Plasmafrequenz von Metallen, Pulsverbreiterung in Glasfasern und Kramers-Kronig-Relationen.">
@@ -32,16 +39,18 @@
     "k": "Wellenzahl",
     "k_0": "Wellenzahl im Vakuum ω/c₀",
     "ω": "Kreisfrequenz des Lichts",
-    "ω_0": "Resonanzfrequenz des gebundenen Elektrons",
+    "ω_0": "Resonanzfrequenz des gebundenen Elektrons; bei Pulsen: Mittenfrequenz des Pulses",
+    "ω_j": "Resonanzfrequenz der j-ten Resonanz",
+    "ω_p,j": "Stärke der j-ten Resonanz (bei freien Elektronen: Plasmafrequenz)",
     "ω_p": "Plasmafrequenz (beim gebundenen Elektron Stärke der Resonanz)",
     "γ": "Dämpfungsrate des Oszillators, γ = 1/τ",
-    "τ": "mittlere Stoßzeit",
+    "τ": "mittlere Stoßzeit; bei Pulsen: Pulsdauer (Halbwertsbreite) nach der Strecke L",
     "τ_0": "Dauer des Pulses am Anfang (Halbwertsbreite)",
     "t": "Zeit",
     "x": "Auslenkung des Elektrons",
     "m": "Masse des Elektrons",
     "q": "Ladung des Elektrons",
-    "e": "Elementarladung",
+    "e": "Elementarladung; als Basis der Exponentialfunktion: Eulersche Zahl",
     "N": "Anzahldichte der Elektronen bzw. Oszillatoren",
     "E": "elektrisches Feld",
     "E_0": "Amplitude des elektrischen Feldes",
@@ -52,6 +61,7 @@
     "ε": "relative Permittivität (dielektrische Funktion, ε′ ihr Realteil)",
     "ε_0": "elektrische Feldkonstante",
     "μ_0": "magnetische Feldkonstante",
+    "μ_r": "relative Permeabilität",
     "σ": "elektrische Leitfähigkeit",
     "σ_0": "Gleichstrom-Leitfähigkeit",
     "α": "Absorptionskoeffizient der Intensität",
@@ -83,7 +93,8 @@
     "π": "Kreiszahl",
     "μ": "Vorsilbe Mikro, ein Millionstel",
     "i": "imaginäre Einheit, i² = −1",
-    "ħ": "reduzierte Plancksche Konstante h/(2π)"
+    "ħ": "reduzierte Plancksche Konstante h/(2π)",
+    "t′": "früherer Zeitpunkt, über den integriert wird", "ω′": "Kreisfrequenz, über die integriert wird"
   }
   </script>
 </head>
@@ -91,6 +102,7 @@
   <main>
     <article class="thema">
       <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="t sg" d="M70 108L112 24L154 108Z"/><path class="t k" d="M14 92L88 72"/><path class="t" d="M88 72L134 68"/><path class="b k" d="M134 68L226 84"/><path class="l" d="M135 70L226 96"/><path class="a k" d="M136 72L226 108"/></svg>
         <h1><span class="betont">Dispersion</span></h1>
         <p class="untertitel">Warum ein Prisma Farben auffächert, warum Metalle spiegeln und warum kurze Lichtpulse im Glas länger werden.</p>
       </header>
@@ -99,13 +111,30 @@
 
         <section class="tab" id="verstehen" data-titel="Verstehen">
 
+          <div class="schaetzfrage">
+            <span class="titel">Schätz mal</span>
+            <p class="frage-text">Du siehst einen Regenbogen. Wo steht
+              gerade die Sonne?</p>
+            <div class="wahl">
+              <button data-richtig>Genau hinter dir</button>
+              <button>Hinter dem Regenbogen</button>
+              <button>Seitlich neben dir</button>
+            </div>
+            <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die
+              Sonne steht immer in deinem Rücken, und der Schatten deines
+              Kopfes zeigt auf die Mitte des Bogens. Jeder Mensch sieht
+              deshalb seinen eigenen Regenbogen. Warum das Licht aus genau
+              dieser Richtung kommt und warum es bunt ist, liest du
+              unten.</p>
+          </div>
+
           <p>Halte ein Glasprisma ins Sonnenlicht, und an der Wand erscheint ein Farbband von Rot bis Violett.
             Das weiße Licht enthielt alle Farben schon vorher. Das Prisma sortiert sie nur, weil es jede Farbe
             ein wenig anders bricht: Blau wird stärker abgelenkt als Rot (Abb. 1). Dass die Brechzahl von der
             Farbe, also von der Wellenlänge, abhängt, nennt man <strong>Dispersion</strong>.</p>
 
           <figure class="abbildung">
-            <svg class="abb" viewBox="0 0 360 190" role="img" aria-label="Ein weißer Lichtstrahl fällt von links auf ein Glasprisma. Im Glas und dahinter spaltet er in einen Fächer auf: Blaues Licht wird stärker abgelenkt als rotes."><path class="flaeche" d="M175 22L90.7 168L259.3 168Z" style="fill-opacity:0.08"/><path class="kurve" d="M175 22L90.7 168L259.3 168L175 22" fill="none"/><path class="kurve" d="M23.8 170.4L128.6 102.3" fill="none" style="stroke-width:2.2"/><path class="kurve blau" d="M128.6 102.3L222 103.4" fill="none" style="stroke-width:1.6"/><path class="kurve blau" d="M222 103.4L314.8 176.3" fill="none" style="stroke-width:1.8"/><text x="318.8" y="180.3" class="klein blau" text-anchor="start">blau</text><path class="kurve kupfer" d="M128.6 102.3L221.3 102.1" fill="none" style="stroke-width:1.6"/><path class="kurve kupfer" d="M221.3 102.1L321 165.2" fill="none" style="stroke-width:1.8"/><text x="325" y="169.2" class="klein kupfer" text-anchor="start">rot</text><text x="23.8" y="160.4" class="klein" text-anchor="start">weißes Licht</text><text x="175" y="184" class="klein" text-anchor="middle">Glasprisma (Flintglas)</text></svg>
+            <svg class="abb" viewBox="0 0 360 190" role="img" aria-label="Ein weißer Lichtstrahl fällt von links auf ein Glasprisma. Im Glas und dahinter spaltet er in einen Fächer auf: Blaues Licht wird stärker abgelenkt als rotes."><path class="flaeche" d="M175 22L90.7 168L259.3 168Z" style="fill-opacity:0.08"/><path class="kurve" d="M175 22L90.7 168L259.3 168L175 22" fill="none"/><path class="kurve" d="M23.8 170.4L128.6 102.3" fill="none" style="stroke-width:2.2"/><path class="kurve blau" d="M128.6 102.3L222 103.4" fill="none" style="stroke-width:1.6"/><path class="kurve blau" d="M222 103.4L314.8 176.3" fill="none" style="stroke-width:1.8"/><text x="318.8" y="180.3" class="klein blau" text-anchor="start">blau</text><path class="kurve kupfer" d="M128.6 102.3L221.3 102.1" fill="none" style="stroke-width:1.6"/><path class="kurve kupfer" d="M221.3 102.1L321 165.2" fill="none" style="stroke-width:1.8"/><text x="325" y="169.2" class="klein kupfer" text-anchor="start">rot</text><text x="12" y="187" class="klein" text-anchor="start">weißes Licht</text><text x="175" y="184" class="klein" text-anchor="middle">Glasprisma (Flintglas)</text></svg>
             <figcaption>Abb. 1: Weißes Licht in einem Prisma aus Flintglas. Für blaues Licht ($450\,\mathrm{nm}$) ist die
               Brechzahl $1{,}819$, für rotes ($650\,\mathrm{nm}$) nur $1{,}777$. Der Fächer hinter dem Prisma ist
               rund $6°$ breit; gezeichnet sind die echten Winkel.</figcaption>
@@ -114,6 +143,8 @@
           <p>Im <a href="../universum/optik-labor.html#prisma">Optik-Labor</a> kannst du das Prisma selbst drehen
             und das Glas wechseln. Mit Schwerflint wird der Fächer deutlich breiter als mit Kronglas.</p>
 
+          <h2>Warum bremst Glas blaues Licht stärker?</h2>
+
           <p>Woher kommt das? Licht ist eine elektromagnetische Welle, und im Glas sitzen Elektronen, die an ihre
             Atome gebunden sind wie kleine Kugeln an Federn. Das schwingende Feld der Welle rüttelt an ihnen, und die
             mitschwingenden Elektronen senden selbst Wellen aus. Diese überlagern sich mit der ursprünglichen Welle,
@@ -121,7 +152,9 @@
 
           <p>Jede Feder hat eine Eigenfrequenz. Bei den Elektronen im Glas liegt sie im Ultravioletten, also
             oberhalb des sichtbaren Lichts. Je näher die Lichtfrequenz an diese Eigenfrequenz heranrückt, desto
-            heftiger schwingen die Elektronen mit, wie eine Schaukel, die man fast im richtigen Takt anstößt. Blaues
+            heftiger schwingen die Elektronen mit, wie eine Schaukel, die man fast im richtigen Takt anstößt.</p>
+
+          <p>Blaues
             Licht liegt näher daran als rotes. Es bringt die Elektronen stärker in Bewegung, wird darum stärker
             gebremst und stärker gebrochen. Trifft das Licht die Eigenfrequenz genau, nehmen die Elektronen seine
             Energie auf: Das Glas absorbiert. Darum ist gewöhnliches Glas für kurzwelliges ultraviolettes Licht undurchsichtig.</p>
@@ -131,10 +164,13 @@
             <div class="formel-zeile">
               $$ n^2(\lambda_0) = 1 + \sum_j \frac{B_j\,\lambda_0^2}{\lambda_0^2 - C_j} $$
               <p><strong>Sellmeier-Gleichung.</strong> Die Brechzahl $n$ eines Glases in Abhängigkeit
-                von der Wellenlänge $\lambda_0$. Jeder Summand steht für eine Sorte mitschwingender
-                Elektronen; die Zahlen $B_j$ und $C_j$ misst man für jedes Glas.</p>
+                von der Wellenlänge $\lambda_0$. Jeder Summand steht für eine Eigenfrequenz
+                im Glas. Die meisten gehören zu Elektronen im Ultravioletten, dazu kommt eine der schwereren
+                Ionen im Infraroten. Die Zahlen $B_j$ und $C_j$ misst man für jedes Glas.</p>
             </div>
           </div>
+
+          <h2>Warum spiegeln Metalle?</h2>
 
           <p>Metalle sind ein Sonderfall. Ihre Leitungselektronen sind gar nicht gebunden, sie folgen dem Feld frei
             und schirmen es ab. Unterhalb einer bestimmten Frequenz, der Plasmafrequenz, wird das Licht darum fast
@@ -151,6 +187,8 @@
             </div>
           </div>
 
+          <h2>Was wird aus einem kurzen Lichtblitz?</h2>
+
           <p>Dispersion hat noch eine Folge, die man nicht sieht, aber messen kann. Ein sehr kurzer Lichtblitz
             besteht aus vielen Farben. Im Glas laufen sie verschieden schnell, der Blitz zieht sich in die Länge. In
             einer Glasfaser, die Daten über viele Kilometer trägt, verschwimmen so kurze Pulse ineinander, wenn man
@@ -166,6 +204,8 @@
             </div>
           </div>
 
+          <h2>Wie macht ein Tropfen einen Regenbogen?</h2>
+
           <div class="alltag">
             <span class="titel">Regenbogen und Diamant</span>
             <p>Ein Regenbogen ist ein Prisma aus Wassertropfen. Das Sonnenlicht wird im Tropfen gebrochen, innen
@@ -174,6 +214,8 @@
               geschliffener Diamant funkelt farbig, weil seine Brechzahl hoch ist und stark von der Farbe abhängt:
               Jeder Lichtstrahl wird mehrfach gebrochen und gespiegelt und dabei immer weiter aufgefächert.</p>
           </div>
+
+          <p class="modell-hinweis">Wie ein Atom auf Licht verschiedener Farbe antwortet, kannst du selbst ausprobieren: <a href="#modell-lorentz">zum Modell in der Vertiefung</a>.</p>
 
           <div class="merkkasten">
             <span class="titel">Das Wichtigste in Kürze</span>
@@ -185,19 +227,34 @@
 
           <div class="verstaendnis">
             <span class="titel">Verständnisfragen</span>
-            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann aufklappen.</p>
-            <details class="frage">
-              <summary>Sonnenlicht ist weiß. Wie entsteht daraus im Regenbogen ein Band aus Farben?</summary>
-              <p>Die Brechzahl von Wasser hängt ein wenig von der Wellenlänge ab: Für blaues Licht ist sie größer als für rotes. Beim Eintritt in einen Tropfen und beim Austritt wird Blau deshalb etwas stärker abgelenkt als Rot. Das weiße Licht enthält alle Farben, und jede verlässt die Tropfen unter einem etwas anderen Winkel. So fächert es sich zu einem Band auf.</p>
-            </details>
-            <details class="frage">
-              <summary>Warum ist Glas durchsichtig, während ein Metall spiegelt?</summary>
-              <p>Im Glas sind die Elektronen an Atome gebunden, und ihre Eigenfrequenzen liegen im Ultravioletten. Sichtbares Licht schwingt viel langsamer, regt sie nur schwach an und kommt fast ungeschwächt durch. Im Metall gibt es frei bewegliche Elektronen. Sie folgen dem Feld des Lichts so gut, dass sie es unterhalb ihrer Plasmafrequenz, die im Ultravioletten liegt, fast vollständig zurückwerfen.</p>
-            </details>
-            <details class="frage">
-              <summary>Ein sehr kurzer Lichtpuls läuft durch eine lange Glasfaser. Warum ist er am Ende länger als am Anfang?</summary>
-              <p>Ein kurzer Puls besteht nie aus einer einzigen Frequenz, sondern aus einem ganzen Bereich davon, und je kürzer der Puls, desto breiter dieser Bereich. Im Glas laufen die verschiedenen Frequenzanteile verschieden schnell. Über eine lange Strecke laufen sie deshalb auseinander, und der Puls zieht sich in die Länge.</p>
-            </details>
+            <p class="verstaendnis-hinweis">Ohne Rechnen: erst selbst überlegen, dann antippen.</p>
+            <div class="frage-klick">
+              <p class="frage-text">Sonnenlicht ist weiß. Wie entsteht daraus im Regenbogen ein Band aus Farben?</p>
+              <div class="wahl">
+                <button>Die Tropfen färben das Licht ein</button>
+                <button>Jeder Tropfen lässt nur eine Farbe durch</button>
+                <button data-richtig>Jede Farbe wird im Tropfen etwas anders gebrochen</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Die Brechzahl von Wasser hängt ein wenig von der Wellenlänge ab: Für blaues Licht ist sie größer als für rotes. Beim Eintritt in einen Tropfen und beim Austritt wird Blau deshalb etwas stärker abgelenkt als Rot. Das weiße Licht enthält alle Farben, und jede verlässt die Tropfen unter einem etwas anderen Winkel. So fächert es sich zu einem Band auf.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Warum ist Glas durchsichtig, während ein Metall spiegelt?</p>
+              <div class="wahl">
+                <button>Metall ist einfach glatter</button>
+                <button data-richtig>Im Metall sind die Elektronen frei beweglich</button>
+                <button>Glas enthält keine Elektronen</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Im Glas sind die Elektronen an Atome gebunden, und ihre Eigenfrequenzen liegen im Ultravioletten. Sichtbares Licht schwingt viel langsamer, regt sie nur schwach an und kommt fast ungeschwächt durch. Im Metall gibt es frei bewegliche Elektronen. Sie folgen dem Feld des Lichts so gut, dass sie es unterhalb ihrer Plasmafrequenz, die im Ultravioletten liegt, fast vollständig zurückwerfen.</p>
+            </div>
+            <div class="frage-klick">
+              <p class="frage-text">Ein sehr kurzer Lichtpuls läuft durch eine lange Glasfaser. Warum ist er am Ende länger als am Anfang?</p>
+              <div class="wahl">
+                <button data-richtig>Seine Farben laufen verschieden schnell</button>
+                <button>Das Glas dehnt sich aus</button>
+                <button>Er verliert unterwegs Energie</button>
+              </div>
+              <p class="aufloesung" hidden><strong class="ergebnis"></strong>Ein kurzer Puls besteht nie aus einer einzigen Frequenz, sondern aus einem ganzen Bereich davon, und je kürzer der Puls, desto breiter dieser Bereich. Im Glas laufen die verschiedenen Frequenzanteile verschieden schnell. Über eine lange Strecke laufen sie deshalb auseinander, und der Puls zieht sich in die Länge.</p>
+            </div>
           </div>
         </section>
 
@@ -243,30 +300,42 @@
           </figure>
 
           <h2 id="lorentz">Das Lorentz-Modell gebundener Elektronen</h2>
-          <p>Ein Dielektrikum ist neutral, homogen und isotrop. Seine Elektronen sind an die Atomrümpfe gebunden,
-            eine kleine Auslenkung $x$ erzeugt eine Rückstellkraft $-m\omega_0^2 x$. Stöße und Abstrahlung dämpfen die
-            Bewegung mit der Rate $\gamma$ (oft $\gamma = 1/\tau$ mit der Stoßzeit $\tau$). Das Feld der Welle
-            treibt die Schwingung. Die magnetische Kraft ist um den Faktor $v/c_0$ kleiner und fällt weg:</p>
-          $$ m\ddot x + m\gamma\dot x + m\omega_0^2 x = qE . $$
-          <p>Das ist eine <a href="../schwingungen-wellen/erzwungene-schwingung.html">erzwungene Schwingung</a>. Mit
-            $E = E_0\,e^{-\mathrm{i}\omega t}$ und dem Ansatz $x = x_0\,e^{-\mathrm{i}\omega t}$ wird
-            $\mathrm{d}/\mathrm{d}t \to -\mathrm{i}\omega$, und die Auslenkung ist</p>
-          $$ x(\omega) = \frac{q}{m}\,\frac{E}{\omega_0^2 - \omega^2 - \mathrm{i}\gamma\omega} . $$
-          <p>Jedes Atom trägt das Dipolmoment $p = qx$. Bei $N$ Oszillatoren pro Volumen ist die Polarisation
-            $P = Np = \varepsilon_0\chi E$, und die <strong>Suszeptibilität</strong> wird</p>
-          $$ \chi(\omega) = \frac{\omega_\text{p}^2}{\omega_0^2 - \omega^2 - \mathrm{i}\gamma\omega}, \qquad \omega_\text{p}^2 = \frac{Nq^2}{\varepsilon_0 m} . $$
-          <p>Die Abkürzung $\omega_\text{p}$ misst hier nur, wie stark die Resonanz ist; ihren Namen
-            <em>Plasmafrequenz</em> verdient sie erst bei freien Elektronen (siehe <a href="#metalle">Metalle</a>).
-            Die Suszeptibilität ist komplex, $\chi = \chi' + \mathrm{i}\chi''$, weil die Elektronen dem Feld mit
-            Verzögerung folgen. Mit $\varepsilon = 1 + \chi$ und $\mu_\text{r} = 1$ erhält man die
-            <strong>komplexe Brechzahl</strong></p>
-          $$ \tilde n(\omega) = \sqrt{1 + \chi(\omega)} = n(\omega) + \mathrm{i}\kappa(\omega) . $$
-          <p>Was die beiden Teile bedeuten, zeigt die ebene Welle im Medium:</p>
-          $$ E = E_0\,e^{\mathrm{i}(\tilde n k_0 z - \omega t)} = E_0\,\underbrace{e^{-\kappa k_0 z}}_{\text{Dämpfung}}\;\underbrace{e^{\mathrm{i}(n k_0 z - \omega t)}}_{\text{Ausbreitung}}, \qquad k_0 = \frac{\omega}{c_0} . $$
-          <p>Der Realteil $n$ bestimmt die Phasengeschwindigkeit, der Imaginärteil $\kappa$ die Abschwächung. Die
-            Intensität $I \propto |E|^2$ fällt exponentiell, $I = I_0\,e^{-\alpha z}$, mit dem
-            <strong>Absorptionskoeffizienten</strong></p>
-          $$ \alpha = 2k_0\kappa = \frac{2\omega\kappa}{c_0} . $$
+          <ol class="herleitung">
+            <li>
+              <p>Ein Dielektrikum ist neutral, homogen und isotrop. Seine Elektronen sind an die Atomrümpfe gebunden,
+                eine kleine Auslenkung $x$ erzeugt eine Rückstellkraft $-m\omega_0^2 x$. Stöße und Abstrahlung dämpfen die
+                Bewegung mit der Rate $\gamma$ (oft $\gamma = 1/\tau$ mit der Stoßzeit $\tau$). Das Feld der Welle
+                treibt die Schwingung. Die magnetische Kraft ist um den Faktor $v/c_0$ kleiner und fällt weg:</p>
+              $$ m\ddot x + m\gamma\dot x + m\omega_0^2 x = qE . $$
+            </li>
+            <li>
+              <p>Das ist eine <a href="../schwingungen-wellen/erzwungene-schwingung.html">erzwungene Schwingung</a>. Mit
+                $E = E_0\,e^{-\mathrm{i}\omega t}$ und dem Ansatz $x = x_0\,e^{-\mathrm{i}\omega t}$ wird
+                $\mathrm{d}/\mathrm{d}t \to -\mathrm{i}\omega$, und die Auslenkung ist</p>
+              $$ x(\omega) = \frac{q}{m}\,\frac{E}{\omega_0^2 - \omega^2 - \mathrm{i}\gamma\omega} . $$
+            </li>
+            <li>
+              <p>Jedes Atom trägt das Dipolmoment $p = qx$. Bei $N$ Oszillatoren pro Volumen ist die Polarisation
+                $P = Np = \varepsilon_0\chi E$, und die <strong>Suszeptibilität</strong> wird</p>
+              $$ \chi(\omega) = \frac{\omega_\text{p}^2}{\omega_0^2 - \omega^2 - \mathrm{i}\gamma\omega}, \qquad \omega_\text{p}^2 = \frac{Nq^2}{\varepsilon_0 m} . $$
+            </li>
+            <li>
+              <p>Die Abkürzung $\omega_\text{p}$ misst hier nur, wie stark die Resonanz ist; ihren Namen
+                <em>Plasmafrequenz</em> verdient sie erst bei freien Elektronen (siehe <a href="#metalle">Metalle</a>).
+                Die Suszeptibilität ist komplex, $\chi = \chi' + \mathrm{i}\chi''$, weil die Elektronen dem Feld mit
+                Verzögerung folgen. Mit $\varepsilon = 1 + \chi$ und $\mu_\text{r} = 1$ erhält man die
+                <strong>komplexe Brechzahl</strong></p>
+              $$ \tilde n(\omega) = \sqrt{1 + \chi(\omega)} = n(\omega) + \mathrm{i}\kappa(\omega) . $$
+            </li>
+            <li>
+              <p>Was die beiden Teile bedeuten, zeigt die ebene Welle im Medium:</p>
+              $$ \begin{gathered} E = E_0\,e^{\mathrm{i}(\tilde n k_0 z - \omega t)} = E_0\,\underbrace{e^{-\kappa k_0 z}}_{\text{Dämpfung}}\;\underbrace{e^{\mathrm{i}(n k_0 z - \omega t)}}_{\text{Ausbreitung}}, \\ k_0 = \frac{\omega}{c_0} . \end{gathered} $$
+              <p>Der Realteil $n$ bestimmt die Phasengeschwindigkeit, der Imaginärteil $\kappa$ die Abschwächung. Die
+                Intensität $I \propto |E|^2$ fällt exponentiell, $I = I_0\,e^{-\alpha z}$, mit dem
+                <strong>Absorptionskoeffizienten</strong></p>
+              $$ \alpha = 2k_0\kappa = \frac{2\omega\kappa}{c_0} . $$
+            </li>
+          </ol>
 
           <figure class="abbildung">
             <svg class="abb" viewBox="0 0 360 262" role="img" aria-label="Lorentz-Oszillator: oben der Absorptionsanteil kappa als Glockenkurve um die Resonanzfrequenz, unten die Brechzahl n. Sie steigt unterhalb der Resonanz über 1 an, fällt im Resonanzbereich steil ab und liegt darüber unter 1."><path class="flaeche" d="M179.5 16L211.6 16L211.6 96L179.5 96Z" style="fill-opacity:0.08"/><path class="flaeche" d="M179.5 124L211.6 124L211.6 228L179.5 228Z" style="fill-opacity:0.08"/><path class="achse" d="M40 12L40 96L345 96" fill="none"/><path class="achse" d="M40 120L40 228L345 228" fill="none"/><path class="hilfslinie" d="M192.5 16L192.5 228" fill="none"/><path class="hilfslinie" d="M40 176L345 176" fill="none"/><path class="kurve kupfer" d="M40 95.5L90.9 94.9L120.5 93.8L140.8 91.9L150 90.2L156.6 88.3L161.2 86.4L166.3 83.5L170.4 80.2L174.4 75.8L178 70.6L181.6 64L186.6 52.8L190.7 44.7L192.8 42.1L194.8 41L196.8 41.5L198.4 42.8L199.4 44.1L204 52.6L208 61.4L212.6 70L214.6 73.1L218.2 77.7L224.3 83.2L229.4 86.2L235 88.5L240.6 90.1L247.7 91.5L255.9 92.6L267.6 93.6L301.2 94.9L345 95.4" fill="none" style="stroke-width:1.8"/><path class="kurve blau" d="M40 168.5L66 167.5L91.4 166L112.3 164.1L127.1 162.1L138.8 159.9L149 157.3L155.1 155.3L162.7 152.3L174.4 147.1L178.5 146.1L180 146.1L182.1 146.6L184.1 147.9L185.6 149.6L187.7 152.8L190.7 159.9L197.8 182.7L201.9 193.6L203.4 196.5L206 200L208 201.7L209.6 202.4L212.1 202.8L215.2 202.3L221.3 200L230.9 195.7L240.1 192.4L251.3 189.4L262 187.3L276.8 185.2L297.6 183.2L321.1 181.7L345 180.7" fill="none" style="stroke-width:1.8"/><text x="34" y="180" class="klein" text-anchor="end">1</text><text x="46" y="20" class="klein kupfer" text-anchor="start">κ (Absorption)</text><text x="46" y="128" class="klein blau" text-anchor="start">n (Brechzahl)</text><text x="192.5" y="243" class="klein" text-anchor="middle">ω₀</text><text x="345" y="243" class="klein" text-anchor="end">ω</text><text x="119.8" y="220" class="klein" text-anchor="middle">normal</text><text x="195.6" y="220" class="klein halo" text-anchor="middle">anomal</text><text x="284" y="220" class="klein" text-anchor="middle">normal</text><text x="195.6" y="258" class="klein" text-anchor="middle">Bereich starker Absorption</text></svg>
@@ -291,7 +360,7 @@
 
           <p>Im Modell kannst du die Frequenz verändern und den Dipol mit dem Feld vergleichen:</p>
 
-          <figure class="interaktiv" data-modell="lorentz">
+          <figure class="interaktiv" id="modell-lorentz" data-modell="lorentz">
             <span class="titel">Zum Ausprobieren</span>
             <figcaption>Oben Brechzahl $n$ (blau) und Absorption $\kappa$ (rot) eines Lorentz-Oszillators mit
               $\omega_\text{p} = 0{,}3\,\omega_0$, die Punkte markieren die gewählte Frequenz. Unten das Feld der Welle und das
@@ -357,7 +426,7 @@
             $\omega \lt \omega_\text{p}$ ist.</p>
 
           <figure class="abbildung">
-            <svg class="abb" viewBox="0 0 360 196" role="img" aria-label="Drude-Modell eines Metalls: links der Realteil der dielektrischen Funktion, negativ unterhalb der Plasmafrequenz und positiv darüber; rechts das Reflexionsvermögen, nahe 1 bis zur Plasmafrequenz, dann steiler Abfall."><path class="achse" d="M34 14L34 150" fill="none"/><path class="achse" d="M34 51.7L168 51.7" fill="none"/><path class="kurve blau" d="M59.4 148.3L62 126L64.3 111.1L66.6 99.2L69.9 86L73.5 75.1L76.8 67.5L81.4 59.4L86.7 52.6L92.3 47.3L95.9 44.6L100.5 41.8L108.8 38L117.6 35.1L128.5 32.6L140.4 30.7L154.8 29.1L168 28.1" fill="none" style="stroke-width:1.8"/><path class="hilfslinie" d="M87.6 18L87.6 150" fill="none"/><text x="91.6" y="66.7" class="klein" text-anchor="start">ω<tspan dy="3" style="font-size:8.5px">p</tspan></text><text x="29" y="27.6" class="klein" text-anchor="end">1</text><path class="achse" d="M30 23.6L34 23.6" fill="none"/><text x="29" y="140" class="klein" text-anchor="end">−3</text><path class="achse" d="M30 136L34 136" fill="none"/><text x="135.8" y="15.6" class="klein blau" text-anchor="middle">ε′(ω)</text><text x="168" y="45.7" class="klein" text-anchor="end">ω</text><text x="101" y="176" class="klein" text-anchor="middle">dielektrische Funktion</text><path class="achse" d="M210 14L210 150L345 150" fill="none"/><path class="hilfslinie" d="M264 18L264 150" fill="none"/><path class="kurve kupfer" d="M212.7 33L234.3 34L240.9 34.7L247.2 35.8L252.2 37.3L255.5 39L257.5 40.6L259.8 43.7L260.8 45.9L261.8 49.3L262.8 55.4L263.8 69.1L265.4 102.1L266.7 115.7L267.7 122.1L269.7 130.2L271.7 135.1L274 138.8L277 141.9L280.3 144.1L285.6 146.2L291 147.4L295.9 148.1L314.5 149.3L345 149.8" fill="none" style="stroke-width:1.8"/><text x="264" y="164" class="klein" text-anchor="middle">ω<tspan dy="3" style="font-size:8.5px">p</tspan></text><text x="205" y="30" class="klein" text-anchor="end">1</text><path class="achse" d="M206 26L210 26" fill="none"/><text x="205" y="154" class="klein" text-anchor="end">0</text><text x="345" y="164" class="klein" text-anchor="end">ω</text><text x="304.5" y="30" class="klein kupfer" text-anchor="middle">R(ω)</text><text x="277.5" y="176" class="klein" text-anchor="middle">Reflexionsvermögen</text><text x="237" y="81.8" class="klein" text-anchor="middle">spiegelt</text><text x="307.2" y="97.9" class="klein" text-anchor="middle">durchsichtig</text></svg>
+            <svg class="abb" viewBox="0 0 360 196" role="img" aria-label="Drude-Modell eines Metalls: links der Realteil der dielektrischen Funktion, negativ unterhalb der Plasmafrequenz und positiv darüber; rechts das Reflexionsvermögen, nahe 1 bis zur Plasmafrequenz, dann steiler Abfall."><path class="achse" d="M34 14L34 150" fill="none"/><path class="achse" d="M34 51.7L168 51.7" fill="none"/><path class="kurve blau" d="M59.4 148.3L62 126L64.3 111.1L66.6 99.2L69.9 86L73.5 75.1L76.8 67.5L81.4 59.4L86.7 52.6L92.3 47.3L95.9 44.6L100.5 41.8L108.8 38L117.6 35.1L128.5 32.6L140.4 30.7L154.8 29.1L168 28.1" fill="none" style="stroke-width:1.8"/><path class="hilfslinie" d="M87.6 18L87.6 150" fill="none"/><text x="91.6" y="66.7" class="klein" text-anchor="start">ω<tspan dy="3" style="font-size:8.5px">p</tspan></text><text x="29" y="27.6" class="klein" text-anchor="end">1</text><path class="achse" d="M30 23.6L34 23.6" fill="none"/><text x="29" y="140" class="klein" text-anchor="end">−3</text><path class="achse" d="M30 136L34 136" fill="none"/><text x="135.8" y="15.6" class="klein blau" text-anchor="middle">ε′(ω)</text><text x="168" y="45.7" class="klein" text-anchor="end">ω</text><text x="101" y="184" class="klein" text-anchor="middle">dielektrische Funktion</text><path class="achse" d="M210 14L210 150L345 150" fill="none"/><path class="hilfslinie" d="M264 18L264 150" fill="none"/><path class="kurve kupfer" d="M212.7 33L234.3 34L240.9 34.7L247.2 35.8L252.2 37.3L255.5 39L257.5 40.6L259.8 43.7L260.8 45.9L261.8 49.3L262.8 55.4L263.8 69.1L265.4 102.1L266.7 115.7L267.7 122.1L269.7 130.2L271.7 135.1L274 138.8L277 141.9L280.3 144.1L285.6 146.2L291 147.4L295.9 148.1L314.5 149.3L345 149.8" fill="none" style="stroke-width:1.8"/><text x="264" y="164" class="klein" text-anchor="middle">ω<tspan dy="3" style="font-size:8.5px">p</tspan></text><text x="205" y="30" class="klein" text-anchor="end">1</text><path class="achse" d="M206 26L210 26" fill="none"/><text x="205" y="154" class="klein" text-anchor="end">0</text><text x="345" y="164" class="klein" text-anchor="end">ω</text><text x="304.5" y="30" class="klein kupfer" text-anchor="middle">R(ω)</text><text x="277.5" y="184" class="klein" text-anchor="middle">Reflexionsvermögen</text><text x="237" y="81.8" class="klein" text-anchor="middle">spiegelt</text><text x="307.2" y="97.9" class="klein" text-anchor="middle">durchsichtig</text></svg>
             <figcaption>Abb. 5: Drude-Metall mit kleiner Dämpfung ($1/\tau = 0{,}03\,\omega_\text{p}$). Links der Realteil der
               dielektrischen Funktion, rechts das Reflexionsvermögen bei senkrechtem Einfall. Unterhalb von
               $\omega_\text{p}$ ist $\varepsilon' \lt 0$, und das Metall spiegelt; oberhalb wird es durchsichtig.</figcaption>
@@ -377,7 +446,7 @@
             </table>
           </div>
           <p>Alkalimetalle werden tatsächlich im Ultravioletten durchsichtig, Natrium unterhalb von etwa
-            $210\,\mathrm{nm}$ (Beispiel 2). Bei Kupfer und Gold setzt schon im Sichtbaren eine zusätzliche Absorption
+            $210\,\mathrm{nm}$ (Beispiel 2). Bei Kupfer und <a href="../alltag/gold.html">Gold</a> setzt schon im Sichtbaren eine zusätzliche Absorption
             ein, weil gebundene Elektronen tieferer Schalen angeregt werden. Sie schluckt den blauen Teil des
             Spektrums, darum sind diese Metalle rötlich bzw. gelb. Aluminium bleibt bis tief ins Ultraviolette ein
             guter Spiegel. Wie tief Licht eindringt, folgt aus $\kappa$: Für Aluminium bei $633\,\mathrm{nm}$ ist $\kappa \approx 7$, und die
@@ -393,7 +462,7 @@
           <h2 id="pulse">Pulse zerlaufen: Gruppengeschwindigkeitsdispersion</h2>
           <p>Ein kurzer Puls der Dauer $\tau_0$ enthält ein Frequenzband der Breite $\Delta\omega \approx 1/\tau_0$. Entwickelt man
             $k(\omega)$ um die Mittenfrequenz,</p>
-          $$ k(\omega) = k(\omega_0) + \frac{1}{v_\text{gr}}\,(\omega - \omega_0) + \frac{\beta_2}{2}\,(\omega - \omega_0)^2 + \ldots, \qquad \beta_2 = \frac{\mathrm{d}^2 k}{\mathrm{d}\omega^2} = \frac{\mathrm{d}}{\mathrm{d}\omega}\frac{1}{v_\text{gr}} , $$
+          $$ \begin{gathered} k(\omega) = k(\omega_0) + \frac{1}{v_\text{gr}}\,(\omega - \omega_0) + \frac{\beta_2}{2}\,(\omega - \omega_0)^2 + \ldots, \\ \beta_2 = \frac{\mathrm{d}^2 k}{\mathrm{d}\omega^2} = \frac{\mathrm{d}}{\mathrm{d}\omega}\frac{1}{v_\text{gr}} , \end{gathered} $$
           <p>dann bestimmt das zweite Glied, wie schnell der Puls läuft, und das dritte, ob er seine Form behält. Die
             <strong>Gruppengeschwindigkeitsdispersion</strong> $\beta_2$ (englisch GVD) gibt an, wie stark die Laufzeit pro
             Länge von der Frequenz abhängt. Ausgedrückt durch die Brechzahl ist</p>
@@ -426,7 +495,7 @@
 
           <h2 id="signal">Schneller als das Licht?</h2>
           <p>Im Bereich anomaler Dispersion kann $\mathrm{d}n/\mathrm{d}\omega$ so stark negativ werden, dass $n_\text{gr} \lt 1$ oder sogar
-            negativ ist. Dann ist $v_\text{gr} \gt c_0$, und das Maximum eines Pulses verlässt das Medium früher, als es im
+            negativ ist. Dann ist $v_\text{gr} \gt c_0$ oder negativ, und das Maximum eines Pulses verlässt das Medium früher, als es im
             Vakuum ankäme. Experimente haben das bestätigt. Es verletzt die Kausalität trotzdem nicht. Genau dort ist die
             Absorption stark, der Puls wird geschwächt und verformt, und die Gruppengeschwindigkeit beschreibt nicht
             mehr den Energietransport. Das Medium formt aus der vorderen Flanke einen neuen Gipfel. Der allererste
@@ -435,7 +504,7 @@
 
           <h2 id="kramers-kronig">Kausalität: Kramers-Kronig-Relationen</h2>
           <p>Die Polarisation zur Zeit $t$ hängt vom Feld zu allen früheren Zeiten ab. Nach dem Faltungssatz gilt</p>
-          $$ P(t) = \varepsilon_0 \int_{-\infty}^{\infty} R(t - t')\,E(t')\,\mathrm{d}t', \qquad R(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty}\chi(\omega)\,e^{-\mathrm{i}\omega t}\,\mathrm{d}\omega . $$
+          $$ \begin{gathered} P(t) = \varepsilon_0 \int_{-\infty}^{\infty} R(t - t')\,E(t')\,\mathrm{d}t', \\ R(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty}\chi(\omega)\,e^{-\mathrm{i}\omega t}\,\mathrm{d}\omega . \end{gathered} $$
           <p>Die Antwortfunktion $R(t)$ beschreibt, wie das Medium auf einen kurzen Feldstoß reagiert. Würde es sofort
             antworten, wäre $R(t) = \chi_0\,\delta(t)$ und $\chi$ eine Konstante: ohne Dispersion. Dispersion heißt also, dass sich
             das Medium eine Weile an das Feld erinnert. Kausalität verlangt außerdem $R(t) = 0$ für $t \lt 0$, das Medium
@@ -444,7 +513,7 @@
             <a href="../funktionentheorie/cauchy.html#integralformel">Cauchyschen Integralformel</a> auf einem
             Halbkreis in dieser Halbebene folgen die <strong>Kramers-Kronig-Relationen</strong>
             (1926/27):</p>
-          $$ \chi'(\omega) = \frac{2}{\pi}\,\mathcal{P}\!\!\int_0^\infty \frac{\omega'\chi''(\omega')}{\omega'^2 - \omega^2}\,\mathrm{d}\omega', \qquad \chi''(\omega) = -\frac{2\omega}{\pi}\,\mathcal{P}\!\!\int_0^\infty \frac{\chi'(\omega')}{\omega'^2 - \omega^2}\,\mathrm{d}\omega' . $$
+          $$ \begin{gathered} \chi'(\omega) = \frac{2}{\pi}\,\mathcal{P}\!\!\int_0^\infty \frac{\omega'\chi''(\omega')}{\omega'^2 - \omega^2}\,\mathrm{d}\omega', \\ \chi''(\omega) = -\frac{2\omega}{\pi}\,\mathcal{P}\!\!\int_0^\infty \frac{\chi'(\omega')}{\omega'^2 - \omega^2}\,\mathrm{d}\omega' . \end{gathered} $$
           <p>Das $\mathcal{P}$ steht für den Cauchyschen Hauptwert, der die Polstelle bei $\omega' = \omega$ symmetrisch
             ausspart. Real- und Imaginärteil sind nicht unabhängig: Wer das Absorptionsspektrum über alle Frequenzen
             kennt, kann die Brechzahl ausrechnen und umgekehrt. Ein Material mit Dispersion muss bei irgendeiner
@@ -453,7 +522,7 @@
 
           <div class="merkkasten">
             <span class="titel">Dispersion auf einen Blick</span>
-            <p>$$ \tilde n = n + \mathrm{i}\kappa = \sqrt{1 + \chi(\omega)}, \qquad \chi(\omega) = \sum_j \frac{\omega_{\text{p},j}^2}{\omega_j^2 - \omega^2 - \mathrm{i}\gamma_j\omega} $$
+            <p>$$ \begin{gathered} \tilde n = n + \mathrm{i}\kappa = \sqrt{1 + \chi(\omega)}, \\ \chi(\omega) = \sum_j \frac{\omega_{\text{p},j}^2}{\omega_j^2 - \omega^2 - \mathrm{i}\gamma_j\omega} \end{gathered} $$
               Fern von Resonanzen ist die Dispersion normal und die Absorption klein, nahe einer Resonanz ist sie
               anomal und die Absorption groß. Freie Elektronen ($\omega_j = 0$) spiegeln unterhalb der Plasmafrequenz.
               Pulse laufen mit $v_\text{gr} = c_0/n_\text{gr}$ und verbreitern sich mit $\beta_2$.</p>
@@ -462,7 +531,7 @@
 
         <section class="tab" id="beispiele" data-titel="Beispielrechnungen">
 
-          <div class="beispiel" data-symbole='{"t_\\text{ph}": "Laufzeit eines Wellenbergs", "t_\\text{gr}": "Laufzeit des Pulses", "Δt": "Unterschied der Laufzeiten"}'>
+          <div class="beispiel" data-symbole='{"t_ph": "Laufzeit eines Wellenbergs", "t_gr": "Laufzeit des Pulses", "t": "Laufzeit (Δt: Unterschied der Laufzeiten)"}'>
             <h3>Beispiel 1: Wie schnell ist ein Puls in Glas?</h3>
             <p><strong>Gegeben:</strong> Kronglas BK7 bei $\lambda_0 = 550\,\mathrm{nm}$: $n = 1{,}5185$ und
               $\mathrm{d}n/\mathrm{d}\lambda_0 = -0{,}0503\,\mu\mathrm{m}^{-1}$ (aus der Sellmeier-Gleichung). Ein Block der Länge $L = 10{,}0\,\mathrm{cm}$.<br>
@@ -470,13 +539,13 @@
               durch den Block.</p>
 
             <p><strong>1. Gruppenindex.</strong>
-              $$ n_\text{gr} = n - \lambda_0\,\frac{\mathrm{d}n}{\mathrm{d}\lambda_0} = 1{,}5185 - 0{,}550\,\mu\mathrm{m}\cdot(-0{,}0503\,\mu\mathrm{m}^{-1}) = 1{,}5185 + 0{,}0277 = 1{,}5462 . $$</p>
+              $$ \begin{aligned} n_\text{gr} &= n - \lambda_0\,\frac{\mathrm{d}n}{\mathrm{d}\lambda_0} \\ &= 1{,}5185 - 0{,}550\,\mu\mathrm{m}\cdot(-0{,}0503\,\mu\mathrm{m}^{-1}) \\ &= 1{,}5185 + 0{,}0277 = 1{,}5462 . \end{aligned} $$</p>
 
             <p><strong>2. Geschwindigkeiten.</strong>
-              $$ v_\text{ph} = \frac{c_0}{n} = \frac{2{,}998\cdot 10^{8}\,\mathrm{m/s}}{1{,}5185} = 1{,}974\cdot 10^{8}\,\mathrm{m/s}, \qquad v_\text{gr} = \frac{c_0}{n_\text{gr}} = 1{,}939\cdot 10^{8}\,\mathrm{m/s} . $$</p>
+              $$ \begin{gathered} v_\text{ph} = \frac{c_0}{n} = \frac{2{,}998\cdot 10^{8}\,\mathrm{m/s}}{1{,}5185} = 1{,}974\cdot 10^{8}\,\mathrm{m/s}, \\ v_\text{gr} = \frac{c_0}{n_\text{gr}} = 1{,}939\cdot 10^{8}\,\mathrm{m/s} . \end{gathered} $$</p>
 
             <p><strong>3. Laufzeiten.</strong>
-              $$ t_\text{ph} = \frac{L}{v_\text{ph}} = \frac{0{,}100\,\mathrm{m}}{1{,}974\cdot 10^{8}\,\mathrm{m/s}} = 506{,}5\,\mathrm{ps}, \qquad t_\text{gr} = \frac{L\,n_\text{gr}}{c_0} = 515{,}7\,\mathrm{ps} , $$
+              $$ \begin{gathered} t_\text{ph} = \frac{L}{v_\text{ph}} = \frac{0{,}100\,\mathrm{m}}{1{,}974\cdot 10^{8}\,\mathrm{m/s}} = 506{,}5\,\mathrm{ps}, \\ t_\text{gr} = \frac{L\,n_\text{gr}}{c_0} = 515{,}7\,\mathrm{ps} , \end{gathered} $$
               der Unterschied ist $\Delta t = 9{,}2\,\mathrm{ps}$.</p>
 
             <p>Einheitencheck: $\mu\mathrm{m}\cdot\mu\mathrm{m}^{-1}$ ist einheitenlos, $\mathrm{m}/(\mathrm{m/s}) = \mathrm{s}$ ✓</p>
@@ -488,7 +557,7 @@
               Pulsen misst, macht das einen echten Unterschied.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"ρ": "Dichte", "M": "molare Masse", "N_\\text{A}": "Avogadro-Konstante", "λ_\\text{p}": "Wellenlänge zur Plasmafrequenz", "ħ": "reduziertes Plancksches Wirkungsquantum"}'>
+          <div class="beispiel" data-symbole='{"ρ": "Dichte", "M": "molare Masse", "N_A": "Avogadro-Konstante", "λ_p": "Wellenlänge zur Plasmafrequenz", "ħ": "reduziertes Plancksches Wirkungsquantum"}'>
             <h3>Beispiel 2: Wann wird Natrium durchsichtig?</h3>
             <p><strong>Gegeben:</strong> Natrium, Dichte $\rho = 0{,}968\,\mathrm{g/cm^3}$, molare Masse $M = 22{,}99\,\mathrm{g/mol}$, ein
               Leitungselektron pro Atom.<br>
@@ -496,10 +565,10 @@
               und bei $200\,\mathrm{nm}$.</p>
 
             <p><strong>1. Elektronendichte.</strong>
-              $$ N = \frac{\rho}{M}\,N_\text{A} = \frac{968\,\mathrm{kg/m^3}}{0{,}02299\,\mathrm{kg/mol}}\cdot 6{,}022\cdot 10^{23}\,\mathrm{mol^{-1}} = 2{,}54\cdot 10^{28}\,\mathrm{m^{-3}} . $$</p>
+              $$ \begin{aligned} N &= \frac{\rho}{M}\,N_\text{A} \\ &= \frac{968\,\mathrm{kg/m^3}}{0{,}02299\,\mathrm{kg/mol}}\cdot 6{,}022\cdot 10^{23}\,\mathrm{mol^{-1}} \\ &= 2{,}54\cdot 10^{28}\,\mathrm{m^{-3}} . \end{aligned} $$</p>
 
             <p><strong>2. Plasmafrequenz.</strong>
-              $$ \omega_\text{p} = \sqrt{\frac{Ne^2}{\varepsilon_0 m}} = \sqrt{\frac{2{,}54\cdot 10^{28}\,\mathrm{m^{-3}}\cdot(1{,}602\cdot 10^{-19}\,\mathrm{C})^2}{8{,}854\cdot 10^{-12}\,\mathrm{F/m}\cdot 9{,}109\cdot 10^{-31}\,\mathrm{kg}}} = 8{,}98\cdot 10^{15}\,\mathrm{s^{-1}} , $$
+              $$ \begin{aligned} \omega_\text{p} &= \sqrt{\frac{Ne^2}{\varepsilon_0 m}} \\ &= \sqrt{\frac{2{,}54\cdot 10^{28}\,\mathrm{m^{-3}}\cdot(1{,}602\cdot 10^{-19}\,\mathrm{C})^2}{8{,}854\cdot 10^{-12}\,\mathrm{F/m}\cdot 9{,}109\cdot 10^{-31}\,\mathrm{kg}}} \\ &= 8{,}98\cdot 10^{15}\,\mathrm{s^{-1}} , \end{aligned} $$
               das sind $\hbar\omega_\text{p} = 5{,}9\,\mathrm{eV}$.</p>
 
             <p><strong>3. Wellenlänge.</strong>
@@ -517,7 +586,7 @@
               überein. Im ganzen sichtbaren Bereich ist $\varepsilon$ stark negativ: Natrium glänzt silbern.</p>
           </div>
 
-          <div class="beispiel" data-symbole='{"Δλ": "Breite des Spektrums"}'>
+          <div class="beispiel" data-symbole='{"Δλ": "Breite des Spektrums", "τ": "Pulsdauer (Halbwertsbreite) nach der Strecke L"}'>
             <h3>Beispiel 3: Ein Femtosekundenpuls im Glasfenster</h3>
             <p><strong>Gegeben:</strong> Gaußpuls bei $\lambda_0 = 800\,\mathrm{nm}$ mit $\tau_0 = 10\,\mathrm{fs}$ Halbwertsbreite, so kurz,
               wie seine Bandbreite erlaubt. Er durchläuft ein Fenster aus BK7, $L = 5{,}0\,\mathrm{mm}$, mit
@@ -525,10 +594,10 @@
               <strong>Gesucht:</strong> $\beta_2$, die Pulsdauer hinter dem Fenster; Vergleich mit einem $100\,\mathrm{fs}$-Puls.</p>
 
             <p><strong>1. GVD.</strong> Mit $\mathrm{d}^2 n/\mathrm{d}\lambda_0^2 = 0{,}0492\cdot 10^{12}\,\mathrm{m^{-2}}$:
-              $$ \beta_2 = \frac{(8{,}00\cdot 10^{-7}\,\mathrm{m})^3}{2\pi\,(2{,}998\cdot 10^{8}\,\mathrm{m/s})^2}\cdot 4{,}92\cdot 10^{10}\,\mathrm{m^{-2}} = 4{,}46\cdot 10^{-26}\,\mathrm{s^2/m} = 44{,}6\,\mathrm{fs^2/mm} . $$</p>
+              $$ \begin{aligned} \beta_2 &= \frac{(8{,}00\cdot 10^{-7}\,\mathrm{m})^3}{2\pi\,(2{,}998\cdot 10^{8}\,\mathrm{m/s})^2}\cdot 4{,}92\cdot 10^{10}\,\mathrm{m^{-2}} \\ &= 4{,}46\cdot 10^{-26}\,\mathrm{s^2/m} = 44{,}6\,\mathrm{fs^2/mm} . \end{aligned} $$</p>
 
             <p><strong>2. Verbreiterung.</strong> $\beta_2 L = 44{,}6\,\mathrm{fs^2/mm}\cdot 5{,}0\,\mathrm{mm} = 223\,\mathrm{fs^2}$, also
-              $$ \frac{4\ln 2\;\beta_2 L}{\tau_0^2} = \frac{2{,}773\cdot 223\,\mathrm{fs^2}}{(10\,\mathrm{fs})^2} = 6{,}18, \qquad \tau = 10\,\mathrm{fs}\cdot\sqrt{1 + 6{,}18^2} = 63\,\mathrm{fs} . $$</p>
+              $$ \begin{gathered} \frac{4\ln 2\;\beta_2 L}{\tau_0^2} = \frac{2{,}773\cdot 223\,\mathrm{fs^2}}{(10\,\mathrm{fs})^2} = 6{,}18, \\ \tau = 10\,\mathrm{fs}\cdot\sqrt{1 + 6{,}18^2} = 63\,\mathrm{fs} . \end{gathered} $$</p>
 
             <p><strong>3. Längerer Puls.</strong> Für $\tau_0 = 100\,\mathrm{fs}$ ist der Bruch $2{,}773\cdot 223/10^4 = 0{,}062$, und
               $\tau = 100\,\mathrm{fs}\cdot\sqrt{1 + 0{,}0038} = 100{,}2\,\mathrm{fs}$.</p>
@@ -560,6 +629,13 @@
               <li>Unter welchem Winkel verlassen beide Farben eine planparallele Platte, und warum sieht man darum durch
                 ein Fenster keine farbigen Ränder?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Winkel für Blau <span class="eingabe"><input data-wert="27.619" data-einheit="°" data-toleranz="0.005"> <span class="einheit">°</span></span></label>
+              <label>Winkel für Rot <span class="eingabe"><input data-wert="27.833" data-einheit="°" data-toleranz="0.005"> <span class="einheit">°</span></span></label>
+              <label>Geschwindigkeit Blau <span class="eingabe"><input data-wert="1.9655" data-einheit="· 10⁸ m/s" data-toleranz="0.005"> <span class="einheit">· 10⁸ m/s</span></span></label>
+              <label>Geschwindigkeit Rot <span class="eingabe"><input data-wert="1.9795" data-einheit="· 10⁸ m/s" data-toleranz="0.005"> <span class="einheit">· 10⁸ m/s</span></span></label>
+              <label>Austrittswinkel <span class="eingabe"><input data-wert="45" data-einheit="°"> <span class="einheit">°</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Wende das Brechungsgesetz für jede Farbe mit ihrer eigenen Brechzahl an und bilde die Differenz der Winkel. Die Phasengeschwindigkeit ist $c_0/n$. Für (c) schreibst du das Brechungsgesetz an der Rückseite auf und vergleichst es mit dem an der Vorderseite.</p>
@@ -586,6 +662,11 @@
                 Prozent unterscheiden sich die Brennweiten für Blau und Rot bei einer SF11-Linse, um wie viel bei BK7
                 ($n_\text{F} - n_\text{C} = 0{,}0081$, $n_\text{d} = 1{,}5168$)?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Abbe-Zahl <span class="eingabe"><input data-wert="25.728"> <span class="einheit"></span></span></label>
+              <label>Unterschied bei SF11 <span class="eingabe"><input data-wert="3.8868" data-einheit="%"> <span class="einheit">%</span></span></label>
+              <label>Unterschied bei BK7 <span class="eingabe"><input data-wert="1.5673" data-einheit="%" data-toleranz="0.03"> <span class="einheit">%</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Die Abbe-Zahl ist $(n_\text{d} - 1)/(n_\text{F} - n_\text{C})$. Weil die Brechkraft proportional zu $n - 1$ ist, ist die relative Änderung der Brechkraft zwischen Blau und Rot gerade $(n_\text{F} - n_\text{C})/(n_\text{d} - 1)$; für kleine Änderungen gilt dasselbe für die Brennweite.</p>
@@ -613,6 +694,10 @@
                 nach oben hin abnimmt, wird sie schon zurückgebogen, wenn $n = \sin\theta$ erreicht ist. Zeige, dass dann
                 noch Frequenzen bis $f_\text{p}/\cos\theta$ reflektiert werden, und rechne für $\theta = 80°$.</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Plasmafrequenz <span class="eingabe"><input data-wert="8.978" data-einheit="MHz"> <span class="einheit">MHz</span></span></label>
+              <label>Grenze bei $\theta = 80°$ <span class="eingabe"><input data-wert="51.702" data-einheit="MHz"> <span class="einheit">MHz</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Die Plasmafrequenz folgt aus $\omega_\text{p}^2 = N e^2/(\varepsilon_0 m_e)$. Vergleiche dann jede Sendefrequenz mit $f_\text{p}$: Unterhalb wird die Dielektrizitätsfunktion negativ. Beim schrägen Einfall nutzt du, dass die Komponente des Wellenvektors längs der Schicht erhalten bleibt.</p>
@@ -641,6 +726,11 @@
               <li>Wie viel später als ein roter Puls ($650\,\mathrm{nm}$) kommt ein blauer ($450\,\mathrm{nm}$) nach $1{,}00\,\mathrm{m}$
                 Glas an?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>$n$ bei 500 nm <span class="eingabe"><input data-wert="1.5214" data-toleranz="0.001"> <span class="einheit"></span></span></label>
+              <label>$n_\text{gr}$ bei 500 nm <span class="eingabe"><input data-wert="1.555" data-toleranz="0.004"> <span class="einheit"></span></span></label>
+              <label>Verspätung <span class="eingabe"><input data-wert="108.07" data-einheit="ps"> <span class="einheit">ps</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Die Gruppenbrechzahl ist $n_\text{gr} = n - \lambda_0\,\mathrm{d}n/\mathrm{d}\lambda_0$. Leite die Cauchy-Formel ab und setze ein. Für (c) ist die Laufzeit Strecke mal Gruppenbrechzahl durch $c_0$; berechne sie für beide Farben und bilde die Differenz.</p>
@@ -655,7 +745,7 @@
             </details>
           </div>
 
-          <div class="aufgabe" data-symbole='{"Δ": "Verstimmung ω₀ − ω", "κ_\\text{max}": "Maximum von κ"}'>
+          <div class="aufgabe" data-symbole='{"Δ": "Verstimmung ω₀ − ω", "κ_max": "Maximum von κ"}'>
             <h3>Aufgabe 5
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -668,6 +758,9 @@
               <li>Bei welchen Frequenzen ist $n - 1$ am größten und am kleinsten, und wie groß ist es dort im Vergleich
                 zum Maximum von $\kappa$?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>(c) Verhältnis zu $\kappa_\text{max}$ <span class="eingabe"><input data-wert="0.5"> <span class="einheit"></span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Für (a) entwickelst du die Wurzel für kleines $\chi$ und näherst nahe der Resonanz $\omega_0^2 - \omega^2 \approx 2\omega_0\Delta$. Für (b) erweiterst du mit dem konjugiert Komplexen des Nenners, so trennst du Real- und Imaginärteil; der Imaginärteil von $\tilde{n}$ ist $\kappa$. Das Maximum liest du bei $\Delta = 0$ ab, die halbe Höhe dort, wo der Nenner doppelt so groß geworden ist.</p>
@@ -693,7 +786,7 @@
             </details>
           </div>
 
-          <div class="aufgabe">
+          <div class="aufgabe" data-symbole='{"τ": "Pulsdauer (Halbwertsbreite) nach der Strecke L"}'>
             <h3>Aufgabe 6
               <span class="schwierigkeit" data-stufe="schwer">schwer</span>
             </h3>
@@ -705,6 +798,10 @@
               <li>Spielt das Vorzeichen von $\beta_2$ für die Länge eine Rolle? Was ändert sich am Puls?</li>
               <li>Warum überträgt man trotzdem bei $1550\,\mathrm{nm}$ und nicht bei $1310\,\mathrm{nm}$, wo $\beta_2$ fast null ist?</li>
             </ol>
+            <div class="ergebnis-check">
+              <label>Pulslänge <span class="eingabe"><input data-wert="305.15" data-einheit="ps"> <span class="einheit">ps</span></span></label>
+              <label>doppelte Länge nach <span class="eingabe"><input data-wert="2.8396" data-einheit="km"> <span class="einheit">km</span></span></label>
+            </div>
             <details class="tipp">
               <summary>Tipp anzeigen</summary>
               <p>Setze in die Formel für die Verbreiterung eines Gaußpulses ein und rechne die Einheiten konsequent in ps und km. Für die doppelte Länge setzt du die Wurzel gleich zwei und löst nach der Strecke auf. Für das Vorzeichen schaust du dir an, wie $\beta_2$ in die Formel für die Länge eingeht.</p>

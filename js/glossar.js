@@ -5,10 +5,16 @@
    js/symbole-daten.js (ERZEUGT von werkzeuge/formelsammlung.py aus den
    Symbollisten aller Themenseiten):
    1. Fachbegriffe von A bis Z, mit Link auf die erklärende Themenseite
-      (nur wenn online). Anker: glossar.html#g-<begriff-ohne-umlaute>.
+      (nur wenn online), weiteren Themen (Feld mehr) und Querverweisen
+      auf verwandte Begriffe (Feld siehe).
+      Anker: glossar.html#g-<begriff-ohne-umlaute>.
    2. Formelzeichen-Tabelle. Die Spalte „Kommt vor in“ entsteht
       automatisch: alle Online-Themen, in deren Symbolliste das Zeichen
       mit einer passenden Bedeutung (Feld s) steht.
+      Seit 2026-12-24 sind die Buchstaben zugeklappt (<details>), damit die
+      Seite mit über 950 Begriffen kurz bleibt; darüber stehen zehn Begriffe
+      zum Einstieg (EINSTIEG). Beim Suchen und bei einem Sprung auf einen
+      Begriff klappen die passenden Buchstaben von selbst auf.
    3. Suche über beides. Kurze Eingaben (bis 3 Zeichen, auch „omega“ usw.)
       gelten als Formelzeichen; darunter erscheinen dann alle Stellen aus
       den Symbollisten der Themenseiten, gruppiert nach Bedeutung.
@@ -41,6 +47,12 @@
     return /[A-Z]/.test(c) ? c : "#";
   }
   function kurzTitel(t) { return t.split(":")[0]; }
+
+  /* Zehn bekannte Begriffe als Einstieg über den Buchstaben. Von Hand
+     gewählt (keine Messung, was wirklich oft gesucht wird); jeder muss
+     genau so als b in js/glossar-daten.js stehen, sonst fehlt er einfach. */
+  var EINSTIEG = ["Schwarzes Loch", "Lichtjahr", "Dunkle Materie", "Urknall", "Entropie",
+    "Photon", "Zeitdilatation", "Halbwertszeit", "Kernfusion", "Antimaterie"];
 
   /* Symbol-Schlüssel wie "R_E", "v_0", "ω_⊥" → KaTeX */
   function texVon(z) {
@@ -92,16 +104,25 @@
     var behaelter = document.getElementById("gl-begriffe");
     var abc = document.getElementById("gl-abc");
     var gruppen = {}, eintraege = [];
+    var vorhanden = {};
+    B.forEach(function (x) { vorhanden[x.b] = true; });
     B.forEach(function (x) {
       var buchstabe = ersterBuchstabe(x.b);
       if (!gruppen[buchstabe]) {
-        var g = el("section", "gl-gruppe");
+        /* Ein Buchstabe = ein <details>, anfangs zu. Die Kopfzeile zeigt
+           Buchstabe, Anzahl und die ersten Begriffe als Vorschau. */
+        var g = el("details", "gl-gruppe");
         g.id = "buchstabe-" + buchstabe;
-        g.append(el("h3", "gl-buchstabe", buchstabe));
+        var kopf = el("summary", "gl-gruppe-kopf");
+        var zahl = el("span", "gl-gruppe-zahl");
+        var vorschau = el("span", "gl-gruppe-vorschau");
+        var pfeil = el("span", "gl-gruppe-pfeil");
+        pfeil.setAttribute("aria-hidden", "true");
+        kopf.append(el("h3", "gl-buchstabe", buchstabe === "#" ? "0–9" : buchstabe), zahl, vorschau, pfeil);
         var liste = el("div", "gl-liste");
-        g.append(liste);
+        g.append(kopf, liste);
         behaelter.append(g);
-        gruppen[buchstabe] = { el: g, liste: liste, eintraege: [] };
+        gruppen[buchstabe] = { el: g, liste: liste, eintraege: [], zahl: zahl, vorschau: vorschau, vonHand: false };
       }
       var art = el("article", "gl-eintrag");
       art.id = anker(x.b);
@@ -122,13 +143,63 @@
         link.href = S.ROOT + x.seite[0];
         fuss.append(link);
       }
+      /* mehr: weitere Themen, auf denen der Begriff vorkommt */
+      (x.mehr || []).forEach(function (m) {
+        var l = themaLink(m[0], m[1]);
+        if (!l) return;
+        l.textContent = "→ " + l.textContent;
+        l.className = "gl-mehr-link";
+        fuss.append(l);
+      });
+      /* siehe: verwandte Begriffe im Glossar (Sprung zum Eintrag) */
+      var verwandt = (x.siehe || []).filter(function (n) { return vorhanden[n]; });
+      if (verwandt.length) {
+        var zeile = el("span", "gl-siehe", "siehe auch: ");
+        verwandt.forEach(function (n, i) {
+          if (i) zeile.append(", ");
+          var l = el("a", null, n);
+          l.href = "#" + anker(n);
+          zeile.append(l);
+        });
+        fuss.append(zeile);
+      }
       if (fuss.childNodes.length) art.append(fuss);
       gruppen[buchstabe].liste.append(art);
       var e = { x: x, el: art, gruppe: gruppen[buchstabe],
-                name: normiere(x.b), voll: normiere([x.b].concat(x.auch || []).join(" ") + " " + x.t) };
+                name: normiere(x.b), namen: [x.b].concat(x.auch || []).map(normiere), voll: normiere([x.b].concat(x.auch || []).join(" ") + " " + x.t) };
       gruppen[buchstabe].eintraege.push(e);
       eintraege.push(e);
     });
+    /* Begriffe, die mit einer Ziffer beginnen („21-cm-Linie“), ans Ende:
+       Die Seite soll nicht mit ihnen anfangen. */
+    if (gruppen["#"]) behaelter.append(gruppen["#"].el);
+    Object.keys(gruppen).forEach(function (c) {
+      var g = gruppen[c];
+      zeigeZahl(g, g.eintraege.length);
+      g.vorschau.textContent = g.eintraege.slice(0, 3).map(function (e) { return e.x.b; }).join(", ") +
+        (g.eintraege.length > 3 ? " …" : "");
+      /* Was der Besucher selbst auf- oder zuklappt, merkt sich die Gruppe
+         (solange nicht gesucht wird); nach einer Suche gilt es wieder. */
+      g.el.addEventListener("toggle", function () {
+        if (!suchtGerade) g.vonHand = g.el.open;
+      });
+    });
+    var suchtGerade = false;
+
+    /* Zehn Begriffe zum Einstieg: einfache Textlinks über den Buchstaben */
+    var einstieg = EINSTIEG.filter(function (n) { return vorhanden[n]; });
+    var einstiegOrt = null;
+    if (einstieg.length) {
+      einstiegOrt = el("p", "gl-einstieg");
+      einstiegOrt.append(el("span", "gl-einstieg-titel", "Zum Einstieg:"));
+      einstieg.forEach(function (n) {
+        var a = el("a", null, n);
+        a.href = "#" + anker(n);
+        einstiegOrt.append(" ", a);
+      });
+      behaelter.before(einstiegOrt);
+    }
+
     var abcLinks = {};
     "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function (c) {
       var a = el("a", "gl-abc-link", c);
@@ -232,17 +303,58 @@
       treffer.append(ul);
       if (reihenfolge.length > gezeigt.length) treffer.append(el("p", "gl-hinweis", "… und weitere. Gib mehr ein, um die Liste einzugrenzen."));
     }
+    /* Wie gut passt der Name eines Begriffs zur Anfrage? 0 = genau,
+       1 = genau ein anderer Name („auch: …“), 2 = Name beginnt damit,
+       3 = steht nur irgendwo im Namen oder in der Erklärung */
+    function rang(e, nq) {
+      if (e.name === nq) return 0;
+      if (e.namen.indexOf(nq) > 0) return 1;
+      return e.name.indexOf(nq) === 0 ? 2 : 3;
+    }
+    /* „Beste Treffer“ stehen beim Suchen über den Buchstaben, der genaue
+       Begriff zuerst. Dafür wandern die Einträge selbst nach oben (keine
+       Kopien, sonst gäbe es Sprungmarken doppelt) und bei der nächsten
+       Eingabe zurück an ihren Platz. */
+    var bestGruppe = el("section", "gl-gruppe");
+    var bestListe = el("div", "gl-liste");
+    bestGruppe.append(el("h3", "gl-buchstabe", "Beste Treffer"), bestListe);
+    bestGruppe.hidden = true;
+    behaelter.prepend(bestGruppe);
+    var BEST_MAX = 6;
+    function ordneBeste(nq) {
+      var zurueck = eintraege.filter(function (e) { return e.oben; });
+      zurueck.forEach(function (e) {
+        e.oben = false;
+        var liste = e.gruppe.eintraege, i = liste.indexOf(e) + 1;
+        while (i < liste.length && liste[i].oben) i++;
+        e.gruppe.liste.insertBefore(e.el, i < liste.length ? liste[i].el : null);
+      });
+      var beste = nq.length < 2 ? [] : eintraege.filter(function (e) { return !e.el.hidden && rang(e, nq) < 3; });
+      /* sort() lässt gleich gute in der Reihenfolge des Alphabets */
+      beste.sort(function (a, b) { return rang(a, nq) - rang(b, nq); });
+      beste.slice(0, BEST_MAX).forEach(function (e) { e.oben = true; bestListe.append(e.el); });
+      bestGruppe.hidden = !beste.length;
+    }
+    function zeigeZahl(g, n) { g.zahl.textContent = n + (n === 1 ? " Begriff" : " Begriffe"); }
     function filtere() {
       var q = feld.value.trim(), nq = normiere(q), zq = q ? zeichenAnfrage(q) : null;
       var nB = 0, nZ = 0;
+      suchtGerade = !!q;
+      if (einstiegOrt) einstiegOrt.hidden = !!q;
       eintraege.forEach(function (e) {
         var ja = !q || (nq.length <= 2 ? e.name.indexOf(nq) === 0 : e.voll.indexOf(nq) >= 0);
         e.el.hidden = !ja;
         if (ja) nB++;
       });
+      ordneBeste(nq);
       Object.keys(gruppen).forEach(function (c) {
-        var sichtbar = gruppen[c].eintraege.some(function (e) { return !e.el.hidden; });
+        /* beim Suchen zählt die Kopfzeile nur, was darunter zu sehen ist */
+        var anzahl = gruppen[c].eintraege.filter(function (e) { return !e.el.hidden && !e.oben; }).length;
+        var sichtbar = anzahl > 0;
+        zeigeZahl(gruppen[c], anzahl);
         gruppen[c].el.hidden = !sichtbar;
+        /* beim Suchen alle Buchstaben mit Treffern offen, sonst wie von Hand gewählt */
+        gruppen[c].el.open = q ? true : gruppen[c].vonHand;
         /* Begriffe, die mit einer Ziffer beginnen („21-cm-Linie“), stehen
            in der Gruppe „#“, die keinen Buchstaben im ABC hat */
         if (abcLinks[c]) abcLinks[c].classList.toggle("leer", !sichtbar);
@@ -255,12 +367,26 @@
       });
       leerB.hidden = nB > 0;
       document.getElementById("gl-keine-zeichen").hidden = nZ > 0;
-      info.textContent = q ? nB + " Begriffe und " + nZ + " Formelzeichen gefunden" :
+      info.textContent = q ? nB + (nB === 1 ? " Begriff und " : " Begriffe und ") + nZ + " Formelzeichen gefunden" :
         B.length + " Begriffe und " + Z.length + " Formelzeichen";
       zeigeTreffer(q, zq);
     }
     feld.addEventListener("input", filtere);
     filtere();
+
+    function oeffne(gruppeEl) {
+      if (!gruppeEl) return;
+      Object.keys(gruppen).forEach(function (c) {
+        if (gruppen[c].el === gruppeEl) gruppen[c].vonHand = true;
+      });
+      gruppeEl.open = true;
+    }
+    /* Derselbe Buchstabe oder Begriff zweimal hintereinander: die Adresse
+       ändert sich nicht, also kommt kein hashchange. Deshalb auch beim Klick. */
+    document.querySelector(".werkzeug-main").addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+      if (a && a.getAttribute("href") === location.hash) markiereZiel();
+    });
 
     /* Sprung auf einen Begriff (#g-entropie): hervorheben */
     function markiereZiel() {
@@ -268,8 +394,15 @@
       var ziel = id && document.getElementById(id);
       document.querySelectorAll(".gl-eintrag.ziel").forEach(function (x) { x.classList.remove("ziel"); });
       if (ziel && ziel.classList.contains("gl-eintrag")) {
+        /* Ziel durch die Suche ausgeblendet (Klick auf „siehe auch“): Suche leeren */
+        if (ziel.hidden) { feld.value = ""; filtere(); }
+        /* der Buchstabe des Begriffs klappt auf und bleibt offen */
+        oeffne(ziel.closest("details"));
         ziel.classList.add("ziel");
         setTimeout(function () { ziel.scrollIntoView({ block: "center" }); }, 0);
+      } else if (ziel && ziel.classList.contains("gl-gruppe")) {
+        /* Klick auf einen Buchstaben in der ABC-Leiste */
+        oeffne(ziel);
       }
     }
     window.addEventListener("hashchange", markiereZiel);
