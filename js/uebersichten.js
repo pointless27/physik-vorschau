@@ -244,6 +244,24 @@
     });
   }
 
+  /* Startseite: vier Bildkarten „Zum Mitmachen“ (SITE.mitmachen, 2026-12-27) */
+  function baueMitmachen() {
+    var ziel = document.getElementById("mitmach-karten");
+    if (!ziel) return;
+    SITE.mitmachen.forEach(function (x) {
+      var a = el("a", "mitmach-karte");
+      a.href = ROOT + x.datei;
+      var bild = el("img");
+      bild.loading = "lazy"; bild.decoding = "async"; bild.alt = "";
+      bild.width = 800; bild.height = 450;
+      bild.src = ROOT + "bilder/mitmachen/" + x.id + ".jpg";
+      var text = el("span", "mitmach-text");
+      text.append(el("strong", null, x.name), el("span", null, x.karte));
+      a.append(bild, text);
+      ziel.append(a);
+    });
+  }
+
   
   function lesBaumZu() {
     try { return JSON.parse(localStorage.getItem("baum-zu") || "[]"); } catch (e) { return []; }
@@ -356,7 +374,12 @@
     /* Zwei Gruppen wie Startseite und Menü (2026-11-29): Zweige mit
        breit unter „Physik von Grund auf“, die übrigen plus Interaktives
        Universum nach einer gestrichelten Linie */
-    ziel.append(el("h2", "baum-gruppe", "Physik von Grund auf"));
+    /* Ganz oben „Zum Mitmachen“ (2026-12-27, vorher unten bei „Nachschlagen“) */
+    ziel.append(bereichBlock("mitmachen", "Zum Mitmachen", "Himmel, Ausweis, Mythen, Energie", "",
+      [modellListe(SITE.mitmachen.map(function (x) {
+        return { name: x.name, zeile: x.zeile, href: ROOT + x.datei, bild: ROOT + "bilder/mitmachen/" + x.id + ".jpg" };
+      }))], null));
+    ziel.append(el("h2", "baum-gruppe baum-gruppe-trenn", "Physik von Grund auf"));
     var zweiteGruppe = false;
     SITE.zweige.forEach(function (zweig) {
       var gebiete = gebieteVon(zweig);
@@ -407,7 +430,10 @@
     }
     function modellKapitel(nummer, name, liste, alleHref) {
       var block = el("div", "skript-kapitel skript-modelle");
-      block.append(modellKopf(nummer, name, liste.length, alleHref, "alle ansehen ›"));
+      block.append(modellKopf(nummer, name, liste.length, alleHref, "alle ansehen ›"), modellListe(liste));
+      return block;
+    }
+    function modellListe(liste) {
       var ol = el("ol", "skript-modell-liste");
       liste.forEach(function (m) {
         var li = el("li", "skript-modell");
@@ -422,8 +448,7 @@
         li.append(a);
         ol.append(li);
       });
-      block.append(ol);
-      return block;
+      return ol;
     }
     var uniInhalt = [modellKapitel("1", "Große 3D-Modelle", grosse,
       ROOT + "themen/interaktives-universum.html")];
@@ -684,6 +709,7 @@
     baueZahlen();
     leiteAlteAdressenUm();
     baueBereiche();
+    baueMitmachen();
     baueThemenBaum();
     baueBereichSeite();
   };

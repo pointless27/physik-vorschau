@@ -43,7 +43,7 @@
 
         "Das Sonnenlicht, das du siehst, ist an der Oberfläche gut 8 Minuten alt. Die Energie dafür hat sich aber vorher Zehntausende bis Hunderttausende Jahre vom Kern nach außen gearbeitet."
       ],
-      themen: ["voyager", "sonne", "weltraumwetter", "sternlicht", "milchstrasse", "sternentwicklung", "galaxien-kollision", "sternleichen", "schwarze-loecher", "ende-universum", "spaltung-fusion", "gravitation", "kepler", "relativistische-dynamik", "hohlraumstrahlung", "stoerungstheorie", "bohr", "zeeman", "alkaliatome", "mehrelektronen"]
+      themen: ["neutrinos", "voyager", "sonne", "weltraumwetter", "sternlicht", "milchstrasse", "sternentwicklung", "galaxien-kollision", "sternleichen", "schwarze-loecher", "ende-universum", "spaltung-fusion", "gravitation", "kepler", "relativistische-dynamik", "hohlraumstrahlung", "stoerungstheorie", "bohr", "zeeman", "alkaliatome", "mehrelektronen"]
     },
     {
       id: "merkur", name: "Merkur", art: "Planet · Nr. 1 von 8",
@@ -124,7 +124,7 @@
         "Zwölf Menschen sind zwischen 1969 und 1972 auf dem Mond gelaufen. Einer von ihnen ließ dort einen Hammer und eine Feder fallen: Beide kamen gleichzeitig unten an.",
         "Im Modell siehst du die Mondphase: Die beleuchtete Seite zeigt zur Sonne, und die Stellung entspricht ungefähr der heutigen."
       ],
-      themen: ["mond-sonne", "planetenentstehung", "gezeiten", "einschlaege", "gravitation", "bewegung-1d", "impuls-schwerpunkt", "hammer-feder", "entfernungen"]
+      themen: ["mond-sonne", "mondfinsternis", "planetenentstehung", "gezeiten", "einschlaege", "gravitation", "bewegung-1d", "impuls-schwerpunkt", "hammer-feder", "entfernungen"]
     },
     {
       id: "mars", name: "Mars", art: "Planet · Nr. 4 von 8",
@@ -186,7 +186,7 @@
         "Der Große Rote Fleck ist ein Wirbelsturm, in den die Erde hineinpassen würde. Er wird seit fast 200 Jahren beobachtet.",
         "Kein Planet dreht sich schneller: Ein Jupitertag dauert keine 10 Stunden."
       ],
-      themen: ["planetenentstehung", "gravitation", "kepler", "exoplaneten"]
+      themen: ["eis-ozeane", "planetenentstehung", "gravitation", "kepler", "exoplaneten"]
     },
     {
       id: "saturn", name: "Saturn", art: "Planet · Nr. 6 von 8",
@@ -208,7 +208,7 @@
         "Die Hauptringe spannen sich über rund 270 000 km, sind an vielen Stellen aber nur etwa zehn Meter dick.",
         "Am Nordpol dreht sich ein riesiger, sechseckiger Wolkenwirbel, das Saturn-Hexagon."
       ],
-      themen: ["gravitation", "kepler"]
+      themen: ["eis-ozeane", "gravitation", "kepler"]
     },
     {
       id: "uranus", name: "Uranus", art: "Planet · Nr. 7 von 8",

@@ -98,6 +98,10 @@ function starteFormeln() {
     formelsammlung:'<path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>',
     glossar:       '<path d="M5 4.5h10.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h10.5"/><path d="M9 8.5h6"/>',
     "energie-leiter": '<path d="M7 2.5v19M17 2.5v19M7 6h10M7 10h10M7 14h10M7 18h10"/>',
+    "kosmischer-ausweis": '<rect x="2.5" y="5" width="19" height="14" rx="2.2"/><circle cx="8.2" cy="11.2" r="2.3"/><path d="M13.5 9.5h5M13.5 13h5M5.5 16h6"/>',
+    "himmel-heute": '<path d="M2.5 19.5h19"/><path d="M13.6 4.2a5.6 5.6 0 1 0 5.6 7.6 4.6 4.6 0 0 1-5.6-7.6z"/><path d="M5 5v2.4M3.8 6.2h2.4M5.6 13.4v1.8M4.7 14.3h1.8"/>',
+    "mitmachen": '<path d="M9 11.5V5.2a1.6 1.6 0 0 1 3.2 0v5.3l5 1.1c1.2.3 1.9 1.3 1.7 2.5l-.8 4.2a3 3 0 0 1-3 2.4h-3.3a3 3 0 0 1-2.3-1.1L5.3 15a1.5 1.5 0 0 1 2.2-2z"/>',
+    "mythen-check": '<rect x="6.5" y="4" width="11" height="16" rx="1.8"/><path d="M9.6 12.2l1.8 1.8 3.2-3.8"/><path d="M3.8 9.5L1.8 12l2 2.5M20.2 9.5l2 2.5-2 2.5"/>',
     alltag:        '<path d="M9.5 18h5M10.3 21h3.4"/><path d="M8.6 14.6a6 6 0 1 1 6.8 0c-.9.7-1.4 1.7-1.4 3.4h-4c0-1.7-.5-2.7-1.4-3.4z"/>',
     standard:      '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3 2"/>'
   };
@@ -389,13 +393,32 @@ function starteFormeln() {
       return s;
     }
 
+    /* „Zum Mitmachen“ (SITE.mitmachen): PC oben in der dritten Spalte, am
+       Handy per CSS ganz oben (order). Der Kopf ist kein Link, es gibt keine
+       eigene Bereichsseite. */
+    function mitmachBlock() {
+      var b = el("section", "menue-block menue-mitmachen");
+      var kopf = el("p", "menue-kopf"), liste = el("ul");
+      kopf.append(iconElement("mitmachen"), el("span", "menue-name", "Zum Mitmachen"));
+      SITE.mitmachen.forEach(function (x) {
+        var li = el("li"), a = el("a");
+        a.href = ROOT + x.datei;
+        if (x.id === seiteId) a.setAttribute("aria-current", "page");
+        a.append(iconElement(x.id), el("span", null, x.name));
+        li.append(a);
+        liste.append(li);
+      });
+      b.append(kopf, liste);
+      return b;
+    }
+
     /* Die Spalten sind von Hand verteilt, damit sie etwa gleich lang werden.
        Die Gruppenköpfe (menue-gruppe) sieht man nur am Handy. */
     var raster = el("div", "menue-raster");
     raster.append(
       spalte(el("p", "menue-gruppe", "Physik von Grund auf"), zweigBlock("physik"), zweigBlock("methoden")),
       spalte(zweigBlock("mathematik"), el("p", "menue-gruppe", "Zum Staunen und Ausprobieren"), zweigBlock("kosmos")),
-      spalte(zweigBlock("alltagsphysik"),
+      spalte(mitmachBlock(), zweigBlock("alltagsphysik"),
         block("universum", "Interaktives Universum", ROOT + "themen/interaktives-universum.html",
           el("p", "menue-zeile", "Große 3D-Modelle, in denen du selbst steuerst"), seiteId === "universum"),
         block(SITE.spielseite.id, SITE.spielseite.name, ROOT + SITE.spielseite.datei,
@@ -508,7 +531,9 @@ function starteFormeln() {
       });
     }
     /* Werkzeug-Seiten (Landkarte, Formelsammlung …) */
-    (SITE.extras || []).forEach(function (x) { nimmSeite(x, "Nachschlagen", x.datei, x.id); });
+    (SITE.extras || []).forEach(function (x) { nimmSeite(x, x.bereich || "Nachschlagen", x.datei, x.id); });
+    /* „Zum Mitmachen“ (Himmel heute Abend, Mythen-Check …) */
+    (SITE.mitmachen || []).forEach(function (x) { nimmSeite(x, "Zum Mitmachen", x.datei, x.id); });
     /* 3D-Modelle des Interaktiven Universums */
     (SITE.modelle || []).forEach(function (x) {
       nimmSeite(x, "3D-Modell", "themen/universum/" + x.id + ".html", "universum");

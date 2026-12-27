@@ -41,7 +41,10 @@
     "sonnenfinsternis": [["eins", "Wischen: umsehen"], ["zwei", "Zwei Finger: zoomen"]],
     "quanten-labor": [["eins", "Wischen: drehen"], ["zwei", "Zwei Finger: zoomen"]],
     "optik-labor": [["eins", "Wischen: Ansicht drehen"], ["zwei", "Zwei Finger: zoomen und verschieben"], ["tipp", "Tippen: Bauteil auswählen"]],
-    "lichtflug": [["eins", "Wischen: Schiff drehen"], ["zwei", "Zwei Finger: zoomen"], ["tipp", "GAS gedrückt halten: beschleunigen"]]
+    "lichtflug": [["eins", "Wischen: Schiff drehen"], ["zwei", "Zwei Finger: zoomen"], ["tipp", "GAS gedrückt halten: beschleunigen"]],
+    "feld-labor": [["eins", "Ziehen: Ladung oder Magnet bewegen, Dynamo andrehen"], ["tipp", "Schnell hin und her: Welle losschicken"]],
+    "windkanal": [["eins", "Ziehen: Form verschieben"], ["tipp", "Mit dem Stift: selbst eine Form malen"]],
+    "sonnensystem": [["tipp", "Tippen: Planet wählen"], ["eins", "Wischen: drehen"], ["zwei", "Zwei Finger: zoomen"]]
   };
   var ZEICHEN = {
     eins: '<circle cx="16" cy="16" r="5"/><path d="M8 16H2m3-3-3 3 3 3M24 16h6m-3-3 3 3-3 3"/>',

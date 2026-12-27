@@ -422,24 +422,37 @@
     meldung.setAttribute("aria-live", "polite");
     meldung.hidden = true;
     kasten.append(kopf, extra, meldung);
-    fig.insertBefore(kasten, fig.querySelector(".ia-buehne"));
+    var buehne = fig.querySelector(".ia-buehne");
+    fig.insertBefore(kasten, buehne);
+    /* Eine Meldung macht den Kasten höher. Damit Bild und Knöpfe nicht unter
+       dem Finger wegspringen, rollt die Seite um genau so viel mit. */
+    function ohneSprung(aendern) {
+      var vorher = buehne.getBoundingClientRect().top;
+      var sichtbar = vorher < window.innerHeight && fig.getBoundingClientRect().bottom > 0;
+      var html = document.documentElement;
+      html.style.overflowAnchor = "none";
+      aendern();
+      var weg = buehne.getBoundingClientRect().top - vorher;
+      if (sichtbar && weg) window.scrollBy({ top: weg, behavior: "instant" });
+      window.requestAnimationFrame(function () { html.style.overflowAnchor = ""; });
+    }
     var z = {
       extra: extra, fertig: false,
       hinweis: function (t) {
         if (z.fertig) return;
-        meldung.hidden = !t; meldung.textContent = t || "";
+        ohneSprung(function () { meldung.hidden = !t; meldung.textContent = t || ""; });
       },
       geschafft: function (t) {
         z.fertig = true;
         kasten.classList.add("ia-ziel-geschafft");
         marke.textContent = "✓ Geschafft";
-        meldung.hidden = false; meldung.textContent = t;
+        ohneSprung(function () { meldung.hidden = false; meldung.textContent = t; });
       },
       zurueck: function () {
         z.fertig = false;
         kasten.classList.remove("ia-ziel-geschafft");
         marke.textContent = "Aufgabe";
-        meldung.hidden = true; meldung.textContent = "";
+        ohneSprung(function () { meldung.hidden = true; meldung.textContent = ""; });
       }
     };
     return z;

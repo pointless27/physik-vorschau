@@ -7268,6 +7268,34 @@ var FORMELSAMMLUNG = {
    "ϑ": "Polarwinkel, gemessen von der z-Achse"
   }
  },
+ "kosmische-strahlung": {
+  "kaesten": [
+   {
+    "abschnitt": "Woher kam es dann?",
+    "art": "",
+    "aus_text": true,
+    "formeln": [],
+    "html": "<ul>\n<li>Kosmische Strahlung besteht aus Atomkernen, meist Protonen, die fast mit Lichtgeschwindigkeit durchs All fliegen.</li>\n<li>Der Rekord vom 15. Oktober 1991 liegt bei $3{,}2 \\cdot 10^{20}\\,\\mathrm{eV}$, das sind 51 Joule in einem einzigen Teilchen und 47 Millionen Mal mehr als im LHC.</li>\n<li>Der Vergleich mit dem Tennisball gilt für die Energie. Der Impuls ist winzig, und die Energie verteilt sich in der Luft auf einen Schauer aus rund 200 Milliarden Teilchen.</li>\n<li>Oberhalb der GZK-Grenze von etwa $5 \\cdot 10^{19}\\,\\mathrm{eV}$ bremst die Hintergrundstrahlung Protonen ab. Die Quelle muss deshalb nah sein, gefunden hat sie noch niemand.</li>\n</ul>",
+    "name": "Überblick",
+    "tab": "",
+    "titel": "Das Wichtigste in Kürze"
+   }
+  ],
+  "symbole": {
+   "E": "Energie des Teilchens",
+   "E_S": "Schwerpunktsenergie: der Teil der Energie, der beim Stoß für neue Teilchen zur Verfügung steht",
+   "c": "Lichtgeschwindigkeit",
+   "d": "Länge der Rennstrecke",
+   "m": "Masse des Balls",
+   "m_p": "Masse des Protons",
+   "p": "Impuls",
+   "s": "Rückstand hinter dem Licht",
+   "t": "Dauer der Reise von der Erde aus gesehen",
+   "v": "Geschwindigkeit",
+   "γ": "Lorentzfaktor: Gesamtenergie geteilt durch Ruheenergie",
+   "τ": "Dauer der Reise aus Sicht des Teilchens"
+  }
+ },
  "kosmologie": {
   "kaesten": [
    {
@@ -8845,6 +8873,37 @@ var FORMELSAMMLUNG = {
    "χ": "Rapidität, tanh χ = β",
    "χ_1": "Rapidität der ersten Transformation",
    "χ_2": "Rapidität der zweiten Transformation"
+  }
+ },
+ "magnetar-blitz": {
+  "kaesten": [
+   {
+    "abschnitt": "War das ein Einzelfall?",
+    "art": "",
+    "aus_text": true,
+    "formeln": [],
+    "html": "<ul>\n<li>Ein Magnetar ist ein Neutronenstern mit einem Magnetfeld von rund $10^{11}$ Tesla, milliardenfach stärker als alles, was im Labor geht.</li>\n<li>Bricht die Kruste unter der Spannung des Feldes, ordnet es sich neu und setzt die Energie als Gammablitz frei.</li>\n<li>Der Ausbruch von SGR 1806-20 am 27. Dezember 2004 lieferte in 0,2 Sekunden rund $2 \\cdot 10^{39}$ Joule, so viel wie die Sonne in gut 150 000 Jahren. Die Zahl hängt an der unsicheren Entfernung.</li>\n<li>Aus 50 000 Lichtjahren Entfernung senkte er die Untergrenze der Ionosphäre auf der Tagseite von 60 auf 20 Kilometer.</li>\n<li>Gefährlich wäre so ein Ausbruch erst aus etwa zehn Lichtjahren. Kein bekannter Magnetar ist näher als einige tausend Lichtjahre.</li>\n</ul>",
+    "name": "Überblick",
+    "tab": "",
+    "titel": "Das Wichtigste in Kürze"
+   }
+  ],
+  "symbole": {
+   "B": "magnetische Flussdichte",
+   "E": "Energie des Ausbruchs",
+   "E_Feld": "Energie des Magnetfelds",
+   "F": "Energie je Fläche, die bei der Erde ankommt (Fluenz)",
+   "F_10": "Fluenz aus 10 Lichtjahren Entfernung",
+   "L_S": "Leuchtkraft der Sonne",
+   "R": "Radius des Sterns",
+   "V": "Volumen",
+   "c": "Lichtgeschwindigkeit",
+   "d": "Entfernung der Quelle",
+   "m": "Masse",
+   "t": "Zeit",
+   "u": "Energiedichte des Magnetfelds",
+   "μ_0": "magnetische Feldkonstante",
+   "π": "Kreiszahl, rund 3,14"
   }
  },
  "magnetfeld": {

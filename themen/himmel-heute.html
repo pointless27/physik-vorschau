@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <link rel="preload" href="../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Himmel heute Abend">
+  <meta property="og:description" content="Welche Planeten siehst du heute Abend, wie steht der Mond, und wann kommen die nächsten Sternschnuppen? Eine Sternenkarte zum Umschauen: drehen, zoomen, antippen, suchen, die Zeit laufen lassen.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Himmel heute Abend – Astrophysikus</title>
+  <meta name="description" content="Welche Planeten siehst du heute Abend, wie steht der Mond, und wann kommen die nächsten Sternschnuppen? Eine Sternenkarte zum Umschauen: drehen, zoomen, antippen, suchen, die Zeit laufen lassen.">
+
+  <link rel="stylesheet" href="../css/stil.css">
+  <script src="../js/daten.js"></script>
+  <script src="../js/seite.js"></script>
+  <script src="../js/effekte.js"></script>
+  <script src="../js/himmel-katalog.js"></script>
+  <script src="../js/himmel-rechnung.js"></script>
+  <script src="../js/himmel-karte.js"></script>
+  <script src="../js/himmel.js"></script>
+</head>
+<body data-seite="himmel-heute">
+  <main class="werkzeug-main hi-main">
+    <p class="oberzeile">Zum Mitmachen</p>
+    <h1>Himmel <span class="betont">heute Abend</span></h1>
+    <p class="hero-text seitenkopf-text" style="margin:0 0 1.5rem">
+      Der helle Punkt da oben ist oft gar kein Stern, sondern ein Planet.
+      Dreh dich um, zoom heran und tipp an, was du wissen willst. Darunter
+      steht, was heute zu sehen ist und wann du rausgehen musst.
+    </p>
+
+    <div class="hi-leiste">
+      <label class="hi-feld hi-feld-ort"><span>Wo schaust du?</span><select id="hi-ort"></select></label>
+      <button id="hi-standort" type="button" class="hi-knopf">Meinen Standort nehmen</button>
+      <p id="hi-standort-hinweis" class="hi-hinweis" role="status"></p>
+    </div>
+
+    <section aria-label="Himmelskarte">
+      <div id="hi-buehne" class="hi-buehne">
+        <canvas id="hi-bild" class="hi-bild" role="application" tabindex="0"></canvas>
+        <button id="hi-oeffnen" type="button" class="hi-oeffnen"><span>Antippen: Himmel öffnen</span></button>
+        <button id="hi-pfeil" type="button" class="hi-pfeil" aria-label="Zum gewählten Ziel drehen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+
+        <div class="hi-oben">
+          <div class="hi-suchfeld">
+            <input id="hi-suche" type="text" role="combobox" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Stern, Planet, Sternbild …" aria-label="Am Himmel suchen" aria-controls="hi-treffer" aria-expanded="false" aria-autocomplete="list">
+            <ul id="hi-treffer" class="hi-treffer" role="listbox" aria-label="Vorschläge" hidden></ul>
+          </div>
+          <div class="hi-stand"><strong id="hi-blickort"></strong><span id="hi-ausschnitt"></span></div>
+          <div class="hi-werkzeuge">
+            <button id="hi-sensor" type="button" class="hi-rund" aria-pressed="false" aria-label="Handy an den Himmel halten" title="Handy an den Himmel halten" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="7" width="9" height="14" rx="1.8"/><path d="M12 1.6v2.6M5.6 3.4l1.5 2M18.4 3.4l-1.5 2"/></svg></button>
+            <button id="hi-ebenen-knopf" type="button" class="hi-rund" aria-expanded="false" aria-controls="hi-ebenen" aria-label="Ansicht einstellen" title="Ansicht einstellen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+            <button id="hi-voll" type="button" class="hi-rund" aria-label="Vollbild" title="Vollbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="hi-z-auf" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="hi-z-zu" d="M6 6l12 12M18 6 6 18"/></svg></button>
+          </div>
+        </div>
+        <div class="hi-zoom">
+          <button id="hi-naeher" type="button" class="hi-rund" aria-label="Näher heran" title="Näher heran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button id="hi-weiter" type="button" class="hi-rund" aria-label="Weiter weg" title="Weiter weg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        </div>
+        <p id="hi-meldung" class="hi-meldung" role="status" hidden></p>
+
+        <div id="hi-ebenen" class="hi-tafel hi-ebenen" role="group" aria-label="Ansicht" hidden>
+          <button id="hi-ebenen-zu" type="button" class="hi-zu" aria-label="Schließen">×</button>
+          <strong>Einblenden</strong>
+          <label><input type="checkbox" data-ebene="linien"> Linien der Sternbilder</label>
+          <label><input type="checkbox" data-ebene="namen"> Namen</label>
+          <label><input type="checkbox" data-ebene="objekte"> Nebel und Galaxien</label>
+          <label><input type="checkbox" data-ebene="weg"> Bahn der Planeten</label>
+          <label><input type="checkbox" data-ebene="gitter"> Gradnetz</label>
+          <label><input type="checkbox" data-ebene="boden"> Boden (sonst schaust du durch die Erde)</label>
+          <label><input type="checkbox" data-ebene="tageslicht"> Tageslicht (aus: Sterne auch am Tag)</label>
+          <label><input type="checkbox" data-ebene="rot"> Rotlicht, schont die Augen draußen</label>
+          <strong>Wie dunkel ist es bei dir?</strong>
+          <label><input type="radio" name="hi-licht" value="stadt"> Mitten in der Großstadt</label>
+          <label><input type="radio" name="hi-licht" value="rand"> Stadtrand</label>
+          <label><input type="radio" name="hi-licht" value="land"> Auf dem Land</label>
+        </div>
+
+        <section id="hi-karte" class="hi-tafel hi-karte" aria-live="polite" aria-labelledby="hi-karte-name" hidden>
+          <button id="hi-karte-zu" type="button" class="hi-zu" aria-label="Schließen">×</button>
+          <h2 id="hi-karte-name"></h2>
+          <p id="hi-karte-art" class="hi-karte-art"></p>
+          <p id="hi-karte-jetzt" class="hi-karte-jetzt" aria-live="off"></p>
+          <p id="hi-karte-lauf" class="hi-karte-lauf"></p>
+          <div class="hi-karte-knoepfe">
+            <button id="hi-karte-nah" type="button">Heranzoomen</button>
+            <button id="hi-karte-zeit" type="button">Beste Zeit</button>
+            <button id="hi-karte-folgen" type="button" aria-pressed="false">Verfolgen</button>
+          </div>
+          <div id="hi-karte-text" class="hi-karte-text"></div>
+        </section>
+
+        <div id="hi-zeit" class="hi-zeit">
+          <button id="hi-spielen" type="button" class="hi-rund"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="hi-z-start" d="M8 5.5v13l10.5-6.5z"/><path class="hi-z-halt" d="M8 5.5v13M16 5.5v13"/></svg></button>
+          <div class="hi-uhr"><output id="hi-uhr" for="hi-regler"></output><span id="hi-uhr-tag"></span></div>
+          <input id="hi-regler" type="range" min="0" max="1440" step="1" aria-label="Uhrzeit, von Mittag bis Mittag">
+          <button id="hi-jetzt" type="button" class="hi-text" aria-pressed="false">Jetzt</button>
+          <div class="hi-tag">
+            <button id="hi-zurueck" type="button" class="hi-text" aria-label="Einen Tag zurück">‹</button>
+            <input id="hi-datum" type="date" min="1901-01-01" max="2048-12-31" aria-label="Datum des Abends">
+            <button id="hi-vor" type="button" class="hi-text" aria-label="Einen Tag weiter">›</button>
+          </div>
+          <select id="hi-tempo" aria-label="Wie schnell die Zeit läuft" title="Wie schnell die Zeit läuft. 1 Nacht/Bild: jede Nacht zur selben Uhrzeit">
+            <option value="minuten">10 min/s</option>
+            <option value="stunden">1 h/s</option>
+            <option value="naechte">1 Nacht/Bild</option>
+          </select>
+        </div>
+      </div>
+      <p class="hi-hilfe">Ziehen dreht den Himmel, Mausrad oder zwei Finger zoomen. Tipp auf einen Stern, einen Planeten oder den Namen eines Sternbilds.</p>
+    </section>
+
+    <section id="hi-kurz" class="hi-kurz" aria-live="polite"></section>
+
+    <div class="hi-raster">
+      <section class="hi-mond" aria-labelledby="hi-mond-titel">
+        <h2 id="hi-mond-titel">Der Mond</h2>
+        <canvas id="hi-mond-bild" class="hi-mond-bild" role="img"></canvas>
+        <div id="hi-mond-text"></div>
+        <ul id="hi-phasen" class="hi-phasen" aria-label="Die nächsten Mondphasen"></ul>
+      </section>
+      <section aria-labelledby="hi-planeten-titel">
+        <h2 id="hi-planeten-titel">Planeten in dieser Nacht</h2>
+        <ul id="hi-planeten" class="hi-liste"></ul>
+      </section>
+    </div>
+
+    <section class="hi-ganz" aria-labelledby="hi-schnuppen-titel">
+      <h2 id="hi-schnuppen-titel">Die nächsten Sternschnuppen</h2>
+      <ul id="hi-schnuppen" class="hi-dreier"></ul>
+    </section>
+
+    <section class="hi-ganz" aria-labelledby="hi-termine-titel">
+      <h2 id="hi-termine-titel">In den nächsten sechs Wochen</h2>
+      <ul id="hi-termine" class="hi-liste"></ul>
+    </section>
+
+    <details class="hi-lesen">
+      <summary>Mit der Faust messen und besser sehen</summary>
+      <p>Streck den Arm aus und mach eine Faust. Sie ist am Himmel etwa
+        10 Grad breit, bei Kindern und Erwachsenen fast gleich, denn wer
+        kürzere Arme hat, hat auch kleinere Hände. Setz die untere Kante auf
+        den Horizont und stapel Faust auf Faust. Neun Fäuste führen bis
+        senkrecht über dich. Ein Daumen ist etwa 2 Grad breit, also viermal
+        so breit wie der Vollmond.</p>
+      <p>Deine Augen brauchen rund 20 Minuten, bis sie sich an die
+        Dunkelheit gewöhnt haben. Ein Blick aufs helle Handy, und es geht
+        von vorn los. Für Planeten ist das egal, die siehst du auch aus der
+        Stadt.</p>
+      <p>Planeten funkeln kaum, Sterne schon. Ein Stern ist so weit weg, dass
+        sein Licht als einzelner dünner Strahl ankommt, den die unruhige Luft
+        hin und her schiebt. Ein Planet ist ein winziges Scheibchen, da
+        gleicht sich das Zittern aus.</p>
+      <p>Draußen hilft das Rotlicht (in der Karte unter „Ansicht“): Rotes Licht
+        stört die Augen in der Dunkelheit am wenigsten. Dreh dazu die
+        Helligkeit des Handys ganz herunter.</p>
+      <p>Die gepunktete gelbe Linie im Bild ist die Ebene, in der die Erde um
+        die Sonne läuft. Alle Planeten kreisen fast in derselben Ebene.
+        Deshalb findest du sie immer nahe dieser Linie. Warum das so ist,
+        steht auf der Seite
+        <a href="astrophysik/planetenentstehung.html">Wie das Sonnensystem entstand</a>.</p>
+    </details>
+
+    <details class="hi-lesen">
+      <summary>So wird gerechnet und so genau ist es</summary>
+      <p>Die Seite kennt die Bahnen von Erde, Mond und Planeten und rechnet
+        daraus aus, wo sie zu deiner Uhrzeit stehen. Sie braucht dafür kein
+        Internet. Die Richtungen stimmen auf etwa ein Viertel Grad, das ist
+        ein halber Vollmond. Auf- und Untergänge stimmen auf wenige Minuten,
+        solange kein Berg und kein Haus im Weg ist. Alle Uhrzeiten sind die
+        Ortszeit an dem Ort, den du gewählt hast. Statt deines Standorts
+        kannst du auch die nächste Stadt nehmen: 50 Kilometer ändern fast
+        nichts. Dein Standort bleibt in deinem Browser.</p>
+      <p>Ab wann ein Planet in der Dämmerung auffällt, ist eine Faustregel.
+        Helle Planeten brauchen weniger Dunkelheit als schwache. Bei klarer
+        Luft siehst du sie etwas früher, bei Dunst später.</p>
+      <p>Bei den Sternschnuppen ist die Zahl pro Stunde eine Schätzung. Sie
+        berücksichtigt, wie hoch der Punkt steht, aus dem sie zu kommen
+        scheinen, und wie stark der Mond stört. Eine einzelne Nacht kann
+        deutlich besser oder schlechter ausfallen.</p>
+      <p>In der weiten Ansicht sind Sonne, Mond und Punkte größer gezeichnet,
+        als sie am Himmel sind. Beim Heranzoomen stimmen die Größen: Der Mond
+        ist ein halbes Grad breit, Jupiter rund vierzigmal schmaler. Beim Zoomen kommen wie im
+        Fernglas schwächere Sterne dazu, insgesamt fast 9000.</p>
+      <p>Wie viele Sterne du bei dir siehst, hängt vom Licht der Umgebung ab.
+        Die drei Stufen in der Karte sind Richtwerte. Hältst du das Handy an
+        den Himmel, entscheidet sein Kompass über die Genauigkeit. Er liegt
+        oft um einige Grad daneben, in der Nähe von Metall auch mehr.</p>
+      <p class="hi-quelle">Planetenbahnen: E. M. Standish, Jet Propulsion
+        Laboratory. Mond und Helligkeiten: J. Meeus, Astronomical
+        Algorithms. Sternschnuppen: Kalender 2027 der International Meteor
+        Organization. Sterne: Wikidata (CC0) und d3-celestial von Olaf Frohn
+        (BSD), daher auch die meisten Linien der Sternbilder. Milchstraße:
+        ESO/S. Brunier (CC BY 4.0). Mond und Planeten: Solar System Scope
+        (CC BY 4.0), siehe <a href="../credits.html">Credits</a>.</p>
+    </details>
+  </main>
+</body>
+</html>

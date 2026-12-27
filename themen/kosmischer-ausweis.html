@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <link rel="preload" href="../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Kosmischer Ausweis">
+  <meta property="og:description" content="Wie alt bist du auf dem Mars, was zeigt die Waage auf dem Jupiter, und welcher Stern schickt dir gerade Licht aus deinem Geburtsjahr? Dein kosmischer Ausweis als Karte zum Teilen. Alles wird nur in deinem Browser gerechnet.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kosmischer Ausweis – Astrophysikus</title>
+  <meta name="description" content="Wie alt bist du auf dem Mars, was zeigt die Waage auf dem Jupiter, und welcher Stern schickt dir gerade Licht aus deinem Geburtsjahr? Dein kosmischer Ausweis als Karte zum Teilen. Alles wird nur in deinem Browser gerechnet.">
+
+  <link rel="stylesheet" href="../css/stil.css">
+  <script src="../js/daten.js"></script>
+  <script src="../js/seite.js"></script>
+  <script src="../js/effekte.js"></script>
+  <script src="../js/ausweis-sterne.js"></script>
+  <script src="../js/ausweis-bilder.js"></script>
+  <script src="../js/ausweis.js"></script>
+</head>
+<body data-seite="kosmischer-ausweis">
+  <main class="werkzeug-main ka-main">
+    <p class="oberzeile">Zum Mitmachen</p>
+    <h1>Dein <span class="betont">kosmischer</span> Ausweis</h1>
+    <p class="hero-text seitenkopf-text" style="margin:0 0 1.5rem">
+      Auf dem Mars wärst du nur etwa halb so alt, auf dem Jupiter mehr als
+      doppelt so schwer. Gib dein Geburtsdatum ein, dann wird aus dem Beispiel
+      deine eigene Karte.
+    </p>
+
+    <div class="ka-raster">
+      <section class="ka-eingabe" aria-labelledby="ka-eingabe-titel">
+        <h2 id="ka-eingabe-titel">Deine Angaben</h2>
+        <div class="ka-felder">
+          <label class="ka-feld"><span>Geburtsdatum</span>
+            <input id="ka-datum" type="date" min="1900-01-01" autocomplete="off"></label>
+          <label class="ka-feld"><span>Gewicht in kg (freiwillig)</span>
+            <input id="ka-gewicht" type="text" inputmode="decimal" maxlength="6" placeholder="z. B. 70" autocomplete="off"></label>
+          <label class="ka-feld"><span>Alter auf …</span>
+            <select id="ka-alter-ort">
+              <option value="merkur">Merkur</option><option value="venus">Venus</option>
+              <option value="erde">Erde</option><option value="mars" selected>Mars</option>
+              <option value="jupiter">Jupiter</option><option value="saturn">Saturn</option>
+              <option value="uranus">Uranus</option><option value="neptun">Neptun</option>
+            </select></label>
+          <label class="ka-feld"><span>Gewicht auf …</span>
+            <select id="ka-gewicht-ort">
+              <option value="mond">Mond</option>
+              <option value="merkur">Merkur</option><option value="venus">Venus</option>
+              <option value="erde">Erde</option><option value="mars">Mars</option>
+              <option value="jupiter" selected>Jupiter</option><option value="saturn">Saturn</option>
+              <option value="uranus">Uranus</option><option value="neptun">Neptun</option>
+            </select></label>
+          <label class="ka-feld ka-feld-breit"><span>Name auf der Karte (freiwillig)</span>
+            <input id="ka-name" type="text" maxlength="26" placeholder="z. B. Mia" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <p id="ka-fehler" class="ka-fehler" role="alert" hidden></p>
+        <p class="ka-privat">Deine Angaben bleiben in deinem Browser. Es
+          wird nichts gespeichert und nichts verschickt.</p>
+        <details class="ka-privat">
+          <summary>Was andere auf der Karte ablesen können</summary>
+          <p>Dein Geburtsdatum und dein Gewicht stehen nicht als Zahl auf der
+            Karte. Aus dem Gewicht auf dem gewählten Planeten lässt sich dein
+            Gewicht aber zurückrechnen, und die Planeten stehen auf dem Bild so
+            wie an deinem Geburtstag. Wer sich damit auskennt, kann den Tag
+            daraus bestimmen.</p>
+        </details>
+      </section>
+
+      <section class="ka-karte" aria-labelledby="ka-karte-titel">
+        <h2 id="ka-karte-titel">So sieht eine Karte aus</h2>
+        <canvas id="ka-bild" class="ka-bild" width="1200" height="756" role="img"
+          aria-label="Kosmischer Ausweis, Beispiel"></canvas>
+        <div class="ka-knoepfe">
+          <button id="ka-speichern" type="button" class="mit-knopf" disabled>Als Bild speichern</button>
+          <button id="ka-drucken" type="button" class="mit-knopf" disabled>Drucken</button>
+          <button id="ka-teilen" type="button" class="mit-knopf" disabled hidden>Teilen</button>
+        </div>
+      </section>
+    </div>
+
+    <section id="ka-ergebnis" class="ka-ergebnis" aria-live="polite"></section>
+
+    <details class="ka-rechnung">
+      <summary>So wird gerechnet</summary>
+      <ul class="ka-zahlen">
+        <li><strong>Mars:</strong> Ein Jahr dauert dort 686,98 Tage, ein
+          Jahr auf der Erde 365,256 Tage. Alter auf dem Mars = gelebte
+          Tage : 686,98. Ein Mars-Jahr ist also 1,881 Erdjahre lang.</li>
+        <li><strong>Alle Planeten:</strong> genauso, mit den Umlaufzeiten
+          Merkur 87,97 Tage, Venus 224,70 Tage, Jupiter 4332,6 Tage, Saturn
+          10 759 Tage, Uranus 30 685 Tage und Neptun 60 189 Tage.</li>
+        <li><strong>Jupiter:</strong> Am Äquator fällt dort alles mit
+          23,12 m/s², auf der Erde mit 9,81 m/s². Anzeige der Waage =
+          Gewicht · 23,12 : 9,81 = Gewicht · 2,36. Für die anderen gilt
+          dieselbe Rechnung: Mond 1,62 m/s², Merkur 3,70, Venus 8,87, Mars
+          3,71, Saturn 8,96, Uranus 8,69 und Neptun 11,00 m/s².</li>
+        <li><strong>Geburtstagsstern:</strong> Ein Lichtjahr ist der Weg,
+          den Licht in einem Jahr schafft. Ein Stern in 25 Lichtjahren
+          Entfernung zeigt dir Licht, das vor 25 Jahren aufgebrochen ist.</li>
+        <li><strong>Reise um die Sonne:</strong> Die Bahn der Erde ist
+          939,9 Millionen km lang. Strecke = Alter in Jahren · 939,9
+          Millionen km, das sind 29,8 km in jeder Sekunde.</li>
+      </ul>
+      <p>Die Waage misst eigentlich eine Kraft und rechnet sie mit der
+        Fallbeschleunigung der Erde in Kilogramm um. Deine Masse bleibt auf
+        dem Jupiter dieselbe, aber er zieht stärker, also zeigt die Waage
+        mehr an. Einen festen Boden zum Hinstellen gibt es dort nicht:
+        Gerechnet wird an der Wolkenobergrenze, wo der Luftdruck so groß ist
+        wie auf der Erde am Meer.</p>
+      <p>Jupiter dreht sich in knapp zehn Stunden einmal um sich selbst. Am
+        Äquator trägt dich diese Drehung ein Stück weit nach außen und
+        macht dich leichter. An den Polen fehlt dieser Effekt, außerdem bist
+        du dort dem Mittelpunkt näher, weil der Planet abgeplattet ist. Dort
+        wären es 27,01 m/s², also das 2,75-Fache.</p>
+      <p>Die Entfernungen der Sterne sind auf etwa ein Prozent genau
+        gemessen. Der Geburtstagsstern passt deshalb auf das Jahr, nicht auf
+        den Tag. Wenn kein heller Stern genau in der richtigen Entfernung
+        steht, nimmt die Seite den nächstgelegenen und sagt dazu, um wie
+        viel er danebenliegt.</p>
+      <p>Das Sonnensystem auf der Karte zeigt, wo die acht Planeten an
+        deinem Geburtstag auf ihren Bahnen standen, von der Sonne aus
+        gesehen und auf etwa ein Grad genau. Abstände und Größen sind nicht
+        maßstäblich: In echt ist Neptun 78-mal so weit von der Sonne
+        entfernt wie Merkur, und die Sonne ist zehnmal so breit wie Jupiter.
+        Dann wäre auf der Karte fast nichts zu erkennen.</p>
+      <p>Der Himmel dahinter ist kein Foto. Nebel, Sterne und die beiden
+        Galaxien sind gerechnet, und der Zufall dafür kommt aus deinem
+        Geburtsdatum. Jeder Geburtstag hat deshalb seinen eigenen Himmel,
+        und dieselbe Eingabe ergibt immer dieselbe Karte.</p>
+      <p class="ka-quelle">Zahlen: NASA Planetary Fact Sheets (Mars,
+        Jupiter, Erde). Planetenstände: Bahnelemente von E. M. Standish
+        (JPL). Planetenbilder: siehe <a href="../credits.html">Bildnachweise</a>.
+        Sterne: Wikidata (CC0) mit Messungen der ESA-Satelliten Hipparcos
+        und Gaia.</p>
+    </details>
+  </main>
+</body>
+</html>

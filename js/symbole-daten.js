@@ -1875,6 +1875,16 @@ var SYMBOLE = {
 "m": "Masse des Menschen",
 "p": "Druck"
 },
+"eis-ozeane": {
+"V": "Volumen des Ozeans",
+"g": "Fallbeschleunigung auf Europa, 1,31 m/s²",
+"h": "Dicke der Schicht aus Eis bzw. Wasser",
+"p": "Druck am Meeresboden",
+"r_a": "Abstand der Ozean-Oberseite vom Mittelpunkt Europas",
+"r_i": "Abstand des Meeresbodens vom Mittelpunkt Europas",
+"π": "Kreiszahl, 3,14159…",
+"ρ": "Dichte von Eis bzw. Wasser"
+},
 "elastizitaet": {
 "A": "Querschnittsfläche",
 "D": "Dicke (Durchmesser) des Stabs",
@@ -2386,6 +2396,13 @@ var SYMBOLE = {
 "π": "Kreiszahl",
 "τ": "Lebensdauer",
 "ψ": "Wellenfunktion"
+},
+"fermi-paradoxon": {
+"c": "Lichtgeschwindigkeit, 299 792 km/s",
+"s": "Strecke",
+"t": "Reisezeit",
+"u": "Tempo, mit dem die Grenze des besiedelten Gebiets vorrückt",
+"v": "Geschwindigkeit des Raumschiffs"
 },
 "fliegen": {
 "A": "Fläche der Flügel",
@@ -3758,6 +3775,18 @@ var SYMBOLE = {
 "φ": "Phase",
 "ϑ": "Einfallswinkel"
 },
+"interstellare-besucher": {
+"G": "Gravitationskonstante",
+"M": "Masse der Sonne",
+"e": "Exzentrizität der Bahn",
+"r": "Abstand von der Sonne",
+"s": "Strecke",
+"t": "Reisezeit",
+"v_Flucht": "Fluchtgeschwindigkeit von der Sonne im Abstand r",
+"v_P": "Geschwindigkeit im Perihel",
+"v_∞": "Geschwindigkeit weit weg von der Sonne (Überschuss)",
+"δ": "Winkel, um den die Sonne die Flugrichtung dreht"
+},
 "ising": {
 "A": "Messgröße",
 "A_k": "k-ter Messwert",
@@ -4267,6 +4296,20 @@ var SYMBOLE = {
 "t": "verstrichene Zeit; Δt ist die Zeit, um die eine Uhr vorgeht",
 "v": "Geschwindigkeit",
 "μ": "Vorsilbe Mikro: ein Millionstel"
+},
+"kosmische-strahlung": {
+"E": "Energie des Teilchens",
+"E_S": "Schwerpunktsenergie: der Teil der Energie, der beim Stoß für neue Teilchen zur Verfügung steht",
+"c": "Lichtgeschwindigkeit",
+"d": "Länge der Rennstrecke",
+"m": "Masse des Balls",
+"m_p": "Masse des Protons",
+"p": "Impuls",
+"s": "Rückstand hinter dem Licht",
+"t": "Dauer der Reise von der Erde aus gesehen",
+"v": "Geschwindigkeit",
+"γ": "Lorentzfaktor: Gesamtenergie geteilt durch Ruheenergie",
+"τ": "Dauer der Reise aus Sicht des Teilchens"
 },
 "kosmologie": {
 "H_0": "Hubble-Konstante, hier 67,4 km/s pro Megaparsec",
@@ -5121,6 +5164,23 @@ var SYMBOLE = {
 "χ": "Rapidität, tanh χ = β",
 "χ_1": "Rapidität der ersten Transformation",
 "χ_2": "Rapidität der zweiten Transformation"
+},
+"magnetar-blitz": {
+"B": "magnetische Flussdichte",
+"E": "Energie des Ausbruchs",
+"E_Feld": "Energie des Magnetfelds",
+"F": "Energie je Fläche, die bei der Erde ankommt (Fluenz)",
+"F_10": "Fluenz aus 10 Lichtjahren Entfernung",
+"L_S": "Leuchtkraft der Sonne",
+"R": "Radius des Sterns",
+"V": "Volumen",
+"c": "Lichtgeschwindigkeit",
+"d": "Entfernung der Quelle",
+"m": "Masse",
+"t": "Zeit",
+"u": "Energiedichte des Magnetfelds",
+"μ_0": "magnetische Feldkonstante",
+"π": "Kreiszahl, rund 3,14"
 },
 "magnetfeld": {
 "A": "Fläche",
@@ -6083,6 +6143,19 @@ var SYMBOLE = {
 "d": "Durchmesser des Mondes",
 "r": "Abstand des Mondes von der Erde"
 },
+"mondfinsternis": {
+"D_M": "Durchmesser des Mondes",
+"D_S": "Durchmesser des Erdschattens in Mondentfernung",
+"R_E": "Radius der Erde",
+"T": "Zeit von Vollmond zu Vollmond",
+"d": "Abstand zwischen Erde und Mond",
+"t": "Dauer der totalen Phase",
+"v": "Geschwindigkeit des Mondes gegenüber dem Erdschatten",
+"α": "Winkel, um den die Luft das Licht knicken muss",
+"λ_blau": "Wellenlänge von blauem Licht",
+"λ_rot": "Wellenlänge von rotem Licht",
+"π": "Kreiszahl, rund 3,14"
+},
 "mrt": {
 "B": "Stärke des Magnetfelds in Tesla",
 "E": "Energie eines einzelnen Lichtteilchens",
@@ -6212,6 +6285,16 @@ var SYMBOLE = {
 "π": "Kreiszahl, 3,14159…",
 "σ": "Stefan-Boltzmann-Konstante",
 "ϱ": "mittlere Dichte der gewöhnlichen Materie im Universum"
+},
+"neutrinos": {
+"A": "Oberfläche einer Kugel mit dem Radius der Erdbahn",
+"E": "Energie, die bei der Verschmelzung zu einem Heliumkern als Licht frei wird",
+"L": "Leuchtkraft der Sonne, 3,83 · 10²⁶ W",
+"N": "Zahl der Neutrinos, die die Sonne pro Sekunde erzeugt",
+"m": "Masse",
+"n": "Treffer pro Tag in deinem Körper",
+"r": "Abstand von der Sonne zur Erde",
+"π": "Kreiszahl, 3,14159…"
 },
 "newton-axiome": {
 "F": "Kraft",

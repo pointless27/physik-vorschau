@@ -85,15 +85,26 @@ var SITE = {
     }
   ],
 
-  /* Werkzeug-Seiten (Landkarte, Formelsammlung, Glossar, Energie-Leiter):
-     stehen im Menü „Themen“ unter „Nachschlagen“ und
+  /* Werkzeug-Seiten (Landkarte, Formelsammlung, Glossar): stehen im Menü
+     „Themen“ unten und in der Themenübersicht unter „Nachschlagen“ und
      werden von der Themensuche gefunden. id = data-seite im <body>
      (markiert den Menüeintrag), Icon in ICONS (js/seite.js). */
   extras: [
     { id: "landkarte", name: "Themen-Landkarte", zeile: "Was baut worauf auf?", datei: "themen/landkarte.html", stichworte: ["Lernpfad", "Voraussetzungen", "Wissensgraph"] },
     { id: "formelsammlung", name: "Formelsammlung", zeile: "Alle Formeln auf einen Blick", datei: "themen/formelsammlung.html", stichworte: ["Formeln", "Spickzettel", "PDF", "drucken"] },
-    { id: "glossar", name: "Glossar", zeile: "Fachbegriffe und Formelzeichen", datei: "themen/glossar.html", stichworte: ["Begriffe", "Lexikon", "Formelzeichen", "Symbole", "Einheiten"] },
-    { id: "energie-leiter", name: "Energie-Leiter", zeile: "Von 10⁻²⁴ bis 10⁴⁸ Joule", datei: "themen/energie-leiter.html", stichworte: ["Energie", "Joule", "Größenordnung", "Umrechner", "kWh", "Kalorien"] }
+    { id: "glossar", name: "Glossar", zeile: "Fachbegriffe und Formelzeichen", datei: "themen/glossar.html", stichworte: ["Begriffe", "Lexikon", "Formelzeichen", "Symbole", "Einheiten"] }
+  ],
+
+  /* „Zum Mitmachen“ (2026-12-27): Seiten, auf denen man selbst etwas tut.
+     Stehen als Bildkarten auf der Startseite, oben im Menü „Themen“ und oben
+     in der Themenübersicht, dazu in der Themensuche. Reihenfolge = Reihenfolge
+     hier. karte = Text der Bildkarte, Bild: bilder/mitmachen/<id>.jpg (16:9),
+     Icon in ICONS (js/seite.js). */
+  mitmachen: [
+    { id: "himmel-heute", name: "Himmel heute Abend", zeile: "Sternenkarte zum Umschauen, Zoomen und Antippen", datei: "themen/himmel-heute.html", karte: "Welcher helle Punkt ist das? Eine Sternenkarte für deinen Ort und diese Nacht.", stichworte: ["Himmel", "Sternenhimmel", "heute Nacht", "Mondphase", "Vollmond", "Neumond", "Planeten", "Venus", "Mars", "Jupiter", "Saturn", "Merkur", "Sternschnuppen", "Perseiden", "Geminiden", "Sternbilder", "Sternkarte", "Sternenkarte", "Sternen-App", "Planetarium", "Milchstraße", "Andromedagalaxie", "Abendstern"] },
+    { id: "kosmischer-ausweis", name: "Kosmischer Ausweis", zeile: "Dein Alter auf dem Mars, dein Geburtstagsstern", datei: "themen/kosmischer-ausweis.html", karte: "Wie alt bist du auf dem Mars, und das Licht welches Sterns ist so alt wie du?", stichworte: ["Ausweis", "Alter", "Mars", "Jupiter", "Gewicht", "Geburtstag", "Geburtstagsstern", "Planeten", "Karte", "teilen"] },
+    { id: "mythen-check", name: "Mythen-Check", zeile: "Stimmt das? Wisch nach links oder rechts", datei: "themen/mythen-check.html", karte: "Die Fußspuren auf dem Mond halten noch eine Million Jahre. Stimmt das oder nicht?", stichworte: ["Mythen", "Mythos", "Irrtum", "Irrtümer", "Quiz", "Stimmt das", "wahr oder falsch", "Spiel", "raten"] },
+    { id: "energie-leiter", name: "Energie-Leiter", zeile: "Von 10⁻²⁴ bis 10⁴⁸ Joule", datei: "themen/energie-leiter.html", karte: "Vom Lichtteilchen deines WLANs über einen Ausbruch der Sonne bis zu verschmelzenden Schwarzen Löchern.", stichworte: ["Energie", "Joule", "Größenordnung", "Umrechner", "kWh", "Kalorien", "Elektronenvolt", "Einheiten", "Vergleich"] }
   ],
 
   /* Die 3D-Modelle des Interaktiven Universums. Die Karten mit Bild und Text
@@ -141,7 +152,10 @@ var SITE = {
     { id: "sonnenfinsternis", bild: "sonnenfinsternis-vorschau.jpg", name: "Sonnenfinsternis: im Schatten des Mondes", zeile: "Neun totale Finsternisse von 1999 bis 2081", stichworte: ["Finsternis", "Korona", "Diamantring", "Mondschatten", "SoFi"] },
     { id: "karte", bild: "karte-vorschau.jpg", name: "Die echte Karte des Universums", zeile: "Planeten, Sterne und Galaxien an ihrem echten Ort", stichworte: ["Sternkarte", "Galaxien", "Quasare", "Weltall", "Kosmisches Netz"] },
     { id: "klang-labor", bild: "klang-labor-vorschau.jpg", name: "Klang-Labor", zeile: "Sandmuster auf der Platte, Weinglas zersingen", stichworte: ["Resonanz", "Chladni", "Klangfiguren", "Weinglas", "Eigenfrequenz", "Schall", "Ton"] },
-    { id: "teilchenkasten", bild: "teilchenkasten-vorschau.jpg", name: "Teilchenkasten", zeile: "Fest, flüssig, gasförmig aus einzelnen Teilchen", stichworte: ["Aggregatzustand", "Schmelzen", "Verdampfen", "Gas", "Kristall", "Druck", "Temperatur", "Moleküle"] }
+    { id: "teilchenkasten", bild: "teilchenkasten-vorschau.jpg", name: "Teilchenkasten", zeile: "Fest, flüssig, gasförmig aus einzelnen Teilchen", stichworte: ["Aggregatzustand", "Schmelzen", "Verdampfen", "Gas", "Kristall", "Druck", "Temperatur", "Moleküle"] },
+    { id: "feld-labor", bild: "feld-labor-vorschau.jpg", name: "Feld-Labor", zeile: "So entstehen Licht und Strom: Ladung schütteln, Dynamo drehen, Kraftwerk steuern", stichworte: ["Feldlinien", "elektrisches Feld", "Magnetfeld", "Antenne", "elektromagnetische Welle", "Funk", "Radio", "Magnet", "Ladung", "Licht", "Generator", "Dynamo", "Kraftwerk", "Induktion", "Spule", "Wechselstrom", "Drehstrom", "Netzfrequenz", "Turbine"] },
+    { id: "windkanal", bild: "windkanal-vorschau.jpg", name: "Windkanal", zeile: "Flugzeug, Auto oder Kuh in den Wind stellen und selbst Formen zeichnen", stichworte: ["Luftwiderstand", "cw-Wert", "Strömung", "Aerodynamik", "Auftrieb", "Flügel", "Wirbel", "Stromlinien", "Auto", "Flugzeug", "Fahrrad", "Kuh", "A380", "Boeing 747", "Concorde", "Eurofighter", "Formel 1", "Porsche", "Golf"] },
+    { id: "sonnensystem", bild: "sonnensystem-vorschau.jpg", name: "Sonnensystem in Echtzeit", zeile: "Wo Planeten, alle Monde und die Voyager-Sonden gerade sind", stichworte: ["Planeten", "Planetenbahnen", "Sonnensystem", "Simulator", "Saturnringe", "Jupitermonde", "Mond", "Monde", "Titan", "Voyager", "Raumsonden", "Pluto", "Halley", "Komet", "Mars", "Erde", "Umlaufbahn"], suchziel: ["Sonnensystem", "Planeten", "Planetenbahnen"] }
   ],
 
   /* Entdecker-Touren (2026-12-24): fünf Erklärseiten, die zusammen eine
@@ -170,6 +184,7 @@ var SITE = {
     "zeitdilatation": ["Zeitreise", "Zeitreisen", "Einstein"],
     "wurmloecher": ["Zeitreisen", "Zeittunnel", "Sternentor", "Interstellar", "Zurück in die Zukunft"],
     "exoplaneten": ["Aliens", "Außerirdische", "Leben im All"],
+    "fermi-paradoxon": ["Ufo", "Ufos", "Alien", "E.T.", "fliegende Untertassen"],
     "spaltung-fusion": ["Atombombe", "Atomkraftwerk", "Kernkraftwerk", "Atomkraft"],
     "em-wellen": ["Licht", "Radio", "Handystrahlung", "WLAN"],
     "photoeffekt": ["Licht", "Solarzelle"],
@@ -394,7 +409,7 @@ var SITE = {
         {
           name: "Elektromagnetische Wellen",
           themen: [
-            { id: "em-wellen", titel: "Elektromagnetische Wellen", datei: "themen/elektrodynamik/em-wellen.html", status: "online", suchziel: ["Licht"], braucht: ["maxwell", "wellen"] },
+            { id: "em-wellen", titel: "Elektromagnetische Wellen", datei: "themen/elektrodynamik/em-wellen.html", status: "online", suchziel: ["Licht", "Mikrowelle", "Mikrowellen", "Mikrowellenherd"], braucht: ["maxwell", "wellen"] },
             { id: "dipolstrahlung", titel: "Wie Antennen strahlen: der Hertzsche Dipol", datei: "themen/elektrodynamik/dipolstrahlung.html", status: "online", braucht: ["em-wellen"] }
           ]
         },
@@ -786,9 +801,12 @@ var SITE = {
             { id: "planetenentstehung", titel: "Wie das Sonnensystem entstand und der Mond aus einem Zusammenstoß", datei: "themen/astrophysik/planetenentstehung.html", status: "online", braucht: ["kepler", "drehbewegung"] },
             { id: "gezeiten", titel: "Ebbe, Flut und der Mond, der sich jedes Jahr davonschleicht", datei: "themen/astrophysik/gezeiten.html", status: "online", braucht: ["gravitation", "kepler", "drehbewegung"] },
             { id: "einschlaege", titel: "Einschläge: vom Dino-Killer bis zur DART-Mission", datei: "themen/astrophysik/einschlaege.html", status: "online", braucht: ["energieerhaltung", "impuls-schwerpunkt", "kepler"] },
+            { id: "interstellare-besucher", titel: "Besuch von fremden Sternen", datei: "themen/astrophysik/interstellare-besucher.html", status: "online", braucht: ["kepler", "gravitation"], stichworte: ["3I/ATLAS", "ʻOumuamua", "Oumuamua", "Borisov", "interstellar", "interstellares Objekt", "interstellarer Komet", "Hyperbelbahn", "Fluchtgeschwindigkeit", "Komet", "Exzentrizität"] },
             { id: "weltraumwetter", titel: "Sonnenstürme und Polarlichter", datei: "themen/astrophysik/weltraumwetter.html", status: "online", braucht: ["sonne", "magnetfeld", "induktion"] },
             { id: "jahreszeiten", titel: "Im Winter ist die Erde der Sonne am nächsten", datei: "themen/astrophysik/jahreszeiten.html", status: "online", braucht: ["kepler", "gravitation"], stichworte: ["Jahreszeiten", "Perihel", "Aphel", "Erdachse", "Sommer", "Winter", "Sonnenstand", "Sonnenwende", "Milanković-Zyklen", "Eiszeiten", "Tageslänge"] },
-            { id: "mond-sonne", titel: "Warum passt der Mond genau vor die Sonne?", datei: "themen/astrophysik/mond-sonne.html", status: "online", braucht: ["gezeiten", "kepler"], stichworte: ["Sonnenfinsternis", "totale Finsternis", "ringförmige Finsternis", "Korona", "Kernschatten", "scheinbare Größe", "Winkeldurchmesser", "2. August 2027", "Mond entfernt sich", "Zufall"] }
+            { id: "mond-sonne", titel: "Warum passt der Mond genau vor die Sonne?", datei: "themen/astrophysik/mond-sonne.html", status: "online", braucht: ["gezeiten", "kepler"], stichworte: ["Sonnenfinsternis", "totale Finsternis", "ringförmige Finsternis", "Korona", "Kernschatten", "scheinbare Größe", "Winkeldurchmesser", "2. August 2027", "Mond entfernt sich", "Zufall"] },
+            { id: "mondfinsternis", titel: "Warum der Mond bei einer Finsternis rot wird", datei: "themen/astrophysik/mondfinsternis.html", status: "online", braucht: ["mond-sonne", "himmelsfarbe"], stichworte: ["Mondfinsternis", "Blutmond", "roter Mond", "Mond rot", "totale Mondfinsternis", "Erdschatten", "Kernschatten", "Halbschatten", "Lichtbrechung", "Abendrot", "Danjon-Skala", "Pinatubo", "Silvester 2028", "MoFi"] },
+            { id: "eis-ozeane", titel: "Ozeane unter dem Eis", datei: "themen/astrophysik/eis-ozeane.html", status: "online", braucht: ["gezeiten", "kepler", "induktion"], stichworte: ["Europa", "Jupitermond", "Enceladus", "Ganymed", "Titan", "Eismond", "Ozean", "Wasser", "Gezeitenheizung", "Europa Clipper", "JUICE", "Leben im All", "Galileo", "Cassini", "Fontänen"] }
           ]
         },
         {
@@ -804,16 +822,20 @@ var SITE = {
           themen: [
             { id: "sternlicht", titel: "Wie man aus einem Lichtpunkt Temperatur, Größe und Alter eines Sterns liest", datei: "themen/astrophysik/sternlicht.html", status: "online", braucht: ["hohlraumstrahlung", "bohr", "sonne"] },
             { id: "entfernungen", titel: "Wie weit ist ein Stern? Die kosmische Entfernungsleiter", datei: "themen/astrophysik/entfernungen.html", status: "online", braucht: ["sternlicht", "kepler"] },
-            { id: "exoplaneten", titel: "Fremde Welten: Exoplaneten finden und nach Leben suchen", datei: "themen/astrophysik/exoplaneten.html", status: "online", braucht: ["sternlicht", "kepler", "impuls-schwerpunkt"] }
+            { id: "exoplaneten", titel: "Fremde Welten: Exoplaneten finden und nach Leben suchen", datei: "themen/astrophysik/exoplaneten.html", status: "online", braucht: ["sternlicht", "kepler", "impuls-schwerpunkt"] },
+            { id: "fermi-paradoxon", titel: "Wo sind die Außerirdischen?", datei: "themen/astrophysik/fermi-paradoxon.html", status: "online", braucht: ["milchstrasse", "exoplaneten"], stichworte: ["Fermi-Paradoxon", "Außerirdische", "Aliens", "SETI", "Drake-Gleichung", "Großer Filter", "Leben im All", "Zivilisation", "Funksignal", "Wow-Signal", "Besiedlung", "Milchstraße"] }
           ]
         },
         {
           name: "Leben und Tod der Sterne",
           themen: [
             { id: "sonne", titel: "Die Sonne: ein Fusionsreaktor seit 4,6 Milliarden Jahren", datei: "themen/astrophysik/sonne.html", status: "online", braucht: ["spaltung-fusion", "gravitation"] },
+            { id: "neutrinos", titel: "Geisterteilchen: Was gerade durch dich hindurchfliegt", datei: "themen/astrophysik/neutrinos.html", status: "online", braucht: ["sonne", "radioaktiver-zerfall"], stichworte: ["Neutrino", "Neutrinos", "Geisterteilchen", "Sonnenneutrinos", "Neutrino-Oszillation", "Super-Kamiokande", "Homestake", "Borexino", "Supernova 1987A", "Pauli", "schwache Kraft", "KATRIN"] },
             { id: "sternentwicklung", titel: "Sternentwicklung: Vom Gasnebel zum Weißen Zwerg", datei: "themen/astrophysik/sternentwicklung.html", status: "online", braucht: ["gravitation", "ideales-gas"] },
             { id: "sternenstaub", titel: "Wir sind Sternenstaub: woher Kohlenstoff und Gold kommen", datei: "themen/astrophysik/sternenstaub.html", status: "online", braucht: ["sternentwicklung", "bindungsenergie"] },
             { id: "sternleichen", titel: "Weiße Zwerge, Neutronensterne und Schwarze Löcher", datei: "themen/astrophysik/sternleichen.html", status: "online", braucht: ["sternentwicklung", "quantenstatistik"] },
+            { id: "magnetar-blitz", titel: "Der Stern, der die Erde anblitzte", datei: "themen/astrophysik/magnetar-blitz.html", status: "online", braucht: ["sternleichen", "magnetfeld"], stichworte: ["Magnetar", "SGR 1806-20", "Gammastrahlung", "Gammablitz", "Riesenausbruch", "Sternbeben", "Neutronenstern", "Soft Gamma Repeater", "Ionosphäre", "Längstwelle", "Magnetfeld", "Rekonnexion"] },
+            { id: "kosmische-strahlung", titel: "Das energiereichste Teilchen, das je gemessen wurde", datei: "themen/astrophysik/kosmische-strahlung.html", status: "online", braucht: ["relativistische-dynamik", "sternleichen", "hintergrundstrahlung"], stichworte: ["Kosmische Strahlung", "Oh-My-God-Teilchen", "Luftschauer", "Fly's Eye", "Telescope Array", "Amaterasu", "GZK-Grenze", "Elektronenvolt", "Pierre-Auger-Observatorium", "Höhenstrahlung", "Lorentzfaktor", "Fluoreszenz", "Schwerpunktsenergie"] },
             { id: "schwarze-loecher", titel: "Schwarze Löcher: was hinter dem Ereignishorizont passiert", datei: "themen/astrophysik/schwarze-loecher.html", status: "online", braucht: ["sternleichen", "zeitdilatation"], stichworte: ["Schwarzes Loch"] },
             { id: "wurmloecher", titel: "Wurmlöcher und Zeitreisen: was die Physik wirklich erlaubt", datei: "themen/astrophysik/wurmloecher.html", status: "online", braucht: ["schwarze-loecher", "zeitdilatation"], stichworte: ["Wurmloch", "Zeitreise", "Zeitmaschine", "Großvater-Paradoxon", "Einstein-Rosen-Brücke", "exotische Materie", "negative Energie", "Casimir-Effekt", "Hawking", "Zeitdilatation"] },
             { id: "gravitationswellen", titel: "Gravitationswellen: wie man das Universum hört", datei: "themen/astrophysik/gravitationswellen.html", status: "online", braucht: ["schwarze-loecher", "sternleichen", "interferenz"] }
@@ -900,10 +922,10 @@ var SITE = {
           name: "Himmel, Meer und Kälte",
           themen: [
             { id: "wolken", titel: "Eine Wolke wiegt 500 Tonnen. Warum fällt sie nicht herunter?", datei: "themen/alltag/wolken.html", status: "online", braucht: ["stroemende-fluide", "phasenuebergaenge"], stichworte: ["Tröpfchen", "Kondensation", "Aufwind", "Regen"] },
-            { id: "gewitter", titel: "Ein Blitz ist fünfmal so heiß wie die Oberfläche der Sonne", datei: "themen/alltag/gewitter.html", status: "online", braucht: ["elektrisches-feld"], stichworte: ["Donner", "Blitz", "Plasma"] },
+            { id: "gewitter", titel: "Ein Blitz ist fünfmal so heiß wie die Oberfläche der Sonne", datei: "themen/alltag/gewitter.html", status: "online", braucht: ["elektrisches-feld"], suchziel: ["Gewitter"], stichworte: ["Donner", "Blitz", "Plasma"] },
             { id: "tsunami", titel: "Warum du einen Tsunami auf hoher See nicht bemerkst", datei: "themen/alltag/tsunami.html", status: "online", braucht: ["wellen"], stichworte: ["Flachwasserwelle", "Flutwelle", "Seebeben"] },
             { id: "eis-glatt", titel: "Warum Eis glatt ist und die bekannteste Erklärung nicht stimmt", datei: "themen/alltag/eis-glatt.html", status: "online", braucht: ["phasenuebergaenge"], stichworte: ["Schlittschuh", "Glatteis", "Schmelzpunkt", "Reibung"] },
-            { id: "himmelsfarbe", titel: "Warum der Himmel blau ist und auf dem Mars der Sonnenuntergang", datei: "themen/alltag/himmelsfarbe.html", status: "online", braucht: ["dipolstrahlung"], stichworte: ["Rayleigh-Streuung", "Abendrot", "Mars"] },
+            { id: "himmelsfarbe", titel: "Warum der Himmel blau ist und auf dem Mars der Sonnenuntergang", datei: "themen/alltag/himmelsfarbe.html", status: "online", braucht: ["dipolstrahlung"], suchziel: ["roter Mond", "Mond rot", "Blutmond", "Mondfinsternis"], stichworte: ["Rayleigh-Streuung", "Abendrot", "Mars", "Mondfinsternis", "Blutmond"] },
             { id: "kaelte-rekord", titel: "Der kälteste bekannte Ort im Universum fliegt über unseren Köpfen", datei: "themen/alltag/kaelte-rekord.html", status: "online", braucht: ["ideales-gas", "quantenstatistik"], stichworte: ["Bose-Einstein-Kondensat", "absoluter Nullpunkt", "Pikokelvin", "Tiangong"] },
             { id: "fliegen", titel: "Warum ein Flugzeug fliegt und die bekannteste Erklärung falsch ist", datei: "themen/alltag/fliegen.html", status: "online", braucht: ["stroemende-fluide", "newton-axiome"], stichworte: ["Flugzeug", "Auftrieb", "Tragfläche", "Flügel", "Bernoulli", "fliegen", "Anstellwinkel", "Strömungsabriss", "Rückenflug", "Papierflieger", "Abwind"] }
           ]
