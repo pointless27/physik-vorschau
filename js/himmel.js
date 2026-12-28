@@ -24,25 +24,8 @@ document.addEventListener("DOMContentLoaded", function () {
   function $(id) { return document.getElementById(id); }
 
   /* ================================================= 1. Orte und Helfer */
-  var ORTE = [["Aachen", 50.78, 6.08], ["Augsburg", 48.37, 10.90], ["Basel", 47.56, 7.59], ["Berlin", 52.52, 13.40], ["Bern", 46.95, 7.45],
-    ["Bielefeld", 52.02, 8.53], ["Bremen", 53.08, 8.80], ["Dortmund", 51.51, 7.47], ["Dresden", 51.05, 13.74], ["Düsseldorf", 51.23, 6.78],
-    ["Erfurt", 50.98, 11.03], ["Essen", 51.46, 7.01], ["Flensburg", 54.78, 9.44], ["Frankfurt am Main", 50.11, 8.68], ["Freiburg", 48.00, 7.85],
-    ["Göttingen", 51.53, 9.93], ["Graz", 47.07, 15.44], ["Hamburg", 53.55, 9.99], ["Hannover", 52.37, 9.73], ["Heidelberg", 49.40, 8.69],
-    ["Innsbruck", 47.27, 11.39], ["Karlsruhe", 49.01, 8.40], ["Kassel", 51.31, 9.48], ["Kiel", 54.32, 10.14], ["Koblenz", 50.36, 7.59],
-    ["Köln", 50.94, 6.96], ["Konstanz", 47.66, 9.18], ["Leipzig", 51.34, 12.37], ["Linz", 48.31, 14.29], ["Lübeck", 53.87, 10.69],
-    ["Magdeburg", 52.13, 11.63], ["Mainz", 50.00, 8.27], ["München", 48.14, 11.58], ["Münster", 51.96, 7.63], ["Nürnberg", 49.45, 11.08],
-    ["Osnabrück", 52.28, 8.05], ["Passau", 48.57, 13.46], ["Potsdam", 52.40, 13.06], ["Regensburg", 49.02, 12.10], ["Rostock", 54.09, 12.10],
-    ["Saarbrücken", 49.23, 7.00], ["Salzburg", 47.81, 13.04], ["Stuttgart", 48.78, 9.18], ["Trier", 49.76, 6.64], ["Ulm", 48.40, 9.99],
-    ["Wien", 48.21, 16.37], ["Würzburg", 49.79, 9.95], ["Zürich", 47.38, 8.54]]
-    .map(function (o) { return { name: o[0], lat: o[1], lon: o[2], zone: "Europe/Berlin" }; });
-  /* Zum Reisen: anderer Himmel, andere Uhrzeit */
-  var WELT = [["Athen", 37.98, 23.73, "Europe/Athens"], ["Auckland", -36.85, 174.76, "Pacific/Auckland"], ["Honolulu", 21.31, -157.86, "Pacific/Honolulu"],
-    ["Kairo", 30.04, 31.24, "Africa/Cairo"], ["Kapstadt", -33.92, 18.42, "Africa/Johannesburg"], ["Lissabon", 38.72, -9.14, "Europe/Lisbon"], ["London", 51.51, -0.13, "Europe/London"],
-    ["Los Angeles", 34.05, -118.24, "America/Los_Angeles"], ["Madrid", 40.42, -3.70, "Europe/Madrid"], ["Mumbai", 19.08, 72.88, "Asia/Kolkata"], ["Nairobi", -1.29, 36.82, "Africa/Nairobi"],
-    ["New York", 40.71, -74.01, "America/New_York"], ["Paris", 48.86, 2.35, "Europe/Paris"], ["Quito", -0.18, -78.47, "America/Guayaquil"], ["Reykjavík", 64.15, -21.94, "Atlantic/Reykjavik"],
-    ["Rio de Janeiro", -22.91, -43.17, "America/Sao_Paulo"], ["Rom", 41.90, 12.50, "Europe/Rome"], ["Singapur", 1.35, 103.82, "Asia/Singapore"], ["Sydney", -33.87, 151.21, "Australia/Sydney"],
-    ["Tokio", 35.68, 139.69, "Asia/Tokyo"], ["Tromsø", 69.65, 18.96, "Europe/Oslo"]]
-    .map(function (o) { return { name: o[0], lat: o[1], lon: o[2], zone: o[3], welt: true }; });
+  /* Die Ortslisten stehen in js/himmel-rechnung.js (auch der Kosmische Ausweis benutzt sie). */
+  var ORTE = R.ORTE, WELT = R.WELT;
   var MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
   var TAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
   var RICHTUNG = ["Norden", "Nordosten", "Osten", "Südosten", "Süden", "Südwesten", "Westen", "Nordwesten"];

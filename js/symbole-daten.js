@@ -9452,6 +9452,17 @@ var SYMBOLE = {
 "σ": "Stoßquerschnitt",
 "τ": "Schubspannung"
 },
+"tripelpunkt": {
+"L_S": "Schmelzwärme von Eis je Kilogramm",
+"L_V": "Verdampfungswärme von Wasser je Kilogramm",
+"T": "Temperatur (hier: Abkühlung um 20 °C)",
+"c": "spezifische Wärmekapazität von Wasser",
+"d": "mittlerer Abstand benachbarter Moleküle",
+"m_M": "Masse eines Wassermoleküls",
+"x_1": "Anteil des Wassers, der beim Abkühlen verdampft",
+"x_2": "Anteil des restlichen Wassers, der beim Gefrieren verdampft",
+"ρ": "Dichte"
+},
 "tsunami": {
 "H_1": "Wellenhöhe auf hoher See, von Tal bis Berg",
 "H_2": "Wellenhöhe nahe der Küste",

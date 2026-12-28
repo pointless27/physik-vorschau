@@ -9,15 +9,17 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Astrophysikus">
   <meta property="og:title" content="Kosmischer Ausweis">
-  <meta property="og:description" content="Wie alt bist du auf dem Mars, was zeigt die Waage auf dem Jupiter, und welcher Stern schickt dir gerade Licht aus deinem Geburtsjahr? Dein kosmischer Ausweis als Karte zum Teilen. Alles wird nur in deinem Browser gerechnet.">
+  <meta property="og:description" content="Dein kosmischer Ausweis als Poster: der echte Sternenhimmel über deinem Geburtsort, dein Alter auf dem Mars, dein Gewicht auf dem Jupiter und dein Geburtstagsstern. Alles wird nur in deinem Browser gerechnet.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kosmischer Ausweis – Astrophysikus</title>
-  <meta name="description" content="Wie alt bist du auf dem Mars, was zeigt die Waage auf dem Jupiter, und welcher Stern schickt dir gerade Licht aus deinem Geburtsjahr? Dein kosmischer Ausweis als Karte zum Teilen. Alles wird nur in deinem Browser gerechnet.">
+  <meta name="description" content="Dein kosmischer Ausweis als Poster: der echte Sternenhimmel über deinem Geburtsort, dein Alter auf dem Mars, dein Gewicht auf dem Jupiter und dein Geburtstagsstern. Alles wird nur in deinem Browser gerechnet.">
 
   <link rel="stylesheet" href="../css/stil.css">
   <script src="../js/daten.js"></script>
   <script src="../js/seite.js"></script>
   <script src="../js/effekte.js"></script>
+  <script src="../js/himmel-katalog.js"></script>
+  <script src="../js/himmel-rechnung.js"></script>
   <script src="../js/ausweis-sterne.js"></script>
   <script src="../js/ausweis-bilder.js"></script>
   <script src="../js/ausweis.js"></script>
@@ -27,63 +29,159 @@
     <p class="oberzeile">Zum Mitmachen</p>
     <h1>Dein <span class="betont">kosmischer</span> Ausweis</h1>
     <p class="hero-text seitenkopf-text" style="margin:0 0 1.5rem">
-      Auf dem Mars wärst du nur etwa halb so alt, auf dem Jupiter mehr als
-      doppelt so schwer. Gib dein Geburtsdatum ein, dann wird aus dem Beispiel
-      deine eigene Karte.
+      Ein Poster mit dem Sternenhimmel, der bei deiner Geburt über dir
+      stand. Dazu dein erster Geburtstag auf dem Mars, dein Gewicht auf dem
+      Jupiter, der Stern über dir und mehr, alles zum Auswählen. Für dich
+      selbst oder zum Verschenken.
     </p>
 
     <div class="ka-raster">
-      <section class="ka-eingabe" aria-labelledby="ka-eingabe-titel">
-        <h2 id="ka-eingabe-titel">Deine Angaben</h2>
-        <div class="ka-felder">
-          <label class="ka-feld"><span>Geburtsdatum</span>
-            <input id="ka-datum" type="date" min="1900-01-01" autocomplete="off"></label>
-          <label class="ka-feld"><span>Gewicht in kg (freiwillig)</span>
-            <input id="ka-gewicht" type="text" inputmode="decimal" maxlength="6" placeholder="z. B. 70" autocomplete="off"></label>
-          <label class="ka-feld"><span>Alter auf …</span>
-            <select id="ka-alter-ort">
-              <option value="merkur">Merkur</option><option value="venus">Venus</option>
-              <option value="erde">Erde</option><option value="mars" selected>Mars</option>
-              <option value="jupiter">Jupiter</option><option value="saturn">Saturn</option>
-              <option value="uranus">Uranus</option><option value="neptun">Neptun</option>
-            </select></label>
-          <label class="ka-feld"><span>Gewicht auf …</span>
-            <select id="ka-gewicht-ort">
-              <option value="mond">Mond</option>
-              <option value="merkur">Merkur</option><option value="venus">Venus</option>
-              <option value="erde">Erde</option><option value="mars">Mars</option>
-              <option value="jupiter" selected>Jupiter</option><option value="saturn">Saturn</option>
-              <option value="uranus">Uranus</option><option value="neptun">Neptun</option>
-            </select></label>
-          <label class="ka-feld ka-feld-breit"><span>Name auf der Karte (freiwillig)</span>
-            <input id="ka-name" type="text" maxlength="26" placeholder="z. B. Mia" autocomplete="off" spellcheck="false"></label>
-        </div>
+      <section class="ka-eingabe" aria-label="Poster einstellen">
+        <details class="ka-gruppe" name="ka-gruppe" open>
+          <summary><span class="ka-nr">1</span> Anlass, Name, Tag und Ort</summary>
+          <div class="ka-felder">
+            <label class="ka-feld"><span>Anlass</span>
+              <select id="ka-anlass">
+                <option value="geburt" selected>Geburt</option>
+                <option value="liebe">Beziehung, Kennenlernen, Jahrestag</option>
+                <option value="hochzeit">Hochzeit</option>
+                <option value="ereignis">Ein anderer besonderer Tag</option>
+              </select></label>
+            <label class="ka-feld"><span id="ka-name-titel">Name auf dem Poster</span>
+              <input id="ka-name" type="text" maxlength="30" placeholder="z. B. Mia" autocomplete="off" spellcheck="false"></label>
+            <label class="ka-feld"><span id="ka-datum-titel">Geburtsdatum</span>
+              <input id="ka-datum" type="date" min="1900-01-01" autocomplete="off"></label>
+            <label class="ka-feld"><span>Uhrzeit (freiwillig)</span>
+              <input id="ka-uhr" type="time" autocomplete="off"></label>
+            <label class="ka-feld ka-feld-breit"><span id="ka-ort-titel">Geburtsort (nächste Stadt)</span>
+              <select id="ka-ort"><option value="">Mitteleuropa, ohne Ort</option></select></label>
+            <div id="ka-eigen" class="ka-felder ka-feld-breit" hidden>
+              <label class="ka-feld ka-feld-breit"><span>Name des Ortes</span>
+                <input id="ka-ort-name" type="text" maxlength="30" placeholder="z. B. Sylt" autocomplete="off"></label>
+              <label class="ka-feld"><span>Breite in Grad (Norden +)</span>
+                <input id="ka-breite" type="text" inputmode="decimal" maxlength="9" placeholder="z. B. 54,91" autocomplete="off"></label>
+              <label class="ka-feld"><span>Länge in Grad (Osten +)</span>
+                <input id="ka-laenge" type="text" inputmode="decimal" maxlength="9" placeholder="z. B. 8,31" autocomplete="off"></label>
+              <p class="ka-privat ka-feld-breit" style="margin:0">Die Koordinaten findest du in jeder
+                Karten-App: lange auf den Ort drücken. Für die Uhrzeit gilt die
+                Zeitzone der nächsten Stadt aus der Liste.</p>
+            </div>
+            <label class="ka-feld ka-feld-breit"><span>Widmung oder Spruch (freiwillig)</span>
+              <input id="ka-widmung" type="text" maxlength="80" placeholder="z. B. Für Mia, zum 18. Geburtstag" autocomplete="off"></label>
+            <label class="ka-feld ka-feld-breit"><span>Oder einen Spruch übernehmen</span>
+              <select id="ka-spruch"></select></label>
+          </div>
+        </details>
+
+        <details class="ka-gruppe" name="ka-gruppe">
+          <summary><span class="ka-nr">2</span> Was auf dem Poster steht</summary>
+          <div class="ka-felder">
+            <label class="ka-feld ka-feld-breit"><span>Vorgabe</span>
+              <select id="ka-vorgabe">
+                <option value="fest" selected>Für immer gültig (ohne Alter)</option>
+                <option value="heute">Stand von heute (mit Alter)</option>
+                <option value="eigen">Eigene Auswahl</option>
+              </select></label>
+            <label class="ka-feld"><span>Feld 1</span><select id="ka-feld-1"></select></label>
+            <label class="ka-feld"><span>Feld 2</span><select id="ka-feld-2"></select></label>
+            <label class="ka-feld"><span>Feld 3</span><select id="ka-feld-3"></select></label>
+            <label class="ka-feld"><span>Feld 4</span><select id="ka-feld-4"></select></label>
+            <label class="ka-feld ka-feld-breit"><span>Zeile der acht Planeten</span>
+              <select id="ka-zeile">
+                <option value="erster" selected>Erster Geburtstag auf jedem Planeten</option>
+                <option value="alter">Alter auf jedem Planeten (Stand heute)</option>
+              </select></label>
+            <label class="ka-feld"><span>Planet (Alter, Geburtstag)</span>
+              <select id="ka-alter-ort">
+                <option value="merkur">Merkur</option><option value="venus">Venus</option>
+                <option value="erde">Erde</option><option value="mars" selected>Mars</option>
+                <option value="jupiter">Jupiter</option><option value="saturn">Saturn</option>
+                <option value="uranus">Uranus</option><option value="neptun">Neptun</option>
+              </select></label>
+            <label class="ka-feld"><span>Gewicht auf …</span>
+              <select id="ka-gewicht-ort">
+                <option value="mond">Mond</option>
+                <option value="merkur">Merkur</option><option value="venus">Venus</option>
+                <option value="erde">Erde</option><option value="mars">Mars</option>
+                <option value="jupiter" selected>Jupiter</option><option value="saturn">Saturn</option>
+                <option value="uranus">Uranus</option><option value="neptun">Neptun</option>
+              </select></label>
+            <label class="ka-feld ka-feld-breit"><span>Gewicht in kg (freiwillig)</span>
+              <input id="ka-gewicht" type="text" inputmode="decimal" maxlength="6" placeholder="z. B. 70" autocomplete="off"></label>
+          </div>
+          <p class="ka-privat">Mit „Für immer gültig“ steht nichts auf dem
+            Poster, das sich mit deinem Alter ändert.</p>
+        </details>
+
+        <details class="ka-gruppe" name="ka-gruppe">
+          <summary><span class="ka-nr">3</span> Aussehen und Format</summary>
+          <div class="ka-stile" role="radiogroup" aria-label="Farbwelt">
+            <label class="ka-stil"><input type="radio" name="ka-stil" value="mitternacht" checked>
+              <span class="ka-muster" data-ausweis-stil="mitternacht"></span><span>Mitternacht</span></label>
+            <label class="ka-stil"><input type="radio" name="ka-stil" value="gold">
+              <span class="ka-muster" data-ausweis-stil="gold"></span><span>Schwarz-Gold</span></label>
+            <label class="ka-stil"><input type="radio" name="ka-stil" value="papier">
+              <span class="ka-muster" data-ausweis-stil="papier"></span><span>Papier</span></label>
+          </div>
+          <div class="ka-felder">
+            <label class="ka-feld ka-feld-breit"><span>Format</span>
+              <select id="ka-format">
+                <option value="poster" selected>Poster 50 × 70 cm (Verhältnis 5 : 7)</option>
+                <option value="din">DIN A4, A3 oder A2</option>
+              </select></label>
+            <label class="ka-feld ka-feld-breit"><span>Zeile ganz oben (freiwillig)</span>
+              <input id="ka-kopf" type="text" maxlength="34" placeholder="sonst: Kosmischer Ausweis" autocomplete="off"></label>
+          </div>
+          <label class="ka-haken"><input id="ka-bild-namen" type="checkbox" checked>
+            <span>Namen der Sternbilder zeigen</span></label>
+          <label class="ka-haken"><input id="ka-zeige-datum" type="checkbox" checked>
+            <span>Datum auf dem Poster zeigen</span></label>
+        </details>
+
         <p id="ka-fehler" class="ka-fehler" role="alert" hidden></p>
-        <p class="ka-privat">Deine Angaben bleiben in deinem Browser. Es
-          wird nichts gespeichert und nichts verschickt.</p>
         <details class="ka-privat">
-          <summary>Was andere auf der Karte ablesen können</summary>
-          <p>Dein Geburtsdatum und dein Gewicht stehen nicht als Zahl auf der
-            Karte. Aus dem Gewicht auf dem gewählten Planeten lässt sich dein
-            Gewicht aber zurückrechnen, und die Planeten stehen auf dem Bild so
-            wie an deinem Geburtstag. Wer sich damit auskennt, kann den Tag
-            daraus bestimmen.</p>
+          <summary>Deine Angaben bleiben in deinem Browser</summary>
+          <p>Es wird nichts gespeichert und nichts verschickt. Das
+            Geburtsdatum steht auf dem Poster, wenn der Haken dafür
+            gesetzt ist. Ohne Haken steht es nicht als Zahl da, aber die
+            Sterne und Planeten stehen so wie an diesem Tag. Wer sich damit
+            auskennt, kann ihn daraus bestimmen. Dein Gewicht steht nicht
+            auf dem Poster, lässt sich aus dem Gewicht auf dem gewählten
+            Planeten aber zurückrechnen.</p>
         </details>
       </section>
 
       <section class="ka-karte" aria-labelledby="ka-karte-titel">
-        <h2 id="ka-karte-titel">So sieht eine Karte aus</h2>
-        <canvas id="ka-bild" class="ka-bild" width="1200" height="756" role="img"
-          aria-label="Kosmischer Ausweis, Beispiel"></canvas>
+        <h2 id="ka-karte-titel">So sieht ein Poster aus</h2>
+        <canvas id="ka-bild" class="ka-bild" width="1500" height="2100" role="img"
+          data-ausweis-stil="mitternacht" aria-label="Kosmischer Ausweis als Poster, Beispiel"></canvas>
         <div class="ka-knoepfe">
-          <button id="ka-speichern" type="button" class="mit-knopf" disabled>Als Bild speichern</button>
+          <button id="ka-vollbild" type="button" class="mit-knopf">Vollbild</button>
+          <button id="ka-poster" type="button" class="mit-knopf ka-haupt" disabled>Poster in Druckqualität speichern</button>
+          <button id="ka-speichern" type="button" class="mit-knopf" disabled>Bild zum Teilen</button>
           <button id="ka-drucken" type="button" class="mit-knopf" disabled>Drucken</button>
           <button id="ka-teilen" type="button" class="mit-knopf" disabled hidden>Teilen</button>
         </div>
+        <p id="ka-meldung" class="ka-privat" aria-live="polite"></p>
+        <dialog id="ka-voll" class="ka-voll" aria-label="Poster im Vollbild">
+          <button id="ka-voll-zu" type="button" class="mit-knopf ka-voll-zu">Schließen</button>
+          <div class="ka-voll-rolle"><img id="ka-voll-bild" alt="Poster im Vollbild"></div>
+        </dialog>
       </section>
     </div>
 
     <section id="ka-ergebnis" class="ka-ergebnis" aria-live="polite"></section>
+
+    <section class="ka-geschenk">
+      <h2>Als Geschenk drucken</h2>
+      <p>Der Knopf „Poster in Druckqualität speichern“ erzeugt eine Bilddatei
+        mit 4000 × 5600 Bildpunkten. Das reicht für einen scharfen Druck bis
+        50 × 70 cm. Du kannst die Datei in jedem Fotoladen, in der Drogerie
+        oder bei einem Poster-Dienst im Internet hochladen. Für den eigenen
+        Drucker nimmst du das Format DIN und den Knopf „Drucken“.</p>
+      <p>Am schönsten wirkt das Poster auf mattem Papier und in einem
+        schlichten Rahmen. Die Farbwelt „Papier“ braucht am wenigsten Tinte.</p>
+    </section>
 
     <details class="ka-rechnung">
       <summary>So wird gerechnet</summary>
@@ -122,21 +220,44 @@
         den Tag. Wenn kein heller Stern genau in der richtigen Entfernung
         steht, nimmt die Seite den nächstgelegenen und sagt dazu, um wie
         viel er danebenliegt.</p>
-      <p>Das Sonnensystem auf der Karte zeigt, wo die acht Planeten an
+      <p>Die Sternkarte zeigt den ganzen Himmel über dem gewählten Ort,
+        wie er zur angegebenen Uhrzeit stand. Die Mitte der Karte ist der
+        Punkt senkrecht über dir, der Rand ist der Horizont. Norden ist oben
+        und Osten links, weil du zum Himmel hinaufschaust und nicht auf eine
+        Landkarte hinunter. Sterne, Mond und Planeten stehen dort, wo sie in
+        diesem Moment wirklich waren, auch die Mondphase stimmt. Ohne
+        Uhrzeit nimmt die Seite 22 Uhr am Abend des Geburtstags. Bei einer
+        Geburt am Tag zeigt die Karte die Sterne, die hinter dem hellen
+        Taghimmel standen, und die Sonne dazu.</p>
+      <p>Gerechnet wird mit der Uhrzeit, die damals am Ort galt, also auch
+        mit der Sommerzeit von damals. Auf der Karte stehen alle Sterne, die
+        man unter einem dunklen Himmel mit bloßem Auge sieht, rund 2000 auf
+        einmal.</p>
+      <p>Das Sternbild hinter der Sonne ist das echte Sternbild am Himmel,
+        nicht das Tierkreiszeichen der Horoskope. Gerechnet wird mit den
+        offiziellen Grenzen der Sternbilder. Für das
+        Tageslicht zählt die Zeit, in der die Oberkante der Sonne über dem
+        Horizont stand.</p>
+      <p>Links neben der Karte steht der Mond so, wie er an diesem Tag
+        beleuchtet war, rechts der Wochentag der Geburt.</p>
+      <p>Das Sonnensystem darunter zeigt, wo die acht Planeten an
         deinem Geburtstag auf ihren Bahnen standen, von der Sonne aus
         gesehen und auf etwa ein Grad genau. Abstände und Größen sind nicht
         maßstäblich: In echt ist Neptun 78-mal so weit von der Sonne
         entfernt wie Merkur, und die Sonne ist zehnmal so breit wie Jupiter.
-        Dann wäre auf der Karte fast nichts zu erkennen.</p>
-      <p>Der Himmel dahinter ist kein Foto. Nebel, Sterne und die beiden
-        Galaxien sind gerechnet, und der Zufall dafür kommt aus deinem
-        Geburtsdatum. Jeder Geburtstag hat deshalb seinen eigenen Himmel,
-        und dieselbe Eingabe ergibt immer dieselbe Karte.</p>
+        Dann wäre auf dem Poster fast nichts zu erkennen. Der helle Schweif
+        hinter jedem Planeten liegt auf dem Stück Bahn, das er zuletzt
+        durchlaufen hat. Die vielen Punkte zwischen Mars und Jupiter sind
+        der Asteroidengürtel.</p>
+      <p>Der Hintergrund der Farbwelt „Mitternacht“ ist kein Foto. Die
+        Nebel sind gerechnet, und der Zufall dafür kommt aus dem
+        Geburtsdatum. Jeder Geburtstag hat deshalb seinen eigenen
+        Hintergrund, und dieselbe Eingabe ergibt immer dasselbe Poster.</p>
       <p class="ka-quelle">Zahlen: NASA Planetary Fact Sheets (Mars,
         Jupiter, Erde). Planetenstände: Bahnelemente von E. M. Standish
-        (JPL). Planetenbilder: siehe <a href="../credits.html">Bildnachweise</a>.
-        Sterne: Wikidata (CC0) mit Messungen der ESA-Satelliten Hipparcos
-        und Gaia.</p>
+        (JPL), Mond und Sonne nach J. Meeus. Planetenbilder und Milchstraße:
+        siehe <a href="../credits.html">Bildnachweise</a>. Sterne: Wikidata
+        (CC0) mit Messungen der ESA-Satelliten Hipparcos und Gaia.</p>
     </details>
   </main>
 </body>
