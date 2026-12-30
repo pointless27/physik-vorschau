@@ -744,7 +744,7 @@
     var info = { faser: fa, fL: fL, dx: dx, th: th, dy: dy, thy: thy };
     var mf = modenfeld(fa, s.lam);
     info.mf = mf;
-    var Tfresnel = 0.965;
+    var Tfresnel = 0.965;                                     // Geprüft 2026-12-30 (nachgerechnet in Python): unbeschichtete Stirnfläche ~3,5 %
     if (fa.art === "mm") {
       var wIn = wVonQ(s.qt, lamm, s.m2), wInS = wVonQ(s.qs, lamm, s.m2);
       var spot = s.m2 * lamm * fL / (Math.PI * Math.max(wIn, 1e-6));   // Fleckradius im Fokus
@@ -816,7 +816,7 @@
     var El = proj3(E, A.f), Es = proj3(E, A.g);
     var phase = (c.p.drift || 0) + (partner.p.drift || 0);
     if (fa.art === "pm") {
-      var xt = 0.03;
+      var xt = 0.03;                                          // Geprüft 2026-12-30 (nachgerechnet in Python): Übersprechen −30 dB → Amplitude 0,03
       var El2 = kAdd(El, kSk(Es, xt)), Es2 = kMul(kAdd(Es, kSk(El, -xt)), kExpI(phase * 7.3));
       var B = achseImStrahl(Rout.s, keyOut, Rout.a);
       var E2 = setze3(El2, B.f, Es2, B.g);

@@ -20,6 +20,9 @@
      radius  – Radius im Modell (2026-12-24 1,5- bis 2-mal so groß wie vorher,
                damit man sieht, dass man die Planeten anklicken kann)
      L0, Lr  – mittlere Länge zu J2000 [°] und ihre Änderung [° pro Jahrhundert]
+               Abstände (2026-12-29): so gewählt, dass sich nie zwei Körper
+               berühren, auch nicht Erdmond und Mars oder Saturnringe und
+               Jupiter. Bei Änderungen nachrechnen (_doku/sonnensystem.md).
      zoom    – Breite des Bildausschnitts beim Hineinzoomen
      treffer – Radius der unsichtbaren Klickfläche
      ----------------------------------------------------------------------- */
@@ -40,14 +43,14 @@
         "Jede Sekunde verwandelt die Sonne rund 4 Millionen Tonnen Masse in Energie: Einsteins E = mc² im größten Maßstab.",
         "In die Sonne würden etwa 1,3 Millionen Erden hineinpassen.",
         "Die Bögen am Rand sind Protuberanzen: Gas, das von Magnetfeldern gehalten wird und oft höher steht, als die Erde breit ist. Reißt so ein Bogen ab, schleudert die Sonne Milliarden Tonnen Gas ins All.",
-
+        // Geprüft 2026-12-30 (nachgerechnet in Python): Schätzungen für die Diffusionszeit der Strahlung reichen von ~10 000 bis ~170 000 Jahren.
         "Das Sonnenlicht, das du siehst, ist an der Oberfläche gut 8 Minuten alt. Die Energie dafür hat sich aber vorher Zehntausende bis Hunderttausende Jahre vom Kern nach außen gearbeitet."
       ],
       themen: ["neutrinos", "voyager", "sonne", "weltraumwetter", "sternlicht", "milchstrasse", "sternentwicklung", "galaxien-kollision", "sternleichen", "schwarze-loecher", "ende-universum", "spaltung-fusion", "gravitation", "kepler", "relativistische-dynamik", "hohlraumstrahlung", "stoerungstheorie", "bohr", "zeeman", "alkaliatome", "mehrelektronen"]
     },
     {
       id: "merkur", name: "Merkur", art: "Planet · Nr. 1 von 8",
-      farben: ["#bdb7b0", "#6f6a66"], radius: 4.2, bahn: 40,
+      farben: ["#bdb7b0", "#6f6a66"], radius: 4.2, bahn: 34,
       L0: 252.25032350, Lr: 149472.67411175, zoom: 39, treffer: 8,
       kurz: "Der kleinste und sonnennächste Planet, ein zerkraterter Gesteinsbrocken, nur etwa 40 % größer als unser Mond.",
       daten: [
@@ -67,7 +70,7 @@
     },
     {
       id: "venus", name: "Venus", art: "Planet · Nr. 2 von 8",
-      farben: ["#efd8a2", "#b98f48"], radius: 6.8, bahn: 58,
+      farben: ["#efd8a2", "#b98f48"], radius: 6.8, bahn: 50,
       L0: 181.97909950, Lr: 58517.81538729, zoom: 48, treffer: 9.5,
       kurz: "Fast genauso groß wie die Erde, doch unter einer dichten Wolkendecke aus CO₂ herrscht eine Hölle aus Hitze und Druck.",
       daten: [
@@ -87,8 +90,8 @@
     },
     {
       id: "erde", name: "Erde", art: "Planet · Nr. 3 von 8",
-      farben: ["#4f95e8", "#1d4b94"], radius: 7.2, bahn: 78,
-      L0: 100.46457166, Lr: 35999.37244981, zoom: 54, treffer: 10,
+      farben: ["#4f95e8", "#1d4b94"], radius: 7.2, bahn: 72,
+      L0: 100.46457166, Lr: 35999.37244981, zoom: 52, treffer: 10,
       kurz: "Unser Zuhause und bisher der einzige Ort im Universum, von dem wir sicher wissen, dass es dort Leben gibt.",
       daten: [
         ["Durchmesser", "12 742 km"],
@@ -107,8 +110,8 @@
     },
     {
       id: "mond", name: "Mond", art: "Begleiter der Erde",
-      farben: ["#d6d6d6", "#8a8a8a"], radius: 2.3, bahn: 12.5, um: "erde",
-      L0: 218.3164477, Lr: 481267.88123421, zoom: 34, treffer: 4.6,
+      farben: ["#d6d6d6", "#8a8a8a"], radius: 2.1, bahn: 11.5, um: "erde",
+      L0: 218.3164477, Lr: 481267.88123421, zoom: 32, treffer: 4.2,
       kurz: "Unser ständiger Begleiter: Er sorgt für Ebbe und Flut, bremst langsam die Erdrotation und ist der einzige andere Himmelskörper, den Menschen betreten haben.",
       daten: [
         ["Durchmesser", "3 474 km"],
@@ -128,7 +131,7 @@
     },
     {
       id: "mars", name: "Mars", art: "Planet · Nr. 4 von 8",
-      farben: ["#de7448", "#8f3418"], radius: 5.4, bahn: 98,
+      farben: ["#de7448", "#8f3418"], radius: 5.4, bahn: 93,
       L0: -4.55343205, Lr: 19140.30268499, zoom: 38, treffer: 9,
       kurz: "Der rote Planet: eine kalte Wüste mit dünner Atmosphäre und den höchsten Vulkanen und tiefsten Schluchten des Sonnensystems.",
       daten: [
@@ -158,9 +161,9 @@
         ["Umlaufzeiten", "ca. 3–6 Jahre"]
       ],
       fakten: [
-
-        "Anders als im Film ist der Gürtel ziemlich leer: Zwischen größeren Asteroiden liegen meist Hunderttausende Kilometer. Raumsonden fliegen einfach hindurch.",
-
+        // Geprüft 2026-12-30 (dabei berichtigt): Typische Abstände zwischen größeren Asteroiden – Angaben meist „rund eine Million km".
+        "Anders als im Film ist der Gürtel ziemlich leer: Zwischen größeren Asteroiden liegen meist rund eine Million Kilometer. Raumsonden fliegen einfach hindurch.",
+        // Geprüft 2026-12-30 (nachgerechnet in Python): Anteil von Ceres an der Gürtelmasse, Literaturwerte ca. 25–40 %.
         "Der Zwergplanet Ceres allein enthält rund ein Drittel der Masse des gesamten Gürtels.",
         "Schau genau hin: Im Modell kreisen die inneren Brocken schneller als die äußeren, genau wie es das dritte Keplersche Gesetz (T² ∝ a³) vorhersagt."
       ],
@@ -168,8 +171,8 @@
     },
     {
       id: "jupiter", name: "Jupiter", art: "Planet · Nr. 5 von 8",
-      farben: ["#e2c29c", "#9c6f45"], radius: 20, bahn: 158,
-      L0: 34.39644051, Lr: 3034.74612775, zoom: 116, treffer: 23,
+      farben: ["#e2c29c", "#9c6f45"], radius: 20, bahn: 144,
+      L0: 34.39644051, Lr: 3034.74612775, zoom: 124, treffer: 23,
       kurz: "Der Riese des Sonnensystems: ein Gasplanet ohne feste Oberfläche, mit Stürmen, die größer sind als die ganze Erde.",
       daten: [
         ["Durchmesser", "139 820 km (11 × Erde)"],
@@ -190,8 +193,8 @@
     },
     {
       id: "saturn", name: "Saturn", art: "Planet · Nr. 6 von 8",
-      farben: ["#ecd39d", "#a9844c"], radius: 14.5, bahn: 200,
-      L0: 49.95424423, Lr: 1222.49362201, zoom: 107, treffer: 21,
+      farben: ["#ecd39d", "#a9844c"], radius: 13.5, bahn: 198,
+      L0: 49.95424423, Lr: 1222.49362201, zoom: 118, treffer: 20,
       kurz: "Der Herr der Ringe: ein Gasriese, dessen Ringe aus unzähligen Eis- und Gesteinsbrocken bestehen.",
       daten: [
         ["Durchmesser", "116 460 km"],
@@ -212,8 +215,8 @@
     },
     {
       id: "uranus", name: "Uranus", art: "Planet · Nr. 7 von 8",
-      farben: ["#a6e3e8", "#4f9fab"], radius: 12, bahn: 238,
-      L0: 313.23810451, Lr: 428.48202785, zoom: 74, treffer: 15.5,
+      farben: ["#a6e3e8", "#4f9fab"], radius: 11, bahn: 250,
+      L0: 313.23810451, Lr: 428.48202785, zoom: 74, treffer: 14.5,
       kurz: "Ein Eisriese, der auf der Seite liegt: Seine Drehachse ist um 98° gekippt.",
       daten: [
         ["Durchmesser", "50 724 km"],
@@ -233,8 +236,8 @@
     },
     {
       id: "neptun", name: "Neptun", art: "Planet · Nr. 8 von 8",
-      farben: ["#6684f2", "#26389c"], radius: 12, bahn: 272,
-      L0: -55.12002969, Lr: 218.45945325, zoom: 76, treffer: 15.5,
+      farben: ["#6684f2", "#26389c"], radius: 11, bahn: 281,
+      L0: -55.12002969, Lr: 218.45945325, zoom: 76, treffer: 14.5,
       kurz: "Der äußerste Planet: ein tiefblauer Eisriese mit den schnellsten Winden im ganzen Sonnensystem.",
       daten: [
         ["Durchmesser", "49 244 km"],
@@ -272,6 +275,32 @@
   var RINGE = {
     saturn: { drehung: -22, bild: { breite: 4.7, hoehe: 4.7 * 164 / 512 } },
     uranus: { drehung: 80,  teile: [[1.7, 0.35, 0.035, "rgba(210,240,245,.32)"]] }
+  };
+
+  /* Große Monde, nur beim Heranzoomen sichtbar (2026-12-29). a = Bahnradius und
+     r = Mondradius in SVG-Einheiten (nicht maßstabsgetreu, Reihenfolge stimmt),
+     T = echte Umlaufzeit in Tagen (negativ = läuft rückwärts), L0 = Startwinkel
+     (frei gewählt, nicht die heutige Stellung). kipp = Drehung der Bahnebene im
+     Bild, flach = wie schmal die Kreisbahn schräg von der Seite aussieht.
+     lupe = Zeitfaktor, damit man den schnellen Monden folgen kann. */
+  var MONDE = {
+    mars: { kipp: -20, flach: 0.32, lupe: 0.005, liste: [
+      { name: "Phobos", a: 9.5, r: 0.6, T: 0.319, L0: 100, farbe: "#a8998c" },
+      { name: "Deimos", a: 14, r: 0.45, T: 1.263, L0: 330, farbe: "#b8aa9a" }] },
+    jupiter: { kipp: -3, flach: 0.3, lupe: 0.03, liste: [
+      { name: "Io", a: 26, r: 1.6, T: 1.769, L0: 90, farbe: "#e8cf6a" },
+      { name: "Europa", a: 32, r: 1.4, T: 3.551, L0: 230, farbe: "#d9cdb8" },
+      { name: "Ganymed", a: 39, r: 2.1, T: 7.155, L0: 160, farbe: "#a89a88" },
+      { name: "Kallisto", a: 48, r: 2, T: 16.689, L0: 20, farbe: "#857a6e" }] },
+    saturn: { kipp: -22, flach: 164 / 512, lupe: 0.025, liste: [
+      { name: "Enceladus", a: 35, r: 0.9, T: 1.370, L0: 300, farbe: "#f0f4f6" },
+      { name: "Rhea", a: 40.5, r: 1.2, T: 4.518, L0: 170, farbe: "#c4bfb8" },
+      { name: "Titan", a: 48, r: 2.1, T: 15.945, L0: 10, farbe: "#dfa64c" }] },
+    uranus: { kipp: 80, flach: 0.206, lupe: 0.1, liste: [
+      { name: "Titania", a: 23, r: 1, T: 8.706, L0: 40, farbe: "#b9aca2" },
+      { name: "Oberon", a: 28.5, r: 1, T: 13.463, L0: 190, farbe: "#a3938a" }] },
+    neptun: { kipp: -24, flach: 0.35, lupe: 0.08, liste: [
+      { name: "Triton", a: 21, r: 1.4, T: -5.877, L0: 200, farbe: "#d8c6bd" }] }
   };
 
   /* -----------------------------------------------------------------------
@@ -387,6 +416,7 @@
     /* --- Ebenen (Reihenfolge = Zeichenreihenfolge) --- */
     var ebeneGlut    = s("g", null, svg);
     var ebeneBahnen  = s("g", null, svg);
+    var ebeneSpuren  = s("g", { "class": "spuren" }, svg);
     var ebeneGuertel = s("g", { "class": "guertel" }, svg);
     var ebeneTreffer = s("g", null, svg);
     var ebeneKoerper = s("g", null, svg);
@@ -401,6 +431,23 @@
       bahnElement[k.id] = s("circle", { "class": "bahn", r: k.bahn }, ebeneBahnen);
       s("circle", { "class": "bahn-treffer", r: k.bahn, "data-id": k.id }, ebeneTreffer);
     });
+
+    /* --- Leuchtspur hinter jedem Planeten: zeigt, wohin er läuft. Kurze
+       Bogenstücke, die nach hinten blasser werden; der Planet steht dabei
+       bei Winkel 0, die ganze Spur wird mit ihm gedreht. --- */
+    KOERPER.forEach(function (k) {
+      if (!k.bahn || k.um) return;
+      k.spur = s("g", null, ebeneSpuren);
+      var stuecke = 16, bogen = 60 * GRAD / stuecke;
+      for (var n = 0; n < stuecke; n++) {
+        var von = n * bogen, bis = (n + 1) * bogen;
+        s("path", {
+          d: "M" + (k.bahn * Math.cos(von)).toFixed(3) + " " + (k.bahn * Math.sin(von)).toFixed(3) +
+            "A" + k.bahn + " " + k.bahn + " 0 0 1 " + (k.bahn * Math.cos(bis)).toFixed(3) + " " + (k.bahn * Math.sin(bis)).toFixed(3),
+          stroke: k.farben[0], "stroke-opacity": (0.85 * Math.pow(1 - n / stuecke, 1.6)).toFixed(3)
+        }, k.spur);
+      }
+    });
     var mondBahnGruppe = s("g", null, ebeneBahnen);
     bahnElement.mond = s("circle", { "class": "bahn bahn-mond", r: nachId.mond.bahn }, mondBahnGruppe);
     var mondTrefferGruppe = s("g", null, ebeneTreffer);
@@ -411,8 +458,8 @@
     var asteroiden = [];
     for (var i = 0; i < 320; i++) {
       var u = (rnd() + rnd() + rnd()) / 3;              // dichter in der Mitte
-      var r = 112 + u * 22;
-      var aAE = 2.2 + (r - 112) / 22 * 1.0;             // zugehörige große Halbachse in AE
+      var r = 102.5 + u * 17;
+      var aAE = 2.2 + (r - 102.5) / 17 * 1.0;             // zugehörige große Halbachse in AE
       asteroiden.push({
         r: r,
         L0: rnd() * 360,
@@ -424,7 +471,7 @@
     var pfadGross = s("path", { "class": "asteroiden asteroiden-gross" }, ebeneGuertel);
     bahnElement.guertel = ebeneGuertel;
     s("circle", {
-      "class": "guertel-treffer", r: 123, "data-id": "guertel", tabindex: 0,
+      "class": "guertel-treffer", r: 111, "data-id": "guertel", tabindex: 0,
       role: "button", "aria-label": "Asteroidengürtel: Fakten anzeigen"
     }, ebeneTreffer);
 
@@ -451,6 +498,19 @@
           href: BILDER + k.id + "-ring-" + (hinten ? "hinten" : "vorne") + ".png",
           x: -b / 2, y: -hb / 2, width: b, height: hb
         }, g);
+        /* Schatten des Planeten auf den Ringen: ein dunkler Streifen von der
+           Sonne weg. Er liegt in der Ringebene, wird also genauso flach
+           gedrückt wie die Ringe, und ist auf die (halbe) Ringfläche
+           zugeschnitten. */
+        var flach = hb / b, aussen = 2.27 * k.radius, innen = 1.24 * k.radius, seite = hinten ? 1 : 0;
+        var clip = s("clipPath", { id: "ss-ring-" + (hinten ? "h" : "v") }, defs);
+        /* die vordere Hälfte ragt etwas über die Mitte, sonst bleibt dort eine helle Naht */
+        s("path", { d: "M" + -aussen + (hinten ? " 0" : " -0.05") + "V0A" + aussen + " " + aussen * flach + " 0 0 " + seite + " " + aussen + " 0" + (hinten ? "" : "V-0.05H" + innen + "V0") + "L" + innen +
+          " 0A" + innen + " " + innen * flach + " 0 0 " + (1 - seite) + " " + -innen + " 0" + (hinten ? "" : "V-0.05") + "Z" }, clip);
+        var huelle = s("g", { "clip-path": "url(#" + clip.id + ")" }, g);
+        k.ringSchatten.push(s("rect", {
+          x: 0, y: -0.96 * k.radius, width: 2.4 * k.radius, height: 1.92 * k.radius, fill: "#000", "fill-opacity": 0.78
+        }, huelle));
         return;
       }
       ring.teile.forEach(function (t) {
@@ -462,10 +522,81 @@
       });
     }
 
+    /* Monde beim Heranzoomen: Jede Bahn besteht aus einer hinteren Hälfte
+       (vor dem Planeten gezeichnet, also verdeckt) und einer vorderen. Die
+       Monde selbst wechseln beim Umlauf zwischen den beiden Gruppen. */
+    function mondBahnen(gruppe, k, hinten) {
+      var system = MONDE[k.id];
+      if (!system) return;
+      var g = s("g", { "class": "monde", "data-id": k.id }, gruppe);
+      var linien = s("g", { transform: "rotate(" + system.kipp + ")" }, g);
+      system.liste.forEach(function (m) {
+        s("path", { "class": "bahn", d: "M" + -m.a + " 0A" + m.a + " " + m.a * system.flach + " 0 0 " + (hinten ? 1 : 0) + " " + m.a + " 0" }, linien);
+      });
+      if (hinten) { system.hinten = g; return; }
+      system.vorn = g;
+      system.tag = 0;
+      system.liste.forEach(function (m) {
+        m.element = s("g", null, g);
+        s("circle", { r: m.r, fill: m.farbe }, m.element);
+        m.schatten = s("circle", { r: m.r, fill: "url(#ss-nacht)" }, m.element);
+        m.istHinten = false;
+      });
+      /* Namen als eigene Ebene, damit kein Mond sie verdeckt */
+      system.liste.forEach(function (m) {
+        m.schild = s("text", { "class": "koerper-name mond-name", "text-anchor": "middle" }, g);
+        m.schild.textContent = m.name;
+      });
+    }
+
+    function zeichneMonde(k) {
+      var system = MONDE[k.id];
+      var proPixel = kamera.w / svgBreite, schrift = 12 * proPixel;
+      var c = Math.cos(system.kipp * GRAD), sn = Math.sin(system.kipp * GRAD);
+      var sonnenWinkel = Math.atan2(k.pos.y, k.pos.x) / GRAD;
+      system.liste.forEach(function (m) {
+        var w = (m.L0 + 360 / m.T * system.tag) * GRAD;
+        var u = m.a * Math.cos(w), v = -m.a * system.flach * Math.sin(w);
+        var x = u * c - v * sn, y = u * sn + v * c;
+        var hinten = v < 0;
+        if (hinten !== m.istHinten) {
+          if (hinten) system.hinten.appendChild(m.element);
+          else system.vorn.insertBefore(m.element, system.liste[0].schild);
+          m.istHinten = hinten;
+        }
+        m.element.setAttribute("transform", "translate(" + x.toFixed(3) + " " + y.toFixed(3) + ")");
+        m.schatten.setAttribute("transform", "rotate(" + sonnenWinkel.toFixed(2) + ")");
+
+        m.x = x; m.y = y;
+      });
+
+      /* Name unter dem Mond. Ausgeblendet, wenn er auf dem Planeten, einem
+         anderen Mond oder einem anderen Namen läge. */
+      var belegt = [];
+      system.liste.forEach(function (m) {
+        var x = m.x, y = m.y;
+        var ty = y + m.r + schrift * 1.05, halb = m.name.length * schrift * 0.31;
+        var frei = Math.hypot(Math.max(0, Math.abs(x) - halb), ty - schrift * 0.35) > k.radius + schrift * 0.4;
+        belegt.forEach(function (b) {
+          if (Math.abs(b.x - x) < b.halb + halb && Math.abs(b.y - ty) < schrift) frei = false;
+        });
+        system.liste.forEach(function (n) {
+          if (n !== m && Math.abs(n.x - x) < halb + n.r && Math.abs(n.y - ty + schrift * 0.35) < n.r + schrift * 0.5) frei = false;
+        });
+        if (frei) belegt.push({ x: x, y: ty, halb: halb });
+        m.schild.setAttribute("x", x.toFixed(3));
+        m.schild.setAttribute("y", ty.toFixed(3));
+        m.schild.setAttribute("font-size", schrift.toFixed(3));
+        m.schild.setAttribute("stroke-width", (3 * proPixel).toFixed(3));
+        m.schild.style.opacity = frei ? 1 : 0;
+      });
+    }
+
     KOERPER.forEach(function (k) {
       if (k.guertel) return;
       var gruppe = s("g", { "class": "koerper" }, ebeneKoerper);
       k.element = gruppe;
+      k.ringSchatten = [];
 
       if (k.id === "sonne") {
         /* Farbverlauf als Ersatz, darüber das Bild. Es ist größer als die
@@ -474,6 +605,7 @@
         var halb = SONNE_HALB * k.radius;
         sonneBild = bildMitErsatz({ href: BILDER + "sonne.webp", x: -halb, y: -halb, width: 2 * halb, height: 2 * halb }, gruppe);
       } else {
+        mondBahnen(gruppe, k, true);
         ringHaelfte(gruppe, k, true);
         s("circle", { r: k.radius, fill: "url(#ss-farbe-" + k.id + ")" }, gruppe);
         if (MIT_BILD[k.id]) {
@@ -488,6 +620,7 @@
         s("circle", { r: k.radius, fill: "url(#ss-nacht)" }, k.schatten);
         if (k.id === "erde") s("circle", { r: k.radius * 1.08, fill: "url(#ss-luft)" }, gruppe);
         ringHaelfte(gruppe, k, false);
+        mondBahnen(gruppe, k, false);
       }
 
       s("circle", {
@@ -587,8 +720,18 @@
           /* Nachtseite zeigt von der Sonne weg */
           var w = Math.atan2(k.pos.y, k.pos.x) / GRAD;
           k.schatten.setAttribute("transform", "rotate(" + w.toFixed(2) + ")");
+          if (k.spur) k.spur.setAttribute("transform", "rotate(" + w.toFixed(2) + ")");
+          k.ringSchatten.forEach(function (e) {
+            /* Richtung im Bild → Richtung in der schräg gesehenen Ringebene */
+            var bild = RINGE[k.id].bild, flach = bild.hoehe / bild.breite;
+            var d = (w - RINGE[k.id].drehung) * GRAD;
+            var inEbene = Math.atan2(Math.sin(d) / flach, Math.cos(d)) / GRAD;
+            e.setAttribute("transform", "scale(1 " + flach.toFixed(4) + ") rotate(" + inEbene.toFixed(2) + ")");
+          });
         }
       });
+
+      if (auswahl && MONDE[auswahl.id]) zeichneMonde(auswahl);
 
       var erde = nachId.erde.pos;
       var verschiebung = "translate(" + erde.x.toFixed(3) + " " + erde.y.toFixed(3) + ")";
@@ -615,7 +758,7 @@
         var proPixel = kamera.w / svgBreite;
         var schrift = 13 * proPixel;
         var abstand = hover.guertel ? 0 : hover.radius + 5 * proPixel;
-        var mitte = hover.guertel ? { x: 64, y: -110 } : hover.pos;
+        var mitte = hover.guertel ? { x: 58, y: -99 } : hover.pos;
         namensschild.textContent = hover.name;
         namensschild.setAttribute("font-size", schrift.toFixed(3));
         namensschild.setAttribute("stroke-width", (3 * proPixel).toFixed(3));
@@ -643,9 +786,12 @@
       letzteZeit = jetzt;
 
       /* Zeit: beim Hineinzoomen weich auf Zeitlupe abbremsen */
-      var zielFaktor = auswahl ? ZEITLUPE : 1;
+      var system = auswahl && MONDE[auswahl.id];
+      var zielFaktor = system ? system.lupe : auswahl ? ZEITLUPE : 1;
       zeitFaktor += (zielFaktor - zeitFaktor) * (1 - Math.exp(-dt * 3));
       if (!wenigBewegung) tag += dt * TAGE_PRO_SEKUNDE * zeitFaktor;
+      /* nie schneller als ihre Zeitlupe, sonst wirbeln die Monde beim Abbremsen */
+      if (system && !wenigBewegung) system.tag += dt * TAGE_PRO_SEKUNDE * Math.min(zeitFaktor, system.lupe);
 
       aktualisierePositionen();
 
@@ -676,13 +822,21 @@
        ------------------------------------------------------------------- */
     function setzeHover(k) {
       if (hover && bahnElement[hover.id]) bahnElement[hover.id].classList.remove("hover");
+      if (hover && hover.element) hover.element.classList.remove("hover");
       hover = k;
+      if (hover && hover.element) hover.element.classList.add("hover");
       if (hover && bahnElement[hover.id]) bahnElement[hover.id].classList.add("hover");
     }
 
     function markiereAuswahl() {
       Object.keys(bahnElement).forEach(function (id) {
         bahnElement[id].classList.toggle("aktiv", !!auswahl && auswahl.id === id);
+      });
+      /* Bei Planeten mit gezeigten Monden treten alle anderen Körper zurück,
+         damit kein Mond durch Nachbarplaneten oder den Gürtel läuft */
+      svg.classList.toggle("mit-monden", !!auswahl && !!MONDE[auswahl.id]);
+      KOERPER.forEach(function (k) {
+        if (k.element) k.element.classList.toggle("gewaehlt", k === auswahl);
       });
     }
 
@@ -724,8 +878,12 @@
       info.append(schliessen, h("p", "oberzeile", k.art), titel, h("p", "info-kurz", k.kurz),
                   daten, h("h3", null, "Wusstest du?"), fakten);
 
-      /* Verweise auf Themenseiten – nur, wenn sie schon online sind */
-      var ziele = [];
+      /* Verweise: zuerst das 3D-Modell (fliegt gleich zum gewählten Körper),
+         dann Themenseiten – nur, wenn sie schon online sind */
+      var ziele = [{
+        titel: k.guertel ? "Sonnensystem in Echtzeit (3D-Modell)" : k.name + " aus der Nähe: Sonnensystem in Echtzeit (3D-Modell)",
+        datei: "themen/universum/sonnensystem.html" + (k.guertel ? "" : "#" + k.id)
+      }];
       (k.themen || []).forEach(function (id) {
         var t = findeThema(id);
         if (t && t.status === "online") ziele.push(t);
@@ -758,7 +916,8 @@
       info.append(nav);
 
       info.append(h("p", "info-fussnote",
-        "Im Modell sind Größen und Abstände nicht maßstabsgetreu. Die Umlaufzeiten stehen aber im echten Verhältnis zueinander."));
+        "Im Modell sind Größen und Abstände nicht maßstabsgetreu. Die Umlaufzeiten stehen aber im echten Verhältnis zueinander." +
+        (MONDE[k.id] ? " Von den Monden siehst du nur die bekanntesten, ihre Stellung ist nicht die von heute." : "")));
 
       /* Einblend-Animation neu starten */
       info.classList.remove("neu");
@@ -820,8 +979,24 @@
     });
     svg.addEventListener("focusout", function () { setzeHover(null); });
 
+    /* Mit dem Finger trifft man kleine Planeten schlecht: In der Übersicht
+       zählt deshalb der nächste Körper bis 16 Pixel neben dem Tipp. */
+    function naechsterKoerper(ev) {
+      var feld = svg.getBoundingClientRect(), proPixel = kamera.w / feld.width;
+      var x = kamera.x - kamera.w / 2 + (ev.clientX - feld.left) * proPixel;
+      var y = kamera.y - kamera.w / 2 + (ev.clientY - feld.top) * proPixel;
+      var bester = null, abstand = 16 * proPixel;
+      KOERPER.forEach(function (k) {
+        if (k.guertel) return;
+        var d = Math.hypot(k.pos.x - x, k.pos.y - y) - k.radius;
+        if (d < abstand) { abstand = d; bester = k.id; }
+      });
+      return bester;
+    }
+
     svg.addEventListener("click", function (ev) {
       var id = idAus(ev.target);
+      if (mitFinger && !auswahl && !ev.target.classList.contains("treffer")) id = naechsterKoerper(ev) || id;
       if (id) waehle(id);
       else beende();
     });

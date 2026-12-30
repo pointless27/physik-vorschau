@@ -1,11 +1,63 @@
 /* ERZEUGT von werkzeuge/formelsammlung.py – nicht von Hand ändern.
-   Merkkästen mit Formeln aus allen Themenseiten, für
+   Formeln aus „Als Formel“ und den Merkkästen aller Themenseiten, für
    themen/formelsammlung.html (js/formelsammlung.js).
    Nach neuen/geänderten Themenseiten neu erzeugen:
      python -X utf8 werkzeuge/formelsammlung.py */
 var FORMELSAMMLUNG = {
  "ableitung": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "f'(x_0) = \\lim_{h\\to 0}\\frac{f(x_0 + h) - f(x_0)}{h}"
+    ],
+    "grund": true,
+    "html": "<p>Die Steigung der Sekante über\nein Stück der Breite $h$ geht für immer kleinere $h$ in die\nSteigung der Tangente über.</p>",
+    "name": "Ableitung",
+    "tab": "verstehen",
+    "titel": "Ableitung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "v(t) = \\frac{\\mathrm d s}{\\mathrm d t} = \\dot s(t)"
+    ],
+    "grund": true,
+    "html": "<p>Die Ableitung des Wegs\nnach der Zeit. Physiker schreiben dafür gern einen Punkt über\ndas Symbol.</p>",
+    "name": "Geschwindigkeit",
+    "tab": "verstehen",
+    "titel": "Geschwindigkeit"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\bigl(f(g(x))\\bigr)' = f'\\bigl(g(x)\\bigr)\\cdot g'(x)"
+    ],
+    "grund": true,
+    "html": "<p>Äußere Ableitung mal innere\nAbleitung.</p>",
+    "name": "Kettenregel",
+    "tab": "verstehen",
+    "titel": "Kettenregel"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{f(b) - f(a)}{b - a} = f'(\\xi) \\quad\\text{für ein}\\ \\xi \\in (a, b)"
+    ],
+    "grund": true,
+    "html": "<p>Die mittlere Änderungsrate\nauf einem Intervall ist an mindestens einer Stelle die\nmomentane Änderungsrate.</p>",
+    "name": "Mittelwertsatz",
+    "tab": "verstehen",
+    "titel": "Mittelwertsatz"
+   },
    {
     "abschnitt": "Differenzierbarkeit",
     "art": "Definition",
@@ -166,6 +218,58 @@ var FORMELSAMMLUNG = {
  },
  "algebraische-strukturen": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} (a \\circ b) \\circ c = a \\circ (b \\circ c) \\\\ e \\circ a = a, \\qquad a^{-1} \\circ a = e \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Klammern sind gleichgültig,\ndas neutrale Element $e$ ändert nichts, und zu jedem $a$ gibt\nes ein Inverses $a^{-1}$, das es aufhebt.</p>",
+    "name": "Gruppenaxiome",
+    "tab": "verstehen",
+    "titel": "Gruppenaxiome"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "(a \\circ b)^{-1} = b^{-1} \\circ a^{-1}"
+    ],
+    "grund": true,
+    "html": "<p>Wer zwei Schritte\nrückgängig macht, hebt den letzten zuerst auf.</p>",
+    "name": "Socken-Schuh-Regel",
+    "tab": "verstehen",
+    "titel": "Socken-Schuh-Regel"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\mathrm e^{x + y} = \\mathrm e^{x}\\,\\mathrm e^{y}"
+    ],
+    "grund": true,
+    "html": "<p>Die\nExponentialfunktion macht aus der Addition reeller Zahlen die\nMultiplikation positiver Zahlen, der Logarithmus übersetzt\nzurück.</p>",
+    "name": "Ein Homomorphismus",
+    "tab": "verstehen",
+    "titel": "Ein Homomorphismus"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "p(t) = a\\,(t - \\lambda_1)(t - \\lambda_2)\\cdots(t - \\lambda_n)"
+    ],
+    "grund": true,
+    "html": "<p>Jedes Polynom\nvom Grad $n$ mit komplexen Koeffizienten hat genau $n$\nNullstellen $\\lambda_k$ in $\\mathbb C$, wenn man mehrfache\nmehrfach zählt.</p>",
+    "name": "Fundamentalsatz der Algebra",
+    "tab": "verstehen",
+    "titel": "Fundamentalsatz der Algebra"
+   },
    {
     "abschnitt": "Äquivalenzrelationen und Restklassen",
     "art": "Definition",
@@ -467,6 +571,19 @@ var FORMELSAMMLUNG = {
  "anharmonisch": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta L = \\alpha_L L\\,\\Delta T"
+    ],
+    "grund": true,
+    "html": "<p>Ein Stab der Länge $L$ wird bei Erwärmung um $\\Delta\nT$ um $\\Delta L$ länger. Der Ausdehnungskoeffizient $\\alpha_L$ ist für jeden Stoff\nverschieden und wäre ohne die ungleichen Federn null.</p>",
+    "name": "Wärmeausdehnung",
+    "tab": "verstehen",
+    "titel": "Wärmeausdehnung"
+   },
+   {
     "abschnitt": "Grüneisen-Parameter und Zustandsgleichung",
     "art": "",
     "aus_text": false,
@@ -551,6 +668,19 @@ var FORMELSAMMLUNG = {
  "arbeit-leistung": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "W = \\vec{F} \\cdot \\Delta\\vec{r} = F\\,\\Delta r\\,\\cos\\theta"
+    ],
+    "grund": true,
+    "html": "<p>Die Arbeit $W$ ist Kraft mal Weg $\\Delta r$, gewichtet mit dem Kosinus des Winkels $\\theta$ zwischen Kraft und Weg. Steht die Kraft senkrecht zum Weg ($\\theta = 90°$), ist die Arbeit null.</p>",
+    "name": "Arbeit bei konstanter Kraft",
+    "tab": "verstehen",
+    "titel": "Arbeit bei konstanter Kraft"
+   },
+   {
     "abschnitt": "Wegunabhängige Arbeit und konservative Kraftfelder",
     "art": "",
     "aus_text": false,
@@ -615,13 +745,24 @@ var FORMELSAMMLUNG = {
  "atome": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} \\langle x^2\\rangle = 2Dt \\\\ D = \\frac{k_\\mathrm{B}T}{6\\pi\\eta r} \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Das mittlere Quadrat\n$\\langle x^2\\rangle$ der Verschiebung eines Körnchens wächst gleichmäßig mit der Zeit\n$t$. Wie schnell, sagt die Diffusionskonstante $D$: Sie steigt mit der Temperatur $T$\nund sinkt mit der Zähigkeit $\\eta$ der Flüssigkeit und dem Radius $r$ des Körnchens.\nWeil die Boltzmann-Konstante $k_\\mathrm{B}$ darin steckt, verrät die Messung die Zahl\nder Moleküle.</p>",
+    "name": "Einstein-Relation der Brownschen Bewegung",
+    "tab": "verstehen",
+    "titel": "Einstein-Relation der Brownschen Bewegung"
+   },
+   {
     "abschnitt": "Kann man Atome sehen?",
     "art": "",
     "aus_text": true,
     "formeln": [
      "N_\\mathrm{A} = R/k_\\mathrm{B} = 6{,}022\\cdot10^{23}\\,\\mathrm{mol^{-1}}",
-     "\\langle x^2\\rangle = 2Dt",
-     "D = k_\\mathrm{B}T/(6\\pi\\eta r)",
      "N_\\mathrm{A} = n_Z M/(\\rho a^3)",
      "n\\lambda = 2d\\sin\\theta",
      "N = N_0\\mathrm{e}^{-n\\sigma x}",
@@ -800,6 +941,19 @@ var FORMELSAMMLUNG = {
  "auswahlregeln": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} \\Delta l = \\pm 1 \\\\ \\Delta m = 0, \\pm 1 \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Bei einem erlaubten Übergang ändert sich die\nDrehimpulsquantenzahl $l$ um genau eins, die magnetische Quantenzahl $m$ um höchstens\neins. Das Photon nimmt dabei seinen eigenen Drehimpuls mit.</p>",
+    "name": "Auswahlregeln",
+    "tab": "verstehen",
+    "titel": "Auswahlregeln"
+   },
+   {
     "abschnitt": "Das klassische Bild: ein gedämpfter Dipol",
     "art": "",
     "aus_text": false,
@@ -828,8 +982,6 @@ var FORMELSAMMLUNG = {
     "art": "",
     "aus_text": true,
     "formeln": [
-     "\\Delta l = \\pm1",
-     "\\Delta m = 0, \\pm1",
      "\\Delta S = 0",
      "\\Delta J = 0, \\pm1"
     ],
@@ -925,6 +1077,32 @@ var FORMELSAMMLUNG = {
  "baender": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\psi_{\\vec k}(\\vec r) = u_{\\vec k}(\\vec r)\\,\\mathrm{e}^{\\mathrm{i}\\vec k\\cdot\\vec r}"
+    ],
+    "grund": true,
+    "html": "<p>Ein Elektron im Kristall ist eine ebene Welle, deren Höhe sich im Takt des Gitters ändert ($u_{\\vec k}$\nwiederholt sich in jeder Elementarzelle).</p>",
+    "name": "Bloch-Funktion",
+    "tab": "verstehen",
+    "titel": "Bloch-Funktion"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta E = 2\\,|V_g|"
+    ],
+    "grund": true,
+    "html": "<p>Für fast freie Elektronen ist die Lücke doppelt so groß wie der zugehörige Fourier-Anteil $V_g$ des\nGitterpotentials.</p>",
+    "name": "Bandlücke",
+    "tab": "verstehen",
+    "titel": "Bandlücke"
+   },
+   {
     "abschnitt": "Das Bloch-Theorem",
     "art": "",
     "aus_text": false,
@@ -1017,6 +1195,32 @@ var FORMELSAMMLUNG = {
  "beugung": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\sin\\theta = m\\,\\frac{\\lambda}{b}"
+    ],
+    "grund": true,
+    "html": "<p>Unter diesen Winkeln $\\theta$ ist es hinter\neinem Spalt der Breite $b$ dunkel, mit $m = \\pm1, \\pm2, \\ldots$ Je schmaler der Spalt im\nVergleich zur Wellenlänge $\\lambda$, desto weiter liegen die dunklen Stellen\nauseinander.</p>",
+    "name": "Minima am Einzelspalt",
+    "tab": "verstehen",
+    "titel": "Minima am Einzelspalt"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "d\\sin\\theta = m\\lambda"
+    ],
+    "grund": true,
+    "html": "<p>In diese Richtungen $\\theta$ wirft ein Gitter mit dem\nSpaltabstand $d$ helles Licht, $m$ zählt die Ordnungen. Größere Wellenlängen $\\lambda$\ngehören zu größeren Winkeln, deshalb wird Rot stärker abgelenkt als Blau.</p>",
+    "name": "Gittergleichung",
+    "tab": "verstehen",
+    "titel": "Gittergleichung"
+   },
+   {
     "abschnitt": "Der Einzelspalt",
     "art": "",
     "aus_text": false,
@@ -1070,8 +1274,6 @@ var FORMELSAMMLUNG = {
     "aus_text": true,
     "formeln": [
      "I = I_s(\\sin x/x)^2",
-     "\\sin\\theta = m\\lambda/b",
-     "d\\sin\\theta = m\\lambda",
      "d(\\sin\\alpha + \\sin\\beta) = m\\lambda",
      "f = r_1^2/\\lambda",
      "N_\\text{F} = a^2/(\\lambda z) \\ll 1"
@@ -1123,6 +1325,45 @@ var FORMELSAMMLUNG = {
  },
  "bewegung-1d": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "v(t) = \\frac{\\mathrm{d}s}{\\mathrm{d}t}"
+    ],
+    "grund": true,
+    "html": "<p>Die Geschwindigkeit $v$ ist die Ableitung des Orts $s$ nach der Zeit $t$: die Strecke, die in einem winzigen Zeitstück dazukommt, geteilt durch dieses Zeitstück.</p>",
+    "name": "Momentangeschwindigkeit",
+    "tab": "verstehen",
+    "titel": "Momentangeschwindigkeit"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "a(t) = \\frac{\\mathrm{d}v}{\\mathrm{d}t}"
+    ],
+    "grund": true,
+    "html": "<p>Die Beschleunigung $a$ ist die Ableitung der Geschwindigkeit nach der Zeit, also wie schnell sich die Geschwindigkeit ändert.</p>",
+    "name": "Beschleunigung",
+    "tab": "verstehen",
+    "titel": "Beschleunigung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "z(t) = h - \\tfrac{1}{2}\\,g\\,t^2"
+    ],
+    "grund": true,
+    "html": "<p>Ein Stein, den du in der Höhe $h$ loslässt, ist nach der Zeit $t$ noch in der Höhe $z$. Die Fallstrecke wächst mit dem Quadrat der Zeit; $g$ ist die Erdbeschleunigung von rund 9,81 m/s².</p>",
+    "name": "Freier Fall",
+    "tab": "verstehen",
+    "titel": "Freier Fall"
+   },
    {
     "abschnitt": "Gleichmäßig beschleunigte Bewegung",
     "art": "",
@@ -1183,6 +1424,32 @@ var FORMELSAMMLUNG = {
  },
  "bewegung-3d": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\vec{v} = \\frac{\\mathrm{d}\\vec{r}}{\\mathrm{d}t}"
+    ],
+    "grund": true,
+    "html": "<p>Der Geschwindigkeitspfeil $\\vec v$ ist die Ableitung des Ortspfeils $\\vec r$ nach der Zeit. Er ändert sich auch dann, wenn nur seine Richtung kippt.</p>",
+    "name": "Geschwindigkeit als Pfeil",
+    "tab": "verstehen",
+    "titel": "Geschwindigkeit als Pfeil"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "x_\\text{w} = \\frac{v_0^2 \\sin 2\\varphi}{g}"
+    ],
+    "grund": true,
+    "html": "<p>Die Weite $x_\\text{w}$ wächst mit dem Quadrat der Abwurfgeschwindigkeit. Der Sinus wird bei 45° am größten und ist für 30° und 60° gleich.</p>",
+    "name": "Wurfweite vom Boden aus",
+    "tab": "verstehen",
+    "titel": "Wurfweite vom Boden aus"
+   },
    {
     "abschnitt": "Wurfweite",
     "art": "",
@@ -1270,6 +1537,32 @@ var FORMELSAMMLUNG = {
  "bindungsenergie": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "B = \\left(Z\\,m_p + N\\,m_n - m\\right)c^2"
+    ],
+    "grund": true,
+    "html": "<p>Die Massen von $Z$ Protonen und $N$ Neutronen, minus die Masse $m$ des fertigen Kerns, mal $c^2$.\nDer Massenunterschied in der Klammer heißt Massendefekt.</p>",
+    "name": "Bindungsenergie",
+    "tab": "verstehen",
+    "titel": "Bindungsenergie"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{aligned} B &= a_V A - a_S A^{2/3} - a_C \\frac{Z(Z - 1)}{A^{1/3}} \\\\ &\\quad - a_A \\frac{(N - Z)^2}{A} + \\delta \\end{aligned}"
+    ],
+    "grund": true,
+    "html": "<p>Volumen, Oberfläche, elektrische Abstoßung, Ungleichgewicht zwischen Protonen und\nNeutronen und Paarbildung, jeweils mit einer Konstante $a$ zwischen 0,7 und gut 23 MeV.</p>",
+    "name": "Bethe-Weizsäcker-Formel",
+    "tab": "verstehen",
+    "titel": "Bethe-Weizsäcker-Formel"
+   },
+   {
     "abschnitt": "Das Tröpfchenmodell",
     "art": "",
     "aus_text": false,
@@ -1345,6 +1638,19 @@ var FORMELSAMMLUNG = {
  },
  "bindungstypen": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\phi(r) = 4\\varepsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12} - \\left(\\frac{\\sigma}{r}\\right)^{6}\\right]"
+    ],
+    "grund": true,
+    "html": "<p>Die Energie zweier Atome im Abstand $r$. Der\nerste Summand ist die steile Abstoßung der Hüllen, der zweite die schwache Anziehung.\nDazwischen liegt eine Mulde der Tiefe $\\varepsilon$ bei einem Abstand in der Größe von\n$\\sigma$.</p>",
+    "name": "Lennard-Jones-Potential",
+    "tab": "verstehen",
+    "titel": "Lennard-Jones-Potential"
+   },
    {
     "abschnitt": "Ionenkristalle und Madelung-Konstante",
     "art": "",
@@ -1444,6 +1750,45 @@ var FORMELSAMMLUNG = {
  "bohr": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "m_e v r = n\\hbar"
+    ],
+    "grund": true,
+    "html": "<p>Nur Bahnen, auf denen der Drehimpuls des\nElektrons (Masse $m_e$, Geschwindigkeit $v$, Radius $r$) ein ganzes Vielfaches $n$ von\n$\\hbar$ ist, sind erlaubt.</p>",
+    "name": "Bohrsche Quantenbedingung",
+    "tab": "verstehen",
+    "titel": "Bohrsche Quantenbedingung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "E_n = -13{,}6\\,\\mathrm{eV}\\cdot\\frac{Z^2}{n^2}"
+    ],
+    "grund": true,
+    "html": "<p>Die erlaubten Energien eines Elektrons um einen Kern\nmit $Z$ Protonen. Das Minus heißt: Das Elektron ist gebunden, man muss Energie\naufwenden, um es zu lösen.</p>",
+    "name": "Energiestufen",
+    "tab": "verstehen",
+    "titel": "Energiestufen"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{1}{\\lambda} = R_\\mathrm{H}\\left(\\frac{1}{m^2} - \\frac{1}{n^2}\\right)"
+    ],
+    "grund": true,
+    "html": "<p>Springt das Elektron von der Stufe\n$n$ auf die tiefere Stufe $m$, entsteht Licht dieser Wellenlänge $\\lambda$. Die\nRydberg-Konstante $R_\\mathrm{H}$ folgt aus Naturkonstanten.</p>",
+    "name": "Spektrallinien des Wasserstoffs",
+    "tab": "verstehen",
+    "titel": "Spektrallinien des Wasserstoffs"
+   },
+   {
     "abschnitt": "Radien, Geschwindigkeiten und Energien",
     "art": "",
     "aus_text": false,
@@ -1508,6 +1853,19 @@ var FORMELSAMMLUNG = {
  },
  "cauchy": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\oint_{|z| = r} \\frac{\\mathrm dz}{z} = 2\\pi\\mathrm i"
+    ],
+    "grund": true,
+    "html": "<p>Einmal gegen den\nUhrzeigersinn um das Loch von $1/z$ herum, für jeden Radius.</p>",
+    "name": "Das Grundbeispiel",
+    "tab": "verstehen",
+    "titel": "Das Grundbeispiel"
+   },
    {
     "abschnitt": "Das Grundbeispiel",
     "art": "",
@@ -1649,6 +2007,45 @@ var FORMELSAMMLUNG = {
  "charakteristiken": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{\\partial u}{\\partial t} + c\\,\\frac{\\partial u}{\\partial x} = 0"
+    ],
+    "grund": true,
+    "html": "<p>Die Änderung an einem\nfesten Ort entsteht nur dadurch, dass die Strömung das Profil\nvorbeischiebt.</p>",
+    "name": "Transportgleichung",
+    "tab": "verstehen",
+    "titel": "Transportgleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "u(x, t) = u_0(x - ct)"
+    ],
+    "grund": true,
+    "html": "<p>Der Wert an der\nStelle $x$ zur Zeit $t$ ist der Anfangswert dort, wo die\nCharakteristik zur Zeit null losging.</p>",
+    "name": "Lösung der Transportgleichung",
+    "tab": "verstehen",
+    "titel": "Lösung der Transportgleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{\\partial u}{\\partial t} + u\\,\\frac{\\partial u}{\\partial x} = 0"
+    ],
+    "grund": true,
+    "html": "<p>Jeder Wert wandert mit\nseiner eigenen Geschwindigkeit. Wo höhere Werte hinter niedrigeren\nliegen, holen sie auf.</p>",
+    "name": "Burgers-Gleichung",
+    "tab": "verstehen",
+    "titel": "Burgers-Gleichung"
+   },
+   {
     "abschnitt": "Lineare Gleichungen",
     "art": "Satz",
     "aus_text": false,
@@ -1758,6 +2155,58 @@ var FORMELSAMMLUNG = {
  "coulomb": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "Q = n e"
+    ],
+    "grund": true,
+    "html": "<p>Jede Ladung $Q$ ist ein ganzzahliges Vielfaches $n$ der\nElementarladung $e$, der Ladung eines Protons.</p>",
+    "name": "Ladung in Portionen",
+    "tab": "verstehen",
+    "titel": "Ladung in Portionen"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{Q_1 Q_2}{r^2}"
+    ],
+    "grund": true,
+    "html": "<p>Die Kraft $F$ zwischen zwei Ladungen $Q_1$ und $Q_2$ wächst mit ihrem\nProdukt und fällt mit dem Quadrat des Abstands $r$. $\\varepsilon_0$ ist eine Naturkonstante, die\nelektrische Feldkonstante.</p>",
+    "name": "Coulomb-Gesetz",
+    "tab": "verstehen",
+    "titel": "Coulomb-Gesetz"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\vec{F} = q\\,\\vec{E}"
+    ],
+    "grund": true,
+    "html": "<p>Eine Probeladung $q$ erfährt am Ort mit der Feldstärke\n$\\vec{E}$ diese Kraft $\\vec{F}$. Bei negativer Ladung zeigt die Kraft entgegen dem Feld.</p>",
+    "name": "Kraft im elektrischen Feld",
+    "tab": "verstehen",
+    "titel": "Kraft im elektrischen Feld"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "E = \\frac{Q}{4\\pi\\varepsilon_0 r^2}"
+    ],
+    "grund": true,
+    "html": "<p>Die Feldstärke um eine Ladung $Q$ nimmt mit dem Quadrat des\nAbstands $r$ ab, genau wie die Coulomb-Kraft.</p>",
+    "name": "Feld einer Punktladung",
+    "tab": "verstehen",
+    "titel": "Feld einer Punktladung"
+   },
+   {
     "abschnitt": "Das Coulomb-Gesetz",
     "art": "",
     "aus_text": true,
@@ -1774,8 +2223,6 @@ var FORMELSAMMLUNG = {
     "art": "",
     "aus_text": true,
     "formeln": [
-     "F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{Q_1 Q_2}{r^2}",
-     "E = \\frac{Q}{4\\pi\\varepsilon_0 r^2}",
      "E = \\sigma/(2\\varepsilon_0)",
      "E = \\sigma/\\varepsilon_0"
     ],
@@ -1841,6 +2288,58 @@ var FORMELSAMMLUNG = {
  "determinanten": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc"
+    ],
+    "grund": true,
+    "html": "<p>Die Fläche des\nParallelogramms aus den Spalten, mit Vorzeichen für den\nUmlaufsinn.</p>",
+    "name": "Determinante in der Ebene",
+    "tab": "verstehen",
+    "titel": "Determinante in der Ebene"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\det(\\vec a, \\vec b, \\vec c) = \\vec a \\cdot (\\vec b \\times \\vec c)"
+    ],
+    "grund": true,
+    "html": "<p>Im Raum ist die Determinante der\ndrei Spalten das Volumen des Spats, das man auch mit Kreuz- und\nSkalarprodukt ausrechnen kann.</p>",
+    "name": "Spatprodukt",
+    "tab": "verstehen",
+    "titel": "Spatprodukt"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} \\det(AB) = \\det A \\cdot \\det B \\\\ A \\text{ umkehrbar} \\iff \\det A \\ne 0 \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Hintereinander ausgeführte Abbildungen multiplizieren ihre\nVolumenfaktoren; eine Abbildung mit Faktor null lässt sich nicht\nrückgängig machen.</p>",
+    "name": "Produktsatz und Invertierbarkeit",
+    "tab": "verstehen",
+    "titel": "Produktsatz und Invertierbarkeit"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\det A = \\sum_{\\sigma \\in S_n} \\operatorname{sgn}(\\sigma)\\, a_{\\sigma(1)1}\\, a_{\\sigma(2)2} \\cdots a_{\\sigma(n)n}"
+    ],
+    "grund": true,
+    "html": "<p>Summe über alle Arten, aus\njeder Spalte genau einen Eintrag in einer anderen Zeile zu\nwählen; das Vorzeichen zählt, wie oft man dafür Zeilen\nvertauschen muss.</p>",
+    "name": "Leibniz-Formel",
+    "tab": "verstehen",
+    "titel": "Leibniz-Formel"
+   },
+   {
     "abschnitt": "Wie rechnet man sie schnell aus?",
     "art": "",
     "aus_text": true,
@@ -1893,7 +2392,6 @@ var FORMELSAMMLUNG = {
     "aus_text": true,
     "formeln": [
      "\\det(\\alpha A) = \\alpha^n \\det A",
-     "\\det(AB) = \\det A \\cdot \\det B",
      "\\det(A^{-1}) = 1/\\det A",
      "\\det(A^{\\mathsf T}) = \\det A",
      "\\det A = a_{11} a_{22} \\cdots a_{nn}",
@@ -2024,6 +2522,45 @@ var FORMELSAMMLUNG = {
  },
  "dgl-elementar": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\int_{y_0}^{y(t)} \\frac{\\mathrm dx}{h(x)} = \\int_{t_0}^{t} g(s)\\,\\mathrm ds"
+    ],
+    "grund": true,
+    "html": "<p>Für\n$y' = g(t)\\,h(y)$ mit dem Startwert $y(t_0) = y_0$. Man löst\ndie Gleichung danach nach $y(t)$ auf.</p>",
+    "name": "Trennung der Variablen",
+    "tab": "verstehen",
+    "titel": "Trennung der Variablen"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "v(t) = v_\\infty \\tanh\\frac{g\\,t}{v_\\infty}"
+    ],
+    "grund": true,
+    "html": "<p>So wächst die\nGeschwindigkeit des Springers aus der Ruhe; für große $t$ geht\nder Tangens hyperbolicus gegen $1$.</p>",
+    "name": "Fall mit Luftwiderstand",
+    "tab": "verstehen",
+    "titel": "Fall mit Luftwiderstand"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} y(t) = \\mathrm e^{A(t)}\\,y_0 + \\int_{t_0}^{t} \\mathrm e^{A(t) - A(s)}\\,b(s)\\,\\mathrm ds \\\\ A(t) = \\int_{t_0}^{t} a(s)\\,\\mathrm ds \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Die Lösung von\n$y' = a(t)\\,y + b(t)$ mit $y(t_0) = y_0$: der abklingende\noder wachsende Anfangswert plus die Summe der Antworten auf\nden Antrieb.</p>",
+    "name": "Variation der Konstanten",
+    "tab": "verstehen",
+    "titel": "Variation der Konstanten"
+   },
    {
     "abschnitt": "Was tun, wenn nichts davon passt?",
     "art": "",
@@ -2178,6 +2715,58 @@ var FORMELSAMMLUNG = {
  },
  "dgl-hoeherer-ordnung": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "P(\\lambda) = \\lambda^n + a_{n-1}\\lambda^{n-1} + \\dots + a_1\\lambda + a_0 = 0"
+    ],
+    "grund": true,
+    "html": "<p>Jede Nullstelle\n$\\lambda$ liefert eine Lösung $\\mathrm e^{\\lambda t}$ der\nGleichung $y^{(n)} + a_{n-1}y^{(n-1)} + \\dots + a_0 y = 0$.</p>",
+    "name": "Charakteristisches Polynom",
+    "tab": "verstehen",
+    "titel": "Charakteristisches Polynom"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} \\ddot y + 2\\gamma\\dot y + \\omega_0^2 y = 0, \\\\ \\lambda_{1,2} = -\\gamma \\pm \\sqrt{\\gamma^2 - \\omega_0^2} \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Mit\n$\\gamma = b/(2m)$ und $\\omega_0^2 = k/m$ entscheidet das\nVorzeichen unter der Wurzel zwischen Schwingen und Kriechen.</p>",
+    "name": "Gedämpfter Oszillator",
+    "tab": "verstehen",
+    "titel": "Gedämpfter Oszillator"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "y = y_\\text{h} + y_\\text{p}"
+    ],
+    "grund": true,
+    "html": "<p>Alle Lösungen der\nGleichung mit Antrieb sind eine einzige Lösung $y_\\text{p}$ plus\nalle Lösungen $y_\\text{h}$ der Gleichung ohne Antrieb.</p>",
+    "name": "Lösung mit Antrieb",
+    "tab": "verstehen",
+    "titel": "Lösung mit Antrieb"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\ddot y + \\omega_0^2 y = \\cos\\omega_0 t \\;\\Rightarrow\\; y_\\text{p} = \\frac{t}{2\\omega_0}\\sin\\omega_0 t"
+    ],
+    "grund": true,
+    "html": "<p>Trifft der Antrieb\ndie Eigenfrequenz, wächst die Amplitude proportional zur\nZeit.</p>",
+    "name": "Resonanz ohne Dämpfung",
+    "tab": "verstehen",
+    "titel": "Resonanz ohne Dämpfung"
+   },
    {
     "abschnitt": "Was passiert, wenn jemand im Takt anschiebt?",
     "art": "",
@@ -2700,6 +3289,45 @@ var FORMELSAMMLUNG = {
  "dispersion": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "n^2(\\lambda_0) = 1 + \\sum_j \\frac{B_j\\,\\lambda_0^2}{\\lambda_0^2 - C_j}"
+    ],
+    "grund": true,
+    "html": "<p>Die Brechzahl $n$ eines Glases in Abhängigkeit\nvon der Wellenlänge $\\lambda_0$. Jeder Summand steht für eine Eigenfrequenz\nim Glas. Die meisten gehören zu Elektronen im Ultravioletten, dazu kommt eine der schwereren\nIonen im Infraroten. Die Zahlen $B_j$ und $C_j$ misst man für jedes Glas.</p>",
+    "name": "Sellmeier-Gleichung",
+    "tab": "verstehen",
+    "titel": "Sellmeier-Gleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\omega_\\text{p} = \\sqrt{\\frac{Ne^2}{\\varepsilon_0 m}}"
+    ],
+    "grund": true,
+    "html": "<p>Unterhalb dieser Kreisfrequenz spiegelt ein Metall das\nLicht. Sie ist umso höher, je mehr freie Elektronen $N$ pro Volumen es gibt; $e$ und $m$\nsind Ladung und Masse des Elektrons.</p>",
+    "name": "Plasmafrequenz",
+    "tab": "verstehen",
+    "titel": "Plasmafrequenz"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} v_\\text{gr} = \\frac{c_0}{n_\\text{gr}} \\\\ n_\\text{gr} = n - \\lambda_0\\,\\frac{\\mathrm{d}n}{\\mathrm{d}\\lambda_0} \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>So schnell läuft ein Lichtblitz durchs Glas.\nDie Gruppenbrechzahl $n_\\text{gr}$ unterscheidet sich von $n$, weil sich die Brechzahl\nmit der Wellenlänge ändert.</p>",
+    "name": "Gruppengeschwindigkeit",
+    "tab": "verstehen",
+    "titel": "Gruppengeschwindigkeit"
+   },
+   {
     "abschnitt": "Phasen- und Gruppengeschwindigkeit",
     "art": "",
     "aus_text": false,
@@ -2798,6 +3426,71 @@ var FORMELSAMMLUNG = {
  },
  "drehbewegung": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "v = \\omega\\,r"
+    ],
+    "grund": true,
+    "html": "<p>Die Geschwindigkeit $v$ eines Punktes ist die Winkelgeschwindigkeit $\\omega$ mal seinem Abstand $r$ von der Drehachse. Doppelter Abstand heißt doppelt so schnell.</p>",
+    "name": "Bahngeschwindigkeit",
+    "tab": "verstehen",
+    "titel": "Bahngeschwindigkeit"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "a = \\frac{v^2}{r} = \\omega^2 r, \\qquad F = \\frac{m v^2}{r}"
+    ],
+    "grund": true,
+    "html": "<p>Auf einer Kreisbahn ändert sich ständig die Richtung, das ist die Beschleunigung $a$ zur Mitte hin. Dafür braucht ein Körper der Masse $m$ die Kraft $F$, auf dem Karussell liefert sie der Sitz. Doppeltes Tempo verlangt die vierfache Kraft.</p>",
+    "name": "Zentripetalkraft",
+    "tab": "verstehen",
+    "titel": "Zentripetalkraft"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "I = \\sum_i m_i r_i^2"
+    ],
+    "grund": true,
+    "html": "<p>Jede Masse $m_i$ zählt mit dem Quadrat ihres Abstands $r_i$ von der Achse, das Trägheitsmoment $I$ ist die Summe über alle Teile des Körpers.</p>",
+    "name": "Trägheitsmoment",
+    "tab": "verstehen",
+    "titel": "Trägheitsmoment"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "|\\vec{D}| = F\\,r\\,\\sin\\varphi"
+    ],
+    "grund": true,
+    "html": "<p>Das Drehmoment $D$ ist Kraft $F$ mal Abstand $r$ von der Achse. Der Faktor $\\sin\\varphi$ mit dem Winkel $\\varphi$ zwischen Hebel und Kraft sagt, dass nur der Teil der Kraft quer zum Hebel dreht.</p>",
+    "name": "Drehmoment",
+    "tab": "verstehen",
+    "titel": "Drehmoment"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "|\\vec{L}| = I\\,\\omega"
+    ],
+    "grund": true,
+    "html": "<p>Der Drehimpuls $L$ ist Trägheitsmoment mal Winkelgeschwindigkeit. Ohne äußeres Drehmoment bleibt er gleich, ein kleineres $I$ verlangt also ein größeres $\\omega$.</p>",
+    "name": "Drehimpuls",
+    "tab": "verstehen",
+    "titel": "Drehimpuls"
+   },
    {
     "abschnitt": "Der Steinersche Satz",
     "art": "",
@@ -2910,7 +3603,20 @@ var FORMELSAMMLUNG = {
  "drehimpuls-qm": {
   "kaesten": [
    {
-    "abschnitt": "1. Der Bahndrehimpulsoperator und die Drehimpulsalgebra",
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\hat{\\vec{S}} = \\frac{\\hbar}{2}\\,\\vec{\\sigma}"
+    ],
+    "grund": true,
+    "html": "<p>Der Spin eines Elektrons, geschrieben mit den drei\nPauli-Matrizen $\\vec{\\sigma}$. Misst man ihn längs einer Achse, kommt immer $+\\hbar/2$\noder $-\\hbar/2$ heraus.</p>",
+    "name": "Spin 1/2",
+    "tab": "verstehen",
+    "titel": "Spin 1/2"
+   },
+   {
+    "abschnitt": "1. Bahndrehimpulsoperator und Drehimpulsalgebra",
     "art": "",
     "aus_text": false,
     "formeln": [
@@ -2923,7 +3629,7 @@ var FORMELSAMMLUNG = {
     "titel": "Fundamentale Drehimpulsalgebra"
    },
    {
-    "abschnitt": "2. Algebraische Bestimmung des Spektrums (Leiteroperatoren)",
+    "abschnitt": "2. Das Spektrum mit Leiteroperatoren bestimmen",
     "art": "",
     "aus_text": false,
     "formeln": [
@@ -3071,6 +3777,58 @@ var FORMELSAMMLUNG = {
  "eichung": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\vec{B} = \\operatorname{rot}\\vec{A}, \\qquad \\vec{E} = -\\nabla\\varphi - \\partial_t\\vec{A}"
+    ],
+    "grund": true,
+    "html": "<p>Das Magnetfeld $\\vec{B}$ ist die Drehung\n($\\operatorname{rot}$) des Vektorpotentials. Das elektrische Feld $\\vec{E}$ setzt sich aus\ndem Gefälle ($\\nabla$) von $\\varphi$ und der zeitlichen Änderung ($\\partial_t$) von\n$\\vec{A}$ zusammen.</p>",
+    "name": "Felder aus Potentialen",
+    "tab": "verstehen",
+    "titel": "Felder aus Potentialen"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\vec{A}' = \\vec{A} + \\nabla\\chi, \\qquad \\varphi' = \\varphi - \\partial_t\\chi"
+    ],
+    "grund": true,
+    "html": "<p>Mit einer frei wählbaren Funktion $\\chi$ werden beide\nPotentiale gemeinsam verändert. Die Felder $\\vec{E}$ und $\\vec{B}$ bleiben dabei genau\ngleich.</p>",
+    "name": "Eichtransformation",
+    "tab": "verstehen",
+    "titel": "Eichtransformation"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\operatorname{div}\\vec{A} = 0"
+    ],
+    "grund": true,
+    "html": "<p>Das Vektorpotential hat keine Quellen\n($\\operatorname{div}$ misst die Quellen eines Feldes).</p>",
+    "name": "Coulomb-Eichung",
+    "tab": "verstehen",
+    "titel": "Coulomb-Eichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\operatorname{div}\\vec{A} + \\frac{1}{c^2}\\,\\partial_t\\varphi = 0"
+    ],
+    "grund": true,
+    "html": "<p>Koppelt die Quellen von $\\vec{A}$ an die zeitliche\nÄnderung von $\\varphi$. Dann erfüllen beide Potentiale dieselbe Wellengleichung mit der\nLichtgeschwindigkeit $c$.</p>",
+    "name": "Lorenz-Eichung",
+    "tab": "verstehen",
+    "titel": "Lorenz-Eichung"
+   },
+   {
     "abschnitt": "Welche Wahl macht die Rechnung leicht?",
     "art": "",
     "aus_text": true,
@@ -3085,11 +3843,6 @@ var FORMELSAMMLUNG = {
     "art": "",
     "aus_text": true,
     "formeln": [
-     "\\vec{B} = \\operatorname{rot}\\vec{A}",
-     "\\vec{E} = -\\nabla\\varphi - \\partial_t\\vec{A}",
-     "\\vec{A}' = \\vec{A} + \\nabla\\chi",
-     "\\varphi' = \\varphi - \\partial_t\\chi",
-     "\\operatorname{div}\\vec{A} = 0",
      "\\Delta\\varphi = -\\rho/\\varepsilon_0",
      "\\Box\\vec{A} = -\\mu_0\\vec{j}_t",
      "\\operatorname{div}\\vec{A} + c^{-2}\\partial_t\\varphi = 0",
@@ -3165,6 +3918,58 @@ var FORMELSAMMLUNG = {
  },
  "eigenwerte": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "A v = \\lambda v, \\qquad v \\neq 0"
+    ],
+    "grund": true,
+    "html": "<p>Die Matrix bildet den\nVektor $v$ auf ein Vielfaches von sich selbst ab. $v$ heißt\nEigenvektor, die Zahl $\\lambda$ Eigenwert.</p>",
+    "name": "Eigenwertgleichung",
+    "tab": "verstehen",
+    "titel": "Eigenwertgleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "p_A(\\lambda) = \\det(\\lambda E - A) = 0"
+    ],
+    "grund": true,
+    "html": "<p>Ihre Lösungen\nsind die Eigenwerte. Für eine $n \\times n$-Matrix ist links ein\nPolynom vom Grad $n$.</p>",
+    "name": "Charakteristische Gleichung",
+    "tab": "verstehen",
+    "titel": "Charakteristische Gleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} \\lambda_1 + \\dots + \\lambda_n = \\operatorname{tr} A \\\\ \\lambda_1 \\cdots \\lambda_n = \\det A \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Die Eigenwerte\naddieren sich zur Spur und multiplizieren sich zur\nDeterminante, eine schnelle Kontrolle jeder Rechnung.</p>",
+    "name": "Spur und Determinante",
+    "tab": "verstehen",
+    "titel": "Spur und Determinante"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "S^{-1} A S = \\begin{pmatrix} \\lambda_1 & & 0 \\\\ & \\ddots & \\\\ 0 & & \\lambda_n \\end{pmatrix}"
+    ],
+    "grund": true,
+    "html": "<p>In den Spalten von $S$\nstehen die Eigenvektoren. Im Koordinatensystem aus\nEigenvektoren wird $A$ zur Diagonalmatrix der Eigenwerte.</p>",
+    "name": "Diagonalisierung",
+    "tab": "verstehen",
+    "titel": "Diagonalisierung"
+   },
    {
     "abschnitt": "Wann klappt es nicht?",
     "art": "",
@@ -3409,6 +4214,19 @@ var FORMELSAMMLUNG = {
  "elastizitaet": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\nu = -\\frac{\\Delta D / D}{\\Delta L / L}"
+    ],
+    "grund": true,
+    "html": "<p>Die Zahl $\\nu$ vergleicht, um welchen Bruchteil die Dicke $D$ abnimmt, mit dem Bruchteil, um den die Länge $L$ zunimmt. Gummi hat $\\nu = 0{,}5$ (Volumen bleibt gleich), Kork fast $\\nu = 0$.</p>",
+    "name": "Querkontraktionszahl",
+    "tab": "verstehen",
+    "titel": "Querkontraktionszahl"
+   },
+   {
     "abschnitt": "Spannung, Dehnung und das Hookesche Gesetz",
     "art": "",
     "aus_text": false,
@@ -3484,6 +4302,32 @@ var FORMELSAMMLUNG = {
  "elektrisches-feld": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Phi = \\oint_{\\partial V} \\vec{E} \\cdot \\mathrm{d}\\vec{A} = \\frac{Q_\\text{inn}}{\\varepsilon_0}"
+    ],
+    "grund": true,
+    "html": "<p>Der Fluss $\\Phi$ zählt zusammen, wie viel Feld $\\vec{E}$ durch jedes\nFlächenstück $\\mathrm{d}\\vec{A}$ der geschlossenen Hülle nach außen tritt. Er ist gleich der eingeschlossenen\nLadung $Q_\\text{inn}$ geteilt durch die elektrische Feldkonstante $\\varepsilon_0$.</p>",
+    "name": "Satz von Gauß",
+    "tab": "verstehen",
+    "titel": "Satz von Gauß"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "E(r) = \\begin{cases} 0 & r \\lt R \\\\[2pt] \\dfrac{Q}{4\\pi\\varepsilon_0 r^2} & r \\gt R \\end{cases}"
+    ],
+    "grund": true,
+    "html": "<p>Innerhalb der Schale mit Radius $R$ ist das Feld null.\nAußerhalb ist es dasselbe wie das einer Punktladung $Q$ im Mittelpunkt, im Abstand $r$.</p>",
+    "name": "Feld einer geladenen Kugelschale",
+    "tab": "verstehen",
+    "titel": "Feld einer geladenen Kugelschale"
+   },
+   {
     "abschnitt": "Feld an Grenzflächen und im Leiter",
     "art": "",
     "aus_text": true,
@@ -3530,6 +4374,45 @@ var FORMELSAMMLUNG = {
  },
  "elektronengas": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "E_F = \\frac{\\hbar^2}{2m_e}\\left(3\\pi^2 n\\right)^{2/3}"
+    ],
+    "grund": true,
+    "html": "<p>Je dichter die Elektronen gepackt sind (Dichte $n$), desto höher reicht der See. Für Kupfer kommen etwa\nsieben Elektronenvolt heraus.</p>",
+    "name": "Fermi-Energie",
+    "tab": "verstehen",
+    "titel": "Fermi-Energie"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "f(E) = \\frac{1}{\\mathrm{e}^{(E - \\mu)/k_BT} + 1}"
+    ],
+    "grund": true,
+    "html": "<p>Die Wahrscheinlichkeit, dass ein Zustand der Energie $E$ besetzt ist. Am absoluten Nullpunkt\nspringt sie an der Fermi-Kante von eins auf null, bei Wärme verwischt die Stufe ein wenig.</p>",
+    "name": "Fermi-Dirac-Verteilung",
+    "tab": "verstehen",
+    "titel": "Fermi-Dirac-Verteilung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "C_\\text{el} = \\frac{\\pi^2}{2}\\,Nk_B\\,\\frac{T}{T_F}"
+    ],
+    "grund": true,
+    "html": "<p>Der klassische Wert $\\tfrac32Nk_B$, verkleinert auf etwa das Dreifache des Verhältnisses von Temperatur zu Fermi-Temperatur\n$T_F$ von einigen zehntausend Kelvin.</p>",
+    "name": "Wärmekapazität der Elektronen",
+    "tab": "verstehen",
+    "titel": "Wärmekapazität der Elektronen"
+   },
    {
     "abschnitt": "Fermi-Kugel und Fermi-Energie",
     "art": "",
@@ -3631,6 +4514,32 @@ var FORMELSAMMLUNG = {
  "em-wellen": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta\\vec{E} - \\frac{1}{v^2}\\,\\partial_t^2\\vec{E} = 0"
+    ],
+    "grund": true,
+    "html": "<p>Sie verknüpft, wie sich das elektrische Feld $\\vec{E}$\nvon Ort zu Ort ändert ($\\Delta$), mit seiner Änderung in der Zeit ($\\partial_t^2$). Jede\nLösung ist eine Welle, die mit der Geschwindigkeit $v$ läuft. Für das Magnetfeld gilt\ndieselbe Gleichung.</p>",
+    "name": "Wellengleichung",
+    "tab": "verstehen",
+    "titel": "Wellengleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "v = \\frac{1}{\\sqrt{\\varepsilon_0\\varepsilon_r\\mu_0\\mu_r}} = \\frac{c}{n}, \\qquad n = \\sqrt{\\varepsilon_r\\mu_r}"
+    ],
+    "grund": true,
+    "html": "<p>Die Geschwindigkeit der Welle folgt aus\nzwei Naturkonstanten ($\\varepsilon_0$, $\\mu_0$) und zwei Materialzahlen des Stoffes\n($\\varepsilon_r$, $\\mu_r$). Im Vakuum sind beide Materialzahlen 1, dann läuft die Welle mit\n$c$.</p>",
+    "name": "Lichtgeschwindigkeit im Stoff",
+    "tab": "verstehen",
+    "titel": "Lichtgeschwindigkeit im Stoff"
+   },
+   {
     "abschnitt": "Was gibt es außer sichtbarem Licht?",
     "art": "",
     "aus_text": true,
@@ -3649,7 +4558,6 @@ var FORMELSAMMLUNG = {
     "formeln": [
      "\\Box\\vec{E} = 0",
      "\\Box\\vec{B} = 0",
-     "n = \\sqrt{\\varepsilon_r\\mu_r}",
      "\\omega = vk",
      "w = \\varepsilon_0E^2",
      "I = \\tfrac{1}{2}\\varepsilon_0cE_0^2",
@@ -3730,6 +4638,45 @@ var FORMELSAMMLUNG = {
  "energieerhaltung": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "E_\\text{pot} = m g h"
+    ],
+    "grund": true,
+    "html": "<p>Die potentielle Energie wächst mit der Masse $m$ und mit der Höhe $h$; $g$ ist die Fallbeschleunigung.</p>",
+    "name": "Lageenergie",
+    "tab": "verstehen",
+    "titel": "Lageenergie"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "E_\\text{kin} = \\tfrac{1}{2}\\,m\\,v^2"
+    ],
+    "grund": true,
+    "html": "<p>Die kinetische Energie wächst mit dem Quadrat der Geschwindigkeit $v$. Deshalb bringt doppeltes Tempo viermal so viel Energie.</p>",
+    "name": "Bewegungsenergie",
+    "tab": "verstehen",
+    "titel": "Bewegungsenergie"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "E_\\text{pot}(x) = \\tfrac{1}{2}\\,k\\,x^2"
+    ],
+    "grund": true,
+    "html": "<p>Die gespeicherte Energie wächst mit dem Quadrat der Auslenkung $x$. Die Federkonstante $k$ sagt, wie steif die Feder ist.</p>",
+    "name": "Energie der Feder",
+    "tab": "verstehen",
+    "titel": "Energie der Feder"
+   },
+   {
     "abschnitt": "Kinetische Energie und Energiesatz der Mechanik",
     "art": "",
     "aus_text": false,
@@ -3807,6 +4754,32 @@ var FORMELSAMMLUNG = {
  "ensembles": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "p_i = \\frac{\\mathrm{e}^{-\\beta E_i}}{Z}, \\qquad Z = \\sum_i \\mathrm{e}^{-\\beta E_i}"
+    ],
+    "grund": true,
+    "html": "<p>Die Wahrscheinlichkeit $p_i$ des Zustands mit der Energie $E_i$ ist sein\nBoltzmann-Faktor, geteilt durch die Summe $Z$ aller Faktoren. Dabei steht $\\beta$ kurz für $1/(k_\\mathrm{B}T)$.</p>",
+    "name": "Boltzmann-Verteilung und Zustandssumme",
+    "tab": "verstehen",
+    "titel": "Boltzmann-Verteilung und Zustandssumme"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "F = -k_\\mathrm{B}T\\ln Z"
+    ],
+    "grund": true,
+    "html": "<p>Kennt man $Z$, folgt daraus die freie Energie $F$ und mit ihr\ndie übrigen thermodynamischen Größen des Systems.</p>",
+    "name": "Freie Energie aus der Zustandssumme",
+    "tab": "verstehen",
+    "titel": "Freie Energie aus der Zustandssumme"
+   },
+   {
     "abschnitt": "Welche Zustände sind im Wärmebad wahrscheinlich?",
     "art": "",
     "aus_text": true,
@@ -3821,10 +4794,7 @@ var FORMELSAMMLUNG = {
     "art": "",
     "aus_text": true,
     "formeln": [
-     "p_i = \\mathrm{e}^{-\\beta E_i}/Z",
-     "Z = \\sum_i \\mathrm{e}^{-\\beta E_i}",
      "U = -\\partial\\ln Z/\\partial\\beta",
-     "F = -k_\\mathrm{B}T\\ln Z",
      "p = k_\\mathrm{B}T\\,\\partial\\ln Z/\\partial V",
      "S = -k_\\mathrm{B}\\sum p_i\\ln p_i",
      "\\Delta E^2 = k_\\mathrm{B}T^2 C_V",
@@ -3916,6 +4886,45 @@ var FORMELSAMMLUNG = {
  "erzwungene-schwingung": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "x(t) = A\\,\\mathrm{e}^{-\\gamma t}\\cos(\\omega_\\text{d} t + \\varphi)"
+    ],
+    "grund": true,
+    "html": "<p>Die Auslenkung $x$ schwingt wie ein Kosinus, dessen Amplitude $A$\nmit dem Faktor $\\mathrm{e}^{-\\gamma t}$ schrumpft. Je größer die Abklingkonstante $\\gamma$, desto schneller\nkommt die Bewegung zur Ruhe; die Kreisfrequenz $\\omega_\\text{d}$ ist etwas kleiner als ohne Dämpfung.</p>",
+    "name": "Gedämpfte Schwingung",
+    "tab": "verstehen",
+    "titel": "Gedämpfte Schwingung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "A(\\omega) = \\frac{F_0/m}{\\sqrt{(\\omega_0^2 - \\omega^2)^2 + 4\\gamma^2\\omega^2}}"
+    ],
+    "grund": true,
+    "html": "<p>Die Amplitude $A$ hängt von der Antriebsfrequenz $\\omega$ ab. Der Nenner wird\nam kleinsten, wenn $\\omega$ nahe der Eigenfrequenz $\\omega_0$ liegt; dort steigt die Amplitude umso höher, je\nkleiner die Dämpfung $\\gamma$ ist. $F_0$ ist die Stärke der antreibenden Kraft, $m$ die Masse.</p>",
+    "name": "Resonanzkurve",
+    "tab": "verstehen",
+    "titel": "Resonanzkurve"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "Q = \\frac{\\omega_0}{2\\gamma}"
+    ],
+    "grund": true,
+    "html": "<p>Eigenfrequenz geteilt durch die doppelte Abklingkonstante. Eine hohe Güte bedeutet\nschwache Dämpfung und einen hohen, schmalen Resonanzgipfel.</p>",
+    "name": "Güte",
+    "tab": "verstehen",
+    "titel": "Güte"
+   },
+   {
     "abschnitt": "Leistung und Leistungsresonanz",
     "art": "",
     "aus_text": true,
@@ -3923,7 +4932,6 @@ var FORMELSAMMLUNG = {
      "\\ddot{x} + 2\\gamma\\dot{x} + \\omega_0^2 x = (F_0/m)\\cos\\omega t",
      "\\omega_\\text{d} = \\sqrt{\\omega_0^2 - \\gamma^2}",
      "\\delta = \\gamma T",
-     "A(\\omega) = (F_0/m)/\\sqrt{(\\omega_0^2 - \\omega^2)^2 + 4\\gamma^2\\omega^2}",
      "\\omega_\\text{Res} = \\sqrt{\\omega_0^2 - 2\\gamma^2}",
      "\\langle P\\rangle_\\text{max} = F_0^2/(4m\\gamma)"
     ],
@@ -4015,6 +5023,32 @@ var FORMELSAMMLUNG = {
  },
  "extrema": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "f(x_0 + h) \\approx f(x_0) + \\tfrac12\\,h^{\\mathsf T} H\\,h"
+    ],
+    "grund": true,
+    "html": "<p>Der lineare\nTerm fehlt, weil der Gradient null ist. Ob $h^{\\mathsf T} H h$\nfür alle Richtungen positiv, negativ oder gemischt ist,\nentscheidet über Minimum, Maximum oder Sattel.</p>",
+    "name": "Nähe eines kritischen Punkts",
+    "tab": "verstehen",
+    "titel": "Nähe eines kritischen Punkts"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\nabla f(x_0) = \\lambda\\,\\nabla g(x_0), \\qquad g(x_0) = c"
+    ],
+    "grund": true,
+    "html": "<p>Am\nExtremum unter der Nebenbedingung $g = c$ sind die Gradienten\nparallel. Zusammen mit der Nebenbedingung sind das genug\nGleichungen für den Punkt und für $\\lambda$.</p>",
+    "name": "Methode der Lagrange-Multiplikatoren",
+    "tab": "verstehen",
+    "titel": "Methode der Lagrange-Multiplikatoren"
+   },
    {
     "abschnitt": "Lokale Extrema und kritische Punkte",
     "art": "",
@@ -4127,6 +5161,19 @@ var FORMELSAMMLUNG = {
  "feinstruktur": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta E_\\text{FS} = -\\frac{m c^2 (Z\\alpha)^4}{2 n^3}\\left(\\frac{1}{j + \\frac12} - \\frac{3}{4n}\\right)"
+    ],
+    "grund": true,
+    "html": "<p>Um so viel verschieben Relativität und\nSpin die Bohrschen Stufen. Der Faktor $\\alpha^4$ mit der Feinstrukturkonstante $\\alpha\n\\approx 1/137$ macht die Verschiebung winzig. Sie hängt außer von $n$ nur vom\nGesamtdrehimpuls $j$ ab.</p>",
+    "name": "Feinstruktur des Wasserstoffs",
+    "tab": "verstehen",
+    "titel": "Feinstruktur des Wasserstoffs"
+   },
+   {
     "abschnitt": "Die Summe: nur noch n und j",
     "art": "",
     "aus_text": false,
@@ -4219,6 +5266,45 @@ var FORMELSAMMLUNG = {
  },
  "folgen-reihen": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\lim_{n\\to\\infty} a_n = a"
+    ],
+    "grund": true,
+    "html": "<p>Die Zahlen $a_n$ kommen dem Wert\n$a$ beliebig nahe und bleiben dort, wenn $n$ immer größer\nwird.</p>",
+    "name": "Grenzwert",
+    "tab": "verstehen",
+    "titel": "Grenzwert"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\mathrm e = \\lim_{n\\to\\infty}\\Bigl(1 + \\frac1n\\Bigr)^n = 2{,}71828\\ldots"
+    ],
+    "grund": true,
+    "html": "<p>Der berühmteste Grenzwert:\ndie Grundzahl jedes natürlichen Wachstums und Zerfalls.</p>",
+    "name": "Eulersche Zahl",
+    "tab": "verstehen",
+    "titel": "Eulersche Zahl"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} \\sum_{k=0}^{\\infty} q^k = 1 + q + q^2 + \\ldots = \\frac{1}{1-q} \\\\ \\text{für } |q| \\lt 1 \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Ist jedes Glied ein\nfester Bruchteil $q$ des vorigen, hat die unendliche Summe\neinen endlichen Wert.</p>",
+    "name": "Geometrische Reihe",
+    "tab": "verstehen",
+    "titel": "Geometrische Reihe"
+   },
    {
     "abschnitt": "Konvergenz",
     "art": "Definition",
@@ -4412,6 +5498,32 @@ var FORMELSAMMLUNG = {
  "formalismus": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\psi(\\vec{r}) = \\sum_n c_n\\,u_n(\\vec{r})"
+    ],
+    "grund": true,
+    "html": "<p>Ein Zustand $\\psi$ setzt sich aus\nGrundzuständen $u_n$ zusammen, wie ein Pfeil aus Schritten längs der Achsen. Die Zahlen\n$c_n$ sagen, wie viel von jedem Grundzustand darin steckt.</p>",
+    "name": "Überlagerung von Zuständen",
+    "tab": "verstehen",
+    "titel": "Überlagerung von Zuständen"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "p(a_n) = |\\langle u_n|\\psi\\rangle|^2"
+    ],
+    "grund": true,
+    "html": "<p>Die Wahrscheinlichkeit, bei der Messung den Wert $a_n$\nzu erhalten. Sie ist das Betragsquadrat des Anteils, mit dem der zugehörige Zustand\n$u_n$ in $\\psi$ steckt.</p>",
+    "name": "Bornsche Regel",
+    "tab": "verstehen",
+    "titel": "Bornsche Regel"
+   },
+   {
     "abschnitt": "Die Dirac-Notation",
     "art": "",
     "aus_text": false,
@@ -4503,6 +5615,32 @@ var FORMELSAMMLUNG = {
  },
  "fourier-methode": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} \\hat u(k) = \\int_{-\\infty}^{\\infty} u(x)\\,\\mathrm e^{-\\mathrm ikx}\\,\\mathrm dx, \\\\ u(x) = \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}\\hat u(k)\\,\\mathrm e^{\\mathrm ikx}\\,\\mathrm dk \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Die erste Formel misst das Spektrum, die zweite setzt die Form\naus ebenen Wellen wieder zusammen.</p>",
+    "name": "Fouriertransformation und Rücktransformation",
+    "tab": "verstehen",
+    "titel": "Fouriertransformation und Rücktransformation"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} \\hat u(k, t) = \\mathrm e^{-Dk^2t}\\,\\hat u(k, 0), \\\\ \\hat\\psi(k, t) = \\mathrm e^{-\\mathrm i\\hbar k^2t/2m}\\,\\hat\\psi(k, 0) \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Oben schrumpft jede Welle, unten dreht sich nur ihre Phase, und\nzwar für kurze Wellen schneller.</p>",
+    "name": "Wärmeleitung und freies Teilchen im Spektrum",
+    "tab": "verstehen",
+    "titel": "Wärmeleitung und freies Teilchen im Spektrum"
+   },
    {
     "abschnitt": "Wie kommt man zurück?",
     "art": "",
@@ -4641,6 +5779,32 @@ var FORMELSAMMLUNG = {
  "funktionenfolgen": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{aligned} \\sin x &= \\sum_{n=0}^{\\infty} \\frac{(-1)^n}{(2n+1)!}\\,x^{2n+1} \\\\ &= x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\dots \\end{aligned}"
+    ],
+    "grund": true,
+    "html": "<p>Der Sinus lässt sich\nganz aus Potenzen von $x$ aufbauen, mit abwechselnden\nVorzeichen und Fakultäten im Nenner.</p>",
+    "name": "Sinus als Potenzreihe",
+    "tab": "verstehen",
+    "titel": "Sinus als Potenzreihe"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} \\frac{1}{1-x} = \\sum_{n=0}^{\\infty} x^n = 1 + x + x^2 + \\dots \\\\ (|x| \\lt 1) \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Sie stellt $1/(1-x)$ nur\nim Bereich zwischen $-1$ und $1$ dar. Bei $x = 1$ wird die\nFunktion unendlich. Der Konvergenzbereich reicht vom\nEntwicklungspunkt $0$ genau bis zu dieser Stelle, und zwar in\nbeide Richtungen gleich weit, also auch nur bis $-1$.</p>",
+    "name": "Geometrische Reihe",
+    "tab": "verstehen",
+    "titel": "Geometrische Reihe"
+   },
+   {
     "abschnitt": "Potenzreihen und Konvergenzradius",
     "art": "",
     "aus_text": false,
@@ -4743,6 +5907,32 @@ var FORMELSAMMLUNG = {
  "gekoppelte-schwingungen": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\omega_1^2 = \\frac{D}{m}, \\qquad \\omega_2^2 = \\frac{D + 2D_{12}}{m}"
+    ],
+    "grund": true,
+    "html": "<p>Im Gleichtakt zählt nur die äußere Federkonstante $D$,\ndie Masse $m$ schwingt wie ohne Kopplung. Im Gegentakt kommt die Mittelfeder $D_{12}$ doppelt hinzu, deshalb\nist $\\omega_2$ größer als $\\omega_1$.</p>",
+    "name": "Frequenzen der beiden Normalmoden",
+    "tab": "verstehen",
+    "titel": "Frequenzen der beiden Normalmoden"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "T_\\mathrm{S} = \\frac{2\\pi}{\\Delta\\omega}"
+    ],
+    "grund": true,
+    "html": "<p>So lange dauert es, bis die Energie einmal zur zweiten Masse und wieder\nzurück gewandert ist. $\\Delta\\omega$ ist der Unterschied der beiden Modenfrequenzen: Je kleiner er ist, desto\nlänger die Schwebung.</p>",
+    "name": "Schwebungsdauer",
+    "tab": "verstehen",
+    "titel": "Schwebungsdauer"
+   },
+   {
     "abschnitt": "Zwei gekoppelte Oszillatoren",
     "art": "",
     "aus_text": true,
@@ -4813,6 +6003,45 @@ var FORMELSAMMLUNG = {
  "gleichungssysteme": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} \\begin{aligned} a_{11}x_1 + a_{12}x_2 + \\dots + a_{1n}x_n &= b_1 \\\\ &\\;\\;\\vdots \\\\ a_{m1}x_1 + a_{m2}x_2 + \\dots + a_{mn}x_n &= b_m \\end{aligned} \\\\ \\Longleftrightarrow\\quad A\\,x = b \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Die Zahlen vor den\nUnbekannten bilden die Matrix $A$, die Unbekannten den Vektor\n$x$, die rechten Seiten den Vektor $b$. Jede Zeile ist eine\nGleichung.</p>",
+    "name": "Lineares Gleichungssystem",
+    "tab": "verstehen",
+    "titel": "Lineares Gleichungssystem"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "A\\,x = b \\text{ lösbar} \\iff \\operatorname{rk}(A\\,|\\,b) = \\operatorname{rk} A"
+    ],
+    "grund": true,
+    "html": "<p>Hängt man die rechte Seite als\nweitere Spalte an, darf der Rang nicht wachsen; sonst entsteht\neine Zeile der Form $0 = $ Zahl.</p>",
+    "name": "Lösbarkeit",
+    "tab": "verstehen",
+    "titel": "Lösbarkeit"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} x = x_0 + x_h \\quad\\text{mit}\\quad A\\,x_h = 0 \\\\ \\text{Zahl der freien Parameter} = n - \\operatorname{rk} A \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Eine einzige Lösung $x_0$\nund alle Lösungen mit rechter Seite null ergeben zusammen alle\nLösungen.</p>",
+    "name": "Bauform der Lösung",
+    "tab": "verstehen",
+    "titel": "Bauform der Lösung"
+   },
+   {
     "abschnitt": "Begriffe",
     "art": "Definition",
     "aus_text": false,
@@ -4873,7 +6102,7 @@ var FORMELSAMMLUNG = {
     "titel": "Satz (LR-Zerlegung)"
    },
    {
-    "abschnitt": "Mehr Gleichungen als Unbekannte: Ausgleichsrechnung",
+    "abschnitt": "Zu viele Gleichungen: die Ausgleichsrechnung",
     "art": "Satz",
     "aus_text": false,
     "formeln": [
@@ -4974,6 +6203,32 @@ var FORMELSAMMLUNG = {
  "gravitation": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "v_\\text{K} = \\sqrt{\\frac{G M}{r}}"
+    ],
+    "grund": true,
+    "html": "<p>So schnell muss ein Satellit im Abstand $r$ vom Mittelpunkt eines Himmelskörpers mit der Masse $M$ fliegen, damit er ständig am Boden vorbeifällt. Weiter draußen genügt ein kleineres Tempo.</p>",
+    "name": "Geschwindigkeit auf der Kreisbahn",
+    "tab": "verstehen",
+    "titel": "Geschwindigkeit auf der Kreisbahn"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "v_2 = \\sqrt{\\frac{2 G M}{R}}"
+    ],
+    "grund": true,
+    "html": "<p>Ab diesem Tempo $v_2$ entkommt ein Körper von der Oberfläche eines Himmelskörpers mit Masse $M$ und Radius $R$ für immer. Sie ist um den Faktor $\\sqrt 2$ größer als das Tempo für eine Kreisbahn dicht über dem Boden.</p>",
+    "name": "Fluchtgeschwindigkeit",
+    "tab": "verstehen",
+    "titel": "Fluchtgeschwindigkeit"
+   },
+   {
     "abschnitt": "Von Kepler zu Newton",
     "art": "",
     "aus_text": false,
@@ -4991,9 +6246,7 @@ var FORMELSAMMLUNG = {
     "aus_text": true,
     "formeln": [
      "E_\\text{pot} = -G M m/r",
-     "v_\\text{K} = \\sqrt{G M/r}",
      "E = -G M m/(2r)",
-     "v_2 = \\sqrt{2 G M/R}",
      "v_1 = 7{,}9\\,\\mathrm{km/s}",
      "v_2 = 11{,}2\\,\\mathrm{km/s}"
     ],
@@ -5046,6 +6299,32 @@ var FORMELSAMMLUNG = {
  },
  "greensche-funktion": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "u(x) = \\int G(x, \\xi)\\,f(\\xi)\\,\\mathrm d\\xi"
+    ],
+    "grund": true,
+    "html": "<p>Jede Stelle $\\xi$\nder Quelle trägt mit ihrer Stärke $f(\\xi)$ und der Antwort\n$G(x, \\xi)$ zur Wirkung bei $x$ bei.</p>",
+    "name": "Lösung durch Überlagerung",
+    "tab": "verstehen",
+    "titel": "Lösung durch Überlagerung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} G(\\vec r, \\vec r') = \\frac{1}{4\\pi|\\vec r - \\vec r'|}, \\\\ -\\Delta G = \\delta(\\vec r - \\vec r') \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Mit $1/\\varepsilon_0$ multipliziert ist sie das Potential einer\nEinheitsladung bei $\\vec r'$.</p>",
+    "name": "Greensche Funktion der Poisson-Gleichung",
+    "tab": "verstehen",
+    "titel": "Greensche Funktion der Poisson-Gleichung"
+   },
    {
     "abschnitt": "Was ändern Ränder und Zeit?",
     "art": "",
@@ -5197,6 +6476,19 @@ var FORMELSAMMLUNG = {
  "hamilton": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "H = T + V = E"
+    ],
+    "grund": true,
+    "html": "<p>In den meisten Fällen ist sie die Gesamtenergie\n$E$: Bewegungsenergie $T$ plus Lageenergie $V$, geschrieben mit Lage $q$ und Impuls\n$p$.</p>",
+    "name": "Hamilton-Funktion",
+    "tab": "verstehen",
+    "titel": "Hamilton-Funktion"
+   },
+   {
     "abschnitt": "Hamilton-Funktion und kanonische Gleichungen",
     "art": "",
     "aus_text": false,
@@ -5336,6 +6628,58 @@ var FORMELSAMMLUNG = {
  "harmonische-schwingung": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "F = -kx"
+    ],
+    "grund": true,
+    "html": "<p>Die Rückstellkraft $F$ ist proportional zur Auslenkung $x$. Die\nFederkonstante $k$ sagt, wie hart die Feder ist, das Minus, dass die Kraft zur Ruhelage zeigt.</p>",
+    "name": "Hookesches Gesetz",
+    "tab": "verstehen",
+    "titel": "Hookesches Gesetz"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "T = 2\\pi\\sqrt{m/k}"
+    ],
+    "grund": true,
+    "html": "<p>Die Zeit $T$ für einen Hin- und Rückweg hängt nur von der Masse $m$\nund der Federkonstante $k$ ab, nicht vom Ausschlag.</p>",
+    "name": "Periodendauer am Federpendel",
+    "tab": "verstehen",
+    "titel": "Periodendauer am Federpendel"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "T_0 = 2\\pi\\sqrt{\\frac Lg}"
+    ],
+    "grund": true,
+    "html": "<p>Für kleine Ausschläge zählen nur die Fadenlänge $L$ und die\nFallbeschleunigung $g$.</p>",
+    "name": "Periodendauer am Fadenpendel",
+    "tab": "verstehen",
+    "titel": "Periodendauer am Fadenpendel"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "E = \\frac12 kA^2"
+    ],
+    "grund": true,
+    "html": "<p>Die Gesamtenergie $E$ ist so groß wie die Federenergie am\nUmkehrpunkt, wo die Auslenkung gleich der Amplitude $A$ ist. Sie bleibt ohne Reibung konstant.</p>",
+    "name": "Energie der Schwingung",
+    "tab": "verstehen",
+    "titel": "Energie der Schwingung"
+   },
+   {
     "abschnitt": "Warum der harmonische Oszillator überall auftaucht",
     "art": "",
     "aus_text": true,
@@ -5343,9 +6687,6 @@ var FORMELSAMMLUNG = {
      "\\ddot{x} = -\\omega_0^2 x",
      "\\omega_0 = \\sqrt{k/m}",
      "x = A\\cos(\\omega_0 t + \\varphi)",
-     "T = 2\\pi\\sqrt{m/k}",
-     "E = \\frac12 kA^2",
-     "T_0 = 2\\pi\\sqrt{L/g}",
      "f_\\text{S} = |f_1 - f_2|"
     ],
     "html": "<p>$\\ddot{x} = -\\omega_0^2 x$ mit $\\omega_0 = \\sqrt{k/m}$, Lösung\n$x = A\\cos(\\omega_0 t + \\varphi)$, $T = 2\\pi\\sqrt{m/k}$ unabhängig\nvon $A$. Energie $E = \\frac12 kA^2$ konstant. Fadenpendel:\n$T_0 = 2\\pi\\sqrt{L/g}$ für kleine Winkel, bei größeren wird $T$\nlänger, näherungsweise $T_0(1 + \\theta_0^2/16)$. Fast jedes stabile\nGleichgewicht ist für kleine Auslenkungen harmonisch. Gleiche\nFrequenzen überlagern sich zu einer Schwingung derselben Frequenz,\nnahe Frequenzen zur Schwebung mit $f_\\text{S} = |f_1 - f_2|$.</p>",
@@ -5422,14 +6763,51 @@ var FORMELSAMMLUNG = {
  "hauptsaetze": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta U = Q + W"
+    ],
+    "grund": true,
+    "html": "<p>Die innere Energie $U$ eines Systems ändert sich genau um\ndie zugeführte Wärme $Q$ plus die am System verrichtete Arbeit $W$.</p>",
+    "name": "Erster Hauptsatz",
+    "tab": "verstehen",
+    "titel": "Erster Hauptsatz"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "S = k_\\mathrm{B} \\ln \\Omega"
+    ],
+    "grund": true,
+    "html": "<p>Die Entropie $S$ zählt die Anordnungen $\\Omega$ der\nTeilchen, die von außen gleich aussehen. Die Boltzmann-Konstante $k_\\mathrm{B}$ gibt ihr eine Einheit.</p>",
+    "name": "Entropie nach Boltzmann",
+    "tab": "verstehen",
+    "titel": "Entropie nach Boltzmann"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta S \\ge 0"
+    ],
+    "grund": true,
+    "html": "<p>In einem abgeschlossenen System wird die Entropie größer\noder bleibt gleich, kleiner wird sie nie.</p>",
+    "name": "Zweiter Hauptsatz",
+    "tab": "verstehen",
+    "titel": "Zweiter Hauptsatz"
+   },
+   {
     "abschnitt": "Dritter Hauptsatz",
     "art": "",
     "aus_text": true,
     "formeln": [
-     "\\Delta U = Q + W",
      "W = -\\int p\\,\\mathrm{d}V",
-     "\\mathrm{d}S = \\delta Q_\\text{rev}/T",
-     "S = k_\\mathrm{B}\\ln\\Omega"
+     "\\mathrm{d}S = \\delta Q_\\text{rev}/T"
     ],
     "html": "<p>0. Hauptsatz: Temperatur als Gleichgewichtsgröße. 1. Hauptsatz:\n$\\Delta U = Q + W$, mit $W = -\\int p\\,\\mathrm{d}V$. 2. Hauptsatz:\n$\\Delta S \\ge 0$ für abgeschlossene Systeme,\n$\\mathrm{d}S = \\delta Q_\\text{rev}/T$, $S = k_\\mathrm{B}\\ln\\Omega$.\n3. Hauptsatz: $S \\to S_0$ und $C \\to 0$ für $T \\to 0$, der\nNullpunkt ist unerreichbar.</p>",
     "name": "Dritter Hauptsatz",
@@ -5476,6 +6854,19 @@ var FORMELSAMMLUNG = {
  },
  "hohlraumstrahlung": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} \\lambda_\\text{max}\\,T = b \\\\ M = \\sigma T^4 \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Die\nWellenlänge $\\lambda_\\text{max}$ des Maximums mal der Temperatur ist eine feste Zahl\n$b$. Die abgestrahlte Leistung $M$ pro Fläche wächst mit der vierten Potenz der\nTemperatur, $\\sigma$ ist eine Naturkonstante.</p>",
+    "name": "Wiensches Verschiebungsgesetz und Stefan-Boltzmann-Gesetz",
+    "tab": "verstehen",
+    "titel": "Wiensches Verschiebungsgesetz und Stefan-Boltzmann-Gesetz"
+   },
    {
     "abschnitt": "Plancks Quantenhypothese",
     "art": "",
@@ -5561,6 +6952,45 @@ var FORMELSAMMLUNG = {
  },
  "holomorphie": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "f'(z_0) = \\lim_{h \\to 0} \\frac{f(z_0 + h) - f(z_0)}{h}"
+    ],
+    "grund": true,
+    "html": "<p>Der Grenzwert muss\ngleich sein, egal aus welcher Richtung der Ebene die komplexe\nZahl $h$ gegen null geht.</p>",
+    "name": "Komplexe Ableitung",
+    "tab": "verstehen",
+    "titel": "Komplexe Ableitung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{\\partial u}{\\partial x} = \\frac{\\partial v}{\\partial y}, \\qquad \\frac{\\partial u}{\\partial y} = -\\frac{\\partial v}{\\partial x}"
+    ],
+    "grund": true,
+    "html": "<p>Sie sagen in\nKoordinaten, dass $f = u + \\mathrm iv$ im Kleinen eine\nDrehstreckung ist.</p>",
+    "name": "Cauchy-Riemann-Gleichungen",
+    "tab": "verstehen",
+    "titel": "Cauchy-Riemann-Gleichungen"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta u = \\frac{\\partial^2 u}{\\partial x^2} + \\frac{\\partial^2 u}{\\partial y^2} = 0"
+    ],
+    "grund": true,
+    "html": "<p>Real- und Imaginärteil jeder\nholomorphen Funktion lösen die Laplace-Gleichung.</p>",
+    "name": "Harmonisch",
+    "tab": "verstehen",
+    "titel": "Harmonisch"
+   },
    {
     "abschnitt": "Komplexe Differenzierbarkeit",
     "art": "Definition",
@@ -5688,6 +7118,45 @@ var FORMELSAMMLUNG = {
  "ideales-gas": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\langle E_\\text{kin} \\rangle = \\frac32 k_\\mathrm{B} T"
+    ],
+    "grund": true,
+    "html": "<p>Die mittlere Bewegungsenergie\neines Teilchens wächst proportional zur absoluten Temperatur $T$ in Kelvin. Die\nBoltzmann-Konstante $k_\\mathrm{B}$ rechnet Kelvin in Joule um.</p>",
+    "name": "Temperatur und Teilchenenergie",
+    "tab": "verstehen",
+    "titel": "Temperatur und Teilchenenergie"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{T}{\\mathrm{K}} = \\frac{\\vartheta}{^\\circ\\mathrm{C}} + 273{,}15"
+    ],
+    "grund": true,
+    "html": "<p>Ein Kelvin ist so groß wie ein Grad Celsius,\ndie Skala ist nur um 273,15 verschoben. $\\vartheta$ ist die Temperatur in Grad\nCelsius.</p>",
+    "name": "Kelvin und Celsius",
+    "tab": "verstehen",
+    "titel": "Kelvin und Celsius"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "pV = nRT = N k_\\mathrm{B} T"
+    ],
+    "grund": true,
+    "html": "<p>Druck $p$ mal Volumen $V$ ist proportional\nzur Temperatur $T$ und zur Menge des Gases, gezählt in Mol ($n$) oder als Teilchenzahl\n($N$). $R$ ist die Gaskonstante.</p>",
+    "name": "Ideale Gasgleichung",
+    "tab": "verstehen",
+    "titel": "Ideale Gasgleichung"
+   },
+   {
     "abschnitt": "Kinetische Gastheorie: Druck aus Stößen",
     "art": "",
     "aus_text": true,
@@ -5704,9 +7173,7 @@ var FORMELSAMMLUNG = {
     "art": "",
     "aus_text": true,
     "formeln": [
-     "pV = nRT = N k_\\mathrm{B} T",
      "pV = \\frac23 N \\langle E_\\text{kin} \\rangle",
-     "\\langle E_\\text{kin} \\rangle = \\frac32 k_\\mathrm{B} T",
      "U = \\frac32 nRT",
      "v_\\mathrm{rms} = \\sqrt{3RT/M}"
     ],
@@ -5765,6 +7232,32 @@ var FORMELSAMMLUNG = {
  },
  "implizite-funktionen": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "g'(x) = -\\frac{\\partial_x f(x, g(x))}{\\partial_y f(x, g(x))}"
+    ],
+    "grund": true,
+    "html": "<p>Die Steigung der Kurve\n$f(x, y) = 0$ folgt aus den partiellen Ableitungen von $f$, ohne\ndass man nach $y$ auflöst. Der Nenner darf nicht null sein.</p>",
+    "name": "Implizites Ableiten",
+    "tab": "verstehen",
+    "titel": "Implizites Ableiten"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} \\det Df(x_0) \\ne 0 \\\\ \\Longrightarrow\\quad D\\bigl(f^{-1}\\bigr)(y_0) = \\bigl(Df(x_0)\\bigr)^{-1} \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Ist die Jacobi-Matrix im Punkt\numkehrbar, besitzt $f$ in der Nähe eine glatte Umkehrung, und deren\nAbleitung ist die inverse Matrix.</p>",
+    "name": "Umkehrsatz",
+    "tab": "verstehen",
+    "titel": "Umkehrsatz"
+   },
    {
     "abschnitt": "Diffeomorphismen",
     "art": "Definition",
@@ -5947,6 +7440,32 @@ var FORMELSAMMLUNG = {
  "impuls-schwerpunkt": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\vec{p} = m\\,\\vec{v}"
+    ],
+    "grund": true,
+    "html": "<p>Der Impuls $\\vec p$ ist Masse mal Geschwindigkeit und zeigt in Bewegungsrichtung.</p>",
+    "name": "Impuls",
+    "tab": "verstehen",
+    "titel": "Impuls"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\vec{F}_\\text{ext} = 0 \\quad\\Longrightarrow\\quad \\vec{P}_\\text{vorher} = \\vec{P}_\\text{nachher}"
+    ],
+    "grund": true,
+    "html": "<p>Wirkt keine äußere Kraft $\\vec F_\\text{ext}$, ist der Gesamtimpuls $\\vec P$ aller Teile nachher derselbe wie vorher.</p>",
+    "name": "Impulserhaltung",
+    "tab": "verstehen",
+    "titel": "Impulserhaltung"
+   },
+   {
     "abschnitt": "Impulserhaltung",
     "art": "",
     "aus_text": false,
@@ -6049,14 +7568,51 @@ var FORMELSAMMLUNG = {
  "induktion": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Phi_M = \\int_A \\vec{B} \\cdot \\mathrm{d}\\vec{A}"
+    ],
+    "grund": true,
+    "html": "<p>Der Fluss $\\Phi_M$ zählt, wie viel Magnetfeld $\\vec{B}$ durch die Fläche $A$ der Schleife tritt.\nEr hängt von der Feldstärke, der Fläche und dem Winkel zwischen beiden ab.</p>",
+    "name": "Magnetischer Fluss",
+    "tab": "verstehen",
+    "titel": "Magnetischer Fluss"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "U_\\text{ind} = -N\\dot{\\Phi}_M"
+    ],
+    "grund": true,
+    "html": "<p>Die induzierte Spannung $U_\\text{ind}$ ist umso größer, je schneller sich der Fluss ändert\n(der Punkt steht für die Änderung pro Zeit) und je mehr Windungen $N$ die Spule hat. Das Minuszeichen gibt die Richtung an.</p>",
+    "name": "Induktionsgesetz",
+    "tab": "verstehen",
+    "titel": "Induktionsgesetz"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "U_\\text{ind} = -L\\,\\dot{I}"
+    ],
+    "grund": true,
+    "html": "<p>Ändert sich der Strom $I$ in der Spule, entsteht in ihr eine Gegenspannung. Die Induktivität $L$\nmisst, wie träge die Spule gegen solche Änderungen ist.</p>",
+    "name": "Selbstinduktion",
+    "tab": "verstehen",
+    "titel": "Selbstinduktion"
+   },
+   {
     "abschnitt": "Energie des Magnetfelds",
     "art": "",
     "aus_text": true,
     "formeln": [
-     "U_\\text{ind} = -N\\dot{\\Phi}_M",
      "\\operatorname{rot}\\vec{E} = -\\partial_t\\vec{B}",
      "N\\Phi_M = L I",
-     "U_\\text{ind} = -L\\dot{I}",
      "L = \\mu_0 n^2 V",
      "I(t) = \\tfrac{U_0}{R}(1 - \\mathrm{e}^{-t/\\tau})",
      "\\tau = L/R",
@@ -6190,6 +7746,45 @@ var FORMELSAMMLUNG = {
  "integration": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\int_a^b f(x)\\,\\mathrm{d}x"
+    ],
+    "grund": true,
+    "html": "<p>Die Fläche zwischen dem\nGraphen von $f$ und der $x$-Achse von $a$ bis $b$. Oberhalb der\nAchse zählt sie positiv, unterhalb negativ.</p>",
+    "name": "Bestimmtes Integral",
+    "tab": "verstehen",
+    "titel": "Bestimmtes Integral"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\int_c^x f(s)\\,\\mathrm{d}s = f(x)"
+    ],
+    "grund": true,
+    "html": "<p>Eine Fläche bis $x$ hat als Ableitung\ngenau die Höhe des Graphen an der Stelle $x$.</p>",
+    "name": "Hauptsatz",
+    "tab": "verstehen",
+    "titel": "Hauptsatz"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\int_a^b f(x)\\,\\mathrm{d}x = F(b) - F(a)"
+    ],
+    "grund": true,
+    "html": "<p>Gibt es eine\nFunktion $F$, die nach $x$ abgeleitet $f$ ergibt, so ist die\nFläche die Differenz ihrer Werte an den Grenzen.</p>",
+    "name": "Rechnen mit der Stammfunktion",
+    "tab": "verstehen",
+    "titel": "Rechnen mit der Stammfunktion"
+   },
+   {
     "abschnitt": "Das Regelintegral",
     "art": "",
     "aus_text": false,
@@ -6308,6 +7903,32 @@ var FORMELSAMMLUNG = {
  "interferenz": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\Delta\\varphi"
+    ],
+    "grund": true,
+    "html": "<p>Die Intensität $I$ zweier überlagerter Wellen\n(gleich polarisiert) ist nicht einfach die Summe der Einzelintensitäten $I_1$ und $I_2$. Der\ndritte Term hängt vom Phasenunterschied $\\Delta\\varphi$ ab: Im Gleichtakt\n($\\cos\\Delta\\varphi = 1$) wird es heller, im Gegentakt ($\\cos\\Delta\\varphi = -1$)\ndunkler.</p>",
+    "name": "Zweistrahlinterferenz",
+    "tab": "verstehen",
+    "titel": "Zweistrahlinterferenz"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta s = 2d\\sqrt{n_2^2 - n_1^2\\sin^2\\vartheta}"
+    ],
+    "grund": true,
+    "html": "<p>Der Umweg des unten reflektierten\nStrahls, mit der Schichtdicke $d$, den Brechzahlen $n_1$ außen und $n_2$ in der Schicht und\ndem Einfallswinkel $\\vartheta$. Wie viele Wellenlängen in diesen Umweg passen, entscheidet\nüber hell oder dunkel. Eine Reflexion am dichteren Stoff dreht zusätzlich den Takt um.</p>",
+    "name": "Gangunterschied an der dünnen Schicht",
+    "tab": "verstehen",
+    "titel": "Gangunterschied an der dünnen Schicht"
+   },
+   {
     "abschnitt": "Der Interferenzterm",
     "art": "",
     "aus_text": false,
@@ -6360,8 +7981,6 @@ var FORMELSAMMLUNG = {
     "art": "",
     "aus_text": true,
     "formeln": [
-     "I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\Delta\\varphi",
-     "\\Delta s = 2d\\sqrt{n_2^2 - n_1^2\\sin^2\\vartheta}",
      "r_m = \\sqrt{mR\\lambda}",
      "d = \\lambda/(4n_2)",
      "n_2 = \\sqrt{n_1 n_3}",
@@ -6429,14 +8048,38 @@ var FORMELSAMMLUNG = {
  "ising": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "H = -J\\sum_{\\langle i,j \\rangle} s_i s_j"
+    ],
+    "grund": true,
+    "html": "<p>Summiert wird über alle Paare benachbarter Plätze. Jeder Spin $s_i$\nist $+1$ (oben) oder $-1$ (unten). Stehen zwei Nachbarn gleich, senkt das die Energie um die Kopplung $J$.</p>",
+    "name": "Energie im Ising-Modell",
+    "tab": "verstehen",
+    "titel": "Energie im Ising-Modell"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "k_\\mathrm{B}T_c = \\frac{2J}{\\ln\\left(1 + \\sqrt2\\right)} \\approx 2{,}269\\,J"
+    ],
+    "grund": true,
+    "html": "<p>Unterhalb von $T_c$ sind die Spins geordnet, oberhalb\nnicht. Die Temperatur hängt nur von der Kopplung $J$ ab.</p>",
+    "name": "Kritische Temperatur auf dem ebenen Gitter",
+    "tab": "verstehen",
+    "titel": "Kritische Temperatur auf dem ebenen Gitter"
+   },
+   {
     "abschnitt": "Die Ising-Kette im Querfeld",
     "art": "",
     "aus_text": true,
     "formeln": [
-     "H = -J\\sum_{\\langle i,j\\rangle}s_is_j",
      "\\chi = \\beta N(\\langle m^2\\rangle - \\langle m\\rangle^2)",
      "c = k_\\mathrm{B}\\beta^2N(\\langle e^2\\rangle - \\langle e\\rangle^2)",
-     "k_\\mathrm{B}T_c = 2J/\\ln(1+\\sqrt2) \\approx 2{,}269\\,J",
      "\\gamma = 7/4",
      "\\alpha = 0",
      "|m| \\propto (T_c - T)^{1/8}",
@@ -6527,6 +8170,58 @@ var FORMELSAMMLUNG = {
  },
  "jordan": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "(A - \\lambda E)\\,w = v, \\qquad (A - \\lambda E)\\,v = 0"
+    ],
+    "grund": true,
+    "html": "<p>Ein\nSchritt mit $A - \\lambda E$ führt vom Hauptvektor $w$ zum\nEigenvektor $v$, der nächste auf null.</p>",
+    "name": "Kette aus Hauptvektor und Eigenvektor",
+    "tab": "verstehen",
+    "titel": "Kette aus Hauptvektor und Eigenvektor"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "J = \\begin{pmatrix} \\lambda & 1 & & \\\\ & \\lambda & \\ddots & \\\\ & & \\ddots & 1 \\\\ & & & \\lambda \\end{pmatrix}"
+    ],
+    "grund": true,
+    "html": "<p>So sieht die Matrix in der Basis\neiner Kette aus: der Eigenwert auf der Diagonale, Einsen direkt\ndarüber, sonst Nullen.</p>",
+    "name": "Jordan-Block",
+    "tab": "verstehen",
+    "titel": "Jordan-Block"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "S^{-1} A S = \\begin{pmatrix} J_1 & & \\\\ & \\ddots & \\\\ & & J_m \\end{pmatrix}"
+    ],
+    "grund": true,
+    "html": "<p>In den Spalten von $S$\nstehen die Ketten aus Eigen- und Hauptvektoren; die Matrix\nzerfällt in Jordan-Blöcke.</p>",
+    "name": "Jordansche Normalform",
+    "tab": "verstehen",
+    "titel": "Jordansche Normalform"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\exp\\left[\\begin{pmatrix} \\lambda & 1 \\\\ 0 & \\lambda \\end{pmatrix} t\\right] = \\mathrm e^{\\lambda t} \\begin{pmatrix} 1 & t \\\\ 0 & 1 \\end{pmatrix}"
+    ],
+    "grund": true,
+    "html": "<p>Neben der\nExponentialfunktion steht ein Faktor $t$; bei längeren Ketten\nkommen $t^2$, $t^3$ und so weiter hinzu.</p>",
+    "name": "Exponential eines Jordan-Blocks",
+    "tab": "verstehen",
+    "titel": "Exponential eines Jordan-Blocks"
+   },
    {
     "abschnitt": "Warum wächst da etwas mit der Zeit?",
     "art": "",
@@ -6719,6 +8414,32 @@ var FORMELSAMMLUNG = {
  "kepler": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\varepsilon = \\frac{\\sqrt{a^2 - b^2}}{a}, \\qquad 0 \\le \\varepsilon \\lt 1"
+    ],
+    "grund": true,
+    "html": "<p>Die Zahl $\\varepsilon$ misst, wie gestaucht eine Ellipse ist. $a$ und $b$ sind ihre halbe Länge und halbe Breite (große und kleine Halbachse). Für einen Kreis ist $\\varepsilon = 0$, je näher an 1, desto länglicher die Bahn.</p>",
+    "name": "Exzentrizität",
+    "tab": "verstehen",
+    "titel": "Exzentrizität"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "r_\\text{P}\\,v_\\text{P} = r_\\text{A}\\,v_\\text{A}"
+    ],
+    "grund": true,
+    "html": "<p>Abstand mal Geschwindigkeit ist im sonnennächsten Punkt (Perihel, Index P) genauso groß wie im sonnenfernsten (Aphel, Index A). Ist der Abstand halb so groß, ist der Planet doppelt so schnell.</p>",
+    "name": "Flächensatz an den Bahnenden",
+    "tab": "verstehen",
+    "titel": "Flächensatz an den Bahnenden"
+   },
+   {
     "abschnitt": "Drittes Gesetz: Umlaufzeiten",
     "art": "",
     "aus_text": false,
@@ -6793,6 +8514,19 @@ var FORMELSAMMLUNG = {
  },
  "kernaufbau": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "A = Z + N, \\qquad {}^{A}_{Z}\\mathrm{X} \\quad \\text{z.\\,B.} \\quad {}^{14}_{\\phantom{1}6}\\mathrm{C}"
+    ],
+    "grund": true,
+    "html": "<p>$Z$ Protonen und $N$ Neutronen ergeben $A$ Nukleonen. Kohlenstoff-14 hat sechs Protonen\nund acht Neutronen.</p>",
+    "name": "Massenzahl und Kernsymbol",
+    "tab": "verstehen",
+    "titel": "Massenzahl und Kernsymbol"
+   },
    {
     "abschnitt": "Rutherford-Streuung",
     "art": "",
@@ -6999,11 +8733,75 @@ var FORMELSAMMLUNG = {
  "kondensator": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "Q = C\\,U"
+    ],
+    "grund": true,
+    "html": "<p>Die Ladung $Q$ auf den Platten wächst im gleichen Verhältnis wie die Spannung $U$.\nDer Faktor $C$ ist die Kapazität, gemessen in Farad.</p>",
+    "name": "Kapazität",
+    "tab": "verstehen",
+    "titel": "Kapazität"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "C = \\varepsilon_0\\,\\frac{A}{d}"
+    ],
+    "grund": true,
+    "html": "<p>Die Kapazität wächst mit der Plattenfläche $A$ und sinkt mit dem Abstand $d$.\nDie Feldkonstante $\\varepsilon_0$ ist eine Naturkonstante.</p>",
+    "name": "Plattenkondensator",
+    "tab": "verstehen",
+    "titel": "Plattenkondensator"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "E = \\frac{U}{d}"
+    ],
+    "grund": true,
+    "html": "<p>Zwischen den Platten ist die Feldstärke $E$ überall gleich groß: Spannung $U$ geteilt durch Plattenabstand $d$, gemessen in Volt pro Meter.</p>",
+    "name": "Feld im Plattenkondensator",
+    "tab": "verstehen",
+    "titel": "Feld im Plattenkondensator"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "W = \\frac{1}{2}\\,C\\,U^2"
+    ],
+    "grund": true,
+    "html": "<p>So viel Energie $W$ steckt im Feld des geladenen Kondensators. Wegen $U^2$\nbringt doppelte Spannung vierfache Energie.</p>",
+    "name": "Gespeicherte Energie",
+    "tab": "verstehen",
+    "titel": "Gespeicherte Energie"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "C = \\varepsilon_r\\varepsilon_0\\,\\frac{A}{d}"
+    ],
+    "grund": true,
+    "html": "<p>Der Isolator zwischen den Platten vergrößert die Kapazität um den Materialfaktor\n$\\varepsilon_r$, die Dielektrizitätszahl.</p>",
+    "name": "Mit Dielektrikum",
+    "tab": "verstehen",
+    "titel": "Mit Dielektrikum"
+   },
+   {
     "abschnitt": "Dielektrika",
     "art": "",
     "aus_text": true,
     "formeln": [
-     "C = \\varepsilon_r\\varepsilon_0 A/d",
      "C = \\sum C_i",
      "1/C = \\sum 1/C_i",
      "W = \\frac12 CU^2 = \\frac12 QU",
@@ -7062,6 +8860,58 @@ var FORMELSAMMLUNG = {
  },
  "konforme-abbildungen": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta(\\varphi\\circ f) = |f'|^2\\,(\\Delta\\varphi)\\circ f"
+    ],
+    "grund": true,
+    "html": "<p>Ist $\\Delta\\varphi = 0$, so ist auch\n$\\Delta(\\varphi\\circ f) = 0$.</p>",
+    "name": "Laplace-Gleichung unter einer holomorphen Abbildung",
+    "tab": "verstehen",
+    "titel": "Laplace-Gleichung unter einer holomorphen Abbildung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "w = \\frac{az + b}{cz + d}, \\qquad ad - bc \\ne 0"
+    ],
+    "grund": true,
+    "html": "<p>Bildet Kreise und\nGeraden auf Kreise und Geraden ab.</p>",
+    "name": "Möbius-Transformation",
+    "tab": "verstehen",
+    "titel": "Möbius-Transformation"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "z = \\zeta + \\frac{c^2}{\\zeta}"
+    ],
+    "grund": true,
+    "html": "<p>Macht aus einem Kreis\ndurch $\\zeta = c$ ein Flügelprofil mit scharfer Hinterkante.</p>",
+    "name": "Joukowski-Abbildung",
+    "tab": "verstehen",
+    "titel": "Joukowski-Abbildung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "c_A = 2\\pi\\sin\\alpha"
+    ],
+    "grund": true,
+    "html": "<p>Auftrieb\npro Fläche geteilt durch den Staudruck, beim Anstellwinkel\n$\\alpha$.</p>",
+    "name": "Auftriebsbeiwert der ebenen Platte",
+    "tab": "verstehen",
+    "titel": "Auftriebsbeiwert der ebenen Platte"
+   },
    {
     "abschnitt": "Winkeltreue",
     "art": "Definition",
@@ -7326,6 +9176,19 @@ var FORMELSAMMLUNG = {
  "kovariante-elektrodynamik": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} F_{\\mu\\nu}F^{\\mu\\nu} = 2\\left(B^2 - \\frac{E^2}{c^2}\\right) \\\\ F_{\\mu\\nu}\\tilde{F}^{\\mu\\nu} = -\\frac{4}{c}\\,\\vec{E}\\cdot\\vec{B} \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Diese beiden Zahlen misst jeder Beobachter\ngleich. Stehen $\\vec{E}$ und $\\vec{B}$ in einem System senkrecht aufeinander, tun sie es\nin jedem.</p>",
+    "name": "Invarianten des Feldes",
+    "tab": "verstehen",
+    "titel": "Invarianten des Feldes"
+   },
+   {
     "abschnitt": "Der Feldstärketensor",
     "art": "",
     "aus_text": false,
@@ -7520,6 +9383,45 @@ var FORMELSAMMLUNG = {
  "kreisel": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\vec{D} = \\frac{\\mathrm{d}\\vec{L}}{\\mathrm{d}t}"
+    ],
+    "grund": true,
+    "html": "<p>Das Drehmoment $\\vec D$ gibt an, wie schnell sich der Drehimpuls $\\vec L$ ändert, und zwar in welche Richtung. Zeigt es zur Seite, wandert der Drehimpulspfeil zur Seite.</p>",
+    "name": "Drehmoment ändert den Drehimpuls",
+    "tab": "verstehen",
+    "titel": "Drehmoment ändert den Drehimpuls"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\omega_\\text{P} = \\frac{m g r}{I\\,\\omega}"
+    ],
+    "grund": true,
+    "html": "<p>Wie schnell die Achse im Kreis wandert ($\\omega_\\text{P}$), hängt von Masse $m$, Fallbeschleunigung $g$ und dem Abstand $r$ des Schwerpunkts von der Spitze ab. Im Nenner steht der Drehimpuls $I\\,\\omega$: Ein schneller Kreisel präzediert langsam.</p>",
+    "name": "Präzessionsfrequenz",
+    "tab": "verstehen",
+    "titel": "Präzessionsfrequenz"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\vec{L} = \\tilde{I}\\,\\vec{\\omega}"
+    ],
+    "grund": true,
+    "html": "<p>Der Drehimpuls $\\vec L$ ergibt sich aus der Winkelgeschwindigkeit $\\vec\\omega$ über den Trägheitstensor $\\tilde I$, eine Tabelle aus drei mal drei Zahlen, die die Massenverteilung beschreibt. Nur bei Drehung um eine Hauptachse zeigen $\\vec L$ und $\\vec\\omega$ in dieselbe Richtung.</p>",
+    "name": "Trägheitstensor",
+    "tab": "verstehen",
+    "titel": "Trägheitstensor"
+   },
+   {
     "abschnitt": "Präzession",
     "art": "",
     "aus_text": false,
@@ -7600,13 +9502,50 @@ var FORMELSAMMLUNG = {
  "kreisprozesse": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "W = Q_1 - Q_2, \\qquad \\eta = \\frac{W}{Q_1}"
+    ],
+    "grund": true,
+    "html": "<p>Die Arbeit $W$ ist die aufgenommene Wärme $Q_1$ minus die\nabgegebene Wärme $Q_2$. Der Wirkungsgrad $\\eta$ sagt, welcher Bruchteil von $Q_1$ als Arbeit herauskommt.</p>",
+    "name": "Energiebilanz und Wirkungsgrad",
+    "tab": "verstehen",
+    "titel": "Energiebilanz und Wirkungsgrad"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\eta_\\text{C} = 1 - \\frac{T_2}{T_1}"
+    ],
+    "grund": true,
+    "html": "<p>Die obere Grenze für jede Wärmekraftmaschine. Sie hängt nur\nvon den absoluten Temperaturen $T_1$ der heißen und $T_2$ der kalten Seite ab.</p>",
+    "name": "Carnot-Wirkungsgrad",
+    "tab": "verstehen",
+    "titel": "Carnot-Wirkungsgrad"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\varepsilon_\\text{WP} = \\frac{Q_1}{W} \\le \\frac{T_1}{T_1 - T_2}"
+    ],
+    "grund": true,
+    "html": "<p>Sie gibt an, wie viel Wärme $Q_1$ beim Haus ankommt, gemessen\nan der eingesetzten Arbeit $W$. Je kleiner der Temperaturunterschied, desto größer kann sie werden.</p>",
+    "name": "Leistungszahl der Wärmepumpe",
+    "tab": "verstehen",
+    "titel": "Leistungszahl der Wärmepumpe"
+   },
+   {
     "abschnitt": "Kältemaschine und Wärmepumpe",
     "art": "",
     "aus_text": true,
     "formeln": [
      "\\Delta U = 0",
-     "W = Q_1 - Q_2",
-     "\\eta = W/Q_1",
      "\\eta \\le \\eta_\\text{C} = 1 - T_2/T_1",
      "\\eta = 1 - \\varepsilon^{1-\\gamma}"
     ],
@@ -7645,6 +9584,19 @@ var FORMELSAMMLUNG = {
  },
  "kristallgitter": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\vec T = n_1\\vec a_1 + n_2\\vec a_2 + n_3\\vec a_3"
+    ],
+    "grund": true,
+    "html": "<p>Jeder Gitterpunkt ist vom Ursprung aus über ganze\nVielfache $n_1, n_2, n_3$ der drei Grundvektoren $\\vec a_1, \\vec a_2, \\vec a_3$\nerreichbar. Verschiebt man den Kristall um ein solches $\\vec T$, sieht er genauso aus\nwie vorher.</p>",
+    "name": "Gittervektor",
+    "tab": "verstehen",
+    "titel": "Gittervektor"
+   },
    {
     "abschnitt": "Das reziproke Gitter",
     "art": "",
@@ -7833,6 +9785,19 @@ var FORMELSAMMLUNG = {
  "lagrange": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "L = T - V"
+    ],
+    "grund": true,
+    "html": "<p>Bewegungsenergie $T$ minus Lageenergie $V$,\nbeide durch die verallgemeinerten Koordinaten ausgedrückt.</p>",
+    "name": "Lagrange-Funktion",
+    "tab": "verstehen",
+    "titel": "Lagrange-Funktion"
+   },
+   {
     "abschnitt": "Die Lagrange-Gleichungen zweiter Art",
     "art": "",
     "aus_text": false,
@@ -7965,6 +9930,32 @@ var FORMELSAMMLUNG = {
  "laser": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "h\\nu = E_2 - E_1"
+    ],
+    "grund": true,
+    "html": "<p>Springt ein Elektron vom Niveau $E_2$\nauf $E_1$, trägt das ausgesandte Licht genau diese Energiedifferenz. Die Frequenz $\\nu$\nliegt damit fest, $h$ ist die Planck-Konstante.</p>",
+    "name": "Energie eines Lichtteilchens",
+    "tab": "verstehen",
+    "titel": "Energie eines Lichtteilchens"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "I(z) = I_0\\,e^{gz}"
+    ],
+    "grund": true,
+    "html": "<p>Die Intensität wächst auf der Strecke $z$\nexponentiell an. Die Verstärkung $g$ ist nur dann positiv, wenn mehr Atome im oberen als\nim unteren Zustand sitzen.</p>",
+    "name": "Verstärkung im Lasermedium",
+    "tab": "verstehen",
+    "titel": "Verstärkung im Lasermedium"
+   },
+   {
     "abschnitt": "Absorption und Emission: Einstein-Koeffizienten",
     "art": "",
     "aus_text": false,
@@ -8081,6 +10072,19 @@ var FORMELSAMMLUNG = {
  "laurent": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\oint_{|z - z_0| = \\rho} f(z)\\,\\mathrm dz = 2\\pi\\mathrm i\\,a_{-1}"
+    ],
+    "grund": true,
+    "html": "<p>Von der ganzen\nLaurentreihe trägt nur der Koeffizient von $1/(z - z_0)$ bei.</p>",
+    "name": "Umlauf um eine Singularität",
+    "tab": "verstehen",
+    "titel": "Umlauf um eine Singularität"
+   },
+   {
     "abschnitt": "Was misst ein Umlauf?",
     "art": "",
     "aus_text": true,
@@ -8195,6 +10199,45 @@ var FORMELSAMMLUNG = {
  },
  "lineare-abbildungen": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "f(\\lambda u + \\mu v) = \\lambda f(u) + \\mu f(v)"
+    ],
+    "grund": true,
+    "html": "<p>Eine Mischung von Vektoren wird\nauf dieselbe Mischung der Bilder abgebildet.</p>",
+    "name": "Linearität",
+    "tab": "verstehen",
+    "titel": "Linearität"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} A = \\bigl(f(e_1) \\;\\; f(e_2) \\;\\; \\cdots \\;\\; f(e_n)\\bigr) \\\\ f(v) = A\\,v \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Die Spalten sind die\nBilder der Basisvektoren; das Bild eines beliebigen Vektors ist\nMatrix mal Spalte.</p>",
+    "name": "Matrix einer Abbildung",
+    "tab": "verstehen",
+    "titel": "Matrix einer Abbildung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} A_{g \\circ f} = A_g\\,A_f \\\\ A\\,B \\ne B\\,A \\text{ im Allgemeinen} \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Die Matrix der\nHintereinanderausführung ist das Produkt der Matrizen; die\nReihenfolge zählt.</p>",
+    "name": "Matrixprodukt",
+    "tab": "verstehen",
+    "titel": "Matrixprodukt"
+   },
    {
     "abschnitt": "Lineare Abbildungen",
     "art": "Definition",
@@ -8450,6 +10493,45 @@ var FORMELSAMMLUNG = {
  "lineare-systeme": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "y(t) = \\mathrm e^{tA}\\,y_0, \\qquad \\mathrm e^{tA} = \\sum_{k=0}^{\\infty} \\frac{t^k A^k}{k!}"
+    ],
+    "grund": true,
+    "html": "<p>Die Lösung von\n$y' = Ay$ mit Start $y_0$. Die Matrix $\\mathrm e^{tA}$ fasst die\nganze Zeitentwicklung zusammen.</p>",
+    "name": "Matrixexponential",
+    "tab": "verstehen",
+    "titel": "Matrixexponential"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "y(t) = \\sum_{j=1}^{d} c_j\\,\\mathrm e^{\\lambda_j t}\\,v_j"
+    ],
+    "grund": true,
+    "html": "<p>Jeder Anteil\n$c_j v_j$ des Starts wächst oder schrumpft mit seinem eigenen\nFaktor $\\mathrm e^{\\lambda_j t}$.</p>",
+    "name": "Lösung über Eigenvektoren",
+    "tab": "verstehen",
+    "titel": "Lösung über Eigenvektoren"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\det \\mathrm e^{tA} = \\mathrm e^{t \\operatorname{Sp} A}"
+    ],
+    "grund": true,
+    "html": "<p>Flächen und Volumina von\nZuständen ändern sich mit der Spur von $A$ als Rate. Spur null\nheißt: Das Volumen bleibt.</p>",
+    "name": "Satz von Liouville",
+    "tab": "verstehen",
+    "titel": "Satz von Liouville"
+   },
+   {
     "abschnitt": "Was passiert mit einer ganzen Wolke von Startwerten?",
     "art": "",
     "aus_text": true,
@@ -8651,6 +10733,19 @@ var FORMELSAMMLUNG = {
  "linsen": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "1/f = (n - 1)(1/R_1 - 1/R_2)"
+    ],
+    "grund": true,
+    "html": "<p>Die Brennweite $f$ folgt aus der\nBrechzahl $n$ des Glases und den Krümmungsradien $R_1$ und $R_2$ der beiden Linsenflächen.\nStärker gekrümmte Flächen und dichteres Glas ergeben eine kürzere Brennweite.</p>",
+    "name": "Linsenmachergleichung (in Luft)",
+    "tab": "verstehen",
+    "titel": "Linsenmachergleichung (in Luft)"
+   },
+   {
     "abschnitt": "Brechung an einer Kugelfläche",
     "art": "",
     "aus_text": false,
@@ -8770,6 +10865,19 @@ var FORMELSAMMLUNG = {
  },
  "lorentz": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} x' = \\gamma\\,(x - vt) \\\\ t' = \\gamma\\left(t - \\frac{v\\,x}{c^2}\\right) \\\\ \\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}} \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>So rechnest du Ort $x$ und Zeit $t$ eines\nEreignisses in die Werte $x'$ und $t'$ eines Systems um, das sich mit der\nGeschwindigkeit $v$ bewegt. In der neuen Zeit steckt auch der Ort, deshalb hängt\n„gleichzeitig“ vom Beobachter ab. Für $v \\ll c$ ist $\\gamma \\approx 1$, und es bleibt\ndie Alltagsregel.</p>",
+    "name": "Lorentz-Transformation",
+    "tab": "verstehen",
+    "titel": "Lorentz-Transformation"
+   },
    {
     "abschnitt": "Was tritt an die Stelle der alten Regel?",
     "art": "",
@@ -8909,13 +11017,51 @@ var FORMELSAMMLUNG = {
  "magnetfeld": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\oint \\vec{B}\\cdot\\mathrm{d}\\vec{A} = 0"
+    ],
+    "grund": true,
+    "html": "<p>Durch jede geschlossene Fläche treten genauso viele Feldlinien des Magnetfelds $\\vec{B}$\nhinein wie heraus. Es gibt also keine einzelnen Pole, an denen Feldlinien anfangen oder enden.</p>",
+    "name": "Keine magnetischen Ladungen",
+    "tab": "verstehen",
+    "titel": "Keine magnetischen Ladungen"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\vec{F}_L = q\\,\\vec{v}\\times\\vec{B}"
+    ],
+    "grund": true,
+    "html": "<p>Auf eine Ladung $q$ mit der Geschwindigkeit $\\vec{v}$ wirkt im Magnetfeld die Kraft $\\vec{F}_L$.\nDas Kreuzprodukt sorgt dafür, dass sie senkrecht auf der Bewegung und auf dem Feld steht.</p>",
+    "name": "Lorentzkraft",
+    "tab": "verstehen",
+    "titel": "Lorentzkraft"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "R = \\frac{m v}{q B}"
+    ],
+    "grund": true,
+    "html": "<p>Der Radius $R$ der Kreisbahn wächst mit Masse $m$ und Geschwindigkeit $v$ des Teilchens\nund sinkt mit der Feldstärke $B$.</p>",
+    "name": "Kreisbahn",
+    "tab": "verstehen",
+    "titel": "Kreisbahn"
+   },
+   {
     "abschnitt": "Kraft auf Leiter und zwischen Leitern",
     "art": "",
     "aus_text": true,
     "formeln": [
      "\\vec{\\nabla}\\cdot\\vec{B} = 0",
      "\\vec{F} = q\\vec{v}\\times\\vec{B}",
-     "R = mv/(qB)",
      "\\omega_c = qB/m",
      "\\mathrm{d}\\vec{F} = I\\,\\mathrm{d}\\vec{L}\\times\\vec{B}",
      "F/L = \\mu_0 I_1 I_2/(2\\pi r)"
@@ -8975,6 +11121,45 @@ var FORMELSAMMLUNG = {
  },
  "magnetismus-festkoerper": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "H = -\\sum_{\\langle i,j\\rangle} J_{ij}\\,\\vec S_i\\cdot\\vec S_j"
+    ],
+    "grund": true,
+    "html": "<p>Die Energie eines Paars benachbarter Spins hängt nur vom Winkel zwischen ihnen ab. Ist die\nAustauschkonstante $J_{ij}$ positiv, sind parallele Spins günstiger.</p>",
+    "name": "Heisenberg-Modell",
+    "tab": "verstehen",
+    "titel": "Heisenberg-Modell"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\chi = \\frac{C}{T - T_C}"
+    ],
+    "grund": true,
+    "html": "<p>Oberhalb der Curie-Temperatur $T_C$ wird die Suszeptibilität $\\chi$ umso größer, je näher die\nTemperatur an $T_C$ heranrückt.</p>",
+    "name": "Curie-Weiss-Gesetz",
+    "tab": "verstehen",
+    "titel": "Curie-Weiss-Gesetz"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\tau = \\frac{1}{f_0}\\,\\exp\\!\\left(\\frac{K_u V}{k_B T}\\right)"
+    ],
+    "grund": true,
+    "html": "<p>Die mittlere Zeit $\\tau$ bis zum Umklappen wächst exponentiell mit der Höhe des Energiebergs\n$K_u V$ im Vergleich zur Wärmeenergie.</p>",
+    "name": "Néel-Arrhenius-Gesetz",
+    "tab": "verstehen",
+    "titel": "Néel-Arrhenius-Gesetz"
+   },
    {
     "abschnitt": "Paramagnetismus lokalisierter Momente",
     "art": "",
@@ -9120,12 +11305,37 @@ var FORMELSAMMLUNG = {
  "magnetismus-materie": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\vec{B} = \\mu_r\\,\\mu_0\\vec{H}_0, \\qquad \\mu_r = 1 + \\chi_M"
+    ],
+    "grund": true,
+    "html": "<p>Füllt der Stoff die Spule ganz aus, ändert er das Feld $\\vec{B}$, das die Spule allein erzeugen würde ($\\mu_0\\vec{H}_0$), um den Faktor $\\mu_r$.\nDie Suszeptibilität $\\chi_M$ ist bei Diamagneten negativ, bei Paramagneten klein und positiv, bei Ferromagneten sehr groß.</p>",
+    "name": "Feld in Materie",
+    "tab": "verstehen",
+    "titel": "Feld in Materie"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\chi_M = C/T"
+    ],
+    "grund": true,
+    "html": "<p>Bei Paramagneten sinkt die Suszeptibilität umgekehrt proportional zur Temperatur $T$,\nweil die Wärmebewegung die Ausrichtung der Momente stört. $C$ ist eine Materialkonstante.</p>",
+    "name": "Curie-Gesetz",
+    "tab": "verstehen",
+    "titel": "Curie-Gesetz"
+   },
+   {
     "abschnitt": "Ferromagnetismus, Domänen und Hysterese",
     "art": "",
     "aus_text": true,
     "formeln": [
      "\\vec{B} = \\mu_0(\\vec{H} + \\vec{M}) = \\mu_r\\mu_0\\vec{H}",
-     "\\mu_r = 1 + \\chi_M",
      "\\propto 1/T"
     ],
     "html": "<p>$\\vec{B} = \\mu_0(\\vec{H} + \\vec{M}) = \\mu_r\\mu_0\\vec{H}$, $\\mu_r = 1 + \\chi_M$. Diamagnet:\n$\\chi_M \\lt 0$, klein. Paramagnet: $\\chi_M \\gt 0$, klein, bei permanenten Atommomenten $\\propto 1/T$. Ferromagnet:\n$\\chi_M \\gg 1$, Hysterese, verschwindet oberhalb von $T_C$. Dia- und paramagnetische\nKörper spüren nur eine sehr schwache Kraft (merklich erst bei $B\\,\\partial B/\\partial z$ von\n$10^2$ bis $10^3\\,\\mathrm{T^2/m}$), Ferromagnete werden stark angezogen.</p>",
@@ -9179,13 +11389,51 @@ var FORMELSAMMLUNG = {
  "magnetostatik": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\oint_C \\vec{B}\\cdot\\mathrm{d}\\vec{s} = \\mu_0 I_\\text{umschlossen}"
+    ],
+    "grund": true,
+    "html": "<p>Läufst du das Magnetfeld $\\vec{B}$ entlang eines geschlossenen Weges $C$ ab und summierst auf,\nerhältst du den Strom, den der Weg umschließt, mal der magnetischen Feldkonstante $\\mu_0$.</p>",
+    "name": "Ampèresches Gesetz",
+    "tab": "verstehen",
+    "titel": "Ampèresches Gesetz"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "B(r) = \\frac{\\mu_0 I}{2\\pi r}"
+    ],
+    "grund": true,
+    "html": "<p>Außerhalb des Drahtes fällt das Feld wie $1/r$ mit dem Abstand $r$ von der Drahtachse ab\nund wächst mit der Stromstärke $I$.</p>",
+    "name": "Feld eines geraden Drahtes",
+    "tab": "verstehen",
+    "titel": "Feld eines geraden Drahtes"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "B = \\mu_0 n I"
+    ],
+    "grund": true,
+    "html": "<p>Im Inneren hängt das Feld nur von der Stromstärke und von $n$ ab, der Zahl der\nWindungen pro Meter. Die Dicke der Spule spielt keine Rolle.</p>",
+    "name": "Feld einer langen Spule",
+    "tab": "verstehen",
+    "titel": "Feld einer langen Spule"
+   },
+   {
     "abschnitt": "Helmholtz-Spulenpaar",
     "art": "",
     "aus_text": true,
     "formeln": [
      "\\oint \\vec{B}\\cdot\\mathrm{d}\\vec{s} = \\mu_0 I",
      "B = \\mu_0 I/(2\\pi r)",
-     "B = \\mu_0 n I",
      "\\mathrm{d}\\vec{B} = \\frac{\\mu_0 I}{4\\pi}\\frac{\\mathrm{d}\\vec{s}\\times\\hat{r}}{r^2}",
      "B = \\mu_0 I/(2R)",
      "\\vec{p}_M = I\\vec{A}",
@@ -9234,6 +11482,32 @@ var FORMELSAMMLUNG = {
  },
  "massenspektrometer": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "r = \\frac{1}{B}\\sqrt{\\frac{2mU}{q}} \\quad\\propto\\quad \\sqrt{m}"
+    ],
+    "grund": true,
+    "html": "<p>Ein Ion der Masse $m$ und Ladung $q$,\nbeschleunigt mit der Spannung $U$, fliegt im Magnetfeld $B$ auf einem Kreis mit diesem\nRadius $r$. Schwere Ionen fliegen weitere Bögen.</p>",
+    "name": "Bahnradius im Magnetfeld",
+    "tab": "verstehen",
+    "titel": "Bahnradius im Magnetfeld"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\omega_c = \\frac{qB}{m}"
+    ],
+    "grund": true,
+    "html": "<p>Mit dieser Kreisfrequenz läuft ein Ion im Magnetfeld um, das sind $\\omega_c/(2\\pi)$ Umläufe pro Sekunde. Das Feld ist\n$B$. Die Frequenz hängt nicht von der Geschwindigkeit ab, nur von Ladung und Masse,\ndeshalb lässt sich die Masse über eine Frequenz sehr genau messen.</p>",
+    "name": "Zyklotronfrequenz",
+    "tab": "verstehen",
+    "titel": "Zyklotronfrequenz"
+   },
    {
     "abschnitt": "Die Penning-Falle",
     "art": "",
@@ -9311,6 +11585,19 @@ var FORMELSAMMLUNG = {
  },
  "materiewellen": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\lambda = \\frac{h}{p}"
+    ],
+    "grund": true,
+    "html": "<p>Die Wellenlänge $\\lambda$ eines Teilchens ist die Plancksche Konstante $h$ geteilt durch seinen Impuls $p$. Je schwerer und schneller das Teilchen, desto kürzer die Welle.</p>",
+    "name": "De-Broglie-Wellenlänge",
+    "tab": "verstehen",
+    "titel": "De-Broglie-Wellenlänge"
+   },
    {
     "abschnitt": "Die de-Broglie-Beziehungen",
     "art": "",
@@ -9585,6 +11872,58 @@ var FORMELSAMMLUNG = {
  "mehrdim-ableitung": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{\\partial f}{\\partial x}(x, y) = \\lim_{h \\to 0} \\frac{f(x + h, y) - f(x, y)}{h}"
+    ],
+    "grund": true,
+    "html": "<p>Die Steigung in\n$x$-Richtung, wenn man $y$ festhält. Gerechnet wird wie in\neiner Variablen.</p>",
+    "name": "Partielle Ableitung",
+    "tab": "verstehen",
+    "titel": "Partielle Ableitung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} \\nabla f = \\begin{pmatrix} \\partial f/\\partial x \\\\ \\partial f/\\partial y \\end{pmatrix} \\\\ \\partial_v f = \\nabla f \\cdot v = |\\nabla f|\\cos\\theta \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Für eine\nRichtung $v$ der Länge 1 ist die Steigung das Skalarprodukt\nmit dem Gradienten. Am größten ist sie für $\\theta = 0$.</p>",
+    "name": "Gradient und Richtungsableitung",
+    "tab": "verstehen",
+    "titel": "Gradient und Richtungsableitung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "f(x_0 + h) \\approx f(x_0) + \\nabla f(x_0) \\cdot h"
+    ],
+    "grund": true,
+    "html": "<p>Für eine kleine\nVerschiebung $h$ ändert sich der Funktionswert um Gradient mal\nVerschiebung. So rechnet man auch Messunsicherheiten\nweiter.</p>",
+    "name": "Lineare Näherung",
+    "tab": "verstehen",
+    "titel": "Lineare Näherung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{\\mathrm{d}}{\\mathrm{d}t} f\\bigl(\\gamma(t)\\bigr) = \\nabla f\\bigl(\\gamma(t)\\bigr) \\cdot \\dot\\gamma(t)"
+    ],
+    "grund": true,
+    "html": "<p>Läuft man auf\nder Bahn $\\gamma(t)$ mit der Geschwindigkeit $\\dot\\gamma$,\nändert sich $f$ mit der Rate Gradient mal Geschwindigkeit.</p>",
+    "name": "Kettenregel entlang einer Bahn",
+    "tab": "verstehen",
+    "titel": "Kettenregel entlang einer Bahn"
+   },
+   {
     "abschnitt": "Kurven",
     "art": "",
     "aus_text": false,
@@ -9776,6 +12115,19 @@ var FORMELSAMMLUNG = {
  "mehrelektronen": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Psi(2, 1) = -\\Psi(1, 2)"
+    ],
+    "grund": true,
+    "html": "<p>Vertauscht man zwei Elektronen 1 und 2,\nwechselt die gemeinsame Wellenfunktion $\\Psi$ das Vorzeichen. Wären beide im selben\nZustand, müsste $\\Psi$ gleich seinem Negativen sein, also null: Dieser Fall kommt nicht\nvor.</p>",
+    "name": "Pauli-Prinzip als Formel",
+    "tab": "verstehen",
+    "titel": "Pauli-Prinzip als Formel"
+   },
+   {
     "abschnitt": "Ort mal Spin: Singulett und Triplett",
     "art": "",
     "aus_text": false,
@@ -9898,6 +12250,45 @@ var FORMELSAMMLUNG = {
  },
  "mehrfachintegrale": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{aligned} &\\iint_Q f(x, y)\\,\\mathrm dx\\,\\mathrm dy \\\\ &\\quad= \\int_a^b\\Bigl(\\int_c^d f(x, y)\\,\\mathrm dy\\Bigr)\\mathrm dx \\\\ &\\quad= \\int_c^d\\Bigl(\\int_a^b f(x, y)\\,\\mathrm dx\\Bigr)\\mathrm dy \\end{aligned}"
+    ],
+    "grund": true,
+    "html": "<p>Das Integral über das\nRechteck $Q = [a, b]\\times[c, d]$ ist die Summe der Scheiben, egal\nin welcher Richtung man schneidet. Für stetige Funktionen gilt das\nimmer.</p>",
+    "name": "Satz von Fubini",
+    "tab": "verstehen",
+    "titel": "Satz von Fubini"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{aligned} &\\int_{\\Phi(U)} f(x)\\,\\mathrm d^n x \\\\ &\\quad= \\int_U f\\bigl(\\Phi(u)\\bigr)\\,\\bigl|\\det D\\Phi(u)\\bigr|\\,\\mathrm d^n u \\end{aligned}"
+    ],
+    "grund": true,
+    "html": "<p>Beim Wechsel zu neuen\nKoordinaten $u$ kommt der Betrag der Jacobi-Determinante als\nStreckfaktor für das Volumen hinzu.</p>",
+    "name": "Transformationsformel",
+    "tab": "verstehen",
+    "titel": "Transformationsformel"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\mathrm dx\\,\\mathrm dy = r\\,\\mathrm dr\\,\\mathrm d\\varphi"
+    ],
+    "grund": true,
+    "html": "<p>Ein kleines\nStück der Ebene ist umso größer, je weiter außen es liegt.</p>",
+    "name": "Flächenelement in Polarkoordinaten",
+    "tab": "verstehen",
+    "titel": "Flächenelement in Polarkoordinaten"
+   },
    {
     "abschnitt": "Integrale mit Parameter",
     "art": "Satz",
@@ -10105,6 +12496,45 @@ var FORMELSAMMLUNG = {
  },
  "metrische-raeume": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "d(x, y) \\le d(x, z) + d(z, y)"
+    ],
+    "grund": true,
+    "html": "<p>Der Weg von $x$ nach\n$y$ über einen dritten Punkt $z$ ist nie kürzer als der\ndirekte.</p>",
+    "name": "Dreiecksungleichung",
+    "tab": "verstehen",
+    "titel": "Dreiecksungleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\|x\\|_p = \\Bigl(\\sum_{j=1}^d |x_j|^p\\Bigr)^{1/p}, \\qquad \\|x\\|_\\infty = \\max_j |x_j|"
+    ],
+    "grund": true,
+    "html": "<p>Für $p = 2$ die Luftlinie, für\n$p = 1$ der Taxi-Abstand, die Maximumsnorm ist der Grenzfall\ngroßer $p$.</p>",
+    "name": "$p$-Normen",
+    "tab": "verstehen",
+    "titel": "$p$-Normen"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} d\\bigl(f(x), f(y)\\bigr) \\le q\\,d(x, y), \\quad q \\lt 1 \\\\ \\Longrightarrow\\quad x_{n+1} = f(x_n) \\to x^* = f(x^*) \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Verkürzt $f$ alle\nAbstände um den Faktor $q$, so führt das wiederholte Anwenden\nvon jedem Start zum einzigen Fixpunkt $x^*$.</p>",
+    "name": "Banachscher Fixpunktsatz",
+    "tab": "verstehen",
+    "titel": "Banachscher Fixpunktsatz"
+   },
    {
     "abschnitt": "Normen und Skalarprodukte",
     "art": "Definition",
@@ -10427,6 +12857,19 @@ var FORMELSAMMLUNG = {
  "molekuelspektren": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} E_J = \\frac{\\hbar^2}{2I}\\,J(J + 1) \\\\ E_v = \\hbar\\omega\\left(v + \\tfrac12\\right) \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Die Drehenergie hängt vom Trägheitsmoment\n$I$ der Hantel und der Drehquantenzahl $J$ ab, die Schwingungsenergie von der\nKreisfrequenz $\\omega$ der Feder und der Schwingungsquantenzahl $v$.</p>",
+    "name": "Dreh- und Schwingungsstufen",
+    "tab": "verstehen",
+    "titel": "Dreh- und Schwingungsstufen"
+   },
+   {
     "abschnitt": "Der starre Rotator",
     "art": "",
     "aus_text": false,
@@ -10555,6 +12998,19 @@ var FORMELSAMMLUNG = {
  },
  "multipole": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{aligned} \\varphi(\\vec r) &= \\frac{1}{4\\pi\\varepsilon_0}\\biggl[\\frac{Q}{r} + \\frac{\\vec p \\cdot \\hat{e}_r}{r^2} \\\\ &\\qquad + \\frac{1}{2}\\sum_{i,j}\\frac{Q_{ij}\\,x_i x_j}{r^5} + \\dots\\biggr] \\end{aligned}"
+    ],
+    "grund": true,
+    "html": "<p>Das Potential der Ladungswolke als Summe der Stufen:\nGesamtladung $Q$, Dipolmoment $\\vec p$, Quadrupolmoment $Q_{ij}$ und so weiter. Der\nEinheitsvektor $\\hat{e}_r$ zeigt von der Wolke zu dir, $x_i$ sind die Koordinaten deines\nStandorts. Jede Stufe hat eine Potenz von $r$ mehr im Nenner und fällt deshalb schneller\nab.</p>",
+    "name": "Multipolentwicklung",
+    "tab": "verstehen",
+    "titel": "Multipolentwicklung"
+   },
    {
     "abschnitt": "Die kartesische Entwicklung",
     "art": "",
@@ -10790,12 +13246,37 @@ var FORMELSAMMLUNG = {
  "noether": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "p_j = \\frac{\\partial L}{\\partial\\dot{q}_j}"
+    ],
+    "grund": true,
+    "html": "<p>So rechnet man aus der Lagrange-Funktion\n$L$ (Bewegungsenergie minus Lageenergie) den Impuls zu einer Koordinate $q_j$ aus ($\\dot{q}_j$ ist die zugehörige Geschwindigkeit).\nKommt $q_j$ selbst in $L$ nicht vor, sieht das System also beim Verschieben oder\nDrehen gleich aus, dann bleibt $p_j$ für immer gleich.</p>",
+    "name": "Generalisierter Impuls",
+    "tab": "verstehen",
+    "titel": "Generalisierter Impuls"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "H = T + V = E"
+    ],
+    "grund": true,
+    "html": "<p>Hängt $L$ nicht von der Zeit ab, bleibt die\nHamilton-Funktion $H$ erhalten. In den üblichen Fällen ist sie die Summe aus\nBewegungsenergie $T$ und Lageenergie $V$, also die Energie $E$.</p>",
+    "name": "Energieerhaltung",
+    "tab": "verstehen",
+    "titel": "Energieerhaltung"
+   },
+   {
     "abschnitt": "Die Hamilton-Funktion und die Energie",
     "art": "",
     "aus_text": true,
     "formeln": [
-     "\\partial L/\\partial t = 0",
-     "H = T + V = E"
+     "\\partial L/\\partial t = 0"
     ],
     "html": "<ul>\n<li>$\\partial L/\\partial t = 0$ ⇒ $H$ ist erhalten.</li>\n<li>Holonom-skleronome Zwangsbedingungen und ein Potential $V(q)$ ⇒\n$H = T + V = E$.</li>\n<li>Bei rheonomen Zwangsbedingungen kann $H$ erhalten sein, obwohl\n$H \\ne E$ und $E$ sich ändert.</li>\n</ul>",
     "name": "Die Hamilton-Funktion und die Energie",
@@ -10998,6 +13479,32 @@ var FORMELSAMMLUNG = {
  "optische-instrumente": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "V = \\frac{\\varepsilon}{\\varepsilon_0}"
+    ],
+    "grund": true,
+    "html": "<p>Der Sehwinkel $\\varepsilon$ mit dem Instrument geteilt durch\nden Sehwinkel $\\varepsilon_0$, unter dem du den Gegenstand ohne Instrument in der deutlichen\nSehweite siehst.</p>",
+    "name": "Vergrößerung",
+    "tab": "verstehen",
+    "titel": "Vergrößerung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "V_\\text{M} = -\\frac{t\\,s_0}{f_1 f_2}"
+    ],
+    "grund": true,
+    "html": "<p>Hängt von den Brennweiten $f_1$ des Objektivs und $f_2$ des\nOkulars ab und von der optischen Tubuslänge $t$, grob der Länge des Tubus zwischen beiden\nLinsen. Das Minus heißt, dass das Bild auf dem Kopf steht.</p>",
+    "name": "Mikroskop",
+    "tab": "verstehen",
+    "titel": "Mikroskop"
+   },
+   {
     "abschnitt": "Die Lupe",
     "art": "",
     "aus_text": false,
@@ -11050,11 +13557,9 @@ var FORMELSAMMLUNG = {
     "art": "",
     "aus_text": true,
     "formeln": [
-     "V = \\varepsilon/\\varepsilon_0",
      "\\varepsilon_0 = G/s_0",
      "s_0 = 25\\,\\mathrm{cm}",
      "V_\\text{L} = s_0/f",
-     "V_\\text{M} = -t s_0/(f_1 f_2)",
      "V_\\text{F} = -f_1/f_2",
      "H = f^2/(k u)"
     ],
@@ -11105,6 +13610,45 @@ var FORMELSAMMLUNG = {
  },
  "pdgl-grundlagen": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{\\partial u}{\\partial t} = D\\,\\frac{\\partial^2 u}{\\partial x^2}"
+    ],
+    "grund": true,
+    "html": "<p>Die Temperatur steigt\ndort, wo das Profil nach oben gekrümmt ist. $D$ sagt, wie schnell\ndas Material Unterschiede ausgleicht.</p>",
+    "name": "Wärmeleitungsgleichung",
+    "tab": "verstehen",
+    "titel": "Wärmeleitungsgleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{\\partial^2 u}{\\partial t^2} = c^2\\,\\frac{\\partial^2 u}{\\partial x^2}"
+    ],
+    "grund": true,
+    "html": "<p>Bei der Saite bestimmt die\nKrümmung die Beschleunigung. Störungen laufen mit der\nGeschwindigkeit $c$ davon.</p>",
+    "name": "Wellengleichung",
+    "tab": "verstehen",
+    "titel": "Wellengleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta\\varphi = \\frac{\\partial^2\\varphi}{\\partial x^2} + \\frac{\\partial^2\\varphi}{\\partial y^2} + \\frac{\\partial^2\\varphi}{\\partial z^2} = -\\frac{\\rho}{\\varepsilon_0}"
+    ],
+    "grund": true,
+    "html": "<p>Das elektrische Potential\nim Gleichgewicht. Ohne Ladungen ($\\rho = 0$) heißt sie\nLaplace-Gleichung.</p>",
+    "name": "Poisson-Gleichung",
+    "tab": "verstehen",
+    "titel": "Poisson-Gleichung"
+   },
    {
     "abschnitt": "Begriffe",
     "art": "Definition",
@@ -11210,6 +13754,32 @@ var FORMELSAMMLUNG = {
  },
  "pdgl-laplace": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta u = \\frac{\\partial^2 u}{\\partial x^2} + \\frac{\\partial^2 u}{\\partial y^2} + \\frac{\\partial^2 u}{\\partial z^2} = 0"
+    ],
+    "grund": true,
+    "html": "<p>Die Krümmungen in die drei\nRichtungen heben sich auf. Der Operator $\\Delta$ heißt\nLaplace-Operator.</p>",
+    "name": "Laplace-Gleichung",
+    "tab": "verstehen",
+    "titel": "Laplace-Gleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta\\varphi = -\\frac{\\rho}{\\varepsilon_0}"
+    ],
+    "grund": true,
+    "html": "<p>Die\nLadungsdichte $\\rho$ bestimmt die Krümmung des Potentials\n$\\varphi$. Ohne Ladungen wird daraus die Laplace-Gleichung.</p>",
+    "name": "Poisson-Gleichung der Elektrostatik",
+    "tab": "verstehen",
+    "titel": "Poisson-Gleichung der Elektrostatik"
+   },
    {
     "abschnitt": "Und wenn innen geheizt wird?",
     "art": "",
@@ -11381,6 +13951,32 @@ var FORMELSAMMLUNG = {
  "pdgl-waerme": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{\\partial u}{\\partial t} = D\\,\\frac{\\partial^2 u}{\\partial x^2}"
+    ],
+    "grund": true,
+    "html": "<p>Die Temperatur steigt,\nwo das Profil nach oben gekrümmt ist. Dieselbe Gleichung\nbeschreibt die Diffusion von Teilchen.</p>",
+    "name": "Wärmeleitungsgleichung",
+    "tab": "verstehen",
+    "titel": "Wärmeleitungsgleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Phi(x, t) = \\frac{1}{\\sqrt{4\\pi D t}}\\,\\mathrm e^{-x^2/(4Dt)}"
+    ],
+    "grund": true,
+    "html": "<p>So verteilt sich eine\nEinheit Wärme, die anfangs in einem Punkt saß. Ihre Breite wächst\nwie $\\sqrt{Dt}$.</p>",
+    "name": "Wärmeleitungskern",
+    "tab": "verstehen",
+    "titel": "Wärmeleitungskern"
+   },
+   {
     "abschnitt": "Wann kommt der Sommer im Keller an?",
     "art": "",
     "aus_text": true,
@@ -11520,6 +14116,45 @@ var FORMELSAMMLUNG = {
  },
  "pdgl-wellen": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{\\partial^2 u}{\\partial t^2} = c^2\\,\\frac{\\partial^2 u}{\\partial x^2}, \\qquad c = \\sqrt{\\frac{T}{\\mu}}"
+    ],
+    "grund": true,
+    "html": "<p>$T$ ist die\nSpannkraft, $\\mu$ die Masse pro Meter. Dieselbe Gleichung gilt\nfür Schall, Licht und viele andere Wellen.</p>",
+    "name": "Wellengleichung der Saite",
+    "tab": "verstehen",
+    "titel": "Wellengleichung der Saite"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{aligned} u(x, t) &= \\tfrac12\\bigl[u_0(x - ct) + u_0(x + ct)\\bigr] \\\\ &\\quad + \\frac{1}{2c}\\int_{x - ct}^{x + ct} u_1(y)\\,\\mathrm dy \\end{aligned}"
+    ],
+    "grund": true,
+    "html": "<p>Aus der Anfangsform\n$u_0$ und der Anfangsgeschwindigkeit $u_1$ folgt die Auslenkung\nzu jeder späteren Zeit.</p>",
+    "name": "Formel von d'Alembert",
+    "tab": "verstehen",
+    "titel": "Formel von d'Alembert"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{\\partial^2 u}{\\partial t^2} = c^2\\,\\Delta u, \\qquad u(r, t) = \\frac{1}{r}\\,F(r - ct)"
+    ],
+    "grund": true,
+    "html": "<p>$\\Delta$ ist die Summe der zweiten Ableitungen nach $x$, $y$ und\n$z$. Eine auslaufende Kugelwelle behält ihre Form und wird wie\n$1/r$ schwächer.</p>",
+    "name": "Wellengleichung im Raum und Kugelwelle",
+    "tab": "verstehen",
+    "titel": "Wellengleichung im Raum und Kugelwelle"
+   },
    {
     "abschnitt": "Und bei Wellen im Raum?",
     "art": "",
@@ -11665,12 +14300,37 @@ var FORMELSAMMLUNG = {
  "phasenuebergaenge": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{\\mathrm{d}p}{\\mathrm{d}T} = \\frac{L}{T\\,\\Delta v}"
+    ],
+    "grund": true,
+    "html": "<p>Sie gibt die Steigung einer Grenzlinie im Phasendiagramm an.\n$L$ ist die latente Wärme, $\\Delta v$ die Volumenänderung beim Übergang. Schrumpft der Stoff beim Schmelzen wie Eis, ist $\\Delta v$ negativ und die Linie neigt sich nach links.</p>",
+    "name": "Clausius-Clapeyron-Gleichung",
+    "tab": "verstehen",
+    "titel": "Clausius-Clapeyron-Gleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "p = p_0\\,\\mathrm{e}^{-L/(RT)}"
+    ],
+    "grund": true,
+    "html": "<p>Der Dampfdruck $p$ steigt mit der Temperatur $T$ sehr schnell an.\n$R$ ist die Gaskonstante, $p_0$ ein fester Vorfaktor des Stoffes.</p>",
+    "name": "Dampfdruckkurve",
+    "tab": "verstehen",
+    "titel": "Dampfdruckkurve"
+   },
+   {
     "abschnitt": "Phasenübergang im Van-der-Waals-Gas",
     "art": "",
     "aus_text": true,
     "formeln": [
      "F = 2 + K - P",
-     "\\mathrm{d}p/\\mathrm{d}T = L/(T\\Delta v)",
      "\\ln p = -L/(RT) + C",
      "L = T\\Delta s"
     ],
@@ -11714,6 +14374,19 @@ var FORMELSAMMLUNG = {
  },
  "phononen": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "E_n = \\left(n + \\tfrac12\\right)\\hbar\\omega"
+    ],
+    "grund": true,
+    "html": "<p>Eine Schwingung der Kreisfrequenz\n$\\omega$ nimmt Energie nur in Portionen $\\hbar\\omega$ auf. Jede Portion ist ein Phonon,\n$n$ zählt, wie viele gerade vorhanden sind.</p>",
+    "name": "Energie einer Gitterschwingung",
+    "tab": "verstehen",
+    "titel": "Energie einer Gitterschwingung"
+   },
    {
     "abschnitt": "Die einatomige Kette",
     "art": "",
@@ -11809,6 +14482,32 @@ var FORMELSAMMLUNG = {
  "photoeffekt": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "E = h\\nu"
+    ],
+    "grund": true,
+    "html": "<p>Die Energie $E$ eines Photons ist die Plancksche Konstante $h$ mal der Frequenz $\\nu$ des Lichts. Blaues Licht hat eine höhere Frequenz als rotes, seine Photonen tragen also mehr Energie.</p>",
+    "name": "Energie eines Photons",
+    "tab": "verstehen",
+    "titel": "Energie eines Photons"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "p = \\frac{h}{\\lambda}"
+    ],
+    "grund": true,
+    "html": "<p>Ein Photon hat keine Masse, aber einen Impuls $p$. Er ist umso größer, je kürzer die Wellenlänge $\\lambda$ ist.</p>",
+    "name": "Impuls eines Photons",
+    "tab": "verstehen",
+    "titel": "Impuls eines Photons"
+   },
+   {
     "abschnitt": "Einsteins Lichtquanten",
     "art": "",
     "aus_text": false,
@@ -11887,6 +14586,32 @@ var FORMELSAMMLUNG = {
  },
  "picard-lindeloef": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "y_{n+1}(t) = y_0 + \\int_{t_0}^{t} f\\bigl(s, y_n(s)\\bigr)\\,\\mathrm ds"
+    ],
+    "grund": true,
+    "html": "<p>Jede Näherung entsteht aus\nder vorigen durch Integrieren. Unter der Lipschitz-Bedingung\nstrebt die Folge gegen die einzige Lösung.</p>",
+    "name": "Picard-Iteration",
+    "tab": "verstehen",
+    "titel": "Picard-Iteration"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "|u(t) - v(t)| \\le \\mathrm e^{L\\,(t - t_0)}\\,|u(t_0) - v(t_0)|"
+    ],
+    "grund": true,
+    "html": "<p>Zwei Lösungen entfernen\nsich höchstens exponentiell, mit der Lipschitz-Konstanten $L$ als\nRate.</p>",
+    "name": "Stetige Abhängigkeit",
+    "tab": "verstehen",
+    "titel": "Stetige Abhängigkeit"
+   },
    {
     "abschnitt": "Die Integralgleichung",
     "art": "Lemma",
@@ -12057,6 +14782,19 @@ var FORMELSAMMLUNG = {
  "polarisation": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta\\varphi = \\frac{2\\pi}{\\lambda_0}\\,d\\,(n_\\text{e} - n_\\text{o})"
+    ],
+    "grund": true,
+    "html": "<p>Die beiden Strahlen mit den Brechzahlen\n$n_\\text{o}$ und $n_\\text{e}$ laufen verschieden schnell. Nach der Dicke $d$ sind sie um\ndie Phase $\\Delta\\varphi$ gegeneinander verschoben, so ändert ein Kristallplättchen die\nPolarisation.</p>",
+    "name": "Phasenunterschied im Kristall",
+    "tab": "verstehen",
+    "titel": "Phasenunterschied im Kristall"
+   },
+   {
     "abschnitt": "Jones-Vektoren und Polarisatoren",
     "art": "",
     "aus_text": false,
@@ -12174,12 +14912,50 @@ var FORMELSAMMLUNG = {
  "potential-spannung": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "U(P_1, P_2) = \\varphi(P_1) - \\varphi(P_2)"
+    ],
+    "grund": true,
+    "html": "<p>Die Spannung $U$ zwischen zwei Punkten $P_1$ und $P_2$ ist der Unterschied\nihrer Potentiale $\\varphi$. Wo der Nullpunkt liegt, spielt dafür keine Rolle.</p>",
+    "name": "Spannung",
+    "tab": "verstehen",
+    "titel": "Spannung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\vec{E} = -\\vec{\\nabla}\\varphi"
+    ],
+    "grund": true,
+    "html": "<p>Das Feld $\\vec{E}$ ist das Gefälle des Potentials: Es zeigt in\ndie Richtung, in der $\\varphi$ am steilsten abfällt, und ist dort stark, wo sich das Potential schnell ändert.</p>",
+    "name": "Feld aus dem Potential",
+    "tab": "verstehen",
+    "titel": "Feld aus dem Potential"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta E_\\text{kin} = qU"
+    ],
+    "grund": true,
+    "html": "<p>Eine Ladung $q$, die die Spannung $U$ durchläuft, gewinnt\nso viel Bewegungsenergie $E_\\text{kin}$. Für ein Elektron und $1\\,\\mathrm{V}$ ist das genau $1\\,\\mathrm{eV}$.</p>",
+    "name": "Energiegewinn in der Spannung",
+    "tab": "verstehen",
+    "titel": "Energiegewinn in der Spannung"
+   },
+   {
     "abschnitt": "Beispiel Kugeln",
     "art": "",
     "aus_text": true,
     "formeln": [
      "\\varphi(P_2) - \\varphi(P_1) = -\\int \\vec{E}\\cdot\\mathrm{d}\\vec{s}",
-     "\\vec{E} = -\\vec{\\nabla}\\varphi",
      "\\varphi = Q/(4\\pi\\varepsilon_0 r)",
      "\\vec{\\nabla}\\times\\vec{E} = 0"
     ],
@@ -12232,12 +15008,50 @@ var FORMELSAMMLUNG = {
  "potentiale": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "F = U - TS"
+    ],
+    "grund": true,
+    "html": "<p>Die innere Energie $U$ minus der Wert der Unordnung $TS$.\nBei festem Volumen und fester Temperatur sucht ein System ihr Minimum.</p>",
+    "name": "Freie Energie",
+    "tab": "verstehen",
+    "titel": "Freie Energie"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta G = \\Delta H - T\\Delta S"
+    ],
+    "grund": true,
+    "html": "<p>Sie wägt die Änderung der Enthalpie $H$ (Energie samt Arbeit gegen\nden Luftdruck) gegen den Gewinn an Entropie ab. Ist $\\Delta G$ negativ, läuft der Vorgang von selbst ab.</p>",
+    "name": "Änderung der freien Enthalpie",
+    "tab": "verstehen",
+    "titel": "Änderung der freien Enthalpie"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\left(\\frac{\\partial S}{\\partial V}\\right)_T = \\left(\\frac{\\partial p}{\\partial T}\\right)_V"
+    ],
+    "grund": true,
+    "html": "<p>Wie stark die Entropie mit dem Volumen wächst (bei fester\nTemperatur), ist genauso groß wie die Zunahme des Drucks mit der Temperatur (bei festem Volumen).</p>",
+    "name": "Eine Maxwell-Relation",
+    "tab": "verstehen",
+    "titel": "Eine Maxwell-Relation"
+   },
+   {
     "abschnitt": "Anwendungen",
     "art": "",
     "aus_text": true,
     "formeln": [
-     "\\mathrm{d}U = T\\,\\mathrm{d}S - p\\,\\mathrm{d}V",
-     "\\Delta G = \\Delta H - T\\Delta S"
+     "\\mathrm{d}U = T\\,\\mathrm{d}S - p\\,\\mathrm{d}V"
     ],
     "html": "<p>$\\mathrm{d}U = T\\,\\mathrm{d}S - p\\,\\mathrm{d}V$. Legendre-Transformation\nersetzt eine Variable durch ihre konjugierte Größe:\n$H(S,p)$, $F(T,V)$, $G(T,p)$. Bei konstantem $T$ und $p$ ist $G$ im\nGleichgewicht minimal, $\\Delta G = \\Delta H - T\\Delta S$. Die vier\nMaxwell-Relationen folgen aus der Vertauschbarkeit der zweiten\nAbleitungen.</p>",
     "name": "Anwendungen",
@@ -12288,6 +15102,32 @@ var FORMELSAMMLUNG = {
  },
  "potentialtopf": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "E_n = \\frac{h^2}{8mL^2}\\,n^2"
+    ],
+    "grund": true,
+    "html": "<p>Ein Teilchen der Masse $m$ in einem Kasten der\nBreite $L$ kann nur diese Energien haben, $n = 1, 2, 3, \\dots$ zählt die Stufen. Je\nenger der Kasten, desto größer die Energien.</p>",
+    "name": "Energien im Kasten",
+    "tab": "verstehen",
+    "titel": "Energien im Kasten"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "T \\approx \\frac{16E(V_0 - E)}{V_0^2}\\,\\mathrm{e}^{-2\\kappa a}"
+    ],
+    "grund": true,
+    "html": "<p>Mit dieser Wahrscheinlichkeit $T$ kommt ein\nTeilchen der Energie $E$ durch eine Wand der Höhe $V_0$ und Dicke $a$. Den Ausschlag gibt\ndie Exponentialfunktion: Etwas dickere Wände lassen viel weniger durch.</p>",
+    "name": "Tunnelwahrscheinlichkeit",
+    "tab": "verstehen",
+    "titel": "Tunnelwahrscheinlichkeit"
+   },
    {
     "abschnitt": "Der unendlich tiefe Kasten",
     "art": "",
@@ -12504,12 +15344,36 @@ var FORMELSAMMLUNG = {
  "quantenstatistik": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\langle n \\rangle = \\frac{1}{\\mathrm{e}^{\\beta(\\varepsilon - \\mu)} \\mp 1}"
+    ],
+    "grund": true,
+    "html": "<p>Sie gibt an, wie viele Teilchen im Mittel einen Zustand mit der\nEnergie $\\varepsilon$ besetzen. Das Minus gilt für Bosonen, das Plus für Fermionen. $\\mu$ ist das chemische Potential, $\\beta$ steht für $1/(k_\\mathrm{B}T)$.</p>",
+    "name": "Bose-Einstein- und Fermi-Dirac-Verteilung",
+    "tab": "verstehen",
+    "titel": "Bose-Einstein- und Fermi-Dirac-Verteilung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\varepsilon_F = \\frac{\\hbar^2}{2m}\\left(3\\pi^2 n\\right)^{2/3}"
+    ],
+    "grund": true,
+    "html": "<p>Bis zu dieser Energie ist der Elektronensee aufgefüllt. Sie wächst mit\nder Teilchendichte $n$ und ist umso größer, je leichter die Teilchen (Masse $m$) sind.</p>",
+    "name": "Fermi-Energie",
+    "tab": "verstehen",
+    "titel": "Fermi-Energie"
+   },
+   {
     "abschnitt": "Das Photonengas",
     "art": "",
     "aus_text": true,
     "formeln": [
-     "\\langle n \\rangle = 1/(\\mathrm{e}^{\\beta(\\varepsilon - \\mu)} \\mp 1)",
-     "\\varepsilon_F = \\frac{\\hbar^2}{2m}(3\\pi^2n)^{2/3}",
      "p_F = \\frac25 n\\varepsilon_F",
      "c_V \\propto T",
      "T_c \\propto n^{2/3}/m",
@@ -12573,6 +15437,45 @@ var FORMELSAMMLUNG = {
  },
  "radioaktiver-zerfall": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "{}^{A}_{Z}\\mathrm{X} \\;\\to\\; {}^{A-4}_{Z-2}\\mathrm{Y} + {}^{4}_{2}\\mathrm{He}"
+    ],
+    "grund": true,
+    "html": "<p>Der Kern verliert zwei Protonen und zwei Neutronen; aus Uran wird Thorium.</p>",
+    "name": "Alphazerfall",
+    "tab": "verstehen",
+    "titel": "Alphazerfall"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "n \\;\\to\\; p + \\mathrm{e}^- + \\bar\\nu_e"
+    ],
+    "grund": true,
+    "html": "<p>Im Kern wird ein Neutron zum Proton. Elektron und Antineutrino fliegen davon.</p>",
+    "name": "Betazerfall",
+    "tab": "verstehen",
+    "titel": "Betazerfall"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "Q = \\left(m_\\text{vorher} - m_\\text{nachher}\\right)c^2"
+    ],
+    "grund": true,
+    "html": "<p>Die frei werdende Energie ist die verschwundene Masse mal $c^2$. Ein Zerfall ist nur möglich, wenn\n$Q$ positiv ist.</p>",
+    "name": "Q-Wert",
+    "tab": "verstehen",
+    "titel": "Q-Wert"
+   },
    {
     "abschnitt": "Zerfallsgesetz und Aktivität",
     "art": "",
@@ -12690,6 +15593,19 @@ var FORMELSAMMLUNG = {
  },
  "randwertprobleme": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta\\varphi(\\vec r) = -\\frac{\\rho(\\vec r)}{\\varepsilon_0}"
+    ],
+    "grund": true,
+    "html": "<p>Sie verknüpft das Potential $\\varphi$ mit der\nLadungsdichte $\\rho$ an derselben Stelle. Der Laplace-Operator $\\Delta$ misst, wie stark ein\nWert vom Mittel seiner Umgebung abweicht. Wo keine Ladung ist, steht rechts null\n(Laplace-Gleichung), und jeder Wert ist genau der Mittelwert seiner Umgebung.</p>",
+    "name": "Poisson-Gleichung",
+    "tab": "verstehen",
+    "titel": "Poisson-Gleichung"
+   },
    {
     "abschnitt": "Die Lösung ist eindeutig",
     "art": "",
@@ -12815,12 +15731,36 @@ var FORMELSAMMLUNG = {
  "reale-gase": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\left(p + \\frac{a}{V_\\mathrm{m}^2}\\right)\\left(V_\\mathrm{m} - b\\right) = RT"
+    ],
+    "grund": true,
+    "html": "<p>Die ideale Gasgleichung mit zwei\nKorrekturen für ein Mol Gas ($V_\\mathrm{m}$ ist sein Volumen): $b$ zieht das\nEigenvolumen der Teilchen vom freien Platz ab, $a$ erfasst ihre gegenseitige\nAnziehung.</p>",
+    "name": "Van-der-Waals-Gleichung",
+    "tab": "verstehen",
+    "titel": "Van-der-Waals-Gleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "T_\\mathrm{k} = \\frac{8a}{27Rb}"
+    ],
+    "grund": true,
+    "html": "<p>Nach der Van-der-Waals-Gleichung liegt die\nkritische Temperatur umso höher, je stärker sich die Teilchen anziehen (großes $a$).\nDarüber lässt sich das Gas nicht mehr verflüssigen.</p>",
+    "name": "Kritische Temperatur",
+    "tab": "verstehen",
+    "titel": "Kritische Temperatur"
+   },
+   {
     "abschnitt": "Wann ist ein Gas ideal?",
     "art": "",
     "aus_text": true,
     "formeln": [
-     "\\left(p + a/V_\\mathrm{m}^2\\right)\\left(V_\\mathrm{m} - b\\right) = RT",
-     "T_\\mathrm{k} = 8a/(27Rb)",
      "V_\\mathrm{k} = 3b",
      "p_\\mathrm{k} = a/(27b^2)"
     ],
@@ -12867,6 +15807,19 @@ var FORMELSAMMLUNG = {
  "reflexion-brechung": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\sin\\alpha_\\text{G} = \\frac{n_2}{n_1}"
+    ],
+    "grund": true,
+    "html": "<p>Ab diesem Winkel kommt aus dem dichteren Stoff kein Licht mehr\nheraus, alles wird reflektiert.</p>",
+    "name": "Grenzwinkel",
+    "tab": "verstehen",
+    "titel": "Grenzwinkel"
+   },
+   {
     "abschnitt": "Brechzahl und Fermatsches Prinzip",
     "art": "",
     "aus_text": true,
@@ -12911,7 +15864,6 @@ var FORMELSAMMLUNG = {
      "\\delta\\int n\\,\\mathrm{d}s = 0",
      "\\alpha' = \\alpha",
      "n_1\\sin\\alpha = n_2\\sin\\beta",
-     "\\sin\\alpha_\\text{G} = n_2/n_1",
      "\\frac{\\mathrm{d}}{\\mathrm{d}s}\\left(n\\frac{\\mathrm{d}\\vec r}{\\mathrm{d}s}\\right) = \\nabla n",
      "\\lambda = \\lambda_0/n",
      "R = \\left(\\frac{n_1 - n_2}{n_1 + n_2}\\right)^2",
@@ -13002,6 +15954,19 @@ var FORMELSAMMLUNG = {
  "relativistische-dynamik": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} E = \\gamma mc^2 \\\\ T = E - mc^2 = (\\gamma - 1)\\,mc^2 \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Die Gesamtenergie $E$ eines bewegten\nTeilchens. Zieht man die Ruheenergie $mc^2$ ab, bleibt die Bewegungsenergie $T$. Bei\nkleiner Geschwindigkeit wird daraus die Schulformel $\\tfrac12 mv^2$.</p>",
+    "name": "Energie und Bewegungsenergie",
+    "tab": "verstehen",
+    "titel": "Energie und Bewegungsenergie"
+   },
+   {
     "abschnitt": "Was bleibt bei jedem Stoß erhalten?",
     "art": "",
     "aus_text": true,
@@ -13042,7 +16007,6 @@ var FORMELSAMMLUNG = {
     "formeln": [
      "p^\\mu = m u^\\mu = (E/c, \\vec{p})",
      "\\vec{p} = \\gamma m\\vec{v}",
-     "E = \\gamma mc^2",
      "\\vec{F} = \\mathrm{d}\\vec{p}/\\mathrm{d}t",
      "p_\\mu p^\\mu = m^2c^2",
      "E^2 = (pc)^2 + (mc^2)^2"
@@ -13094,6 +16058,45 @@ var FORMELSAMMLUNG = {
  },
  "residuensatz": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\oint_\\gamma f(z)\\,\\mathrm dz = 2\\pi\\mathrm i\\sum_k \\operatorname{Res}_{z_k} f"
+    ],
+    "grund": true,
+    "html": "<p>Für einen Weg, der jede der\nSingularitäten $z_k$ einmal gegen den Uhrzeigersinn umläuft.</p>",
+    "name": "Residuensatz",
+    "tab": "verstehen",
+    "titel": "Residuensatz"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\operatorname{Res}_{z_0}\\frac{p}{q} = \\frac{p(z_0)}{q'(z_0)}"
+    ],
+    "grund": true,
+    "html": "<p>Wenn der\nNenner $q$ bei $z_0$ einfach null wird und der Zähler $p$\nnicht.</p>",
+    "name": "Residuum an einem einfachen Pol",
+    "tab": "verstehen",
+    "titel": "Residuum an einem einfachen Pol"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\int_{-\\infty}^{\\infty} f(x)\\,\\mathrm dx = 2\\pi\\mathrm i\\sum_{\\operatorname{Im} z_k \\gt 0}\\operatorname{Res}_{z_k} f"
+    ],
+    "grund": true,
+    "html": "<p>Wenn $f$\nauf großen Halbkreisen schnell genug klein wird; es zählen nur\ndie Pole oberhalb der reellen Achse.</p>",
+    "name": "Reelles Integral über den Halbkreis",
+    "tab": "verstehen",
+    "titel": "Reelles Integral über den Halbkreis"
+   },
    {
     "abschnitt": "Wie zählt man Nullstellen, ohne sie zu suchen?",
     "art": "",
@@ -13295,6 +16298,19 @@ var FORMELSAMMLUNG = {
  "roentgen": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\lambda_\\text{min} = \\frac{hc}{eU}"
+    ],
+    "grund": true,
+    "html": "<p>Kürzer als $\\lambda_\\text{min}$ kann die Strahlung\nnicht sein, weil ein Elektron höchstens seine ganze Energie $eU$ aus der\nBeschleunigungsspannung $U$ in ein Photon steckt.</p>",
+    "name": "Kurzwellige Grenze",
+    "tab": "verstehen",
+    "titel": "Kurzwellige Grenze"
+   },
+   {
     "abschnitt": "Das Moseley-Gesetz",
     "art": "",
     "aus_text": false,
@@ -13311,7 +16327,6 @@ var FORMELSAMMLUNG = {
     "art": "",
     "aus_text": true,
     "formeln": [
-     "\\lambda_\\text{min} = hc/eU",
      "\\sqrt\\nu = A(Z - S)"
     ],
     "html": "<p>Die Röntgenröhre liefert Bremsstrahlung mit der Grenze $\\lambda_\\text{min} = hc/eU$ und, wenn $eU$ die Bindungsenergie einer inneren Schale\nübersteigt, charakteristische Linien. Diese entstehen, wenn ein Loch in einer inneren Schale von außen gefüllt wird; ihre Frequenz folgt dem\nMoseley-Gesetz $\\sqrt\\nu = A(Z - S)$. Gemessen wird mit Bragg-Reflexion am Kristall oder mit Halbleiterdetektoren. Die Absorption fällt etwa wie\n$Z^4/E^3$ und springt an den Kanten, den Bindungsenergien der Schalen. Ein inneres Loch zerfällt durch ein Röntgenphoton oder ein Auger-Elektron.</p>",
@@ -13386,6 +16401,58 @@ var FORMELSAMMLUNG = {
  "rollbewegung": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "v_\\text{S} = \\omega R"
+    ],
+    "grund": true,
+    "html": "<p>Die Geschwindigkeit $v_\\text{S}$ der Radmitte ist die Winkelgeschwindigkeit $\\omega$ mal dem Radius $R$. So kommt das Rad bei jeder Umdrehung genau um seinen Umfang voran.</p>",
+    "name": "Rollbedingung",
+    "tab": "verstehen",
+    "titel": "Rollbedingung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "E_\\text{kin} = \\tfrac{1}{2} M v_\\text{S}^2 + \\tfrac{1}{2} I_\\text{S}\\,\\omega^2"
+    ],
+    "grund": true,
+    "html": "<p>Die Bewegungsenergie besteht aus zwei Teilen: der Energie der Vorwärtsbewegung mit der Masse $M$ und der Energie der Drehung mit dem Trägheitsmoment $I_\\text{S}$ um die Mitte.</p>",
+    "name": "Energie beim Rollen",
+    "tab": "verstehen",
+    "titel": "Energie beim Rollen"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "v_\\text{f} = \\sqrt{\\frac{2 g h}{1 + k}}"
+    ],
+    "grund": true,
+    "html": "<p>Nach der Höhe $h$ hat der Körper die Geschwindigkeit $v_\\text{f}$, $g$ ist die Fallbeschleunigung. Die Zahl $k$ sagt, wie weit außen die Masse sitzt (Ring $k = 1$, Vollkugel $k = \\tfrac{2}{5}$). Masse und Größe kommen nicht vor, deshalb hängt die Reihenfolge im Rennen nur von der Form ab.</p>",
+    "name": "Tempo am Fuß der Rampe",
+    "tab": "verstehen",
+    "titel": "Tempo am Fuß der Rampe"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "D_\\text{R} = \\mu_\\text{r}\\,F_\\text{N}"
+    ],
+    "grund": true,
+    "html": "<p>Das bremsende Drehmoment $D_\\text{R}$ ist die Kraft $F_\\text{N}$, mit der das Rad auf den Boden drückt, mal einer kleinen Länge $\\mu_\\text{r}$. Sie ist umso kleiner, je weniger sich Rad und Boden verformen.</p>",
+    "name": "Rollreibung",
+    "tab": "verstehen",
+    "titel": "Rollreibung"
+   },
+   {
     "abschnitt": "Herabrollen: der Energiesatz",
     "art": "",
     "aus_text": true,
@@ -13447,6 +16514,71 @@ var FORMELSAMMLUNG = {
  "ruhende-fluide": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "p = \\frac{F}{A}"
+    ],
+    "grund": true,
+    "html": "<p>Der Druck $p$ ist die Kraft $F$ geteilt durch die Fläche $A$, auf die sie drückt. Seine Einheit ist das Pascal, $1\\,\\mathrm{bar} = 10^5\\,\\mathrm{Pa}$.</p>",
+    "name": "Druck",
+    "tab": "verstehen",
+    "titel": "Druck"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\rho = \\frac{m}{V}"
+    ],
+    "grund": true,
+    "html": "<p>Die Dichte $\\rho$ sagt, wie viel Masse $m$ in einem Volumen $V$ steckt. Bei Wasser sind es $1000\\,\\mathrm{kg}$ pro Kubikmeter, bei Luft am Boden rund $1{,}2\\,\\mathrm{kg}$.</p>",
+    "name": "Dichte",
+    "tab": "verstehen",
+    "titel": "Dichte"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "p_2 = p_1 + \\rho g h"
+    ],
+    "grund": true,
+    "html": "<p>Geht es um die Höhe $h$ tiefer, kommt zum Druck $p_1$ oben der Druck $\\rho g h$ hinzu. Er wächst mit der Dichte $\\rho$ der Flüssigkeit und mit der Fallbeschleunigung $g$, nicht aber mit der Form des Gefäßes.</p>",
+    "name": "Hydrostatischer Druck",
+    "tab": "verstehen",
+    "titel": "Hydrostatischer Druck"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "F_\\text{A} = \\rho_\\text{Fl}\\,g\\,V"
+    ],
+    "grund": true,
+    "html": "<p>Die Auftriebskraft $F_\\text{A}$ ist das Gewicht der verdrängten Flüssigkeit: deren Dichte $\\rho_\\text{Fl}$ mal dem eingetauchten Volumen $V$ mal $g$.</p>",
+    "name": "Archimedisches Prinzip",
+    "tab": "verstehen",
+    "titel": "Archimedisches Prinzip"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\Delta E = \\gamma\\,\\Delta A"
+    ],
+    "grund": true,
+    "html": "<p>Um die Oberfläche um $\\Delta A$ zu vergrößern, braucht man die Energie $\\Delta E$. Die Oberflächenspannung $\\gamma$ sagt, wie viel Energie das pro Quadratmeter kostet. Deshalb machen Tropfen ihre Oberfläche so klein wie möglich.</p>",
+    "name": "Oberflächenspannung",
+    "tab": "verstehen",
+    "titel": "Oberflächenspannung"
+   },
+   {
     "abschnitt": "Luftdruck und barometrische Höhenformel",
     "art": "",
     "aus_text": true,
@@ -13477,9 +16609,7 @@ var FORMELSAMMLUNG = {
     "aus_text": true,
     "formeln": [
      "p = p_0 + \\rho g h",
-     "p = p_0\\,\\mathrm{e}^{-\\rho_0 g h/p_0}",
-     "F_\\text{A} = \\rho_\\text{Fl}\\,g\\,V",
-     "\\Delta E = \\gamma\\,\\Delta A"
+     "p = p_0\\,\\mathrm{e}^{-\\rho_0 g h/p_0}"
     ],
     "html": "<p>Hydrostatischer Druck: $p = p_0 + \\rho g h$ (inkompressibel).\nBarometrische Höhenformel: $p = p_0\\,\\mathrm{e}^{-\\rho_0 g h/p_0}$\n(isotherm). Auftrieb: $F_\\text{A} = \\rho_\\text{Fl}\\,g\\,V$, Eintauchanteil\neines schwimmenden Körpers $\\rho_\\text{K}/\\rho_\\text{Fl}$.\nOberflächenspannung: $\\Delta E = \\gamma\\,\\Delta A$.</p>",
     "name": "Oberflächenspannung",
@@ -13531,11 +16661,49 @@ var FORMELSAMMLUNG = {
  "schall": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "c = \\sqrt{\\frac{K}{\\rho}}"
+    ],
+    "grund": true,
+    "html": "<p>Wie schnell der Schall läuft, hängt davon ab, wie stark sich das\nMedium gegen Zusammendrücken wehrt (Kompressionsmodul $K$) und wie träge es ist (Dichte $\\rho$).</p>",
+    "name": "Schallgeschwindigkeit",
+    "tab": "verstehen",
+    "titel": "Schallgeschwindigkeit"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\beta = 10\\,\\lg\\frac{I}{I_0}\\ \\mathrm{dB}"
+    ],
+    "grund": true,
+    "html": "<p>Der Pegel $\\beta$ vergleicht die Intensität $I$ (Schallleistung pro Fläche)\nmit der Hörschwelle $I_0$. Durch den Logarithmus wird jede Verzehnfachung von $I$ zu 10 dB mehr.</p>",
+    "name": "Schallpegel",
+    "tab": "verstehen",
+    "titel": "Schallpegel"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "f' = f\\,\\frac{c + v_B}{c - v_Q}"
+    ],
+    "grund": true,
+    "html": "<p>Die gehörte Frequenz $f'$ hängt von der ausgesandten Frequenz $f$, der\nSchallgeschwindigkeit $c$ und den Geschwindigkeiten von Beobachter $v_B$ und Quelle $v_Q$ ab (positiv,\nwenn sie sich aufeinander zu bewegen).</p>",
+    "name": "Doppler-Effekt",
+    "tab": "verstehen",
+    "titel": "Doppler-Effekt"
+   },
+   {
     "abschnitt": "Die Schallgeschwindigkeit in Gasen",
     "art": "",
     "aus_text": true,
     "formeln": [
-     "c = \\sqrt{K/\\rho}",
      "K = \\kappa p",
      "c = \\sqrt{\\kappa RT/M}"
     ],
@@ -13552,7 +16720,6 @@ var FORMELSAMMLUNG = {
      "Z = \\rho c",
      "p_\\text{s} = Z u",
      "I = p_\\text{amp}^2/(2\\rho c)",
-     "\\beta = 10\\lg(I/I_0)\\,\\mathrm{dB}",
      "I_0 = 10^{-12}\\,\\mathrm{W/m^2}"
     ],
     "html": "<p>Schalldruck und Schallschnelle hängen über die Impedanz\n$Z = \\rho c$ zusammen, $p_\\text{s} = Z u$. Die Intensität ist\n$I = p_\\text{amp}^2/(2\\rho c)$, der Pegel\n$\\beta = 10\\lg(I/I_0)\\,\\mathrm{dB}$ mit\n$I_0 = 10^{-12}\\,\\mathrm{W/m^2}$. Doppelte Intensität:\n$+3\\,\\mathrm{dB}$, doppelter Abstand: $-6\\,\\mathrm{dB}$.</p>",
@@ -13565,7 +16732,6 @@ var FORMELSAMMLUNG = {
     "art": "",
     "aus_text": true,
     "formeln": [
-     "f' = f\\,(c + v_B)/(c - v_Q)",
      "\\Delta f \\approx 2fv/c"
     ],
     "html": "<p>Doppler-Effekt beim Schall, Geschwindigkeiten relativ zur Luft und\npositiv aufeinander zu: $f' = f\\,(c + v_B)/(c - v_Q)$. Eine bewegte\nQuelle verändert die Wellenlänge, ein bewegter Beobachter nur die\nRate, mit der er die Berge trifft. Beim Echo verdoppelt sich die\nVerschiebung näherungsweise, $\\Delta f \\approx 2fv/c$.</p>",
@@ -13645,6 +16811,32 @@ var FORMELSAMMLUNG = {
  "scheinkraefte": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "F_\\text{Z} = m\\,\\omega^2 r_\\perp"
+    ],
+    "grund": true,
+    "html": "<p>Die Kraft nach außen ist proportional zur Masse $m$ und zum Abstand $r_\\perp$ von der Drehachse. Die Winkelgeschwindigkeit $\\omega$ geht im Quadrat ein: Doppelt so schnell drehen heißt viermal so stark.</p>",
+    "name": "Zentrifugalkraft",
+    "tab": "verstehen",
+    "titel": "Zentrifugalkraft"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "F_\\text{C} = 2m\\,\\omega\\,v'"
+    ],
+    "grund": true,
+    "html": "<p>Die ablenkende Kraft ist umso größer, je schneller sich der Untergrund dreht ($\\omega$) und je schneller sich der Körper mit der Masse $m$ auf ihm bewegt ($v'$). Diese Form gilt, wenn die Bewegung quer zur Drehachse verläuft, wie beim Ball auf der Scheibe.</p>",
+    "name": "Corioliskraft",
+    "tab": "verstehen",
+    "titel": "Corioliskraft"
+   },
+   {
     "abschnitt": "Das rotierende Bezugssystem",
     "art": "",
     "aus_text": false,
@@ -13707,6 +16899,32 @@ var FORMELSAMMLUNG = {
  },
  "schroedingergleichung": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\mathrm{i}\\hbar\\,\\frac{\\partial\\psi}{\\partial t} = -\\frac{\\hbar^2}{2m}\\,\\frac{\\partial^2\\psi}{\\partial x^2} + V\\,\\psi"
+    ],
+    "grund": true,
+    "html": "<p>Links steht, wie schnell sich die Wellenfunktion mit der\nZeit ändert. Rechts stehen ihre Krümmung (sie gehört zur Bewegungsenergie) und die potentielle\nEnergie. Kennt man die Welle zu einem Zeitpunkt, legt die Gleichung fest, wie sie weiterläuft.</p>",
+    "name": "Schrödingergleichung",
+    "tab": "verstehen",
+    "titel": "Schrödingergleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\rho = |\\psi|^2"
+    ],
+    "grund": true,
+    "html": "<p>Das Betragsquadrat der Wellenfunktion sagt, wo\nman das Teilchen mit welcher Wahrscheinlichkeit findet.</p>",
+    "name": "Aufenthaltswahrscheinlichkeit",
+    "tab": "verstehen",
+    "titel": "Aufenthaltswahrscheinlichkeit"
+   },
    {
     "abschnitt": "Von der ebenen Welle zur Gleichung",
     "art": "",
@@ -13835,6 +17053,32 @@ var FORMELSAMMLUNG = {
  "separation": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "u(x, t) = \\sum_{n=1}^\\infty b_n\\sin\\frac{n\\pi x}{L}\\,\\cos\\frac{n\\pi c\\,t}{L}"
+    ],
+    "grund": true,
+    "html": "<p>Jeder\nSinusbogen schwingt mit seiner eigenen Frequenz; die Zahlen\n$b_n$ legt die Anfangsform fest.</p>",
+    "name": "Saite, aus der Ruhe losgelassen",
+    "tab": "verstehen",
+    "titel": "Saite, aus der Ruhe losgelassen"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "b_n = \\frac{2}{L}\\int_0^L u_0(x)\\,\\sin\\frac{n\\pi x}{L}\\,\\mathrm dx"
+    ],
+    "grund": true,
+    "html": "<p>Er misst, wie stark der\n$n$-te Sinusbogen in der Anfangsform $u_0$ steckt.</p>",
+    "name": "Fourierkoeffizient",
+    "tab": "verstehen",
+    "titel": "Fourierkoeffizient"
+   },
+   {
     "abschnitt": "Fourierreihen",
     "art": "Definition",
     "aus_text": false,
@@ -13948,6 +17192,58 @@ var FORMELSAMMLUNG = {
  },
  "skalarprodukte": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} \\langle x, y \\rangle = x_1 y_1 + \\dots + x_n y_n, \\\\ \\|x\\| = \\sqrt{\\langle x, x \\rangle} \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>So rechnet\nman im $\\mathbb R^n$; die Länge ist die Wurzel aus dem\nSkalarprodukt eines Vektors mit sich selbst.</p>",
+    "name": "Standard-Skalarprodukt und Länge",
+    "tab": "verstehen",
+    "titel": "Standard-Skalarprodukt und Länge"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "|\\langle x, y \\rangle| \\le \\|x\\|\\,\\|y\\|"
+    ],
+    "grund": true,
+    "html": "<p>Das Skalarprodukt\nist nie größer als das Produkt der Längen. Deshalb kann man\n$\\cos\\varphi = \\langle x, y\\rangle / (\\|x\\|\\,\\|y\\|)$ als\nWinkel deuten.</p>",
+    "name": "Cauchy-Schwarz-Ungleichung",
+    "tab": "verstehen",
+    "titel": "Cauchy-Schwarz-Ungleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\langle x, y \\rangle = x_1 \\overline{y_1} + \\dots + x_n \\overline{y_n}, \\qquad \\langle y, x \\rangle = \\overline{\\langle x, y \\rangle}"
+    ],
+    "grund": true,
+    "html": "<p>Ein Faktor wird\nkonjugiert, damit jeder Vektor eine positive Länge hat.\nVertauschen konjugiert das Ergebnis.</p>",
+    "name": "Komplexes Skalarprodukt",
+    "tab": "verstehen",
+    "titel": "Komplexes Skalarprodukt"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "Q^{\\mathsf T} Q = E, \\qquad U^\\dagger U = E"
+    ],
+    "grund": true,
+    "html": "<p>Die Inverse\nist die Transponierte, im Komplexen die konjugiert\nTransponierte $U^\\dagger$. Solche Matrizen erhalten Längen und\nWinkel.</p>",
+    "name": "Orthogonale und unitäre Matrizen",
+    "tab": "verstehen",
+    "titel": "Orthogonale und unitäre Matrizen"
+   },
    {
     "abschnitt": "Skalarprodukte",
     "art": "Definition",
@@ -14193,6 +17489,58 @@ var FORMELSAMMLUNG = {
  "spaltung-fusion": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "Q = \\left(m_\\text{vorher} - m_\\text{nachher}\\right)c^2"
+    ],
+    "grund": true,
+    "html": "<p>Die frei werdende Energie ist die Masse, die bei der Reaktion verschwindet, mal $c^2$. Positives\n$Q$ heißt: Die Reaktion liefert Energie.</p>",
+    "name": "Q-Wert",
+    "tab": "verstehen",
+    "titel": "Q-Wert"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "{}^{235}\\mathrm{U} + n \\;\\to\\; {}^{141}\\mathrm{Ba} + {}^{92}\\mathrm{Kr} + 3\\,n"
+    ],
+    "grund": true,
+    "html": "<p>Das Neutron spaltet den Urankern in zwei mittelschwere Kerne und drei neue\nNeutronen.</p>",
+    "name": "Eine typische Spaltung",
+    "tab": "verstehen",
+    "titel": "Eine typische Spaltung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "{}^{2}\\mathrm{H} + {}^{3}\\mathrm{H} \\;\\to\\; {}^{4}\\mathrm{He} + n + 17{,}6\\,\\mathrm{MeV}"
+    ],
+    "grund": true,
+    "html": "<p>Die Reaktion, mit der Fusionskraftwerke arbeiten sollen. Vier Fünftel der Energie\nträgt das Neutron davon.</p>",
+    "name": "Deuterium-Tritium-Fusion",
+    "tab": "verstehen",
+    "titel": "Deuterium-Tritium-Fusion"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "4\\,p \\;\\to\\; {}^{4}\\mathrm{He} + 2\\,\\mathrm{e}^+ + 2\\,\\nu_e + 26{,}7\\,\\mathrm{MeV}"
+    ],
+    "grund": true,
+    "html": "<p>Über mehrere Zwischenschritte werden aus vier Protonen ein Heliumkern, zwei\nPositronen und zwei Neutrinos. In den 26,7&nbsp;MeV steckt auch die Energie, die frei wird, wenn sich die Positronen mit Elektronen\nvernichten.</p>",
+    "name": "Wasserstoffbrennen der Sonne",
+    "tab": "verstehen",
+    "titel": "Wasserstoffbrennen der Sonne"
+   },
+   {
     "abschnitt": "Spaltung im Tröpfchenmodell",
     "art": "",
     "aus_text": false,
@@ -14297,6 +17645,58 @@ var FORMELSAMMLUNG = {
  },
  "spektralsatz": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\vec L = I\\,\\vec\\omega"
+    ],
+    "grund": true,
+    "html": "<p>Die Matrix\n$I$ macht aus der Winkelgeschwindigkeit den Drehimpuls. Nur\nwenn $\\vec\\omega$ ein Eigenvektor von $I$ ist, sind beide\nparallel.</p>",
+    "name": "Drehimpuls und Trägheitstensor",
+    "tab": "verstehen",
+    "titel": "Drehimpuls und Trägheitstensor"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "A = A^{\\mathsf T} \\;\\Longrightarrow\\; S^{\\mathsf T} A\\, S = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)"
+    ],
+    "grund": true,
+    "html": "<p>Zu jeder symmetrischen Matrix\ngibt es eine Drehung $S$, deren Spalten senkrechte\nEigenvektoren sind. In diesen Achsen bleibt nur die Diagonale\nübrig.</p>",
+    "name": "Spektralsatz",
+    "tab": "verstehen",
+    "titel": "Spektralsatz"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "x^{\\mathsf T} A\\, x = \\lambda_1 y_1^2 + \\lambda_2 y_2^2, \\qquad y = S^{\\mathsf T} x"
+    ],
+    "grund": true,
+    "html": "<p>In den\nKoordinaten längs der Eigenvektoren verschwindet der\ngemischte Term, die Eigenwerte stehen vor den Quadraten.</p>",
+    "name": "Hauptachsentransformation",
+    "tab": "verstehen",
+    "titel": "Hauptachsentransformation"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "A = \\sum_{j} \\lambda_j P_j"
+    ],
+    "grund": true,
+    "html": "<p>$P_j$ projiziert senkrecht\nauf die Eigenrichtungen zum Eigenwert $\\lambda_j$. In der\nQuantenmechanik gibt $P_j$ an, mit welcher Wahrscheinlichkeit\nder Messwert $\\lambda_j$ herauskommt.</p>",
+    "name": "Spektralzerlegung",
+    "tab": "verstehen",
+    "titel": "Spektralzerlegung"
+   },
    {
     "abschnitt": "Die adjungierte Abbildung",
     "art": "Satz und Definition",
@@ -14505,6 +17905,32 @@ var FORMELSAMMLUNG = {
  "spintronik": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\mathrm{GMR} = \\frac{R_\\text{AP} - R_\\text{P}}{R_\\text{P}} = \\frac{(\\alpha - 1)^2}{4\\alpha}"
+    ],
+    "grund": true,
+    "html": "<p>Der Widerstand steigt beim Übergang von parallel ($R_\\text{P}$) zu\nantiparallel ($R_\\text{AP}$) umso stärker, je verschiedener die beiden Spinrichtungen gestreut werden ($\\alpha$ ist das Verhältnis ihrer\nWiderstände).</p>",
+    "name": "Riesenmagnetowiderstand im Zwei-Strom-Modell",
+    "tab": "verstehen",
+    "titel": "Riesenmagnetowiderstand im Zwei-Strom-Modell"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\mathrm{TMR} = \\frac{2P_1P_2}{1 - P_1P_2}"
+    ],
+    "grund": true,
+    "html": "<p>Der Effekt hängt nur davon ab, wie stark die Elektronen an der Fermi-Energie in beiden Schichten\nspinpolarisiert sind ($P = 0$: gar nicht, $P = 1$: vollständig).</p>",
+    "name": "Jullière-Modell",
+    "tab": "verstehen",
+    "titel": "Jullière-Modell"
+   },
+   {
     "abschnitt": "Riesenmagnetowiderstand",
     "art": "",
     "aus_text": false,
@@ -14630,11 +18056,49 @@ var FORMELSAMMLUNG = {
  "stabilitaet": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "s(A) = \\max_{\\lambda} \\operatorname{Re}\\lambda \\lt 0 \\;\\Rightarrow\\; \\text{asymptotisch stabil}"
+    ],
+    "grund": true,
+    "html": "<p>Liegt kein\nEigenwert von $A$ rechts der imaginären Achse oder auf ihr,\nklingen alle Lösungen von $y' = Ay$ ab. Ein Eigenwert mit\npositivem Realteil macht den Ursprung instabil.</p>",
+    "name": "Stabilität linearer Systeme",
+    "tab": "verstehen",
+    "titel": "Stabilität linearer Systeme"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "y' = f(y), \\quad f(y^*) = 0, \\quad A = J_f(y^*)"
+    ],
+    "grund": true,
+    "html": "<p>Die Jacobi-Matrix im\nGleichgewicht $y^*$ ersetzt die rechte Seite. Ihre Eigenwerte\nentscheiden über Stabilität, wenn keiner auf der imaginären Achse\nliegt.</p>",
+    "name": "Linearisierung",
+    "tab": "verstehen",
+    "titel": "Linearisierung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{\\mathrm d}{\\mathrm dt}L\\bigl(y(t)\\bigr) = \\nabla L \\cdot f \\le 0"
+    ],
+    "grund": true,
+    "html": "<p>Hat $L$ im Gleichgewicht ein\nstriktes Minimum und fällt längs der Lösungen, ist das\nGleichgewicht stabil. Man prüft das, ohne die Gleichung zu\nlösen.</p>",
+    "name": "Ljapunow-Funktion",
+    "tab": "verstehen",
+    "titel": "Ljapunow-Funktion"
+   },
+   {
     "abschnitt": "Stabilität, Attraktivität, Gleichgewichte",
     "art": "Definition",
     "aus_text": true,
     "formeln": [
-     "f(y^*) = 0",
      "u(t) = y^*"
     ],
     "html": "<p>Eine Lösung $u: [0, \\infty) \\to D$ heißt</p>\n<ul>\n<li><strong>stabil</strong>, wenn es zu jedem $\\varepsilon \\gt 0$\nein $\\delta \\gt 0$ gibt, so dass jede Lösung $w$ mit\n$|w(0) - u(0)| \\lt \\delta$ für alle $t \\ge 0$ existiert und\n$|w(t) - u(t)| \\lt \\varepsilon$ erfüllt;</li>\n<li><strong>instabil</strong>, wenn sie nicht stabil ist;</li>\n<li><strong>attraktiv</strong>, wenn es ein $\\delta \\gt 0$ gibt, so\ndass jede Lösung $w$ mit $|w(0) - u(0)| \\lt \\delta$ für alle\n$t \\ge 0$ existiert und $|w(t) - u(t)| \\to 0$ für\n$t \\to \\infty$;</li>\n<li><strong>asymptotisch stabil</strong>, wenn sie stabil und\nattraktiv ist.</li>\n</ul>\n<p>Ein Punkt $y^* \\in D$ mit $f(y^*) = 0$ heißt\n<strong>kritischer Punkt</strong> oder Gleichgewicht; er hat eine\ndieser Eigenschaften, wenn die konstante Lösung $u(t) = y^*$ sie\nhat.</p>",
@@ -14775,6 +18239,45 @@ var FORMELSAMMLUNG = {
  "standardmodell": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} p = uud: \\quad Q = \\tfrac{2}{3} + \\tfrac{2}{3} - \\tfrac{1}{3} = 1 \\\\ n = udd: \\quad Q = \\tfrac{2}{3} - \\tfrac{1}{3} - \\tfrac{1}{3} = 0 \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Die Ladungen der Quarks ($+\\tfrac{2}{3}$ für up, $-\\tfrac{1}{3}$ für\ndown) addieren sich zur Ladung des Teilchens.</p>",
+    "name": "Quarkinhalt von Proton und Neutron",
+    "tab": "verstehen",
+    "titel": "Quarkinhalt von Proton und Neutron"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\lambda = \\frac{\\hbar}{m c}"
+    ],
+    "grund": true,
+    "html": "<p>Ein Austauschteilchen der Masse $m$ kommt nur etwa die Strecke $\\lambda$ weit. Für\ndas W-Boson ist das ein Dreihundertstel eines Protonradius.</p>",
+    "name": "Reichweite einer Kraft",
+    "tab": "verstehen",
+    "titel": "Reichweite einer Kraft"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\alpha = \\frac{e^2}{4\\pi\\varepsilon_0\\,\\hbar c} \\approx \\frac{1}{137}"
+    ],
+    "grund": true,
+    "html": "<p>Diese reine Zahl gibt an, wie stark Licht und Ladung aneinander koppeln.</p>",
+    "name": "Feinstrukturkonstante",
+    "tab": "verstehen",
+    "titel": "Feinstrukturkonstante"
+   },
+   {
     "abschnitt": "Feynman-Diagramme",
     "art": "",
     "aus_text": false,
@@ -14907,6 +18410,32 @@ var FORMELSAMMLUNG = {
  },
  "stetigkeit": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "|x - x_0| \\lt \\delta \\;\\Longrightarrow\\; |f(x) - f(x_0)| \\lt \\varepsilon"
+    ],
+    "grund": true,
+    "html": "<p>Zu jeder Toleranz\n$\\varepsilon \\gt 0$ gibt es eine Genauigkeit $\\delta \\gt 0$, so\ndass jede Stelle, die näher als $\\delta$ an $x_0$ liegt, einen\nFunktionswert näher als $\\varepsilon$ an $f(x_0)$ hat.</p>",
+    "name": "Stetigkeit in $x_0$",
+    "tab": "verstehen",
+    "titel": "Stetigkeit in $x_0$"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} f(a) \\lt y_0 \\lt f(b) \\\\ \\Longrightarrow\\quad f(x_0) = y_0 \\ \\text{für ein}\\ x_0 \\in [a,b] \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Eine stetige Funktion auf\ndem Intervall von $a$ bis $b$ trifft jeden Wert $y_0$ zwischen\nihren beiden Randwerten.</p>",
+    "name": "Zwischenwertsatz",
+    "tab": "verstehen",
+    "titel": "Zwischenwertsatz"
+   },
    {
     "abschnitt": "Grenzwerte von Funktionen",
     "art": "Definition",
@@ -15070,6 +18599,19 @@ var FORMELSAMMLUNG = {
  },
  "stoerungstheorie": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "E_n^{(1)} = \\langle n|\\hat V|n\\rangle"
+    ],
+    "grund": true,
+    "html": "<p>Die Störung $\\hat V$\nverschiebt die Energie des Zustands $|n\\rangle$ um ihren Mittelwert in diesem\nZustand.</p>",
+    "name": "Energieverschiebung in erster Näherung",
+    "tab": "verstehen",
+    "titel": "Energieverschiebung in erster Näherung"
+   },
    {
     "abschnitt": "Nicht entartete Störungstheorie",
     "art": "",
@@ -15243,6 +18785,45 @@ var FORMELSAMMLUNG = {
  "stoesse": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\vec{p}_{1,\\text{i}} + \\vec{p}_{2,\\text{i}} = \\vec{p}_{1,\\text{f}} + \\vec{p}_{2,\\text{f}}"
+    ],
+    "grund": true,
+    "html": "<p>Die Impulse der beiden Körper vor dem Stoß (Index i) ergeben zusammen dasselbe wie die Impulse nach dem Stoß (Index f).</p>",
+    "name": "Impulserhaltung beim Stoß",
+    "tab": "verstehen",
+    "titel": "Impulserhaltung beim Stoß"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\tfrac{1}{2} m_1 v_{1,\\text{i}}^2 + \\tfrac{1}{2} m_2 v_{2,\\text{i}}^2 = \\tfrac{1}{2} m_1 v_{1,\\text{f}}^2 + \\tfrac{1}{2} m_2 v_{2,\\text{f}}^2 + Q"
+    ],
+    "grund": true,
+    "html": "<p>Die Bewegungsenergie vorher ist gleich der Bewegungsenergie nachher plus der Energie $Q$, die zu Wärme und Verformung wird. Beim elastischen Stoß ist $Q = 0$.</p>",
+    "name": "Energiebilanz beim Stoß",
+    "tab": "verstehen",
+    "titel": "Energiebilanz beim Stoß"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\vec{p}_\\text{f} - \\vec{p}_\\text{i} = \\bar{\\vec{F}}\\,\\Delta t"
+    ],
+    "grund": true,
+    "html": "<p>Die Impulsänderung ist die mittlere Kraft $\\bar{\\vec F}$ mal die Stoßdauer $\\Delta t$. Bei fester Impulsänderung wird die Kraft also umso kleiner, je länger der Stoß dauert.</p>",
+    "name": "Kraftstoß",
+    "tab": "verstehen",
+    "titel": "Kraftstoß"
+   },
+   {
     "abschnitt": "Vollständig inelastischer Stoß",
     "art": "",
     "aus_text": true,
@@ -15309,6 +18890,32 @@ var FORMELSAMMLUNG = {
  },
  "strahlung-materie": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "-\\frac{\\mathrm{d}E}{\\mathrm{d}x} \\;\\propto\\; \\frac{z^2\\,n_e}{v^2}"
+    ],
+    "grund": true,
+    "html": "<p>Der Energieverlust pro Wegstück wächst mit dem Quadrat der Ladung $z$ des Teilchens und\nder Elektronendichte $n_e$ des Stoffs und ist umso größer, je langsamer das Teilchen ist.</p>",
+    "name": "Bethe-Formel (Kern)",
+    "tab": "verstehen",
+    "titel": "Bethe-Formel (Kern)"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "D = \\frac{\\mathrm{d}E}{\\mathrm{d}m}, \\qquad H = w_R\\,D"
+    ],
+    "grund": true,
+    "html": "<p>$1\\,\\mathrm{Gy} = 1\\,\\mathrm{J/kg}$. Der Faktor $w_R$ ist 1 für Photonen\nund Elektronen und 20 für Alphateilchen.</p>",
+    "name": "Energiedosis und Äquivalentdosis",
+    "tab": "verstehen",
+    "titel": "Energiedosis und Äquivalentdosis"
+   },
    {
     "abschnitt": "Dosimetrie",
     "art": "",
@@ -15396,6 +19003,19 @@ var FORMELSAMMLUNG = {
  },
  "streutheorie": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\psi^{(+)}(\\vec r) \\;\\xrightarrow{\\;r\\to\\infty\\;}\\; \\mathrm{e}^{\\mathrm{i}kz} + f(\\theta,\\varphi)\\,\\frac{\\mathrm{e}^{\\mathrm{i}kr}}{r}"
+    ],
+    "grund": true,
+    "html": "<p>Weit weg vom Ziel besteht die Welle aus der einlaufenden\nebenen Welle und einer auslaufenden Kugelwelle. Die Streuamplitude $f$ sagt, wie stark\nin die Richtung $(\\theta, \\varphi)$ gestreut wird.</p>",
+    "name": "Streuwelle",
+    "tab": "verstehen",
+    "titel": "Streuwelle"
+   },
    {
     "abschnitt": "Streuzustand und Streuamplitude",
     "art": "",
@@ -15535,6 +19155,32 @@ var FORMELSAMMLUNG = {
  "stroemende-fluide": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "A_1\\,v_1 = A_2\\,v_2"
+    ],
+    "grund": true,
+    "html": "<p>Querschnitt mal Geschwindigkeit ist an\njeder Stelle des Rohres gleich. Halbiert sich der Querschnitt $A$, verdoppelt sich die\nGeschwindigkeit $v$.</p>",
+    "name": "Kontinuitätsgleichung",
+    "tab": "verstehen",
+    "titel": "Kontinuitätsgleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\mathit{Re} = \\frac{\\rho\\,v\\,L}{\\eta}"
+    ],
+    "grund": true,
+    "html": "<p>Diese Zahl ohne Einheit vergleicht die Trägheit des\nFluids mit seiner Zähigkeit ($L$ ist die Größe des Hindernisses oder der\nRohrdurchmesser). Ist sie groß, wird die Strömung turbulent, in Rohren etwa oberhalb\nvon 2300.</p>",
+    "name": "Reynolds-Zahl",
+    "tab": "verstehen",
+    "titel": "Reynolds-Zahl"
+   },
+   {
     "abschnitt": "Die Bernoulli-Gleichung",
     "art": "",
     "aus_text": false,
@@ -15568,8 +19214,7 @@ var FORMELSAMMLUNG = {
      "p + \\tfrac12\\rho v^2 + \\rho g h = \\text{const}",
      "\\tau = \\eta\\,\\mathrm{d}v/\\mathrm{d}z",
      "\\dot V = \\pi R^4 \\Delta p/(8\\eta L)",
-     "F_\\text{R} = 6\\pi\\eta R v",
-     "\\mathit{Re} = \\rho v L/\\eta"
+     "F_\\text{R} = 6\\pi\\eta R v"
     ],
     "html": "<p>Kontinuität: $A v = \\text{const}$, allgemein\n$\\partial\\rho/\\partial t + \\nabla\\cdot(\\rho\\vec v) = 0$.\nBernoulli (ideal, stationär):\n$p + \\tfrac12\\rho v^2 + \\rho g h = \\text{const}$.\nViskosität: $\\tau = \\eta\\,\\mathrm{d}v/\\mathrm{d}z$.\nHagen-Poiseuille: $\\dot V = \\pi R^4 \\Delta p/(8\\eta L)$.\nStokes: <span>$F_\\text{R} = 6\\pi\\eta R v$</span>.\nReynolds-Zahl $\\mathit{Re} = \\rho v L/\\eta$, im Rohr laminar bis\netwa 2300.</p>",
     "name": "Die Reynolds-Zahl",
@@ -15637,14 +19282,51 @@ var FORMELSAMMLUNG = {
  "strom-widerstand": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "I = \\mathrm{d}Q/\\mathrm{d}t"
+    ],
+    "grund": true,
+    "html": "<p>Die Stromstärke $I$ ist die Ladung $Q$, die pro Zeit $t$ durch den\nQuerschnitt fließt. Ein Ampere heißt ein Coulomb pro Sekunde.</p>",
+    "name": "Stromstärke",
+    "tab": "verstehen",
+    "titel": "Stromstärke"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "U = R\\,I, \\qquad R = \\rho_S\\,\\frac{L}{A}"
+    ],
+    "grund": true,
+    "html": "<p>Bei festem Widerstand $R$ wächst der Strom im gleichen Verhältnis wie die Spannung $U$.\nEin Draht der Länge $L$ und der Querschnittsfläche $A$ hat umso mehr Widerstand,\nje länger und dünner er ist; $\\rho_S$ ist der spezifische Widerstand des Materials.</p>",
+    "name": "Ohmsches Gesetz",
+    "tab": "verstehen",
+    "titel": "Ohmsches Gesetz"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "P = U I = R I^2"
+    ],
+    "grund": true,
+    "html": "<p>So viel Leistung $P$ wird im Widerstand in Wärme umgesetzt. Doppelter Strom\nbedeutet vierfache Wärme.</p>",
+    "name": "Joulesche Wärme",
+    "tab": "verstehen",
+    "titel": "Joulesche Wärme"
+   },
+   {
     "abschnitt": "Innenwiderstand und Leistungsanpassung",
     "art": "",
     "aus_text": true,
     "formeln": [
-     "I = \\mathrm{d}Q/\\mathrm{d}t",
      "\\vec{j} = nq\\vec{v}_D",
      "\\vec{j} = \\sigma\\vec{E}",
-     "R = \\rho_S L/A",
      "R = \\sum R_k",
      "1/R = \\sum 1/R_k",
      "\\sum I = 0",
@@ -15703,6 +19385,19 @@ var FORMELSAMMLUNG = {
  },
  "strukturbestimmung": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "2d\\sin\\theta = n\\lambda"
+    ],
+    "grund": true,
+    "html": "<p>Ein heller Reflex entsteht, wenn der Umweg zwischen\nzwei Atomebenen im Abstand $d$ ein ganzes Vielfaches $n$ der Wellenlänge $\\lambda$ ist.\n$\\theta$ ist der Winkel zwischen Strahl und Ebene.</p>",
+    "name": "Bragg-Bedingung",
+    "tab": "verstehen",
+    "titel": "Bragg-Bedingung"
+   },
    {
     "abschnitt": "Bragg-Bedingung und Ewald-Kugel",
     "art": "",
@@ -15783,6 +19478,32 @@ var FORMELSAMMLUNG = {
  },
  "sturm-liouville": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "-\\bigl(p(x)\\,y'\\bigr)' + q(x)\\,y = \\lambda\\,w(x)\\,y"
+    ],
+    "grund": true,
+    "html": "<p>Gesucht sind die\nZahlen $\\lambda$ (Eigenwerte), für die es eine Lösung gibt, die\nauch die Randbedingungen erfüllt.</p>",
+    "name": "Sturm-Liouville-Gleichung",
+    "tab": "verstehen",
+    "titel": "Sturm-Liouville-Gleichung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\int_a^b y_m(x)\\,y_n(x)\\,w(x)\\,\\mathrm dx = 0 \\quad (m \\ne n)"
+    ],
+    "grund": true,
+    "html": "<p>Zwei\nEigenfunktionen zu verschiedenen Eigenwerten sind „senkrecht“,\nwenn man jede Stelle mit der Dichte $w$ gewichtet.</p>",
+    "name": "Orthogonalität mit Gewicht",
+    "tab": "verstehen",
+    "titel": "Orthogonalität mit Gewicht"
+   },
    {
     "abschnitt": "Was bringt ein Knoten mehr?",
     "art": "",
@@ -15986,6 +19707,32 @@ var FORMELSAMMLUNG = {
  "taylor": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\sin\\theta = \\theta - \\frac{\\theta^3}{6} + \\frac{\\theta^5}{120} - \\dots"
+    ],
+    "grund": true,
+    "html": "<p>Der erste Term ist die\nKleinwinkelnäherung, der zweite zeigt, wie groß ihr Fehler\nist.</p>",
+    "name": "Sinusreihe",
+    "tab": "verstehen",
+    "titel": "Sinusreihe"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "(1 + x)^\\alpha \\approx 1 + \\alpha x \\quad\\text{für}\\ |x| \\ll 1"
+    ],
+    "grund": true,
+    "html": "<p>Die wohl meistbenutzte\nNäherung der Physik, das Taylorpolynom vom Grad&nbsp;1 der\nPotenzfunktion um die Eins.</p>",
+    "name": "Binomische Näherung",
+    "tab": "verstehen",
+    "titel": "Binomische Näherung"
+   },
+   {
     "abschnitt": "Das Taylorpolynom",
     "art": "Definition",
     "aus_text": false,
@@ -16150,6 +19897,58 @@ var FORMELSAMMLUNG = {
  "transportphaenomene": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "j = -D\\,\\frac{\\mathrm{d}n}{\\mathrm{d}z}"
+    ],
+    "grund": true,
+    "html": "<p>Der Teilchenstrom $j$ ist umso größer, je\nsteiler die Teilchendichte $n$ entlang der Richtung $z$ abfällt. Das Minuszeichen\nheißt: Der Strom läuft vom Vollen ins Leere. $D$ ist die Diffusionskonstante.</p>",
+    "name": "Fick-Gesetz (Diffusion)",
+    "tab": "verstehen",
+    "titel": "Fick-Gesetz (Diffusion)"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "q = -\\lambda\\,\\frac{\\mathrm{d}T}{\\mathrm{d}z}"
+    ],
+    "grund": true,
+    "html": "<p>Dasselbe für Energie: Der\nWärmestrom $q$ folgt dem Temperaturgefälle, vom Warmen zum Kalten. $\\lambda$ ist die\nWärmeleitfähigkeit.</p>",
+    "name": "Fourier-Gesetz (Wärmeleitung)",
+    "tab": "verstehen",
+    "titel": "Fourier-Gesetz (Wärmeleitung)"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\tau = \\eta\\,\\frac{\\mathrm{d}v_x}{\\mathrm{d}z}"
+    ],
+    "grund": true,
+    "html": "<p>Und für Impuls: Die Kraft pro Fläche\n$\\tau$ zwischen zwei Schichten wächst damit, wie stark sich ihre Geschwindigkeiten\n$v_x$ unterscheiden. $\\eta$ ist die Viskosität.</p>",
+    "name": "Newton-Gesetz (Viskosität)",
+    "tab": "verstehen",
+    "titel": "Newton-Gesetz (Viskosität)"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\langle z^2 \\rangle = 2Dt"
+    ],
+    "grund": true,
+    "html": "<p>Das mittlere Quadrat der Strecke, die ein\nTeilchen nach der Zeit $t$ zurückgelegt hat, wächst nur proportional zu $t$. Die\nStrecke selbst wächst also mit der Wurzel der Zeit.</p>",
+    "name": "Diffusionsstrecke",
+    "tab": "verstehen",
+    "titel": "Diffusionsstrecke"
+   },
+   {
     "abschnitt": "Viskosität in Flüssigkeiten",
     "art": "",
     "aus_text": true,
@@ -16160,7 +19959,6 @@ var FORMELSAMMLUNG = {
      "\\lambda = \\frac13\\rho c_V\\bar v\\ell",
      "D \\propto 1/p",
      "\\partial_t n = D\\,\\partial_z^2 n",
-     "\\langle z^2 \\rangle = 2Dt",
      "F = \\eta A v/d",
      "F = 6\\pi\\eta r v"
     ],
@@ -16212,6 +20010,32 @@ var FORMELSAMMLUNG = {
  },
  "ueberlagerung": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "A_\\text{res}^2 = A_1^2 + A_2^2 + 2A_1A_2\\cos\\varphi"
+    ],
+    "grund": true,
+    "html": "<p>Zwei Wellen mit den Amplituden $A_1$ und $A_2$ ergeben zusammen die\nAmplitude $A_\\text{res}$. Der Phasenunterschied $\\varphi$ sagt, wie weit die Berge gegeneinander verschoben\nsind: Bei $\\varphi = 0$ (Berg auf Berg) ist der Kosinus 1, bei $\\varphi = \\pi$ (Berg auf Tal) ist er −1.</p>",
+    "name": "Amplitude der Summe",
+    "tab": "verstehen",
+    "titel": "Amplitude der Summe"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "L = n\\,\\frac{\\lambda_n}{2}, \\qquad f_n = \\frac{v}{\\lambda_n} = n\\,\\frac{v}{2L} = n\\,f_1"
+    ],
+    "grund": true,
+    "html": "<p>Auf eine Saite der Länge $L$ passen nur ganze Zahlen $n$\nvon halben Wellenlängen. Daraus folgen die erlaubten Frequenzen $f_n$: der Grundton $f_1$ und seine\nVielfachen. $v$ ist die Geschwindigkeit der Welle auf der Saite.</p>",
+    "name": "Eigenschwingungen einer Saite",
+    "tab": "verstehen",
+    "titel": "Eigenschwingungen einer Saite"
+   },
    {
     "abschnitt": "Superposition und Interferenz",
     "art": "",
@@ -16402,6 +20226,45 @@ var FORMELSAMMLUNG = {
  },
  "vektorraeume": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "x_1, x_2 \\text{ Lösungen} \\;\\Longrightarrow\\; \\lambda x_1 + \\mu x_2 \\text{ Lösung}"
+    ],
+    "grund": true,
+    "html": "<p>Bei einer homogenen linearen\nGleichung (rechte Seite null, kein äußerer Antrieb)\nist jede Linearkombination von Lösungen wieder eine Lösung;\ndie Lösungen bilden einen Vektorraum.</p>",
+    "name": "Superposition",
+    "tab": "verstehen",
+    "titel": "Superposition"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "v = \\lambda_1 b_1 + \\lambda_2 b_2 + \\dots + \\lambda_n b_n"
+    ],
+    "grund": true,
+    "html": "<p>Ist $(b_1, \\dots, b_n)$ eine\nBasis, so gehört zu jedem Vektor $v$ genau ein Satz von Zahlen\n$\\lambda_1, \\dots, \\lambda_n$.</p>",
+    "name": "Koordinaten",
+    "tab": "verstehen",
+    "titel": "Koordinaten"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{aligned} \\dim(U + W) &= \\dim U + \\dim W \\\\ &\\quad - \\dim(U \\cap W) \\end{aligned}"
+    ],
+    "grund": true,
+    "html": "<p>Wer zwei Unterräume\nzusammenlegt, darf den gemeinsamen Teil nur einmal zählen. Zwei\nEbenen durch den Ursprung im Raum schneiden sich deshalb immer\nmindestens in einer Geraden.</p>",
+    "name": "Dimensionsformel",
+    "tab": "verstehen",
+    "titel": "Dimensionsformel"
+   },
    {
     "abschnitt": "Vektorräume",
     "art": "Definition",
@@ -16754,6 +20617,19 @@ var FORMELSAMMLUNG = {
  "vierervektoren": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\begin{gathered} x^\\mu = (ct, x, y, z) \\\\ p^\\mu = (E/c, \\vec{p}) \\end{gathered}"
+    ],
+    "grund": true,
+    "html": "<p>Der Ort eines Ereignisses mit der Zeit als\nnullter Komponente, und der Viererimpuls aus Energie $E$ und Impuls $\\vec{p}$. Der Index\n$\\mu$ zählt die vier Komponenten von 0 bis 3. Beide rechnen sich beim Wechsel des\nBeobachters gleich um.</p>",
+    "name": "Zwei Vierervektoren",
+    "tab": "verstehen",
+    "titel": "Zwei Vierervektoren"
+   },
+   {
     "abschnitt": "Woran erkennt man ein gutes Naturgesetz?",
     "art": "",
     "aus_text": true,
@@ -16792,7 +20668,6 @@ var FORMELSAMMLUNG = {
     "art": "",
     "aus_text": true,
     "formeln": [
-     "x^\\mu = (ct, \\vec{x})",
      "a^{\\mu'} = \\Lambda^{\\mu'}{}_\\nu a^\\nu",
      "g = \\mathrm{diag}(1, -1, -1, -1)",
      "a^\\mu b_\\mu = a^0b^0 - \\vec{a}\\cdot\\vec{b}",
@@ -16865,6 +20740,71 @@ var FORMELSAMMLUNG = {
  "waermekapazitaet": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "Q = C\\,(T_2 - T_1)"
+    ],
+    "grund": true,
+    "html": "<p>Die zugeführte Wärme $Q$ ist die\nWärmekapazität $C$ mal der Temperaturerhöhung von $T_1$ auf $T_2$ (solange $C$ sich\ndabei nicht ändert).</p>",
+    "name": "Wärme und Erwärmung",
+    "tab": "verstehen",
+    "titel": "Wärme und Erwärmung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "c = \\frac{C}{m}, \\qquad Q = c\\,m\\,\\Delta T"
+    ],
+    "grund": true,
+    "html": "<p>Die Wärmekapazität geteilt durch die\nMasse $m$. Sie hängt nur vom Stoff ab, nicht von der Größe des Körpers. Mit ihr rechnest du\naus, wie viel Wärme $Q$ ein Temperaturanstieg um $\\Delta T$ braucht.</p>",
+    "name": "Spezifische Wärmekapazität",
+    "tab": "verstehen",
+    "titel": "Spezifische Wärmekapazität"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "C_p - C_V = nR"
+    ],
+    "grund": true,
+    "html": "<p>Beim idealen Gas ist die Wärmekapazität bei festem\nDruck ($C_p$) um $nR$ größer als bei festem Volumen ($C_V$). Der Unterschied ist die\nEnergie, die das Gas beim Ausdehnen in Arbeit steckt ($n$ ist die Stoffmenge, $R$ die\nGaskonstante).</p>",
+    "name": "Mayer-Relation",
+    "tab": "verstehen",
+    "titel": "Mayer-Relation"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "P = \\lambda\\,A\\,\\frac{\\Delta T}{d}"
+    ],
+    "grund": true,
+    "html": "<p>Der Wärmestrom $P$ (Energie pro Sekunde) durch eine\nPlatte wächst mit ihrer Fläche $A$ und dem Temperaturunterschied $\\Delta T$ und sinkt\nmit ihrer Dicke $d$. Die Wärmeleitfähigkeit $\\lambda$ ist bei Metallen groß, bei Luft\nklein.</p>",
+    "name": "Wärmeleitung",
+    "tab": "verstehen",
+    "titel": "Wärmeleitung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "P = \\varepsilon\\,\\sigma\\,A\\,T^4"
+    ],
+    "grund": true,
+    "html": "<p>Ein Körper strahlt mit der vierten Potenz seiner\nabsoluten Temperatur ab: Doppelt so heiß heißt sechzehnmal so viel Strahlung. $\\sigma$\nist eine Naturkonstante, $\\varepsilon$ sagt, wie gut die Oberfläche strahlt (bei\nSpiegeln fast null).</p>",
+    "name": "Wärmestrahlung",
+    "tab": "verstehen",
+    "titel": "Wärmestrahlung"
+   },
+   {
     "abschnitt": "Wärmetransport",
     "art": "",
     "aus_text": true,
@@ -16874,9 +20814,7 @@ var FORMELSAMMLUNG = {
      "C_p = (\\partial H/\\partial T)_p",
      "C_V = \\frac f2 nR",
      "C_p = C_V + nR",
-     "\\gamma = (f+2)/f",
-     "P = \\lambda A\\,\\Delta T/d",
-     "P = \\varepsilon\\sigma A T^4"
+     "\\gamma = (f+2)/f"
     ],
     "html": "<p>$C = \\delta Q/\\mathrm{d}T$, bei Gasen $C_V = (\\partial U/\\partial T)_V$ und\n$C_p = (\\partial H/\\partial T)_p$. Ideales Gas:\n$C_V = \\frac f2 nR$, $C_p = C_V + nR$, $\\gamma = (f+2)/f$. Festkörper\nerreichen hoch genug den Wert $3R$ (Dulong-Petit), bei\n$T \\to 0$ geht $C$ gegen null. Wärmeleitung: $P = \\lambda A\\,\\Delta T/d$,\nStrahlung: $P = \\varepsilon\\sigma A T^4$.</p>",
     "name": "Wärmetransport",
@@ -16934,6 +20872,19 @@ var FORMELSAMMLUNG = {
  },
  "waermekapazitaet-gitter": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "C_{V,\\text{m}} = 3N_Ak_B = 3R = 24{,}9\\,\\mathrm{\\frac{J}{mol\\,K}}"
+    ],
+    "grund": true,
+    "html": "<p>Die Wärmekapazität eines Mols fester Stoff\nbei hoher Temperatur. Jedes Atom schwingt in drei Richtungen und speichert dabei\nEnergie, $R$ ist die Gaskonstante.</p>",
+    "name": "Regel von Dulong und Petit",
+    "tab": "verstehen",
+    "titel": "Regel von Dulong und Petit"
+   },
    {
     "abschnitt": "Das Einstein-Modell",
     "art": "",
@@ -17025,6 +20976,32 @@ var FORMELSAMMLUNG = {
  "wasserstoffatom": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "l = 0, 1, \\dots, n-1"
+    ],
+    "grund": true,
+    "html": "<p>Zur Hauptquantenzahl $n$ gehören\ndie Bahndrehimpulse $l$ von null bis $n - 1$, zu jedem $l$ dann $2l + 1$ Werte der\nmagnetischen Quantenzahl $m$.</p>",
+    "name": "Erlaubte Drehimpulsquantenzahlen",
+    "tab": "verstehen",
+    "titel": "Erlaubte Drehimpulsquantenzahlen"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "E_n \\approx -13{,}6\\,\\mathrm{eV}\\cdot\\frac{Z^2}{n^2}"
+    ],
+    "grund": true,
+    "html": "<p>Die Schrödingergleichung liefert\ndieselben Stufen wie Bohr. Sie hängen nur von $n$ ab, nicht von $l$ und $m$, deshalb\nteilen sich mehrere Zustände eine Energie.</p>",
+    "name": "Energien im Wasserstoffatom",
+    "tab": "verstehen",
+    "titel": "Energien im Wasserstoffatom"
+   },
+   {
     "abschnitt": "Lösung der Radialgleichung",
     "art": "",
     "aus_text": false,
@@ -17111,18 +21088,68 @@ var FORMELSAMMLUNG = {
  "wechselstrom": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "U(t) = \\hat{U}\\cos(\\omega t), \\qquad \\omega = 2\\pi f"
+    ],
+    "grund": true,
+    "html": "<p>Die Spannung schwingt wie eine Kosinuskurve zwischen $+\\hat{U}$ und $-\\hat{U}$.\nDie Kreisfrequenz $\\omega$ ist $2\\pi$ mal die Frequenz $f$, also die Zahl der Schwingungen pro Sekunde.</p>",
+    "name": "Wechselspannung",
+    "tab": "verstehen",
+    "titel": "Wechselspannung"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "U_\\text{eff} = \\frac{\\hat{U}}{\\sqrt{2}}"
+    ],
+    "grund": true,
+    "html": "<p>Bei einer Sinusspannung ist der Effektivwert der Scheitelwert $\\hat{U}$ geteilt durch $\\sqrt{2}$.\nDie Spitzen liegen also gut 40 Prozent über dem Effektivwert.</p>",
+    "name": "Effektivwert",
+    "tab": "verstehen",
+    "titel": "Effektivwert"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "X_C = \\frac{1}{\\omega C}, \\qquad X_L = \\omega L"
+    ],
+    "grund": true,
+    "html": "<p>Der Widerstand $X_C$ eines Kondensators mit der Kapazität $C$ sinkt mit der Frequenz,\nder Widerstand $X_L$ einer Spule mit der Induktivität $L$ wächst mit ihr.</p>",
+    "name": "Blindwiderstände",
+    "tab": "verstehen",
+    "titel": "Blindwiderstände"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\omega_0 = \\frac{1}{\\sqrt{LC}}"
+    ],
+    "grund": true,
+    "html": "<p>Die Frequenz, bei der ein Schwingkreis am liebsten schwingt, hängt nur von der\nInduktivität der Spule und der Kapazität des Kondensators ab. Größere Bauteile schwingen langsamer.</p>",
+    "name": "Eigenfrequenz des Schwingkreises",
+    "tab": "verstehen",
+    "titel": "Eigenfrequenz des Schwingkreises"
+   },
+   {
     "abschnitt": "Erzwungene Schwingung und Resonanz",
     "art": "",
     "aus_text": true,
     "formeln": [
      "U_C = U_0(1 - \\mathrm{e}^{-t/\\tau})",
      "U_C = U_0\\,\\mathrm{e}^{-t/\\tau}",
-     "U_\\text{eff} = \\hat{U}/\\sqrt{2}",
      "\\underline{Z}_R = R",
      "\\underline{Z}_C = 1/(\\mathrm{i}\\omega C)",
      "\\underline{Z}_L = \\mathrm{i}\\omega L",
      "\\omega_\\text{g} = 1/(RC)",
-     "\\omega_0 = 1/\\sqrt{LC}",
      "2\\gamma = R/L",
      "\\hat{I} = \\hat{U}/R",
      "Q_\\text{G} = \\sqrt{L/C}/R"
@@ -17189,12 +21216,49 @@ var FORMELSAMMLUNG = {
  "wellen": {
   "kaesten": [
    {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "v = \\lambda f, \\qquad f = \\frac{1}{T}"
+    ],
+    "grund": true,
+    "html": "<p>Die Welle rückt in jeder Periodendauer $T$ um eine Wellenlänge $\\lambda$ vor. Die Frequenz $f$ zählt die Schwingungen pro Sekunde.</p>",
+    "name": "Geschwindigkeit einer Welle",
+    "tab": "verstehen",
+    "titel": "Geschwindigkeit einer Welle"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\xi(z,t) = A\\sin(\\omega t - kz), \\qquad k = \\frac{2\\pi}{\\lambda}"
+    ],
+    "grund": true,
+    "html": "<p>Die Auslenkung $\\xi$ hängt vom Ort $z$ und von der Zeit $t$ ab. An\nfestem Ort schwingt sie mit der Kreisfrequenz $\\omega$ (das $2\\pi$-fache der Frequenz), zu fester Zeit ist sie\neine Sinuskurve, die sich nach einer Wellenlänge $\\lambda$ wiederholt.</p>",
+    "name": "Harmonische Welle",
+    "tab": "verstehen",
+    "titel": "Harmonische Welle"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\frac{\\partial^2 \\xi}{\\partial z^2} = \\frac{1}{v_\\text{ph}^2}\\,\\frac{\\partial^2 \\xi}{\\partial t^2}"
+    ],
+    "grund": true,
+    "html": "<p>Sie verknüpft, wie stark die Welle an einer Stelle gekrümmt ist, mit der\nBeschleunigung, die das Medium dort erfährt. Die Geschwindigkeit $v_\\text{ph}$, mit der die Welle läuft,\nsteckt als einzige Größe darin und hängt nur vom Medium ab.</p>",
+    "name": "Wellengleichung",
+    "tab": "verstehen",
+    "titel": "Wellengleichung"
+   },
+   {
     "abschnitt": "Die harmonische Welle",
     "art": "",
     "aus_text": true,
     "formeln": [
-     "\\xi(z,t) = A\\sin(\\omega t - kz)",
-     "k = 2\\pi/\\lambda",
      "\\omega = 2\\pi/T",
      "v_\\text{ph} = \\omega/k = \\lambda f"
     ],
@@ -17289,6 +21353,45 @@ var FORMELSAMMLUNG = {
  },
  "zahlen": {
   "kaesten": [
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "\\mathrm{i}^2 = -1, \\qquad z = x + \\mathrm{i}y"
+    ],
+    "grund": true,
+    "html": "<p>Eine komplexe Zahl besteht\naus einem Realteil $x$ und einem Imaginärteil $y$; man rechnet\nwie gewohnt und ersetzt $\\mathrm{i}^2$ durch $-1$.</p>",
+    "name": "Komplexe Zahl",
+    "tab": "verstehen",
+    "titel": "Komplexe Zahl"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "|z| = \\sqrt{x^2 + y^2}, \\qquad \\bar z = x - \\mathrm{i}y"
+    ],
+    "grund": true,
+    "html": "<p>Der Betrag ist der\nAbstand vom Nullpunkt (Pythagoras), die konjugierte Zahl das\nSpiegelbild an der reellen Achse.</p>",
+    "name": "Betrag und Konjugation",
+    "tab": "verstehen",
+    "titel": "Betrag und Konjugation"
+   },
+   {
+    "abschnitt": "",
+    "art": "",
+    "aus_text": false,
+    "formeln": [
+     "z = r\\,\\mathrm{e}^{\\mathrm{i}\\varphi}"
+    ],
+    "grund": true,
+    "html": "<p>Jede komplexe Zahl ist ein Pfeil\nmit Länge $r = |z|$ und Winkel $\\varphi$. Beim Multiplizieren\nwerden die Längen multipliziert und die Winkel addiert.</p>",
+    "name": "Polarform",
+    "tab": "verstehen",
+    "titel": "Polarform"
+   },
    {
     "abschnitt": "Was hat Schwingen mit Drehen zu tun?",
     "art": "",

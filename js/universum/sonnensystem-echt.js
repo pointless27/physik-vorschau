@@ -91,7 +91,7 @@
       luftText: "Kein fester Boden. Mittags ist es hier so hell wie bei uns in tiefer Dämmerung." }
   };
   /* Zwergplaneten, Halley und die Raumsonden */
-
+  // Geprüft 2026-12-30 (dabei berichtigt): Die Steckbrief-Texte in ANZEIGE2 und MOND_INFO sind nicht einzeln nachgeschlagen.
   var ANZEIGE2 = {
     ceres: { farbe: "#b3ada4", px: 4, eigen: ["#9a948c", "#5f5b56"], werte: [["Durchmesser", "939 km"], ["Ein Jahr", "4,6 Erdjahre"], ["Ein Tag", "9 h 4 min"], ["Temperatur", "−105 °C"], ["Monde", "keine"]],
       text: "Der größte Körper im Asteroidengürtel und der einzige Zwergplanet im inneren Sonnensystem. In einem seiner Krater leuchten helle Flecken aus Salz. Die Sonde Dawn hat Ceres von 2015 bis 2018 umkreist.",
@@ -162,7 +162,7 @@
     oberon: { f: ["#a89c96", "#665c58"], t: "Der äußerste große Mond des Uranus. Die Monde des Uranus heißen nach Figuren von Shakespeare und Alexander Pope." },
     puck: { knubbel: 0.15, t: "Der größte der kleinen inneren Monde des Uranus. Voyager 2 hat ihn 1985 entdeckt, wenige Wochen vor dem Vorbeiflug." },
     triton: { f: ["#dccdc4", "#a8928a"], luft: ["#c8d4e8", 0.06, 0.02], t: "Der einzige große Mond, der rückwärts läuft, also gegen die Drehung seines Planeten. Triton war wohl einmal ein Zwergplanet wie Pluto, den Neptun eingefangen hat. Trotz −235 °C stoßen Geysire dunklen Staub 8 km hoch.", mehr: [EIS, EIS_TEXT] },
-    nereid: { t: "Kein Mond hat eine gestrecktere Bahn: Nereid kommt Neptun bis auf 1,4 Millionen km nahe und entfernt sich dann auf fast 10 Millionen km." },
+    nereid: { t: "Kaum ein Mond hat eine so gestreckte Bahn: Nereid kommt Neptun bis auf 1,4 Millionen km nahe und entfernt sich dann auf fast 10 Millionen km." },
     proteus: { knubbel: 0.12, t: "Etwa so groß, wie ein Körper sein kann, ohne dass ihn die eigene Schwerkraft zur Kugel formt. Proteus ist dunkel wie Ruß." },
     charon: { f: ["#aaa49c", "#6e5a54"], t: "Halb so breit wie Pluto. Die beiden kreisen um einen Punkt zwischen sich und zeigen einander immer dieselbe Seite. Von Pluto aus steht Charon deshalb unbeweglich am Himmel." },
     nix: { knubbel: 0.35, t: "Ein kleiner Eisbrocken, der um Pluto und Charon taumelt." },

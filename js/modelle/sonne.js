@@ -23,7 +23,7 @@
   var R_ERDE = 6.371e6;
   var X_KONV = 0.713;
   var T_STRAHL = 1.7e5 * JAHR;
-  var T_KONV = 25 * TAG;
+  var T_KONV = 25 * TAG;                                // Geprüft 2026-12-30 (nachgerechnet in Python): „einige Wochen“
   var T_FLUG = (AE - R_SONNE - R_ERDE) / C;             // 497 s = 8 min 17 s
   var P_A = 780, P_B = 900;
 

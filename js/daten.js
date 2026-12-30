@@ -115,29 +115,41 @@ var SITE = {
      genau das gesucht wird. */
   /* Sammelseite der kleinen Modelle (Liste in js/zum-spielen.js); hier nur
      für die Themensuche */
-  spielseite: { id: "zum-spielen", name: "Zum Spielen", zeile: "20 kleine Modelle zum Ausprobieren", datei: "themen/zum-spielen.html", stichworte: ["Spiel", "Spiele", "spielen", "ausprobieren", "Simulation", "Experimente", "Modelle"] },
+  spielseite: { id: "zum-spielen", name: "Zum Spielen", zeile: "Über 30 kleine Modelle zum Ausprobieren", datei: "themen/zum-spielen.html", stichworte: ["Spiel", "Spiele", "spielen", "ausprobieren", "Simulation", "Experimente", "Modelle"] },
 
   
   spiele: [
     { modell: "einschlag", kurz: "Einschlag aus dem All", skript: "einschlaege", thema: "einschlaege", frage: "Wie groß muss ein Brocken sein, damit ein Krater bleibt?", tu: "Wähle Größe, Tempo und Winkel und lass den Brocken einschlagen." },
     { modell: "kanone", kurz: "Newtons Kanone", skript: "gravitation", thema: "gravitation", frage: "Wie schnell musst du schießen, damit die Kugel nie landet?", tu: "Stell die Geschwindigkeit ein und feuere die Kanone auf dem Berg ab." },
+    { modell: "seifenhaut", kurz: "Seifenblase", skript: "interferenz", thema: "interferenz", frage: "Warum schillert eine Seifenblase in allen Farben?", tu: "Mach die Seifenhaut dicker oder dünner und schau, welche Farbe sie bekommt." },
     { modell: "kettenreaktion", kurz: "Kettenreaktion", skript: "spaltung-fusion", thema: "spaltung-fusion", frage: "Wann läuft eine Kettenreaktion aus dem Ruder?", tu: "Schieb die Steuerstäbe hinein oder heraus und schieß ein Neutron in den Brennstoff." },
     { modell: "handyWurf", kurz: "Handy-Wurf", skript: "handy-wurf", thema: "handy-wurf", frage: "Warum trudelt ein Handy, wenn du es hochwirfst?", tu: "Wirf das Handy um jede seiner drei Achsen und sieh, welche Drehung nicht hält." },
+    { modell: "schaukel", kurz: "Schaukel anschieben", skript: "erzwungene-schwingung", thema: "erzwungene-schwingung", frage: "In welchem Takt musst du schieben, damit die Schaukel am höchsten fliegt?", tu: "Stell den Takt ein, schieb an und such den besten." },
     { modell: "fahrradSchubs", kurz: "Fahrrad ohne Fahrer", skript: "fahrrad", thema: "fahrrad", frage: "Warum fällt ein rollendes Fahrrad nicht um?", tu: "Gib dem Fahrrad ohne Fahrer einen Schubs und bau es danach um." },
+    { modell: "elektronenkriechen", kurz: "Elektronen im Kabel", skript: "strom-widerstand", thema: "strom-widerstand", frage: "Wie lange braucht ein Elektron vom Schalter bis zur Lampe?", tu: "Schalte den Strom ein und verfolge ein einzelnes Elektron im Zeitraffer." },
     { modell: "rollrennen", kurz: "Rollrennen", skript: "rollbewegung", thema: "rollbewegung", frage: "Kugel, Ring oder Walze: Wer rollt am schnellsten bergab?", tu: "Tippe vorher, wer gewinnt, und starte dann das Rennen." },
     { modell: "fallschirm", kurz: "Fallschirmsprung", skript: "kraefte", thema: "kraefte", frage: "Wie spät darfst du den Fallschirm öffnen?", tu: "Stell ein, nach wie vielen Sekunden der Schirm aufgeht, und spring." },
+    { modell: "fernrohrbau", kurz: "Fernrohr bauen", skript: "optische-instrumente", thema: "optische-instrumente", frage: "Wie baust du aus zwei Linsen ein Fernrohr?", tu: "Wähle zwei Linsen, schieb sie auseinander und stell den Mond scharf." },
     { modell: "machkegel", kurz: "Überschallknall", skript: "schall", thema: "schall", einfach: true, frage: "Wie entsteht ein Überschallknall?", tu: "Mach das Flugzeug schneller als seinen eigenen Schall." },
     { modell: "mondflucht", kurz: "Der Mond wandert aus", skript: "gezeiten", thema: "gezeiten", frage: "Wie groß stand der Mond am Himmel der Dinosaurier?", tu: "Reise durch 4,5 Milliarden Jahre Erde und Mond." },
+    { modell: "teilchenschleuder", kurz: "Teilchenschleuder", skript: "magnetfeld", thema: "magnetfeld", frage: "Wie lenkt ein Magnet ein fliegendes Teilchen um?", tu: "Stell Tempo und Magnetfeld ein und triff mit dem Teilchen das Ziel." },
     { modell: "mondgeburt", kurz: "Geburt des Mondes", skript: "planetenentstehung", thema: "planetenentstehung", frage: "Wie ist der Mond entstanden?", tu: "Lass einen Planeten von der Größe des Mars auf die junge Erde prallen." },
+    { modell: "pendelwelt", kurz: "Pendel auf Erde und Mond", skript: "harmonische-schwingung", thema: "harmonische-schwingung", frage: "Schwingt ein Pendel auf dem Mond langsamer?", tu: "Ändere Faden, Kugel und Ort und bau ein Pendel, das genau zwei Sekunden braucht." },
     { modell: "sternenleben", kurz: "Ein Sternenleben", skript: "sternentwicklung", thema: "sternentwicklung", frage: "Wie endet ein Stern?", tu: "Wähle einen Stern und spiel sein ganzes Leben ab." },
     { modell: "sonnenpresse", kurz: "Sonnen-Presse", skript: "sternleichen", thema: "sternleichen", frage: "Was passiert, wenn man die Sonne zusammenpresst?", tu: "Drück die Sonne zusammen, bis nicht einmal Licht mehr entkommt." },
+    { modell: "polfilter", kurz: "Der dritte Polfilter", skript: "polarisation", thema: "polarisation", frage: "Kann ein zusätzlicher Filter das Licht heller machen?", tu: "Dreh zwei Filter, bis alles dunkel ist, und schieb dann einen dritten dazwischen." },
     { modell: "lochbahnen", kurz: "Bahnen am Schwarzen Loch", skript: "schwarze-loecher", thema: "schwarze-loecher", frage: "Wie nah kommst du an ein Schwarzes Loch und wieder weg?", tu: "Schick Licht und eine Raumsonde immer knapper am Loch vorbei." },
     { modell: "wellenohr", kurz: "Gravitationswellen hören", skript: "gravitationswellen", thema: "gravitationswellen", frage: "Wie klingen zwei Schwarze Löcher, die verschmelzen?", tu: "Spiel das Signal ab und hör dir den Zusammenstoß an." },
+    { modell: "ladungstisch", kurz: "Ladungen schieben", skript: "coulomb", thema: "coulomb", frage: "Wie stark ziehen sich zwei geladene Kugeln an?", tu: "Zieh die Kugeln umher und sieh zu, wie sich Kräfte und Feldlinien ändern." },
     { modell: "andromedaKurs", kurz: "Andromeda auf Kurs", skript: "galaxien-kollision", thema: "galaxien-kollision", frage: "Stößt die Andromeda-Galaxie mit uns zusammen?", tu: "Spiel die nächsten zehn Milliarden Jahre ab." },
+    { modell: "pendeltausch", kurz: "Zwei Pendel an einer Feder", skript: "gekoppelte-schwingungen", thema: "gekoppelte-schwingungen", frage: "Warum bleibt ein Pendel stehen, während das andere losschwingt?", tu: "Lass zwei Pendel los, die eine Feder verbindet, und verfolge die Energie." },
     { modell: "universumMischer", kurz: "Universum-Mischer", skript: "dunkle-energie", thema: "dunkle-energie", frage: "Was passiert mit einem Universum ohne Dunkle Energie?", tu: "Misch dir ein eigenes Universum und lass es ab dem Urknall laufen." },
     { modell: "himmelsFarben", kurz: "Himmelsfarben", skript: "himmelsfarbe", thema: "himmelsfarbe", frage: "Welche Farbe hat der Himmel auf dem Mars?", tu: "Lass die Sonne sinken und wechsle den Himmelskörper." },
+    { modell: "eisenmagnet", kurz: "Eisen magnetisch machen", skript: "magnetismus-materie", thema: "magnetismus-materie", frage: "Wie wird ein Stück Eisen zum Magneten?", tu: "Schick Strom durch die Spule und mach das Eisen danach heiß." },
     { modell: "einsteinSchalter", kurz: "Gold ohne Einstein", skript: "gold", thema: "gold", frage: "Warum ist Gold gelb und Silber nicht?", tu: "Schalte Einsteins Relativität für die Elektronen im Gold aus." },
+    { modell: "seilwelle", kurz: "Welle im Seil", skript: "wellen", thema: "wellen", frage: "Was passiert mit einer Welle am Ende des Seils?", tu: "Wackle am Seil und binde das andere Ende fest oder lass es lose." },
     { modell: "billard", kurz: "Billard", skript: "stoesse", thema: "stoesse", frage: "Wohin rollen zwei Kugeln nach dem Stoß?", tu: "Ziele, stoß zu und achte auf den Winkel zwischen den beiden Bahnen." },
+    { modell: "spannungsberg", kurz: "Berg aus Spannung", skript: "potential-spannung", thema: "potential-spannung", frage: "Wie sieht elektrische Spannung aus?", tu: "Verändere die beiden Ladungen und lass eine Probeladung den Berg hinabrollen." },
     { modell: "rakete", kurz: "Rakete", skript: "impuls-schwerpunkt", thema: "impuls-schwerpunkt", frage: "Wie wird eine Rakete schneller als ihr eigener Abgasstrahl?", tu: "Betanke die Rakete und zünde." }
   ],
 
@@ -162,17 +174,18 @@ var SITE = {
      Geschichte erzählen. Die Startseite zeigt sie unter „Zum Staunen und
      Ausprobieren“, auf den Seiten einer begonnenen Tour steht am Ende
      „Station 2 von 5, weiter mit …“ (js/mitmachen.js). themen = ids in
-     der Reihenfolge der Tour, nur Seiten ohne Reiter. */
+     der Reihenfolge der Tour, nur Seiten ohne Reiter. bild = id der Seite,
+     deren Titelzeichnung auf der Karte steht. */
   touren: [
-    { id: "urknall", name: "Vom Urknall bis zu dir", zeile: "Woher die Atome in deinem Körper kommen",
+    { id: "urknall", bild: "planetenentstehung", name: "Vom Urknall bis zu dir", zeile: "Woher die Atome in deinem Körper kommen",
       themen: ["fruehes-universum", "hintergrundstrahlung", "sternentwicklung", "sternenstaub", "planetenentstehung"] },
-    { id: "einstein", name: "Einstein hatte recht", zeile: "Von deinen Füßen bis zum Schwarzen Loch",
+    { id: "einstein", bild: "schwarze-loecher", name: "Einstein hatte recht", zeile: "Von deinen Füßen bis zum Schwarzen Loch",
       themen: ["kopf-fuesse", "gps", "gold", "schwarze-loecher", "gravitationswellen"] },
-    { id: "dunkel", name: "Das dunkle Universum", zeile: "Was man am Himmel nicht sieht",
+    { id: "dunkel", bild: "beobachtbares-universum", name: "Das dunkle Universum", zeile: "Was man am Himmel nicht sieht",
       themen: ["nachthimmel", "dunkle-materie", "dunkle-energie", "beobachtbares-universum", "ende-universum"] },
-    { id: "koerper", name: "Du bist ein Physiklabor", zeile: "Was dein Körper kann, ohne dass du es merkst",
+    { id: "koerper", bild: "ohr", name: "Du bist ein Physiklabor", zeile: "Was dein Körper kann, ohne dass du es merkst",
       themen: ["ohr", "koerper-sonne", "strahlung-alltag", "myonen", "spiegel"] },
-    { id: "quanten", name: "Reise durch die Quantenwelt", zeile: "Von der Katze im Kasten bis zum Rechner der Zukunft",
+    { id: "quanten", bild: "schroedingers-katze", name: "Reise durch die Quantenwelt", zeile: "Von der Katze im Kasten bis zum Rechner der Zukunft",
       themen: ["schroedingers-katze", "quantencomputer", "mrt", "kaelte-rekord", "masse-energie"] }
   ],
 

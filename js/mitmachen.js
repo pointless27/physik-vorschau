@@ -375,9 +375,23 @@
         var f = F[id], thema = alleThemen[id].thema;
         var schon = lies("geschaetzt");
         ziel.textContent = "";
-        var box = el("div", "schaetzfrage tagesfrage");
-        box.append(el("span", "titel", istTagesfrage ? "Frage des Tages" : "Noch eine Frage"));
-        var frage = el("p", "frage-text");
+        /* Zugeklappt ein auffälliger Balken mit der Frage, die Antworten
+           erscheinen erst beim Aufklappen (Wunsch des Betreibers 2026-12-29).
+           „Noch eine Frage“ kommt gleich offen. */
+        var box = el("details", "schaetzfrage tagesfrage");
+        box.open = !istTagesfrage;
+        var balken = el("summary", "tagesfrage-balken");
+        var zeichen = el("span", "tagesfrage-zeichen", "?");
+        zeichen.setAttribute("aria-hidden", "true");
+        var worte = el("span", "tagesfrage-worte");
+        var frage = el("span", "frage-text");
+        worte.append(el("span", "titel", istTagesfrage ? "Frage des Tages" : "Noch eine Frage"), frage);
+        /* Welche der beiden Aufschriften zu sehen ist, entscheidet das CSS */
+        var knopf = el("span", "tagesfrage-knopf");
+        var knopfAuf = el("span", "wenn-zu", "Mitraten");
+        knopf.append(knopfAuf, el("span", "wenn-offen", "Zuklappen"));
+        balken.append(zeichen, worte, knopf);
+        var inhalt = el("div", "tagesfrage-inhalt");
         /* eigener Text aus den Themenseiten; „28 000“ darf am Zeilenende nicht zerreißen */
         frage.innerHTML = f.f.replace(/(\d) (?=\d{3})/g, "$1&nbsp;");
         var wahl = el("div", "wahl");
@@ -386,6 +400,7 @@
         loesung.setAttribute("aria-live", "polite");
 
         function loeseAuf(gewaehlt) {
+          knopfAuf.textContent = "Auflösung ansehen";
           Array.prototype.forEach.call(wahl.children, function (k, i) {
             k.disabled = true;
             if (i === f.r) k.classList.add("richtig");
@@ -427,7 +442,8 @@
           });
           wahl.append(k);
         });
-        box.append(frage, wahl, loesung);
+        inhalt.append(wahl, loesung);
+        box.append(balken, inhalt);
         ziel.append(box);
         /* schon früher beantwortet (hier oder auf der Themenseite): aufgelöst zeigen */
         if (id in schon) loeseAuf(-1);
@@ -487,6 +503,7 @@
       tafel.scrollIntoView({ block: "nearest" });
     }
 
+    var bilder = [];
     SITE.touren.forEach(function (tour) {
       var themen = tourThemen(tour);
       if (!themen.length) return;
@@ -505,12 +522,21 @@
         fertig ? fertig + " von " + themen.length + " Stationen gelesen" : themen.length + " Stationen";
       var fuss = el("span", "tour-karte-fuss");
       fuss.append(tourPunkte(themen), el("span", null, stand));
-      karte.append(el("span", "tour-karte-name", tour.name), el("span", "tour-karte-zeile", tour.zeile), fuss,
+      var bild = el("span", "tour-karte-bild");
+      bild.setAttribute("aria-hidden", "true");
+      bilder.push([bild, tour.bild]);
+      karte.append(bild, el("span", "tour-karte-name", tour.name), el("span", "tour-karte-zeile", tour.zeile), fuss,
         el("span", "tour-karte-los", "Stationen ansehen"));
       karten.push(karte);
       reihe.append(karte);
     });
     ziel.append(kopf, reihe);
+    Seite.mitTitelbildern(function () {
+      bilder.forEach(function (b) {
+        var striche = (window.TITELBILDER || {})[b[1]];
+        if (striche) b[0].innerHTML = '<svg class="titelbild" viewBox="0 0 240 130" focusable="false">' + striche + '</svg>';
+      });
+    });
     window.addEventListener("resize", setzTafel);
   }
 

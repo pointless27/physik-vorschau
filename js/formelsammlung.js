@@ -2,8 +2,8 @@
    FORMELSAMMLUNG (themen/formelsammlung.html), Neufassung 2026-12-23
    =========================================================================
    Baut die Formelsammlung aus js/formelsammlung-daten.js (FORMELSAMMLUNG,
-   erzeugt von werkzeuge/formelsammlung.py aus den Merkkästen der
-   Themenseiten). Reihenfolge und Titel kommen aus js/daten.js; es
+   erzeugt von werkzeuge/formelsammlung.py aus den Kästen „Als Formel“
+   und den Merkkästen der Themenseiten; Doppelte sind dort schon weg). Reihenfolge und Titel kommen aus js/daten.js; es
    erscheinen nur Online-Themen.
 
    Aufbau der Seite:
@@ -259,7 +259,10 @@
           var karte = el("article", "fs-thema");
           karte.setAttribute("data-symbole", JSON.stringify(eintrag.symbole || {}));
           var kopf = el("h4", "fs-thema-titel");
-          var tab = eintrag.kaesten[0].tab;
+          /* Reiter mit der Herleitung: der des ersten Merkkastens (die
+             Grundformeln, k.grund, stehen immer in Verstehen) */
+          var mk = eintrag.kaesten.filter(function (k) { return !k.grund; })[0];
+          var tab = mk ? mk.tab : "";
           var a = el("a", null, t.titel);
           a.href = S.ROOT + t.datei + (tab && tab !== "verstehen" ? "#" + tab : "");
           a.title = "Zur Themenseite mit Herleitung";

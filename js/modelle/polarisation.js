@@ -1,7 +1,7 @@
 /* =========================================================================
    INTERAKTIVE GRAFIKEN DER SEITE themen/optik/polarisation.html
    =========================================================================
-   Modelle: wellenplatte.
+   Modelle: wellenplatte, polfilter.
    Einbinden im <head> der Seite, NACH js/interaktiv.js:
      <script src="../../js/interaktiv.js"></script>
      <script src="../../js/modelle/polarisation.js"></script>
@@ -138,4 +138,82 @@
   }
 
   I.modell("wellenplatte", wellenplatte);
+
+  /* =======================================================================
+     MODELL: POLFILTER  (optik/polarisation, Verstehen)
+     Ideale Filter, unpolarisiertes Licht I₀:
+       hinter Filter 1 (0°)  I₀/2, danach Malus  I' = I cos²(Δα).
+     Filter hinten bei α, auf Wunsch einer dazwischen bei β:
+       I = I₀/2 · cos²β · cos²(α − β).   Probe: α = 90°, β = 45° → I₀/8.
+     ======================================================================= */
+  function polfilter(fig) {
+    var z = { a: 0, b: 45, mitte: false };
+    var teil = geruest(fig);
+    var aufgabe = I.ziel(fig, "Dreh den hinteren Filter, bis alles dunkel ist. Hol dann wieder Licht zurück, ohne ihn anzufassen.");
+    var flaeche = zeichenflaeche(teil.buehne, null, "Licht läuft durch zwei oder drei drehbare Polfilter auf einen Schirm",
+      function (b) { return b < 560 ? 180 : 240; }, zeichne);
+    var wahl = auswahl(teil.bedienung, "Dazwischen", "Dritter Filter in der Mitte", ["nichts", "dritter Filter"], function (i) { z.mitte = i === 1; neu(); });
+    I.regler(teil.regler, { name: "Hinterer Filter", min: 0, max: 180, schritt: 5, wert: 0, anzeige: function (v) { return v + "°"; } }, function (v) { z.a = v; neu(); });
+    I.regler(teil.regler, { name: "Mittlerer Filter", min: 0, max: 180, schritt: 5, wert: 45, anzeige: function (v) { return v + "°"; } }, function (v) { z.b = v; neu(); });
+    var werte = werteLeiste(teil.bedienung, [["I1", "Nach dem ersten Filter"], ["I", "Auf dem Schirm"]]);
+
+    function c2(g) { return Math.pow(Math.cos(g * Math.PI / 180), 2); }
+    function hell() { return 0.5 * (z.mitte ? c2(z.b) * c2(z.a - z.b) : c2(z.a)); }
+    function neu() {
+      zeichne();
+      var h = hell();
+      if (z.a === 90 && z.mitte && h > 0.02) aufgabe.geschafft("Ein Filter mehr, und es wird heller: " + zahl(h * 100, 1) + " Prozent kommen an. Der mittlere Filter dreht die Schwingungsrichtung, und so passt wieder ein Teil durch den letzten. " +
+        (h > 0.124 ? "Mehr geht mit drei Filtern nicht." : "Bei welchem Winkel wird es am hellsten?"));
+      else if (h < 0.0005) aufgabe.hinweis(z.mitte ? "Dunkel. Dreh jetzt den mittleren Filter." : "Dunkel. Und nun Licht zurückholen, ohne den hinteren Filter zu drehen.");
+      else aufgabe.hinweis("");
+    }
+
+    function zeichne() {
+      var f = flaeche, B = f.b, H = f.h, g = f.svg, i;
+      if (!B || !werte) return;
+      markiere(wahl, z.mitte ? 1 : 0);
+      f.leeren();
+      var y = H / 2 - 4, r = B < 560 ? B * 0.085 : 62, xs = [B * 0.2, B * 0.46, B * 0.72], xE = B - 24;
+      var stufen = [[0, xs[0], 1, null], [xs[0], z.mitte ? xs[1] : xs[2], 0.5, 0]];
+      if (z.mitte) stufen.push([xs[1], xs[2], 0.5 * c2(z.b), z.b]);
+      stufen.push([xs[2], xE, hell(), z.a]);
+      stufen.forEach(function (t) {
+        s("rect", { "class": "strahlband", x: t[0], y: y - 11, width: t[1] - t[0], height: 22, "fill-opacity": (0.95 * Math.sqrt(t[2])).toFixed(3) }, g);
+      });
+      /* Schwingungsrichtung: Doppelstriche im Strahl, Länge ~ Amplitude */
+      stufen.forEach(function (t, k) {
+        var frei0 = k ? t[0] + r : 0, frei1 = t[1] - (t[1] === xE ? 0 : r), x = (frei0 + frei1) / 2, L = Math.min(r * 0.6, (frei1 - frei0) / 2 - 2), a;
+        if (t[2] < 0.001) return;
+        if (t[3] === null) for (a = 0; a < 180; a += 45) strich(x, a, L);
+        else strich(x, t[3], L * Math.sqrt(t[2] * 2));
+      });
+      function strich(x, a, L) {
+        var w = a * Math.PI / 180, dx = L * Math.sin(w), dy = -L * Math.cos(w);
+        s("line", { "class": "kurve", x1: x - dx, y1: y - dy, x2: x + dx, y2: y + dy }, g);
+      }
+      filter(xs[0], 0, "0°"); if (z.mitte) filter(xs[1], z.b, z.b + "°"); filter(xs[2], z.a, z.a + "°");
+      function filter(x, a, name) {
+        s("circle", { "class": "flaeche", cx: x, cy: y, r: r }, g);
+        var gr = s("g", { transform: "rotate(" + a + " " + x + " " + y + ")" }, g), n = 4;
+        for (i = -n; i <= n; i++) { var o = i * r / (n + 1), q = Math.sqrt(r * r - o * o); s("line", { "class": "kurve blau duenn", x1: x + o, y1: y - q, x2: x + o, y2: y + q }, gr); }
+        s("circle", { "class": "kurve blau", cx: x, cy: y, r: r }, g);
+        s("path", { "class": "punkt blau", d: "M" + (x - 6) + " " + (y - r - 11) + "h12l-6 9z" }, gr);
+        txt(g, x, y + r + 32, name, "klein", "middle");
+      }
+      s("rect", { "class": "kurve", x: xE, y: y - r, width: 14, height: 2 * r }, g);
+      s("rect", { "class": "strahlband", x: xE + 1, y: y - r + 1, width: 12, height: 2 * r - 2, "fill-opacity": Math.sqrt(2 * hell()).toFixed(3) }, g);
+      txt(g, B - 2, y + r + 32, "Schirm", "klein", "end");
+      txt(g, 2, y + r + 32, "Lampe", "klein");
+      werte.I1.textContent = "50 % des Lichts";
+      werte.I.textContent = zahl(hell() * 100, 1) + " %";
+      var satz = hell() < 0.0005 ? "Die Filter sind gekreuzt. Hinten kommt nichts mehr an."
+        : z.mitte && Math.abs(c2(z.a)) < 0.001 ? "Zwischen zwei gekreuzten Filtern sitzt ein dritter, und trotzdem ist es hell."
+        : "Die Striche zeigen, in welche Richtung das Licht schwingt. Nach jedem Filter gilt nur noch dessen Richtung.";
+      if (teil.status.textContent !== satz) teil.status.textContent = satz;
+    }
+
+    zeichne();
+  }
+
+  I.modell("polfilter", polfilter);
 })(window.Interaktiv);

@@ -18,7 +18,24 @@
       leinwand = I.leinwand, farbe = I.farbe, rgba = I.rgba, mische = I.mische,
       zufall = I.zufall, wenigBewegung = I.wenigBewegung;
 
-  
+  /* =======================================================================
+     MODELL: NEUTRONENFANG – s- und r-Prozess auf der Nuklidkarte  (sternenstaub)
+     Kernmassen nach der Weizsäcker-Formel (ohne Schalen):
+       B = aV A − aS A^(2/3) − aC Z(Z−1)/A^(1/3) − aA (N−Z)²/A ± δ
+     Stabile Kerne: Tabelle ECHT mit den wirklichen stabilen Isotopen.
+     s-Prozess: Einfang (N+1); ist der Kern instabil, Betazerfall entlang
+       der Isobare bis zum stabilen Kern. Wartezeit je Einfang rund 130 a
+       (n = 10⁷ cm⁻³, σ = 100 mb, 30 keV), bei magischem N (50, 82, 126)
+       15-mal länger (kleiner Querschnitt) → Gipfel bei A ≈ 88, 138, 208.
+     r-Prozess: Weg dort, wo S₂ₙ/2 ≈ 2,5 MeV, an den magischen Zahlen
+       senkrecht (Wartepunkte N = 50: Z 27–31, N = 82: Z 43–48,
+       N = 126: Z 64–71). Betazerfallszeit je Stufe 12 ms, an Wartepunkten
+       120 ms. Nach dem Ende des Neutronenregens (Zeitpunkt je Kern
+       zufällig 0,2 … 2,8 s) Zerfall entlang der Isobare zur Stabilität
+       → Gipfel bei A ≈ 80, 130, 195.
+     Geprüft 2026-12-30 (nachgerechnet in Python): alle Zeitskalen sind Größenordnungen; Wartepunkt-Bereiche
+     und der Verlauf des r-Wegs sind schematisch.
+     ======================================================================= */
   var AV = 15.75, AS = 17.8, AC = 0.711, AA = 23.7, AP = 11.18;
   var Z_MIN = 26, Z_MAX = 94, N_MIN = 26, N_MAX = 182;
   var MAGISCH = [50, 82, 126];

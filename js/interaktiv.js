@@ -179,6 +179,82 @@
     v.regler.dispatchEvent(new Event("input", { bubbles: true }));
   }, true);
 
+  /* Aussehen des Schiebereglers (seit 2026-12-29): dünne Linie mit Knopf.
+     Zieht man am Knopf, schwingt die Linie um ihn herum als kleines
+     Wellenpaket (wie die Trennlinie der Startseite) und kommt gleich wieder
+     zur Ruhe. Der echte <input type="range"> liegt unsichtbar darüber, damit
+     Maus, Finger, Tastatur und Vorlese-Programme wie gewohnt gehen; hier wird
+     nur gezeichnet. Setzt ein Modell den Wert selbst (Abspielen), rückt der
+     Knopf ohne Welle mit. */
+  var WELLE_HOCH = 7.5;                                // größte Auslenkung in Pixeln
+  function reglerBild(input) {
+    var svg = s("svg", { "class": "ia-regler-bild", "aria-hidden": "true", focusable: "false" });
+    var rest = s("path", { "class": "rest" }, svg), voll = s("path", { "class": "voll" }, svg);
+    var knopf = s("circle", { "class": "griff", r: 8 }, svg);
+    var breite = 0, hoehe = 0, ort = 0, schwung = 0, zeit = 0, richtung = 1, laeuft = false, letzte = 0;
+    var wert = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+
+    function anteil() {
+      var a = +input.min, b = +input.max;
+      return b > a ? Math.min(1, Math.max(0, (wert.get.call(input) - a) / (b - a))) : 0;
+    }
+    function linie(von, bis, x0, m) {
+      if (schwung < 0.01) return "M" + von.toFixed(1) + " " + m + "H" + bis.toFixed(1);
+      var d = "", x, u, rand;
+      for (x = von; ; x = Math.min(x + 1.5, bis)) {
+        u = x - x0;
+        rand = Math.max(0, Math.min(1, (x - 2) / 14, (breite - 2 - x) / 14));   // an den Enden fest
+        d += (d ? "L" : "M") + x.toFixed(1) + " " +
+          (m - WELLE_HOCH * schwung * rand * Math.exp(-u * u / 900) * Math.cos(u / 3.6 - zeit * 9 * richtung)).toFixed(1);
+        if (x >= bis) return d;
+      }
+    }
+    function zeichne() {
+      if (!breite) return;
+      var x = 8 + ort * (breite - 16), m = hoehe / 2;       // 8 = halbe Knopfbreite, wie beim echten Regler
+      voll.setAttribute("d", linie(2, x, x, m));
+      rest.setAttribute("d", linie(x, breite - 2, x, m));
+      knopf.setAttribute("cx", x.toFixed(1));
+      knopf.setAttribute("cy", m);
+    }
+    function schritt(jetzt) {
+      var dt = Math.min(0.04, Math.max(0.001, (jetzt - letzte) / 1000)), ziel = anteil(), vorher = ort;
+      letzte = jetzt;
+      ort += (ziel - ort) * (1 - Math.exp(-28 * dt));
+      var tempo = (ort - vorher) / dt, soll = Math.min(1, Math.abs(tempo) / 1.1);
+      if (Math.abs(tempo) > 0.02) richtung = tempo > 0 ? 1 : -1;
+      schwung += (soll - schwung) * (1 - Math.exp(-(soll > schwung ? 16 : 3) * dt));
+      zeit += dt;
+      laeuft = Math.abs(ziel - ort) > 0.0005 || schwung > 0.01;
+      if (laeuft) requestAnimationFrame(schritt);
+      else { ort = ziel; schwung = 0; }
+      zeichne();
+    }
+    function springe() { if (!laeuft) { ort = anteil(); zeichne(); } }
+
+    input.addEventListener("input", function () {
+      if (wenigBewegung) { springe(); return; }
+      if (laeuft) return;
+      laeuft = true;
+      letzte = performance.now();
+      requestAnimationFrame(schritt);
+    });
+    /* Wert oder Grenzen vom Modell gesetzt: Knopf sofort nachziehen */
+    Object.defineProperty(input, "value", {
+      configurable: true,
+      get: function () { return wert.get.call(input); },
+      set: function (w) { wert.set.call(input, w); springe(); }
+    });
+    new MutationObserver(springe).observe(input, { attributes: true, attributeFilter: ["min", "max"] });
+    new ResizeObserver(function () {
+      breite = input.offsetWidth;
+      hoehe = input.offsetHeight;
+      springe();
+      if (laeuft) zeichne();
+    }).observe(input);
+    return svg;
+  }
+
   /* Schieberegler mit Beschriftung und Wertanzeige */
   function regler(eltern, def, beiAenderung) {
     var feld = h("label", "ia-regler");
@@ -192,7 +268,7 @@
     /* Name für Vorlese-Programme: Das <label> gilt dem ersten Bedienelement
        darin, und das ist hier die Wertanzeige <output>, nicht der Regler */
     input.setAttribute("aria-label", def.name);
-    feld.append(kopf, input);
+    feld.append(kopf, input, reglerBild(input));
     eltern.append(feld);
     function anzeigen() {
       ausgabe.textContent = def.anzeige(+input.value);
@@ -402,6 +478,32 @@
     return teile;
   }
 
+  /* Bildschleife ohne festes Ende: schritt(dt) bekommt die Sekunden seit dem
+     letzten Bild und gibt false zurück, wenn Schluss ist. Hält von selbst an,
+     wenn der Reiter zugeklappt wird. Meldung über wechsel(laeuft). */
+  function schleife(fig, schritt, wechsel) {
+    var letzte = null, l = { laeuft: false };
+    function takt(jetzt) {
+      if (!l.laeuft) return;
+      var dt = letzte === null ? 0.016 : Math.min((jetzt - letzte) / 1000, 0.05);
+      letzte = jetzt;
+      if (!fig.offsetParent || schritt(dt) === false) { l.stopp(); return; }
+      requestAnimationFrame(takt);
+    }
+    l.start = function () {
+      if (l.laeuft) return;
+      l.laeuft = true; letzte = null;
+      if (wechsel) wechsel(true);
+      requestAnimationFrame(takt);
+    };
+    l.stopp = function () {
+      if (!l.laeuft) return;
+      l.laeuft = false;
+      if (wechsel) wechsel(false);
+    };
+    return l;
+  }
+
   /* -----------------------------------------------------------------------
      Aufgabe mit Erfolgsmeldung (seit 2026-12-24): ein Kasten über dem Bild
      mit einem Ziel, das das Modell selbst als gelöst erkennt.
@@ -609,6 +711,7 @@
     knopf: knopf,
     werteLeiste: werteLeiste,
     abspieler: abspieler,
+    schleife: schleife,
     zeitDiagramm: zeitDiagramm,
     saeulen: saeulen,
     bahnMitTeilung: bahnMitTeilung,

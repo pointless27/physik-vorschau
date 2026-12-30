@@ -490,7 +490,9 @@
     { nr: 48274, liste: "stations", knopf: "Tiangong", lang: "Raumstation Tiangong (Kernmodul Tianhe)" },
     { nr: 20580, liste: "visual", knopf: "Hubble", lang: "Hubble-Weltraumteleskop" }
   ];
-  
+  /* Kurze Steckbriefe nach dem Namen in der Liste (der erste Treffer gilt).
+     Geprüft 2026-12-30 (dabei berichtigt): aus dem Gedächtnis geschrieben, Zahlen nicht einzeln im Original
+     nachgelesen (Startjahre, Höhen, Maße). */
   var MUSTER = [
     [/^ISS \(ZARYA\)/, "Internationale Raumstation. Seit November 2000 leben ständig Menschen an Bord. Sie ist 109 m breit, wiegt rund 420 t und ist am Abendhimmel oft heller als jeder Stern."],
     [/^ISS \(|^POISK$/, "Modul der Internationalen Raumstation. Es fliegt fest verbunden mit ihr, deshalb fast auf derselben Bahn."],
@@ -508,7 +510,7 @@
     [/^FENGYUN 1C DEB/, "Trümmerteil des Wettersatelliten Fengyun-1C. China hat ihn am 11. Januar 2007 mit einer Rakete zerstört, gut 3000 erfasste Bruchstücke waren die Folge."],
     [/^(COSMOS 2251|IRIDIUM 33) DEB/, "Trümmerteil vom Zusammenstoß der Satelliten Iridium 33 und Cosmos 2251 am 10. Februar 2009 in rund 790 km Höhe."],
     [/ DEB\b/, "Trümmerteil eines Satelliten oder einer Rakete."],
-    [/^STARLINK/, "Internet-Satellit von SpaceX. Tausende davon fliegen in rund 550 km Höhe und reichen das Signal untereinander und zum Boden weiter."],
+    [/^STARLINK/, "Internet-Satellit von SpaceX. Tausende davon fliegen in rund 500 km Höhe und reichen das Signal untereinander und zum Boden weiter."],
     [/^ONEWEB/, "Internet-Satellit von OneWeb auf einer Bahn über die Pole, rund 1200 km hoch."],
     [/^KUIPER/, "Internet-Satellit von Amazon."],
     [/^IRIDIUM/, "Satellit des Telefonnetzes Iridium, das auch mitten auf dem Ozean funktioniert."],

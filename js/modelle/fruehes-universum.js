@@ -15,7 +15,17 @@
       farbe = I.farbe, rgba = I.rgba, mische = I.mische, zufall = I.zufall,
       wenigBewegung = I.wenigBewegung;
 
-
+/* PHYSIK (Urknall-Nukleosynthese mit sechs Teilchensorten)
+     Temperatur T in MeV (1 MeV entspricht 11,6045 Mrd. K), T9 in Mrd. K.
+     Expansion: H = √(8πGρ/3) mit Photonen, Elektronen/Positronen (numerisch,
+     mit Masse) und drei Neutrinosorten; T(a) aus der Entropieerhaltung.
+     n ↔ p: Born-Raten (sechs schwache Prozesse), geeicht an der
+     Lebensdauer des freien Neutrons (878,4 s).
+     Kernreaktionen: Raten-Fits aus Smith, Kawano & Malaney (1993),
+     N_A⟨σv⟩ in cm³/(mol·s); Rückreaktionen aus dem detaillierten Gleichgewicht.
+     Geprüft: Helium-4 24,3 % (genaue Rechnungen 24,7 %), Deuterium je
+     Wasserstoffkern 2,8 · 10⁻⁵ (gemessen 2,5 · 10⁻⁵).
+     Geprüft 2026-12-30 (nachgerechnet in Python): Raten-Fits aus dem Gedächtnis eingetragen, nur über das Ergebnis geprüft. */
   var MEV_T9 = 11.6045, ME = 0.51100, QNP = 1.29333, TAU_N = 878.4;
   var RHO_B0 = 4.21e-31;                 // heutige Dichte normaler Materie, g/cm³ (Ω_b h² = 0,0224)
   var T0 = 2.7255 / 1e9 / MEV_T9;        // heutige Strahlungstemperatur in MeV

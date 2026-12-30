@@ -44,7 +44,7 @@ var MYTHEN = [
     text: "Bananen enthalten viel Kalium, und ein winziger Teil davon ist das radioaktive Kalium-40. In einer Banane zerfallen etwa 15 Atomkerne pro Sekunde. Das ist harmlos: In deinem eigenen Körper sind es jede Sekunde rund 8000." },
   { id: "loch-staubsauger", satz: "Ein Schwarzes Loch saugt wie ein Staubsauger alles in seiner Umgebung ein.", stimmt: false, gruppen: ["weltraum", "kino"], thema: "schwarze-loecher",
     text: "Aus der Ferne zieht ein Schwarzes Loch genauso an wie ein Stern mit derselben Masse. Wäre die Sonne plötzlich ein Schwarzes Loch gleicher Masse, würde die Erde auf ihrer Bahn weiterkreisen. Gefährlich wird es erst ganz in der Nähe." },
-  
+  /* Geprüft 2026-12-30 (dabei berichtigt): Woher die Glätte genau kommt, ist noch Forschungsthema (bewegliche Oberflächenschicht, Reibungswärme); sicher ist nur, dass der Druck nicht reicht. */
   { id: "eis-druck", satz: "Schlittschuhe gleiten, weil der Druck der Kufe das Eis darunter schmilzt.", stimmt: false, gruppen: ["alltag"], thema: "eis-glatt",
     text: "Der Druck senkt den Schmelzpunkt nur um Bruchteile eines Grads, das reicht bei Frost nicht. Außerdem rutschst du auch in flachen Schuhen aus. Eis ist glatt, weil seine oberste Schicht schon weit unter null Grad nicht richtig fest ist." },
   { id: "fluegel-weg", satz: "Ein Flugzeug fliegt, weil die Luft über dem Flügel den längeren Weg hat und deshalb schneller strömen muss.", stimmt: false, gruppen: ["technik"], thema: "fliegen",

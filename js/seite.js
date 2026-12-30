@@ -969,6 +969,12 @@ function starteFormeln() {
 
   function baueFuss() {
     var footer = el("footer", "seitenfuss");
+    /* Logo wie im Kopf; eigene ids, damit keine doppelt vorkommt */
+    var marke = el("a", "marke"), symbol = el("span", "marke-symbol");
+    marke.href = ROOT + "index.html";
+    symbol.innerHTML = LOGO_SVG.replace(/(id="|#)marke-(clip|psi)/g, "$1fuss-marke-$2");
+    marke.append(symbol, el("span", null, "Astrophysikus"));
+    footer.append(marke);
     footer.append(el("p", null,
       "Eine Physik-Seite, die mit jedem Thema wächst. " +
       "Anschaulich für Neugierige, mit voller Mathematik für alle, die tiefer wollen."));
@@ -1277,7 +1283,7 @@ function starteFormeln() {
 
     function ueberschriftText(h) {
       var kopie = h.cloneNode(true);
-      kopie.querySelectorAll(".schwierigkeit, .abschnitt-link").forEach(function (b) { b.remove(); });
+      kopie.querySelectorAll(".schwierigkeit").forEach(function (b) { b.remove(); });
       return kopie.textContent.trim();
     }
 
@@ -1814,7 +1820,7 @@ function starteFormeln() {
           helles Schema (CSS @media print am Ende von themenseite.css)
        4. „TeX“-Knopf an abgesetzten Formeln: kopiert den LaTeX-Quelltext
           (KaTeX legt ihn als <annotation> in die MathML-Ausgabe)
-       5. „#“ neben Überschriften: kopiert den Link auf den Abschnitt
+       5. ids für Überschriften, damit Links auf Abschnitte funktionieren
      CSS: Abschnitt „Lernhilfen“ in themenseite.css
      --------------------------------------------------------------------- */
   var meldungEl = null, meldungUhr = null;
@@ -2212,7 +2218,7 @@ function starteFormeln() {
       var h = a.querySelector("h3");
       if (!h) return "Aufgabe " + nr;
       var kopie = h.cloneNode(true);
-      kopie.querySelectorAll(".schwierigkeit, .abschnitt-link").forEach(function (b) { b.remove(); });
+      kopie.querySelectorAll(".schwierigkeit").forEach(function (b) { b.remove(); });
       return kopie.textContent.replace(/\s+/g, " ").trim();
     }
     var aufgaben = Array.prototype.slice.call(artikel.querySelectorAll(".aufgabe"));
@@ -2323,22 +2329,12 @@ function starteFormeln() {
     document.addEventListener("tabgewechselt", zeigMeta);
     window.addEventListener("load", zeigMeta);   /* nach KaTeX genauer */
 
-    /* --- 5. Link auf Abschnitt ---------------------------------------- */
+    /* --- 5. ids der Abschnitte ---------------------------------------- */
     teile.forEach(function (s) {
       Array.prototype.forEach.call(s.querySelectorAll("h2, h3"), function (h, i) {
         if (h.closest("figure, details, .reiter-weiter")) return;
         /* gleiche ids wie die Seitenleiste (fuelle) sie vergibt */
         if (!h.id) h.id = (s.id || "abschnitt") + "-" + (i + 1);
-        var a = el("a", "abschnitt-link", "#");
-        a.href = "#" + h.id;
-        a.setAttribute("aria-label", "Link auf diesen Abschnitt kopieren");
-        a.title = "Link auf diesen Abschnitt kopieren";
-        a.addEventListener("click", function (ev) {
-          ev.preventDefault();
-          if (history.replaceState) history.replaceState(null, "", "#" + h.id);
-          kopiere(location.href.split("#")[0] + "#" + h.id, "Link auf den Abschnitt kopiert");
-        });
-        h.append(a);
       });
     });
 
@@ -2425,7 +2421,8 @@ function starteFormeln() {
         Erklärsatz darunter (Klasse .gestapelt), die Formel bekommt die
         ganze Breite.
      b) Jede abgesetzte Formel, die dann immer noch zu breit ist, wird bis
-        auf 80 % verkleinert; erst danach bleibt der Scrollbalken, und der
+        auf 70 % verkleinert (bis 2026-12-29 80 %, auf Handys mit 360 px
+        waren damit rund 800 Formeln zu breit); erst danach bleibt der Scrollbalken, und der
         abgeschnittene Rand läuft weich aus.
      c) Kurze Formeln im Fließtext brechen nicht um (siehe unten).
      Gemessen wird neu, sobald sich eine Breite ändert (Fenster, Reiter
@@ -2435,11 +2432,12 @@ function starteFormeln() {
 
   /* Ragt eine Formel trotzdem über den Rand, läuft sie dort weich aus. Sonst
      endet sie mitten in einer Zahl und liest sich wie eine falsche Formel.
-     Am Ende der Formel verschwindet der Verlauf (CSS in formeln.css). */
+     Am Ende der Formel verschwindet der Verlauf (CSS in formeln.css).
+     Bis 3 px zählen nicht: Safari rundet so, zu sehen ist davon nichts. */
   function zeigeFormelRand(d) {
     var rest = d.scrollWidth - d.clientWidth;
-    d.classList.toggle("rand-rechts", rest > 1 && d.scrollLeft < rest - 1);
-    d.classList.toggle("rand-links", rest > 1 && d.scrollLeft > 1);
+    d.classList.toggle("rand-rechts", rest > 3 && d.scrollLeft < rest - 1);
+    d.classList.toggle("rand-links", rest > 3 && d.scrollLeft > 1);
   }
 
   function passeFormelnEin(bereich) {
@@ -2462,7 +2460,13 @@ function starteFormeln() {
       if (!k || !d.clientWidth) return;
       k.style.fontSize = "";
       var faktor = d.clientWidth / d.scrollWidth;
-      if (faktor < 1) k.style.fontSize = (1.21 * Math.max(0.8, faktor - 0.01)) + "em";
+      /* Safari rundet Schriftgrößen anders, dort fehlten nach dem ersten
+         Verkleinern noch ein paar Pixel: nachmessen, höchstens sechsmal */
+      for (var i = 0; i < 6 && faktor < 1; i++) {
+        k.style.fontSize = (1.21 * Math.max(0.7, faktor - 0.01)) + "em";
+        if (faktor <= 0.7 || d.scrollWidth <= d.clientWidth) break;
+        faktor = (faktor - 0.01) * d.clientWidth / d.scrollWidth;
+      }
       zeigeFormelRand(d);
     });
     /* c) Formeln im Fließtext: kurze bleiben am Stück (.am-stueck, „$Q = [a,b]$“
@@ -2481,6 +2485,23 @@ function starteFormeln() {
     }).forEach(function (m) {
       if (m.w > 0 && m.zeile > 0 && m.w > 0.4 * m.zeile) m.k.classList.remove("am-stueck");
     });
+    /* d) Ein langer Bruch oder eine lange Wurzel im Fließtext kann nicht
+          umbrechen. Ist so ein Stück breiter als die ganze Zeile, wird die
+          Formel kleiner gesetzt, höchstens auf 70 % (seit 2026-12-29). */
+    imText.forEach(function (k) { k.style.fontSize = ""; });
+    imText.map(function (k) {
+      if (k.classList.contains("am-stueck")) return null;
+      var b = k.parentElement;
+      while (b && b !== bereich && b.clientWidth === 0) b = b.parentElement;
+      if (!b || !b.clientWidth) return null;
+      var stil = getComputedStyle(b), breitestes = 0;
+      Array.prototype.forEach.call(k.querySelectorAll(".katex-html > .base"), function (t) {
+        breitestes = Math.max(breitestes, t.getBoundingClientRect().width);
+      });
+      return { k: k, faktor: (b.clientWidth - parseFloat(stil.paddingLeft) - parseFloat(stil.paddingRight)) / breitestes };
+    }).forEach(function (m) {
+      if (m && m.faktor < 1) m.k.style.fontSize = (1.21 * Math.max(0.7, m.faktor - 0.01)) + "em";
+    });
   }
 
   function baueFormelEinpassen() {
@@ -2492,6 +2513,14 @@ function starteFormeln() {
     }, { capture: true, passive: true });
     var bereiche = document.querySelectorAll("article.thema section.tab, article.thema .erklaerung");
     var breiten = new Map();
+    /* Lädt der Browser beim Messen noch Formelschriften, sind die Formeln
+       danach breiter oder schmaler: dann noch einmal einpassen. (Das Ereignis
+       „loadingdone“ wäre einfacher, kommt in Safari aber nicht immer.) */
+    function passeEin(bereich) {
+      passeFormelnEin(bereich);
+      if (document.fonts && document.fonts.status === "loading")
+        document.fonts.ready.then(function () { passeFormelnEin(bereich); });
+    }
     var beobachter = new ResizeObserver(function (eintraege) {
       eintraege.forEach(function (e) {
         var b = Math.round(e.contentRect.width);
@@ -2500,13 +2529,13 @@ function starteFormeln() {
         if (b === 0) { breiten.delete(e.target); return; }
         if (breiten.get(e.target) === b) return;   /* Höhe egal */
         breiten.set(e.target, b);
-        passeFormelnEin(e.target);
+        passeEin(e.target);
       });
     });
     Array.prototype.forEach.call(bereiche, function (b) { beobachter.observe(b); });
     /* Zugeklappte Kästen (Lösungen, Rechenkästen) erst beim Aufklappen messen */
     document.addEventListener("toggle", function (ev) {
-      if (ev.target.open) passeFormelnEin(ev.target);
+      if (ev.target.open) passeEin(ev.target);
     }, true);
   }
 

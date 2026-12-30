@@ -55,7 +55,16 @@
       d: [7.22193, -0.014687, -0.000002], l1: [0.532073, -0.0000041, -0.0000129], l2: [-0.013995, -0.0000041, -0.0000128],
       mu: [315.18860, 15.004697], tf1: 0.0046341, tf2: 0.0046110, nasa: null }
   ];
-  
+  /* ---------------------------------------------------------------------
+     Orte je Finsternis: Breite, Länge (Osten positiv), utc = Stunden vor der
+     Weltzeit an diesem Tag (fest eingetragen, weil die Zeitzonen-Daten der
+     Browser für ferne Jahre nicht überall gleich sind), kul = gezeichnete
+     Kulisse (js/universum/finsternis-kulissen.js). Der erste Ort ist der, an
+     dem die Seite einsteigt.
+     Geprüft 2026-12-30 (dabei berichtigt): Sommerzeit in Ägypten 2027 (seit 2023 wieder eingeführt, also
+     UTC+3); Marokko UTC+0 (seit Herbst 2026 ohne dauernde Sommerzeit, laut Zeitzonen-Datenbank 2026f); 2045, 2079 und 2081
+     nach der heutigen Zeitrechnung (mit Sommerzeit).
+     --------------------------------------------------------------------- */
   var FFM = { id: "frankfurt", name: "Frankfurt", land: "Deutschland", lat: 50.11, lon: 8.68, utc: 2, kul: { art: "stadt", motiv: "frankfurt" } };
   var NYC = { id: "newyork", name: "New York", land: "USA", lat: 40.70, lon: -74.00, utc: -4, kul: { art: "stadt", motiv: "newyork" } };
   var MADRID = { id: "madrid", name: "Madrid", land: "Spanien", lat: 40.42, lon: -3.70, utc: 2, kul: { art: "stadt", motiv: "madrid" } };
@@ -98,7 +107,7 @@
       { id: "cadiz", name: "Cádiz", land: "Spanien", lat: 36.527, lon: -6.288, utc: 2, kul: { art: "kueste", motiv: "kathedrale", palmen: true, flach: true } },
       { id: "gibraltar", name: "Gibraltar", land: "", lat: 36.14, lon: -5.35, utc: 2, kul: { art: "kueste", motiv: "felsen", palmen: true } },
       { id: "malaga", name: "Málaga", land: "Spanien", lat: 36.721, lon: -4.421, utc: 2, kul: { art: "kueste", hochhaeuser: 3, palmen: true, berge: 4, duerr: true } },
-      { id: "tanger", name: "Tanger", land: "Marokko", lat: 35.78, lon: -5.81, utc: 1, kul: { art: "kueste", motiv: "minarett", palmen: true, flach: true, duerr: true } },
+      { id: "tanger", name: "Tanger", land: "Marokko", lat: 35.78, lon: -5.81, utc: 0, kul: { art: "kueste", motiv: "minarett", palmen: true, flach: true, duerr: true } },
       { id: "bengasi", name: "Bengasi", land: "Libyen", lat: 32.12, lon: 20.07, utc: 2, kul: { art: "kueste", motiv: "minarett", palmen: true, flach: true, duerr: true } },
       { id: "dschidda", name: "Dschidda", land: "Saudi-Arabien", lat: 21.49, lon: 39.19, utc: 3, kul: { art: "stadt", stil: "orient", wasser: true, fontaene: true, palmen: true, hoch: 7 } },
       MADRID, FFM

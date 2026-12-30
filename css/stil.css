@@ -95,6 +95,15 @@
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 400 700; font-display: swap;
   src: url("../extern/schriften/inter-hochzahlen.woff2") format("woff2");
   unicode-range: U+2070-2071, U+2074-208E; }
+/* ▶ ◀ ↔ ☀ (2026-12-30): Fehlen sie in der Schrift, setzt das iPhone dafür
+   bunte Emojis ein, „▶ Abspielen“ bekäme ein blaues Kästchen. Zeichen aus
+   Inter (SemiBold), Befehl in _doku/stand.md, Schritt 413. */
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("../extern/schriften/inter-zeichen.woff2") format("woff2");
+  unicode-range: U+2194, U+25B6, U+25C0, U+2600; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("../extern/schriften/inter-zeichen.woff2") format("woff2");
+  unicode-range: U+2194, U+25B6, U+25C0, U+2600; }
 
 /* -------------------------------------------------------------------------
    1. DESIGN-VARIABLEN
@@ -540,6 +549,8 @@
 
 /* Dunkles Schema (data-theme setzt js/seite.js, siehe Dateikopf) */
 :root[data-theme="dark"] {
+  color-scheme: dark;            /* Bildlaufleiste und Auswahllisten des Browsers auch dunkel (2026-12-29) */
+  scrollbar-color: var(--rand-stark) var(--hintergrund);
   --hintergrund:  #0c1017;
   --flaeche:      #141a24;
   --flaeche-2:    #1c2430;
@@ -782,23 +793,96 @@ img, svg { max-width: 100%; height: auto; }
   background: var(--akzent);
 }
 
-/* Hervorgehobenes Wort in Überschriften: gleiche Schrift wie der Rest
-   (nicht kursiv), darunter eine gerade lila Linie (Wunsch 2026-11-14,
-   vorher kursiv mit geschwungenem SVG-Strich). Die Linie ist ein
-   Hintergrund statt text-decoration, weil der Blur-Text-Effekt die Wörter
-   in inline-blocks packt, die keine Unterstreichung erben. */
-.betont {
-  background: linear-gradient(var(--akzent-lila), var(--akzent-lila))
-    no-repeat left 0 bottom 0.14em / 100% max(2px, 0.07em);
+/* Hervorgehobenes Wort in Überschriften: gleiche Schrift, in Lila
+   (seit 2026-12-29, vorher lila unterstrichen). */
+.betont { color: var(--akzent-lila); }
+
+/* Abschnitts-Überschriften mit Linie (2026-12-29, Wahl des Betreibers):
+   links ein kurzes Stück mit Punkt, rechts ein Punkt und die Linie bis zum
+   Rand. Gilt für die Abschnitte der Startseite und der Themenseiten.
+   Mehrzeilige Überschriften bleiben bündig, die rechte Linie steht hinter
+   dem letzten Wort. Astrophysik: rechts Sonne und Planeten.
+   Am Handy (Ende dieses Teils): nur ein senkrechter Strich links. */
+:is(.bereiche-gruppe, .aufbau-abschnitt, .erklaerung, .tab) > h2 {
+  position: relative;
+  padding-left: calc(2.6rem + 0.55em);
+  overflow-x: clip;   /* schneidet die rechte Linie am Rand der Spalte ab */
+}
+:is(.bereiche-gruppe, .aufbau-abschnitt, .erklaerung, .tab) > h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(0.6em - 5px);
+  width: 2.6rem;
+  height: 10px;
+  background:
+    radial-gradient(circle at calc(100% - 5px) 50%, var(--akzent-lila) 3.7px, transparent 4.3px),
+    linear-gradient(var(--akzent-lila) 0 0) 0 50% / calc(100% - 5px) 1.8px no-repeat;
+}
+:is(.bereiche-gruppe, .aufbau-abschnitt, .erklaerung, .tab) > h2::after {
+  content: "";
+  display: inline-block;
+  width: 100%;
+  height: 24px;
+  margin: -12px -100% -12px 0.55em;   /* braucht selbst keinen Platz, bricht nie um */
+  vertical-align: 0.3em;
+  background:
+    radial-gradient(circle at 5px 50%, var(--akzent-lila) 3.7px, transparent 4.3px),
+    linear-gradient(var(--akzent-lila) 0 0) 5px 50% / 100% 1.8px no-repeat;
+}
+.thema:has(.sternen-kopf) .erklaerung > h2::after {
+  background:
+    radial-gradient(circle at 10px 50%, var(--akzent-lila) 8.6px, transparent 9.3px),
+    radial-gradient(circle at 38px 50%, var(--akzent-lila) 2.1px, transparent 2.8px),
+    radial-gradient(circle at 60px 50%, var(--akzent-lila) 3.1px, transparent 3.8px),
+    radial-gradient(circle at 86px 50%, var(--akzent-lila) 3.6px, transparent 4.3px),
+    radial-gradient(circle at 110px 50%, var(--akzent-lila) 2.6px, transparent 3.3px),
+    radial-gradient(circle at 150px 50%, var(--akzent-lila) 6.6px, transparent 7.3px),
+    radial-gradient(circle at 196px 50%, var(--akzent-lila) 5.6px, transparent 6.3px),
+    linear-gradient(var(--akzent-lila) 0 0) 10px 50% / 100% 1.2px no-repeat;
 }
 
+/* Kleinere Laptops: etwas kleiner, damit die Abschnitts-Überschriften samt
+   Linie in eine Zeile passen (Wunsch 2026-12-29) */
+@media (min-width: 52.01rem) and (max-width: 93rem) {
+  :is(.erklaerung, .tab) > h2 { font-size: 1.6rem; }
+}
 
 /* Kleine Bildschirme */
 @media (max-width: 52rem) {
   main { padding: 1.5rem 1.1rem 3rem; }
+  /* Überschriften: Strich senkrecht links über alle Zeilen, rechts nichts */
+  :is(.bereiche-gruppe, .aufbau-abschnitt, .erklaerung, .tab) > h2 { padding-left: 1.15rem; }
+  :is(.bereiche-gruppe, .aufbau-abschnitt, .erklaerung, .tab) > h2::before {
+    top: 0.2em;
+    bottom: 0.1em;
+    width: 10px;
+    height: auto;
+    background:
+      radial-gradient(circle at 5px 5px, var(--akzent-lila) 3.7px, transparent 4.3px),
+      linear-gradient(var(--akzent-lila) 0 0) 50% 5px / 1.8px 100% no-repeat;
+  }
+  :is(.bereiche-gruppe, .aufbau-abschnitt, .erklaerung, .tab) > h2::after,
+  .thema:has(.sternen-kopf) .erklaerung > h2::after { display: none; }
 }
 @media (max-width: 30rem) {
   body { font-size: 1rem; }
+}
+
+/* Gedruckt werden keine Hintergründe, also auch kein leerer Platz dafür
+   (am Ende, weil Papier so schmal ist wie ein Handy) */
+@media print {
+  :is(.bereiche-gruppe, .aufbau-abschnitt, .erklaerung, .tab) > h2 { padding-left: 0; }
+  :is(.bereiche-gruppe, .aufbau-abschnitt, .erklaerung, .tab) > h2::before,
+  :is(.bereiche-gruppe, .aufbau-abschnitt, .erklaerung, .tab) > h2::after,
+  .thema:has(.sternen-kopf) .erklaerung > h2::after { display: none; }
+}
+
+/* Eingabefelder am Finger-Gerät nie kleiner als 16 px, sonst zoomt das iPhone
+   beim Antippen in die Seite und bleibt dort (2026-12-30). !important, weil
+   die Felder der Werkzeug-Seiten eigene kleinere Größen haben. */
+@media (pointer: coarse) {
+  input:not([type="range"], [type="checkbox"], [type="radio"]), select, textarea { font-size: 16px !important; }
 }
 
 /* =========================================================================
@@ -1188,14 +1272,17 @@ main:focus { outline: none; }
   transform: rotate(-20deg);
 }
 
+/* Oben schließt die lila Linie mit Wellenpaket die Seite ab, gezeichnet
+   zusammen mit den Trennern der Startseite in startseite.css (2026-12-29). */
 .seitenfuss {
-  border-top: 1px solid var(--rand);
   margin-top: 1.5rem;   /* plus 4rem Innenabstand von main (2026-11-27 verkleinert) */
   padding: 2rem 1.5rem 3rem;
   text-align: center;
   color: var(--text-schwach);
   font-size: 0.92rem;
 }
+footer.seitenfuss::before { max-width: 60rem; margin: 0 auto 1.6rem; }
+.seitenfuss .marke { display: inline-flex; margin-bottom: 0.9rem; color: var(--text); }
 .seitenfuss p { max-width: 34rem; margin: 0 auto; }
 .fuss-melden { max-width: 34rem; margin: 1rem auto 0; }
 .fuss-melden a.knopf-leise { text-decoration: none; }
@@ -1239,7 +1326,7 @@ main:focus { outline: none; }
 @media (max-width: 30rem) {
   :root { --kopf-hoehe: 3.4rem; }
   .seitenkopf-innen { padding: 0.5rem 1rem; gap: 0.4rem; }
-  .marke span:not(.marke-symbol) { display: none; }
+  .seitenkopf .marke span:not(.marke-symbol) { display: none; }   /* im Fuß bleibt der Name stehen */
   .hauptnav > a, .nav-knopf { padding: 0.4rem 0.55rem; font-size: 0.9rem; }
   .such-wort { display: none; }
   /* Ohne das Wort bestimmte die kleine Lupe die Höhe: Knopf saß 4 px zu hoch
@@ -1391,11 +1478,37 @@ main:focus { outline: none; }
 .sonnensystem .guertel-treffer {
   fill: none;
   stroke: transparent;
-  stroke-width: 22;
+  stroke-width: 17;
   pointer-events: stroke;
   cursor: pointer;
 }
-.sonnensystem .treffer { fill: transparent; cursor: pointer; }
+.sonnensystem .treffer {
+  fill: transparent;
+  stroke: var(--akzent);
+  stroke-width: 1.4;
+  stroke-opacity: 0;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: stroke-opacity 0.2s ease;
+}
+/* Ring um den Körper unter der Maus (oder mit Tastatur-Fokus) */
+.sonnensystem .koerper.hover:not(.gewaehlt) .treffer { stroke-opacity: 0.8; }
+/* Leuchtspur hinter jedem Planeten */
+.sonnensystem .spuren { pointer-events: none; }
+.sonnensystem .spuren path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+/* Monde der großen Planeten: erst beim Heranzoomen, die anderen Körper
+   treten dafür zurück (Klasse mit-monden am SVG) */
+.sonnensystem .monde { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0.5s; }
+.sonnensystem .gewaehlt .monde { opacity: 1; visibility: visible; }
+.sonnensystem .monde .bahn { stroke-opacity: 0.35; pointer-events: none; }
+.sonnensystem .mond-name { font-weight: 500; transition: opacity 0.25s ease; }
+.sonnensystem .koerper,
+.sonnensystem .guertel,
+.sonnensystem .spuren { transition: opacity 0.5s ease, visibility 0.5s; }
+.sonnensystem.mit-monden .koerper:not(.gewaehlt),
+.sonnensystem.mit-monden .guertel,
+.sonnensystem.mit-monden .guertel-treffer { opacity: 0; visibility: hidden; }
+.sonnensystem.mit-monden .spuren { opacity: 0; }
 .sonnensystem [tabindex]:focus,
 .sonnensystem:focus { outline: none; }
 .sonnensystem .asteroiden {
@@ -1613,7 +1726,8 @@ main:focus { outline: none; }
    die gezeichnete Linie und ein Verlauf, der sie nach außen ausblendet.
    Die Farbe kommt aus background. */
 .aufbau-abschnitt::before,
-.aufbau-abschnitt + .bereiche-start::before {
+.aufbau-abschnitt + .bereiche-start::before,
+.seitenfuss::before {
   content: "";
   display: block;
   height: 44px;
@@ -2093,18 +2207,25 @@ main:focus { outline: none; }
 }
 /* Bereichs-Karten (Startseite, Themenübersicht) und die Links "Weitere
    Bereiche": Farbe des Hauptzweigs (data-zweig setzt seite.js).
-   --karten-farbe nutzen auch Spotlight (Abschnitt 9) und das Icon beim
-   Überfahren. Bewusst nicht am <body> der Bereichsseite. */
+   --karten-farbe nutzen auch Spotlight (Abschnitt 9) und das Icon. Bewusst
+   nicht am <body> der Bereichsseite, dort nur für die Icons (siehe unten). */
 .gebiet-karte[data-zweig="methoden"],   .bereich-wechsel a[data-zweig="methoden"], .menue-block[data-zweig="methoden"]   { --karten-farbe: var(--zweig-methoden); }
 .gebiet-karte[data-zweig="physik"],     .bereich-wechsel a[data-zweig="physik"], .menue-block[data-zweig="physik"]     { --karten-farbe: var(--zweig-physik); }
 .gebiet-karte[data-zweig="mathematik"], .bereich-wechsel a[data-zweig="mathematik"], .menue-block[data-zweig="mathematik"] { --karten-farbe: var(--zweig-mathematik); }
 .gebiet-karte[data-zweig="kosmos"],     .bereich-wechsel a[data-zweig="kosmos"], .menue-block[data-zweig="kosmos"]     { --karten-farbe: var(--zweig-kosmos); }
 .gebiet-karte[data-zweig="alltagsphysik"], .bereich-wechsel a[data-zweig="alltagsphysik"], .menue-block[data-zweig="alltagsphysik"] { --karten-farbe: var(--zweig-alltag); }
 .menue-mitmachen, .menue-block[data-zweig="universum"], .menue-block[data-zweig="zum-spielen"] { --karten-farbe: var(--zweig-universum); }
-.gebiet-karte .karten-icon,
-.bereich-wechsel .karten-icon { transition: background 0.25s ease, color 0.25s ease; }
-.gebiet-karte[data-zweig]:hover .karten-icon,
-.bereich-wechsel a[data-zweig]:hover .karten-icon {
+/* Bereichsseite: Icon neben dem Titel und an den Fachgebieten */
+body[data-zweig="methoden"] :is(.bereich-kopf, .gebiet-abschnitt) .karten-icon { --karten-farbe: var(--zweig-methoden); }
+body[data-zweig="physik"] :is(.bereich-kopf, .gebiet-abschnitt) .karten-icon { --karten-farbe: var(--zweig-physik); }
+body[data-zweig="mathematik"] :is(.bereich-kopf, .gebiet-abschnitt) .karten-icon { --karten-farbe: var(--zweig-mathematik); }
+body[data-zweig="kosmos"] :is(.bereich-kopf, .gebiet-abschnitt) .karten-icon { --karten-farbe: var(--zweig-kosmos); }
+body[data-zweig="alltagsphysik"] :is(.bereich-kopf, .gebiet-abschnitt) .karten-icon { --karten-farbe: var(--zweig-alltag); }
+/* Icons immer in der Bereichsfarbe (Wunsch des Betreibers 2026-12-29,
+   vorher blau und die Farbe nur beim Überfahren) */
+.gebiet-karte[data-zweig] .karten-icon,
+.bereich-wechsel a[data-zweig] .karten-icon,
+body[data-zweig] :is(.bereich-kopf, .gebiet-abschnitt) .karten-icon {
   color: var(--karten-farbe);
   background: color-mix(in srgb, var(--karten-farbe) 13%, var(--flaeche));
 }
@@ -2763,10 +2884,10 @@ details.gebiet-abschnitt[open] > .gebiet-aufgeklappt { border-top: 1px solid var
 .universum-dauer { margin-left: auto; font-size: 0.8rem; color: var(--text-schwach); white-space: nowrap; }
 .universum-kopf .geplant-marke + .universum-dauer { margin-left: 0; }
 /* Zusatz-Karte auf der Startseite (unter den vier Bereichen): Modelle
-   untereinander statt zweispaltig, Hover in Violett (eigene Farbe,
+   untereinander statt zweispaltig, Icon und Hover in Violett (eigene Farbe,
    damit sie sich von „Astrophysik & Alltag“ in Kupfer abhebt) */
 .universum-start { margin-top: 1.25rem; --karten-farbe: var(--zweig-universum); }
-.universum-start:hover .karten-icon {
+.universum-start .karten-icon {
   color: var(--karten-farbe);
   background: color-mix(in srgb, var(--karten-farbe) 13%, var(--flaeche));
 }
@@ -3984,23 +4105,6 @@ details.rechnung .rechnung-notiz {
 .formel-kopieren:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
 @media (hover: none) { .formel-kopieren { display: none; } }
 
-/* „#“ neben Überschriften: kopiert den Link auf den Abschnitt */
-.abschnitt-link {
-  margin-left: 0.4em;
-  font-family: var(--schrift-text);
-  font-size: 0.8em;
-  font-weight: 500;
-  color: var(--text-schwach);
-  text-decoration: none;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-h2:hover > .abschnitt-link,
-h3:hover > .abschnitt-link,
-.abschnitt-link:focus-visible { opacity: 1; }
-.abschnitt-link:hover { color: var(--akzent); }
-@media (hover: none) { .abschnitt-link { display: none; } }
-
 /* Kurze Meldung unten („Link kopiert“) */
 .kopiert-meldung {
   position: fixed;
@@ -4208,7 +4312,7 @@ h3:hover > .abschnitt-link,
   body::before, body::after { display: none !important; }
   .seitenkopf, .seitenfuss, .seitenleiste, .tab-leiste, .reiter-weiter, .reiter-nav,
   .blaettern, .lese-fortschritt, .rand-deko, .ivz-handy, .ebenen-landung,
-  .thema-meta, .geloest-knopf, .ergebnis-check, .frage-klick .wahl, .formel-kopieren, .abschnitt-link,
+  .thema-meta, .geloest-knopf, .ergebnis-check, .frage-klick .wahl, .formel-kopieren,
   .kopiert-meldung, .formel-tipp, .deko-info { display: none !important; }
   main { padding: 0 !important; max-width: none !important; }
   .brotkrume { margin-bottom: 0.4rem; }
@@ -4418,6 +4522,8 @@ code {
 .abb .pfosten, .abb .person { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .abb .laterne { fill: var(--akzent-2); fill-opacity: 0.6; }
 .abb .ball.blau { fill: var(--akzent); }
+/* Plus und Minus auf einer Ladung */
+.abb .schaltzeichen { fill: none; stroke: var(--flaeche); stroke-width: 2.2; stroke-linecap: round; }
 .abb text.auf-ball { fill: var(--flaeche); font-weight: 700; }
 /* Beschriftung, die Linien kreuzen darf: schmaler Rand in Hintergrundfarbe */
 .abb text.halo { paint-order: stroke; stroke: var(--flaeche); stroke-width: 3px; stroke-linejoin: round; }
@@ -4426,6 +4532,8 @@ code {
 .abb .balken.grau { fill: var(--text-schwach); fill-opacity: 0.55; }
 /* Sternleichen: Strahlkegel des Pulsars, Schwarzes Loch (in beiden Schemata schwarz, Rand himbeerrot) */
 .abb .strahl { fill: var(--akzent); fill-opacity: 0.38; stroke: var(--akzent); stroke-width: 1; }
+/* Weißes oder gelbes Lampenlicht als breites Band (Modell polfilter) */
+.abb .strahlband { fill: var(--el-gelb); }
 .abb .strahl.hinten { fill-opacity: 0.16; stroke-opacity: 0.4; }
 .abb .loch { fill: var(--loch); stroke: var(--akzent-2); stroke-width: 2.5; }
 /* Sternenstaub: Herkunft der Elemente (Farben --stern-…, in beiden Schemata gleich) */
@@ -4740,27 +4848,47 @@ code {
   gap: 0.75rem 1.5rem;
   margin: 1rem 0 0.2rem;
 }
-.ia-regler { display: block; font-size: 0.88rem; }
+/* Genau vier Regler: am PC in eine Reihe statt drei und einer allein */
+@media (min-width: 52.01rem) {
+  .ia-regler-gruppe:has(> .ia-regler:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.ia-regler { display: grid; grid-template-rows: 1fr auto; font-size: 0.88rem; }
 .ia-regler-kopf {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.6rem;
+  gap: 0 0.6rem;
   color: var(--text-schwach);
 }
 .ia-regler output {
+  margin-left: auto;             /* auch in einer eigenen Zeile rechts */
   color: var(--text);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+/* Der echte Regler liegt unsichtbar über der Zeichnung .ia-regler-bild
+   (reglerBild() in js/interaktiv.js) und nimmt Maus, Finger und Tasten an. */
+.ia-regler input[type="range"], .ia-regler-bild { grid-row: 2; grid-column: 1; width: 100%; height: 1.75rem; }
 .ia-regler input[type="range"] {
-  display: block;
-  width: 100%;
-  margin: 0.35rem 0 0;
-  accent-color: var(--akzent);
-  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
 }
+.ia-regler input[type="range"]:active { cursor: grabbing; }
+.ia-regler input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 1.75rem; }
+.ia-regler input[type="range"]::-moz-range-thumb { width: 16px; height: 1.75rem; border: 0; }
+.ia-regler-bild { display: block; overflow: visible; pointer-events: none; }
+.ia-regler-bild path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ia-regler-bild .voll { stroke: var(--akzent); }
+.ia-regler-bild .rest { stroke: color-mix(in srgb, var(--akzent) 28%, var(--rand-stark)); }
+.ia-regler-bild .griff { fill: var(--akzent); }
+.ia-regler input:hover + .ia-regler-bild .griff, .ia-regler input:active + .ia-regler-bild .griff { stroke: var(--akzent); stroke-width: 2; }
+.ia-regler input:focus-visible + .ia-regler-bild { outline: 2px solid var(--akzent); outline-offset: 1px; border-radius: var(--radius-s); }
+.ia-regler input:disabled { cursor: default; }
+.ia-regler input:disabled + .ia-regler-bild { opacity: 0.4; }
 .ia-knoepfe, .ia-umschalter {
   display: flex;
   flex-wrap: wrap;
@@ -11402,24 +11530,90 @@ section.gl-gruppe > .gl-liste { margin-bottom: 1.2rem; }
 #frage-des-tages:empty, #touren:empty { display: none; }
 /* So breit wie die drei Bereichs-Karten darunter (Wunsch des Betreibers 2026-12-24) */
 #frage-des-tages { margin: 1.4rem 0 2rem; }
-/* Größer als die Schätzfrage auf den Themenseiten (Wunsch des Betreibers 2026-12-24) */
+/* Zugeklappt ein ruhiger Balken wie die Karten darunter; Lila nur als dünne
+   Linie und Schrift. Gefüllte lila Flächen waren dem Betreiber zu auffällig
+   (2026-12-29) */
 .tagesfrage {
   margin: 0;
-  padding: 1.6rem 1.9rem 1.7rem;
+  padding: 0;
   background: var(--flaeche);
-  border-color: var(--rand);
-  font-size: 1.08rem;
+  border: 1px solid color-mix(in srgb, var(--akzent-lila) 55%, var(--rand));
+  font-size: 1.05rem;
 }
-.tagesfrage > .titel { font-size: 1.05rem; margin-bottom: 0.8rem; }
-.tagesfrage .frage-text {
+.tagesfrage-balken {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.9rem 1.4rem;
+  border-radius: var(--radius-m);
+  list-style: none;
+  cursor: pointer;
+}
+.tagesfrage-balken::-webkit-details-marker { display: none; }
+.tagesfrage-balken:focus-visible { outline: 2px solid var(--akzent); outline-offset: -5px; }
+.tagesfrage-zeichen {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
   font-family: var(--schrift-titel);
-  font-size: clamp(1.3rem, 1.05rem + 0.8vw, 1.7rem);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--akzent-lila);
+  border: 1.5px solid var(--akzent-lila);
+  border-radius: 50%;
+}
+.tagesfrage .titel {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--akzent-lila);
+}
+.tagesfrage .frage-text {
+  display: block;
+  margin: 0;
+  font-family: var(--schrift-titel);
+  font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
   line-height: 1.35;
-  margin-bottom: 1.2rem;
   text-wrap: pretty;
 }
+.tagesfrage-knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--akzent-lila);
+  border: 1px solid var(--akzent-lila);
+  border-radius: var(--radius-s);
+  transition: background-color 0.2s ease;
+}
+.tagesfrage-knopf::after {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-25%) rotate(45deg);
+}
+.tagesfrage[open] .tagesfrage-knopf::after { transform: translateY(25%) rotate(-135deg); }
+.tagesfrage-balken:hover .tagesfrage-knopf {
+  background: color-mix(in srgb, var(--akzent-lila) 12%, transparent);
+}
+.tagesfrage[open] .wenn-zu, .tagesfrage:not([open]) .wenn-offen { display: none; }
+/* Antworten bündig unter der Frage (Breite des Fragezeichens + Abstand) */
+.tagesfrage-inhalt { padding: 0.2rem 1.5rem 1.5rem calc(1.4rem + 2.6rem + 1.1rem); }
 .tagesfrage .wahl { gap: 0.7rem; }
-.tagesfrage .wahl button { font-size: 1.1rem; padding: 0.65rem 1.2rem; }
+.tagesfrage .wahl button { font-size: 1.05rem; padding: 0.55rem 1.1rem; }
 
 .tagesfrage .aufloesung p { margin: 0 0 0.6rem; }
 .tagesfrage-link { font-weight: 600; }
@@ -11465,6 +11659,11 @@ section.gl-gruppe > .gl-liste { margin-bottom: 1.2rem; }
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 .tour-karte:hover, .tour-karte:focus-visible { transform: translateY(-3px); border-color: var(--akzent-lila); }
+/* Titelzeichnung einer Station (Feld bild in SITE.touren) */
+.tour-karte-bild { width: 100%; aspect-ratio: 240 / 130; margin-bottom: 0.5rem; }   /* hält den Platz frei */
+.tour-karte-bild .titelbild { float: none; display: block; width: 100%; margin: 0; stroke-width: 2.6; }
+.tour-karte-bild .titelbild .w { fill: var(--flaeche); }
+.tour-karte-bild .titelbild text { display: none; }
 .tour-karte-name { font-family: var(--schrift-titel); font-weight: 600; font-size: 1.12rem; line-height: 1.25; }
 .tour-karte-zeile { color: var(--text-schwach); font-size: 0.93rem; }
 .tour-karte-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.3rem; margin-top: 0.5rem; font-size: 0.82rem; color: var(--text-schwach); }
@@ -11672,7 +11871,14 @@ a.tour-station:hover .tour-station-titel, a.tour-station:focus-visible .tour-sta
 /* Handy: Touren und die Antworten der Frage des Tages untereinander */
 @media (max-width: 40rem) {
   .touren-reihe { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
-  .tagesfrage { padding: 1.2rem 1.15rem 1.3rem; }
+  /* Zeichnung links neben dem Text, damit die Karten nicht höher werden */
+  .tour-karte { display: grid; grid-template-columns: 6rem minmax(0, 1fr); column-gap: 1rem; }
+  .tour-karte-bild { grid-row: 1 / 5; align-self: center; margin: 0; }
+  .tour-karte-bild .titelbild { stroke-width: 4; }
+  .tagesfrage-balken { grid-template-columns: auto minmax(0, 1fr); gap: 0.8rem; padding: 1rem; }
+  .tagesfrage-zeichen { width: 2.2rem; height: 2.2rem; font-size: 1.35rem; align-self: start; }
+  .tagesfrage-knopf { grid-column: 1 / -1; }
+  .tagesfrage-inhalt { padding: 0 1rem 1.2rem; }
   .tagesfrage .wahl { flex-direction: column; }
   .tagesfrage .wahl button { text-align: left; }
 }

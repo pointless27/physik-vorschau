@@ -1,4 +1,33 @@
+/* =========================================================================
+   WINDKANAL, FORMEN: alles, was man in den Wind stellen kann
+   =========================================================================
+   window.WindFormen = { gruppen, liste, zeichne }.
 
+   Jede Form ist ein Schattenriss von der Seite, die Nase zeigt nach links
+   (der Wind kommt von links). Gezeichnet wird in einem eigenen Kästchen
+   mit beliebigen Einheiten; `box` = [links, oben, rechts, unten] sagt, wie
+   groß es ist. Der Windkanal schiebt, dreht und vergrößert das Kästchen.
+
+   Felder einer Form:
+     id, name     Adresse (#kuh) und Beschriftung
+     gruppe       id aus `gruppen`
+     box          Umriss des Kästchens
+     l            Länge im Bild als Anteil der Bildbreite
+     boden        true: steht auf der Fahrbahn (Laufband), nicht drehbar
+     winkel       Anstellwinkel beim Laden in Grad (Nase hoch = positiv)
+     satz         ein Satz für die Tafel im Bild
+     z(c, m)      zeichnet mit fill/stroke in der eingestellten Farbe;
+                  m = kleinste Strichbreite, die das Rechengitter noch sieht
+
+   Zahlen in `satz`: nachgeschlagen am 2026-12-25 sind Cessna 172 (über
+   44 000 Stück, seit 1956, 8,28 m, 226 km/h), A320 (37,57 m, 829 km/h),
+   747-400 (70,66 m, 397 bis 413 t), A380 (72,72 m, 24,09 m, 560 t),
+   Concorde (127 °C an der Nase, bis 30 cm länger), Käfer (c_w 0,48),
+   Model 3 (0,219), Lkw (0,5 bis 0,85), Maße von Golf, 911 und G-Klasse.
+   Geprüft 2026-12-30 (dabei berichtigt): c_w von Golf (0,28), 911 (0,29) und G-Klasse (0,5) sowie die
+   Länge des Eurofighters stammen aus dem Gedächtnis; ebenso die Aussage
+   zum Abtrieb des Formel-1-Wagens und c_w·A der Radfahrer.
+   ========================================================================= */
 (function () {
   "use strict";
 
@@ -242,7 +271,7 @@
         li(c, [116, 38, 90, 52, 100, 78], Math.max(8, m));
       } },
     { id: "rennrad", name: "Rennrad, geduckt", gruppe: "auto", box: [14, 2, 178, 100], l: 0.3, boden: true,
-      satz: "Flacher Rücken, Kopf tief: Die Fläche im Wind schrumpft fast auf die Hälfte. Bei 40 km/h geht trotzdem der größte Teil der Kraft in den Luftwiderstand.",
+      satz: "Flacher Rücken, Kopf tief: Der Luftwiderstand schrumpft fast auf die Hälfte. Bei 40 km/h geht trotzdem der größte Teil der Kraft in den Luftwiderstand.",
       z: function (c, m) {
         var w = Math.max(5, m);
         ring(c, 42, 74, 23, w); ring(c, 150, 74, 23, w);

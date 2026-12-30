@@ -28,7 +28,10 @@
   var WEGE = [0, 2500, 5200];             // Abstand des Mondwegs von der Schattenmitte
   
   var LUFT = [{ a: 2e-5, zeige: 1 }, { a: 7e-7, zeige: 0.2 }, { a: 0, zeige: 0 }];
-  
+  /* Mondboden: Abkühlung durch Abstrahlung, dT/dt = -K (T^4 - T_gl^4) mit
+     T_gl = 390 K * (Anteil Sonne)^(1/4). K so gewählt, dass eine zentrale
+     Finsternis rund 200 K Abkühlung bringt (EPSC-DPS 2025, Abstract 1060).
+     Geprüft 2026-12-30 (nachgerechnet in Python): stark vereinfacht, nur die Größenordnung stimmt. */
   var T_TAG = 390, K_KALT = 3.2e-10;      // K_KALT in 1/(min K^3)
 
   function sonnenAnteil(rho) {            // sichtbarer Teil der Sonnenscheibe

@@ -15,7 +15,20 @@
       auswahl = I.auswahl, markiere = I.markiere, leinwand = I.leinwand,
       farbe = I.farbe, rgba = I.rgba, zufall = I.zufall, wenigBewegung = I.wenigBewegung;
 
-  
+  /* PHYSIK (alle Werte in Python nachgerechnet, siehe Seite):
+     Laufzeit t = d / v mit d = 1,496 · 10^8 km (konstantes Tempo, keine Abbremsung).
+     L1 liegt 1,5 · 10^6 km vor der Erde.
+     Magnetopause aus dem Druckgleichgewicht (2 B0)^2/(2 mu0) (RE/r)^6 = n mp v^2,
+       r/RE = (2 B0^2 / (mu0 n mp v^2))^(1/6), B0 = 31 µT → ruhig (n = 5, v = 400) 10,2 RE.
+     Polarlichtgrenze: vereinfachte Faustformel (eigene Anpassung an historische Stürme):
+       E = v · Bt · sin^2(θ/2) · 10^-3 [mV/m] + min(0,5 · sqrt(n v^2 / (5 · 400^2)); 1,5),
+       Bt = sqrt(By^2 + Bz^2) mit By = 5 nT, θ = Uhrzeigerwinkel atan2(|By|, Bz),
+       λ = 67° − 8° · ln(1 + E / 2 mV/m)  (magnetische Breite des Oval-Südrands).
+       Kp = (66,5° − λ) / 2,05° (NOAA-Tabelle), oberhalb 9 abgeschnitten.
+       Ergibt: ruhig 62,5° (Kp 2), Kp 5 bei 500 km/s und −10 nT, Mai 2024 44°,
+       Halloween 2003 40°, Carrington (−90 nT angenommen) 29,5°.
+       // Geprüft 2026-12-30 (nachgerechnet in Python): Faustformel nur grob an historische Stürme angepasst
+     Sichtbar am Nordhorizont bis 5° südlich der Grenze. */
   var AU = 1.496e8, R_SONNE = 6.96e5, R_ERDE = 6371, L1 = 1.5e6;
   var B0 = 3.1e-5, MU0 = 4e-7 * Math.PI, MP = 1.6726e-27;
   var RUHIG = { v: 400, n: 5, bz: 0 };
