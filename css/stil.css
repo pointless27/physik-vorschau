@@ -428,6 +428,33 @@
   --uni-wind-rauch:   #e8ecf6;
   --uni-wind-sog:     #3f7dff;   /* Windkanal: Druckbild, Unterdruck und Stau */
   --uni-wind-stau:    #ff5a4a;
+  --uni-lande-gold:        #d9a441;   
+  --uni-lande-kabine:      #c3c8d4;   /* Mondlandung: Aufstiegsstufe, Beine */
+  --uni-lande-dunkel:      #2b2f3a;   /* Mondlandung: Fenster, Triebwerksglocke */
+  --uni-lande-flamme:      #bfe0ff;
+  --uni-lande-erdblau:     #3f78d8;   /* Mondlandung: Erde am Mondhimmel */
+  --uni-lande-mond-hell:   #9a9ca3;   /* Mondlandung: Boden je Welt, oben hell, nach unten dunkel */
+  --uni-lande-mond-dunkel: #2d2f37;
+  --uni-lande-mars-hell:   #b9694a;
+  --uni-lande-mars-dunkel: #3b1f1a;
+  --uni-lande-ceres-hell:  #6f7076;
+  --uni-lande-ceres-dunkel: #1f2026;
+  --uni-lande-erde-hell:   #8f8a6c;
+  --uni-lande-erde-dunkel: #2c2b21;
+  --uni-lande-europa-hell: #cfdbe6;
+  --uni-lande-europa-dunkel: #3f556e;
+  --uni-lande-io-hell:     #d9c24e;
+  --uni-lande-io-dunkel:   #5c3a14;
+  --uni-lande-eisriss:     #8a4f3c;   /* Europa: rotbraune Risse im Eis */
+  --uni-lande-lava:        #ff7a2a;   /* Io: Lavaseen */
+  --uni-lande-gras:        #6a9a4c;
+  --uni-lande-baum:        #2f5a36;
+  --uni-lande-dunst:       #b97a52;   /* Mars: Staub über dem Horizont */
+  --uni-lande-jupiter-1:   #dcc3a0;   /* Jupiter am Himmel von Europa und Io: Grund und zwei Bänder */
+  --uni-lande-jupiter-2:   #a9774f;
+  --uni-lande-jupiter-3:   #f1e6cf;
+  --uni-lande-himmel-oben: #2d6fc2;   /* Erde: Himmel */
+  --uni-lande-himmel-unten: #a9cdee;
   --uni-eisen:        #3a4259;   /* Feld-Labor: Eisenkern, Lampengehäuse, Häuser der Stadt */
   --uni-strom-1:      #ffd27a;   /* Feld-Labor, Kraftwerk: die drei Spannungen des Drehstroms */
   --uni-strom-2:      #5fd0ff;
@@ -4993,8 +5020,10 @@ code {
 .nf-buehne { margin-top: 0.9rem; }   /* neutronenfang (sternenstaub) */
 .lb-buehne { margin-top: 0.9rem; }   /* lochbahnen (schwarze-loecher) */
 .mg-buehne { margin-top: 0.9rem; }   /* mondgeburt (planetenentstehung) */
+.st-buehne { margin-top: 0.9rem; }   /* stauring (stau) */
 .mf-buehne { margin-top: 0.9rem; }   /* mondflucht (gezeiten) */
-.es-buehne { margin-top: 0.9rem; }   /* einschlag (einschlaege) */
+.es-buehne { margin-top: 0.9rem; }
+.bp-buehne { margin-top: 0.9rem; }   /* ballonpaar (luftballons) */   /* einschlag (einschlaege) */
 .sw-buehne { margin-top: 0.9rem; }   /* sonnensturm (weltraumwetter) */
 .pl-buehne { margin-top: 0.9rem; }   /* parallaxeLeiter (entfernungen) */
 .tj-buehne { margin-top: 0.9rem; }   /* transitJagd (exoplaneten) */
@@ -5136,6 +5165,8 @@ code {
 .sl-stoff.stern-n { background: var(--stern-n); }
 /* Sonnenpresse: Sprungknöpfe über der Bühne */
 .sp-buehne { margin-top: 0.9rem; }
+.kk-buehne { margin-top: 0.9rem; }   /* kakaoklopfen (alltag/kakaotasse) */
+.bc-buehne { margin-top: 0.9rem; }   /* billardchaos (alltag/billard-chaos) */
 .mf-buehne { margin-top: 0.9rem; }   /* erdschatten (mondfinsternis) */
 /* druckkammer (tripelpunkt): Landkarte und Kammer nebeneinander, Griff am Punkt */
 .tp-buehne { display: grid; grid-template-columns: 1.45fr 1fr; gap: 0.6rem; margin-top: 0.9rem; }
@@ -9108,6 +9139,391 @@ button.uni-klapp:focus-visible { outline: 1px solid var(--uni-labor); outline-of
   .wind-werte { top: 3rem; left: 0.4rem; right: auto; bottom: auto; text-align: left; font-size: 0.74rem; padding: 0.35rem 0.5rem; }
   .wind-werte p:first-child { font-size: 0.82rem; }
   .wind-kacheln { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* =========================================================================
+   Mondlandung (js/universum/mondlandung.js): Anzeigen und Karte im Bild,
+   Knöpfe für den Finger, Vollbild (.lande-voll setzt die JS-Datei beim
+   echten Vollbild und beim Ersatz .spiel-vollbild). Die gemeinsamen
+   .tisch-*-Regeln stehen darunter.
+   ========================================================================= */
+.lande-rahmen .tisch-info {
+  left: 0.6rem;
+  top: 0.6rem;
+  width: min(21rem, calc(100% - 4.4rem));
+  padding: 0.5rem 0.7rem 0.6rem;
+  border-radius: var(--radius-s);
+  background: color-mix(in srgb, var(--uni-himmel-all) 78%, transparent);
+}
+.lande-rahmen .tisch-titel { font-size: 1.1rem; }
+.lande-rahmen .tisch-zeile { min-height: 0; }
+/* -------------------------------------------------------------------------
+   Telemetrie-HUD der Mondlandung (js/universum/mondlandung-hud.js)
+   Dunkles Glas-Overlay am unteren Bildrand: Statusleiste und fünf Module.
+   Zustand je Modul über data-zustand = gut | warn | krit (Farbe --lhud-f).
+   ------------------------------------------------------------------------- */
+.lhud {
+  --lhud-gut: var(--uni-sichtbar);
+  --lhud-warn: var(--uni-kupfer);
+  --lhud-krit: var(--uni-gefahr);
+  --lhud-kante: color-mix(in srgb, var(--uni-labor) 55%, transparent);
+  --lhud-glas: color-mix(in srgb, var(--uni-labor) 9%, var(--uni-leiste));
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  font-family: var(--schrift-ui);
+  color: var(--uni-text);
+}
+.lande-karte-offen .lhud { display: none; }
+.lhud-status {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  max-width: calc(100% - 8rem);
+  margin-bottom: -1px;
+  padding: 0.4rem 2.6rem 0.38rem;
+  background: color-mix(in srgb, var(--lhud-glas) 94%, transparent);
+  border-top: 2px solid var(--lhud-kante);
+  clip-path: polygon(1.5rem 0, calc(100% - 1.5rem) 0, 100% 100%, 0 100%);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lhud-status-auto { color: var(--lhud-gut); text-shadow: 0 0 0.6em color-mix(in srgb, var(--lhud-gut) 60%, transparent); }
+.lhud-status-punkt { color: var(--uni-text-schwach); }
+.lhud-status-schub { color: var(--uni-text-schwach); }
+.lhud-status-schub.an { color: var(--uni-labor); text-shadow: 0 0 0.6em color-mix(in srgb, var(--uni-labor) 60%, transparent); }
+.lhud-status-hilfe {
+  min-width: 0;
+  padding-left: 0.8rem;
+  border-left: 1px solid var(--uni-text-schwach);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--uni-text);
+}
+.lhud-status-hilfe[hidden] { display: none; }
+.lhud-module {
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.55rem 0.6rem 0.6rem;
+  border-top: 2px solid var(--lhud-kante);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 45%),
+    color-mix(in srgb, var(--lhud-glas) 94%, transparent);
+  box-shadow: 0 -0.4rem 1.4rem color-mix(in srgb, var(--uni-labor) 16%, transparent);
+}
+.lhud-modul {
+  --lhud-f: var(--uni-text);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  height: 7.6rem;
+  padding: 1.55rem 0.7rem 0.5rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--uni-labor) 30%, transparent);
+  border-radius: var(--radius-s);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)),
+    color-mix(in srgb, var(--uni-labor-flaeche) 88%, transparent);
+  overflow: hidden;
+}
+.lhud-modul[data-zustand="gut"] { --lhud-f: var(--lhud-gut); }
+.lhud-modul[data-zustand="warn"] { --lhud-f: var(--lhud-warn); }
+.lhud-modul[data-zustand="krit"] { --lhud-f: var(--lhud-krit); border-color: color-mix(in srgb, var(--lhud-krit) 55%, transparent); }
+.lhud-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0.28rem 1.7rem 0.26rem 0.8rem;
+  background: color-mix(in srgb, var(--uni-labor) 16%, transparent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.1rem) 100%, 0 100%);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.lhud-links { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.lhud-wert { display: flex; align-items: baseline; gap: 0.35rem; white-space: nowrap; color: var(--lhud-f); }
+.lhud-wert b { font: 700 1.95rem/1 var(--schrift-mono); letter-spacing: -0.03em; text-shadow: 0 0 0.45em color-mix(in srgb, var(--lhud-f) 55%, transparent); }
+.lhud-wert i { font-style: normal; font-size: 0.9rem; font-weight: 600; opacity: 0.9; }
+.lhud-zusatz { font-size: 0.7rem; font-weight: 600; line-height: 1.2; color: var(--lhud-f); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lhud-hoehe .lhud-zusatz { color: var(--uni-text-schwach); }
+.lhud-bild { display: flex; align-items: center; height: calc(100% + 0.9rem); min-height: 0; margin-top: -0.9rem; }
+.lhud-bild svg { display: block; height: 100%; width: auto; overflow: visible; }
+
+/* FDAI */
+.lhud-fdai-himmel { fill: color-mix(in srgb, var(--uni-labor) 78%, var(--uni-lande-erdblau)); }
+.lhud-fdai-boden { fill: color-mix(in srgb, var(--uni-kupfer) 62%, var(--uni-lande-mars-dunkel)); }
+.lhud-fdai-horizont { stroke: var(--uni-text); stroke-width: 1.2; }
+.lhud-fdai-leiter { stroke: var(--uni-text); stroke-width: 0.8; opacity: 0.9; }
+.lhud-fdai-zahl { fill: var(--uni-text); font: 600 6px var(--schrift-mono); }
+.lhud-fdai-ring { fill: none; stroke: color-mix(in srgb, var(--uni-labor) 70%, var(--uni-leiste)); stroke-width: 2.2; }
+.lhud-fdai-marke { stroke: var(--uni-text-schwach); stroke-width: 0.9; }
+.lhud-fdai-oben { fill: var(--lhud-warn); }
+.lhud-fdai-zeiger { fill: var(--uni-text); }
+.lhud-fdai-flieger { fill: none; stroke: var(--lhud-warn); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px var(--lhud-warn)); }
+.lhud-fdai-mitte { fill: var(--lhud-warn); }
+
+/* Skalen (Höhe, Sinken) */
+.lhud-skala-bahn { fill: color-mix(in srgb, var(--uni-leiste) 80%, transparent); stroke: color-mix(in srgb, var(--uni-labor) 45%, transparent); stroke-width: 0.8; }
+.lhud-skala-fuell { fill: var(--uni-labor); filter: drop-shadow(0 0 2.5px var(--uni-labor)); }
+.lhud-skala-strich { stroke: var(--uni-text-schwach); stroke-width: 0.9; }
+.lhud-skala-zahl { fill: var(--uni-text-schwach); font: 600 7px var(--schrift-mono); }
+.lhud-skala-zeiger { fill: var(--uni-text); filter: drop-shadow(0 0 2.5px var(--uni-text)); }
+.lhud-sink .lhud-skala-zeiger { fill: var(--lhud-f); filter: drop-shadow(0 0 3px var(--lhud-f)); }
+.lhud-zone-gut { fill: var(--lhud-gut); opacity: 0.5; }
+.lhud-zone-warn { fill: var(--lhud-warn); opacity: 0.4; }
+.lhud-zone-krit { fill: var(--lhud-krit); opacity: 0.28; }
+.lhud-pfeil { stroke: var(--lhud-f); fill: var(--lhud-f); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 3px var(--lhud-f)); }
+.lhud-pfeil path { stroke: none; }
+
+/* Radar */
+.lhud-radar-grund { fill: color-mix(in srgb, var(--uni-leiste) 75%, transparent); }
+.lhud-radar-ring { fill: none; stroke: color-mix(in srgb, var(--uni-labor) 50%, transparent); stroke-width: 0.8; }
+.lhud-radar-kreuz { stroke: color-mix(in srgb, var(--uni-labor) 50%, transparent); stroke-width: 0.8; }
+.lhud-radar-schraeg { stroke: color-mix(in srgb, var(--uni-labor) 35%, transparent); stroke-width: 0.7; stroke-dasharray: 2.5 3; }
+.lhud-radar-knopf { fill: var(--uni-labor); }
+.lhud-radar-grenze { fill: color-mix(in srgb, var(--lhud-gut) 14%, transparent); stroke: var(--lhud-gut); stroke-width: 1; }
+.lhud-radar-linie { stroke: var(--lhud-f); stroke-width: 1.6; opacity: 0.85; }
+.lhud-radar-punkt { fill: var(--lhud-f); filter: drop-shadow(0 0 3.5px var(--lhud-f)); }
+.lhud-radar-mitte { fill: var(--uni-text); }
+
+/* Treibstoff */
+.lhud-tank .lhud-bild svg { height: 72%; }
+.lhud-seg { opacity: 0.16; }
+.lhud-seg.an { opacity: 1; }
+.lhud-seg-gut { fill: var(--lhud-gut); }
+.lhud-seg-warn { fill: var(--lhud-warn); }
+.lhud-seg-krit { fill: var(--lhud-krit); }
+.lhud-seg-gut.an { filter: drop-shadow(0 0 1.5px var(--lhud-gut)); }
+.lhud-nadel { stroke: var(--uni-text); stroke-width: 2; stroke-linecap: round; }
+.lhud-nadel-achse { fill: var(--uni-text); }
+.lhud-tank-zeile { display: flex; align-items: center; gap: 0.45rem; }
+.lhud-balken { position: relative; flex: 1 1 auto; height: 0.5rem; border: 1px solid color-mix(in srgb, var(--uni-labor) 40%, transparent); border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--uni-leiste) 80%, transparent); }
+.lhud-balken-fuell { position: absolute; inset: 0 auto 0 0; background: var(--lhud-f); box-shadow: 0 0 0.5rem var(--lhud-f); }
+.lhud-tank[data-zustand="gut"] .lhud-balken-fuell { background: linear-gradient(90deg, var(--uni-labor), var(--lhud-gut)); }
+.lhud-prozent { flex: none; font: 600 0.76rem/1 var(--schrift-mono); color: var(--lhud-f); }
+
+/* Am PC schwebt das HUD frei im Bild: Abstand links, rechts und unten, runde Ecken, Rand ringsum (Wunsch 2026-12-31) */
+@media (min-width: 52.01rem) {
+  .lhud { left: 50%; right: auto; bottom: 1rem; width: min(calc(100% - 4rem), 68rem); transform: translateX(-50%); }
+  .lhud-module {
+    border: 1px solid var(--lhud-kante);
+    border-top-width: 2px;
+    border-radius: var(--radius-m);
+    box-shadow: 0 0 1.6rem color-mix(in srgb, var(--uni-labor) 18%, transparent), 0 0.6rem 1.6rem rgba(0, 0, 0, 0.45);
+  }
+  .lhud-drift .lhud-bild svg { height: 84%; }
+  .lhud-tank .lhud-bild svg { height: 68%; }
+  .lhud-tank .lhud-bild { margin-left: auto; }
+  .lhud-tank .lhud-zusatz { overflow: visible; }
+}
+
+/* Titel und Trainer-Satz stehen am PC in der Statusleiste des HUD; oben links bleiben sie nur für Vorleseprogramme */
+@media (min-width: 52.01rem) {
+  .lande-mit-hud:not(.lande-karte-offen) .tisch-info { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* schmale Fenster: kleinere Zahlen, Bilder von Höhe und Sinken weg */
+@media (max-width: 78rem) {
+  .lhud-wert b { font-size: 1.7rem; }
+  .lhud-modul { height: 6.4rem; padding-left: 0.6rem; padding-right: 0.5rem; }
+  .lhud-hoehe .lhud-bild svg, .lhud-sink .lhud-bild svg { height: 92%; }
+  .lhud-zusatz { font-size: 0.64rem; }
+  .lhud-tank .lhud-bild { display: none; }
+}
+
+.lande-karte {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 4;
+  width: min(27rem, calc(100% - 1.4rem));
+  transform: translateX(-50%);
+  padding: 0.85rem 1rem 0.95rem;
+  border: 1px solid var(--uni-glas-rand);
+  border-left: 2px solid var(--uni-labor);
+  border-radius: var(--radius-s);
+  background: color-mix(in srgb, var(--uni-leiste) 92%, transparent);
+  color: var(--uni-text);
+}
+.lande-karte[hidden] { display: none; }
+.lande-karte.gut { border-left-color: var(--uni-sichtbar); }
+.lande-karte.schlecht { border-left-color: var(--uni-gefahr); }
+.lande-karte-titel { margin: 0 0 0.3rem; font: 600 1.2rem/1.2 var(--schrift-titel); }
+.lande-karte-text { margin: 0; font-size: 0.92rem; line-height: 1.45; }
+.lande-karte-klein { margin: 0.4rem 0 0; font-size: 0.78rem; line-height: 1.4; color: var(--uni-text-schwach); }
+.lande-karte-klein[hidden] { display: none; }
+.lande-karte-knoepfe { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+.lande-karte-knoepfe .uni-wahl-knopf { flex: 1 1 auto; padding: 0.65rem 0.9rem; font-size: 0.88rem; }
+.lande-karte-knoepfe .lande-haupt { border-color: var(--uni-labor); color: var(--uni-labor); }
+
+/* Knöpfe zum Halten, nur bei Bedienung mit dem Finger */
+/* iPhone: langes Drücken auf die Knöpfe darf keinen Text im Bild markieren (Menü „Kopieren, Nachschlagen“) */
+.lande-rahmen .tisch-buehne, .lande-rahmen .tisch-buehne * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.lande-rahmen .tisch-buehne { -webkit-tap-highlight-color: transparent; }
+.lande-taste svg { display: block; width: 1.7rem; height: 1.7rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.lande-tasten { display: none; }
+.lande-finger .lande-tasten {
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.lande-karte-offen .lande-tasten { display: none; }
+.lande-tasten-links { display: flex; gap: 0.5rem; }
+.lande-taste {
+  pointer-events: auto;
+  width: 4.2rem;
+  height: 4.2rem;
+  border: 1.5px solid color-mix(in srgb, var(--uni-labor) 60%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--uni-labor) 16%, var(--uni-leiste)), color-mix(in srgb, var(--uni-leiste) 82%, transparent) 70%);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--uni-labor) 22%, transparent), inset 0 0 0.9rem color-mix(in srgb, var(--uni-labor) 14%, transparent);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  color: var(--uni-text);
+  font: 500 1.7rem/1 var(--schrift-ui);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.lande-taste.lande-schub { width: 5.4rem; height: 5.4rem; font-size: 0.95rem; letter-spacing: 0.04em; }
+.lande-taste.an { border-color: var(--uni-labor); color: var(--uni-labor); background: color-mix(in srgb, var(--uni-labor) 22%, var(--uni-leiste)); }
+
+.lande-rahmen .tisch-tafel .tisch-wahl { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+/* 3D-Ansichten: zweite Zeichenfläche (WebGL) über der flachen, Knüppel, Wegweiser */
+.lande-rahmen .uni-leinwand canvas.lande-gl { display: none; }
+.lande-rahmen.lande-3d .uni-leinwand canvas { display: none; }
+.lande-rahmen.lande-3d .uni-leinwand canvas.lande-gl { display: block; touch-action: none; cursor: grab; }
+.lande-rahmen.lande-3d .uni-leinwand canvas.lande-gl:active { cursor: grabbing; }
+.lande-rahmen .tisch-knopf[hidden] { display: none; }
+.lande-knueppel { display: none; }
+.lande-frei .lande-taste.lande-dreh { display: none; }
+.lande-frei .lande-knueppel {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 7.4rem;
+  height: 7.4rem;
+  border: 1px solid var(--uni-text-schwach);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--uni-leiste) 55%, transparent);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.lande-knueppel-knauf {
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--uni-text);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--uni-leiste) 85%, transparent);
+  pointer-events: none;
+}
+.lande-knueppel.an { border-color: var(--uni-labor); }
+.lande-knueppel.an .lande-knueppel-knauf { border-color: var(--uni-labor); background: color-mix(in srgb, var(--uni-labor) 25%, var(--uni-leiste)); }
+.lande-weiser {
+  position: absolute;
+  right: 0.7rem;
+  top: 3.4rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.6rem 0.3rem 0.45rem;
+  border: 1px solid var(--uni-glas-rand);
+  border-radius: var(--radius-s);
+  background: color-mix(in srgb, var(--uni-leiste) 80%, transparent);
+  color: var(--uni-text);
+  font: 500 0.78rem/1.2 var(--schrift-mono);
+  pointer-events: none;
+}
+.lande-weiser[hidden] { display: none; }
+.lande-weiser-pfeil { display: inline-block; font-size: 1.15rem; line-height: 1; color: var(--uni-labor); }
+.lande-hilfe { margin: 0 0 0.2rem; padding: 0; list-style: none; font-size: 0.8rem; line-height: 1.9; color: var(--uni-text-schwach); }
+.lande-hilfe kbd { padding: 0.1rem 0.35rem; border: 1px solid var(--uni-linie); border-radius: 3px; font: 500 0.72rem/1 var(--schrift-mono); color: var(--uni-text); }
+
+.lande-rahmen.lande-voll {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  border-radius: 0;
+}
+.lande-rahmen.spiel-vollbild { position: fixed; inset: 0; z-index: 1000; }
+.lande-rahmen.lande-voll .uni-buehne.tisch-buehne { flex: 1 1 auto; height: auto; min-height: 0; border: none; border-radius: 0; }
+.lande-rahmen.lande-voll .tisch-buehne .uni-leinwand canvas { touch-action: none; }
+/* im Vollbild gehört der Bildschirm dem Flug: Tafeln nur, wenn Platz ist */
+.lande-rahmen.lande-voll .tisch-leiste { display: none; }
+@media (min-width: 68rem) and (min-aspect-ratio: 5/4) {
+  .lande-rahmen.lande-voll { flex-direction: row; }
+  .lande-rahmen.lande-voll .tisch-leiste {
+    display: flex;
+    width: 19rem;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    overflow-y: auto;
+    border-top: none;
+    border-left: 1px solid var(--uni-linie);
+  }
+  .lande-rahmen.lande-voll .tisch-tafel { flex: none; }
+}
+@media (max-width: 52rem) {
+  .lande-rahmen .tisch-info { padding: 0.4rem 0.55rem 0.5rem; }
+  /* Handy: dasselbe Cockpit wie am PC, nur enger gepackt. Fünf schwebende Felder, in jedem oben das
+     Instrument und darunter die Zahl (Wunsch 2026-12-31). Titel und Trainer-Satz stehen oben im Bild. */
+  .lhud { left: 0.4rem; right: 0.4rem; bottom: 0.45rem; }
+  .lhud-status { max-width: calc(100% - 2rem); padding: 0.22rem 1.4rem 0.2rem; font-size: 0.56rem; gap: 0.4rem; clip-path: polygon(0.8rem 0, calc(100% - 0.8rem) 0, 100% 100%, 0 100%); }
+  .lhud-status-hilfe { display: none; }
+  .lhud-module {
+    grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.22rem; padding: 0.26rem;
+    border: 1px solid var(--lhud-kante); border-top-width: 2px; border-radius: var(--radius-m);
+    box-shadow: 0 0 1.1rem color-mix(in srgb, var(--uni-labor) 16%, transparent);
+  }
+  .lhud-modul { display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-start; gap: 0.12rem; height: 5.5rem; padding: 1.05rem 0.15rem 0.25rem; }
+  .lhud-name { right: 0; padding: 0.2rem 0.2rem 0.14rem; font-size: 0.47rem; letter-spacing: 0.05em; text-align: center; clip-path: none; }
+  .lhud-links { align-items: center; gap: 0.1rem; }
+  .lhud-wert { gap: 0.15rem; }
+  .lhud-wert b { font-size: 1.02rem; }
+  .lhud-wert i { font-size: 0.5rem; }
+  .lhud-zusatz, .lhud-prozent, .lhud-tank-zeile { display: none; }
+  .lhud-bild { display: flex; flex: 1 1 auto; justify-content: center; height: auto; min-height: 0; margin: 0; width: 100%; }
+  .lhud-bild svg, .lhud-tank .lhud-bild svg, .lhud-drift .lhud-bild svg { height: 100%; max-width: 100%; }
+  .lhud-pfeil { display: none; }
+  .lhud-tank .lhud-bild { display: flex; }
+  .lhud-status { font-size: 0.52rem; letter-spacing: 0.05em; overflow: hidden; }
+  .lande-finger .lande-tasten { bottom: 7.6rem; }
+  .lande-rahmen .tisch-titel { font-size: 1rem; }
+  .lande-rahmen .tisch-zeile { font-size: 0.8rem; }
+  .lande-karte { bottom: 0.7rem; }
+  .uni-buehne.tisch-buehne:has(.lhud) { height: clamp(30rem, calc(100dvh - 9rem), 42rem); }
 }
 
 /* =========================================================================

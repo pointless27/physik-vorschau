@@ -106,7 +106,7 @@
         "Am Äquator bewegt sich der Boden durch die Erdrotation mit rund 1 670 km/h.",
         "Der mittlere Abstand Erde–Sonne ist so wichtig, dass er eine eigene Einheit hat: die Astronomische Einheit, 1 AE = 149 597 870,7 km."
       ],
-      themen: ["jahreszeiten", "schwerelos", "planetenentstehung", "gezeiten", "einschlaege", "weltraumwetter", "gravitation", "kepler", "impuls-schwerpunkt", "scheinkraefte", "erde-rast", "kopf-fuesse", "gps", "himmelsfarbe", "sternenstaub", "zeitdilatation", "auswahlregeln", "exoplaneten"]
+      themen: ["erde-entstehung", "wasser-alter", "jahreszeiten", "schwerelos", "planetenentstehung", "gezeiten", "einschlaege", "weltraumwetter", "gravitation", "kepler", "impuls-schwerpunkt", "scheinkraefte", "erde-rast", "kopf-fuesse", "gps", "himmelsfarbe", "sternenstaub", "zeitdilatation", "auswahlregeln", "exoplaneten"]
     },
     {
       id: "mond", name: "Mond", art: "Begleiter der Erde",
@@ -127,7 +127,7 @@
         "Zwölf Menschen sind zwischen 1969 und 1972 auf dem Mond gelaufen. Einer von ihnen ließ dort einen Hammer und eine Feder fallen: Beide kamen gleichzeitig unten an.",
         "Im Modell siehst du die Mondphase: Die beleuchtete Seite zeigt zur Sonne, und die Stellung entspricht ungefähr der heutigen."
       ],
-      themen: ["mond-sonne", "mondfinsternis", "planetenentstehung", "gezeiten", "einschlaege", "gravitation", "bewegung-1d", "impuls-schwerpunkt", "hammer-feder", "entfernungen"]
+      themen: ["mond-in-stunden", "mond-sonne", "mondfinsternis", "planetenentstehung", "gezeiten", "einschlaege", "gravitation", "bewegung-1d", "impuls-schwerpunkt", "hammer-feder", "entfernungen"]
     },
     {
       id: "mars", name: "Mars", art: "Planet · Nr. 4 von 8",

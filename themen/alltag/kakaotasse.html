@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <link rel="preload" href="../../extern/schriften/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../extern/schriften/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Astrophysikus">
+  <meta property="og:title" content="Die Tasse Kakao, die beim Klopfen die Tonhöhe wechselt">
+  <meta property="og:description" content="Rühr Kakaopulver in heiße Milch und klopf mit dem Löffel auf den Tassenboden: Der Ton wandert viele Sekunden lang. Dahinter steckt Schall, der sich in der Tasse sehr seltsam benimmt.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Die Tasse Kakao, die beim Klopfen die Tonhöhe wechselt</title>
+  <meta name="description" content="Rühr Kakaopulver in heiße Milch und klopf mit dem Löffel auf den Tassenboden: Der Ton wandert viele Sekunden lang. Dahinter steckt Schall, der sich in der Tasse sehr seltsam benimmt.">
+
+  <link rel="stylesheet" href="../../css/stil.css">
+
+  <link rel="stylesheet" href="../../extern/katex/katex.min.css">
+  <script defer src="../../extern/katex/katex.min.js"></script>
+  <script defer src="../../extern/katex/contrib/auto-render.min.js" onload="starteFormeln()"></script>
+
+  <script src="../../js/daten.js"></script>
+  <script src="../../js/seite.js"></script>
+  <script src="../../js/effekte.js"></script>
+  <script src="../../js/interaktiv.js"></script>
+  <script src="../../js/modelle/kakaotasse.js"></script>
+  <script type="application/json" id="symbole">
+  {
+    "c": "Schallgeschwindigkeit in der Flüssigkeit mit Bläschen",
+    "c_W": "Schallgeschwindigkeit in Wasser ohne Bläschen",
+    "f": "Frequenz des Tons, den die Flüssigkeitssäule von sich gibt",
+    "h": "Füllhöhe der Tasse",
+    "x": "Anteil der Luftbläschen am Volumen",
+    "ρ": "Dichte des Gemischs aus Wasser und Bläschen",
+    "ρ_W": "Dichte von Wasser",
+    "κ": "Kompressibilität des Gemischs: wie stark das Volumen je Pascal Druck schrumpft",
+    "κ_W": "Kompressibilität von Wasser",
+    "κ_L": "Kompressibilität von Luft bei schnellen Druckwechseln",
+    "V": "Volumen der Luft, die ein Kubikzentimeter Wasser gelöst halten kann"
+  }
+  </script>
+</head>
+<body data-thema="kakaotasse">
+  <main>
+    <article class="thema">
+      <header>
+        <svg class="titelbild" viewBox="0 0 240 130" aria-hidden="true" focusable="false"><path class="t k" d="M70 34V112H150V34"/><path class="t" d="M150 52C176 52 176 92 150 92"/><path class="a" d="M72 50L148 50"/><circle class="a n" cx="84" cy="98" r="3"/><circle class="a n" cx="98" cy="84" r="2.5"/><circle class="a n" cx="112" cy="102" r="3"/><circle class="a n" cx="126" cy="90" r="2.5"/><circle class="a n" cx="138" cy="100" r="2"/><circle class="a n" cx="90" cy="68" r="2"/><circle class="a n" cx="120" cy="66" r="3"/><circle class="a n" cx="104" cy="60" r="2"/><circle class="a n" cx="136" cy="72" r="2.5"/><path class="b k" d="M124 108L160 12"/><path class="l" d="M118.2 110.3L117.3 109.1L116.2 108.1L114.9 107.3L113.6 106.7L112.2 106.2L110.7 106L109.3 106L107.8 106.2L106.4 106.7L105.1 107.3L103.8 108.1L102.7 109.1L101.8 110.3"/><path class="l" d="M123.9 106.2L122.3 104.3L120.5 102.6L118.4 101.2L116.1 100.1L113.7 99.4L111.3 99L108.7 99L106.3 99.4L103.9 100.1L101.6 101.2L99.5 102.6L97.7 104.3L96.1 106.2"/><path class="l k" d="M196 112L214 112"/><path class="l k" d="M196 90L214 90"/><path class="l k" d="M196 68L214 68"/><path class="l k" d="M196 46L214 46"/><path class="l" d="M226 112L226 44M229.6 50L226 44L222.4 50"/></svg>
+        <h1>Die Tasse Kakao, die beim Klopfen die <span class="betont">Tonhöhe</span> wechselt</h1>
+        <p class="untertitel">Rühr Kakaopulver in heiße Milch und klopf mit dem Löffel auf den Tassenboden. Der Ton bleibt viele Sekunden lang nicht, wo er war.</p>
+      </header>
+
+      <section class="erklaerung">
+
+        <div class="schaetzfrage">
+          <span class="titel">Schätz mal</span>
+          <p class="frage-text">In Luft läuft Schall mit etwa 340 m/s, in Wasser mit etwa 1500 m/s. Wie schnell ist er in Wasser, in dem 1 % des Volumens aus winzigen Luftbläschen besteht?</p>
+          <div class="wahl">
+            <button>Fast so schnell wie in Wasser</button>
+            <button>Irgendwo zwischen Luft und Wasser</button>
+            <button data-richtig>Langsamer als in Luft</button>
+          </div>
+          <p class="aufloesung" hidden><strong class="ergebnis"></strong>Es sind nur rund 120 m/s, ein Drittel des Werts in Luft und ein Zwölftel des Werts in Wasser. Genau das hörst du, wenn du auf eine frisch umgerührte Tasse Kakao klopfst.</p>
+        </div>
+
+        <div class="schnell">
+          <span class="titel">Die Antwort in 30 Sekunden</span>
+          <p>Beim Einrühren von Kakaopulver entstehen in der heißen Flüssigkeit unzählige winzige Luftbläschen. Sie machen die Flüssigkeit kaum leichter, aber viel leichter zusammendrückbar, und in einem Stoff, der schwer und weich zugleich ist, läuft Schall sehr langsam. Der Ton, den du beim Klopfen auf den Tassenboden hörst, ist eine Schallwelle, die in der Flüssigkeit zwischen Boden und Oberfläche hin und her läuft. Je langsamer der Schall, desto tiefer dieser Ton. Direkt nach dem Rühren klingt die Tasse deshalb bis zu drei Oktaven tiefer, und während die Bläschen aufsteigen und platzen, klettert der Ton etwa eine Minute lang wieder nach oben.</p>
+          <figure class="abbildung">
+            <svg class="abb" viewBox="0 0 560 330" role="img" aria-label="Diagramm: Die Schallgeschwindigkeit in Wasser fällt mit wachsendem Anteil an Luftbläschen von 1480 Meter pro Sekunde steil ab, liegt ab etwa 0,1 Prozent Luft unter dem Wert für Luft, erreicht bei 50 Prozent ihr Minimum von 24 Meter pro Sekunde und steigt erst bei fast reiner Luft wieder auf 343 Meter pro Sekunde."><line class="hilfslinie" x1="70" y1="40" x2="70" y2="270"/><text x="70" y="287" class="klein" text-anchor="middle">0,001 %</text><line class="hilfslinie" x1="162" y1="40" x2="162" y2="270"/><text x="162" y="287" class="klein" text-anchor="middle">0,01 %</text><line class="hilfslinie" x1="254" y1="40" x2="254" y2="270"/><text x="254" y="287" class="klein" text-anchor="middle">0,1 %</text><line class="hilfslinie" x1="346" y1="40" x2="346" y2="270"/><text x="346" y="287" class="klein" text-anchor="middle">1 %</text><line class="hilfslinie" x1="438" y1="40" x2="438" y2="270"/><text x="438" y="287" class="klein" text-anchor="middle">10 %</text><line class="hilfslinie" x1="530" y1="40" x2="530" y2="270"/><text x="530" y="287" class="klein" text-anchor="middle">100 %</text><line class="hilfslinie" x1="70" y1="270" x2="530" y2="270"/><text x="62" y="274" class="klein" text-anchor="end">10</text><line class="hilfslinie" x1="70" y1="170" x2="530" y2="170"/><text x="62" y="174" class="klein" text-anchor="end">100</text><line class="hilfslinie" x1="70" y1="70.1" x2="530" y2="70.1"/><text x="62" y="74.1" class="klein" text-anchor="end">1000</text><line class="achse" x1="70" y1="270" x2="530" y2="270"/><line class="achse" x1="70" y1="40" x2="70" y2="270"/><text x="300" y="310" class="klein" text-anchor="middle">Anteil der Luftbläschen am Volumen</text><text x="18" y="24" class="klein" text-anchor="start">Schallgeschwindigkeit in m/s</text><line class="hilfslinie kupfer" x1="70" y1="53.1" x2="530" y2="53.1"/><text x="526" y="47.1" class="klein kupfer halo" text-anchor="end">Wasser ohne Bläschen: 1480 m/s</text><line class="hilfslinie kupfer" x1="70" y1="116.5" x2="530" y2="116.5"/><text x="78" y="131.5" class="klein kupfer halo" text-anchor="start">Luft: 343 m/s</text><path class="kurve blau" d="M70 56.2L88.4 57.8L103.7 59.7L114.5 61.4L134.4 65.5L145.1 68.2L160.5 72.8L178.9 79.3L191.1 84.2L217.2 95.7L252.5 113L298.5 137L384.3 182.8L410.4 196.4L434.9 208.7L457.9 219.4L474.8 226.2L484 229.2L494.7 231.7L500.9 232.3L505.5 232.2L510.1 231.3L513.1 230.2L516.2 228.3L519.3 225.3L522.3 220.5L523.9 216.9L525.4 212L526.9 204.5L528.5 191.1L530 116.4"/><circle class="punkt blau" cx="309.4" cy="142.8" r="4"/><text x="319.4" y="136.8" class="klein blau halo" text-anchor="start">0,4 %: 187 m/s</text><circle class="punkt blau" cx="346" cy="162.4" r="4"/><text x="356" y="158.4" class="klein blau halo" text-anchor="start">1 %: 120 m/s</text><circle class="punkt blau" cx="502.3" cy="232.3" r="4"/><text x="496.3" y="250.3" class="klein blau halo" text-anchor="end">50 %: 24 m/s</text></svg>
+<figcaption>Abb. 1: Schallgeschwindigkeit in Wasser mit Luftbläschen (beide Achsen in Zehnerschritten). Schon ein Zehntelprozent Luft bringt den Schall fast auf das Tempo in Luft herunter. Mit 1 % Luft sind es 120 m/s, und bei halb Wasser, halb Luft nur noch 24 m/s.</figcaption>
+          </figure>
+        </div>
+
+        <ul class="zahlen">
+          <li><span class="wert">120 m/s</span><span class="was">Schallgeschwindigkeit in Wasser mit 1 % Luftbläschen (ohne Bläschen: 1480 m/s)</span></li>
+          <li><span class="wert">knapp 3 Oktaven</span><span class="was">so weit fiel der Ton in der ersten Messung von 1982, also auf ein Siebtel der Frequenz</span></li>
+          <li><span class="wert">0,4 %</span><span class="was">Luftanteil, der dafür schon genügt</span></li>
+          <li><span class="wert">15 000-mal</span><span class="was">leichter als Wasser lässt sich Luft zusammendrücken</span></li>
+        </ul>
+
+        <figure class="bildstrecke">
+          <span class="titel">Eine Minute in vier Bildern</span>
+          <ol>
+            <li><svg class="abb" viewBox="0 0 200 140" role="img" aria-label="Tasse mit vielen Bläschen, ein Löffel rührt"><circle class="kurve duenn" cx="62.2" cy="80.5" r="2.2"/><circle class="kurve duenn" cx="108.3" cy="76.5" r="2.8"/><circle class="kurve duenn" cx="50.5" cy="50.7" r="2.2"/><circle class="kurve duenn" cx="63.6" cy="63.1" r="2.8"/><circle class="kurve duenn" cx="78" cy="96.8" r="2.2"/><circle class="kurve duenn" cx="73" cy="98.2" r="1.6"/><circle class="kurve duenn" cx="89.2" cy="98.6" r="2.8"/><circle class="kurve duenn" cx="72.5" cy="50.8" r="1.6"/><circle class="kurve duenn" cx="56.8" cy="103.6" r="1.6"/><circle class="kurve duenn" cx="66.5" cy="51.7" r="2.2"/><circle class="kurve duenn" cx="78.1" cy="90.3" r="2.2"/><circle class="kurve duenn" cx="94.6" cy="101.6" r="2.2"/><circle class="kurve duenn" cx="95.5" cy="82.3" r="1.6"/><circle class="kurve duenn" cx="105.8" cy="55.5" r="1.6"/><circle class="kurve duenn" cx="79.7" cy="64.4" r="2.8"/><circle class="kurve duenn" cx="75.7" cy="85.1" r="2.2"/><circle class="kurve duenn" cx="74.6" cy="96.7" r="2.8"/><circle class="kurve duenn" cx="69.9" cy="82.8" r="2.8"/><circle class="kurve duenn" cx="61.8" cy="68.9" r="1.6"/><circle class="kurve duenn" cx="104.2" cy="105.5" r="2.8"/><circle class="kurve duenn" cx="93.3" cy="89.1" r="2.2"/><circle class="kurve duenn" cx="111.6" cy="100.7" r="2.8"/><circle class="kurve duenn" cx="53.1" cy="86.7" r="2.8"/><circle class="kurve duenn" cx="102.5" cy="82.1" r="2.2"/><circle class="kurve duenn" cx="54.5" cy="77" r="2.8"/><circle class="kurve duenn" cx="113.3" cy="55" r="1.6"/><circle class="kurve duenn" cx="73.9" cy="58.4" r="2.2"/><circle class="kurve duenn" cx="75" cy="73.3" r="1.6"/><circle class="kurve duenn" cx="49" cy="84.4" r="1.6"/><circle class="kurve duenn" cx="71.7" cy="82.8" r="2.8"/><circle class="kurve duenn" cx="105.9" cy="104.9" r="2.8"/><circle class="kurve duenn" cx="62" cy="52" r="1.6"/><circle class="kurve duenn" cx="51.2" cy="83.6" r="1.6"/><circle class="kurve duenn" cx="110.5" cy="104.4" r="2.2"/><path class="kurve" d="M40 34L40 112L120 112L120 34"/><line class="hilfslinie" x1="40" y1="44" x2="120" y2="44"/><line class="kurve kupfer" x1="70" y1="102" x2="104" y2="14"/><line class="achse" x1="160" y1="24" x2="160" y2="116"/><text x="160" y="16" class="klein" text-anchor="middle">hoch</text><text x="160" y="131" class="klein" text-anchor="middle">tief</text></svg>
+<p>Du rührst das Pulver ein. In der Flüssigkeit hängen jetzt unzählige Bläschen, die du einzeln gar nicht siehst.</p></li>
+            <li><svg class="abb" viewBox="0 0 200 140" role="img" aria-label="Tasse mit vielen Bläschen, der Löffel klopft auf den Boden, der Ton ist tief"><circle class="kurve duenn" cx="87.5" cy="58.7" r="1.6"/><circle class="kurve duenn" cx="112.6" cy="69" r="2.2"/><circle class="kurve duenn" cx="111.2" cy="100.2" r="2.2"/><circle class="kurve duenn" cx="71.6" cy="98.7" r="2.2"/><circle class="kurve duenn" cx="89.8" cy="83.4" r="2.8"/><circle class="kurve duenn" cx="53" cy="104.5" r="2.8"/><circle class="kurve duenn" cx="64.4" cy="85.5" r="2.8"/><circle class="kurve duenn" cx="62.2" cy="66.9" r="2.2"/><circle class="kurve duenn" cx="81.4" cy="80.7" r="1.6"/><circle class="kurve duenn" cx="99.6" cy="105.3" r="2.2"/><circle class="kurve duenn" cx="47.4" cy="84.5" r="2.8"/><circle class="kurve duenn" cx="55.1" cy="85.5" r="2.2"/><circle class="kurve duenn" cx="77.7" cy="88" r="2.2"/><circle class="kurve duenn" cx="87.4" cy="65.6" r="2.2"/><circle class="kurve duenn" cx="47.5" cy="53.4" r="2.8"/><circle class="kurve duenn" cx="47.4" cy="70.7" r="2.8"/><circle class="kurve duenn" cx="77" cy="83.2" r="2.2"/><circle class="kurve duenn" cx="58.1" cy="60.4" r="2.2"/><circle class="kurve duenn" cx="103.4" cy="64.8" r="2.2"/><circle class="kurve duenn" cx="53.1" cy="95.5" r="2.8"/><circle class="kurve duenn" cx="92.5" cy="57.4" r="2.8"/><circle class="kurve duenn" cx="61.1" cy="95" r="1.6"/><circle class="kurve duenn" cx="68.3" cy="88" r="2.8"/><circle class="kurve duenn" cx="93.5" cy="55.7" r="2.2"/><circle class="kurve duenn" cx="110.5" cy="87.8" r="1.6"/><circle class="kurve duenn" cx="75.8" cy="97.9" r="1.6"/><circle class="kurve duenn" cx="51.4" cy="91.6" r="1.6"/><circle class="kurve duenn" cx="106.2" cy="75.3" r="1.6"/><circle class="kurve duenn" cx="99.5" cy="51.9" r="1.6"/><circle class="kurve duenn" cx="67.4" cy="96.8" r="2.8"/><circle class="kurve duenn" cx="58.5" cy="65.6" r="2.8"/><circle class="kurve duenn" cx="51.8" cy="84.7" r="2.8"/><circle class="kurve duenn" cx="54.8" cy="66.3" r="2.2"/><circle class="kurve duenn" cx="77.6" cy="85.5" r="2.2"/><path class="kurve" d="M40 34L40 112L120 112L120 34"/><line class="hilfslinie" x1="40" y1="44" x2="120" y2="44"/><line class="kurve kupfer" x1="84" y1="108" x2="112" y2="18"/><path class="kurve duenn" d="M86.3 119.7L85.5 120.9L83.1 122.7L80 123.3L76.9 122.7L74.5 120.9L73.7 119.7"/><path class="kurve duenn" d="M90.9 121.6L89.5 123.6L87.6 125.4L85.3 126.7L82.7 127.5L80 127.8L77.3 127.5L74.7 126.7L72.4 125.4L70.5 123.6L69.1 121.6"/><line class="achse" x1="160" y1="24" x2="160" y2="116"/><text x="160" y="16" class="klein" text-anchor="middle">hoch</text><text x="160" y="131" class="klein" text-anchor="middle">tief</text><circle class="punkt blau" cx="160" cy="108.6" r="5"/></svg>
+<p>Löffel raus, auf den Boden klopfen: Der Ton ist dumpf und tief, weil der Schall in der Tasse kriecht.</p></li>
+            <li><svg class="abb" viewBox="0 0 200 140" role="img" aria-label="Tasse mit weniger Bläschen, der Ton ist höher"><circle class="kurve duenn" cx="74.5" cy="72.9" r="2.2"/><circle class="kurve duenn" cx="56.6" cy="50.3" r="2.8"/><circle class="kurve duenn" cx="113.1" cy="74.3" r="2.8"/><circle class="kurve duenn" cx="61.1" cy="91.7" r="2.8"/><circle class="kurve duenn" cx="96.9" cy="103.9" r="2.8"/><circle class="kurve duenn" cx="69.2" cy="62.7" r="1.6"/><circle class="kurve duenn" cx="104.3" cy="104.4" r="1.6"/><circle class="kurve duenn" cx="101.1" cy="52.5" r="2.8"/><circle class="kurve duenn" cx="80.8" cy="61.1" r="2.2"/><circle class="kurve duenn" cx="85.2" cy="50.7" r="2.8"/><circle class="kurve duenn" cx="54.2" cy="78.2" r="1.6"/><circle class="kurve duenn" cx="91.1" cy="79.4" r="2.2"/><path class="kurve" d="M40 34L40 112L120 112L120 34"/><line class="hilfslinie" x1="40" y1="44" x2="120" y2="44"/><line class="kurve kupfer" x1="84" y1="108" x2="112" y2="18"/><path class="kurve duenn" d="M86.3 119.7L85.5 120.9L83.1 122.7L80 123.3L76.9 122.7L74.5 120.9L73.7 119.7"/><path class="kurve duenn" d="M90.9 121.6L89.5 123.6L87.6 125.4L85.3 126.7L82.7 127.5L80 127.8L77.3 127.5L74.7 126.7L72.4 125.4L70.5 123.6L69.1 121.6"/><line class="achse" x1="160" y1="24" x2="160" y2="116"/><text x="160" y="16" class="klein" text-anchor="middle">hoch</text><text x="160" y="131" class="klein" text-anchor="middle">tief</text><circle class="punkt blau" cx="160" cy="65.4" r="5"/></svg>
+<p>Die Bläschen steigen auf und platzen. Mit jedem Schlag klingt die Tasse ein Stück höher.</p></li>
+            <li><svg class="abb" viewBox="0 0 200 140" role="img" aria-label="Tasse ohne Bläschen, der Ton ist hoch"><path class="kurve" d="M40 34L40 112L120 112L120 34"/><line class="hilfslinie" x1="40" y1="44" x2="120" y2="44"/><line class="kurve kupfer" x1="84" y1="108" x2="112" y2="18"/><path class="kurve duenn" d="M86.3 119.7L85.5 120.9L83.1 122.7L80 123.3L76.9 122.7L74.5 120.9L73.7 119.7"/><path class="kurve duenn" d="M90.9 121.6L89.5 123.6L87.6 125.4L85.3 126.7L82.7 127.5L80 127.8L77.3 127.5L74.7 126.7L72.4 125.4L70.5 123.6L69.1 121.6"/><line class="achse" x1="160" y1="24" x2="160" y2="116"/><text x="160" y="16" class="klein" text-anchor="middle">hoch</text><text x="160" y="131" class="klein" text-anchor="middle">tief</text><circle class="punkt blau" cx="160" cy="29.5" r="5"/></svg>
+<p>Nach etwa einer Minute ist die Luft heraus. Der Ton ist hell und bleibt, wo er ist.</p></li>
+          </ol>
+        </figure>
+
+        <p class="ganze-geschichte">Die ganze Geschichte</p>
+
+        <h2 id="ton">Was hörst du da eigentlich?</h2>
+
+        <p class="kern">Der Ton, der wandert, kommt aus der Flüssigkeit und nicht aus dem Porzellan.</p>
+
+        <p>Wenn der Löffel den Tassenboden trifft, bekommt die Flüssigkeit darüber einen kurzen Stoß. Er läuft als Druckwelle nach oben, wird an der Oberfläche zurückgeworfen, läuft nach unten, wird am Boden wieder zurückgeworfen und so weiter. Aus diesem Hin und Her bildet sich eine <strong>stehende Welle</strong>, so wie auf einer Gitarrensaite oder in einer Orgelpfeife. Welche Tonhöhe dazu gehört, bestimmen die beiden Enden. Am harten Boden kann die Flüssigkeit nicht ausweichen, dort schwankt der Druck am stärksten. An der Oberfläche kann sie frei auf und ab, dort bleibt der Druck beim Luftdruck. Zwischen einer Stelle größter Schwankung und der nächsten Stelle ohne Schwankung liegt bei jeder Welle genau ein Viertel der Wellenlänge. Die tiefste Schwingung, die in die Tasse passt, hat also eine Wellenlänge von viermal der Füllhöhe (Abb. 2).</p>
+
+        <figure class="abbildung">
+          <svg class="abb" viewBox="0 0 520 300" role="img" aria-label="Tasse im Schnitt. Eine blaue Fläche zeigt die Stärke der Druckschwankung der stehenden Schallwelle: am Boden breit, zur Oberfläche hin schmaler bis auf null. Die Füllhöhe entspricht einem Viertel der Wellenlänge."><defs><marker id="pfeil-abb2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="punkt" d="M0 0L10 5 0 10z"/></marker></defs><path class="flaeche" d="M190 250L190.7 232L192.9 214L196.5 196L198.8 187L202.9 173.5L205.9 164.5L211 151L220.7 128.5L233.7 101.5L250 70L266.3 101.5L275.1 119.5L285.3 142L294.1 164.5L301.2 187L303.5 196L306.3 209.5L309.3 232L310 250Z"/><path class="kurve blau" d="M190 250L190.7 232L192.9 214L196.5 196L198.8 187L202.9 173.5L205.9 164.5L211 151L220.7 128.5L233.7 101.5L250 70"/><path class="kurve blau" d="M250 70L266.3 101.5L275.1 119.5L285.3 142L294.1 164.5L301.2 187L303.5 196L306.3 209.5L309.3 232L310 250"/><path class="kurve" d="M170 48L170 250L330 250L330 48"/><line class="hilfslinie" x1="170" y1="70" x2="330" y2="70"/><line class="hilfslinie" x1="250" y1="70" x2="250" y2="250"/><text x="344" y="74" class="klein" text-anchor="start">Oberfläche: Druck schwankt nicht</text><text x="344" y="248" class="klein" text-anchor="start">Boden: Druck schwankt</text><text x="344" y="262" class="klein" text-anchor="start">am stärksten</text><g class="pfeil duenn"><line x1="120" y1="250" x2="120" y2="70" marker-end="url(#pfeil-abb2)"/></g><g class="pfeil duenn"><line x1="120" y1="70" x2="120" y2="250" marker-end="url(#pfeil-abb2)"/></g><text x="110" y="156" class="klein" text-anchor="end">Füllhöhe</text><text x="110" y="170" class="klein" text-anchor="end">= ¼ Wellenlänge</text><text x="250" y="288" class="klein" text-anchor="middle">Löffel klopft auf den Boden</text><g class="pfeil duenn"><line x1="250" y1="276" x2="250" y2="258" marker-end="url(#pfeil-abb2)"/></g><text x="250" y="210" class="klein blau halo" text-anchor="middle">Stärke der</text><text x="250" y="224" class="klein blau halo" text-anchor="middle">Druckschwankung</text></svg>
+<figcaption>Abb. 2: Die stehende Schallwelle in der Tasse. Die blaue Fläche zeigt, wie stark der Druck an jeder Höhe schwankt: am Boden am meisten, an der Oberfläche gar nicht. Die Füllhöhe ist ein Viertel der Wellenlänge.</figcaption>
+        </figure>
+
+        <p>Die Frequenz eines Tons ist Schallgeschwindigkeit geteilt durch Wellenlänge. Die Wellenlänge liegt durch die Füllhöhe fest, sie ändert sich beim Rühren nicht. Was sich ändert, ist die Schallgeschwindigkeit, und der Ton folgt ihr im gleichen Verhältnis: halbes Tempo, halbe Frequenz, eine Oktave tiefer. In einer Tasse mit 8 cm klarem Wasser liegt der Ton bei etwa 4600 Hz, das ist höher als die höchste Taste eines Klaviers. So hoch pfeift es nach dem Kakaorühren aber nicht, sondern eher wie ein tiefes „Tock“.</p>
+
+        <p>Ganz allein ist dieser Ton nicht. Auch das Porzellan selbst klingt beim Anschlagen, und dieser Klang ändert sich durch die Bläschen kaum. In einer niedrigen Tasse mit klarem Wasser ist der hohe Ton der Flüssigkeit sogar schwer herauszuhören. Deutlich wird er erst, wenn die Bläschen ihn nach unten ziehen, und in einem hohen Gefäß, wo er von vornherein tiefer liegt.</p>
+
+        <details class="rechnung">
+          <summary><span class="rechnung-notiz">Nachgerechnet</span> Wie hoch klingt die Tasse mit und ohne Bläschen?</summary>
+          <p>Die Wellenlänge ist das Vierfache der Füllhöhe $h$, also gilt für die Frequenz $f = c/(4h)$. Für $h = 8\,\mathrm{cm}$ und klares Wasser mit $c_W = 1480\,\mathrm{m/s}$:</p>
+          $$ f = \frac{1480\,\mathrm{m/s}}{4 \cdot 0{,}08\,\mathrm{m}} \approx 4600\,\mathrm{Hz} $$
+          <p>Mit 0,4 % Luftbläschen sinkt die Schallgeschwindigkeit auf $c = 187\,\mathrm{m/s}$ (nächster Kasten):</p>
+          $$ f = \frac{187\,\mathrm{m/s}}{0{,}32\,\mathrm{m}} \approx 580\,\mathrm{Hz} $$
+          <p>Das ist ein Achtel der Frequenz, also drei Oktaven tiefer, denn jede Oktave halbiert die Frequenz. Die Rechnung nimmt starre Wände an und trifft die Tonhöhe einer echten Tasse deshalb nur ungefähr. Das Verhältnis der beiden Töne stimmt besser als die einzelnen Werte.</p>
+        </details>
+
+        <h2 id="blaeschen">Warum bremsen Bläschen den Schall so stark?</h2>
+
+        <p class="kern">Das Gemisch ist fast so schwer wie Wasser und fast so weich wie Luft, und diese Kombination ist für Schall die langsamste.</p>
+
+        <p>Schall ist eine Kette von Stößen. Eine Schicht des Stoffs wird zusammengedrückt, federt zurück und schiebt dabei die nächste Schicht an. Wie schnell das weiterläuft, hängt von zwei Eigenschaften ab. Ist der Stoff steif, federt er kräftig zurück, und der Stoß kommt schnell voran. Ist er schwer, lässt sich jede Schicht nur träge in Bewegung setzen, und der Stoß kommt langsam voran. Wasser ist zwar 800-mal dichter als Luft, aber es ist so viel steifer, dass der Schall darin trotzdem mehr als viermal so schnell läuft.</p>
+
+        <p>Bläschen bringen dieses Verhältnis durcheinander. Luft lässt sich rund 15 000-mal leichter zusammendrücken als Wasser. Besteht nur 1 % des Volumens aus Luft, dann übernehmen die Bläschen fast das ganze Nachgeben: Trifft eine Druckwelle ein, schrumpfen sie, und das Wasser drumherum muss sich kaum verformen. Das Gemisch ist damit etwa 150-mal weicher als reines Wasser. Seine Dichte hat sich dagegen nur um 1 % geändert. Schwer wie Wasser und weich wie ein Schaumstoff: In so einem Stoff läuft Schall mit 120 m/s, langsamer als in jedem der beiden Bestandteile für sich.</p>
+
+        <div class="alltag">
+          <span class="titel">Eine Analogie</span>
+          <p>Stell dir eine Reihe schwerer Eisenkugeln vor, die durch Federn verbunden sind. Mit harten Stahlfedern läuft ein Stoß schnell von Kugel zu Kugel. Tauschst du die Federn gegen weiche Gummibänder, bleiben die Kugeln genauso schwer, aber jede braucht jetzt viel länger, um die nächste in Gang zu bringen. Die Bläschen sind die Gummibänder, das Wasser sind die Kugeln.</p>
+        </div>
+
+        <p>Abb. 1 zeigt, wie früh das einsetzt. Schon 0,1 % Luft drücken die Schallgeschwindigkeit auf rund 370 m/s. Am langsamsten ist der Schall bei halb Wasser, halb Luft mit 24 m/s, das sind 86 km/h. Ein Auto auf der Landstraße wäre schneller als sein eigener Schall in diesem Schaum. Erst wenn fast nur noch Luft übrig ist, steigt die Kurve wieder auf die 340 m/s der Luft.</p>
+
+        <details class="rechnung">
+          <summary><span class="rechnung-notiz">Nachgerechnet</span> Wie schnell ist Schall in Wasser mit 1 % Luft?</summary>
+          <p>Die Schallgeschwindigkeit folgt aus Dichte $\rho$ und Kompressibilität $\kappa$ (Volumenänderung je Druck) über $c = 1/\sqrt{\rho\,\kappa}$. Im Gemisch mit Luftanteil $x$ addieren sich die Kompressibilitäten nach ihren Volumenanteilen, bei der Dichte zählt praktisch nur das Wasser:</p>
+          $$ \kappa = (1 - x)\,\kappa_W + x\,\kappa_L, \qquad \rho \approx (1 - x)\,\rho_W $$
+          <p>Mit $\kappa_W = 4{,}6 \cdot 10^{-10}\,\mathrm{Pa^{-1}}$, $\kappa_L = 7{,}0 \cdot 10^{-6}\,\mathrm{Pa^{-1}}$, $\rho_W = 1000\,\mathrm{kg/m^3}$ und $x = 0{,}01$:</p>
+          $$ \kappa = 7{,}1 \cdot 10^{-8}\,\mathrm{Pa^{-1}} $$
+          $$ c = \frac{1}{\sqrt{990\,\mathrm{kg/m^3} \cdot 7{,}1 \cdot 10^{-8}\,\mathrm{Pa^{-1}}}} \approx 120\,\mathrm{m/s} $$
+          <p>Für $x = 0{,}004$ kommen 187 m/s heraus. Der Wert für Luft gilt für schnelle Druckwechsel, bei denen die Luft im Bläschen keine Zeit hat, Wärme abzugeben. Sehr kleine Bläschen geben die Wärme doch ab und sind dann noch etwas weicher. Die Schallgeschwindigkeit läge damit bei 1 % Luft eher bei 100 m/s.</p>
+        </details>
+
+        <p>Hören kannst du das alles im folgenden Modell. Es rechnet mit denselben Formeln wie die beiden Kästen und spielt bei jedem Schlag den Ton, der dazu gehört.</p>
+
+        <figure class="interaktiv" data-modell="kakaoklopfen">
+          <span class="titel">Zum Ausprobieren</span>
+          <figcaption>Drück auf „Einrühren und klopfen“ und hör zu, wie der Ton der Tasse eine Minute lang ansteigt (Lautsprecher an). Jeder gelbe Punkt im Diagramm ist ein Schlag mit dem Löffel. Mit dem Regler stellst du ein, wie viel Luft das Rühren in die Flüssigkeit bringt. „Einmal klopfen“ spielt den Ton zum jetzigen Zeitpunkt, „Klares Wasser“ nimmt die Bläschen wieder heraus. Die gestrichelte Linie zeigt den Ton ohne Bläschen, die gepunktete den Ton, bei dem der Schall in der Tasse gerade so schnell wäre wie in Luft. Das Modell nimmt an, dass der Luftanteil alle 7 Sekunden auf die Hälfte fällt. Wie schnell es in deiner Tasse geht, hängt von Pulver und Temperatur ab. Die gelben Linien in der Tasse deuten die stehende Welle aus Abb. 2 an, die Bläschen sind stark vergrößert gezeichnet.</figcaption>
+        </figure>
+
+        <h2 id="woher">Woher kommen die Bläschen, und wohin gehen sie?</h2>
+
+        <p class="kern">Das Pulver bringt eingeschlossene Luft mit, und heißes Wasser gibt gelöste Luft frei.</p>
+
+        <p>Kakaopulver und Instantkaffee bestehen aus porösen Körnchen, zwischen denen und in denen Luft sitzt. Löst sich das Korn auf, bleibt die Luft als Schwarm feiner Bläschen in der Flüssigkeit zurück. Sie sind so klein, etwa ein Fünfzigstel Millimeter im Radius, dass du sie höchstens als leichte Trübung bemerkst. Kleine Bläschen steigen nur langsam auf. Deshalb dauert es etwa eine Minute, bis die meisten oben angekommen und geplatzt sind, und so lange steigt der Ton.</p>
+
+        <p>Rührst du noch einmal um, fällt der Ton wieder, denn dabei holst du Schaum und Bläschen von oben zurück in die Flüssigkeit und löst weitere von den Wänden. Jedes Mal fällt er aber weniger tief als zuvor, weil immer weniger Luft übrig ist.</p>
+
+        <p>Es geht sogar ganz ohne Pulver. In kaltem Leitungswasser ist Luft gelöst, so unsichtbar wie Zucker im Tee. Warmes Wasser kann weniger davon halten. Wird das Wasser im Boiler unter Druck erhitzt, bleibt die Luft zunächst gelöst, und erst wenn es aus dem Hahn schießt, perlt sie in Form feinster Bläschen aus. Das ist die milchige Trübung, die ein frisch gefülltes Glas heißes Leitungswasser ein paar Sekunden lang zeigt und die von unten nach oben verschwindet. Auch so ein Glas klingt beim Klopfen erst tief und dann immer höher. Wer genau hinhört, bemerkt in den ersten Sekunden sogar das Gegenteil: Der Ton sinkt zuerst, weil die Bläschen noch wachsen, und steigt erst danach.</p>
+
+        <details class="rechnung">
+          <summary><span class="rechnung-notiz">Nachgerechnet</span> Wie viel Luft wird heißes Leitungswasser los?</summary>
+          <p>Ein Kubikzentimeter Wasser kann an der Luft bei 20 °C etwa $V = 0{,}0187\,\mathrm{cm^3}$ Luft gelöst halten (Stickstoff und Sauerstoff zusammen), bei 40 °C nur noch $0{,}0142\,\mathrm{cm^3}$. Der Unterschied ist</p>
+          $$ 0{,}0187\,\mathrm{cm^3} - 0{,}0142\,\mathrm{cm^3} = 0{,}0045\,\mathrm{cm^3} $$
+          <p>je Kubikzentimeter Wasser, also knapp ein halbes Prozent des Volumens. Kommt davon der größte Teil als Bläschen heraus, landet man bei 0,3 bis 0,4 %. Das ist der Luftanteil, bei dem der Ton um drei Oktaven fällt.</p>
+        </details>
+
+        <p>Dasselbe passiert mit jedem Gas in jeder Flüssigkeit. Ein frisch eingeschenktes Bier oder ein Glas Sprudel klingt beim Klopfen dumpf, solange die Kohlensäure perlt, und eine Brausetablette im Wasserglas hält den Ton so lange unten, wie sie sprudelt.</p>
+
+        <h2 id="geschichte">Wer hat das herausgefunden?</h2>
+
+        <p class="kern">Ein Physiker in Berkeley, dem eine Bekannte den Trick an einer Tasse Kakao gezeigt hatte.</p>
+
+        <p>Frank Crawford von der Universität von Kalifornien veröffentlichte 1982 einen Aufsatz mit dem Titel „The hot chocolate effect“. Aufmerksam gemacht hatte ihn Nancy Steiner, der der wandernde Ton beim Kakaorühren aufgefallen war. Crawford ging der Sache mit einfachsten Mitteln nach. Statt einer Tasse nahm er einen hohen Messzylinder aus Glas, in dem der Ton tief genug liegt, um seine Höhe nach Gehör zu bestimmen. Den Boden schlug er mit einem Holzhämmerchen an, das er mit Klebeband umwickelt hatte, damit das Glas selbst möglichst wenig klirrt.</p>
+        <p>Mit kaltem Wasser, 28 cm hoch eingefüllt, hörte er etwa 1300 Hz. Daraus folgt eine Schallgeschwindigkeit von 1460 m/s, fast genau der Tabellenwert für Wasser. Das war der Beleg, dass wirklich die Wassersäule klingt. Eine ältere Erklärung hatte den Ton den Schwingungen des Glases zugeschrieben. Dann hätte er aber vom Durchmesser des Zylinders abhängen müssen, und das tat er nicht. Mit heißem Leitungswasser fiel der Ton auf ein Siebtel bis ein Achtel der Frequenz, also um knapp drei Oktaven. Crawford fing die aufsteigende Luft auf, kam auf einen Anteil von 0,3 bis 0,4 % und rechnete damit eine Absenkung auf ein Siebtel bis ein Achtel aus. Rechnung und Gehör passten zusammen.</p>
+
+        <p>Bekannt war die Wirkung von Bläschen auf den Schall schon länger, vor allem aus der Unterwasserakustik. Die Formel aus dem Rechenkasten trägt den Namen des britischen Physikers Albert Wood. In der Fachliteratur heißt die Erscheinung in der Tasse manchmal auch allassonischer Effekt.</p>
+        <div class="selbst">
+          <span class="titel">Probier es selbst</span>
+          <p>Du brauchst eine möglichst hohe Tasse oder ein dickwandiges Glas, einen Löffel, heißes Wasser oder heiße Milch und Kakaopulver (Instantkaffee oder Cappuccinopulver gehen genauso). Das Wasser muss nicht kochen, heiß aus dem Hahn genügt.</p>
+          <ol>
+            <li>Füll die Tasse zu drei Vierteln mit der heißen Flüssigkeit und klopf mit dem Löffel ein paarmal von innen auf den Boden. Merk dir den Ton.</li>
+            <li>Gib einen gehäuften Löffel Pulver hinein und rühr kräftig um.</li>
+            <li>Hör auf zu rühren und klopf sofort wieder auf den Boden, gleichmäßig etwa zweimal pro Sekunde, eine halbe Minute lang.</li>
+            <li>Rühr noch einmal um und klopf wieder.</li>
+          </ol>
+          <p>Nach dem Rühren ist der Ton viel tiefer als vorher und steigt dann Schlag für Schlag an. Nach dem zweiten Rühren fällt er wieder, aber nicht mehr so weit. Halt den Löffel beim Klopfen locker und triff immer dieselbe Stelle, sonst ändert sich der Klang schon durch den Anschlag. Mit kaltem Leitungswasser ohne Pulver passiert nichts: Die Luft bleibt darin gelöst, es gibt keine Bläschen, und der Ton steht still. Mit heißem Wasser direkt aus dem Hahn klappt es dagegen oft auch ohne Pulver, wenn du gleich nach dem Einfüllen klopfst.</p>
+        </div>
+        <div class="merkkasten">
+          <span class="titel">Das Wichtigste in Kürze</span>
+          <ul>
+            <li>Der Ton beim Klopfen auf den Tassenboden ist eine stehende Schallwelle in der Flüssigkeit. Die Füllhöhe ist ein Viertel ihrer Wellenlänge.</li>
+            <li>Seine Frequenz ist proportional zur Schallgeschwindigkeit in der Flüssigkeit.</li>
+            <li>Luftbläschen machen die Flüssigkeit viel weicher, aber kaum leichter. Dadurch sinkt die Schallgeschwindigkeit drastisch: mit 1 % Luft auf 120 m/s, weniger als in Luft.</li>
+            <li>Schon 0,4 % Luft senken den Ton um drei Oktaven. Während die Bläschen aufsteigen, steigt er etwa eine Minute lang wieder an.</li>
+            <li>Die Bläschen stammen aus dem Pulver oder aus gelöster Luft, die heißes Wasser freigibt.</li>
+          </ul>
+        </div>
+
+        <p>Wie Schall entsteht und warum seine Geschwindigkeit von Steifigkeit und Dichte abhängt, steht auf der Themenseite
+          <a href="../schwingungen-wellen/schall.html">Schall und Doppler-Effekt</a>.
+          Stehende Wellen auf Saiten und in Pfeifen erklärt
+          <a href="../schwingungen-wellen/ueberlagerung.html">Überlagerung, stehende Wellen und Schwebung</a>.
+          Wie winzig die Bewegungen sind, die dein Ohr dabei wahrnimmt, zeigt
+          <a href="ohr.html">Dein Ohr hört Bewegungen, die kleiner sind als ein Atom</a>.</p>
+
+      </section>
+    </article>
+  </main>
+</body>
+</html>

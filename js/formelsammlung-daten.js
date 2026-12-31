@@ -65,7 +65,7 @@ var FORMELSAMMLUNG = {
     "formeln": [
      "\\begin{aligned} f'(x_0) &= \\lim_{x\\to x_0}\\frac{f(x) - f(x_0)}{x - x_0} \\\\ &= \\lim_{h\\to 0}\\frac{f(x_0 + h) - f(x_0)}{h} \\end{aligned}"
     ],
-    "html": "<p>$f\\colon I \\to \\mathbb R$ (oder $\\mathbb C$) heißt\n<strong>differenzierbar in</strong> $x_0 \\in I$, wenn der Grenzwert\n$$ \\begin{aligned} f'(x_0) &= \\lim_{x\\to x_0}\\frac{f(x) - f(x_0)}{x - x_0} \\\\ &= \\lim_{h\\to 0}\\frac{f(x_0 + h) - f(x_0)}{h} \\end{aligned} $$\nexistiert. $f'(x_0)$ heißt <strong>Ableitung</strong>, der Bruch\n<strong>Differenzenquotient</strong>. Ist $f$ in jedem Punkt von\n$I$ differenzierbar, heißt $f$ differenzierbar und\n$f'\\colon I \\to \\mathbb R$ die Ableitungsfunktion.</p>",
+    "html": "<p>$f\\colon I \\to \\mathbb R$ (oder $\\mathbb C$) heißt\n<strong>differenzierbar in</strong> $x_0 \\in I$, wenn der Grenzwert\n$$ \\begin{aligned} f'(x_0) &= \\lim_{x\\to x_0}\\frac{f(x) - f(x_0)}{x - x_0} \\\\ &= \\lim_{h\\to 0}\\frac{f(x_0 + h) - f(x_0)}{h} \\end{aligned} $$\nexistiert. $f'(x_0)$ heißt <strong>Ableitung</strong>, der Bruch\n<strong>Differenzenquotient</strong>. Ist $f$ in jedem Punkt von\n$I$ differenzierbar, heißt $f$ differenzierbar und\n$f'\\colon I \\to \\mathbb R$ (oder $\\mathbb C$) die Ableitungsfunktion.</p>",
     "name": "Differenzierbarkeit",
     "tab": "vertiefung",
     "titel": "Definition"
@@ -7945,9 +7945,9 @@ var FORMELSAMMLUNG = {
     "art": "",
     "aus_text": false,
     "formeln": [
-     "\\begin{aligned} \\Delta\\varphi &= \\frac{4\\pi d}{\\lambda}\\sqrt{n_2^2 - n_1^2\\sin^2\\vartheta} \\; \\\\ &\\quad +\\; \\begin{cases} \\pi & \\text{genau eine Reflexion am dichteren Stoff} \\\\ 0 & \\text{keine oder beide} \\end{cases} \\end{aligned}"
+     "\\begin{aligned} \\Delta\\varphi &= \\frac{4\\pi d}{\\lambda}\\sqrt{n_2^2 - n_1^2\\sin^2\\vartheta} \\; \\\\ &\\quad +\\; \\begin{cases} \\pi & \\text{genau eine Reflexion} \\\\ & \\text{am dichteren Stoff} \\\\ 0 & \\text{keine oder beide} \\end{cases} \\end{aligned}"
     ],
-    "html": "<p>$$ \\begin{aligned} \\Delta\\varphi &= \\frac{4\\pi d}{\\lambda}\\sqrt{n_2^2 - n_1^2\\sin^2\\vartheta} \\; \\\\ &\\quad +\\; \\begin{cases} \\pi & \\text{genau eine Reflexion am dichteren Stoff} \\\\ 0 & \\text{keine oder beide} \\end{cases} \\end{aligned} $$\nVerstärkung bei $\\Delta\\varphi = 2\\pi m$, Auslöschung bei $\\Delta\\varphi = (2m + 1)\\pi$.</p>",
+    "html": "<p>$$ \\begin{aligned} \\Delta\\varphi &= \\frac{4\\pi d}{\\lambda}\\sqrt{n_2^2 - n_1^2\\sin^2\\vartheta} \\; \\\\ &\\quad +\\; \\begin{cases} \\pi & \\text{genau eine Reflexion} \\\\ & \\text{am dichteren Stoff} \\\\ 0 & \\text{keine oder beide} \\end{cases} \\end{aligned} $$\nVerstärkung bei $\\Delta\\varphi = 2\\pi m$, Auslöschung bei $\\Delta\\varphi = (2m + 1)\\pi$.</p>",
     "name": "Dünne Schicht",
     "tab": "vertiefung",
     "titel": "Dünne Schicht"
@@ -9998,7 +9998,7 @@ var FORMELSAMMLUNG = {
     "formeln": [
      "\\mathrm{d}I/\\mathrm{d}z = \\sigma\\,(N_2 - \\tfrac{g_2}{g_1}N_1)\\,I"
     ],
-    "html": "<p>Verstärkung durch stimulierte Emission, $\\mathrm{d}I/\\mathrm{d}z = \\sigma\\,(N_2 - \\tfrac{g_2}{g_1}N_1)\\,I$, setzt\nBesetzungsinversion voraus, die nur mit mindestens drei Niveaus zu erreichen ist. Der Resonator schwingt\nan, wenn $R_1R_2\\,e^{2(g - \\alpha_\\text{V})L} \\ge 1$. Er lässt nur Frequenzen im Abstand $c_0/(2nL)$ zu und formt\neinen Gaußstrahl mit der Divergenz $\\lambda/(\\pi w_0)$.</p>",
+    "html": "<p>Verstärkung durch stimulierte Emission, $\\mathrm{d}I/\\mathrm{d}z = \\sigma\\,(N_2 - \\tfrac{g_2}{g_1}N_1)\\,I$, setzt\nBesetzungsinversion voraus, die sich durch optisches Pumpen nur mit mindestens drei Niveaus erreichen lässt. Der Resonator schwingt\nan, wenn $R_1R_2\\,e^{2(g - \\alpha_\\text{V})L} \\ge 1$. Er lässt nur Frequenzen im Abstand $c_0/(2nL)$ zu und formt\neinen Gaußstrahl mit der Divergenz $\\lambda/(\\pi w_0)$.</p>",
     "name": "Laser auf einen Blick",
     "tab": "vertiefung",
     "titel": "Laser auf einen Blick"

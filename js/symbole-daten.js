@@ -231,6 +231,17 @@ var SYMBOLE = {
 "ω_D": "Debye-Kreisfrequenz",
 "ω_k,j": "Kreisfrequenz der Mode mit Wellenvektor k im Zweig j"
 },
+"antimaterie": {
+"A": "Aktivität: Zerfälle pro Sekunde",
+"A_+": "Zerfälle pro Sekunde, bei denen ein Positron entsteht",
+"E": "Energie",
+"c": "Lichtgeschwindigkeit, 3,00 · 10⁸ m/s",
+"f": "Anteil der Zerfälle mit Positron",
+"m": "Masse",
+"n_B": "Kernteilchen (Protonen und Neutronen) pro Kubikmeter",
+"n_γ": "Lichtteilchen der Hintergrundstrahlung pro Kubikmeter",
+"t": "mittlere Wartezeit zwischen zwei Positronen"
+},
 "arbeit-leistung": {
 "E_pot": "potentielle Energie",
 "F": "Kraft",
@@ -277,6 +288,20 @@ var SYMBOLE = {
 "z_2": "Endhöhe",
 "θ": "Winkel zwischen Kraft und Weg",
 "μ_H": "Haftreibungszahl"
+},
+"atom-aussehen": {
+"E": "Energie des Elektrons",
+"U": "Spannung, die die Elektronen beschleunigt",
+"a_0": "Bohrscher Radius",
+"c": "Lichtgeschwindigkeit",
+"e": "Elementarladung",
+"h": "Plancksche Konstante",
+"m_e": "Masse des Elektrons",
+"r": "Abstand des Elektrons vom Kern",
+"ħ": "Plancksche Konstante, geteilt durch 2π",
+"ε_0": "elektrische Feldkonstante",
+"λ": "Wellenlänge",
+"π": "Kreiszahl"
 },
 "atome": {
 "A": "Querschnittsfläche des Strahls",
@@ -661,6 +686,22 @@ var SYMBOLE = {
 "z_max": "Scheitelhöhe",
 "β": "Aufprallwinkel gegen die Waagerechte",
 "φ": "Abwurfwinkel gegen die Waagerechte"
+},
+"billard-chaos": {
+"G": "Gravitationskonstante",
+"a": "Beschleunigung der Kugel durch die Schwerkraft des Zuschauers",
+"d": "Durchmesser einer Billardkugel",
+"k": "Nummer der Kugel in der Kette",
+"l": "Weg der Kugel zwischen zwei Stößen",
+"m": "Masse des Zuschauers bzw. des Elektrons",
+"s": "Abstand des Zuschauers bzw. des Elektrons von der Kugel",
+"t": "Laufzeit der Kugel bis zum ersten Stoß",
+"v": "Geschwindigkeit der Kugel",
+"x": "seitlicher Versatz: Abstand zwischen geplantem und echtem Treffpunkt",
+"x_1": "seitlicher Versatz an der ersten Kugel",
+"x_k": "seitlicher Versatz an der k-ten Kugel",
+"x′": "seitlicher Versatz an der nächsten Kugel",
+"α′": "Winkelfehler nach dem Stoß: Abweichung der Laufrichtung vom Plan"
 },
 "bindungsenergie": {
 "A": "Massenzahl (Zahl der Nukleonen)",
@@ -2193,6 +2234,26 @@ var SYMBOLE = {
 "λ_0": "Wellenlänge im Labor (in Ruhe)",
 "π": "Kreiszahl 3,14159…"
 },
+"erde-entstehung": {
+"A": "Oberfläche der Erde",
+"C": "Trägheitsmoment der Erde",
+"E": "Wärme, die der Magma-Ozean abgeben muss",
+"G": "Gravitationskonstante",
+"L": "Drehimpuls von Erde und Mond zusammen",
+"M": "Masse der Erde",
+"T": "Temperatur",
+"a": "Abstand des Mondes vom Erdmittelpunkt",
+"c": "Wärmekapazität von Gestein je Kilogramm",
+"j": "abgestrahlte Leistung je Quadratmeter",
+"m": "Masse des Erdmantels",
+"m_M": "Masse des Mondes",
+"q": "Schmelzwärme von Gestein je Kilogramm",
+"t": "Zeit",
+"t_Tag": "Dauer einer Erdumdrehung",
+"π": "Kreiszahl",
+"σ": "Stefan-Boltzmann-Konstante",
+"ω": "Winkelgeschwindigkeit der Erddrehung"
+},
 "erde-rast": {
 "R": "Erdradius, 6371 km",
 "T": "Umlaufzeit (Tag bzw. Jahr)",
@@ -2685,6 +2746,15 @@ var SYMBOLE = {
 "ρ": "Hilfsgröße für den Konvergenzradius (Limes superior)",
 "ϱ": "Radius eines kleineren Kreises innerhalb des Konvergenzbereichs"
 },
+"galaxien-entstehung": {
+"G": "Gravitationskonstante, 6,674 · 10⁻¹¹ m³/(kg·s²)",
+"H_0": "Hubble-Konstante, das heutige Tempo der Expansion",
+"t": "Alter des Universums, als das Licht losflog",
+"t_ff": "Freifallzeit: so lange braucht eine Wolke, um unter ihrer eigenen Schwerkraft zusammenzufallen",
+"z": "Rotverschiebung: um den Faktor 1 + z wurde das Licht unterwegs gedehnt",
+"π": "Kreiszahl, 3,14159…",
+"ρ": "Dichte der Wolke (Masse pro Volumen)"
+},
 "galaxien-kollision": {
 "G": "Gravitationskonstante",
 "M": "Masse beider Galaxien zusammen, mit Dunkler Materie",
@@ -3014,6 +3084,20 @@ var SYMBOLE = {
 "ω": "Kreisfrequenz",
 "ω_0": "Eigenkreisfrequenz"
 },
+"groesstes-loch": {
+"G": "Gravitationskonstante",
+"L": "Körpergröße (Abstand zwischen Kopf und Füßen)",
+"M": "Masse des Schwarzen Lochs",
+"M_⊙": "Masse der Sonne, 1,99 · 10³⁰ kg",
+"R_S": "Schwarzschild-Radius, Radius des Ereignishorizonts",
+"V": "Volumen der Kugel mit dem Schwarzschild-Radius",
+"a": "Beschleunigung; Δa ist der Unterschied zwischen Füßen und Kopf",
+"c": "Lichtgeschwindigkeit",
+"r": "Abstand vom Mittelpunkt",
+"t": "Zeit, die das Licht für den Radius braucht",
+"π": "Kreiszahl, rund 3,14",
+"ρ": "mittlere Dichte: Masse geteilt durch das Volumen innerhalb des Horizonts"
+},
 "hamilton": {
 "A": "Amplitude",
 "A_ij": "Element der Jacobi-Matrix am Fixpunkt",
@@ -3123,6 +3207,19 @@ var SYMBOLE = {
 "m_t": "träge Masse: bestimmt, wie schwer sich ein Körper in Bewegung setzen lässt",
 "t": "Fallzeit",
 "v": "Geschwindigkeit beim Aufprall"
+},
+"handy-speicher": {
+"F": "elektrische Feldstärke in der Oxidwand",
+"N": "Anzahl der Speicherzellen",
+"Q": "gesamte Ladung der Elektronen eines Fotos",
+"T": "Tunnelwahrscheinlichkeit: Anteil der Anläufe, bei denen das Elektron durch die Wand kommt",
+"d": "Dicke der Oxidwand",
+"d_F": "Dicke der schrägen Wand auf der Höhe des Elektrons",
+"e": "Elementarladung",
+"m_eff": "effektive Masse des Elektrons im Oxid (etwa die halbe Elektronenmasse)",
+"ħ": "reduzierte Planck-Konstante",
+"Φ": "Höhe der Wand: Energie, die dem Elektron zum Überqueren fehlt",
+"κ": "Abklingkonstante der Elektronenwelle in der Wand"
 },
 "handy-wurf": {
 "E": "Drehenergie",
@@ -3947,6 +4044,19 @@ var SYMBOLE = {
 "t": "Fallzeit bzw. Beobachtungszeit",
 "v": "typische Geschwindigkeit eines Atoms"
 },
+"kakaotasse": {
+"V": "Volumen der Luft, die ein Kubikzentimeter Wasser gelöst halten kann",
+"c": "Schallgeschwindigkeit in der Flüssigkeit mit Bläschen",
+"c_W": "Schallgeschwindigkeit in Wasser ohne Bläschen",
+"f": "Frequenz des Tons, den die Flüssigkeitssäule von sich gibt",
+"h": "Füllhöhe der Tasse",
+"x": "Anteil der Luftbläschen am Volumen",
+"κ": "Kompressibilität des Gemischs: wie stark das Volumen je Pascal Druck schrumpft",
+"κ_L": "Kompressibilität von Luft bei schnellen Druckwechseln",
+"κ_W": "Kompressibilität von Wasser",
+"ρ": "Dichte des Gemischs aus Wasser und Bläschen",
+"ρ_W": "Dichte von Wasser"
+},
 "katze": {
 "J": "Trägheitsmoment der Körperhälfte mit angezogenen Beinen",
 "g": "Fallbeschleunigung, 9,81 m/s²",
@@ -4071,6 +4181,16 @@ var SYMBOLE = {
 "σ": "Wirkungsquerschnitt",
 "σ_I": "Wechselwirkungsquerschnitt",
 "ψ": "Winkel in der Herleitung"
+},
+"klebeband": {
+"E": "elektrische Feldstärke im Spalt",
+"P": "Leistung",
+"U": "Spannung über dem Spalt",
+"W": "Energie eines Blitzes",
+"d": "Breite des Spalts",
+"t": "Dauer eines Blitzes",
+"ε_0": "elektrische Feldkonstante",
+"σ": "Flächenladungsdichte (Ladung pro Fläche)"
 },
 "koerper-sonne": {
 "A": "Oberfläche des Körpers",
@@ -4755,6 +4875,21 @@ var SYMBOLE = {
 "ω_k": "kritische Winkelgeschwindigkeit",
 "ϕ": "elektrisches Potential"
 },
+"laniakea": {
+"H_0": "Hubble-Konstante, 67,4 km/s pro Megaparsec",
+"M": "Masse von Laniakea",
+"R": "Radius von Laniakea",
+"T": "Temperatur der Hintergrundstrahlung, 2,7255 K",
+"V": "Volumen von Laniakea",
+"c": "Lichtgeschwindigkeit, 299 792 km/s",
+"d": "Entfernung",
+"s": "zurückgelegte Strecke",
+"t": "Zeit",
+"v": "Geschwindigkeit",
+"v_⊙": "Geschwindigkeit der Sonne gegenüber der Hintergrundstrahlung",
+"π": "Kreiszahl, 3,14159…",
+"ρ": "mittlere Dichte in Laniakea"
+},
 "laser": {
 "A": "Element der ABCD-Matrix",
 "A_21": "Einstein-Koeffizient der spontanen Emission",
@@ -5107,6 +5242,36 @@ var SYMBOLE = {
 "ψ": "Winkel des Lots gegen die Achse",
 "ϑ": "Einfallswinkel am Spiegel"
 },
+"loch-geburt": {
+"G": "Gravitationskonstante, 6,67 · 10⁻¹¹ m³/(kg s²)",
+"M": "Masse",
+"M_0": "Masse des Schwarzen Lochs am Anfang (Saatkorn)",
+"M_⊙": "Sonnenmasse, 1,99 · 10³⁰ kg",
+"R_S": "Schwarzschild-Radius, Radius des Ereignishorizonts",
+"c": "Lichtgeschwindigkeit, 3,00 · 10⁸ m/s",
+"e": "Eulersche Zahl, 2,718…",
+"t": "Zeit",
+"t_ff": "Freifallzeit: so lange braucht eine Kugel, um ohne Gegendruck in sich zusammenzufallen",
+"π": "Kreiszahl, 3,14159…",
+"ρ": "mittlere Dichte",
+"τ": "Zeit, in der die Masse an der Eddington-Grenze auf das 2,7-Fache wächst (rund 50 Millionen Jahre)"
+},
+"loch-im-stern": {
+"G": "Gravitationskonstante, 6,674 · 10⁻¹¹ m³/(kg·s²)",
+"L": "Leuchtkraft, abgestrahlte Leistung",
+"L_Edd": "Eddington-Grenze: Leuchtkraft, bei der der Lichtdruck die Schwerkraft ausgleicht",
+"L_⊙": "Leuchtkraft der Sonne, 3,83 · 10²⁶ W",
+"M": "Masse",
+"M_⊙": "Sonnenmasse, 1,99 · 10³⁰ kg",
+"R": "Radius der leuchtenden Kugel",
+"R_S": "Schwarzschild-Radius, Radius des Ereignishorizonts",
+"T": "Temperatur der Oberfläche",
+"c": "Lichtgeschwindigkeit, 3,00 · 10⁸ m/s",
+"m_p": "Masse des Protons, 1,673 · 10⁻²⁷ kg",
+"π": "Kreiszahl, 3,14159…",
+"σ": "Stefan-Boltzmann-Konstante, 5,67 · 10⁻⁸ W/(m²·K⁴)",
+"σ_T": "Thomson-Querschnitt: Fläche, mit der ein Elektron Licht streut, 6,65 · 10⁻²⁹ m²"
+},
 "lorentz": {
 "B": "Beobachtungspunkt im Interferometer",
 "E": "Ereignis",
@@ -5164,6 +5329,16 @@ var SYMBOLE = {
 "χ": "Rapidität, tanh χ = β",
 "χ_1": "Rapidität der ersten Transformation",
 "χ_2": "Rapidität der zweiten Transformation"
+},
+"luftballons": {
+"d_0": "Wanddicke des schlaffen Ballons",
+"p": "Überdruck im Ballon (Druck innen minus Luftdruck außen)",
+"p_0": "Vorfaktor der Druckkurve, hängt von Gummi und Wanddicke ab",
+"r": "Radius des Ballons oder der Seifenblase",
+"r_0": "Radius des schlaffen, ungedehnten Ballons",
+"s_1": "Kennzahl für die Steifigkeit des Gummis",
+"γ": "Oberflächenspannung der Seifenlauge",
+"λ": "Dehnung: Radius des Ballons geteilt durch den Radius im schlaffen Zustand"
 },
 "magnetar-blitz": {
 "B": "magnetische Flussdichte",
@@ -6138,6 +6313,22 @@ var SYMBOLE = {
 "ω_e": "Schwingungswellenzahl am Minimum",
 "ω_rot": "Winkelgeschwindigkeit der Rotation",
 "ϑ": "Polarwinkel der Molekülachse"
+},
+"mond-in-stunden": {
+"G": "Gravitationskonstante",
+"M": "Masse der Erde",
+"M_E": "Masse der Erde",
+"M_Mond": "Masse des Mondes",
+"M_ges": "Gesamtmasse von Erde und Theia in der Simulation",
+"N": "Anzahl der Teilchen in der Simulation",
+"P": "Umlaufzeit",
+"R_E": "Radius der Erde, 6371 km",
+"a": "Bahnradius, gemessen vom Erdmittelpunkt",
+"d": "Roche-Grenze, gemessen vom Erdmittelpunkt",
+"m": "Masse eines einzelnen Teilchens der Simulation",
+"π": "Kreiszahl, 3,14159…",
+"ρ_E": "mittlere Dichte der Erde",
+"ρ_M": "mittlere Dichte des Mondes"
 },
 "mond-sonne": {
 "d": "Durchmesser des Mondes",
@@ -8584,6 +8775,11 @@ var SYMBOLE = {
 "τ": "Lebensdauer; als Teilchen: Tau-Lepton",
 "ℓ": "Flugstrecke bzw. Bahndrehimpuls-Quantenzahl"
 },
+"stau": {
+"c": "Tempo, mit dem die Stauwelle nach hinten wandert",
+"d": "Platz, den ein stehendes Auto samt Lücke belegt",
+"τ": "Zeit, die zwischen dem Anfahren zweier Autos hintereinander vergeht"
+},
 "sternenstaub": {
 "A": "Massenzahl (Zahl der Protonen und Neutronen)",
 "B": "Bindungsenergie",
@@ -9405,6 +9601,16 @@ var SYMBOLE = {
 "ρ": "Hilfszahl im Beweis",
 "ω": "Kreisfrequenz"
 },
+"teilchen-baukasten": {
+"N": "Anzahl der Kernbausteine (Protonen und Neutronen zusammen)",
+"N_d": "Anzahl der Down-Quarks",
+"N_e": "Anzahl der Elektronen",
+"N_n": "Anzahl der Neutronen",
+"N_p": "Anzahl der Protonen",
+"N_u": "Anzahl der Up-Quarks",
+"c": "Lichtgeschwindigkeit",
+"m_t": "Masse des Top-Quarks"
+},
 "toast": {
 "g": "Fallbeschleunigung",
 "s": "Fallstrecke des Schwerpunkts",
@@ -9952,6 +10158,18 @@ var SYMBOLE = {
 "ω_D": "Debye-Kreisfrequenz (Grenzfrequenz)",
 "ω_E": "Einstein-Kreisfrequenz",
 "ϱ": "Dichte"
+},
+"wasser-alter": {
+"N": "Anzahl der Wassermoleküle im Glas",
+"N_A": "Avogadro-Konstante, Zahl der Teilchen in einem Mol",
+"N_HDO": "Anzahl der halbschweren Wassermoleküle im Glas",
+"R_Eis": "Deuteriumatome pro Million Wasserstoffatome im Eis der kalten Wolke",
+"R_Gas": "Deuteriumatome pro Million Wasserstoffatome im Gas der Sonnenwolke",
+"R_Meer": "Deuteriumatome pro Million Wasserstoffatome im Meerwasser",
+"T": "Temperatur des Gases in Kelvin",
+"V": "Faktor, um den die Kälte das Deuterium höchstens bevorzugt",
+"e": "Eulersche Zahl, rund 2,718",
+"f": "Anteil des Wassers, der aus der Zeit vor der Sonne stammt"
 },
 "wasserstoffatom": {
 "E": "Energie",
